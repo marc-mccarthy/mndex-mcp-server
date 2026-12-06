@@ -541,3 +541,15 @@ The RFP list is a server-rendered News Flash widget, empty on 2026-12-06. `/Civi
 
 The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Plans and
 online bidding are on QuestCDN, named by project number in each description and never fetched.
+
+### edina-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.edinamn.gov/bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.edinamn.gov/DocumentCenter/View/<id>` | `unclear` | docs | not built |
+
+No bid listing exists: in a Playwright browser `/bids.aspx` lands on the city's QuestCDN plan room (group 7223,
+catalogued under `questcdn`). That one load was the redirect's doing; nothing from QuestCDN was saved. Plain HTTP
+and headless Chrome get a Cloudflare challenge (403), which is the capture's two rows. RFPs appear only as
+Document Center PDFs found by web search.

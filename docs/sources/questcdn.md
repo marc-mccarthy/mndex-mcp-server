@@ -20,7 +20,9 @@ download, store, or transmit any of the material on our Website", except for per
 `Disallow: /questcdn/`, `Disallow: /`.
 
 Result: `automation_allowed: no`, `status: needs-human` (HARD RULE 2). Discovery fetched only robots.txt, the home
-page and the terms PDF to read the terms; no posting page was fetched or captured.
+page and the terms PDF to read the terms. One posting page loaded once by accident on 2026-12-06, when a
+browser opened `www.edinamn.gov/bids.aspx` and the city site sent it to QuestCDN group 7223; nothing from it was
+saved. No other posting page was fetched or captured.
 
 ## Legal routes
 
@@ -44,5 +46,6 @@ page and the terms PDF to read the terms; no posting page was fetched or capture
 | City of St. Cloud              | `http://qap.questcdn.com/qap/projects/prj_browse/ipp_prj_browse.html?group=7707&provider=7707`   |
 | City of Coon Rapids            | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=&group=7163&provider=7163` |
 | City of Eden Prairie           | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=5167361&group=1081` |
+| City of Edina                  | `https://qcpi.questcdn.com/cdn/posting/?projType=&group=7223&provider=7223`                     |
 
 Discovery adds an owner here when a county, city or district bid page points to QuestCDN.

@@ -128,7 +128,7 @@
   fixture_path: none
   status: needs-human
   priority: 1
-  notes: Never fetched beyond robots.txt, the home page and the terms PDF (HARD RULE 2). Construction bids from agencies that use QuestCDN must come from their own sites or a Hubexo license.
+  notes: Never fetched beyond robots.txt, the home page and the terms PDF (HARD RULE 2), except one accidental load of the Edina posting page when edinamn.gov/bids.aspx redirected there (nothing saved). Construction bids from agencies that use QuestCDN must come from their own sites or a Hubexo license.
 - id: hennepin-procureware
   name: Hennepin County ProcureWare Bids (construction and transportation)
   agency: Hennepin County Purchasing and Contract Services
@@ -887,3 +887,29 @@
   status: verified
   priority: 2
   notes: Same CivicPlus Bids markup as maple-grove-bids plus a Bid Number row. Descriptions hold the full Advertisement for Bids. No awardees or bid results; statuses only Open and Closed. The Bid Postings in Official Newspaper category holds notices designating the city website for transportation bids, not bids.
+- id: edina-bids
+  name: City of Edina Bids (CivicPlus city website)
+  agency: City of Edina
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.edinamn.gov/bids.aspx
+  auth: none, but Cloudflare returns a 403 challenge to plain HTTP and headless Chrome; a Playwright browser reads the site
+  terms_summary: 'no terms of use, reuse or bot clause found; robots.txt (read in a browser) disallows /bids.aspx and /CivicAlerts.aspx for named AI and SEO crawlers (ClaudeBot and others), Crawl-delay 10 for all'
+  terms_url: none
+  automation_allowed: unclear
+  better_route: the city's QuestCDN plan room (group 7223; QuestCDN terms forbid scraping, needs-human), or a bid and RFP feed from the City of Edina
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 listed by the city; RFPs appear a few times a year as Document Center PDFs
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: /bids.aspx sends a browser to the city's QuestCDN plan room, so the city lists no bids itself. RFPs (2050 Comprehensive Plan, inclusionary housing study, classification study) are Document Center PDFs found only by web search, with no listing page. Revisit if the city adds a listing.

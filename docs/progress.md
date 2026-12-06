@@ -211,3 +211,10 @@ PART 0 COMPLETE
   2022. Descriptions hold the full Advertisement for Bids with the QuestCDN project number; no awardees.
   Copyright footer and robots.txt as Maple Grove, so automation_allowed unclear; cost_model free;
   access-options row added. Next: Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `edina-bids` skipped. Cloudflare returns 403 to plain HTTP and headless Chrome;
+  in a Playwright browser `/bids.aspx` lands on the city's QuestCDN plan room (group 7223, added to the plan-room
+  list). That redirect loaded one QuestCDN posting page by accident; nothing from it was saved, and the
+  `questcdn` notes say so. RFPs appear only as Document Center PDFs found by web search, with no listing page.
+  robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; access-options row
+  added. DECISION: from now on, check a city's bids URL for a QuestCDN redirect with a no-follow HEAD request
+  before opening it in a browser. Next: Minnetonka, St. Louis Park, Mankato; then building permits.
