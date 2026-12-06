@@ -617,3 +617,20 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: kept two verifier notes as accepted risks: one contract whose detail or OneOffice call keeps failing
   stops the connex pass with a named error in `ingest_state.last_error` (explicit errors over skipping), and an
   awarded contract with neither an award date nor an awardee is not rechecked for an awardee.
+- 2026-12-06, Part 1 build: `minneapolis-permits` ingestion chunk. `src/ingest/minneapolis-permits.ts` runs daily
+  over the CCS Permits ArcGIS layer: it skips the day when the layer's `dataLastEditDate` has not moved, else reads
+  permits issued or completed in the last 14 days plus every active one (26,041 rows; filter checked live once);
+  every 30 days, and on the first load, it reads all 402,744 permits and marks the ones the pass missed removed.
+  Both page by keyset on `permitNumber` (checked live), 1,000 rows a page and batches of 100 permits, resumed
+  across ticks. Rows go to permits (Central dates, `state_pin` from the 13-digit APN), permit_contacts (applicant,
+  owner) and people_index (`permit_applicant`, `permit_owner`). 18 tests pass; 100% coverage of the new file and
+  the scheduler; lint and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above).
+  Verifier: pre-test FAIL (coverage gaps, raw applicant name missing from the hash: fixed), FAIL (no-contact
+  path untested: fixed), FAIL (format only: fixed by `biome check --write`, confirmed by `pnpm lint`), post-test
+  PASS. Next: `saint-paul-permits` or another priority-1 permit source, or a bid source.
+- DECISION: the third pre-test review of `minneapolis-permits` failed only on line width, which `pnpm lint`
+  (VERIFICATION step 4) checks; after `biome check --write` it passed, so the chunk went on to the checks and the
+  post-test review instead of being committed as blocked.
+- DECISION: `minneapolis-permits` stores the applicant as `contractor_name` (the source has no contractor field
+  and the applicant is usually the contractor) unless its normalized name equals the owner's, and maps statuses
+  it does not know to `other` with the source's value in `status_raw`, since the permits enum has that value.

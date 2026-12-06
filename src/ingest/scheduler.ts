@@ -3,6 +3,7 @@ import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { metrogisParcels } from './metrogis-parcels.js';
+import { minneapolisPermits } from './minneapolis-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
@@ -19,7 +20,7 @@ interface StateRow {
   last_success_at: string | null;
 }
 
-export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels, connex];
+export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels, connex, minneapolisPermits];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
   const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';

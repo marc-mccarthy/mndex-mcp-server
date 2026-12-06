@@ -57,11 +57,15 @@ There is no modified-date field, and `OBJECTID` does not follow issue order (the
 `OBJECTID` 249134), so it is not a stable key; use `permitNumber`. Status changes after issue (Issued to
 Closed, Expired or Cancelled). So:
 
-- Daily: fetch permits with `issueDate` or `completeDate` in the last 14 days, plus every permit whose status is
-  still active (`Issued`, `Open`, `In Process`, `Stop Work`; about 24,500 rows, 13 pages), and upsert by
-  `permitNumber` with `content_hash`.
-- Monthly: a full pass paged by `permitNumber` (202 pages, spread over hourly ticks) catches the remaining
-  status changes and sets `removed_at` on permits gone from the layer.
+- Daily: when `dataLastEditDate` has moved, fetch permits with `issueDate` or `completeDate` in the last 14 days,
+  plus every permit whose status is still active (`Issued`, `Open`, `In Process`, `Stop Work`; 26,041 rows on
+  2026-12-06), and upsert by `permitNumber` with `content_hash`.
+- Every 30 days (and on the first load): a full pass catches the remaining status changes and sets `removed_at`
+  on permits gone from the layer.
+- Both page by keyset, `permitNumber > '<last>'` ordered by `permitNumber`, 1,000 rows a page, resuming across
+  hourly ticks (checked live on 2026-12-06, as was the `TIMESTAMP '<date> 00:00:00'` filter).
+- `src/ingest/minneapolis-permits.ts` stores the applicant as `contractor_name` unless the applicant's
+  normalized name is the owner's (an owner who pulled their own permit).
 
 ## Fields
 
