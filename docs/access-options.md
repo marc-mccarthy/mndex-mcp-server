@@ -8,6 +8,7 @@ row per source (`docs/discovery-prompt.md`, HARD RULE 2); each needs the owner t
 
 | Source | What the terms say | Better route | Cost | Owner must |
 | ------ | ------------------ | ------------ | ---- | ---------- |
+| `osp-solicitations` | Public domain, but robots.txt disallows all crawlers and a ShieldSquare bot check blocks non-browser clients ([terms](https://mn.gov/admin/about/about-this-site.jsp)) | A solicitation feed or crawler allowlisting from the [Office of State Procurement](https://mn.gov/admin/osp/); full event details in the [SWIFT Supplier Portal](https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL) | Free | Ask OSP for a feed (or to allow MNdex's crawler with its user agent); register as a supplier only if full event details are wanted |
 
 ## Court records
 

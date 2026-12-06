@@ -24,3 +24,9 @@ PART 0 COMPLETE
   shared header, public domain. iMS lookup needs a login, so no search API. Next: Office of State Procurement
   solicitations.
 - DECISION: ingest the per-trade CSVs, not the zip, so the Worker needs no zip reader.
+- 2026-12-06, Part 1 discovery: `osp-solicitations` needs-human. Goods/services and P/T posting lists are public
+  Drupal pages (about 60 open postings), but robots.txt disallows all and a ShieldSquare hCaptcha blocks
+  non-browser clients. Captured in Playwright with samples and a fixture; access-options row added. Next:
+  QuestCDN (state construction plan room, also used by many cities and counties), then county bid portals.
+- DECISION: no Worker ingestion for sources behind a bot check or captcha; MNdex does not evade bot protection.
+  Such sources get status needs-human and an access-options row.

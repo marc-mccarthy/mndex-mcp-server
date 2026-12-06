@@ -102,3 +102,15 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Water_Conditioning.csv`         | `open` | docs, sample | not built |
 | GET    | `https://www.dli.mn.gov/license-and-registration-lookup`                                         | `open` | capture      | not built |
 | GET    | `https://ims.dli.mn.gov/ims/Account/Login`                                                       | `login` | capture     | not built |
+
+### osp-solicitations
+
+| Method | Path                                                                                                                                | Class     | Evidence       | Tool      |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- | --------- |
+| GET    | `https://osp.admin.mn.gov/GS-auto`                                                                                                  | `unclear` | docs, sample   | not built |
+| GET    | `https://osp.admin.mn.gov/PT-auto`                                                                                                  | `unclear` | docs, sample   | not built |
+| GET    | `https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/`                                                         | `unclear` | capture        | not built |
+| GET    | `https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/contracts-expiring-in-7-months/`                           | `unclear` | docs           | not built |
+| GET    | `https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL`                           | `login`   | docs           | not built |
+| POST   | `https://mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24`                                                                               | `unclear` | capture        | not built |
+| GET    | `https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/`                                                                  | `unclear` | capture        | not built |

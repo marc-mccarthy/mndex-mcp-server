@@ -74,3 +74,28 @@
   status: verified
   priority: 1
   notes: 12 per-trade CSVs with one shared header (also bundled as MNDLILicRegCertExport.zip). Personal rows publish home addresses and some phones and emails; store as published. Enforcement_Action flag is valuable for vetting. No link between a qualifying person and the company license.
+- id: osp-solicitations
+  name: Office of State Procurement Solicitation Postings
+  agency: Minnesota Department of Administration, Office of State Procurement (OSP)
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: state
+  record_type: bid
+  access_method: page_html
+  url: https://osp.admin.mn.gov/GS-auto
+  auth: none for the lists; SWIFT Supplier Portal login for full events
+  terms_summary: '"State agency authored documents are in the public domain. Copyright and access restrictions apply."; robots.txt disallows all but VSE/1.0; ShieldSquare bot check blocks non-browser clients'
+  terms_url: https://mn.gov/admin/about/about-this-site.jsp
+  automation_allowed: unclear
+  better_route: ask OSP for a solicitation feed (or crawler allowlisting) through osp.admin.mn.gov contacts; SWIFT supplier registration for full event details
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: whole list each day (about 60 postings); key by REFERENCE NUMBER; removed_at when a posting leaves the list
+  est_records: 63 open at a time
+  join_keys: REFERENCE NUMBER, SWIFT event id (to contract awards), agency name, UNSPSC category code
+  sample_path: samples/osp-solicitations/
+  fixture_path: fixtures/osp-solicitations.json
+  status: needs-human
+  priority: 1
+  notes: Readable in a browser (captured with Playwright), but plain HTTP gets a 302 to a ShieldSquare hCaptcha, so a Worker cannot ingest it without evading bot protection. Construction projects are on QuestCDN (separate source).
