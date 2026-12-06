@@ -1,0 +1,24 @@
+{
+  "open": [
+    {
+      "title": "99-66 Example Safety Consultant RFP",
+      "path": "/fin/bids/99-66-example-safety-consultant-rfp",
+      "body": "<p>The City is seeking proposals for an example consultant.</p><p>See the formal project listing <a href=\"https://bloomingtonmn.bidsandtenders.net/Module/Tenders/en/Tender/Detail/00000000-0000-0000-0000-000000000001\">HERE</a></p>",
+      "deadline_datetime": "2099-01-22T11:00:00Z",
+      "deadline_text": "January 22, 2099 - 11:00 a.m.",
+      "project_number": "99-66"
+    },
+    {
+      "title": "Example Mural Request for Qualifications (RFQ)",
+      "path": "/pur/bids/example-mural-request-qualifications-rfq",
+      "body": "<p>The City invites artists to submit qualifications for an example mural.</p>",
+      "deadline_datetime": "2099-01-21T23:59:00Z",
+      "deadline_text": "January 21, 2099 - 11:59 p.m.",
+      "project_number": null
+    }
+  ],
+  "recently_closed": [
+    { "title": "99-56 EXAMPLE TICKETING SYSTEM", "path": "/fin/bids/99-56-example-ticketing-system" },
+    { "title": "Request for Qualifications Example Panel", "path": "/node/99999" }
+  ]
+}

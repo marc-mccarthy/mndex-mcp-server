@@ -40,6 +40,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | St. Paul    | `saint-paul-bids` (Supplier Portal open and past events for the City and SPRWS, plan holders with awarded status, bid tabulations with every bidder); `connex` (road and utility contracts and awardees) |         |             |
 | Rochester   | `rochester-bids` (active RFPs and RFQs from the city page, no awards); `connex` (Public Works contracts and awardees) |         |             |
 | Duluth      | `duluth-bids` (needs-human: current and archived bids since 2019 with bid summaries naming every bidder; commercial use needs the city's written permission); `connex` (road and utility contracts and awardees) |         |             |
+| Bloomington | `bloomington-bids` (open bids with project number and deadline, recently closed titles; documents on bids&tenders, never fetched); `connex` (road and utility contracts and awardees) |         |             |
 
 The other largest cities are not evaluated yet.
 

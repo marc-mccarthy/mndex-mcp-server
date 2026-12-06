@@ -375,3 +375,23 @@ Rochester's OneOffice bidding and awards are catalogued under `connex`, airport 
 
 The bid summary row stands for every `/media/<key>/<name>.pdf` document the page links (2,078). The
 `/api/...` paths are script finds from the site theme, not called on load.
+
+### bloomington-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement` | `unclear` | sample, capture | not built |
+| GET    | `https://www.bloomingtonmn.gov/fin/bids/26-56-it-ticketing-system` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/api/assets/`, `https://www.bloomingtonmn.gov/api/core/bitstreams/`, `https://www.bloomingtonmn.gov/api/sharepoint` | `unclear` | capture | not built |
+
+The detail row stands for every `/fin/bids/<slug>` and `/pur/bids/<slug>` page. The `/api/...` paths are
+script finds, not called on load. Bloomington's construction contracts are catalogued under `connex`.
+
+### bids-and-tenders
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://bloomingtonmn.bidsandtenders.net/Module/Tenders/en/Tender/Detail/384c207b-0038-47b9-881e-d7c8b9c900b3` | `blocked-terms` | docs | not built |
+| GET    | `https://bloomingtonmn.bidsandtenders.net/Module/Tenders/sitemap.xml` | `blocked-terms` | docs | not built |
+
+Rows come from links on the Bloomington page and the portal's robots.txt; never fetched.

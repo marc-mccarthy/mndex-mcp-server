@@ -127,3 +127,13 @@ PART 0 COMPLETE
   consent in general rather than commercial use, which the cost step leaves to automation_allowed. The owner
   may want to treat both the same; both have access-options rows.
 - Next: Bloomington bids, then the rest of the 20 largest cities, then building-permit portals.
+- 2026-12-06, Part 1 discovery: `bloomington-bids` verified, priority 1. Drupal page with 5 open bids
+  (title, description, deadline, project number) and 3 recently closed titles, plain HTTP; no awards (road and
+  utility awards are in `connex`). Footer "All Rights Reserved" and no terms of use, so automation_allowed
+  unclear; cost_model free; access-options row added.
+- 2026-12-06, Part 1 discovery: `bids-and-tenders` needs-human. Bloomington's documents portal; its Terms of
+  Service ban automated extraction for commercial purposes ("screen scraping"), so only robots.txt was fetched
+  and the terms were read through a web fetch of bidsandtenders.com. Access-options row added.
+- Next: the rest of the 20 largest cities (Brooklyn Park, Plymouth, Woodbury, Maple Grove, Lakeville, Blaine,
+  St. Cloud, Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park,
+  Mankato), then building-permit portals.

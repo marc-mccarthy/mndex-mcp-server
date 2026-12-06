@@ -523,3 +523,55 @@
   status: needs-human
   priority: 1
   notes: One 800 KB Umbraco page, a nested list (rfp-current-bids, rfp-archived-bids by year) of solicitation buttons, each with its PDFs (invitation, addenda, planholder list, bid summary). Bid summaries are spreadsheet-style PDFs listing every bidder and price; layout varies by bid. Out of scope for the free build until the city gives written permission for commercial use; captured, sampled and documented so it can be built then.
+- id: bloomington-bids
+  name: City of Bloomington Bids and Requests for Proposals page (open and recently closed, city website)
+  agency: City of Bloomington (Finance, Purchasing Section)
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement
+  auth: none
+  terms_summary: footer "©2026 City of Bloomington MN. All Rights Reserved."; no sitewide terms of use, reuse or bot clause found; robots.txt (Drupal default) allows /pur/ and /fin/ paths
+  terms_url: https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement
+  automation_allowed: unclear
+  better_route: ask Bloomington Purchasing for written OK to republish its bid listings; documents are on Bids & Tenders (terms ban commercial scraping) and construction bids on connex (OneOffice)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily
+  incremental_strategy: fetch the list page daily; diff open rows by project number (title link when there is none); a row moving to Recently Closed marks it closed; detail page /fin/bids/<slug> or /pur/bids/<slug> for new rows
+  est_records: 5 open and 3 recently closed on 2026-12-06; project numbers reach 26-66 for 2026
+  join_keys: project number (YY-NN), agency (City of Bloomington)
+  sample_path: samples/bloomington-bids/
+  fixture_path: fixtures/bloomington-bids.json
+  status: verified
+  priority: 1
+  notes: Drupal 8 views (open_bids, recently_closed). Open rows have title, body (description and Bids & Tenders link), deadline as <time datetime> in UTC-labelled local time, project number. Recently Closed rows have only a title link. No awards; road and utility awards (70) are in connex.
+- id: bids-and-tenders
+  name: bids&tenders e-procurement portal (Bloomington and other agencies)
+  agency: bids&tenders (eSolutions Group; hosts solicitations for the City of Bloomington and others)
+  part: 1
+  audience: contractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://bloomingtonmn.bidsandtenders.net/
+  auth: none to view listings; account to download documents and bid
+  terms_summary: 'Terms of Service clause 13: "Use of any automated system or software ... to extract any data from this website for commercial purposes (\"screen scraping\") is strictly prohibited"; clause 11: may not "use, reproduce, distribute, publish ... any information obtained ... for any commercial reason, unless such activity has been expressly approved"; robots.txt disallows /Module/Tenders/API/ and document, print and terms paths'
+  terms_url: https://bidsandtenders.com/terms-of-service/
+  automation_allowed: no
+  better_route: prior written approval from bids&tenders for commercial use (a search summary of its "How it works" buyer page mentions an Open Data Feed API; not verified); otherwise each agency's own bid page (Bloomington lists all its solicitations)
+  access_mode: stored
+  cost: unknown
+  cost_model: unclear
+  update_frequency: daily
+  incremental_strategy: n/a until approved
+  est_records: unknown
+  join_keys: agency, project number
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: Never fetched beyond robots.txt (HARD RULE 2); terms read through a web fetch of bidsandtenders.com. Bloomington's listings are covered by bloomington-bids; only the documents live here.
