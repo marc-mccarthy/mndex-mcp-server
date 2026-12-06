@@ -79,7 +79,8 @@ Paul, White Bear Lake, Waconia and Le Sueur permits are in `logis-epermits` (not
 - Metropolitan Council bids, 7 metro counties: `metro-council-bids` (needs-human: Cloudflare blocks
   non-browser clients; transit, wastewater and service RFPs and IFBs, 12 open on 2026-12-06, no awards).
 - Trunk highway construction contracts, all counties: `mndot-lettings` (weekly; every awarded contract
-  since 1997 with every bidder's total and unit prices).
+  since the 2016 letting year with every bidder's total; MnDOT refuses older abstracts, and unit prices are
+  not stored).
 - Newspaper legal notices, including bid ads, all counties: `public-notice-mn` (needs-human: terms are
   non-commercial only and forbid storing the notices).
 

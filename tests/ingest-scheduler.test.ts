@@ -34,6 +34,7 @@ describe('runIngest', () => {
       'anoka-county-bids',
       'bloomington-bids',
       'hennepin-supplier-portal',
+      'mndot-lettings',
     ]);
   });
 

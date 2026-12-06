@@ -1477,8 +1477,8 @@
   cost: free
   cost_model: free
   update_frequency: weekly (lettings about twice a month in season; abstracts posted about 4 weeks after each letting)
-  incremental_strategy: weekly, post back the current year's abstract list (All dates), page through it 10 rows at a time, GET abstractCSV.aspx?ContractId= for each new contract and upsert contract, bidders and items with content_hash
-  est_records: 143 awarded contracts in 2026 from 21 lettings, each with 1 to about 8 bidders and up to a few hundred bid items; years back to 1997
+  incremental_strategy: weekly, post back last year's and this year's abstract lists (All dates, All rows per page), GET abstractCSV.aspx?ContractId= for each new contract or changed Posted Date and upsert contract, award and bidders with content_hash
+  est_records: 143 awarded contracts in 2026 from 21 lettings, each with 1 to about 8 bidders and up to a few hundred bid items; about 1,750 contracts with a CSV since the 2016 letting year (lists go back to 1997, but older CSVs are refused)
   join_keys: Contract Id, SP number, Bidder Number (MnDOT vendor number), bidder name, county, district
   sample_path: samples/mndot-lettings/
   fixture_path: fixtures/mndot-lettings.json

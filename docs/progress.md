@@ -797,3 +797,31 @@ PART 1 DISCOVERY COMPLETE
   build from the all-events list, whose rows carry `_op_DerivedStatusForSupplier_spc_translation_cp_` (Open,
   Awarded, Cancelled, Pending Award), so one daily list read gives every event's status without marking closed
   events removed.
+- 2026-12-06, Part 1 build: `minneapolis-bids` skipped for now: its eSupplier event list sits behind a Cloudflare
+  managed challenge that a Worker cannot pass (docs/sources/minneapolis-bids.md); only the city's future list and
+  tabulation PDFs answer plain HTTP. Took `mndot-lettings` instead.
+- 2026-12-06, Part 1 build: `mndot-lettings` ingestion chunk. `src/ingest/mndot-lettings.ts` runs weekly: per letting
+  year, GET `Abstract.aspx`, post back the year, Go with All dates, then the "Record Per page" All postback
+  (`drpPage=20000`), checking the parsed rows against "Total number of record(s) found"; then GET the abstract CSV
+  for each contract that is new or whose Posted Date changed. Each contract becomes an opportunity (status
+  awarded), a contract award (low bidder, amount, MnDOT vendor number) and its award_bidders, with people_index rows
+  keyed `mndot-lettings:<vendor number>`. The first load reads every year from 2016, at most 150 CSVs a tick,
+  resuming at the year in its cursor; later runs read last year and on. Live checks (2026-12-06, through a
+  Playwright session's in-page fetch with a non-browser User-Agent): the downlevel page has no `__EVENTTARGET`
+  field but the postbacks still work, 2025 returned 136 rows on one page, 2026 143; CSVs exist only from the 2016
+  letting year (older ones get a "Request Rejected" HTML page). Raw search and all-rows pages saved to
+  `samples/mndot-lettings/`. 29 tests pass (with the scheduler test); 100% coverage of the new file and the
+  scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). Verifier: pre-test PASS (entity decode order note fixed), post-test PASS. Next:
+  retry `saint-paul-bids`, or another priority-1 source (`state-register`, `brooklyn-park-permits`,
+  `logis-epermits`, `blaine-permits`, `st-cloud-permits`).
+- DECISION: `mndot-lettings` stores the low bidder as the awardee. MnDOT lists these abstracts as "awarded
+  contracts" and trunk highway construction goes to the lowest responsible bidder; the abstract gives no award
+  date, so `awarded_on` stays null and the letting date goes to `bid_opened_on` and the opportunity's `due_at`.
+- DECISION: `mndot-lettings` never marks a contract removed: abstracts are not withdrawn, and the weekly run reads
+  only recent years, so a missing row means only that its year was not read.
+- DECISION: `mndot-lettings` keeps the CSV's County in the opportunity description (`County: NOBLES`) instead of
+  `county_fips`: no county-name-to-FIPS table exists yet, and a contract can span counties.
+- DECISION: an abstract CSV with no "Bidder Number" block is stored as an award with no awardee rather than an
+  error (post-test verifier note 1): every CSV seen has the block, and a cut-off download would fail the CSV parse
+  or the Contract Id check first.

@@ -135,7 +135,7 @@ About 15,000 rows with history, about 3,000 new a year, at 2 KB, about 30 MB.
 | `awardee_name`, `awardee_name_norm`, `awardee_ref` | Ref is a vendor id where given (Connex `contractorId`, MnDOT bidder number) |
 | `award_cents`, `awarded_on`, `bid_opened_on`, `award_text` | `award_text` keeps a parsed sentence (Eagan, Maple Grove, Anoka notes) |
 
-Index: `awardee_name_norm`, `awarded_on`. About 10,000 rows (Connex 5,416; MnDOT about 4,500 since 1997), about
+Index: `awardee_name_norm`, `awarded_on`. About 7,500 rows (Connex 5,416; MnDOT about 1,750 since 2016), about
 600 a year, at 500 B, about 5 MB.
 
 ### award_bidders
@@ -254,7 +254,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `minnetonka-bids` | project number | title, numbers, due from prose, location, overview, engineer, QuestCDN number |
 | `st-louis-park-bids` | PDF path | title, type, posted, PDF |
 | `state-register` | volume:number:page:title | agency, department (division), title, body; due, contact, QuestCDN and MAC numbers from the text |
-| `mndot-lettings` | Contract Id | opportunity: SP number, job description, county, letting date; award: low bidder, amount, letting date; all bidders to award_bidders |
+| `mndot-lettings` | Contract Id | opportunity: SP number, list job description as title, CSV job description and county as description, district as department, letting date as `due_at`; award: low bidder as awardee with MnDOT vendor number, amount, letting date as `bid_opened_on` (`awarded_on` not published); all bidders to award_bidders; source_as_of is the abstract's Posted Date |
 | `moorhead-bids` | post URL | title, posted, body, due from the timeline text, documents |
 | `spps-bids` | solicitation number | title, type, synopsis, due, prebid, buyer |
 | `shakopee-bids` | record id | title, project number, posted, due, ad text, documents, QuestCDN number |

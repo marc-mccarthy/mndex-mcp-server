@@ -8,6 +8,7 @@ import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
+import { mndotLettings } from './mndot-lettings.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { rochesterPermits } from './rochester-permits.js';
@@ -42,6 +43,7 @@ export const SOURCES: IngestSource[] = [
   anokaCountyBids,
   bloomingtonBids,
   hennepinSupplierPortal,
+  mndotLettings,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

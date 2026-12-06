@@ -20,15 +20,26 @@ Hub pages on `www.dot.state.mn.us/bidlet/`: `index.html`, `advertisements.html`,
   the dates), then `ctl00$MainContent$drpLettingMonth` (`All` or `MM/DD/YYYY`), then
   `ctl00$MainContent$btnByLettingYear` (`Go!`). Each step posts back `__VIEWSTATE`, `__EVENTVALIDATION` and
   `__VIEWSTATEGENERATOR`. The result grid `ctl00$MainContent$gvabstractMenu` shows 10 rows a page, paged by
-  `__doPostBack('ctl00$MainContent$gvabstractMenu','Page$<n>')`.
+  `__doPostBack('ctl00$MainContent$gvabstractMenu','Page$<n>')`, and ends with "Total number of record(s) found
+  = <n>". Below it, `ctl00$MainContent$drpPage` ("Record Per page": 10, 50, 100, All = `20000`) posts back to
+  show every row on one page.
+
+  Plain HTTP, as ingestion runs it (checked 2026-12-06): GET the page; POST its hidden fields with
+  `rdAbstractSearch=0`, `drpLettingYear=<year>` and `__EVENTTARGET=ctl00$MainContent$drpLettingYear`; POST the
+  new hidden fields with `drpLettingMonth=0` (All) and `btnByLettingYear=Go!`; then, when the total is over 10,
+  POST with `drpPage=20000` and `__EVENTTARGET=ctl00$MainContent$drpPage`. To a non-browser User-Agent ASP.NET
+  serves its "downlevel" page: no `__EVENTTARGET` hidden field and no `onchange` postback scripts, but the server
+  still honors `__EVENTTARGET` in the POST. The load balancer sets a `TS…` cookie, so ingestion keeps a cookie
+  jar. Years with no letting (2027 on 2026-12-06, and 1997) answer with no grid. Raw samples:
+  `abstract-search.html` and `abstract-list-2026-all.html` (143 rows).
 
   | Column | Type | Notes |
   | ------ | ---- | ----- |
-  | Letting Date | date | `MM/DD/YYYY` |
+  | Letting Date | date | `MM/DD/YYYY`; `MM-DD-YY` in most 2015 rows and every year before |
   | View Abstract (CSV) | link | `abstractCSV.aspx?ContractId=<id>` |
   | Contract Id | text | `YY` + 4-digit sequence (`260124`) |
   | S.P Number | text | State project number (`5380-152`) |
-  | District | text | MnDOT district (`Metro`, `Mankato`, `Bemidji`, `Baxter`, `Duluth`, ...) |
+  | District | text | MnDOT district (`Metro`, `Mankato`, `Bemidji`, `Baxter`, `Duluth`, ...); a padded number before 2016 |
   | Posted Date | date | When the abstract was posted (about 4 weeks after the letting) |
   | Job Description | text | Project, federal project number, route, county, termini, work types, miles |
 
@@ -41,6 +52,10 @@ Hub pages on `www.dot.state.mn.us/bidlet/`: `index.html`, `advertisements.html`,
      `<Bidder> (Extension)` column pair per bidder, with `$` and left padding.
   3. Bidders: `Bidder Number` (10-digit, zero-padded MnDOT vendor number), `Bidder Name`, `Bidder Amount`,
      in ascending order of amount, so the first row is the low bidder.
+
+  Only letting years from 2016 have CSVs. For every older contract tried (2015 and before: 150187, 150004,
+  140001, 100013, 050013, 20100008), MnDOT's firewall answers HTTP 200 with a `text/html` "Request Rejected"
+  page ("The requested URL was rejected. Please consult with your administrator."), in a browser too.
 
   Sample: contract 260124 (SP 5380-152, TH 90 in Nobles County, letting 2026-11-04): 60,306 bytes, about 220
   item lines, 4 bidders from Redstone Construction, LLC at $15,749,334.65 to Kraemer North America, LLC at
@@ -74,11 +89,13 @@ Result: `automation_allowed: unclear` (no reuse grant), `cost_model: free`.
 
 ## Volume and incremental fetch
 
-- 2026: 21 lettings, 143 awarded contracts. Years back to 1997 are listed.
-- Weekly: post back the current year's list with `All`, page through it, and fetch the CSV for each Contract
-  Id not yet stored (or whose Posted Date changed); upsert one contract row, its bidders and, if wanted, its
-  items, with content_hash. About 150 CSVs a year, 60 KB each; backfill a few years at about 150 fetches a
-  tick.
+- 2026: 21 lettings, 143 awarded contracts. Years back to 1997 are listed; with a CSV from 2016: 2016 167,
+  2017 201, 2020 172, 2022 149, 2024 156, 2025 136, so about 1,750 contracts.
+- `src/ingest/mndot-lettings.ts`, weekly: post back each letting year's list (All dates, All rows), newest year
+  first, and fetch the CSV for each Contract Id not yet stored or whose Posted Date changed; upsert one
+  opportunity, one award (the low bidder) and its bidders, with content_hash. The first load reads every year
+  from 2016, at most 150 CSVs a tick, resuming at the year it stopped in; later runs read last year and on.
+  Line items are not stored. A contract missing from a list is left as it is: abstracts are not withdrawn.
 
 ## Join keys
 
