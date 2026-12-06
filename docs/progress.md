@@ -752,3 +752,9 @@ PART 1 DISCOVERY COMPLETE
   `blaine-permits`, `st-cloud-permits`).
 - DECISION: `bloomington-bids` maps "Request for Developer Interest" to `rfi`, not `loi`: it asks for interest
   before any solicitation, like a request for information.
+- 2026-12-06, Part 1 build: `hennepin-supplier-portal` not started. A plain GET of the open-events component with
+  no cookies returns PeopleSoft's "You must have cookies enabled in order to sign in" error page (HTTP 200), so
+  ingestion needs a cookie jar across the redirect chain, as `saint-paul-bids` does (Infor SSO). The committed
+  samples are extracted JSON, not raw HTML, so the grid markup was not seen. Next: a shared cookie-jar fetch helper
+  in `src/ingest/` with its tests, then capture the raw list and detail HTML (with a cookie jar) before building
+  `hennepin-supplier-portal` and `saint-paul-bids` on it.
