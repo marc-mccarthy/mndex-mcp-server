@@ -759,6 +759,30 @@ The search call was replayed and saved as a sample; the capture holds a permit d
 earlier search page's calls were not kept). The capture's other rows are page setup, settings and analytics.
 Ingestion uses search, permitdetail and contacts.
 
+### shakopee-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/permits/permitdetail` | `unclear` | sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/GetTenants` | `unclear` | capture, sample | not built |
+
+The capture is the search page's load (status lists, search setup, menus, analytics). Search, permitdetail and
+contacts were called with the `saint-paul-permits` bodies and this tenant's headers and saved as samples; the
+other EnerGov detail calls are the same as Saint Paul's.
+
+### shakopee-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://shakopeemn.gov/business_development/rfps_bids.php` | `unclear` | capture, sample | not built |
+| GET    | `https://shakopeemn.gov/bid_detail_T5_R<id>.php` | `unclear` | sample | not built |
+
+The capture's other rows are Revize CMS scripts. Bid documents are PDFs under
+`https://shakopeemn.gov/Documents/Business And Development/RFPs Bids/`; construction plans are on QuestCDN.
+
 ### saint-paul-permits-open-data
 
 | Method | Path | Class | Evidence | Tool |

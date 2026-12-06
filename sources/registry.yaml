@@ -1849,3 +1849,55 @@
   status: verified
   priority: 2
   notes: The spps.org bids page is behind Cloudflare but embeds this GetAll iframe, which is not. Columns Sol Name, Type (ITB/RFP), Buyer, Synopsis, Closing and Pre-Conf. date and time, Link (to a GetAll sign-up form). Expired rows can stay listed. No awards. Other GetAll agencies would use the same page with their own c= name.
+- id: shakopee-permits
+  name: City of Shakopee ePortal Permits (Tyler EnerGov Self Service public search)
+  agency: City of Shakopee, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_json
+  url: https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search
+  auth: none (tenant headers tenantid 1, tenantname ShakopeeMNProd)
+  terms_summary: no terms of use, reuse or bot clause on the ePortal or the city website; robots.txt 404 on both hosts
+  terms_url: https://shakopeemn.gov/government/departments/building-inspections
+  automation_allowed: unclear
+  better_route: a permit export or open-data feed from the City of Shakopee
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (permits listed the day after issue)
+  incremental_strategy: as saint-paul-permits; daily search sorted by IssueDate descending down to the cursor, then permitdetail and contacts per new permit; monthly pass sorted by FinalDate; skip issue dates after the fetch date
+  est_records: 135866 in the search on 2026-12-06; history depth not measured
+  join_keys: MainParcel = Scott County PIN, state_pin '27139-' || MainParcel (5 of 5 checked matched metrogis-parcels with the same address); site address; contractor company (GlobalEntityName, no license number) and GlobalEntityId; CaseNumber
+  sample_path: samples/shakopee-permits/
+  fixture_path: fixtures/shakopee-permits.json
+  status: verified
+  priority: 2
+  notes: Same Tyler EnerGov API and bodies as saint-paul-permits, different host and tenant. Every trade (building, electrical, mechanical, plumbing, fire). Detail adds job value, scope and inspector; contacts add applicant, trade contractor and owner. Contractor contacts can carry placeholder person names (ELECTRICAL CONTRACTOR). Search calls take about half a second. Do not store AssignedToEmail.
+- id: shakopee-bids
+  name: City of Shakopee RFPs and Bids (Revize CMS bid postings, city website)
+  agency: City of Shakopee
+  part: 1
+  audience: contractors, subcontractors, suppliers, service providers, architects and engineers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://shakopeemn.gov/business_development/rfps_bids.php
+  auth: none
+  terms_summary: no terms of use, reuse or bot clause on the city website; robots.txt 404
+  terms_url: https://shakopeemn.gov/business_development/rfps_bids.php
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Shakopee; construction plans are on QuestCDN (questcdn, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: as posted (2 postings listed on 2026-12-06, both closed in 2026-02)
+  incremental_strategy: daily read of the one list page; detail page per new record id (bid_detail_T5_R<id>.php); removed_at when a posting leaves the list
+  est_records: 2 listed on 2026-12-06; record ids reach 25, and removed postings (id 23) stay reachable
+  join_keys: city project number in the summary (PR-20-003), QuestCDN project number in the detail, agency (City of Shakopee)
+  sample_path: samples/shakopee-bids/
+  fixture_path: fixtures/shakopee-bids.json
+  status: verified
+  priority: 3
+  notes: Each list row has title, a short summary, posting date and time, and due date and time; the detail page holds the advertisement text with links to the bid PDF and the QuestCDN project. Non-transportation bids are also printed in the New Prague Times. Shakopee is not in connex. No awardees.

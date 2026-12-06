@@ -1,0 +1,247 @@
+{
+  "source": "shakopee-bids",
+  "updatedAt": "2026-12-06T19:12:26.319Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://cdn.userway.org/widgetapp/2026-11-24-13-11-54/locales/en-US.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn.gov/_assets_/plugins/revizeCalendar/calendar_data_handler.php",
+      "query": [
+        "protocol",
+        "relative_revize_url",
+        "webspace"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn.gov/business_development/rfps_bids.php",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://api.userway.org/api/v1/tunings/sudb1U5E4V",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/a11y-data/v0/page/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/stats/enabled-feature",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/tunings/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.google.com/maps/embed/v1/place",
+      "query": [
+        "amp;q",
+        "key"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.googleapis.com/calendar/v3/calendars/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.googleapis.com/youtube/v3/videos",
+      "query": [
+        "id"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn.gov/business_development/rfps_bids.php"
+      ],
+      "count": 1
+    }
+  ]
+}

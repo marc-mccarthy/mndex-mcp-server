@@ -1,0 +1,28 @@
+{
+  "source": "https://shakopeemn.gov/business_development/rfps_bids.php",
+  "fetched_at": "2026-01-02T12:00:00Z",
+  "postings": [
+    {
+      "record_id": 901,
+      "title": "Advertisement for Bid",
+      "summary": "Example Park Improvement Project No. PR-99-001",
+      "posted": "January 05, 2027 8:00 AM",
+      "due": "January 26, 2027 10:00 AM",
+      "detail_url": "https://shakopeemn.gov/bid_detail_T5_R901.php",
+      "detail_text": "The City of Shakopee is soliciting bids for the construction of Example Park. Plans will be available January 5, 2027 at www.questcdn.com (Quest project #99999999).",
+      "document_urls": ["https://shakopeemn.gov/Documents/Business And Development/RFPs Bids/Advertisement For Bids-Example Park.pdf"],
+      "questcdn_project": "99999999"
+    },
+    {
+      "record_id": 902,
+      "title": "Request for Proposals-City of Shakopee Sample Planning Study",
+      "summary": "Addendum #1",
+      "posted": "January 08, 2027 8:00 AM",
+      "due": "February 11, 2027 2:00 PM",
+      "detail_url": "https://shakopeemn.gov/bid_detail_T5_R902.php",
+      "detail_text": "The City of Shakopee requests proposals for a sample planning study.",
+      "document_urls": [],
+      "questcdn_project": null
+    }
+  ]
+}

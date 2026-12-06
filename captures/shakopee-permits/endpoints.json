@@ -1,0 +1,1457 @@
+{
+  "source": "shakopee-permits",
+  "updatedAt": "2026-12-06T19:12:34.819Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/calendar/eventsCountForToday",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/cloudflare/settings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/CommonSetting/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/dashboard/notifications",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/codecases/codecase/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/codecases/search/setup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/dashboard/getcaselimitforexportexcel",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/inspections/inspection/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/inspections/search/setup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessstatus",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessTypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/companyTypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/licensestatus",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/professional/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/permits/permit/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/plans/plan/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/requests/request/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/requests/requesttypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/criteria",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/globalsetting/getglobalsetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/googleanalyticssetting/gettenantgoogleanalyticssetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/GetSelectedTenantCulture/",
+      "query": [
+        "loadBody",
+        "loadFooter",
+        "loadHeader"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/GetTenants",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/Menu",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/MenuWithSubRecordsData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/map/configuration",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/map/esritoken/false",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/SelfServiceSecondaryData/GlobalSearchSecondaryData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/systemwide/systeminfo",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/systemwide/systeminfo/energovapiversion",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/tenants/tenantfavicon/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/tenantSettings/display-search-by-description-field-settings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/tenantSettings/SoftwarePackageSettings",
+      "query": [
+        "settingName",
+        "softwarePackageName",
+        "tenantId"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 10
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/tyler311setting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/walkmesetting/gettenantwalkmesetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/ShakopeeMNProd/directiveTemplate/paginationTemplate",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/ShakopeeMNProd/EnergovSearch/search",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/x/directiveTemplate/Template",
+      "query": [
+        "templateName",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/resource/SelfService.EnerGov.Resources.Common.CommonResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/resource/SelfService.Resources.SelfService/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://docs.telerik.com/kendo-ui/api/javascript/ui/dropdownlist",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://nodejs.org/api/events.html",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://nodejs.org/api/stream.html",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:ChartedTerritory:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:ColoredPencil",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Community",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:DarkGray:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:DarkGray:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Imagery:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:LightGray:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:LightGray:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Midcentury",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:ModernAntique:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Navigation",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:NavigationNight",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Newspaper",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Nova",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Oceans:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Streets",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:StreetsNight",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:StreetsRelief:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Terrain:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Terrain:Detail",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/ArcGIS:Topographic:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:DarkGray:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:DarkGray:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:LightGray:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:LightGray:Labels",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:Standard",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:StandardRelief:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:Streets",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps-api.arcgis.com/arcgis/rest/services/styles/OSM:StreetsRelief:Base",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/1768e8369a214dfab4e2167d5c5f2454/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/220936cc6ed342c9937abd8f180e7d1e/resources/styles/cim/%7BSymbolName%7D.json",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/291da5eab3a0412593b66d384379f89f/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/5e9b3685f4c24d8781073dd928ebda50/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/747cb7a5329c478cbe6981076cc879c5/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.forge.tylertech.com/v1/icons/svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.forge.tylertech.com/v1/images/branding/tyler/talking-t-logo.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.forge.tylertech.com/v1/images/branding/tyler/tyler-empowered-logo-white.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.forge.tylertech.com/v1/images/spot-hero/general-error-spot-hero.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.forge.tylertech.com/v1/images/spot/no-search-results-spot.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://challenges.cloudflare.com/turnstile/v0/api.js",
+      "query": [
+        "render"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dev.arcgis.com/sharing/rest/generateToken",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://devext.arcgis.com/sharing/rest/generateToken",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ecs.us1.twilio.com/v1/Configuration",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ibasemaps-api.arcgis.com/arcgis/rest/services/Elevation/World_Hillshade_Dark/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ibasemaps-api.arcgis.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ibasemaps-api.arcgis.com/arcgis/rest/services/Ocean/World_Ocean_Base/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://material.angularjs.org/latest/api/service/$mdToast",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://qaext.arcgis.com/sharing/rest/generateToken",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/address",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/associate/address",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/associate/parcel",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/getcssformatlocation",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/parcel",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/arcgis/search/spatialCollection",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/rest/info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/rest/services",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://shakopeemn-energovpub.tylerhost.net/services/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://utility.arcgisonline.com/arcgis/rest/services/Geometry/GeometryServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/generateToken",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.twilio.com/docs/api/video/rooms-resource",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search"
+      ],
+      "count": 1
+    }
+  ]
+}

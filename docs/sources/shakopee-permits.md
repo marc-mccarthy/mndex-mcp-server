@@ -1,0 +1,75 @@
+# Shakopee ePortal Permits (Tyler EnerGov Self Service)
+
+Created: 2026-12-06 · Last updated: 2026-12-06
+
+The City of Shakopee's ePortal for permits and licenses runs on Tyler EnerGov Self Service:
+<https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/home>, linked from the city's
+[Building Inspections](https://shakopeemn.gov/government/departments/building-inspections) page. Its public
+search returns every permit (building, electrical, mechanical, plumbing, fire and others) as JSON with no login.
+It is the same Tyler API as [saint-paul-permits](saint-paul-permits.md); only the host and tenant differ.
+Registry entry: `shakopee-permits`.
+
+## Terms
+
+- `shakopeemn-energovpub.tylerhost.net/robots.txt`: 404 (no rules). `www.shakopeemn.gov/robots.txt`: 404.
+- No terms of use, disclaimer or reuse clause on the ePortal or on the city home page (its only policy link is
+  recreation policies).
+
+Result: `automation_allowed: unclear`, `cost_model: free`. Better route: a permit export or open-data feed
+from the City of Shakopee; row in `docs/access-options.md`.
+
+## Endpoints
+
+Base: `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api`. Every call sends the headers
+`tenantid: 1`, `tenantname: ShakopeeMNProd`, `tyler-tenanturl: ShakopeeMNProd` and
+`content-type: application/json` (from `GET {base}/Home/GetTenants`).
+
+| Endpoint | Use |
+| -------- | --- |
+| `GET {base}/Home/GetTenants` | Tenant id and name for the headers |
+| `POST {base}/energov/search/search` | Search; `SearchModule: 1` with `FilterModule: 2` is permits |
+| `POST {base}/energov/permits/permitdetail` | One permit: value, scope, dates, inspector |
+| `POST {base}/energov/entity/contacts/search/search` | One permit's contacts: applicant, contractor, owner |
+
+The request bodies are the same as Saint Paul's (see [saint-paul-permits](saint-paul-permits.md)); the
+search body in `samples/shakopee-permits/search-request.json` was sent unchanged (page 1, 5 a page, sorted by
+`IssueDate` descending).
+
+## Size and freshness (2026-12-06)
+
+- 135,866 permits in the search (`PermitsFound`). History depth not measured.
+- Permits issued the previous day are listed: 4 of the 5 newest were issued 2026-12-05. The newest row had an
+  issue date of 2026-12-31 on an expired permit (a bad date); skip issue dates after the fetch date.
+- Search calls take about half a second.
+- Numbers carry a type prefix, a counter and the year: `ELEC-039790-2026`, `ELER-…`, `MECR-…`, `FIRE-…`.
+
+## Incremental fetch
+
+As `saint-paul-permits`: daily, page the search by `IssueDate` descending down to the cursor, then call detail
+and contacts for each new permit; a monthly pass sorted by `FinalDate` catches status changes. Shakopee issues
+far fewer permits than Saint Paul, so a daily run is a few dozen permits.
+
+## Fields
+
+Search rows (`EntityResults[]`), detail (`Result`) and contacts (`Result[]`) have the same fields as
+Saint Paul's: `CaseId`, `CaseNumber`, `CaseType`, `CaseWorkclass`, `CaseStatus`, `IssueDate`, `ApplyDate`,
+`ExpireDate`, `FinalDate`, `Address` (number, street, type, city, ZIP, `FullAddress`) and `MainParcel` in the
+search; `PermitType`, `WorkClassName`, `Description` (scope), `Value` (job value, `40000.0000`), `SquareFeet`,
+`FinalizeDate`, `MainParcelNumber`, `DistrictName` (`City of Shakopee`) and `AssignedTo` (city inspector) in
+the detail; `ContactTypeName` (`Applicant`, `Electrical Contractor`, `Owner` and others), `GlobalEntityName`,
+`FirstName`, `LastName` and `GlobalEntityId` in the contacts.
+
+## Join keys
+
+- Parcel: `MainParcel` is the 9-digit Scott County PIN; `state_pin = '27139-' || MainParcel`. All 5 PINs in the
+  sample matched a Shakopee parcel in `metrogis-parcels` (Scott layer) with the same house number and street.
+- Contractor: `GlobalEntityName` of the contractor contact, matched to `dli-licenses` by normalized business
+  name (possible matches only); `GlobalEntityId` groups one contractor's permits.
+- People: contact names go to `people_index` in their published role.
+
+## Quirks
+
+- Contractor contacts can carry placeholder person names (`FirstName: ELECTRICAL`, `LastName: CONTRACTOR`);
+  keep the company name and drop such placeholders from `people_index`.
+- `AssignedToEmail` (a city staff email) is in the detail; do not store it.
+- The same search covers plans, inspections, code cases and licenses (not evaluated).

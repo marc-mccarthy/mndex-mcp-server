@@ -487,3 +487,12 @@ PART 0 COMPLETE
   awards. No terms found, so automation_allowed unclear; access-options row added. Next: the cities past
   the 20 largest (Shakopee, Maplewood, Richfield, Cottage Grove, Roseville), then Part 1's
   docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `shakopee-permits` verified, priority 2, and `shakopee-bids` verified,
+  priority 3. Shakopee's ePortal is Tyler EnerGov (tenant ShakopeeMNProd); the Saint Paul search, detail and
+  contacts bodies work unchanged: 135,866 permits, every trade, listed the day after issue, with Scott PIN (5 of
+  5 matched metrogis-parcels), job value, contractor and owner. The city's Revize bid page lists 2 postings
+  (both closed 2026-02) with QuestCDN numbers; no awards. No terms and no robots.txt on either host, so
+  automation_allowed unclear; access-options rows added. DECISION: left the untracked
+  `captures/maple-grove-permits/` (an earlier session's capture of the LOGIS city list, superseded by
+  `captures/logis-epermits/`) in place; unattended rules forbid cleaning it. Next: Maplewood, Richfield,
+  Cottage Grove, Roseville, then Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
