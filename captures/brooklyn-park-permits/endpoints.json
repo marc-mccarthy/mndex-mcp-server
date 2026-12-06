@@ -1,0 +1,227 @@
+{
+  "source": "brooklyn-park-permits",
+  "updatedAt": "2026-12-06T18:05:25.917Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://cdn.walkme.com/users/3ed8216b9c894b0b830ce509f3f79bba/test/data_aa45b16fa90748d3a2cb4ea17ee47b93.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=6&serviceAddress=",
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.walkme.com/users/3ed8216b9c894b0b830ce509f3f79bba/test/settings.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=6&serviceAddress=",
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.walkme.com/users/7ab54a94cddb483389a2af01111470d1/runtime_data.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=6&serviceAddress=",
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.walkme.com/users/7ab54a94cddb483389a2af01111470d1/test/data_f02adf47295441458231a8f33608f81b.br.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=6&serviceAddress=",
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://nwesuite.brooklynpark.org/esuite.permits/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://ec.walkme.com/event/log",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=6&serviceAddress=",
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.walkme.com/player/resources/wmjQuery360.js",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.walkme.com/users/3ed8216b9c894b0b830ce509f3f79bba/test/settings.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.walkme.com/users/7ab54a94cddb483389a2af01111470d1/test/data_f02adf47295441458231a8f33608f81b.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/auto-repair",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/deepui/rt/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/everywhere-gateway/saveDom",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/inception/aeu/hb",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/inception/fa/createList",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/inception/sessions/saveSessionStart",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nwesuite.brooklynpark.org/api/rushmore/saveDom",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://nwesuite.brooklynpark.org/esuite.permits/"
+      ],
+      "count": 1
+    }
+  ]
+}

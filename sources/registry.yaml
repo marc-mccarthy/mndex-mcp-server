@@ -1147,3 +1147,29 @@
   status: verified
   priority: 2
   notes: Building permits only (PRBD), with issue date, tenant, address, scope, applicant and city valuation. No contractor, owner, parcel or status, so priority 2. The CityView portal (permits.bloomingtonmn.gov/prodportal) has the full records but a CAPTCHA in front of every search, so it is not used. PDF reports for 2017 to 2018 exist but are not linked and are skipped.
+- id: brooklyn-park-permits
+  name: City of Brooklyn Park Monthly Permit Valuation and Permit Event Reports (PDF), and eSuite public search
+  agency: City of Brooklyn Park, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/
+  auth: none
+  terms_summary: 'Terms of use: "All rights reserved. Any reuse or republishing of the text or images on this site without prior written consent of the City of Brooklyn Park, Minnesota is prohibited."; no bot or scraping clause; robots.txt disallows only event-calendar paths; eSuite robots.txt 404'
+  terms_url: https://www.brooklynpark.org/terms-of-use/
+  automation_allowed: unclear
+  better_route: written consent from the City of Brooklyn Park to republish its permit reports, or a permit data export (CSV) from Building Inspections
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (both reports posted in the first days of the next month; September 2026 missing)
+  incremental_strategy: poll the WordPress REST page modified_gmt; on change, fetch new valuation and event PDFs, inflate with DecompressionStream deflate, parse the text rows, join by permit number, upsert by Permit Number with content_hash
+  est_records: about 150 to 250 permits a month (181 in 2026-11); about 4,000 for 2025-01 to 2026-11
+  join_keys: Permit Number (also in eSuite); Service Address to metrogis-parcels Hennepin addresses (not checked); Issued To = contractor company name (no license number) or owner name
+  sample_path: samples/brooklyn-park-permits/
+  fixture_path: fixtures/brooklyn-park-permits.json
+  status: verified
+  priority: 1
+  notes: Valuation report has status, created date, Issued To (contractor), address, fees, square footage and improvement value, grouped by permit type; the event report adds issue date and scope comment. SSRS text PDFs, not scanned. eSuite public search (nwesuite.brooklynpark.org) caps type searches at 100 permits, oldest first, so it serves single-address history only.

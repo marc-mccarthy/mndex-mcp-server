@@ -283,3 +283,12 @@ PART 0 COMPLETE
   layout 2021 to 2026, read in a browser with DecompressionStream('deflate-raw'). Copyright footer, no terms,
   robots.txt allows the files, so automation_allowed unclear; cost_model free; access-options row added.
   Next: Plymouth, Brooklyn Park, Maple Grove and the other largest cities' permits, then the metro counties.
+- 2026-12-06, Part 1 discovery: `brooklyn-park-permits` verified, priority 1. The city posts two monthly PDF
+  reports (January 2025 to November 2026, September 2026 missing): a Permit Valuation Report with permit
+  number, status, created date, Issued To (usually the contractor company), address, fees, square footage and
+  improvement value (181 permits, $2.9 million in 2026-11), and a Permit Event Report with issue date and scope
+  comment. Both are SQL Server Reporting Services text PDFs (FlateDecode, WinAnsi plus one Identity-H font with
+  ToUnicode), readable in a Worker. The Tyler New World eSuite public search caps a type search at 100 permits,
+  oldest first, so it cannot list new permits. Terms ban reuse without written consent but have no bot clause,
+  so automation_allowed unclear, as for `brooklyn-park-bids`; cost_model free; access-options row added.
+  Next: Plymouth, Maple Grove and the other largest cities' permits, then the metro counties.

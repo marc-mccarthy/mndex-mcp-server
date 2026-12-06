@@ -714,3 +714,19 @@ Each month's xlsx has its own path under `/sites/default/files/<upload YYYY-MM>/
 reports page. The CityView portal pages show a CAPTCHA first and are not used. The page capture's other
 endpoints (analytics, accessibility widget, Drupal asset APIs from script finds) are in
 `captures/bloomington-permits/endpoints.json`.
+
+### brooklyn-park-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=building-permit-reports` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitValuationReport-2026-12-02T141316.406.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitEventReport-100.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/terms-of-use/` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://nwesuite.brooklynpark.org/esuite.permits/` | `unclear` | capture | not built |
+| GET    | `https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx` | `unclear` | capture | not built |
+
+Each month's PDFs have their own path under `/wp-content/uploads/<YYYY>/<MM>/`; read the links from the
+reports page. `captures/brooklyn-park-permits/endpoints.json` holds the eSuite page's other requests.
