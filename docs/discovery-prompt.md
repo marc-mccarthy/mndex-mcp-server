@@ -76,11 +76,12 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
    - Playwright CLI (`playwright-cli -s=<source_id> open <url>`, then `snapshot`, `fill`, `click`, `select`, `press`) drives a page like a person: run a search, open a result, go to the next page, change a filter. Those actions trigger the JSON endpoints a plain page load never calls. `playwright-cli -s=<source_id> requests` and `request <n>` show each one's params and response; then `pnpm capture <source_id> --playwright <source_id>` saves them all to endpoints.json. Close the session with `playwright-cli -s=<source_id> close`.
      Document each endpoint's params and pagination, and add every endpoint to docs/endpoint-catalog.md.
 3. Read the terms of use, data license and robots.txt, quote the relevant lines in the source file, and set automation_allowed and status as HARD RULE 2 says. Then check the cost: find the license and any pricing, plans or API-key page, and set cost_model, quoting the exact lines in the source file:
-   - `free`: no fee and commercial reuse allowed (public domain, an open license, or no restriction).
+   - `free`: no fee and nothing limiting use to non-commercial (public domain, an open license, or terms that say nothing about it; silent reuse terms are handled by automation_allowed, not here).
    - `free-with-limits`: free up to a quota or rate limit, with paid plans above it. Record the limit and whether MNdex's planned use (ingest schedule plus live tool calls) fits under it.
    - `non-commercial-only`: free only for non-commercial use (for example CC BY-NC). MNdex is sold, so this is out of scope.
    - `paid`: any fee, including a free sample or search page with a paid full download, or a trial that ends.
-   - `unclear`: the license or pricing doesn't say. Never guess.
+   - `unclear`: there are signs of a fee or plans, but it isn't clear whether MNdex's use falls under them. Never guess.
+   Sources already verified before this step existed: add their cost_model when you next touch the registry.
    Only `free`, and `free-with-limits` whose limit fits, are in scope. Every other value gets status: needs-human and a row in docs/access-options.md.
 4. Fetch a sample (a few records per endpoint you document). Save it to samples/<source_id>/ and write a matching SYNTHETIC fixture to fixtures/<source_id>.json (same shape, fake values).
 5. Measure: approximate record count, update frequency, date of the latest record, and whether incremental fetch is possible (modified-since param, sorted by date, daily files).
