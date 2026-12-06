@@ -1,0 +1,375 @@
+{
+  "source": "metro-council-bids",
+  "updatedAt": "2026-12-06T18:50:52.538Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://metrocouncil.org/API/GlobalNavChildMenu.ashx",
+      "query": [
+        "node"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://metrocouncil.org/API/GlobalNavUpdateCache.ashx",
+      "query": [
+        "node"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://f.clarity.ms/collect",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 204,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://metrocouncil.org/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.6399094119893589:1796578526:I1fU2VnN38BY8HiXx-GFaGpcbfjiT4L2MV6G-DKJ5rg/a65d78d3bfa528fe",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://metrocouncil.org/cdn-cgi/rum",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://metrocouncil.org/cmsapi/webanalytics/LogHit",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://r.clarity.ms/collect",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/speechSynthesis",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developers.google.com/apis-explorer/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developers.google.com/youtube/v3",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/API/GlobalNavChildMenu.ashx",
+      "query": [
+        "node"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/API/GlobalNavFullMenu.ashx",
+      "query": [
+        "node"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/API/GlobalNavUpdateCache.ashx",
+      "query": [
+        "node",
+        "path"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Housing/Services/Metro-HRA-Rental-Assistance.aspx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Transportation/Services/Metro-Mobility-Home.aspx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Wastewater-Water/Services/Wastewater-Treatment-(1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Wastewater-Water/Services/Wastewater-Treatment/COVID19-Research.aspx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Wastewater-Water/Services/Water-Quality-Management/Stream-Monitoring-Assessment/Minnesota-River-Tributary-Streams-Assessment.aspx",
+      "query": [
+        "source"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Wastewater-Water/Services/Water-Quality-Management/Stream-Monitoring-Assessment/Mississippi-River-Tributary-Streams-Assessment.aspx",
+      "query": [
+        "source"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://metrocouncil.org/Wastewater-Water/Services/Water-Quality-Management/Stream-Monitoring-Assessment/St-Croix-River-Tributary-Streams-Assessment.aspx",
+      "query": [
+        "source"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.youtube.com/api/timedtext",
+      "query": [
+        "fmt",
+        "type",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx"
+      ],
+      "count": 2
+    }
+  ]
+}

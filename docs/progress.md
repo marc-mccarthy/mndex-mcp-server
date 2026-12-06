@@ -414,3 +414,13 @@ PART 0 COMPLETE
   did not accept the moorheadproperty.org disclaimer (per-property permit history), as clicking "Yes" is
   agreeing to terms (HARD RULE 3). Next: Metropolitan Council bids, then the metro county permit and
   inspection sources, then the remaining 20-largest cities not in coverage.md.
+- 2026-12-06, Part 1 discovery: `metro-council-bids` needs-human, priority 1. Contracting Opportunities has
+  three tables (RFP/IFB, MCUB Select, small contracts under $175,000): 12 open on 2026-12-06 with division,
+  contract number, title, issue and due dates and type; each number links a PDF Advertisement for Bids with
+  bid opening, project and QuestCDN numbers, scope and county. No awards. Cloudflare 403s plain HTTP on the
+  page and PDFs; headless Chrome and Playwright pass. Terms have no reuse or bot clause; robots.txt content
+  signals ai-train=no, use=reference and names AI crawlers. DECISION: needs-human like `mankato-permits`,
+  since a Worker fetch would get the 403; sample and fixture saved; access-options row added. Council
+  Invoice Payments noted as a Part 2 lead. Next: the metro county permit and inspection sources (Hennepin,
+  Ramsey, Dakota, Anoka, Washington, Scott, Carver), then the remaining 20-largest cities not in
+  coverage.md.

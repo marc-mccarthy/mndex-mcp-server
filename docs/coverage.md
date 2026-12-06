@@ -70,6 +70,8 @@ The other largest cities are not evaluated yet.
 - State bids: `osp-solicitations` (needs-human: ShieldSquare bot block); `state-register` (weekly, State
   Contracts P/T solicitations over $50,000 and Non-State bids from local bodies such as watershed districts
   and the Metropolitan Airports Commission).
+- Metropolitan Council bids, 7 metro counties: `metro-council-bids` (needs-human: Cloudflare blocks
+  non-browser clients; transit, wastewater and service RFPs and IFBs, 12 open on 2026-12-06, no awards).
 - Trunk highway construction contracts, all counties: `mndot-lettings` (weekly; every awarded contract
   since 1997 with every bidder's total and unit prices).
 - Newspaper legal notices, including bid ads, all counties: `public-notice-mn` (needs-human: terms are

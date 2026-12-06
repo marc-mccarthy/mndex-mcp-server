@@ -1537,3 +1537,29 @@
   status: verified
   priority: 2
   notes: The New Homes report names the builder, address, Clay County parcel, legal description and valuation of every new house and apartment permit, which is the high-value slice for builders, suppliers and insurers. Remodels, trade and commercial permits appear only as monthly counts and valuations in the BPV report. Permit applications are paper or PDF; there is no online permit portal. The update post for September is /news/posts/building-housing-update-2/, so find posts by the list, not by a URL pattern.
+- id: metro-council-bids
+  name: Metropolitan Council Contracting Opportunities (RFPs, IFBs and RFQs for Metro Transit, Environmental Services and other divisions)
+  agency: Metropolitan Council
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx
+  auth: none, but Cloudflare returns 403 to plain HTTP (page and notice PDFs); headless Chrome and a Playwright browser pass
+  terms_summary: 'Terms & Conditions cover only privacy, social media, accessibility and data requests, with no reuse, bot or scraping clause; robots.txt (Cloudflare managed) has "User-agent: *" "Content-Signal: search=yes,ai-train=no,use=reference" "Allow: /", and disallows ClaudeBot, GPTBot, CCBot and other AI crawlers by name'
+  terms_url: https://metrocouncil.org/Terms-Conditions.aspx
+  automation_allowed: unclear
+  better_route: crawler allowlisting or a solicitation feed, plus a written OK to republish, from Met Council Procurement (Procurement@metc.state.mn.us); notices go out by GovDelivery email (topic MNORGMETC_538); documents and bidding are on QuestCDN (questcdn, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly (the page said last updated 11/20/2026 in search results; one item added 11/30/2026)
+  incremental_strategy: daily, read the three tables, upsert by contract number with content_hash, fetch the notice PDF for each new number, and set removed_at when a number leaves the page
+  est_records: 12 open RFP/IFB/RFQs on 2026-12-06, none in the MCUB Select and small contract tables; issue dates span 2026-09-21 to 2026-11-30
+  join_keys: contract number (YYPNNN, R suffix for a rebid), project number, QuestCDN eBidDoc number, division, county named in the notice
+  sample_path: samples/metro-council-bids/
+  fixture_path: fixtures/metro-council-bids.json
+  status: needs-human
+  priority: 1
+  notes: Regional construction and service bids (LRT stations, wastewater plants and interceptors, transit services) with issue and due dates; each number links /getdoc/<guid>/Number.aspx, a PDF Advertisement for Bids with bid opening time, project number, QuestCDN eBidDoc number, scope and county. No awards or tabulations are published. DECISION (docs/progress.md) needs-human like mankato-permits, since a Worker's plain fetch gets the Cloudflare 403. A Forecasted Contracting Opportunities PDF lists future projects with estimated values; Council Invoice Payments is a Part 2 lead. Level county because the Met Council is a regional body over the 7 metro counties.

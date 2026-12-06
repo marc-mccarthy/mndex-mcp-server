@@ -941,3 +941,19 @@ page scripts) are site furniture, not data.
 moorheadproperty.org gates per-property permit history behind a disclaimer that must be accepted; only the
 disclaimer page was fetched (`docs/sources/moorhead-permits.md`). The other URLs in
 `captures/moorhead-permits/endpoints.json` are site furniture, not data.
+
+### metro-council-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://metrocouncil.org/getdoc/754a6da1-3a63-4c60-a586-ae149e4087df/Number.aspx` | `unclear` | sample | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Forecasted-Contracts.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Council-Invoice-Payments.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/Terms-Conditions.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/robots.txt` | `unclear` | docs | not built |
+
+Cloudflare answers plain HTTP with 403 on every row but robots.txt; a browser passes. The other URLs in
+`captures/metro-council-bids/endpoints.json` (`/API/GlobalNav*.ashx` menu JSON, Cloudflare challenge and RUM,
+Kentico web analytics, Clarity, Google Analytics, page links mined from scripts) are site furniture, not data.
