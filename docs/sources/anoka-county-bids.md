@@ -66,3 +66,14 @@ few times a month; awarded rows go back to bid 2025-01. Incremental: fetch both 
 - Award amounts are free text with typos (`$2,094.195`); store the text and a parsed number when it parses.
 - Awardee names are companies, stored as published; they can join to `dli-licenses` and Part 2 businesses by
   name only.
+- An awarded row with a blank `Awarded To` (2026-16) is stored as status `awarded` with no contract_awards row:
+  the county lists it as awarded but has not printed the awardee.
+
+## Ingestion
+
+`src/ingest/anoka-county-bids.ts` reads both pages daily, 10 seconds apart. Record ids: `Bid#`, `N/A:<title>`
+for letters of interest, `SP <number>` for highway bids. A bid in both tables is taken as awarded, and keeps the
+description, due time and contact stored from its current row. Each `Awarded To` line is one contract_awards row
+(`<bid>:<n>`, the trailing `(branch)` note dropped from the name); amounts pair by line only when the counts
+match, and `award_text` keeps both cells. Due times come from the last "no later than 3:00 PM" in the prose on the
+`Opening Date`, else the date alone.

@@ -719,3 +719,24 @@ PART 1 DISCOVERY COMPLETE
   low bidder's amount; awards with results only in a PDF get no bidders.
 - DECISION: adding `agency_number` to the CivicPlus opportunity hash makes every stored `washington-county-bids` row
   count as changed once on its next read (`agency_number` stays null there).
+- 2026-12-06, Part 1 build: `anoka-county-bids` ingestion chunk. `src/ingest/anoka-county-bids.ts` runs daily and
+  reads the purchasing page (`/288`, Current and Awarded Solicitations tables by `data-th`) and the Highway
+  Department page (`/338`, `InfoAdvanced` items) 10 seconds apart (robots.txt Crawl-delay). Rows go to opportunities
+  (type from the `RFP`/`RFB`/`LOI` prefix, due time from the last "no later than" in the prose on the `Opening Date`,
+  status open or closed by that date, `awarded` or `cancelled` from the awarded table; highway bids with SP number,
+  city and advertisement PDF), contract_awards (one per `Awarded To` line, amounts paired by line when the counts
+  match, both cells in `award_text`) and people_index (`awardee`). Rows gone from both pages are marked removed;
+  an empty purchasing page is refused. 21 tests pass; 100% coverage of the new file and the scheduler; lint (the
+  known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN
+  above). Verifier: pre-test FAIL (unreachable `??` fallbacks under the 100% branch threshold: fixed with a cell
+  helper and missing-cell tests; blank awardee status documented), PASS; tests then found multi-line awardee cells
+  merged (`htmlToText` breaks only at a closing `</div>`; fixed in the source's line splitter); post-test PASS.
+  Next: another priority-1 source (`hennepin-supplier-portal`, `bloomington-bids`, `saint-paul-bids`,
+  `state-register`, `mndot-lettings`, `brooklyn-park-permits`, `logis-epermits`, `blaine-permits`,
+  `st-cloud-permits`).
+- DECISION: `anoka-county-bids` keys letters of interest (`Bid#` `N/A`) by `N/A:<title>`, highway bids by
+  `SP <number>`, and awards by `<Bid#>:<line>`, since a bid can list several awardees (2026-15: two branches).
+- DECISION: an `anoka-county-bids` award stays when its row leaves the awarded table (the county prunes old rows);
+  it is marked removed only when its row lists fewer awardees or "No Award", as for `maple-grove-bids`.
+- DECISION: an `anoka-county-bids` awarded row with a blank `Awarded To` is stored as `awarded` with no award row,
+  because the county lists it under Awarded Solicitations.

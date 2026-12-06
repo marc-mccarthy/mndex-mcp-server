@@ -31,6 +31,7 @@ describe('runIngest', () => {
       'rochester-permits',
       'washington-county-bids',
       'maple-grove-bids',
+      'anoka-county-bids',
     ]);
   });
 

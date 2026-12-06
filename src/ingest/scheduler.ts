@@ -1,4 +1,5 @@
 import type { Env } from '../env.js';
+import { anokaCountyBids } from './anoka-county-bids.js';
 import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
@@ -36,6 +37,7 @@ export const SOURCES: IngestSource[] = [
   rochesterPermits,
   washingtonCountyBids,
   mapleGroveBids,
+  anokaCountyBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
