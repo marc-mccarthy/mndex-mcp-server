@@ -173,3 +173,23 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | GET    | `https://www.ramseycountymn.gov/api/search/events` | `unclear` | capture | not built |
 | GET    | `https://www.ramseycountymn.gov/api/search/events/date` | `unclear` | capture | not built |
 | GET    | `https://search-api.swiftype.com/api/v1/public/engines/search.json` | `unclear` | capture | not built |
+
+### dakota-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://dakotacountymn.gov/businesses/bid-proposals-information` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information.model.json` | `unclear` | sample | not built |
+| GET    | `https://dakotacountymn.gov/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/fiber-locating-services.model.json` | `unclear` | sample | not built |
+| GET    | `https://dakotacountymn.gov/sitemap.xml` | `unclear` | docs | not built |
+| GET    | `https://dakotacountymn.gov/content/dam/site/main/documents/purchasing/rfp-documents/RFPFiberLocatingServices.pdf` | `unclear` | docs | not built |
+| GET    | `https://dakotacountymn.gov/libs/granite/csrf/token.json` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/dakotacountymn.gov/domain.json` | `unclear` | capture | not built |
+| POST   | `https://adobedc.demdex.net/ee/v1/interact` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/sharepoint` | `unclear` | capture | not built |
+
+Dakota's construction and transportation bids are on QuestCDN (groups `7956508` and `6261`), catalogued under
+`questcdn`.

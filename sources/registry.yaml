@@ -224,3 +224,29 @@
   status: verified
   priority: 3
   notes: Next.js /_next/data/<buildId>/ JSON over Drupal; buildId changes per deploy, read it from the HTML. Due dates are prose. Mostly social services and grants; most county bids are on DemandStar.
+
+- id: dakota-county-bids
+  name: Dakota County bids, proposals and solicitations (county website)
+  agency: Dakota County
+  part: 1
+  audience: contractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: page_json
+  url: https://dakotacountymn.gov/businesses/bid-proposals-information
+  auth: none
+  terms_summary: site terms of use require only lawful use; disclaimer of accuracy; footer "© Dakota County, Minnesota" with no reuse grant; robots.txt allows these pages and .model.json exports
+  terms_url: https://dakotacountymn.gov/privacy-policy
+  automation_allowed: unclear
+  better_route: ask Dakota County for written OK to republish and a feed covering its QuestCDN bids
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: listing .model.json daily; detail .model.json when an item's lastModified changes; removed_at when an item leaves the list
+  est_records: 11 open (no archive of closed requests)
+  join_keys: AEM content path, agency (Dakota County)
+  sample_path: samples/dakota-county-bids/
+  fixture_path: fixtures/dakota-county-bids.json
+  status: verified
+  priority: 2
+  notes: Adobe Experience Manager; JSON at /content/mndakotacountywebsite/us/en/main/<path>.model.json. Due dates are prose without a year. Construction and transportation bids are on QuestCDN (never fetched). No awardees.

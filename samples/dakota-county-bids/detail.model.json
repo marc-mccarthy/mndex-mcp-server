@@ -1,0 +1,15 @@
+{
+  "title": "RFP - Fiber Locating Services",
+  "description": "Dako​ta County is seeking proposals from qualified contractors to provide fiber optic locating services.",
+  "lastModifiedDate": 1795101109855,
+  "templateName": "contained-width-main",
+  "language": "en",
+  ":type": "mndakotacountywebsite/components/page",
+  "richtext": [
+    {
+      "id": "richtext-23aafc82cb",
+      ":type": "mndakotacountywebsite/components/richtext",
+      "text": "<p>Dako​ta County is seeking proposals from qualified contractors to provide fiber optic locating services.</p>\r\n<p><b>Proposals due: </b>Dec. 15</p>\r\n<p><b>Send proposals to:</b><br>\r\nHamza Akram, Information Technology<br>\r\nEmail: <a title=\"Email Hamza Akram.\" aria-label=\"Email Hamza Akram.\" href=\"mailto:hamza.akram@co.dakota.mn.us\">hamza.akram@co.dakota.mn.us</a></p>\r\n<p><a title=\"RFP - Fiber Locating Services document\" aria-label=\"RFP - Fiber Locating Services document\" href=\"/content/dam/site/main/documents/purchasing/rfp-documents/RFPFiberLocatingServices.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">RFP - Fiber Locating Services</a><br>\r\n<a href=\"/content/dam/site/main/documents/purchasing/rfp-documents/RFPFiberLocatingServicesAttachmentARequirements.xlsx\" target=\"_blank\" title=\"Attachment A - Requirements document\" aria-label=\"Attachment A - Requirements document\">Attachment A - Requirements</a><br>\r\n<a href=\"/content/dam/site/main/documents/purchasing/rfp-documents/RFPFiberLocatingServicesAttachmentBPricingWorksheet.xlsx\" target=\"_blank\" title=\"Attachment B - Pricing Worksheet document.\" aria-label=\"Attachment B - Pricing Worksheet document.\">Attachment B - Pricing Worksheet</a></p>\r\n"
+    }
+  ]
+}

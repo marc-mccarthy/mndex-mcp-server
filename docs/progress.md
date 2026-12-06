@@ -49,3 +49,9 @@ PART 0 COMPLETE
   over Drupal, plain HTTP works: 2 open and 6 closed solicitations (mostly social services), due dates in prose,
   no awardees. No reuse terms, so automation_allowed unclear; access-options row added. Next: Dakota County
   bids, then Anoka, Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `dakota-county-bids` verified, priority 2. Adobe Experience Manager pages with
+  `.model.json` exports under `/content/mndakotacountywebsite/us/en/main/`, plain HTTP: 11 open requests
+  (services, parks restoration, IT, facilities hardware), due dates in prose without a year, no archive or
+  awardees. Construction and transportation bids are on QuestCDN (never fetched). Terms require only lawful use
+  with a copyright footer and no reuse grant, so automation_allowed unclear; access-options row added. Next:
+  Anoka County bids, then Washington, Scott, Carver.

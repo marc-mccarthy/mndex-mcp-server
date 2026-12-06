@@ -1,0 +1,45 @@
+{
+  "listing": {
+    "title": "Bids, Proposals and Solicitations",
+    "lastModifiedDate": 1796000000000,
+    "linklist": {
+      "id": "linklist-0000000001",
+      ":type": "mndakotacountywebsite/components/linklist",
+      "items": [
+        {
+          "id": "linklist-0000000001-item-0000000001",
+          "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/example-snow-plowing",
+          "link": { "valid": true, "url": "/businesses/bid-proposals-information/example-snow-plowing" },
+          "title": "Example Snow Plowing Services",
+          "description": "Dakota County is seeking proposals from qualified contractors to plow an example county lot.",
+          "lastModified": 1795000000000,
+          ":type": "mndakotacountywebsite/components/page"
+        },
+        {
+          "id": "linklist-0000000001-item-0000000002",
+          "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/example-tree-care",
+          "link": { "valid": true, "url": "/businesses/bid-proposals-information/example-tree-care" },
+          "title": "Example Tree Care",
+          "description": "Dakota County is seeking quotes for tree care at an example park.",
+          "lastModified": 1795100000000,
+          ":type": "mndakotacountywebsite/components/page"
+        }
+      ]
+    }
+  },
+  "detail": {
+    "title": "RFP - Example Snow Plowing Services",
+    "description": "Dakota County is seeking proposals from qualified contractors to plow an example county lot.",
+    "lastModifiedDate": 1795000000000,
+    "templateName": "contained-width-main",
+    "language": "en",
+    ":type": "mndakotacountywebsite/components/page",
+    "richtext": [
+      {
+        "id": "richtext-0000000001",
+        ":type": "mndakotacountywebsite/components/richtext",
+        "text": "<p>Dakota County is seeking proposals from qualified contractors to plow an example county lot.</p>\r\n<p><b>Proposals due: </b>Dec. 20</p>\r\n<p><b>Send proposals to:</b><br>\r\nPat Example, Facilities Management<br>\r\nEmail: <a href=\"mailto:pat.example@example.gov\">pat.example@example.gov</a></p>\r\n<p><a href=\"/content/dam/site/main/documents/purchasing/rfp-documents/RFPExampleSnowPlowing.pdf\" target=\"_blank\">RFP - Example Snow Plowing Services</a></p>\r\n"
+      }
+    ]
+  }
+}
