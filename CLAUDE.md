@@ -22,7 +22,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
-  interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `csv.ts` streams CSV;
+  interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
+  cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `normalize.ts` holds
   `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)

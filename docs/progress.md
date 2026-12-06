@@ -758,3 +758,14 @@ PART 1 DISCOVERY COMPLETE
   samples are extracted JSON, not raw HTML, so the grid markup was not seen. Next: a shared cookie-jar fetch helper
   in `src/ingest/` with its tests, then capture the raw list and detail HTML (with a cookie jar) before building
   `hennepin-supplier-portal` and `saint-paul-bids` on it.
+- 2026-12-06, Part 1 build: cookie-jar fetch helper chunk. `src/ingest/cookie-jar.ts` `withCookieJar(sourceFetch)`
+  follows redirects by hand (each hop through the paced `SourceFetch`, at most 10), stores `Set-Cookie` by domain
+  (host-only or `Domain`, mismatched domains refused, an empty value deletes), sends matching cookies on later
+  requests, and turns a POST into a GET on 303 and 301/302. A live check (2026-12-06) confirmed the Hennepin open
+  events page answers a cookie-less GET with one 302 that sets `nothing-PORTAL-PSJSESSIONID` (domain
+  `.hennepin.us`), and the next GET with that cookie returns the grid (`SCP_PUB_AUC_VW_AUC_ID$0` `PFP0000558`,
+  `ICStateNum`, `ICSID`), as `docs/sources/hennepin-supplier-portal.md` describes. 5 tests pass; 100% coverage of
+  the new file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome format only: fixed), post-test PASS. Next: save the
+  raw Hennepin list and detail HTML to `samples/hennepin-supplier-portal/`, then build `hennepin-supplier-portal`
+  on the jar, then `saint-paul-bids`.
