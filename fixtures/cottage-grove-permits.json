@@ -1,0 +1,122 @@
+{
+  "search": {
+    "Result": {
+      "EntityResults": [
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000201",
+          "CaseNumber": "2022-000201",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000002a1",
+          "CaseType": "Building Residential - New Construction - Residential",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000002b1",
+          "CaseWorkclass": "New Construction - Residential",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000002c1",
+          "CaseStatus": "Complete",
+          "ProjectName": "",
+          "IssueDate": "2023-04-03T14:29:35",
+          "ApplyDate": "2022-12-14T09:12:00",
+          "ExpireDate": null,
+          "CompleteDate": null,
+          "FinalDate": "2023-10-20T00:00:00",
+          "Address": {
+            "StreetTypeName": "Avenue",
+            "PreDirection": "",
+            "PostDirection": "South",
+            "AddressLine1": "100",
+            "AddressLine2": "Example",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "Cottage Grove",
+            "StateName": "MN",
+            "PostalCode": "55016",
+            "IsMain": true,
+            "FullAddress": "100 Example Avenue South Cottage Grove MN 55016"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "100 Example Avenue South Cottage Grove MN 55016",
+          "MainParcel": "0000000000001",
+          "Description": ""
+        },
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000202",
+          "CaseNumber": "CG-2019-00202",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000002a2",
+          "CaseType": "Legacy - Permit",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000002b2",
+          "CaseWorkclass": "Legacy",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000002c2",
+          "CaseStatus": "Fees Paid",
+          "ProjectName": "",
+          "IssueDate": "2019-08-02T00:00:00",
+          "ApplyDate": "2019-07-25T00:00:00",
+          "ExpireDate": null,
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "",
+            "AddressLine2": "",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "",
+            "StateName": "",
+            "PostalCode": "",
+            "IsMain": true,
+            "FullAddress": "200 SAMPLE AVE S"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "200 SAMPLE AVE S",
+          "MainParcel": null,
+          "Description": ""
+        }
+      ],
+      "TotalPages": 1,
+      "PermitsFound": 2,
+      "TotalFound": 2
+    },
+    "Success": true
+  },
+  "permitdetail": {
+    "Result": {
+      "PermitId": "00000000-0000-4000-8000-000000000201",
+      "PermitNumber": "2022-000201",
+      "PermitType": "Building Residential - New Construction - Residential",
+      "PermitStatus": "Complete",
+      "IssueDate": "2023-04-03T19:29:35Z",
+      "ExpireDate": null,
+      "FinalizeDate": "2023-10-20T05:00:00Z",
+      "ApplyDate": "2022-12-14T15:12:00Z",
+      "WorkClassName": "New Construction - Residential",
+      "Description": "Example Reserve L1 B1",
+      "MainAddress": "100 Example Avenue South \r\nCottage Grove, MN 55016",
+      "MainParcelNumber": "0000000000001",
+      "AssignedTo": "Inspector, Example",
+      "DistrictName": "Cottage Grove",
+      "SquareFeet": 0,
+      "Value": 250000,
+      "ShowSquareFeet": false,
+      "ShowValue": true,
+      "Issued": true
+    },
+    "Success": true
+  },
+  "contacts": {
+    "Result": [
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000201",
+        "ContactTypeName": "Contractor",
+        "GlobalEntityName": "EXAMPLE HOMEBUILDERS INC",
+        "FirstName": "Jane",
+        "LastName": "Sample",
+        "IsBilling": true,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000002d1",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000002e1"
+      }
+    ],
+    "Success": true
+  }
+}

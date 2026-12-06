@@ -2005,3 +2005,55 @@
   status: skipped
   priority: 3
   notes: The sitemap's "Projects for Bid" link (/773) redirected to a city-branded QuestCDN page, fetched once by curl before the redirect was known; nothing saved. The city's own bid list is empty. Covered by questcdn.
+- id: cottage-grove-permits
+  name: City of Cottage Grove Permits (Tyler EnerGov Self Service public search, history only)
+  agency: City of Cottage Grove, Building Division
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_json
+  url: https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search
+  auth: none
+  terms_summary: 'city copyright notice "All content © 2006-2026 Cottage Grove, MN and its representatives. All rights reserved."; no reuse or bot clause; EnerGov host robots.txt "User-agent: * / Disallow: /"; city robots.txt Crawl-delay 10'
+  terms_url: https://www.cottagegrovemn.gov/copyright
+  automation_allowed: unclear
+  better_route: a recurring permit export from the Building Division (building@cottagegrovemn.gov); the Permit History page says "To request permit history, please email building@cottagegrovemn.gov"
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: none observed since 2023 (1 permit applied for since 2024-01-01 is public)
+  incremental_strategy: one full load of the history (search sorted by IssueDate, 100 a page, then detail and contacts per permit), then a monthly search by ApplyDateFrom to notice if the city publishes new permits again
+  est_records: 71,976 permits (2026-12-06), including legacy CG- and DEN- records from 2017 to 2019 and EnerGov permits to 2023-09; 55 applied for since 2023-01-01
+  join_keys: MainParcel = 13-digit Washington County PIN, state_pin '27163-' || PIN (1 of 1 checked matched metrogis-parcels at the same address; legacy records have no parcel); full address; contractor GlobalEntityName and GlobalEntityId; CaseNumber
+  sample_path: samples/cottage-grove-permits/
+  fixture_path: fixtures/cottage-grove-permits.json
+  status: verified
+  priority: 3
+  notes: Same Tyler EnerGov API as shakopee-permits and saint-paul-permits (tenant CottageGroveMNProd). The city still takes every permit online in EnerGov ("All permits are being accepted online"), but newer permits are not in the public search, so this is property history only, not new-permit alerts. Newest issue dates are 2025 stragglers on 2019 and 2020 applications. IssueDateFrom and ApplyDateFrom filters work with SearchModule 2. Electrical permits are DLI's.
+- id: cottage-grove-bids
+  name: City of Cottage Grove Bid Postings (CivicPlus Bids module, city website)
+  agency: City of Cottage Grove
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.cottagegrovemn.gov/bids.aspx
+  auth: none
+  terms_summary: 'city copyright notice "All content © 2006-2026 Cottage Grove, MN and its representatives. All rights reserved."; no reuse or bot clause; robots.txt disallows /bids.aspx for its AI-crawler group and sets Crawl-delay 10'
+  terms_url: https://www.cottagegrovemn.gov/copyright
+  automation_allowed: unclear
+  better_route: QuestCDN (questcdn, needs-human), where the city's street and utility projects take electronic bids
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 open on 2026-12-06; 2 closed RFPs (art RFP closed 2023-03-15, audit services RFP closed 2023-10-13)
+  join_keys: none
+  sample_path: samples/cottage-grove-bids/
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: The CivicPlus module is barely used (2 postings, both 2023). Construction bids (pavement management, sewer lining, parks) go through QuestCDN, per third-party bid listings. Bids.aspx?bidID=<n> serves the detail pages, as in other CivicPlus cities. Revisit if postings appear.

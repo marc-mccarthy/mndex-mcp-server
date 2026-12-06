@@ -1,0 +1,532 @@
+{
+  "source": "cottage-grove-permits",
+  "updatedAt": "2026-12-06T19:26:03.689Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/CommonSetting/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/dashboard/notifications",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/codecases/codecase/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/codecases/search/setup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/dashboard/getcaselimitforexportexcel",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/inspections/inspection/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/inspections/search/setup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/businessstatus",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/businessTypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/companyTypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/licensestatus",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/professional/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/permits/permit/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/plans/plan/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/requests/request/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/requests/requesttypes",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/criteria",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/globalsetting/getglobalsetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/googleanalyticssetting/gettenantgoogleanalyticssetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/GetSelectedTenantCulture/",
+      "query": [
+        "loadBody",
+        "loadFooter",
+        "loadHeader"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/GetTenants",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/Menu",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/MenuWithSubRecordsData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/map/configuration",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/SelfServiceSecondaryData/GlobalSearchSecondaryData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/systemwide/systeminfo",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/systemwide/systeminfo/energovapiversion",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/tenants/tenantfavicon/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/tenantSettings/display-search-by-description-field-settings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/tenantSettings/SoftwarePackageSettings",
+      "query": [
+        "settingName",
+        "softwarePackageName",
+        "tenantId"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 9
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/tyler311setting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/walkmesetting/gettenantwalkmesetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/CottageGroveMNProd/directiveTemplate/paginationTemplate",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/CottageGroveMNProd/EnergovSearch/search",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/x/directiveTemplate/Template",
+      "query": [
+        "templateName",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 5
+    },
+    {
+      "method": "POST",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/resource/SelfService.EnerGov.Resources.Common.CommonResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/resource/SelfService.Resources.SelfService/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "authuser",
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search?m=2&ps=10&pn=1&em=true"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

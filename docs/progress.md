@@ -518,3 +518,12 @@ PART 0 COMPLETE
   QuestCDN page: curl followed it once before the redirect was known, nothing saved, no further fetches
   (HARD RULE 2). The CivicPlus bid list is empty. Next: Cottage Grove, Roseville, then Part 1's
   docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `cottage-grove-permits` verified, priority 3 (history only), and
+  `cottage-grove-bids` skipped. The city takes every permit in Tyler EnerGov (tenant CottageGroveMNProd, same API
+  as Shakopee), but the public search stops in 2023: 71,976 permits, 55 applied for since 2023-01-01 and 1 since
+  2024-01-01, while the city's Permit History page says to email the Building Division for history. Permits carry
+  the 13-digit Washington PIN (1 of 1 matched metrogis-parcels), value and contractor. EnerGov host robots.txt
+  disallows all; no terms clause, so automation_allowed unclear; access-options row asks for a recurring export.
+  DECISION: verified as a one-time history load for property_profile, not new-permit alerts. The CivicPlus bid
+  list has 2 RFPs, both closed in 2023; construction bids go through QuestCDN. Next: Roseville, then Part 1's
+  docs/schema/normalized.md and docs/tool-ideas.md.

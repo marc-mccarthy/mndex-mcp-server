@@ -815,6 +815,32 @@ was sent to the www4 host, which timed out on 2026-12-06.
 
 Skipped: `/773` redirects to a QuestCDN page (terms forbid bots); the CivicPlus bid list is empty.
 
+### cottage-grove-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/permits/permitdetail` | `unclear` | sample | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/GetTenants` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/787/Permit-History` | `unclear` | sample | not built |
+
+The public search holds history only: 71,976 permits, but 55 applied for since 2023-01-01 and 1 since
+2024-01-01. The Permit History page says to email the Building Division for permit history. The capture's
+other rows are page setup, status lists, settings and analytics.
+
+### cottage-grove-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on` | `unclear` | sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx?bidID=<id>` | `unclear` | docs | not built |
+
+Skipped: no open postings on 2026-12-06; the closed view lists 2 RFPs that closed in 2023. Construction bids
+go through QuestCDN. The capture's other rows are CivicPlus scripts.
+
 ### shakopee-bids
 
 | Method | Path | Class | Evidence | Tool |
