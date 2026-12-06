@@ -2057,3 +2057,55 @@
   status: skipped
   priority: 3
   notes: The CivicPlus module is barely used (2 postings, both 2023). Construction bids (pavement management, sewer lining, parks) go through QuestCDN, per third-party bid listings. Bids.aspx?bidID=<n> serves the detail pages, as in other CivicPlus cities. Revisit if postings appear.
+- id: roseville-permits
+  name: City of Roseville Permits (Accela Citizen Access public search and record detail)
+  agency: City of Roseville, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_html
+  url: https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building
+  auth: none
+  terms_summary: 'city copyright notice "All content © 2006-2026 Roseville and its representatives. All rights reserved."; no reuse or bot clause; Accela has no terms and no robots.txt; city robots.txt Crawl-delay 10'
+  terms_url: https://www.cityofroseville.com/site/copyright
+  automation_allowed: unclear
+  better_route: a permit export or written OK to republish from the City of Roseville Building Inspections
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (records listed the day they are opened)
+  incremental_strategy: daily WebForms date-range search of the last 14 days (10-row grid pages, or the CSV export once a postback client gets it), then the CapDetail page for each new record or changed status
+  est_records: about 6,300 building, electrical, mechanical and plumbing records a year (2026 numbers reach B26-3159, E26-1231, M26-0816, P26-0575 on 2026-12-06); history depth not measured
+  join_keys: Parcel Number = 12-digit Ramsey PIN, state_pin '27123-' || PIN (1 of 1 checked matched metrogis-parcels at the same address; electrical permits may have no parcel); full address; licensed professional DLI license number (BC, EA prefixes) for an exact join to dli-licenses; applicant, owner and contractor names; Permit Number
+  sample_path: samples/roseville-permits/
+  fixture_path: fixtures/roseville-permits.json
+  status: verified
+  priority: 2
+  notes: The city's ePermits link redirects here. The grid has number, type, status, date, address, description and expiration; the detail page adds applicant, licensed professional with DLI license number, owner, valuation and parcel with block, lot and subdivision. The city inspects electrical work itself, so electrical permits are here too. Status Closed marks permits from the previous city system. Same Accela WebForms search as maplewood-permits; the CSV export was not captured.
+- id: roseville-bids
+  name: City of Roseville Bids, RFPs and RFQs (city website pages)
+  agency: City of Roseville
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.cityofroseville.com/890/Bids-RFPs-RFQs
+  auth: none
+  terms_summary: 'city copyright notice "All content © 2006-2026 Roseville and its representatives. All rights reserved."; no reuse or bot clause; robots.txt Crawl-delay 10 and, for AI crawlers, Disallow /bids.aspx (the CivicPlus Bids module, which returns 404)'
+  terms_url: https://www.cityofroseville.com/site/copyright
+  automation_allowed: unclear
+  better_route: connex (verified), where the city posts its Engineering bids, plan holders, results and abstracts on ConneX MN / OneOffice
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: a few requests a year
+  incremental_strategy: n/a
+  est_records: 4 pages on 2026-12-06 (REDA attorney RFQ, community tree planting RFQ, Concordia Park fencing, MOC and LPDS RFQ due 2026-09-15); 64 Roseville awards in connex
+  join_keys: none
+  sample_path: samples/roseville-bids/
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: Bids, RFPs & RFQs (/890) is a CivicPlus content page whose child pages are the requests, free text with no list structure or status; current and past requests are mixed. The Construction Bidding page (/2950) says "Bid information for Engineering projects is posted on" ConneX MN, with preliminary results and the bid abstract on OneOffice, so construction bids are covered by connex. Revisit if the city starts using a structured list.

@@ -1,0 +1,58 @@
+{
+  "source": "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building",
+  "fetched_at": "2026-01-02T12:00:00Z",
+  "search_rows": [
+    {
+      "date": "12/04/2026",
+      "record_number": "B26-9001",
+      "record_type": "Residential Siding",
+      "address": "100 Example St W",
+      "status": "Submitted",
+      "description": "repair/replace siding",
+      "expiration_date": "12/04/2026",
+      "detail_url": "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=00001&agencyCode=ROSEVILLE_MN"
+    },
+    {
+      "date": "12/05/2026",
+      "record_number": "E26-9002",
+      "record_type": "Residential Electrical",
+      "address": "200 Sample St N",
+      "status": "Issued",
+      "description": "Install basement lighting and a 50A sub panel",
+      "expiration_date": "06/03/2027",
+      "detail_url": "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=00002&agencyCode=ROSEVILLE_MN"
+    }
+  ],
+  "details": [
+    {
+      "record_number": "B26-9001",
+      "record_status": "Submitted",
+      "applicant": { "name": "Jane Sample", "business": "Example Roofing and Contracting LLC" },
+      "licensed_professional": {
+        "name": "EXAMPLE ROOFING AND CONTRACTING LLC",
+        "address": "1 Example Way N, Example City, MN, 55000",
+        "license_type": "Contractor",
+        "license_number": "BC000001"
+      },
+      "project_description": "repair/replace siding",
+      "owner": { "name": "SAMPLE HOLDINGS INC", "city_state_zip": "ROSEVILLE MN 55113" },
+      "job_value": "$31,000.00",
+      "parcel": { "number": "000000000001", "block": "7", "lot": "8", "subdivision": "EXAMPLE PLAZA" }
+    },
+    {
+      "record_number": "E26-9002",
+      "record_status": "Issued",
+      "applicant": { "name": "", "business": "Sample Electric, LLC" },
+      "licensed_professional": {
+        "name": "SAMPLE ELECTRIC LLC",
+        "address": "PO Box 1, Example Town, MN, 56000",
+        "license_type": "Electrical",
+        "license_number": "EA000002"
+      },
+      "project_description": "Install basement lighting and a 50A sub panel",
+      "owner": { "name": "JOHN EXAMPLE", "city_state_zip": "ROSEVILLE MN 55113" },
+      "job_value": null,
+      "parcel": null
+    }
+  ]
+}

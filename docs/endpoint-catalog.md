@@ -841,6 +841,29 @@ other rows are page setup, status lists, settings and analytics.
 Skipped: no open postings on 2026-12-06; the closed view lists 2 RFPs that closed in 2023. Construction bids
 go through QuestCDN. The capture's other rows are CivicPlus scripts.
 
+### roseville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Default.aspx` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture | not built |
+| POST   | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=<>&capID2=<>&capID3=<>&agencyCode=ROSEVILLE_MN` | `unclear` | sample | not built |
+
+The POST row covers the search, paging and the CSV export postbacks. The Enforcement, Fire, Planning and
+Licenses modules were not evaluated.
+
+### roseville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.cityofroseville.com/890/Bids-RFPs-RFQs` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cityofroseville.com/<page id>/<title>` | `unclear` | sample | not built |
+| GET    | `https://www.cityofroseville.com/2950/Construction-Bidding` | `unclear` | sample | not built |
+
+Skipped: four free-text request pages, no list or status. Engineering bids are on ConneX MN (`connex`). The
+CivicPlus Bids module (`/bids.aspx`) returns 404. The capture's other rows are CivicPlus scripts.
+
 ### shakopee-bids
 
 | Method | Path | Class | Evidence | Tool |

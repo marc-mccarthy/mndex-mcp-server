@@ -527,3 +527,12 @@ PART 0 COMPLETE
   DECISION: verified as a one-time history load for property_profile, not new-permit alerts. The CivicPlus bid
   list has 2 RFPs, both closed in 2023; construction bids go through QuestCDN. Next: Roseville, then Part 1's
   docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `roseville-permits` verified, priority 2, and `roseville-bids` skipped. The
+  city's /ePermits link redirects to Accela Citizen Access (ROSEVILLE_MN); its Building Records search needs no
+  login and listed records opened that day. Detail pages (plain HTTP) carry applicant, licensed professional
+  with a DLI license number (`BC781275`, `EA757365`: exact join to dli-licenses), owner, valuation and the
+  12-digit Ramsey PIN (1 of 1 matched metrogis-parcels by address; the permit owner differed from the county's).
+  About 6,300 records a year, electrical included. The CSV export gave no file in Playwright, as with
+  Maplewood. No terms clause, so automation_allowed unclear; access-options row added. Bids: four free-text
+  RFQ pages; Engineering bids go to ConneX MN, already in `connex` (64 Roseville awards). Next: the 20 largest
+  cities are all evaluated; Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
