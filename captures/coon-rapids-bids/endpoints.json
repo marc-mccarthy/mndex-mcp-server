@@ -1,0 +1,404 @@
+{
+  "source": "coon-rapids-bids",
+  "updatedAt": "2026-12-06T17:29:07.143Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/coonrapidsmn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.coonrapidsmn.gov/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.coonrapidsmn.gov/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.coonrapidsmn.gov/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.coonrapidsmn.gov/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.audioeye.com/v2/report",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 200,
+      "contentType": "",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ir",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://analytics.audioeye.com/v1/send",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://analytics.audioeye.com/v2/auditlog",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://analytics.audioeye.com/v2/report",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://breeze.aimon.applicationinsights.io/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc-int.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "callback",
+        "key",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://wsv3cdn.audioeye.com/v2",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/integrated-report",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/integrated-report-action",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/api/v1/SplashModal/Get",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.coonrapidsmn.gov/Services/ValidateEmail.ashx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+      ],
+      "count": 1
+    }
+  ]
+}

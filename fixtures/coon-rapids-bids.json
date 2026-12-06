@@ -1,0 +1,13 @@
+{
+  "bid_opportunities_portal": {
+    "questcdn_url": "https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=&group=7163&provider=7163"
+  },
+  "requests_for_proposals": [
+    {
+      "title": "Example Program Solicitation for Proposals 2099",
+      "posted": "2099-07-15",
+      "summary": "The city will accept proposals for example program administration services. Deadline August 14, 2099.",
+      "document_url": "/DocumentCenter/View/99001"
+    }
+  ]
+}

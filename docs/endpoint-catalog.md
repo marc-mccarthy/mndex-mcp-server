@@ -515,3 +515,17 @@ bids are on QuestCDN (provider 7093), linked from the page and never fetched.
 No bid listing exists: the page is one paragraph linking the city's QuestCDN plan room (provider 5167361, group
 1081, catalogued under `questcdn`; never fetched). The site returns 403 (Akamai) to plain HTTP and was read in
 a Playwright browser. The capture's rows are Google Translate and analytics beacons.
+
+### coon-rapids-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations` | `unclear` | sample, capture | not built |
+| GET    | `https://www.coonrapidsmn.gov/DocumentCenter/View/<id>` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/rss.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/CivicAlerts.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/copyright` | `unclear` | docs | not built |
+
+The RFP list is a server-rendered News Flash widget, empty on 2026-12-06. `/CivicAlerts.aspx` redirects to
+`/m/newsflash`. The capture's other rows are the same CivicPlus scripts and script finds as
+`maple-grove-bids`. Construction bids are on QuestCDN (group 7163), linked from the page and never fetched.

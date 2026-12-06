@@ -198,3 +198,11 @@ PART 0 COMPLETE
   QuestCDN plan room (provider 5167361, group 1081, added to the plan-room list; never fetched); web searches
   found no city RFP listing, and `connex` has no Eden Prairie awards. Next: Coon Rapids, Apple Valley, Edina,
   Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `coon-rapids-bids` verified, priority 3. CivicPlus content page over plain HTTP
+  whose server-rendered News Flash widget lists Requests for Proposals/Quotations: empty on 2026-12-06, a few a
+  year (Aging In Place RFP, July 2026, as a Document Center PDF). Construction bids go to QuestCDN (group 7163,
+  added to the plan-room list; never fetched). Copyright footer only, robots.txt allows the page, so
+  automation_allowed unclear; cost_model free; access-options row added.
+  DECISION: verified with 0 open items, as for `lakeville-bids`; the fixture follows the CivicPlus News Flash
+  item shape, which was not seen live here. Next: Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato;
+  then building permits.

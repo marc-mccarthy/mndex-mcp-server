@@ -42,6 +42,7 @@ page and the terms PDF to read the terms; no posting page was fetched or capture
 | City of Burnsville             | `https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=7093&group=7093`                  |
 | City of Eagan                  | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=7193&group=7193` |
 | City of St. Cloud              | `http://qap.questcdn.com/qap/projects/prj_browse/ipp_prj_browse.html?group=7707&provider=7707`   |
+| City of Coon Rapids            | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=&group=7163&provider=7163` |
 | City of Eden Prairie           | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=5167361&group=1081` |
 
 Discovery adds an owner here when a county, city or district bid page points to QuestCDN.
