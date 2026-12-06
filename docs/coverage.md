@@ -18,7 +18,7 @@ Metro parcels come from `metrogis-parcels` (quarterly, fresher); the other opt-i
 | Carver (metro)     | `metrogis-parcels` |      |         |             |
 | Dakota (metro)     | `metrogis-parcels` |      |         |             |
 | Hennepin (metro)   | `metrogis-parcels` | `hennepin-supplier-portal` (goods/services); `hennepin-procureware` (construction, needs-human) |         |             |
-| Ramsey (metro)     | `metrogis-parcels` | `demandstar` (needs-human); county-site opportunities not yet evaluated |         |             |
+| Ramsey (metro)     | `metrogis-parcels` | `ramsey-county-opportunities` (a few services and grants); `demandstar` (most bids, needs-human) |         |             |
 | Scott (metro)      | `metrogis-parcels` |      |         |             |
 | Washington (metro) | `metrogis-parcels` |      |         |             |
 

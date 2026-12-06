@@ -199,3 +199,28 @@
   status: needs-human
   priority: 1
   notes: Never fetched beyond robots.txt and the terms page (HARD RULE 2). Ramsey County posts most solicitations here and some on its own site.
+- id: ramsey-county-opportunities
+  name: Ramsey County open and closed opportunities (county website)
+  agency: Ramsey County Finance (Purchasing and Contracting)
+  part: 1
+  audience: service providers, contractors, nonprofits
+  level: county
+  record_type: bid
+  access_method: page_json
+  url: https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county
+  auth: none
+  terms_summary: no site terms (the footer "Terms of Use" link is the HIPAA privacy notice); footer "© 2026 Ramsey County, MN"; robots.txt allows these pages and /_next/data/
+  terms_url: https://www.ramseycountymn.gov/robots.txt
+  automation_allowed: unclear
+  better_route: ask Ramsey County Purchasing and Contracting for a solicitation feed covering DemandStar postings
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: listing JSON daily; detail JSON for new or changed links; removed_at when a link leaves both lists
+  est_records: 2 open, 6 closed
+  join_keys: Drupal node id, agency (Ramsey County), department
+  sample_path: samples/ramsey-county-opportunities/
+  fixture_path: fixtures/ramsey-county-opportunities.json
+  status: verified
+  priority: 3
+  notes: Next.js /_next/data/<buildId>/ JSON over Drupal; buildId changes per deploy, read it from the HTML. Due dates are prose. Mostly social services and grants; most county bids are on DemandStar.

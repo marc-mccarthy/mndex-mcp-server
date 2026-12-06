@@ -153,3 +153,23 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
 | GET    | `https://www.demandstar.com/app/agencies/minnesota/ramsey-county/procurement-opportunities/98cdb2f5-ed67-485d-8b2e-291e644403e5/` | `blocked-terms` | docs | not built |
+
+### ramsey-county-opportunities
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county.json` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence.json` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en.json` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses.json` | `unclear` | capture | not built |
+| GET    | `https://content.ramseycountymn.gov/api/alerts/www` | `unclear` | capture | not built |
+| GET    | `https://cdn.weglot.com/projects-settings/0dd01dd46e07b593cf78209a175e57e55.json` | `unclear` | capture | not built |
+| POST   | `https://www.ramseycountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.7658049448407306:1796553321:o2oGcDbndVHqzv9zJc57hUH0N2ruE97IVRr1t7c9Zss/a65aecf82df8efcf` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/archived-documents` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/articles` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/documents` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/events` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/events/date` | `unclear` | capture | not built |
+| GET    | `https://search-api.swiftype.com/api/v1/public/engines/search.json` | `unclear` | capture | not built |

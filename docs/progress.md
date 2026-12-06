@@ -45,3 +45,7 @@ PART 0 COMPLETE
 - 2026-12-06, Part 1 discovery: `demandstar` needs-human. Ramsey County posts most solicitations on DemandStar,
   whose terms ban robots, scraping and commercial data aggregation, so it is never fetched; access-options row
   added. Next: Ramsey County's own "Open opportunities" pages, then Dakota, Anoka, Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `ramsey-county-opportunities` verified, priority 3. Next.js `/_next/data/` JSON
+  over Drupal, plain HTTP works: 2 open and 6 closed solicitations (mostly social services), due dates in prose,
+  no awardees. No reuse terms, so automation_allowed unclear; access-options row added. Next: Dakota County
+  bids, then Anoka, Washington, Scott, Carver.
