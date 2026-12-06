@@ -37,5 +37,6 @@ page and the terms PDF to read the terms; no posting page was fetched or capture
 | Dakota County (transportation) | `https://qcpi.questcdn.com/cdn/posting/?group=7956508&provider=7956508&projType=all`            |
 | Dakota County (facilities)     | `https://qcpi.questcdn.com/cdn/posting/?group=6261&provider=6261`                               |
 | Anoka County (highway)         | `https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6091&group=6091`                  |
+| City of Brooklyn Park          | `https://qcpi.questcdn.com/cdn/posting/?group=7073&provider=7073&yr=1`                          |
 
 Discovery adds an owner here when a county, city or district bid page points to QuestCDN.

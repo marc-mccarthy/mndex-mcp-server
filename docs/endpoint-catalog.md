@@ -395,3 +395,15 @@ script finds, not called on load. Bloomington's construction contracts are catal
 | GET    | `https://bloomingtonmn.bidsandtenders.net/Module/Tenders/sitemap.xml` | `blocked-terms` | docs | not built |
 
 Rows come from links on the Bloomington page and the portal's robots.txt; never fetched.
+
+### brooklyn-park-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=bids-rfps` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/city-information/bids-rfps/` | `unclear` | capture | not built |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=terms-of-use` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/10/Brooklyn_Park_Community_Development_Software_RFP.pdf` | `unclear` | docs | not built |
+
+The upload row stands for every bid packet and addendum PDF. Construction bids are on QuestCDN (group 7073,
+catalogued under `questcdn`) and awards under `connex`.

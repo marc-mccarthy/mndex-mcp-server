@@ -575,3 +575,29 @@
   status: needs-human
   priority: 3
   notes: Never fetched beyond robots.txt (HARD RULE 2); terms read through a web fetch of bidsandtenders.com. Bloomington's listings are covered by bloomington-bids; only the documents live here.
+- id: brooklyn-park-bids
+  name: City of Brooklyn Park Bids and RFPs page (service and goods solicitations, city website)
+  agency: City of Brooklyn Park
+  part: 1
+  audience: contractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: api
+  url: https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=bids-rfps&_fields=id,modified,link,content
+  auth: none
+  terms_summary: 'Terms of use: "All rights reserved. Any reuse or republishing of the text or images on this site without prior written consent of the City of Brooklyn Park, Minnesota is prohibited."; no bot or scraping clause; robots.txt disallows only event-calendar paths'
+  terms_url: https://www.brooklynpark.org/terms-of-use/
+  automation_allowed: unclear
+  better_route: written consent from the City of Brooklyn Park to republish its bid listings; construction bids are on QuestCDN (group 7073, terms ban bots) and awards in connex
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily
+  incremental_strategy: fetch the WordPress page JSON daily; skip when modified is unchanged, else diff table rows by name and packet URL
+  est_records: 3 rows on 2026-12-06 (all past their closing date); a few service RFPs a year
+  join_keys: agency (City of Brooklyn Park); no solicitation number
+  sample_path: samples/brooklyn-park-bids/
+  fixture_path: fixtures/brooklyn-park-bids.json
+  status: verified
+  priority: 2
+  notes: WordPress REST API returns the page with modified time and rendered HTML; one table (name, closing date M/D/YYYY, PDF links). Closed rows stay until staff edit the page. Construction bids only behind the QuestCDN button; 33 road and utility awards are in connex.

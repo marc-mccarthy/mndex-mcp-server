@@ -1,0 +1,11 @@
+[
+  {
+    "id": 2121,
+    "modified": "2099-01-10T14:56:47",
+    "link": "https://www.brooklynpark.org/city-information/bids-rfps/",
+    "content": {
+      "rendered": "<h2 class=\"wp-block-heading\">Current bids and RFPs</h2><div class=\"wp-block-button\"><a href=\"https://qcpi.questcdn.com/cdn/posting/?projType=&amp;orderby=&amp;group=7073&amp;provider=7073&amp;yr=1\">Find current project information</a></div><h4 class=\"wp-block-heading\">Other projects</h4><figure class=\"wp-block-table\"><table><tbody><tr><td><strong>Name</strong></td><td><strong>Closing Date</strong></td><td><strong>More Information</strong> <strong>(PDF)</strong></td></tr><tr><td>Example Tree Removal</td><td>1/4/2099</td><td><a href=\"https://www.brooklynpark.org/wp-content/uploads/2098/12/Example-Tree-Removal-BidPacket.pdf\">Learn more &gt;</a><br><a href=\"https://www.brooklynpark.org/wp-content/uploads/2098/12/Addendum-1-Example-Tree-Removal.pdf\">View addendum &gt;</a></td></tr><tr><td>Example Software System</td><td>1/17/2099</td><td><a href=\"https://www.brooklynpark.org/wp-content/uploads/2098/12/Example_Software_RFP.pdf\">Learn more ></a></td></tr></tbody></table></figure>",
+      "protected": false
+    }
+  }
+]

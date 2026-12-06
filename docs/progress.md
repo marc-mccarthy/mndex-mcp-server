@@ -137,3 +137,9 @@ PART 0 COMPLETE
 - Next: the rest of the 20 largest cities (Brooklyn Park, Plymouth, Woodbury, Maple Grove, Lakeville, Blaine,
   St. Cloud, Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park,
   Mankato), then building-permit portals.
+- 2026-12-06, Part 1 discovery: `brooklyn-park-bids` verified, priority 2. WordPress page with a small
+  "Other projects" table (name, closing date, PDF links; 3 rows, all closed but still listed), readable as JSON
+  through the WordPress REST API with a `modified` time. Construction bids sit behind a QuestCDN button
+  (group 7073, added to the questcdn plan-room list; never fetched) and 33 awards are in `connex`. Terms ban
+  reuse without written consent but say nothing on bots, so automation_allowed unclear, as for Minneapolis;
+  cost_model free; access-options row added. Next: Plymouth, then the rest of the largest cities.
