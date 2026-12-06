@@ -27,7 +27,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `scripts/discover.mjs`: runs headless Claude Code sessions with `docs/discovery-prompt.md` until
   `docs/progress.md` has `ALL PARTS COMPLETE`. It defines the Sonnet `verifier` agent, keeps the Mac awake,
   retries a failed session every 15 minutes (24 in a row stop it), and stops after 3 sessions in a row
-  leave `docs/progress.md` unchanged.
+  leave `docs/progress.md` unchanged. It prints each tool call (verifier calls indented), the first line
+  of each message and each session's summary, timestamped, from `claude -p --output-format stream-json`.
 - `docs/discovery-prompt.md`: the discovery and build brief. Discovery outputs: `sources/registry.yaml`,
   `docs/sources/<id>.md`, `docs/schema/normalized.md`, `docs/coverage.md`, `docs/tool-ideas.md`,
   `docs/endpoint-catalog.md`, `docs/access-options.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`,

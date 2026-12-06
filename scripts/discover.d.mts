@@ -10,3 +10,4 @@ export function requestDelayMs(appEnv: string): number;
 export function claudeArgs(prompt: string, delayMs: number): string[];
 export function nextStalls(stalls: number, before: string, after: string): number;
 export function sessionEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv;
+export function describeEvent(line: string): string | null;

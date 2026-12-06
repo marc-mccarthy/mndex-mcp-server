@@ -1,5 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import { AGENTS, ALLOWED_TOOLS, claudeArgs, DONE_MARK, isComplete, nextStalls, requestDelayMs, sessionEnv } from '../scripts/discover.mjs';
+import {
+  AGENTS,
+  ALLOWED_TOOLS,
+  claudeArgs,
+  DONE_MARK,
+  describeEvent,
+  isComplete,
+  nextStalls,
+  requestDelayMs,
+  sessionEnv,
+} from '../scripts/discover.mjs';
+
+describe('describeEvent', () => {
+  const assistant = (content: unknown[], parent: string | null = null) =>
+    JSON.stringify({ type: 'assistant', parent_tool_use_id: parent, message: { content } });
+
+  it('shows each tool call with its main argument, indenting subagent calls', () => {
+    expect(describeEvent(assistant([{ type: 'tool_use', name: 'Bash', input: { command: 'pnpm capture x  https://a' } }]))).toBe(
+      '→ Bash pnpm capture x https://a',
+    );
+    expect(describeEvent(assistant([{ type: 'tool_use', name: 'Read', input: { file_path: 'src/a.ts' } }], 'toolu_1'))).toBe(
+      '    → Read src/a.ts',
+    );
+    expect(describeEvent(assistant([{ type: 'tool_use', name: 'TodoWrite', input: { todos: [] } }]))).toBe('→ TodoWrite');
+  });
+
+  it('shows the first line of text, shortened, and skips thinking', () => {
+    expect(describeEvent(assistant([{ type: 'text', text: 'Capturing Dakota.\nMore detail.' }]))).toBe('Capturing Dakota.');
+    expect(describeEvent(assistant([{ type: 'text', text: 'x'.repeat(300) }]))).toHaveLength(200);
+    expect(describeEvent(assistant([{ type: 'thinking', thinking: 'hmm' }]))).toBeNull();
+  });
+
+  it('shows the session result and hides other events', () => {
+    const result = JSON.stringify({ type: 'result', subtype: 'success', num_turns: 4, result: 'Summary.' });
+    expect(describeEvent(result)).toBe('session finished (success, 4 turns)\nSummary.');
+    expect(describeEvent(JSON.stringify({ type: 'system', subtype: 'init' }))).toBeNull();
+    expect(describeEvent(JSON.stringify({ type: 'user', message: { content: [] } }))).toBeNull();
+  });
+
+  it('passes a line that is not JSON through unchanged', () => {
+    expect(describeEvent('plain text')).toBe('plain text');
+  });
+});
 
 describe('requestDelayMs', () => {
   it('reads a whole number from the app.env line', () => {
@@ -32,10 +74,19 @@ describe('claudeArgs', () => {
     expect(args[1]).toMatch(/^PROMPT\n\nThis is an unattended session started by `pnpm discover`/);
     expect(args[1]).toContain('Never ask and never wait');
     expect(args[1]).toContain('Wait 300 ms between two requests to the same host.');
-    expect(args.slice(2, 7)).toEqual(['--permission-mode', 'acceptEdits', '--setting-sources', 'project,local', '--agents']);
-    expect(JSON.parse(args[7])).toEqual(AGENTS);
-    expect(args[8]).toBe('--allowedTools');
-    expect(args.slice(9)).toEqual([...ALLOWED_TOOLS]);
+    expect(args.slice(2, 10)).toEqual([
+      '--output-format',
+      'stream-json',
+      '--verbose',
+      '--permission-mode',
+      'acceptEdits',
+      '--setting-sources',
+      'project,local',
+      '--agents',
+    ]);
+    expect(JSON.parse(args[10])).toEqual(AGENTS);
+    expect(args[11]).toBe('--allowedTools');
+    expect(args.slice(12)).toEqual([...ALLOWED_TOOLS]);
   });
 
   it('allows the capture, check, verify and commit tools but never push, deploy or install', () => {

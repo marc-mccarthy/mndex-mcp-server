@@ -1,6 +1,7 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -93,6 +94,9 @@ export function claudeArgs(prompt, delayMs) {
   return [
     '-p',
     `${prompt}\n\n${sessionNote(delayMs)}`,
+    '--output-format',
+    'stream-json',
+    '--verbose',
     '--permission-mode',
     'acceptEdits',
     // The user settings allow every Bash command, which would make ALLOWED_TOOLS a no-op.
@@ -116,6 +120,61 @@ export function sessionEnv(env) {
   return rest;
 }
 
+const DETAIL_KEYS = ['command', 'file_path', 'url', 'pattern', 'description', 'query', 'prompt'];
+
+function shorten(text, max = 160) {
+  const line = String(text).replace(/\s+/g, ' ').trim();
+  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+}
+
+function describeContent(item, indent) {
+  if (item.type === 'tool_use') {
+    const key = DETAIL_KEYS.find((k) => item.input?.[k] !== undefined);
+    return `${indent}→ ${item.name}${key ? ` ${shorten(item.input[key])}` : ''}`;
+  }
+  if (item.type === 'text' && item.text.trim()) return `${indent}${shorten(item.text.trim().split('\n')[0], 200)}`;
+  return null;
+}
+
+// One stream-json line from `claude -p` becomes one readable progress line, or null for events not worth showing.
+export function describeEvent(line) {
+  let event;
+  try {
+    event = JSON.parse(line);
+  } catch {
+    return line;
+  }
+  if (event.type === 'assistant') {
+    const indent = event.parent_tool_use_id ? '    ' : '';
+    const lines = (event.message?.content ?? []).map((item) => describeContent(item, indent)).filter(Boolean);
+    return lines.length ? lines.join('\n') : null;
+  }
+  if (event.type === 'result') {
+    return `session finished (${event.subtype}, ${event.num_turns} turns)\n${event.result ?? ''}`;
+  }
+  return null;
+}
+
+function clock() {
+  return new Date().toTimeString().slice(0, 5);
+}
+
+function runSession(args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn('claude', args, {
+      cwd: ROOT,
+      env: sessionEnv(process.env),
+      stdio: ['ignore', 'pipe', 'inherit'],
+    });
+    createInterface({ input: child.stdout }).on('line', (line) => {
+      const text = describeEvent(line);
+      if (text) console.log(`${clock()} ${text}`);
+    });
+    child.on('error', (error) => reject(new Error(`could not run claude: ${error.message}`)));
+    child.on('close', (status, signal) => resolve({ status, signal }));
+  });
+}
+
 function stayAwake() {
   if (process.platform !== 'darwin') return;
   spawn('caffeinate', ['-ims', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
@@ -134,12 +193,7 @@ async function main() {
       return;
     }
     console.error(`discover: starting session ${session}`);
-    const result = spawnSync('claude', claudeArgs(prompt, delayMs), {
-      cwd: ROOT,
-      env: sessionEnv(process.env),
-      stdio: 'inherit',
-    });
-    if (result.error) throw new Error(`could not run claude: ${result.error.message}`);
+    const result = await runSession(claudeArgs(prompt, delayMs));
     if (result.status !== 0) {
       failures++;
       if (failures >= MAX_FAILURES) throw new Error(`${MAX_FAILURES} sessions in a row failed; stopping`);
