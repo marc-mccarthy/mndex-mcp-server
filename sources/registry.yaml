@@ -705,3 +705,29 @@
   status: verified
   priority: 3
   notes: Rarely used module with the same CivicPlus Bids markup as maple-grove-bids, plus a Bid Number row. No awardees; Lakeville's 67 road and utility awards are in connex.
+- id: blaine-bids
+  name: City of Blaine Bid Postings (CivicPlus Bids module, city website)
+  agency: City of Blaine
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.blainemn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on
+  auth: none
+  terms_summary: 'footer "All content © 2006-2026 Blaine, MN and its representatives. All rights reserved."; no terms, reuse or bot clause; robots.txt disallows /bids.aspx only for named AI and SEO crawlers, Crawl-delay 10'
+  terms_url: https://www.blainemn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Blaine; its construction plans are on QuestCDN (needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: all-bids list daily (one small page); detail for new bidIDs
+  est_records: 0 open, 6 in all (Nov 2024 to Jun 2026) on 2026-12-06
+  join_keys: bidID, Bid Number (YY-NN or a date), agency (City of Blaine)
+  sample_path: samples/blaine-bids/
+  fixture_path: fixtures/blaine-bids.json
+  status: verified
+  priority: 3
+  notes: Same CivicPlus Bids markup as maple-grove-bids and lakeville-bids, plus Bid Recipient, Publication Information, Fee and Plan & Spec rows. Mostly service RFPs and EDA programs; the Public Works bid names its QuestCDN Bid ID. No awardees, and Blaine has no awards in connex.

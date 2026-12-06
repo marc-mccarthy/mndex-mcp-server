@@ -461,3 +461,13 @@ never fetched. The `/api/...` and `.ashx` paths are CivicPlus script finds, not 
 The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`; the Document Center row
 stands for each bid's documents. The capture's other rows are the same CivicPlus scripts and script finds as
 `maple-grove-bids`.
+
+### blaine-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.blainemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.blainemn.gov/site/copyright` | `unclear` | sample | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`. The capture's other rows are
+the same CivicPlus scripts and script finds as `maple-grove-bids`.

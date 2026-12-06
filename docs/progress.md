@@ -166,3 +166,10 @@ PART 0 COMPLETE
   67 road and utility awards are in `connex`. Same terms and robots.txt as Maple Grove, so automation_allowed
   unclear; cost_model free; access-options row added. Next: Blaine, St. Cloud, Eagan, Burnsville, Eden
   Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `blaine-bids` verified, priority 3. CivicPlus Bids module over plain HTTP, same
+  markup as Maple Grove plus Bid Recipient, Publication Information, Fee and Plan & Spec rows: 0 open, 6 in all
+  since Nov 2024, mostly service RFPs and EDA programs. The one Public Works bid names its QuestCDN Bid ID; the
+  city's QuestCDN group is unknown (QuestCDN never fetched). No Blaine awards in `connex`. Same terms and
+  robots.txt as Maple Grove, so automation_allowed unclear; cost_model free; access-options row added. Next:
+  St. Cloud, Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park,
+  Mankato; then building permits.
