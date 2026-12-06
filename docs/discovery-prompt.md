@@ -77,12 +77,12 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
      Document each endpoint's params and pagination, and add every endpoint to docs/endpoint-catalog.md.
 3. Read the terms of use, data license and robots.txt, quote the relevant lines in the source file, and set automation_allowed and status as HARD RULE 2 says. Then check the cost: find the license and any pricing, plans or API-key page, and set cost_model, quoting the exact lines in the source file:
    - `free`: no fee and nothing limiting use to non-commercial (public domain, an open license, or terms that say nothing about it; silent reuse terms are handled by automation_allowed, not here).
-   - `free-with-limits`: free up to a quota or rate limit, with paid plans above it. Record the limit and whether MNdex's planned use (ingest schedule plus live tool calls) fits under it.
+   - `free-with-limits`: free up to a quota or rate limit, with paid plans above it. Record the limit, the price above it, and the usage level where MNdex would start paying (ingest schedule plus live tool calls).
    - `non-commercial-only`: free only for non-commercial use (for example CC BY-NC). MNdex is sold, so this is out of scope.
    - `paid`: any fee, including a free sample or search page with a paid full download, or a trial that ends.
    - `unclear`: there are signs of a fee or plans, but it isn't clear whether MNdex's use falls under them. Never guess.
    Sources already verified before this step existed: add their cost_model when you next touch the registry.
-   Only `free`, and `free-with-limits` whose limit fits, are in scope. Every other value gets status: needs-human and a row in docs/access-options.md.
+   The test is: $0 to start and $0 at launch use; a cost may begin only once usage grows, which means paying customers already exist. So `free` is in scope, and so is `free-with-limits` when launch use fits under the free limit. Out of scope: any upfront fee or minimum subscription, non-commercial-only terms, and anything needing a permission request, data request or negotiated agreement. Every other value gets status: needs-human and a row in docs/access-options.md.
 4. Fetch a sample (a few records per endpoint you document). Save it to samples/<source_id>/ and write a matching SYNTHETIC fixture to fixtures/<source_id>.json (same shape, fake values).
 5. Measure: approximate record count, update frequency, date of the latest record, and whether incremental fetch is possible (modified-since param, sorted by date, daily files).
 6. Identify join keys: parcel ID (state_pin / county_pin), normalized street address, DLI license number, business name / Secretary of State file number, agency, county/city code. Record which keys each source carries and how reliably.
@@ -114,7 +114,7 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
 
 ## BUILD (after a part's discovery)
 
-Start a part's build only after "PART <N> DISCOVERY COMPLETE". Build only from the discovery outputs: registry entries with status verified (whatever automation_allowed says) and cost_model free, or free-with-limits whose limit fits, docs/sources/<id>.md, docs/schema/normalized.md, docs/tool-ideas.md and fixtures/<id>.json. Work in chunks, in this order:
+Start a part's build only after "PART <N> DISCOVERY COMPLETE". Build only from the discovery outputs: registry entries with status verified (whatever automation_allowed says) and cost_model in scope per FOR EACH SOURCE step 3 ($0 to start and at launch use), docs/sources/<id>.md, docs/schema/normalized.md, docs/tool-ideas.md and fixtures/<id>.json. Work in chunks, in this order:
 
 1. Schema: one D1 migration per table group in `migrations/<NNNN>_<name>.sql` (numbered from 0001), matching docs/schema/normalized.md. D1 is SQLite: test the SQL by applying every migration in order to Node's built-in `node:sqlite`. A small D1-shaped wrapper over `node:sqlite` in tests/ lets ingestion and tool tests run real SQL.
 2. Ingestion: one chunk per source, in `src/ingest/<source_id>.ts`: stored sources only: fetch, parse, normalize to the schema and upsert per DATA DESIGN, incremental where the source allows. It runs on the source's schedule from a `scheduled()` handler in `src/worker.ts`; add the hourly cron to the config `scripts/wrangler.mjs` builds (once, with the first source). Tests read only fixtures/<id>.json, never the network. When a source is too big or too slow for one Worker run, append a `DECISION:` and build the smallest piece that fits (one county, one incremental slice).
