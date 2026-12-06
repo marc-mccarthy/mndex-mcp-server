@@ -1,0 +1,67 @@
+{
+  "permits": {
+    "displayFieldName": "PERMIT_NO",
+    "exceededTransferLimit": false,
+    "features": [
+      { "attributes": { "PERMIT_ID": 900001, "PERMIT_NO": "26EXA001", "SITE_ID": 500001, "PERMIT_TYPE": 667, "ATTACHMENT_CT": 2 } },
+      { "attributes": { "PERMIT_ID": 900002, "PERMIT_NO": "26EXA002", "SITE_ID": 500002, "PERMIT_TYPE": 669, "ATTACHMENT_CT": 0 } },
+      { "attributes": { "PERMIT_ID": 900003, "PERMIT_NO": "25SMP014", "SITE_ID": 500001, "PERMIT_TYPE": null, "ATTACHMENT_CT": 0 } }
+    ]
+  },
+  "sites": {
+    "displayFieldName": "PID",
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "SITE_ID": 500001,
+          "SYSTEM_ID": null,
+          "PID": "0000000000001",
+          "ADDRESS": "100 EXAMPLE RD",
+          "CITY": "EXAMPLEVILLE",
+          "ZIP": "55300",
+          "STATUS": "Active",
+          "PERMIT_CT": 2,
+          "ATTACHMENT_CT": 2
+        }
+      },
+      {
+        "attributes": {
+          "SITE_ID": 500002,
+          "SYSTEM_ID": 12,
+          "PID": "0000000000002",
+          "ADDRESS": "200 SAMPLE LN",
+          "CITY": "SAMPLETON",
+          "ZIP": "55301",
+          "STATUS": "Inactive",
+          "PERMIT_CT": 1,
+          "ATTACHMENT_CT": 0
+        }
+      }
+    ]
+  },
+  "attachments": {
+    "displayFieldName": "DOC_NAME",
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "ATTACH_ID": 1,
+          "DOC_NAME": "26-EXA-001 PERMIT_1-2-26.pdf",
+          "ATTACH_NAME": "26-EXA-001 PERMIT_1-2-26.pdf",
+          "PERMIT_NO": "900001",
+          "LAST_MODIFIED": 1767312000000
+        }
+      },
+      {
+        "attributes": {
+          "ATTACH_ID": 2,
+          "DOC_NAME": "26-EXA-001 SoilsVerification_1-1-26.pdf",
+          "ATTACH_NAME": "26-EXA-001 SoilsVerification_1-1-26.pdf",
+          "PERMIT_NO": "900001",
+          "LAST_MODIFIED": 1767225600000
+        }
+      }
+    ]
+  }
+}

@@ -627,6 +627,27 @@ Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, 
 Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, Hub newsletter and event
 APIs, basemap styles and sprites.
 
+### hennepin-septic
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://gis.hennepin.us/naturalresources/` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/31/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/33` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/33/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/34/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26/query` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/17/query` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/export` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/legend` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Geoprocessing/NaturalResourcesPrint/GPServer/PrintResults` | `unclear` | capture | not built |
+
+Ingestion reads only layers 31 and 33. The app's script also builds document links as
+`https://gis.hennepin.us/septic_attachments/<DOC_NAME>`; the one tried returned 404, so it has no row. The
+capture's other rows are basemap tiles and Esri services.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |

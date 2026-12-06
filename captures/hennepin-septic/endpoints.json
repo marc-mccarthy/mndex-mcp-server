@@ -1,0 +1,1087 @@
+{
+  "source": "hennepin-septic",
+  "updatedAt": "2026-12-06T18:56:51.682Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Imagery",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/17/query",
+      "query": [
+        "f",
+        "outFields",
+        "spatialRel",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26/query",
+      "query": [
+        "cacheHint",
+        "f",
+        "orderByFields",
+        "outFields",
+        "outSR",
+        "outStatistics",
+        "returnGeometry",
+        "spatialRel",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/export",
+      "query": [
+        "bbox",
+        "bboxSR",
+        "dpi",
+        "f",
+        "format",
+        "imageSR",
+        "layers",
+        "size",
+        "transparent"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/png",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/legend",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4410",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4411",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4412",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4413",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4414",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5008/4415",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4410",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4411",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4412",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4413",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4414",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5009/4415",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4410",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4411",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4412",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/png",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4413",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4414",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5010/4415",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4410",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4411",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4412",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4413",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4414",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_BASE/MapServer/tile/0/5011/4415",
+      "query": [
+        "blankTile"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "image/jpeg",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://gis.hennepin.us/naturalresources/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/components/assets/button/t9n/messages.en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/components/assets/icon/gpsOff16.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/components/assets/icon/minus16.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/components/assets/icon/plus16.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/esri/t9n/common_en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/esri/widgets/Attribution/t9n/Attribution_en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/esri/widgets/Locate/t9n/Locate_en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/esri/widgets/ScaleBar/t9n/ScaleBar_en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.arcgis.com/4.34/@arcgis/core/assets/esri/widgets/Zoom/t9n/Zoom_en.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/Esri3D_Buildings_v1/SceneServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/Open3D_Buildings_v1/SceneServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/Open3D_Trees_v1/SceneServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_DarkLabels_v1/SceneServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_LightLabels_v1/SceneServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemaps3d.arcgis.com/arcgis/rest/services/OpenStreetMap3D_LightLabels_v1/SceneServer/layers/0",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/1768e8369a214dfab4e2167d5c5f2454/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/220936cc6ed342c9937abd8f180e7d1e/resources/styles/cim/%7BSymbolName%7D.json",
+      "query": [
+        "f"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/291da5eab3a0412593b66d384379f89f/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/30d6b8271e1849cd9c3042060001f425/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/5e9b3685f4c24d8781073dd928ebda50/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/747cb7a5329c478cbe6981076cc879c5/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.arcgis.com/sharing/rest/content/items/94329802cbfa44a18f423e6f1a0b875c/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developers.arcgis.com/rest/basemap-styles/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://feat.gisdata.mn.gov/arcgis/rest/services/MnGeo/MN_GLO_Plats_cached/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Geoprocessing/NaturalResourcesPrint/GPServer/PrintResults",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://gis.hennepin.us/arcgis/rest/services/Maps/UTM_CACHE_AERIAL/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://gis.hennepin.us/internal/rest/services/Geoprocessing/NaturalResourcesPrint_Pro/GPServer/PrintMap",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://gis.hennepin.us/rest/services",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://gis.hennepin.us/services/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://utility.arcgisonline.com/arcgis/rest/services/Geometry/GeometryServer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/01a14b466345455ba4176d2e6390db92/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/14fbc125ccc9488888b014db09f35f67/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/198298c4c64c4cb19de5b46aa00c198d/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/1e7d1784d1ef4b79ba6764d0bd6c3150/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/33064a20de0c48d2bb61efa8faca93a8/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/4178f71acb934fb89f169e7d667c20c6/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/451a1777ab3f4bf095fae24a117439d9/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/8628d259c9d14bdc848771c23c513940/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/bc599b6d741a4ac084b7eea7bf8c5938/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/ccc904ff872b4144b94934e55e32784b/resources/styles/root.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://gis.hennepin.us/naturalresources"
+      ],
+      "count": 1
+    }
+  ]
+}

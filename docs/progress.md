@@ -432,3 +432,10 @@ PART 0 COMPLETE
   full pass for removed_at. Hennepin County and MDH inspect the suburbs and publish no data. Next: the metro
   county permit and inspection sources (Hennepin, Ramsey, Dakota, Anoka, Washington, Scott, Carver), then the
   remaining 20-largest cities not in coverage.md.
+- 2026-12-06, Part 1 discovery: `hennepin-septic` verified, priority 3. Hennepin County issues no building
+  permits (all its land is in cities) and publishes no food, pool or lodging inspection results. Its Natural
+  Resources map serves Septic Sites (5,972, with Hennepin PID and address) and Septic Permits (2,412, permit
+  number with year and city code, undocumented type code, no dates or installer) from an ArcGIS MapServer.
+  robots.txt disallows all and the app says "All Rights Reserved" with no reuse grant, so automation_allowed
+  unclear; access-options row added. Permit PDFs 404. Next: Ramsey, Dakota, Anoka, Washington, Scott and
+  Carver county permits and inspections, then the remaining 20-largest cities not in coverage.md.

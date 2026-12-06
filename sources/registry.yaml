@@ -1589,3 +1589,29 @@
   status: verified
   priority: 2
   notes: One row per violation plus a header row per inspection (ViolationIDNumber -1) carrying the score. Restaurants, institutions, groceries, food trucks, meat markets and others; breweries, nursing homes and hospitals are not published. OBJECTID is not stable across the weekly republish. Stored, not live, so property_profile can join it to parcels and permits by PID and people_index can list sole-proprietor licensees. Hennepin County and MDH inspect the suburbs and publish no data.
+- id: hennepin-septic
+  name: Hennepin County Septic Sites and Permits (Natural Resources map, ArcGIS MapServer)
+  agency: Hennepin County, Environmental Health
+  part: 1
+  audience: contractors (septic installers), home inspectors, investors, insurers
+  level: county
+  record_type: permit
+  access_method: api
+  url: https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/33
+  auth: none
+  terms_summary: 'app disclaimer: data "furnished AS IS ... with no warranty of any kind"; footer "© Hennepin County — All Rights Reserved"; no reuse grant or bot clause; robots.txt "User-Agent: * Disallow: /"'
+  terms_url: https://gis.hennepin.us/naturalresources
+  automation_allowed: unclear
+  better_route: a septic permit export from Hennepin County Environmental Health, or a data request through the county's open government portal (https://www.hennepin.us/your-government/open-government/open-government)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: unknown (the map reads the live layer; Greenfield and Corcoran were past permit 80 in 2026)
+  incremental_strategy: weekly full pass of layers 31 (5,972 sites) and 33 (2,412 permits) at 2,000 a page with content_hash upserts and removed_at; PERMIT_ID rises, so PERMIT_ID > last finds new permits
+  est_records: 2412 permits, 5972 sites
+  join_keys: PID = Hennepin PID, state_pin '27053-' || PID; ADDRESS; no contractor, owner or license number
+  sample_path: samples/hennepin-septic/
+  fixture_path: fixtures/hennepin-septic.json
+  status: verified
+  priority: 3
+  notes: County-administered SSTS permits in the cities that leave septic to the county (Corcoran, Minnetrista, Greenfield, Rogers, Brooklyn Park, Plymouth, Maple Grove and others). No dates except the year in PERMIT_NO; PERMIT_TYPE is an undocumented code. Permit PDFs (installer, design) are listed in layer 34 but the one tried 404s. Hennepin County issues no building permits (all land is in cities) and publishes no food, pool or lodging inspection results.
