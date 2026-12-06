@@ -317,3 +317,9 @@ PART 0 COMPLETE
   returned a Cloudflare 403. Terms unread, permit portal unidentified (third-party guides say Tyler EnerGov).
   No capture or sample; access-options row added. Next: Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
   Coon Rapids permits (check each for LOGIS or BS&A first), then the metro counties.
+- 2026-12-06, Part 1 discovery: `lakeville-permits` skipped. Lakeville takes permits in BS&A Online (uid
+  3059), so per-permit records fall under `bsa-online` (terms ban bots; never fetched); its registry entry,
+  coverage and access-options row now name Lakeville. The city's own Month and Year to Date Permit Reports
+  (15 PDFs since 2025-09) are totals by permit type only: 711 permits and $19.7 million value in 2026-11, no
+  permit numbers, addresses or contractors. Next: Blaine, St. Cloud, Eagan, Burnsville, Coon Rapids permits
+  (check each for LOGIS or BS&A first), then the metro counties.

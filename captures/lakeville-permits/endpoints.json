@@ -1,0 +1,480 @@
+{
+  "source": "lakeville-permits",
+  "updatedAt": "2026-12-06T18:17:51.664Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/lakevillemn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.lakevillemn.gov/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.lakevillemn.gov/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.lakevillemn.gov/Archive.aspx",
+      "query": [
+        "AMID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.lakevillemn.gov/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.lakevillemn.gov/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_c",
+        "_ee",
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_p",
+        "_prs",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "ec_mode",
+        "ecid",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "ibt",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 5
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dt",
+        "gjid",
+        "jid",
+        "sr",
+        "t",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google.com/measurement/conversion",
+      "query": [
+        "auid",
+        "cv",
+        "dma",
+        "en",
+        "fmt",
+        "frm",
+        "fst",
+        "gacid",
+        "gcd",
+        "gtm",
+        "gtm_ee",
+        "hn",
+        "ibt",
+        "npa",
+        "pscdl",
+        "random",
+        "rcb",
+        "tag_exp",
+        "tiba",
+        "tid",
+        "u_h",
+        "u_w",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "url"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://breeze.aimon.applicationinsights.io/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc-int.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "callback",
+        "key",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.lakevillemn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.lakevillemn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.lakevillemn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.lakevillemn.gov/api/v1/SplashModal/Get",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.lakevillemn.gov/Services/ValidateEmail.ashx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.lakevillemn.gov/Archive.aspx?AMID=73"
+      ],
+      "count": 1
+    }
+  ]
+}

@@ -766,3 +766,14 @@ The POST is both the search and the Export to Excel postback; `city=<code>` pick
 
 Cloudflare blocks MNdex on this page; the permit portal behind it is not identified
 (`docs/sources/woodbury-permits.md`).
+
+### lakeville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.lakevillemn.gov/Archive.aspx?AMID=73` | `unclear` | capture | not built |
+| GET    | `https://www.lakevillemn.gov/Archive.aspx?ADID=2067` | `unclear` | docs | not built |
+| GET    | `https://www.lakevillemn.gov/robots.txt` | `unclear` | docs | not built |
+
+`AMID=73` lists the monthly reports; `ADID=<n>` returns one PDF of totals by permit type (skipped: no
+per-permit records).

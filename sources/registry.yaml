@@ -1174,7 +1174,7 @@
   priority: 1
   notes: Valuation report has status, created date, Issued To (contractor), address, fees, square footage and improvement value, grouped by permit type; the event report adds issue date and scope comment. SSRS text PDFs, not scanned. eSuite public search (nwesuite.brooklynpark.org) caps type searches at 100 permits, oldest first, so it serves single-address history only.
 - id: bsa-online
-  name: BS&A Online building department and property records (City of Plymouth, uid 2691, and other BS&A municipalities)
+  name: BS&A Online building department and property records (City of Plymouth, uid 2691; City of Lakeville, uid 3059; and other BS&A municipalities)
   agency: BS&A Software (hosts permit, assessing and special-assessment records for the City of Plymouth and other local governments)
   part: 1
   audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
@@ -1192,13 +1192,13 @@
   cost_model: unclear
   update_frequency: daily
   incremental_strategy: n/a until licensed or exported by the city
-  est_records: unknown (Plymouth issued 3,683 permits in Q3 2023 per its quarterly report)
+  est_records: unknown (Plymouth issued 3,683 permits in Q3 2023 per its quarterly report; Lakeville 8,190 in 2026 through November per its monthly totals)
   join_keys: parcel number (Hennepin PID), address, permit number, contractor name
   sample_path: none
   fixture_path: none
   status: needs-human
   priority: 1
-  notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer.
+  notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer. Lakeville also takes permits in BS&A Online (uid 3059, never fetched); its own site posts only monthly totals (`lakeville-permits`, skipped).
 - id: logis-epermits
   name: LOGIS ePermits public permit search and Excel export (15 member cities, including Maple Grove, Edina, Eden Prairie, Minnetonka, St. Louis Park and Apple Valley)
   agency: LOGIS (Local Government Information Systems) for its member cities' building inspection departments
@@ -1251,3 +1251,29 @@
   status: needs-human
   priority: 2
   notes: CivicPlus site behind Cloudflare ("You are unable to access civicplus.io"). The home page links Building Permits to /1346/Building-Permits-Inspections, which returned 403. Third-party guides say the permit portal is Tyler EnerGov; URL not found. Not a LOGIS ePermits city. MNdex does not evade bot protection.
+- id: lakeville-permits
+  name: City of Lakeville Month and Year to Date Permit Reports (PDF totals)
+  agency: City of Lakeville, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://www.lakevillemn.gov/Archive.aspx?AMID=73
+  auth: none
+  terms_summary: 'Footer: "All content © 2006-2026 Lakeville, MN and its representatives. All rights reserved."; no reuse, bot or scraping clause; robots.txt allows /Archive.aspx with Crawl-delay: 10 for *'
+  terms_url: https://www.lakevillemn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: a monthly permit export (permit number, address, contractor, value) from Lakeville Building Inspections; per-permit records are otherwise only in BS&A Online (bsa-online)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly
+  incremental_strategy: n/a (skipped)
+  est_records: about 700 permits a month in the totals (711 in 2026-11; 8,190 in 2026 through November); 15 reports since 2025-09
+  join_keys: none (totals by permit type only)
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: Each PDF gives counts, construction value and fees billed by permit type for the month and year to date, plus fee totals; no permit numbers, addresses, contractors or owners. Per-permit records are in BS&A Online uid 3059, whose terms forbid bots (bsa-online). Could back a later city permit statistics tool.
