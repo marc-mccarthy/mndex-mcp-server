@@ -15,8 +15,10 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Source discovery for Part 1 is next: `pnpm discover` runs it unattended from `docs/discovery-prompt.md`
-and logs to `docs/progress.md`. `pnpm tracker` shows every endpoint found and how far each has got. The
+Part 1 is next. `pnpm discover` runs discovery and then the build for each part unattended, from
+`docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
+verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
+`BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
 server runs, but its only tool is `mndex_status`, which reports the version and whether the database
 answers.
 

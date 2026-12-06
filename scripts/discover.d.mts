@@ -1,6 +1,12 @@
 export const MAX_STALLS: number;
+export const MAX_FAILURES: number;
+export const RETRY_MS: number;
 export const DONE_MARK: string;
 export const ALLOWED_TOOLS: readonly string[];
+export const AGENTS: Record<string, { description: string; model: string; tools: string[]; prompt: string }>;
 export function isComplete(progress: string): boolean;
-export function claudeArgs(prompt: string): string[];
+export function sessionNote(delayMs: number): string;
+export function requestDelayMs(appEnv: string): number;
+export function claudeArgs(prompt: string, delayMs: number): string[];
 export function nextStalls(stalls: number, before: string, after: string): number;
+export function sessionEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv;
