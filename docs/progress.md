@@ -542,3 +542,10 @@ PART 0 COMPLETE
   with a mapping for every verified Part 1 source, join keys and expected match rates. All Part 1 sources are
   stored. Size estimate about 4.6 GB, so one D1 database; parcels move to their own binding first if later
   parts pass 7 GB. Next: docs/tool-ideas.md for Part 1.
+- 2026-12-06, Part 1 discovery: wrote `docs/tool-ideas.md` with the 10 Part 1 tools, ranked: new_bids,
+  search_bids, license_changes, contractor_profile, property_profile, new_permits, lookup_license,
+  contract_awards_for, person_records, inspection_history. Every Part 1 registry entry has a final status, the
+  20 largest cities and the 7 metro counties are evaluated, and the schema maps every verified source. Next:
+  Part 1 build, starting with the schema migrations.
+
+PART 1 DISCOVERY COMPLETE
