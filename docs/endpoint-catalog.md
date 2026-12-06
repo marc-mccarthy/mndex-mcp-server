@@ -494,3 +494,14 @@ same CivicPlus scripts and script finds as `maple-grove-bids`.
 
 The capture's other rows are Joomla's `index.php` and analytics beacons. Open Public Works bids are on QuestCDN
 (provider 7193), linked from the page and never fetched.
+
+### burnsville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.burnsvillemn.gov/501/Bids-and-RFPs` | `unclear` | sample, capture | not built |
+| GET    | `https://www.burnsvillemn.gov/DocumentCenter/View/<id>/<slug>` | `unclear` | sample | not built |
+| GET    | `https://www.burnsvillemn.gov/copyright` | `unclear` | docs | not built |
+
+The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Construction
+bids are on QuestCDN (provider 7093), linked from the page and never fetched.

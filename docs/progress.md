@@ -187,3 +187,9 @@ PART 0 COMPLETE
   `/images/` where the PDFs live, so automation_allowed unclear; cost_model free; access-options row added.
   Next: Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then
   building permits.
+- 2026-12-06, Part 1 discovery: `burnsville-bids` verified, priority 3. CivicPlus content page (the Bids module
+  is off): 6 open park playground RFPs as Document Center PDF links with project number and title, and a
+  QuestCDN link for construction bids (provider 7093, added to the plan-room list; never fetched). No dates or
+  awards on the page; Burnsville's 37 awards are in `connex`. Copyright footer only, so automation_allowed
+  unclear; cost_model free; access-options row added. Next: Eden Prairie, Coon Rapids, Apple Valley, Edina,
+  Minnetonka, St. Louis Park, Mankato; then building permits.

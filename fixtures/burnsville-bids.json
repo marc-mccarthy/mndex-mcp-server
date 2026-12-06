@@ -1,0 +1,17 @@
+{
+  "projects_out_for_bids": {
+    "questcdn_url": "https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=7093&group=7093"
+  },
+  "requests_for_proposal": [
+    {
+      "project": "99-409",
+      "title": "Example Park Playground Replacement RFP",
+      "document_url": "/DocumentCenter/View/99001/Example-Park-Playground-Replacement-RFP-99-409"
+    },
+    {
+      "project": "99-410",
+      "title": "Example Second Park Playground Replacement RFP",
+      "document_url": "/DocumentCenter/View/99002/Example-Second-Park-Playground-Replacement-RFP-99-410"
+    }
+  ]
+}

@@ -783,3 +783,29 @@
   status: verified
   priority: 2
   notes: Joomla page. Each award is one sentence with bid date, award date, awardee and base-bid amount, linking the Ad for Bid PDF (items, QuestCDN number, deadline). Open Public Works bids are only on QuestCDN. Eagan has 22 more awards in connex.
+- id: burnsville-bids
+  name: City of Burnsville Bids and RFPs (city website)
+  agency: City of Burnsville
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.burnsvillemn.gov/501/Bids-and-RFPs
+  auth: none
+  terms_summary: 'copyright page footer "© 2006-2026 Burnsville and its representatives. All rights reserved."; no terms of use, reuse or bot clause; robots.txt disallows only the unused /bids.aspx for named AI and SEO crawlers, Crawl-delay 10'
+  terms_url: https://www.burnsvillemn.gov/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Burnsville; its construction bids are on QuestCDN (provider 7093, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: one page daily; key RFPs by project number, set removed_at when one disappears
+  est_records: 6 open RFPs on 2026-12-06
+  join_keys: city project number (NN-NNN), Document Center id, agency (City of Burnsville)
+  sample_path: samples/burnsville-bids/
+  fixture_path: fixtures/burnsville-bids.json
+  status: verified
+  priority: 3
+  notes: CivicPlus content page, not the Bids module. RFPs are PDF links with project number and title only; the due date is inside the PDF. Construction bids link to QuestCDN. The page is the city's alternative dissemination under Minn. Stat. 331A.03 subd. 3. Burnsville has 37 awards in connex.
