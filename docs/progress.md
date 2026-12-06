@@ -110,3 +110,9 @@ PART 0 COMPLETE
   commercial license cost is unknown and never asked for. Their status is already needs-human.
 - Next: Rochester bids, then Duluth, Bloomington and the rest of the 20 largest cities, then building-permit
   portals.
+- 2026-12-06, Part 1 discovery: `rochester-bids` verified, priority 2. The city's GovStack page lists active
+  RFPs and RFQs in an accordion (1 on 2026-12-06, an RFQ due 2026-10-21 and still listed), with PDF links and
+  prose dates, no bid numbers and no awards. Electronic bids go through UCCS bidVAULT (login-only, never used);
+  Public Works contracts and 359 awards are already in `connex`, airport plans on QuestCDN. Footer copyright
+  and no terms of use, so automation_allowed unclear; cost_model free; access-options row added. Next: Duluth
+  bids, then Bloomington and the rest of the 20 largest cities, then building-permit portals.

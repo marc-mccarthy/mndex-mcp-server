@@ -471,3 +471,29 @@
   status: verified
   priority: 1
   notes: Infor FSM JSON lists with fk/lk key paging. Plain HTTP works after following the stpaulbids.com redirect chain with a cookie jar. Times are UTC (YYYYMMDDhhmmss00). Tabulation PDFs are "as read" bids with supplier addresses, not awards; plan-holder AwardedStatus is the award signal. Store plan-holder company, supplier id and awarded status only, not contact names, emails or phones.
+- id: rochester-bids
+  name: City of Rochester Bid & Proposal Requests page (active RFPs and RFQs, city website)
+  agency: City of Rochester (City Clerk)
+  part: 1
+  audience: service providers, consultants, contractors, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.rochestermn.gov/business-development/bid-proposal-requests/
+  auth: none
+  terms_summary: footer "© 2026 City of Rochester"; no terms of use, reuse or bot clause (the privacy policy only cites the Minnesota Government Data Practices Act); robots.txt disallows only CMS paths
+  terms_url: https://www.rochestermn.gov/privacy-policy/
+  automation_allowed: unclear
+  better_route: ask the Rochester City Clerk for written OK to republish solicitations; Public Works and airport construction bids are in connex (OneOffice) and QuestCDN
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: fetch the page daily; diff accordion items by title; removed_at when an item drops out
+  est_records: 1 active RFQ on 2026-12-06 (due 2026-10-21, still listed)
+  join_keys: solicitation title, agency (City of Rochester)
+  sample_path: samples/rochester-bids/
+  fixture_path: fixtures/rochester-bids.json
+  status: verified
+  priority: 2
+  notes: GovStack (Umbraco) accordion, one item per solicitation with PDF links and Opened and Due dates in prose. No bid number, no awards. Electronic bids go through UCCS bidVAULT (login-only Nuxt app, same platform as connex); Public Works bids and awards (359) come from connex. Items stay listed after their due date.

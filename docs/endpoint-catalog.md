@@ -341,3 +341,24 @@ The event-specific rows (event 1778, event 1750) stand for every event: the path
 `SourcingEvent[ByCompany](<company>,<event>)`. The `BidTabulation` row returns a PDF built on request. `apps`,
 `banner/home` (the POST is telemetry), `LandingPageWidget` and `SSOCfgInfoServlet` are app-shell calls with no
 records. The capture's `developer.mozilla.org` script find is not an endpoint.
+
+### rochester-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.rochestermn.gov/business-development/bid-proposal-requests/` | `unclear` | sample, capture | not built |
+| GET    | `https://media-002-us.cdn.govstack.com/rochestermn-us/media/tp0fomzl/rfq_link_10_2.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.rochestermn.gov/privacy-policy/` | `unclear` | sample | not built |
+| GET    | `https://www.rochestermn.gov/search` | `unclear` | capture | not built |
+| GET    | `https://www.rochestermn.gov/api/assets/`, `https://www.rochestermn.gov/api/core/bitstreams/`, `https://www.rochestermn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://bidvault.uccs.com/` | `login` | sample, capture | not built |
+| GET    | `https://bidvault.uccs.com/api/auth/expires` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/table/construction/public:contract`, `https://bidvault.uccs.com/api/table/construction/contract`, `https://bidvault.uccs.com/api/table/construction/project` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/auth/login`, `https://bidvault.uccs.com/api/auth/session`, `https://bidvault.uccs.com/api/oauth2/token` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/synergy/connex`, `https://bidvault.uccs.com/api/synergy/connex/agency` | `login` | capture | not built |
+| POST   | `https://bidvault.uccs.com/api/sentry-tunnel` | `login` | capture | not built |
+
+The capture also lists about 70 more bidVAULT `/api/table/...` and `/api/settings/...` paths mined from its
+scripts (journals, payments, documents, users); all sit behind the bidVAULT login and are not listed one by
+one. The `/rochestermn.gov/api/...` paths are script finds from the GovStack theme, not called on load.
+Rochester's OneOffice bidding and awards are catalogued under `connex`, airport plans under `questcdn`.

@@ -1,0 +1,25 @@
+{
+  "active_requests": [
+    {
+      "title": "Request for Proposals: Example Parking Ramp Maintenance Services",
+      "documents": [
+        {
+          "text": "Example Parking Ramp Maintenance Services",
+          "url": "https://media-002-us.cdn.govstack.com/rochestermn-us/media/abc12345/rfp_example_ramp.pdf"
+        },
+        {
+          "text": "City of Rochester Professional Service Compliance Requirements",
+          "url": "https://media-002-us.cdn.govstack.com/rochestermn-us/media/def67890/bid-specification-language-example.pdf"
+        }
+      ],
+      "opened": "January 4, 2099",
+      "due": "2:00 p.m. Central Standard Time, January 25, 2099"
+    },
+    {
+      "title": "Electronic Bid Requests",
+      "documents": [{ "text": "BidVault", "url": "https://bidvault.uccs.com/" }],
+      "opened": null,
+      "due": null
+    }
+  ]
+}
