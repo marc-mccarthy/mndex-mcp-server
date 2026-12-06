@@ -323,3 +323,11 @@ PART 0 COMPLETE
   (15 PDFs since 2025-09) are totals by permit type only: 711 permits and $19.7 million value in 2026-11, no
   permit numbers, addresses or contractors. Next: Blaine, St. Cloud, Eagan, Burnsville, Coon Rapids permits
   (check each for LOGIS or BS&A first), then the metro counties.
+- 2026-12-06, Part 1 discovery: `blaine-permits` verified, priority 1. Blaine runs iMS (Intuitive Municipal
+  Solutions) with a Guest sign-in: a permit search by Issued Date (and 27 other criteria) whose Download
+  posts to Find3Export and redirects to a CSV of every match. Works over plain HTTP with a cookie jar. 433
+  permits issued in 2026-11, 340 in 2020-01, with permit number, type, subtype, milestone, address,
+  applicant (usually the contractor) and description; no issue date in the CSV, so ingestion searches one
+  day at a time. No iMS terms, robots.txt 404, city footer "All rights reserved", so automation_allowed
+  unclear; cost_model free; access-options row added. Next: St. Cloud, Eagan, Burnsville, Coon Rapids
+  permits (check each for LOGIS, BS&A or iMS first), then the metro counties.

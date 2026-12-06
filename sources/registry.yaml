@@ -1277,3 +1277,29 @@
   status: skipped
   priority: 3
   notes: Each PDF gives counts, construction value and fees billed by permit type for the month and year to date, plus fee totals; no permit numbers, addresses, contractors or owners. Per-permit records are in BS&A Online uid 3059, whose terms forbid bots (bsa-online). Could back a later city permit statistics tool.
+- id: blaine-permits
+  name: City of Blaine iMS guest permit search and CSV export
+  agency: City of Blaine, Building Inspections (iMS hosted by Intuitive Municipal Solutions, LLC)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_html
+  url: https://blaine.ims16.com/ims/Find3?cat=Permits
+  auth: none (Guest sign-in at /ims/Account/Anonymous sets session cookies; antiforgery token from the page)
+  terms_summary: 'no terms of use on iMS or ims16.com; iMS footer "© 2026 - Intuitive Municipal Solutions, LLC"; city footer "All content © 2006-2026 Blaine, MN and its representatives. All rights reserved."; blaine.ims16.com/robots.txt 404'
+  terms_url: https://www.blainemn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish, or a scheduled permit export, from Blaine Building Inspections
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (permits appear when issued)
+  incremental_strategy: daily guest sign-in, then one Issued Date search per day for the last 7 days and the CSV export of each; upsert by RecordNumber with issued_date = the searched day and content_hash; weekly Finaled Date search for milestone changes; backfill one day per request
+  est_records: 433 permits issued in 2026-11, 340 in 2020-01; about 4,000 to 5,000 a year; history since at least 2020
+  join_keys: RecordNumber; Address (street, Blaine) to metrogis-parcels (Anoka and Ramsey); Applicant = contractor company name (no license number) to dli-licenses
+  sample_path: samples/blaine-permits/
+  fixture_path: fixtures/blaine-permits.json
+  status: verified
+  priority: 1
+  notes: CSV has permit number, type, subtype, milestone, address, county, applicant and description, but no issue date (search one day at a time), valuation, owner or parcel. Detail pages (Base/Details?EncrID=) add contacts by role (Contractor, Owner), charges and reviews. Residential, commercial, fire, sign and hydrant permits; no electrical type seen. Guest mode also searches planning cases, business and rental licenses and contractor licenses (not evaluated).

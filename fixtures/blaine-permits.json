@@ -1,0 +1,29 @@
+{
+  "searchPage": {
+    "url": "https://blaine.ims16.com/ims/Find3?cat=Permits",
+    "requestVerificationToken": "SYNTHETIC_TOKEN",
+    "searchForm": {
+      "find3SearchCriteria[0].find3Definition.cat": "Permits",
+      "find3SearchCriteria[0].find3Definition.PromptType": "1",
+      "find3SearchCriteria[0].find3Definition.StoredProcedureName": "dbo.iMSFind3PermitsIssuedDate",
+      "find3SearchCriteria[0].DateRange": "Custom",
+      "find3SearchCriteria[0].DateStart": "2099-01-05",
+      "find3SearchCriteria[0].DateEnd": "2099-01-05"
+    },
+    "searchRedirect": "https://blaine.ims16.com/ims/Find3/Results?cat=Permits",
+    "exportForm": {
+      "cat": "Permits",
+      "sortOrder": "baseno_desc",
+      "AddrSearchEncrID": ""
+    },
+    "exportRedirect": "https://blaine.ims16.com/ims/SearchExport.csv?cat=Permits&CurrentUserId=00000000-0000-0000-0000-000000000000"
+  },
+  "export": {
+    "contentType": "text/csv",
+    "csv": "SearchDateAndTime,RecordNumber,Type,SubType,Milestone,Address,City,County,Applicant,Description\r\nJan  6 2099 12:00PM,B99-00001,BLDG - Residential,Deck Only,Issued,100 Example Ave Ne,Blaine,,Example Decks LLC,Deck Permit\r\nJan  6 2099 12:00PM,B99-00002,BLDG - Commercial,Tenant Finish (new tenants),Issued,200 Sample St NE # 110,Blaine,Anoka,\"Sample Builders, LLC\",Tenant Finish - Sample Cafe\r\nJan  6 2099 12:00PM,PL99-0001,Sign Permit,Permanent,Finaled,300 Test Blvd Ne,Blaine,,Test Signs Inc,TEST BAKERY\r\nJan  6 2099 12:00PM,B99-00003,BLDG - Residential,Alteration/Remodel/Repair,Cancelled,400 Fake Ln Ne,Blaine,,Pat Example ,Basement Finish\r\n"
+  },
+  "detail": {
+    "url": "https://blaine.ims16.com/ims/Base/Details?EncrID=100000001",
+    "text": "B99-00001\nBLDG - Residential | Deck Only\n Issued 01/05/2099\n Location & Permit Description\nLocation\n100 Example Ave Ne\nBlaine, MN 55449\n Charges\nTotal Charges\n$150.00\nPayments\n($150.00)\nBalance Due\n$0.00\n Contacts\nApplicant\nExample Decks LLC\nOwner\nPat Example\nContractor\nExample Decks LLC\n"
+  }
+}

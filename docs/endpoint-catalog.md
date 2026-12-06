@@ -777,3 +777,21 @@ Cloudflare blocks MNdex on this page; the permit portal behind it is not identif
 
 `AMID=73` lists the monthly reports; `ADID=<n>` returns one PDF of totals by permit type (skipped: no
 per-permit records).
+
+### blaine-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://blaine.ims16.com/ims/Account/Anonymous?returnUrl=%2Fims` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Find3?cat=Permits` | `unclear` | sample | not built |
+| POST   | `https://blaine.ims16.com/ims/Find3?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Find3/Results?cat=Permits` | `unclear` | sample | not built |
+| POST   | `https://blaine.ims16.com/ims/Find3/Find3Export?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/SearchExport.csv?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Base/Details?EncrID=714231809` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Reports?cat=Permits` | `unclear` | docs | not built |
+| POST   | `https://blaine.ims16.com/ims/xActionRules/GetRules` | `unclear` | capture | not built |
+| POST   | `https://blaine.ims16.com/ims/xLinks/GetLinks` | `unclear` | capture | not built |
+
+`Find3` and `Reports` take `cat=Permits`, `Approvals`, `Licenses`, `Locations` or `Pros`; the export URL
+carries the guest's `CurrentUserId` (`docs/sources/blaine-permits.md`).
