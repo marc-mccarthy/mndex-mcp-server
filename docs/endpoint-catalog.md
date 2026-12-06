@@ -362,3 +362,16 @@ The capture also lists about 70 more bidVAULT `/api/table/...` and `/api/setting
 scripts (journals, payments, documents, users); all sit behind the bidVAULT login and are not listed one by
 one. The `/rochestermn.gov/api/...` paths are script finds from the GovStack theme, not called on load.
 Rochester's OneOffice bidding and awards are catalogued under `connex`, airport plans under `questcdn`.
+
+### duluth-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://duluthmn.gov/purchasing/bids-request-for-proposals/` | `unclear` | sample, capture | not built |
+| GET    | `https://duluthmn.gov/media/rvtlrn4n/26-aa03-bid-summary.pdf` | `unclear` | sample | not built |
+| GET    | `https://duluthmn.gov/disclaimers/` | `unclear` | sample | not built |
+| GET    | `https://duluthmn.gov/api/assets/`, `https://duluthmn.gov/api/core/bitstreams/`, `https://duluthmn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://www.bidexpress.com/` | `login` | docs | not built |
+
+The bid summary row stands for every `/media/<key>/<name>.pdf` document the page links (2,078). The
+`/api/...` paths are script finds from the site theme, not called on load.

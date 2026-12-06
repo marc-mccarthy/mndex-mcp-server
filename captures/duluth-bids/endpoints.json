@@ -1,0 +1,193 @@
+{
+  "source": "duluth-bids",
+  "updatedAt": "2026-12-06T17:05:59.429Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/duluthmn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://duluthmn.gov/purchasing/bids-request-for-proposals/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_eu",
+        "_fv",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dt",
+        "gjid",
+        "jid",
+        "sr",
+        "t",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://duluthlibrary.org/services/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://duluthmn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://duluthmn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://duluthmn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://duluthmn.gov/purchasing/bids-request-for-proposals/"
+      ],
+      "count": 1
+    }
+  ]
+}

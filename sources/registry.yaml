@@ -497,3 +497,29 @@
   status: verified
   priority: 2
   notes: GovStack (Umbraco) accordion, one item per solicitation with PDF links and Opened and Due dates in prose. No bid number, no awards. Electronic bids go through UCCS bidVAULT (login-only Nuxt app, same platform as connex); Public Works bids and awards (359) come from connex. Items stay listed after their due date.
+- id: duluth-bids
+  name: City of Duluth Bids & Request for Proposals page (current and archived solicitations since 2019, with bid summaries)
+  agency: City of Duluth (Purchasing Office)
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://duluthmn.gov/purchasing/bids-request-for-proposals/
+  auth: none for the page and PDFs; free Bid Express account for full bid packages
+  terms_summary: 'Disclaimers page, "Copyright": the City retains copyright and "you may not: distribute the text or graphics to others without the express written permission of the City of Duluth; \"mirror\" this information on your server without our permission; or modify or re-use the text or graphics" and "Commercial use of the materials is prohibited without the written permission of the City of Duluth."; no bot clause; no robots.txt (404)'
+  terms_url: https://duluthmn.gov/disclaimers/
+  automation_allowed: unclear
+  better_route: written permission for commercial use and republishing from the Duluth Purchasing Office (purchasing@duluthmn.gov); full packages on Bid Express (free account); road and utility awards are in connex
+  access_mode: stored
+  cost: free
+  cost_model: non-commercial-only
+  update_frequency: daily
+  incremental_strategy: fetch the page daily; diff solicitations by number (26-99779, 27-AA01); fetch the bid summary PDF when one appears under a solicitation; removed_at never expected (closed items move to the year archive)
+  est_records: 3 current; about 607 solicitations 2019-2026 in 8 year folders; 317 bid summary or tabulation PDFs; 2,078 PDFs in all
+  join_keys: solicitation number (YY-99nnn bids, YY-AAnn RFPs, YY-0nnn), bidder company names in bid summaries (to licenses and businesses), agency (City of Duluth)
+  sample_path: samples/duluth-bids/
+  fixture_path: fixtures/duluth-bids.json
+  status: needs-human
+  priority: 1
+  notes: One 800 KB Umbraco page, a nested list (rfp-current-bids, rfp-archived-bids by year) of solicitation buttons, each with its PDFs (invitation, addenda, planholder list, bid summary). Bid summaries are spreadsheet-style PDFs listing every bidder and price; layout varies by bid. Out of scope for the free build until the city gives written permission for commercial use; captured, sampled and documented so it can be built then.

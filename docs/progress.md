@@ -116,3 +116,14 @@ PART 0 COMPLETE
   Public Works contracts and 359 awards are already in `connex`, airport plans on QuestCDN. Footer copyright
   and no terms of use, so automation_allowed unclear; cost_model free; access-options row added. Next: Duluth
   bids, then Bloomington and the rest of the 20 largest cities, then building-permit portals.
+- 2026-12-06, Part 1 discovery: `duluth-bids` needs-human, priority 1. One Umbraco page lists 3 current and
+  about 607 archived bids and RFPs since 2019, each with its PDFs, including 317 bid summaries that name every
+  bidder and price. Plain HTTP, no robots.txt, no bot clause; full packages are on Bid Express (free account,
+  never used). The disclaimers page says "Commercial use of the materials is prohibited without the written
+  permission of the City of Duluth", so cost_model non-commercial-only; captured, sampled and fixture written
+  so it can be built once permission is given; access-options row added.
+- DECISION: `duluth-bids` is non-commercial-only and out of the build, because its terms ban commercial use
+  by name. `minneapolis-bids` stays verified with automation_allowed unclear: its terms ban reuse without
+  consent in general rather than commercial use, which the cost step leaves to automation_allowed. The owner
+  may want to treat both the same; both have access-options rows.
+- Next: Bloomington bids, then the rest of the 20 largest cities, then building-permit portals.
