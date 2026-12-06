@@ -908,3 +908,13 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `brooklyn-park-permits` reads a loaded month only once, so a report replaced after loading and later
   status changes (`Permit Issued` to `Permit Complete`) are not seen; square footage and the event report's staff
   User column are not stored.
+- 2026-12-06, Part 1 build: PDF reader cell-split chunk. St. Cloud's monthly permit report draws several table cells
+  in one TJ (`[(10/21/2026) -2454 (11/4/2026) -3344 ($31,743.59)] TJ`), so `src/ingest/pdf.ts` now splits a TJ at a
+  gap wider than an em into separate items, each at its true x from glyph widths (`/Widths`, `/MissingWidth`, Type0
+  `/W` and `/DW`) and text state (Tf size, Tc, Tw, Tz, `"`). Widths are read only when a split needs them; a font
+  without one then fails loudly. Live check (2026-12-06): the November 2026 St. Cloud report's header splits into
+  its ten columns (`Site Address` at x 89.6 ... `Issued Date` at 661.4) and rows into dated cells; the Brooklyn Park
+  November reports, whose gaps never pass -250, still parse to 181 permits, all joined to their issue events. 27
+  tests pass (PDF and Brooklyn Park); 100% coverage of pdf.ts; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (two
+  Biome `useIterableCallbackReturn` errors: fixed), PASS; post-test PASS. Next: `st-cloud-permits` ingestion.

@@ -249,6 +249,16 @@ interface Font {
   codeBytes: number;
   map: Map<number, string>;
   simple: boolean;
+  // Glyph widths in thousandths of an em; read only when a TJ gap splits a string into cells.
+  widths: Map<number, number>;
+  defaultWidth: number | undefined;
+}
+
+interface TextState {
+  size: number;
+  charSpacing: number;
+  wordSpacing: number;
+  scale: number;
 }
 
 function utf16(bytes: string): string {
@@ -319,6 +329,50 @@ function decodeText(font: Font, bytes: string): string {
   return out;
 }
 
+// A /W range of more codes than two bytes can hold is malformed.
+const MAX_WIDTH_RANGE = 0xffff;
+
+function fontWidths(pdf: PdfFile, dict: Map<string, PdfValue>): Pick<Font, 'widths' | 'defaultWidth'> {
+  const widths = new Map<number, number>();
+  const number = (value: PdfValue | undefined) => pdf.resolve(value) as number;
+  if (dict.get('Subtype') === 'Type0') {
+    const descendant = pdf.dict((pdf.resolve(dict.get('DescendantFonts')) as PdfValue[] | undefined)?.[0]);
+    const list = (pdf.resolve(descendant?.get('W')) as PdfValue[] | undefined) ?? [];
+    for (let i = 0; i + 1 < list.length; ) {
+      const first = number(list[i]);
+      const next = pdf.resolve(list[i + 1]);
+      if (Array.isArray(next)) {
+        for (const [k, value] of next.entries()) widths.set(first + k, number(value));
+        i += 2;
+        continue;
+      }
+      const last = next as number;
+      if (last - first > MAX_WIDTH_RANGE) throw new Error('pdf: glyph width range is too large');
+      for (let code = first; code <= last; code++) widths.set(code, number(list[i + 2]));
+      i += 3;
+    }
+    return { widths, defaultWidth: (pdf.resolve(descendant?.get('DW')) as number | undefined) ?? 1000 };
+  }
+  const list = pdf.resolve(dict.get('Widths')) as PdfValue[] | undefined;
+  if (list === undefined) return { widths, defaultWidth: undefined };
+  const first = (pdf.resolve(dict.get('FirstChar')) as number | undefined) ?? 0;
+  for (const [k, value] of list.entries()) widths.set(first + k, number(value));
+  const missing = pdf.dict(dict.get('FontDescriptor'))?.get('MissingWidth');
+  return { widths, defaultWidth: (pdf.resolve(missing) as number | undefined) ?? 0 };
+}
+
+// How far a string moves the text position, in unscaled text space.
+function textWidth(font: Font, bytes: string, state: TextState): number {
+  let width = 0;
+  for (let i = 0; i + font.codeBytes <= bytes.length; i += font.codeBytes) {
+    const code = codeOf(bytes.slice(i, i + font.codeBytes));
+    const glyph = font.widths.get(code) ?? font.defaultWidth;
+    if (glyph === undefined) throw new Error(`pdf: a font has no width for code ${code}`);
+    width += (glyph / 1000) * state.size + state.charSpacing + (font.codeBytes === 1 && code === 32 ? state.wordSpacing : 0);
+  }
+  return width * state.scale;
+}
+
 type Matrix = [number, number, number, number, number, number];
 const IDENTITY: Matrix = [1, 0, 0, 1, 0, 0];
 
@@ -333,8 +387,10 @@ function multiply(m: Matrix, n: Matrix): Matrix {
   ];
 }
 
-// A kerning gap wider than a quarter em reads as a space between words.
+// A kerning gap wider than a quarter em reads as a space between words; one wider than an em separates two table
+// cells that one TJ draws, so each cell becomes its own item at its own x.
 const WORD_GAP = -250;
+const CELL_GAP = -1000;
 
 class PageReader {
   readonly items: TextItem[] = [];
@@ -355,7 +411,12 @@ class PageReader {
     const toUnicode = dict.get('ToUnicode');
     if (toUnicode === undefined && !simple) throw new Error(`pdf: font ${name} has no ToUnicode map`);
     const cmap = toUnicode === undefined ? undefined : parseToUnicode(bytesToString(await this.pdf.streamData(toUnicode)));
-    const font: Font = { codeBytes: cmap?.codeBytes ?? (simple ? 1 : 2), map: cmap?.map ?? new Map(), simple };
+    const font: Font = {
+      codeBytes: cmap?.codeBytes ?? (simple ? 1 : 2),
+      map: cmap?.map ?? new Map(),
+      simple,
+      ...fontWidths(this.pdf, dict),
+    };
     this.fonts.set(dict, font);
     return font;
   }
@@ -368,6 +429,7 @@ class PageReader {
     let tlm = IDENTITY;
     let leading = 0;
     let font: Font | undefined;
+    const state: TextState = { size: 0, charSpacing: 0, wordSpacing: 0, scale: 1 };
     let operands: PdfValue[] = [];
     const nums = () => operands as number[];
     const moveLine = (tx: number, ty: number) => {
@@ -377,11 +439,29 @@ class PageReader {
     const show = (parts: PdfValue[]) => {
       const chosen = font;
       if (chosen === undefined) throw new Error(`pdf: page ${this.page} shows text before choosing a font`);
-      const text = parts.map((part) =>
-        part instanceof PdfString ? decodeText(chosen, part.bytes) : (part as number) < WORD_GAP ? ' ' : '',
-      );
-      const at = multiply(tm, ctm);
-      this.items.push({ page: this.page, x: at[4], y: at[5], text: text.join('') });
+      const split = parts.some((part) => typeof part === 'number' && part < CELL_GAP);
+      let text = '';
+      let start = 0;
+      let offset = 0;
+      const push = () => {
+        const at = multiply(multiply([1, 0, 0, 1, start, 0], tm), ctm);
+        this.items.push({ page: this.page, x: at[4], y: at[5], text });
+      };
+      for (const part of parts) {
+        if (part instanceof PdfString) {
+          text += decodeText(chosen, part.bytes);
+          if (split) offset += textWidth(chosen, part.bytes, state);
+          continue;
+        }
+        const gap = part as number;
+        if (split) offset -= (gap / 1000) * state.size * state.scale;
+        if (gap < CELL_GAP) {
+          push();
+          text = '';
+          start = offset;
+        } else if (gap < WORD_GAP) text += ' ';
+      }
+      push();
     };
     for (let item = readItem(lx); item !== undefined; item = readItem(lx)) {
       if (!(item instanceof Op)) {
@@ -404,6 +484,16 @@ class PageReader {
           break;
         case 'Tf':
           font = await this.font(resources, operands[0] as string);
+          state.size = nums()[1];
+          break;
+        case 'Tc':
+          state.charSpacing = nums()[0];
+          break;
+        case 'Tw':
+          state.wordSpacing = nums()[0];
+          break;
+        case 'Tz':
+          state.scale = nums()[0] / 100;
           break;
         case 'TL':
           leading = nums()[0];
@@ -425,8 +515,13 @@ class PageReader {
         case 'Tj':
           show(operands.slice(0, 1));
           break;
-        case "'":
         case '"':
+          state.wordSpacing = nums()[0];
+          state.charSpacing = nums()[1];
+          moveLine(0, -leading);
+          show(operands.slice(-1));
+          break;
+        case "'":
           moveLine(0, -leading);
           show(operands.slice(-1));
           break;

@@ -81,6 +81,53 @@ describe('readPdfText', () => {
     expect(items.map((item) => item.text)).toEqual(['ZB', 'Q', 'Z', 'a\nb\rc\td\be\ff\\gqhijk(l)m', 'A@']);
   });
 
+  it('splits a TJ at gaps wider than an em into cells placed by glyph widths and text state', async () => {
+    const content = [
+      'BT /F6 10 Tf 1 0 0 1 100 200 Tm [(AB) -300 (A) -2000 (B A)] TJ',
+      '1 0 0 1 0 100 Tm 2 Tw 1 Tc 50 Tz [(A B) -2000 (A)] TJ',
+      '0 Tc 0 Tw 100 Tz 1 0 0 1 0 50 Tm 3 1 (A) " [( ) -2000 (B)] TJ',
+      '/F7 10 Tf 0 Tc 0 Tw 1 0 0 1 0 0 Tm [(A) -2000 (A)] TJ',
+      '/F8 10 Tf [<00010002> -1500 <0003> -1500 <0009>] TJ',
+      '/F9 10 Tf [<0001> -1500 <0001>] TJ ET',
+    ].join('\n');
+    const extra = {
+      10: '<< /Subtype /TrueType /FirstChar 65 /Widths [500 11 0 R] /FontDescriptor << /MissingWidth 400 >> >>',
+      11: '600',
+      12: '<< /Subtype /Type1 /Widths [100] >>',
+      13: '<< /Subtype /Type0 /ToUnicode 15 0 R /DescendantFonts [<< /W [1 [500 600] 3 4 700] /DW 300 >>] >>',
+      14: '<< /Subtype /Type0 /ToUnicode 15 0 R /DescendantFonts 16 0 R >>',
+      15: { data: '1 begincodespacerange <0000> <FFFF> endcodespacerange 1 beginbfrange <0001> <0009> <0041> endbfrange' },
+      16: '[<< >>]',
+    };
+    const resources = '/Font << /F6 10 0 R /F7 12 0 R /F8 13 0 R /F9 14 0 R >>';
+    const items = await readPdfText(await onePage(content, extra, resources));
+    expect(items.map(({ x, y, text }) => [x, y, text])).toEqual([
+      [100, 200, 'AB A'],
+      [139, 200, 'B A'],
+      [0, 100, 'A B'],
+      [20, 100, 'A'],
+      [0, 50, 'A'],
+      [0, 50, ' '],
+      [28, 50, 'B'],
+      [0, 0, 'A'],
+      [20, 0, 'A'],
+      [0, 0, 'AB'],
+      [26, 0, 'C'],
+      [48, 0, 'I'],
+      [0, 0, 'A'],
+      [25, 0, 'A'],
+    ]);
+  });
+
+  it('fails clearly when a split TJ needs a width the font lacks', async () => {
+    const extra = { 10: '<< /Subtype /Type0 /ToUnicode 11 0 R /DescendantFonts [<< /W [0 70000 500] >>] >>', 11: { data: '' } };
+    const resources = '/Font << /F1 4 0 R /F2 10 0 R >>';
+    await expect(readPdfText(await onePage('BT /F1 10 Tf [(A) -2000 (B)] TJ ET', extra, resources))).rejects.toThrow(
+      'pdf: a font has no width for code 65',
+    );
+    await expect(readPdfText(await onePage('BT /F2 10 Tf ET', extra, resources))).rejects.toThrow('pdf: glyph width range is too large');
+  });
+
   it('reads an empty page tree and a page with no contents', async () => {
     const empty = await buildPdf({ 1: '<< /Type /Catalog /Pages 2 0 R >>', 2: '<< /Type /Pages >>' });
     expect(await readPdfText(empty)).toEqual([]);
