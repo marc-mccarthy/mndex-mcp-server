@@ -120,3 +120,14 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | Method | Path                                                     | Class           | Evidence | Tool      |
 | ------ | -------------------------------------------------------- | --------------- | -------- | --------- |
 | GET    | `https://qcpi.questcdn.com/cdn/posting/`                 | `blocked-terms` | docs     | not built |
+
+### hennepin-procureware
+
+| Method    | Path                                                         | Class     | Evidence        | Tool      |
+| --------- | ------------------------------------------------------------ | --------- | --------------- | --------- |
+| GET       | `https://hennepin.procureware.com/Bids`                      | `unclear` | docs            | not built |
+| POST      | `https://hennepin.procureware.com/domain/Generic/Grid`       | `unclear` | sample, capture | not built |
+| GET, POST | `https://hennepin.procureware.com/domain/Abe/RenderViewAjax` | `unclear` | capture         | not built |
+| GET       | `https://hennepin.procureware.com/signalr/negotiate`         | `unclear` | capture         | not built |
+| GET       | `https://hennepin.procureware.com/signalr/start`             | `unclear` | capture         | not built |
+| POST      | `https://hennepin.procureware.com/signalr/send`              | `unclear` | capture         | not built |

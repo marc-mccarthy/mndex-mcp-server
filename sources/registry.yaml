@@ -124,3 +124,28 @@
   status: needs-human
   priority: 1
   notes: Never fetched beyond robots.txt, the home page and the terms PDF (HARD RULE 2). Construction bids from agencies that use QuestCDN must come from their own sites or a Hubexo license.
+- id: hennepin-procureware
+  name: Hennepin County ProcureWare Bids (construction and transportation)
+  agency: Hennepin County Purchasing and Contract Services
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: county
+  record_type: bid
+  access_method: page_json
+  url: https://hennepin.procureware.com/Bids
+  auth: none to view the list; account to download documents and bid
+  terms_summary: no terms linked; robots.txt disallows all; grid JSON returns 403 to non-browser clients
+  terms_url: https://hennepin.procureware.com/robots.txt
+  automation_allowed: unclear
+  better_route: ask Hennepin County Purchasing and Contract Services for a bid and award feed or a data request
+  access_mode: stored
+  cost: free
+  update_frequency: weekly
+  incremental_strategy: page newest first by bid number, stop at a known unchanged bid; status and awardee changes update by content_hash
+  est_records: 217
+  join_keys: bid number, awardee company name (to businesses and licenses by name), NAICS code
+  sample_path: samples/hennepin-procureware/
+  fixture_path: fixtures/hennepin-procureware.json
+  status: needs-human
+  priority: 1
+  notes: Includes awardees (contract award signal). Goods and services bids are on the county PeopleSoft Supplier Portal (supplier.hennepin.us), not yet evaluated.

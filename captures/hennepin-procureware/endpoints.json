@@ -1,0 +1,196 @@
+{
+  "source": "hennepin-procureware",
+  "updatedAt": "2026-12-06T11:16:29.886Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://hennepin.procureware.com/domain/Abe/RenderViewAjax",
+      "query": [
+        "CurrMenu",
+        "CurrUser",
+        "EntityGuid",
+        "FieldSetters",
+        "baseEntityId",
+        "baseEntityName",
+        "deactivatedIds",
+        "dom",
+        "excludeIds",
+        "fkGrandparentId",
+        "hex",
+        "hex2",
+        "id",
+        "isPrimaryLayout",
+        "mode",
+        "parentEntityId",
+        "parentEntityName",
+        "primId",
+        "selectedIds",
+        "treeId",
+        "view",
+        "viewModelName"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://hennepin.procureware.com/signalr/negotiate",
+      "query": [
+        "_",
+        "clientProtocol",
+        "connectionData"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://hennepin.procureware.com/signalr/start",
+      "query": [
+        "_",
+        "clientProtocol",
+        "connectionData",
+        "connectionToken",
+        "transport"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://hennepin.procureware.com/domain/Abe/RenderViewAjax",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://hennepin.procureware.com/domain/Generic/Grid",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://hennepin.procureware.com/signalr/send",
+      "query": [
+        "clientProtocol",
+        "connectionData",
+        "connectionToken",
+        "transport"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_eu",
+        "_fv",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 204,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dt",
+        "gjid",
+        "jid",
+        "sr",
+        "t",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://hennepin.procureware.com/Bids"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

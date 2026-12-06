@@ -17,7 +17,7 @@ Metro parcels come from `metrogis-parcels` (quarterly, fresher); the other opt-i
 | Anoka (metro)      | `metrogis-parcels` |      |         |             |
 | Carver (metro)     | `metrogis-parcels` |      |         |             |
 | Dakota (metro)     | `metrogis-parcels` |      |         |             |
-| Hennepin (metro)   | `metrogis-parcels` |      |         |             |
+| Hennepin (metro)   | `metrogis-parcels` | `hennepin-procureware` (needs-human); goods/services on the Supplier Portal not yet evaluated |         |             |
 | Ramsey (metro)     | `metrogis-parcels` |      |         |             |
 | Scott (metro)      | `metrogis-parcels` |      |         |             |
 | Washington (metro) | `metrogis-parcels` |      |         |             |

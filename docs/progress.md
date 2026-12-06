@@ -33,3 +33,7 @@ PART 0 COMPLETE
 - 2026-12-06, Part 1 discovery: `questcdn` needs-human. Hubexo's terms ban robots and scraping, so its plan
   rooms (state construction bids, many local owners) are never fetched; access-options row added. Next: Hennepin
   County bids and permits, then the other metro counties.
+- 2026-12-06, Part 1 discovery: `hennepin-procureware` needs-human. 217 construction/transportation bids with
+  awardees behind a public Kendo grid, but robots.txt disallows all and the grid JSON returns 403 to non-browser
+  clients. Captured in Playwright with a sample and fixture; access-options row added. Next: Hennepin's
+  PeopleSoft Supplier Portal (goods and services bids), then Ramsey, Dakota, Anoka, Washington, Scott, Carver.
