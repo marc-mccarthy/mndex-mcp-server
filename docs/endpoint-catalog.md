@@ -215,3 +215,9 @@ Dakota's construction and transportation bids are on QuestCDN (groups `7956508` 
 
 Anoka's highway plans are on QuestCDN (group `6091`), catalogued under `questcdn`; its bid documents are on
 Public Purchase, catalogued under `public-purchase`.
+
+### public-purchase
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://publicpurchase.com/gems/anokacounty,mn/buyer/public/home` | `blocked-terms` | docs | not built |

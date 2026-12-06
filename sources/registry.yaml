@@ -276,3 +276,29 @@
   status: verified
   priority: 1
   notes: CivicPlus HTML tables keyed by data-th. Awarded table has awardee and amount (free text, often blank). Current rows stay past their opening date. Bids.aspx module unused. Honor Crawl-delay 10.
+
+- id: public-purchase
+  name: Public Purchase e-procurement (Anoka County and other agencies)
+  agency: Periscope Holdings (hosts solicitations for Anoka County and others)
+  part: 1
+  audience: contractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: none
+  url: https://publicpurchase.com/gems/anokacounty,mn/buyer/public/home
+  auth: none to view listings; account to download documents
+  terms_summary: 'User Agreement bans "any robot, spider, other automatic device, or manual process to monitor, copy or reproduce our web pages" without written permission; view-only users may pass on only agency, title, description, watermarked documents and due date, must credit Public Purchase, and may not charge a fee for bid notices'
+  terms_url: https://www.publicpurchase.com/gems/help/vendor/terms_agreement.html
+  automation_allowed: no
+  better_route: written permission or data license from Public Purchase; otherwise each agency's own bid page (Anoka County lists all its solicitations)
+  access_mode: stored
+  cost: unknown
+  update_frequency: daily
+  incremental_strategy: n/a until licensed
+  est_records: unknown
+  join_keys: agency, bid number
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: Never fetched beyond the user agreement and robots.txt (HARD RULE 2). Anoka's listings are covered by anoka-county-bids; only the documents live here.

@@ -34,5 +34,8 @@ page and the terms PDF to read the terms; no posting page was fetched or capture
 | Owner                          | Plan room URL                                                                                   |
 | ------------------------------ | ----------------------------------------------------------------------------------------------- |
 | Office of State Procurement    | `https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6506969&group=6506969&yr=3`        |
+| Dakota County (transportation) | `https://qcpi.questcdn.com/cdn/posting/?group=7956508&provider=7956508&projType=all`            |
+| Dakota County (facilities)     | `https://qcpi.questcdn.com/cdn/posting/?group=6261&provider=6261`                               |
+| Anoka County (highway)         | `https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6091&group=6091`                  |
 
 Discovery adds an owner here when a county, city or district bid page points to QuestCDN.

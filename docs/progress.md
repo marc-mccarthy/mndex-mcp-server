@@ -60,3 +60,6 @@ PART 0 COMPLETE
   awards), and highway bid openings. Documents are on Public Purchase and QuestCDN. Footer "All rights
   reserved" and no other terms, so automation_allowed unclear; access-options row added. Next: Public Purchase
   (its user agreement bans robots), then Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `public-purchase` needs-human. Its user agreement bans robots and charging
+  others for bid notices taken from the site, so it is never fetched; access-options row added. Added the
+  Dakota and Anoka plan rooms to `docs/sources/questcdn.md`. Next: Washington County bids, then Scott, Carver.
