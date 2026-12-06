@@ -653,3 +653,29 @@
   status: skipped
   priority: 3
   notes: The CivicPlus Bids module is off (/bids.aspx returns the custom 404), Doing Business has no bids link, and site searches for bids, bid opportunities, QuestCDN and advertisement for bids find no listing page. Revisit if the city adds one.
+- id: maple-grove-bids
+  name: City of Maple Grove Bids (CivicPlus Bids module, city website)
+  agency: City of Maple Grove
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.maplegrovemn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on
+  auth: none
+  terms_summary: 'footer "All content © 2006-2026 Maple Grove, MN and its representatives. All rights reserved."; no terms, reuse or bot clause; robots.txt disallows /bids.aspx only for named AI and SEO crawlers (GPTBot, ClaudeBot, CCBot and others), Crawl-delay 10'
+  terms_url: https://www.maplegrovemn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish, or a bid and award feed, from the City of Maple Grove; plans and plan holders are on QuestCDN (terms ban bots)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily
+  incremental_strategy: all-bids list daily; detail for new bidIDs and for any whose status or summary changed
+  est_records: 3 open, 20 in all (24-15 to 26-21) on 2026-12-06; about 20 a year
+  join_keys: bidID, bid number (YY-NN in the title), awardee and bidder company names, agency (City of Maple Grove)
+  sample_path: samples/maple-grove-bids/
+  fixture_path: fixtures/maple-grove-bids.json
+  status: verified
+  priority: 1
+  notes: Same CivicPlus Bids markup as washington-county-bids. Awarded bids carry the council award sentence and often every bidder with amount in the description. Contact is the consulting engineer firm and phone. Plans and plan holders on QuestCDN.

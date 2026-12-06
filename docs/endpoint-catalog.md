@@ -435,3 +435,17 @@ The site search page calls `/Search/Results?searchPhrase=<text>&pageNumber=1&per
 (seen in the browser's request log, not in the saved capture); a `fetch()` of it from the page got the
 Cloudflare block. The Document Center row is a 2025 RFP PDF found by
 search.
+
+### maple-grove-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.maplegrovemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.maplegrovemn.gov/site/copyright` | `unclear` | sample | not built |
+| GET    | `https://www.maplegrovemn.gov/RSSFeed.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.maplegrovemn.gov/antiforgery`, `https://www.maplegrovemn.gov/api/v1/SplashModal/Get`, `https://www.maplegrovemn.gov/Pages/MenuMain/HiddenMainSubMenus`, `https://www.maplegrovemn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://www.maplegrovemn.gov/api/assets/`, `https://www.maplegrovemn.gov/api/core/bitstreams/`, `https://www.maplegrovemn.gov/api/integrated-report`, `https://www.maplegrovemn.gov/api/integrated-report-action`, `https://www.maplegrovemn.gov/api/sharepoint`, `https://www.maplegrovemn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list
+(`?CatID=showStatus&txtSort=Category&showAllBids=on`) and each bid (`?bidID=<id>`). The RSS row is from robots.txt,
+never fetched. The `/api/...` and `.ashx` paths are CivicPlus script finds, not called on load.

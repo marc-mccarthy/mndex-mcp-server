@@ -155,3 +155,9 @@ PART 0 COMPLETE
   Doing Business has no bids link, and site searches find only scattered RFP PDFs; construction bids went
   through QuestCDN per a 2020 notice. Next: Maple Grove, Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
   Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `maple-grove-bids` verified, priority 1. CivicPlus Bids module over plain
+  HTTP, same markup as Washington County: 3 open and 20 in all (24-15 to 26-21). Awarded bids name the awardee
+  and often list every bidder with amount in the description. Plans and plan holders on QuestCDN. Footer "All
+  rights reserved" and robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear;
+  cost_model free; access-options row added. Next: Lakeville, Blaine, St. Cloud, Eagan, Burnsville, Eden
+  Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
