@@ -49,11 +49,11 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | St. Cloud   | `st-cloud-bids` (311 bids since 2012, recent ones with their QuestCDN project number; no awardees; plans on `questcdn`, needs-human) | `st-cloud-permits` (monthly PDF reports since 2022 of every permit issued, about 450 a month, with contractor, dates and building valuation; live status in Accela) |             |
 | Eagan       | `eagan-bids` (recent Public Works awards with awardee and amount, RFPs when posted; open bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) | `eagan-permits` (needs-human: LAMA permit search and Open Data reports behind a Cloudflare challenge) |             |
 | Burnsville  | `burnsville-bids` (open RFPs as PDF links; construction bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) | `burnsville-permits` (monthly PDF reports since 2024-01 of commercial building permits only, about 15 a month, with contractor and valuation; OpenGov search behind Cloudflare Turnstile) |             |
-| Apple Valley | `apple-valley-bids` (14 bids since 2022, construction ones with city and QuestCDN project numbers; no awardees) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
+| Apple Valley | `apple-valley-bids` (14 bids since 2022, construction ones with city and QuestCDN project numbers; no awardees) | `logis-epermits` (every trade, daily, with contractor and dates; 505 issued in 2026-11) |             |
 | Coon Rapids | `coon-rapids-bids` (occasional RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) | `bsa-online` (needs-human: permits only in BS&A Online, whose terms ban bots and commercial use without consent; no city permit reports) |             |
-| Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
-| Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
-| St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
+| Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room | `logis-epermits` (every trade, daily, with contractor and dates; 499 issued in 2026-11) |             |
+| Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) | `logis-epermits` (every trade, daily, with contractor and dates; 694 issued in 2026-11) |             |
+| St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) | `logis-epermits` (every trade, daily, with contractor and dates; 745 issued in 2026-11) |             |
 | Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs | `logis-epermits` (every trade, daily, with contractor and dates; 601 issued in 2026-11) |             |
 | Mankato     | none: `mankato-bids` skipped, the city bids page only links its QuestCDN plan room; RFPs appear in council packets | `mankato-permits` (needs-human: monthly PDF reports of every permit, about 270 a month, with contractor, cost and issue date; Akamai blocks non-browser clients) |             |
 | Moorhead    | `moorhead-bids` (occasional service and materials RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) | `moorhead-permits` (monthly year-to-date New Homes report, about 60 to 100 permits a year, with builder, address, Clay County parcel and valuation; other permits only as monthly totals) |             |
@@ -64,8 +64,9 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Cottage Grove | none (`cottage-grove-bids` skipped: 2 RFPs that closed in 2023, nothing open; construction bids on QuestCDN) | `cottage-grove-permits` (history only: EnerGov search of 71,976 permits through early 2023, with Washington PIN, value and contractor; newer permits are not public, the city takes history requests by email) |             |
 | Roseville   | `connex` (Engineering bids, plan holders, results and abstracts; 64 awards); `roseville-bids` skipped (a few free-text RFQ pages) | `roseville-permits` (Accela search and detail pages, about 6,300 building, electrical, mechanical and plumbing records a year, daily, with Ramsey PIN, valuation, owner and the contractor's DLI license number) |             |
 
-The other largest cities are not evaluated yet. Savage, Ramsey, Crystal, Golden Valley, Farmington, South St.
-Paul, White Bear Lake, Waconia and Le Sueur permits are in `logis-epermits` (not searched yet).
+The other largest cities are not evaluated yet. Savage, Ramsey, Crystal, Golden Valley, South St. Paul, White
+Bear Lake, Waconia and Le Sueur permits are in `logis-epermits` (counts per city in docs/sources/logis-epermits.md).
+Farmington is a LOGIS member but has no public permit search.
 
 ### Statewide
 

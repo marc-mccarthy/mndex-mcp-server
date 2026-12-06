@@ -825,3 +825,27 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: an abstract CSV with no "Bidder Number" block is stored as an award with no awardee rather than an
   error (post-test verifier note 1): every CSV seen has the block, and a cut-off download would fail the CSV parse
   or the Contract Id check first.
+- 2026-12-06, Part 1 build: `saint-paul-bids` retried: `www.stpaulbids.com` still answers `200` with an empty body.
+  Still BLOCKED (above); took `logis-epermits`.
+- 2026-12-06, Part 1 build: `logis-epermits` ingestion chunk. `src/ingest/logis-epermits.ts` runs daily for 14 LOGIS
+  cities: GET `search.aspx`, POST the search (`__EVENTTARGET=m$m$b$b$btnSearch`, issued dates plus the Telerik
+  date-input client state JSON), POST the Excel export from the results page with the dates restated, read the xlsx
+  with `xlsx.ts`, and refuse it unless its rows equal the search's "of N" total. Rows go to permits keyed
+  `<city code>:<Permit #>`, with the contractor in permit_contacts and people_index. The first load reads each city
+  month by month from 12 months back; later runs reread the last 60 days. Live checks (2026-12-06, in-page fetches in
+  a Playwright session): without the client state the search ignores the dates; an export without the dates
+  restated returns only the 10 rows on screen; with both, Maple Grove 2026-11 exported 1,051 rows (95,861 bytes);
+  14 cities searched (about 5,550 permits in 2026-11). 26 tests pass (with the scheduler test); 100% coverage of the
+  new file and the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (stale registry
+  `incremental_strategy`: fixed), FAIL (a test expected `LA` where `normalizeAddress` writes `LN`, normalize.ts:48:
+  expectation fixed), PASS; post-test PASS. Next: another priority-1 source (`state-register`,
+  `brooklyn-park-permits`, `blaine-permits`, `st-cloud-permits`), or retry `saint-paul-bids`.
+- DECISION: `logis-epermits` skips Farmington (`fa`): its `search.aspx?city=fa` shows the city home page, so it has
+  no public permit search.
+- DECISION: `logis-epermits` backfills 12 months, not the decades the search holds: docs/schema/normalized.md sizes
+  permits with one year of LOGIS. Older months can be added later by moving the backfill start.
+- DECISION: `logis-epermits` rereads 60 days of issued permits daily (the source doc said 30) so more finals and
+  cancellations are caught; a final more than 60 days after issue is not seen. Status is cancelled, else finaled,
+  else issued; `expired` is never set because it would change with the calendar, not the source; `expires_on` is
+  stored for queries.

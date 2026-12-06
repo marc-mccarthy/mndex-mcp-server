@@ -1217,14 +1217,14 @@
   cost: free
   cost_model: free
   update_frequency: daily (permits appear when issued)
-  incremental_strategy: per city, daily GET search.aspx then POST the Export to Excel postback for an issued-date window of the last 30 days; upsert by city and Permit # with content_hash; backfill one city-month per request
-  est_records: Maple Grove 1,051 and Edina 601 permits issued in 2026-11; perhaps 6,000 to 10,000 a month across 15 cities; history depth not measured
+  incremental_strategy: per city, daily GET search.aspx, POST the search postback, then POST the Export to Excel postback for an issued-date window of the last 60 days; upsert by city and Permit # with content_hash; the first load reads 12 months back, one city-month per window
+  est_records: about 5,550 permits issued in 2026-11 across the 14 searchable cities (Maple Grove 1,051, Edina 601, Le Sueur 6); history goes back decades (Maple Grove 14,516 issued in 2000)
   join_keys: Permit # (city prefix); Address (street only, add the city) to metrogis-parcels; Contractor company name to dli-licenses (no license number)
   sample_path: samples/logis-epermits/
   fixture_path: fixtures/logis-epermits.json
   status: verified
   priority: 1
-  notes: Every trade (building, electrical, mechanical, plumbing, fire, sign, sewer and water) with type, sub type, work type, description, address, contractor, issued, applied, final, expiration and cancelled dates. No valuation, owner or parcel. Cities and codes are in docs/sources/logis-epermits.md; only Maple Grove and Edina were searched. Covers the permit side of Apple Valley, Eden Prairie, Edina, Minnetonka, St. Louis Park and Maple Grove among the largest cities.
+  notes: Every trade (building, electrical, mechanical, plumbing, fire, sign, sewer and water) with type, sub type, work type, description, address, contractor, issued, applied, final, expiration and cancelled dates. No valuation, owner or parcel. Cities, codes and per-city counts are in docs/sources/logis-epermits.md; Farmington has no public search. Covers the permit side of Apple Valley, Eden Prairie, Edina, Minnetonka, St. Louis Park and Maple Grove among the largest cities.
 - id: woodbury-permits
   name: City of Woodbury building permits (city website, CivicPlus; permit portal not identified)
   agency: City of Woodbury, Building Inspections

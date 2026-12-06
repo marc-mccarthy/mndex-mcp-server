@@ -5,6 +5,7 @@ import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
+import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
@@ -44,6 +45,7 @@ export const SOURCES: IngestSource[] = [
   bloomingtonBids,
   hennepinSupplierPortal,
   mndotLettings,
+  logisEpermits,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

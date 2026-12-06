@@ -35,6 +35,7 @@ describe('runIngest', () => {
       'bloomington-bids',
       'hennepin-supplier-portal',
       'mndot-lettings',
+      'logis-epermits',
     ]);
   });
 
