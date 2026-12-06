@@ -150,3 +150,8 @@ PART 0 COMPLETE
   automation_allowed unclear; cost_model free; needs-human for allowlisting, as for Carver County.
   Access-options row added. Next: Woodbury, Maple Grove, Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
   Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `woodbury-bids` skipped. CivicPlus site behind Cloudflare (403 to plain HTTP
+  and headless Chrome; a Playwright browser works). The Bids module is off (`/bids.aspx` is the custom 404),
+  Doing Business has no bids link, and site searches find only scattered RFP PDFs; construction bids went
+  through QuestCDN per a 2020 notice. Next: Maple Grove, Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
+  Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.

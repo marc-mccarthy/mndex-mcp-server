@@ -422,3 +422,16 @@ catalogued under `questcdn`) and awards under `connex`.
 All plymouthmn.gov rows return 403 to plain HTTP (Akamai) and were read in a Playwright browser. The document
 row stands for every `/home/showpublisheddocument/<docId>/<version>` PDF. The QuestCDN row is Plymouth's plan
 room (provider 7545), linked from the page and never fetched.
+
+### woodbury-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.woodburymn.gov/bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.woodburymn.gov/documentcenter/view/4379` | `unclear` | docs | not built |
+
+No bid listing exists: `/bids.aspx` returns the custom 404 in a browser and 403 (Cloudflare) to plain HTTP.
+The site search page calls `/Search/Results?searchPhrase=<text>&pageNumber=1&perPage=10&departmentId=-1`
+(seen in the browser's request log, not in the saved capture); a `fetch()` of it from the page got the
+Cloudflare block. The Document Center row is a 2025 RFP PDF found by
+search.

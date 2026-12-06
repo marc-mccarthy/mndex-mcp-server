@@ -1,0 +1,290 @@
+{
+  "source": "woodbury-bids",
+  "updatedAt": "2026-12-06T17:16:13.969Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/woodburymn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://heatmaps.monsido.com/v1/settings/nuNe0zoXKHp60Amxr7SJig.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 404,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://js.monitor.azure.com/scripts/b/ai.config.1.cfg.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://listgrowth.ctctcdn.com/v1/9c3e4067ae8d50dc6b4e82c4c3fe9885.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "query": [
+        "csp_test"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://pagecorrect.monsido.com/v1/settings/nuNe0zoXKHp60Amxr7SJig.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://residentagent.civicplus.com/api/v1/public/agents/743C3647-6EB1-4D0B-8022-28D918C17A3E/configuration",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://settings.luckyorange.net/",
+      "query": [
+        "s",
+        "u"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/bids.aspx",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/bids.aspx"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/ImageRepository/Document",
+      "query": [
+        "documentID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 403,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.woodburymn.gov/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report",
+      "query": [
+        "m"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 45
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 204,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.woodburymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.21848655961825525:1796574917:NwzOoTAnJPXvVAg-BVMkfWwrhwmMGrr_wG6ywqQGuYw/a65cedba9b9c511c",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.woodburymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.21848655961825525:1796574917:NwzOoTAnJPXvVAg-BVMkfWwrhwmMGrr_wG6ywqQGuYw/a65cefb3d91e4c9c",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.woodburymn.gov/257/Standard-Project-Manual-Standard-Details"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

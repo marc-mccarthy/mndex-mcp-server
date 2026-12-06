@@ -627,3 +627,29 @@
   status: needs-human
   priority: 2
   notes: Granicus GovAccess accordion with each project's advertisement PDF, plan set and addenda; no due date or bid number on the page. Akamai bot block means no Worker ingestion without allowlisting, as for carver-county-bids.
+- id: woodbury-bids
+  name: City of Woodbury bids and requests for proposals (CivicPlus city website)
+  agency: City of Woodbury
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.woodburymn.gov/
+  auth: none, but Cloudflare (CivicPlus) returns 403 to plain HTTP and headless Chrome, robots.txt included; a Playwright browser reads the site
+  terms_summary: not read; no bid listing was found to evaluate
+  terms_url: none
+  automation_allowed: unclear
+  better_route: ask the City of Woodbury for a bid feed; its construction bids have gone through QuestCDN (a 2020 bid notice requires online bids there) and its newspaper of record
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 listed; the site search finds only scattered RFP PDFs in the Document Center (Wier Drive RFP 2025, utility rate study RFP)
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: The CivicPlus Bids module is off (/bids.aspx returns the custom 404), Doing Business has no bids link, and site searches for bids, bid opportunities, QuestCDN and advertisement for bids find no listing page. Revisit if the city adds one.
