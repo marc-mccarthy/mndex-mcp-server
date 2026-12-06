@@ -275,3 +275,11 @@ PART 0 COMPLETE
   numbers. No open-data layer or report download. The city's Disclaimers forbid commercial use without written
   permission (as for `duluth-bids`), so cost_model non-commercial-only; captured and sampled, access-options
   row added. Next: Bloomington and the other largest cities' permits, then the metro counties.
+- 2026-12-06, Part 1 discovery: `bloomington-permits` verified, priority 2. The CityView permit portal
+  (permits.bloomingtonmn.gov/prodportal) shows a CAPTCHA before every search, so it is recorded and not used.
+  The city posts a "Building Permits Issued" xlsx each month on its Building and Inspections reports page: 71
+  files from 2021-01 to 2026-11, plain HTTP, about 150 building permits a month (147 in 2026-11) with permit
+  number, issue date, tenant, address, scope and valuation, but no contractor, owner, parcel or status. Same
+  layout 2021 to 2026, read in a browser with DecompressionStream('deflate-raw'). Copyright footer, no terms,
+  robots.txt allows the files, so automation_allowed unclear; cost_model free; access-options row added.
+  Next: Plymouth, Brooklyn Park, Maple Grove and the other largest cities' permits, then the metro counties.

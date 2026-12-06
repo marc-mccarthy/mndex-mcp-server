@@ -1,0 +1,184 @@
+{
+  "source": "bloomington-permits",
+  "updatedAt": "2026-12-06T18:02:02.886Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/bloomingtonmn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://permits.bloomingtonmn.gov/prodportal/Permit/Locator",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://permits.bloomingtonmn.gov/prodportal/Permit/Locator"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "gcd",
+        "gjid",
+        "gtm",
+        "jid",
+        "sr",
+        "t",
+        "tag_exp",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.bloomingtonmn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.bloomingtonmn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.bloomingtonmn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports"
+      ],
+      "count": 1
+    }
+  ]
+}

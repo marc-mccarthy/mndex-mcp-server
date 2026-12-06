@@ -698,3 +698,19 @@ CSV export (status only). The capture also holds a Datadog analytics beacon, not
 Commercial use needs the city's written permission (`docs/access-options.md`). The permitdetail and contacts
 calls are the same as `saint-paul-permits`; `captures/duluth-permits/endpoints.json` holds the other 99
 endpoints (page setup, settings, script finds).
+
+### bloomington-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports` | `unclear` | capture | not built |
+| GET    | `https://www.bloomingtonmn.gov/sites/default/files/2026-12/Building-Permits-Issued-November-2026.xlsx` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Permit/Locator` | `unclear` | capture | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Property` | `unclear` | docs | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Planning/Locator` | `unclear` | docs | not built |
+
+Each month's xlsx has its own path under `/sites/default/files/<upload YYYY-MM>/`; read the links from the
+reports page. The CityView portal pages show a CAPTCHA first and are not used. The page capture's other
+endpoints (analytics, accessibility widget, Drupal asset APIs from script finds) are in
+`captures/bloomington-permits/endpoints.json`.
