@@ -30,3 +30,6 @@ PART 0 COMPLETE
   QuestCDN (state construction plan room, also used by many cities and counties), then county bid portals.
 - DECISION: no Worker ingestion for sources behind a bot check or captcha; MNdex does not evade bot protection.
   Such sources get status needs-human and an access-options row.
+- 2026-12-06, Part 1 discovery: `questcdn` needs-human. Hubexo's terms ban robots and scraping, so its plan
+  rooms (state construction bids, many local owners) are never fetched; access-options row added. Next: Hennepin
+  County bids and permits, then the other metro counties.

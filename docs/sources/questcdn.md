@@ -1,0 +1,38 @@
+# QuestCDN Plan Rooms
+
+Created: 2026-12-06 · Last updated: 2026-12-06
+
+QuestCDN (Hubexo US, Inc.) hosts online plan rooms for construction bids. The Office of State Procurement's
+Construction Virtual Plan Room is one
+(`https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6506969&group=6506969&yr=3`), and many Minnesota
+cities, counties and school districts post their construction bids there too. Registry entry: `questcdn`.
+
+## Terms
+
+[Hubexo US Website Terms of Use](https://home.questcdn.com/wp-content/uploads/2025/09/termsOfuse.pdf) (last
+modified March 21, 2025; they cover www.questcdn.com), Prohibited Uses: "you agree not to: ... Use any robot,
+spider, or other automatic device, process, or other unauthorized means to access or scrape the Website for any
+purpose, including monitoring or copying any of the material on the Website." Intellectual Property Rights: "You
+must not reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish,
+download, store, or transmit any of the material on our Website", except for personal use.
+
+`www.questcdn.com/robots.txt` (qcpi.questcdn.com redirects there): `User-agent: *` / `Disallow: /quest/`,
+`Disallow: /questcdn/`, `Disallow: /`.
+
+Result: `automation_allowed: no`, `status: needs-human` (HARD RULE 2). Discovery fetched only robots.txt, the home
+page and the terms PDF to read the terms; no posting page was fetched or captured.
+
+## Legal routes
+
+- A data license or feed from Hubexo (owner of QuestCDN, BuildCentral and Construction Monitor).
+- The agencies themselves: public owners usually also advertise a construction bid in their official newspaper
+  and on their own website (the exact legal requirement was not checked). Agency bid pages are evaluated one by
+  one as county and city sources.
+
+## Known plan rooms
+
+| Owner                          | Plan room URL                                                                                   |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Office of State Procurement    | `https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6506969&group=6506969&yr=3`        |
+
+Discovery adds an owner here when a county, city or district bid page points to QuestCDN.

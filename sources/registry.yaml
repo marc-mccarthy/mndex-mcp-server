@@ -99,3 +99,28 @@
   status: needs-human
   priority: 1
   notes: Readable in a browser (captured with Playwright), but plain HTTP gets a 302 to a ShieldSquare hCaptcha, so a Worker cannot ingest it without evading bot protection. Construction projects are on QuestCDN (separate source).
+- id: questcdn
+  name: QuestCDN plan rooms (state Construction Virtual Plan Room and local owners)
+  agency: Hubexo US, Inc. (hosts bids for OSP and many local governments)
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: state
+  record_type: bid
+  access_method: none
+  url: https://qcpi.questcdn.com/cdn/posting/?projType=all&provider=6506969&group=6506969&yr=3
+  auth: none to view postings; account to download plans
+  terms_summary: 'Terms forbid bots: "Use any robot, spider, or other automatic device ... to access or scrape the Website for any purpose"; no republishing; robots.txt Disallow: /'
+  terms_url: https://home.questcdn.com/wp-content/uploads/2025/09/termsOfuse.pdf
+  automation_allowed: no
+  better_route: data license or feed from Hubexo; otherwise each owner's own bid page or official newspaper notice
+  access_mode: stored
+  cost: unknown (commercial license)
+  update_frequency: daily
+  incremental_strategy: n/a until licensed
+  est_records: unknown
+  join_keys: owner agency, project number
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: Never fetched beyond robots.txt, the home page and the terms PDF (HARD RULE 2). Construction bids from agencies that use QuestCDN must come from their own sites or a Hubexo license.
