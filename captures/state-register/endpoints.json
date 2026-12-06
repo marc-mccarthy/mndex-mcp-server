@@ -1,0 +1,87 @@
+{
+  "source": "state-register",
+  "updatedAt": "2026-12-06T18:35:16.369Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/",
+      "query": [
+        "ssa",
+        "ssb",
+        "ssc",
+        "ssi",
+        "ssk",
+        "ssm",
+        "ssn",
+        "sso",
+        "ssp",
+        "ssq",
+        "ssr",
+        "sst",
+        "ssu",
+        "ssv",
+        "ssw",
+        "ssx"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/bookstore/register.jsp"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cas.avalon.perfdrive.com/jsdata",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/bookstore/register.jsp"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/api/embed/error-page/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/bookstore/register.jsp"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://newassets.hcaptcha.com/captcha/v1/5709b5d202568c64611af441c4b884400a142a07/static",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/bookstore/register.jsp"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://newassets.hcaptcha.com/captcha/v1/5709b5d202568c64611af441c4b884400a142a07/static/i18n",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/bookstore/register.jsp"
+      ],
+      "count": 1
+    }
+  ]
+}

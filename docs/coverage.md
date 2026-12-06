@@ -66,7 +66,9 @@ The other largest cities are not evaluated yet.
 - County and city road, bridge and utility contracts with awardees: `connex`, daily, for 80 counties (all but
   Fillmore, Kandiyohi, Le Sueur, Traverse, Wabasha, Washington and Yellow Medicine) and 28 cities, including
   Minneapolis, St. Paul, Rochester, Duluth and Bloomington.
-- State bids: not evaluated yet.
+- State bids: `osp-solicitations` (needs-human: ShieldSquare bot block); `state-register` (weekly, State
+  Contracts P/T solicitations over $50,000 and Non-State bids from local bodies such as watershed districts
+  and the Metropolitan Airports Commission).
 
 ## Part 2: Minnesota businesses
 

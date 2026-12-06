@@ -846,3 +846,24 @@ One Document Center PDF per month; the OpenGov search sits behind Cloudflare Tur
 | GET    | `https://www.mankatomn.gov/robots.txt` | `unclear` | docs | not built |
 
 Akamai returns 403 to plain HTTP; a browser reads all of these (`docs/sources/mankato-permits.md`).
+
+### state-register
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.revisor.mn.gov/state_register/` | `unclear` | docs | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/51/` | `unclear` | sample | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/51/22/` | `unclear` | sample | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/40/pdf/` | `unclear` | docs | not built |
+| GET    | `https://www.revisor.mn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/admin/assets/SR51_22_tcm36-776013.pdf` | `unclear` | sample | not built |
+| GET    | `https://mn.gov/admin/bookstore/register.jsp` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/admin/rest/html/State%20Register?id=36-11810&detailPage=/admin/bookstore/register.jsp` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/admin/rest/rss/State%20Register?id=36-11757&detailPage=/admin/bookstore/register.jsp` | `unclear` | docs | not built |
+| GET    | `https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/` | `unclear` | capture | not built |
+| POST   | `https://cas.avalon.perfdrive.com/jsdata` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/robots.txt` | `unclear` | docs | not built |
+
+The three `mn.gov/admin/bookstore` and `/admin/rest` URLs redirect to the ShieldSquare check
+(`validate.perfdrive.com`); ingestion uses the Revisor pages and the `/admin/assets/` PDFs
+(`docs/sources/state-register.md`).

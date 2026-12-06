@@ -1407,3 +1407,29 @@
   status: needs-human
   priority: 2
   notes: Every trade (building, mechanical, plumbing, fire, demolition) with project cost, type, contractor, address, issue date and fees, plus monthly and year-to-date totals by type. Ready to build except that a Worker's plain fetch gets an Akamai 403; MNdex does not evade bot protection, so it waits for allowlisting or another route.
+- id: state-register
+  name: Minnesota State Register (weekly issue PDFs; State Contracts and Non-State Public Bids, Contracts & Grants sections)
+  agency: Minnesota Department of Administration, Communications Division (index by the Office of the Revisor of Statutes)
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: state
+  record_type: bid
+  access_method: bulk_file
+  url: https://www.revisor.mn.gov/state_register/
+  auth: none; the mn.gov register page, list and RSS are behind a ShieldSquare bot check, but the Revisor index and the mn.gov issue PDFs answer plain HTTP
+  terms_summary: 'Admin site: "State agency authored documents are in the public domain. Copyright and access restrictions apply."; issue PDF: "Copyright © 2026 Communications Division, Department of Administration", "Single issues are available electronically via PDF for free"; revisor.mn.gov robots.txt allows /state_register/, mn.gov robots.txt allows /admin/assets/; no bot or scraping clause'
+  terms_url: https://mn.gov/admin/about/about-this-site.jsp
+  automation_allowed: unclear
+  better_route: written OK to republish (or a notice feed) from the State Register editor at the Department of Administration; the $180 online subscription only adds early view, links and an index
+  access_mode: stored
+  cost: free (single issue PDFs); $180/year online subscription not needed
+  cost_model: free
+  update_frequency: weekly (Mondays)
+  incremental_strategy: weekly, read the current volume page on revisor.mn.gov, follow each new issue's 302 to its mn.gov PDF (If-None-Match), inflate the streams, cut the two bid sections by the Contents page and upsert one row per notice keyed by volume, number, page and title with content_hash
+  est_records: about 5 to 15 bid notices per issue, roughly 300 to 600 a year; 22 issues in Volume 51 (since 2026-07-06), 51 volumes in the index
+  join_keys: agency name; MAC contract number and QuestCDN eBidDoc number (MAC notices); MPUC docket numbers; contact email
+  sample_path: samples/state-register/
+  fixture_path: fixtures/state-register.json
+  status: verified
+  priority: 1
+  notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 17 MB with the cover photo; extraction in a Worker not tried yet.

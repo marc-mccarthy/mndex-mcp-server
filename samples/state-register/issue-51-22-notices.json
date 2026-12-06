@@ -1,0 +1,129 @@
+{
+  "source": "GET https://www.revisor.mn.gov/state_register/51/22/ (302 to https://mn.gov/admin/assets/SR51_22_tcm36-776013.pdf, application/pdf, 17,613,094 bytes, Last-Modified Mon, 30 Nov 2026 16:07:28 GMT)",
+  "fetched_at": "2026-12-06T18:40:00Z",
+  "note": "Every notice in the 'State Contracts' (SR pages 711-713) and 'Non-State Public Bids, Contracts & Grants' (SR pages 714-716) sections of Volume 51, Number 22 (Monday, November 30, 2026), transcribed from the PDF pages. Bodies are shortened to the key lines.",
+  "issue": { "volume": 51, "number": 22, "date": "2026-11-30", "pages": "641-718" },
+  "notices": [
+    {
+      "section": "State Contracts",
+      "page": 711,
+      "agency": "Department of Administration",
+      "division": null,
+      "title": "Request for Bids (RFB) for Lease of Agricultural Land",
+      "questions_due": "4:00 p.m., December 7, 2026",
+      "due": "2:30 p.m. on Tuesday, December 29, 2026",
+      "contact_email": "recs.leasing.adm@state.mn.us",
+      "links": ["http://mn.gov/admin/business/vendor-info/real-estate/solicitations-announcements.jsp"],
+      "body_start": "NOTICE IS HEREBY GIVEN that the State of Minnesota, Department of Administration, is offering to lease by bid for the 2027 through 2031 crop season approximately Twenty Seven and Seven Tenths (27.7) acres of farmland for agricultural purposes near the Minnesota State Academies for the Deaf."
+    },
+    {
+      "section": "State Contracts",
+      "page": 711,
+      "agency": "Minnesota State Colleges and Universities (Minnesota State)",
+      "division": null,
+      "title": "Notice of Bid and Contracting Opportunities",
+      "due": null,
+      "contact_email": "Sourcing@MinnState.edu",
+      "links": ["https://www.minnstate.edu/vendors/index.html"],
+      "body_start": "Minnesota State advertises contract opportunities for goods and services on its Vendor and Supplier Opportunities website."
+    },
+    {
+      "section": "State Contracts",
+      "page": 711,
+      "agency": "Department of Commerce",
+      "division": "Division of Energy Resources",
+      "title": "Request for Proposals to Consultant to Evaluate Utility Proposals' Prepaid Pension Asset Plans",
+      "reference": "MPUC Docket No. G008/GR-26-127, E002/GR-26-361, E015/GR-26-199",
+      "due": "Monday, December 21, 2026 at 5:00pm CT",
+      "links": ["https://mn.gov/commerce/industries/rfp/"],
+      "body_start": "The Minnesota Department of Commerce Division of Energy Resources (Department) requests proposals seeking a technical expert or experts to assist with its review of CenterPoint, Minnesota Power, and Xcel Energy, proposed prepaid pension asset and allow the Department to fully participate in these investigative proceedings to represent the public interest."
+    },
+    {
+      "section": "State Contracts",
+      "page": 712,
+      "agency": "Department of Commerce",
+      "division": "Division of Energy Resources",
+      "title": "Request for Proposals for Electric Engineering Consultant to Evaluate Prudency of Distribution Capital Investments of Minnesota Power and Xcel Energy in Minnesota Public Utilities Commission Docket Nos. E015/GR-26-199 and E002/GR-26-361",
+      "due": "Monday, December 21, 2026 at 5:00 PM CT",
+      "contact_email": "energy.contracts@state.mn.us",
+      "links": ["https://mn.gov/commerce/business/rfp.jsp"],
+      "body_start": "The Minnesota Department of Commerce, Division of Energy Resources (\"Department\") seeks proposals from qualified organizations or individuals to assist in reviews of rate case proposals from Minnesota Power and Xcel Energy."
+    },
+    {
+      "section": "State Contracts",
+      "page": 713,
+      "agency": "Minnesota Department of Transportation (MnDOT)",
+      "division": "Engineering Services Division",
+      "title": "Notices Regarding Professional/Technical (P/T) Contracting",
+      "due": null,
+      "links": ["www.dot.state.mn.us/consult"],
+      "body_start": "MnDOT is now placing additional public notices for P/T contract opportunities on the MnDOT's Consultant Services website."
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 714,
+      "agency": "Brown's Creek Watershed District (BCWD)",
+      "title": "Request for Qualifications for Engineering Consulting Services, Auditing Services, Accounting Services, and Legal Services for Calendar Years 2027-2028",
+      "due": "3:00 P.M., December 31, 2026",
+      "contact": "Karen Kill, karen.kill@mnwcd.org, (651) 330-8220",
+      "links": ["www.bcwd.org"],
+      "body_start": "The Brown's Creek Watershed District (BCWD) is the governmental unit with primary responsibility for protecting the water resources of the Brown's Creek Watershed."
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 714,
+      "agency": "JE Dunn Construction",
+      "title": "Request For Qualifications: Minneapolis-Saint Paul International Airport Terminal 1 - 2027 T1 Boiler & Chiller Replacement & Energy Management Center Expansion Project - Bid Package #1 - Enabling Work - MAC Contract No: 106-2-1110",
+      "reference": "MAC Contract No: 106-2-1110",
+      "due": "December 15, 2026, at 1:00 P.M. CENTRAL TIME, USA",
+      "contact": "Jim Westlund, JE Dunn Construction, 800 Washington Ave N, Suite 600, Minneapolis, MN 55401, Jim.Westlund@jedunn.com",
+      "body_start": "JE Dunn Construction has been selected as the Construction Manager at Risk for 2027 T1 Boiler & Chiller Replacement & EMC Expansion Project at the Minneapolis-Saint Paul International Airport Terminal 1. Trade scopes: Cast-in-Place Concrete, Aircraft Fueling Systems, Electrical, Low Voltage, Earthwork & Site Utilities, Site Concrete Paving, and Passenger Boarding Bridges. Start April 2027, Completion October 2027."
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 715,
+      "agency": "Metropolitan Airports Commission (MAC)",
+      "title": "Notice of Call for Bids for 2027 Airfield Snowmelter Replacement/Upgrades",
+      "fields": {
+        "Airport Location": "Minneapolis-St. Paul International Airport",
+        "Project Name": "2027 Airfield Snowmelter Replacement/Upgrades",
+        "MAC Contract No.": "106-1-395",
+        "Bids Close At": "2:00 PM on December 15, 2026",
+        "Bid Opening Conference Call": "3:00 PM on December 15, 2026"
+      },
+      "questcdn_ebiddoc": "10436004",
+      "small_business_goal": "6%",
+      "links": ["https://metroairports.bonfirehub.com"]
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 716,
+      "agency": "Metropolitan Airports Commission (MAC)",
+      "title": "Notice of Call for Bids for 2027 ARFF 1 Garage Door Replacement",
+      "fields": {
+        "Airport Location": "Minneapolis-St. Paul International Airport",
+        "Project Name": "2027 ARFF 1 Garage Door Replacement",
+        "MAC Contract No.": "106-3-783",
+        "Bids Close At": "2:00 PM on December 15, 2026",
+        "Bid Opening Conference Call": "3:00 PM on December 15, 2026"
+      },
+      "questcdn_ebiddoc": "10455367",
+      "small_business_goal": "13%",
+      "links": ["https://metroairports.bonfirehub.com"]
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 716,
+      "agency": "Metropolitan Airports Commission (MAC)",
+      "title": "Notice of Call for Bids for 2027 Parking Ramp Snowmelter Replacement/Upgrades",
+      "fields": {
+        "Airport Location": "Minneapolis-St. Paul International Airport",
+        "Project Name": "2027 Parking Ramp Snowmelter Replacement/Upgrades",
+        "MAC Contract No.": "106-3-780",
+        "Bids Close At": "2:00 PM on December 15, 2026",
+        "Bid Opening Conference Call": "3:00 PM on December 15, 2026"
+      },
+      "links": ["https://metroairports.bonfirehub.com"]
+    }
+  ]
+}

@@ -373,3 +373,18 @@ PART 0 COMPLETE
   Roseville, Cottage Grove, Inver Grove Heights, Andover, Brooklyn Center, Savage, Fridley, Oakdale, Chaska,
   Ramsey, Prior Lake, Winona, Owatonna; check population ranks first), then the metro county permit and
   inspection sources.
+- 2026-12-06, Part 1 discovery: `state-register` verified, priority 1 (a starting source not yet
+  evaluated). The mn.gov register page, its archive list and RSS sit behind the ShieldSquare bot check (one
+  200, then 302s to validate.perfdrive.com; headless Chrome got the captcha). The Revisor index
+  (revisor.mn.gov/state_register/<vol>/) lists every issue, and /<vol>/<n>/ 302s to the issue PDF on
+  mn.gov/admin/assets/, which answers plain HTTP with ETag. Issue 51:22 (2026-11-30): 5 State Contracts and
+  5 Non-State bid notices (MAC calls for bids with contract and QuestCDN numbers, a watershed district RFQ,
+  a CM-at-risk RFQ, Commerce P/T RFPs); sample transcribed from the PDF pages, fixture added. Public domain
+  claim but "Copyright and access restrictions apply" and an issue copyright line, so automation_allowed
+  unclear; single issues are free, cost_model free; access-options row added. Next: Public Notice
+  Minnesota (read its terms first), then Moorhead (about the 21st largest city, ahead of Mankato) bids
+  and permits, then MnDOT lettings, Metropolitan Council bids, and the metro county permit and inspection
+  sources.
+- 2026-12-06, Part 1 discovery: DECISION: `captures/maple-grove-permits/` (untracked, 2026-12-06 12:09) is
+  an earlier session's capture of epermits.logis.org before Maple Grove permits became `logis-epermits`;
+  it is left untracked and uncommitted, since no `maple-grove-permits` entry exists.

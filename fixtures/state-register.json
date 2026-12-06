@@ -1,0 +1,55 @@
+{
+  "volumePage": {
+    "url": "https://www.revisor.mn.gov/state_register/99/",
+    "rows": [
+      { "href": "https://www.revisor.mn.gov/state_register/99/2/", "number": "2", "date": "Jan&nbsp;11,&nbsp;2099", "pages": "17&nbsp;-&nbsp;40" },
+      { "href": "https://www.revisor.mn.gov/state_register/99/1/", "number": "1", "date": "Jan&nbsp;4,&nbsp;2099", "pages": "1&nbsp;-&nbsp;16" }
+    ]
+  },
+  "issueRedirect": {
+    "url": "https://www.revisor.mn.gov/state_register/99/2/",
+    "status": 302,
+    "location": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf"
+  },
+  "issue": { "volume": 99, "number": 2, "date": "2099-01-11", "pages": "17-40" },
+  "notices": [
+    {
+      "section": "State Contracts",
+      "page": 30,
+      "agency": "Department of Examples",
+      "division": "Sample Services Division",
+      "title": "Request for Proposals for Example Consulting Services",
+      "reference": "Docket No. X999/ZZ-99-001",
+      "due": "Monday, February 1, 2099 at 4:00 PM CT",
+      "contact_email": "rfp.example@example.mn.us",
+      "links": ["https://example.mn.gov/rfp/"],
+      "body_start": "The Department of Examples seeks proposals from qualified firms to review sample programs."
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 35,
+      "agency": "Sample Watershed District",
+      "title": "Request for Qualifications for Engineering Services for Calendar Years 2099-2100",
+      "due": "3:00 P.M., January 31, 2099",
+      "contact": "Pat Example, pat.example@example.org, (555) 555-0100",
+      "links": ["www.example-watershed.org"],
+      "body_start": "The Sample Watershed District requests qualifications from engineering firms."
+    },
+    {
+      "section": "Non-State Public Bids, Contracts & Grants",
+      "page": 36,
+      "agency": "Example Airports Commission (EAC)",
+      "title": "Notice of Call for Bids for 2099 Example Hangar Roof Replacement",
+      "fields": {
+        "Airport Location": "Example International Airport",
+        "Project Name": "2099 Example Hangar Roof Replacement",
+        "EAC Contract No.": "999-1-001",
+        "Bids Close At": "2:00 PM on February 2, 2099",
+        "Bid Opening Conference Call": "3:00 PM on February 2, 2099"
+      },
+      "questcdn_ebiddoc": "99999999",
+      "small_business_goal": "5%",
+      "links": ["https://example-airports.example.com"]
+    }
+  ]
+}
