@@ -76,7 +76,8 @@ counties), about 800 B, about 2.2 GB.
 ### parcel_sales
 
 Sale history for property_profile: `state_pin`, `sale_date`, `sale_value_cents`, `source_id`, `source_as_of`.
-`UNIQUE (state_pin, sale_date, sale_value_cents)`. A parcel refresh inserts its sale pair when new; a one-time
+`UNIQUE (state_pin, sale_date)`, since a null value would defeat a unique key over it; an upsert keeps the
+latest non-null value. A parcel refresh inserts its sale when new; a one-time
 backfill reads the metrogis year-end layers (`Parcel_Points_2021` to `_2025`). About 400,000 rows at 120 B,
 about 50 MB, plus about 80,000 a year.
 
@@ -192,7 +193,7 @@ Every published name and the record it sits on, for person_records and contracto
 | `shared_key` | The identifier that may join records as one entity: license number, `state_pin`, vendor id |
 | `source_id`, `source_as_of`, `first_seen_at`, `removed_at` | |
 
-Index on `name_norm` and `shared_key`. Rows are rewritten with their record. A name search reads only this
+Indexes on `name_norm`, `shared_key` and `(record_table, record_id)`. Rows are rewritten with their record. A name search reads only this
 table, never a live source, and returns possible matches, not identities. About 5,800,000 rows (parcels 3.5M,
 permit contacts 2.0M, licenses 0.3M, awards and bidders 40,000) at 170 B, about 1.0 GB.
 

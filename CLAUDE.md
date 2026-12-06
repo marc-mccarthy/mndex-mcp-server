@@ -8,7 +8,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Stack
 
 - TypeScript on Cloudflare Workers; `@modelcontextprotocol/server` (`createMcpHandler`, `McpServer`).
-- D1 bound as `DB`. `docs/schema/normalized.md` defines the tables; no migrations yet.
+- D1 bound as `DB`. `docs/schema/normalized.md` defines the tables; `migrations/` creates them.
 - pnpm, Node 26 (`.node-version`), Biome (`biome.json`), vitest with v8 coverage, wrangler. No build step: wrangler bundles
   `src/worker.ts` on deploy.
 - Releases: release-please on `main` bumps `package.json`, `src/version.ts` and `CHANGELOG.md`.
@@ -18,6 +18,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/worker.ts`: the Worker entry; `/mcp` goes to a per-request MCP handler, any other path is 404.
 - `src/server.ts`: `createMndexServer(env)` and its tools. Today only `mndex_status`.
 - `src/env.ts`: the Worker bindings. `src/version.ts`: name and version.
+- `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
+  them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
 - `scripts/tracker/build.mjs`: renders `docs/endpoint-catalog.md` to `docs/endpoint-tracker.html`, with
   each step read from the repo (captures, samples, fixtures, source docs, registry, schema, tools) or

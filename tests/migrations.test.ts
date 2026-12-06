@@ -1,0 +1,180 @@
+import { describe, expect, it } from 'vitest';
+import { createTestDb, migrationFiles } from './d1.js';
+
+const PROVENANCE = [
+  'source_id',
+  'source_record_id',
+  'fetched_at',
+  'source_as_of',
+  'content_hash',
+  'first_seen_at',
+  'changed_at',
+  'removed_at',
+];
+
+const STORED_TABLES = ['parcels', 'licenses', 'opportunities', 'contract_awards', 'permits', 'inspections'];
+
+const ALL_TABLES = [
+  ...STORED_TABLES,
+  'agencies',
+  'ingest_state',
+  'live_cache',
+  'parcel_sales',
+  'license_events',
+  'award_bidders',
+  'permit_contacts',
+  'inspection_violations',
+  'people_index',
+].sort();
+
+async function columns(db: D1Database, table: string): Promise<string[]> {
+  const { results } = await db.prepare(`SELECT name FROM pragma_table_info('${table}')`).all<{ name: string }>();
+  return results.map((row) => row.name);
+}
+
+async function indexedColumns(db: D1Database, table: string): Promise<string[][]> {
+  const { results } = await db.prepare(`SELECT name FROM pragma_index_list('${table}')`).all<{ name: string }>();
+  const lists: string[][] = [];
+  for (const { name } of results) {
+    const info = await db.prepare(`SELECT name FROM pragma_index_info('${name}')`).all<{ name: string }>();
+    lists.push(info.results.map((row) => row.name));
+  }
+  return lists;
+}
+
+const PROVENANCE_VALUES = "'2026-12-06T00:00:00Z', NULL, 'abcd', '2026-12-06T00:00:00Z', '2026-12-06T00:00:00Z'";
+
+function insertPermit(db: D1Database, recordId: string, status = 'issued') {
+  return db
+    .prepare(
+      `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+        permit_number, status) VALUES ('logis-epermits', ?, ${PROVENANCE_VALUES}, ?, ?)`,
+    )
+    .bind(recordId, recordId, status)
+    .run();
+}
+
+describe('migrations', () => {
+  it('are numbered from 0001 with no gaps', () => {
+    const numbers = migrationFiles().map((file) => Number(file.slice(0, 4)));
+    expect(numbers).toEqual(numbers.map((_, index) => index + 1));
+    for (const file of migrationFiles()) expect(file).toMatch(/^\d{4}_[a-z0-9_]+\.sql$/);
+  });
+
+  it('create every table in docs/schema/normalized.md', async () => {
+    const db = createTestDb();
+    const { results } = await db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name").all<{ name: string }>();
+    expect(results.map((row) => row.name)).toEqual(ALL_TABLES);
+  });
+
+  it.each(STORED_TABLES)('give %s the provenance columns, a source key and change indexes', async (table) => {
+    const db = createTestDb();
+    expect(await columns(db, table)).toEqual(expect.arrayContaining(PROVENANCE));
+    const indexes = await indexedColumns(db, table);
+    expect(indexes).toContainEqual(['source_id', 'source_record_id']);
+    expect(indexes).toContainEqual(['changed_at']);
+    expect(indexes).toContainEqual(['first_seen_at']);
+  });
+
+  it('let an upsert on the source key change nothing when the hash is the same', async () => {
+    const db = createTestDb();
+    await insertPermit(db, 'MG1');
+    const upsert = await db
+      .prepare(
+        `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+          permit_number, status) VALUES ('logis-epermits', 'MG1', '2026-12-07T00:00:00Z', NULL, 'abcd',
+          '2026-12-07T00:00:00Z', '2026-12-07T00:00:00Z', 'MG1', 'issued')
+         ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at,
+           changed_at = excluded.changed_at WHERE permits.content_hash != excluded.content_hash`,
+      )
+      .run();
+    expect(upsert.meta.changes).toBe(0);
+    expect(await db.prepare("SELECT changed_at FROM permits WHERE source_record_id = 'MG1'").first('changed_at')).toBe(
+      '2026-12-06T00:00:00Z',
+    );
+  });
+
+  it('reject a status outside the enum', async () => {
+    const db = createTestDb();
+    await expect(insertPermit(db, 'MG2', 'done')).rejects.toThrow(/CHECK constraint failed/);
+  });
+
+  const LICENSE = `INSERT INTO licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+    changed_at, license_number, holder_kind, status) VALUES ('dli-licenses', 'BC1', ${PROVENANCE_VALUES}, 'BC1'`;
+  const OPPORTUNITY = `INSERT INTO opportunities (source_id, source_record_id, fetched_at, source_as_of, content_hash,
+    first_seen_at, changed_at, title, solicitation_type, status) VALUES ('connex', '1', ${PROVENANCE_VALUES}, 'T'`;
+  const PERSON = `INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id,
+    first_seen_at) VALUES ('A', 'A'`;
+
+  it.each([
+    ['licenses.holder_kind', `${LICENSE}, 'firm', 'issued')`],
+    ['licenses.status', `${LICENSE}, 'business', 'LICENSED')`],
+    ['opportunities.solicitation_type', `${OPPORTUNITY}, 'itb', 'open')`],
+    ['opportunities.status', `${OPPORTUNITY}, 'bid', 'posted')`],
+    ['people_index.entity_kind', `${PERSON}, 'company', 'awardee', 'contract_awards', 1, 'connex', 'x')`],
+    ['people_index.role', `${PERSON}, 'business', 'officer', 'contract_awards', 1, 'connex', 'x')`],
+    ['agencies.level', "INSERT INTO agencies (agency_id, name, level) VALUES ('a', 'A', 'township')"],
+    ['license_events.event', "INSERT INTO license_events (license_number, event, observed_at) VALUES ('BC1', 'renewed', 'x')"],
+  ])('reject a value outside the %s enum', async (_, sql) => {
+    const db = createTestDb();
+    await expect(db.prepare(sql).run()).rejects.toThrow(/CHECK constraint failed/);
+  });
+
+  it('accept the documented enum values', async () => {
+    const db = createTestDb();
+    await db.prepare(`${LICENSE}, 'business', 'issued')`).run();
+    await db.prepare(`${OPPORTUNITY}, 'bid', 'open')`).run();
+    await db.prepare(`${PERSON}, 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`).run();
+    const { meta } = await insertPermit(db, 'MG4');
+    const role = "INSERT INTO permit_contacts (source_id, permit_id, role, name) VALUES ('logis-epermits', ?, ?, 'Acme')";
+    await db.prepare(role).bind(meta.last_row_id, 'licensed_professional').run();
+    await expect(db.prepare(role).bind(meta.last_row_id, 'architect').run()).rejects.toThrow(/CHECK constraint failed/);
+  });
+
+  it('keep one sale per parcel and date', async () => {
+    const db = createTestDb();
+    const sale = "INSERT INTO parcel_sales (state_pin, sale_date, sale_value_cents, source_id) VALUES ('27053-1', '2026-01-02', NULL, 'm')";
+    await db.prepare(sale).run();
+    await expect(db.prepare(sale).run()).rejects.toThrow(/UNIQUE/);
+  });
+
+  it('delete a permit with its contacts', async () => {
+    const db = createTestDb();
+    const { meta } = await insertPermit(db, 'MG3');
+    await db
+      .prepare("INSERT INTO permit_contacts (source_id, permit_id, role, name) VALUES ('logis-epermits', ?, 'contractor', 'Acme')")
+      .bind(meta.last_row_id)
+      .run();
+    await db.prepare('DELETE FROM permits WHERE id = ?').bind(meta.last_row_id).run();
+    expect(await db.prepare('SELECT count(*) AS n FROM permit_contacts').first('n')).toBe(0);
+  });
+
+  it('tie each bidder row to exactly one award or opportunity', async () => {
+    const db = createTestDb();
+    await expect(db.prepare("INSERT INTO award_bidders (source_id, bidder_name) VALUES ('mndot-lettings', 'Acme')").run()).rejects.toThrow(
+      /CHECK constraint failed/,
+    );
+  });
+});
+
+describe('test D1 wrapper', () => {
+  it('runs a batch in one transaction and rolls back on error', async () => {
+    const db = createTestDb();
+    const add = db.prepare("INSERT INTO agencies (agency_id, name, level) VALUES (?, 'X', 'city')");
+    const results = await db.batch([add.bind('city-a'), add.bind('city-b')]);
+    expect(results.map((result) => result.meta.changes)).toEqual([1, 1]);
+    await expect(db.batch([add.bind('city-c'), add.bind('city-a')])).rejects.toThrow(/UNIQUE/);
+    expect(await db.prepare('SELECT agency_id FROM agencies ORDER BY agency_id').raw()).toEqual([['city-a'], ['city-b']]);
+  });
+
+  it('returns null from first() when no row matches, and runs exec', async () => {
+    const db = createTestDb();
+    await db.exec("INSERT INTO live_cache (key, body, expires_at) VALUES ('k', 'b', '2026-12-06T01:00:00Z')");
+    expect(await db.prepare("SELECT * FROM live_cache WHERE key = 'none'").first()).toBeNull();
+    expect(await db.prepare("SELECT * FROM live_cache WHERE key = 'k'").first()).toEqual({
+      key: 'k',
+      body: 'b',
+      expires_at: '2026-12-06T01:00:00Z',
+    });
+  });
+});

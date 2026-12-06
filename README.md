@@ -15,7 +15,8 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Part 1 is next. `pnpm discover` runs discovery and then the build for each part unattended, from
+Part 1 discovery is done and its build is under way: the database tables are in `migrations/`, described
+in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. `pnpm discover` runs discovery and then the build for each part unattended, from
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The

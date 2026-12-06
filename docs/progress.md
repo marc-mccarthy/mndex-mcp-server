@@ -549,3 +549,11 @@ PART 0 COMPLETE
   Part 1 build, starting with the schema migrations.
 
 PART 1 DISCOVERY COMPLETE
+- 2026-12-06, Part 1 build: schema chunk. Six migrations (`0001_core` to `0006_people_index`) create every table
+  in docs/schema/normalized.md; `tests/d1.ts` applies them to `node:sqlite` behind a D1-shaped wrapper
+  (`createTestDb()`); `tests/migrations.test.ts` (24 tests) passes. Verifier: pre-test FAIL then PASS (sale key,
+  batch meta, enum tests fixed), post-test PASS. Formatted 7 discovery fixtures so `pnpm lint` passes. Next:
+  ingestion, starting with `dli-licenses`.
+- NEEDS-HUMAN: `pnpm typecheck:tests` is refused by this session's permissions ("This command requires
+  approval"); run it once and allow it for `pnpm discover` sessions.
+- NEEDS-HUMAN: apply `migrations/` to the remote D1 database (`wrangler d1 migrations apply`) before deploying.
