@@ -1295,7 +1295,7 @@
   cost: free
   cost_model: free
   update_frequency: daily (permits appear when issued)
-  incremental_strategy: daily guest sign-in, then one Issued Date search per day for the last 7 days and the CSV export of each; upsert by RecordNumber with issued_date = the searched day and content_hash; weekly Finaled Date search for milestone changes; backfill one day per request
+  incremental_strategy: daily guest sign-in, then one Issued Date search per day for the last 30 days and the CSV export of each; upsert by RecordNumber with issued_on = the searched day and content_hash, so milestone changes within 30 days of issue show up; the first load backfills 365 days, one day per search
   est_records: 433 permits issued in 2026-11, 340 in 2020-01; about 4,000 to 5,000 a year; history since at least 2020
   join_keys: RecordNumber; Address (street, Blaine) to metrogis-parcels (Anoka and Ramsey); Applicant = contractor company name (no license number) to dli-licenses
   sample_path: samples/blaine-permits/

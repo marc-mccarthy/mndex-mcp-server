@@ -849,3 +849,27 @@ PART 1 DISCOVERY COMPLETE
   cancellations are caught; a final more than 60 days after issue is not seen. Status is cancelled, else finaled,
   else issued; `expired` is never set because it would change with the calendar, not the source; `expires_on` is
   stored for queries.
+- 2026-12-06, Part 1 build: `blaine-permits` ingestion chunk. `src/ingest/blaine-permits.ts` runs daily: one iMS
+  guest sign-in (`Account/Anonymous`, whose token serves every search), then per issued day a `Find3` search
+  (`dbo.iMSFind3PermitsIssuedDate`, `DateStart = DateEnd`), the redirect to its results page, the `Find3Export` post
+  with the results page's token and the redirect to the CSV. The CSV row count must fit the results page (equal to
+  the permit links when there is one page, else within "Page 1 of N" at that page size). Permits are keyed by
+  `RecordNumber` with `issued_on` = the searched day; Applicant goes to `contractor_name`, an `applicant` contact and
+  a `permit_applicant` people_index row. The first load reads the 365 days before today; later runs reread today and
+  the 30 days before it. Live checks (2026-12-06, curl with a cookie jar, 100 ms apart): 2026-11-24 showed 12 links
+  and exported 12 rows; 2026-11-03 showed "Page 1 of 2"; Sunday 2026-11-29 answered the search page with "No Results
+  Found. Please Try Again." and no redirect. 25 tests pass (with the scheduler test); 100% coverage of the new file
+  and the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests`
+  still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (a missing-column expectation, a resume test reusing
+  `now`, an untested blank applicant in a run: fixed), FAIL (Biome line width, doc day count: fixed), PASS; post-test
+  PASS. One test input was wrong (a row meant to lack a permit number had one in the RecordNumber column) and was
+  corrected; the code was right. Next: another priority-1 source (`state-register`, `brooklyn-park-permits`,
+  `st-cloud-permits`), or retry `saint-paul-bids`.
+- DECISION: `blaine-permits` rereads 30 days daily, not LOGIS's 60: Blaine's export has no issue date, so each day
+  is its own search (about four requests a day at the 1-second production delay), and 30 days keeps the daily run
+  near two minutes. A final or cancellation more than 30 days after issue is not seen.
+- DECISION: `blaine-permits` stores the Applicant as `contractor_name`: discovery found it is usually the contractor
+  company (the registry's join key), and the CSV names no owner to tell owner-pulled permits apart. A person's name
+  there gets `entity_kind` `unknown` in people_index. Detail pages, which list Contractor and Owner roles, are not read.
+- DECISION: `blaine-permits` leaves `detail_url` null: the CSV has no `EncrID`, and result pages link only the first
+  14 permits of a search.

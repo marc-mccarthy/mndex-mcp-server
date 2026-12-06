@@ -36,6 +36,7 @@ describe('runIngest', () => {
       'hennepin-supplier-portal',
       'mndot-lettings',
       'logis-epermits',
+      'blaine-permits',
     ]);
   });
 

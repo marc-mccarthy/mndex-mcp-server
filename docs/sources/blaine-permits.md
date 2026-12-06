@@ -79,10 +79,22 @@ type; where Blaine's electrical permits are issued was not checked.
 
 Result: `automation_allowed: unclear` (no terms, all-rights-reserved city footer), `cost_model: free`.
 
-## Ingestion notes
+## Ingestion
 
-Daily: guest sign-in, then for each day of the last 7 days run steps 2 to 5 with `DateStart = DateEnd =
-<day>` and upsert by RecordNumber with `issued_date = <day>` and content_hash. Milestone changes (Finaled,
-Cancelled) appear on later searches only if the issue-date window still covers the permit; a weekly
-`Finaled Date` search for the last 7 days catches finals. Backfill one day per request at the pacing delay.
-Detail pages (contractor role, owner) only for permits a tool asks about, or a later chunk.
+`src/ingest/blaine-permits.ts` runs daily: one guest sign-in, then for today and each of the 30 days before it
+steps 2 to 5 with `DateStart = DateEnd = <day>`, upserting by RecordNumber with `issued_on = <day>` and content_hash.
+The first load backfills the 365 days before today the same way. The sign-in page's token serves every search in the
+session; the export uses the results page's token. The search POST redirects to the results page, which
+the cookie jar follows, so step 3 is that redirect; a day with no permits answers the search page itself
+with "No Results Found. Please Try Again." and has no export.
+
+Checks: the export's row count must fit the results page: equal to the permit links on page 1 when there
+is one page, else within the range "Page 1 of N" allows at that page size (14). Live check on 2026-12-06:
+2026-11-24 had 12 links and a 12-row CSV (1,800 bytes); 2026-11-03 showed "Page 1 of 2"; Sunday
+2026-11-29 answered "No Results Found".
+
+Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case; Returned and others are
+`other`), with the raw value in `status_raw`; County `Anoka` to 27003, `Ramsey` to 27123, blank to null;
+Applicant to `contractor_name` and an `applicant` contact with a `permit_applicant` people_index row.
+Milestone changes show up only while the 30-day window still covers the issue day. Detail pages
+(contractor role, owner) are not read.

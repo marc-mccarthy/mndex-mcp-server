@@ -1,5 +1,6 @@
 import type { Env } from '../env.js';
 import { anokaCountyBids } from './anoka-county-bids.js';
+import { blainePermits } from './blaine-permits.js';
 import { bloomingtonBids } from './bloomington-bids.js';
 import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
@@ -46,6 +47,7 @@ export const SOURCES: IngestSource[] = [
   hennepinSupplierPortal,
   mndotLettings,
   logisEpermits,
+  blainePermits,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
