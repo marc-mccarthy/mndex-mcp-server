@@ -38,7 +38,7 @@ row is keyed by method, origin and path only.
 
 ## Sources
 
-No source evaluated yet. Each section is headed by the source id from `sources/registry.yaml`:
+Each section is headed by the source id from `sources/registry.yaml`:
 
 ```markdown
 ### <source_id>
@@ -46,3 +46,21 @@ No source evaluated yet. Each section is headed by the source id from `sources/r
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
 ```
+
+### open-parcels
+
+| Method    | Path                                                                                                                         | Class  | Evidence              | Tool      |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- | ------ | --------------------- | --------- |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer`                   | `open` | docs, capture         | not built |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0`                 | `open` | docs, capture         | not built |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0/query`           | `open` | docs, sample, capture | not built |
+| POST      | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/layers`            | `open` | capture               | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/plan_parcels_open.gpkg`                                  | `open` | docs                  | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/plan_parcels_open.zip`                                   | `open` | docs                  | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/metadata.pdf`                                            | `open` | docs                  | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b`                                         | `open` | docs, capture         | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/data`                                    | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/info/metadata/metadata.xml`              | `open` | docs, capture         | not built |
+| POST      | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/groups`                                  | `open` | capture               | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets`                                                                                | `open` | capture               | not built |
+| GET       | `https://gis.data.mn.gov/datasets/open-parcels-in-minnesota`                                                                 | `open` | capture               | not built |

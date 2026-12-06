@@ -1,0 +1,26 @@
+# MNdex source registry: one entry per source (docs/discovery-prompt.md, DELIVERABLES 1).
+- id: open-parcels
+  name: Parcels, Compiled from Opt-In Open Data Counties, Minnesota (Open Parcels in Minnesota)
+  agency: Minnesota IT Services, Minnesota Geospatial Information Office (MnGeo)
+  part: 1
+  audience: contractors, home inspectors, investors, insurers
+  level: state
+  record_type: parcel
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0
+  auth: none
+  terms_summary: MnGeo disclaimer; "you and/or your organization have the right to use it for any purpose"; data as is, no warranty; not for boundary determination
+  terms_url: https://mn.gov/mngeo/gis-data-and-maps/disclaimer.jsp
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  update_frequency: quarterly
+  incremental_strategy: none; full refresh each quarter, paged by objectid (2,000 per page), per county; upsert by state_pin with content_hash, rows missing after a full pass get removed_at
+  est_records: 2714537
+  join_keys: state_pin (county FIPS + county_pin, reliable), county_pin, parsed site address (anumber, st_name, st_pos_typ, zip, ctu_name), owner_name and tax_name (free text), school_dst
+  sample_path: samples/open-parcels/
+  fixture_path: fixtures/open-parcels.json
+  status: verified
+  priority: 1
+  notes: 60 of 87 counties, including all 7 metro counties. Owner names make it a people_index source, so stored even though the ArcGIS query API would allow live use. Most sale_date values are null (publisher's known date-field issue); Anoka has a bad year-3010 sale_date. Geometry stays out of D1; store the centroid (returnCentroid=true, outSR=4326).
