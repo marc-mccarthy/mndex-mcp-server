@@ -16,3 +16,7 @@ PART 0 COMPLETE
   `docs/coverage.md`. Next: MetroGIS Regional Parcel Dataset.
 - DECISION: discovery caches raw fetches under `.cache/<source_id>/` (gitignored); only small samples go to
   `samples/`.
+- 2026-12-06, Part 1 discovery: `metrogis-parcels` verified. 1,152,206 parcel points in the 7 metro counties,
+  public domain, quarterly, fresher than open-parcels for metro.
+- DECISION: metro parcels come from `metrogis-parcels`, the other 53 counties from `open-parcels`, so each
+  `state_pin` has one source. Next: DLI license/registration export.

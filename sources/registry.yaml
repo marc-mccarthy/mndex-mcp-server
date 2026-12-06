@@ -23,4 +23,29 @@
   fixture_path: fixtures/open-parcels.json
   status: verified
   priority: 1
-  notes: 60 of 87 counties, including all 7 metro counties. Owner names make it a people_index source, so stored even though the ArcGIS query API would allow live use. Most sale_date values are null (publisher's known date-field issue); Anoka has a bad year-3010 sale_date. Geometry stays out of D1; store the centroid (returnCentroid=true, outSR=4326).
+  notes: 60 of 87 counties, including all 7 metro counties; ingest only the 53 non-metro counties (metro comes from metrogis-parcels, fresher). Owner names make it a people_index source, so stored even though the ArcGIS query API would allow live use. Most sale_date values are null (publisher's known date-field issue); Anoka has a bad year-3010 sale_date. Geometry stays out of D1; store the centroid (returnCentroid=true, outSR=4326).
+- id: metrogis-parcels
+  name: MetroGIS Regional Parcel Dataset (Metropolitan 7-County Parcel Points)
+  agency: Metropolitan Council for MetroGIS, from the 7 metro counties
+  part: 1
+  audience: contractors, home inspectors, investors, insurers
+  level: county
+  record_type: parcel
+  access_method: api
+  url: https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_Aggregate/FeatureServer/0
+  auth: none
+  terms_summary: item license "None. This dataset is public domain under the Minnesota Government Data Practices Act"; county open data resolutions make it free "without fee or licensure"
+  terms_url: https://metrogis.org/how-do-i-get/parcel-data
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  update_frequency: quarterly (January, April, July, October)
+  incremental_strategy: none; full refresh each quarter per county (CO_NAME), paged by OBJECTID; upsert by STATE_PIN with content_hash, removed_at for rows gone after a full pass
+  est_records: 1152206
+  join_keys: STATE_PIN (reliable), COUNTY_PIN, PIN, parsed site address, OWNER_NAME and TAX_NAME (free text), SCHOOL_DST
+  sample_path: samples/metrogis-parcels/
+  fixture_path: fixtures/metrogis-parcels.json
+  status: verified
+  priority: 1
+  notes: Same GAC schema as open-parcels but uppercase field names, original county casing, fresher (Hennepin exported 2026-10, latest sale 2026-09) and with sale dates. Ingest metro parcels from here and open-parcels only for the other 53 counties. Points layer has one point per tax parcel (condo units included); polygons stay out of D1.

@@ -64,3 +64,21 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | POST      | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/groups`                                  | `open` | capture               | not built |
 | GET       | `https://opendata.arcgis.com/api/v3/datasets`                                                                                | `open` | capture               | not built |
 | GET       | `https://gis.data.mn.gov/datasets/open-parcels-in-minnesota`                                                                 | `open` | capture               | not built |
+
+### metrogis-parcels
+
+| Method    | Path                                                                                                       | Class  | Evidence              | Tool      |
+| --------- | ---------------------------------------------------------------------------------------------------------- | ------ | --------------------- | --------- |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_Aggregate/FeatureServer`        | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_Aggregate/FeatureServer/0/query` | `open` | docs, sample          | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points/FeatureServer`                  | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points/FeatureServer/0`                | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels_Aggregate/FeatureServer`              | `open` | docs                  | not built |
+| GET, POST | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels/FeatureServer`                        | `open` | docs, capture         | not built |
+| POST      | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels/FeatureServer/layers`                 | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/136b28bd0d874076b702ca55b9aafffc`                       | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/136b28bd0d874076b702ca55b9aafffc/info/metadata/metadata.xml` | `open` | capture          | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/9c1267487c5e48c287262c21665d0389`                       | `open` | docs                  | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets/136b28bd0d874076b702ca55b9aafffc`                             | `open` | capture               | not built |
+| GET       | `https://gis.data.mn.gov/maps/136b28bd0d874076b702ca55b9aafffc/about`                                      | `open` | capture               | not built |
+| GET       | `https://metrogis.org/how-do-i-get/parcel-data`                                                            | `open` | docs                  | not built |
