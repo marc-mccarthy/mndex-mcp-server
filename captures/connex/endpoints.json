@@ -1,0 +1,1664 @@
+{
+  "source": "connex",
+  "updatedAt": "2026-12-06T16:40:39.312Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/_nuxt/builds/meta/f2c21e59-e90a-4e41-a7f9-a5701b25bd3c.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356",
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/api/auth/expires",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356",
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/api/contract/57356",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/api/contract/69335",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/api/option/plan-holder-designation",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/api/synergy/bidvault",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://connex.rtvision.com/contracts/out-for-bid",
+      "query": [
+        "quick-filter"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/construction/contract/208/access",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/construction/view-config",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/settings/construction-plans/auto-add-plan-holder",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/settings/construction-plans/download",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/settings/construction-plans/payment-required",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:contract/208",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/core/formSelect:organization/924",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/core/formSelect:user/2392",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://connex.rtvision.com/api/sentry-tunnel",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356",
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 204,
+      "contentType": "",
+      "count": 6
+    },
+    {
+      "method": "QUERY",
+      "url": "https://connex.rtvision.com/api/contract/list-out-for-bid",
+      "query": [
+        "limit"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356",
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://connex.rtvision.com/api/option/agency",
+      "query": [
+        "limit",
+        "offset"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356",
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/ad-for-bid",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/addendum",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/formSelect:submittal-type",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/plan-holder",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/project",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:bid-tab",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:contract",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/construction/restricted:contract-message",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "QUERY",
+      "url": "https://mn-ci-bloomington.app.rtvision.com/api/table/core/formSelect:user",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contract/awarded/57356"
+      ],
+      "status": 200,
+      "count": 5
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.mapbox.com/geocoding/v5/mapbox.places/%7BSEARCH%7D.json",
+      "query": [
+        "access_token"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.mapbox.com/styles/v1/mapbox-eadvert-rtvision-com/ckwc81fvi2tns15mza7wgfnxi/tiles/256/%7Bz%7D/%7Bx%7D/%7By%7D",
+      "query": [
+        "access_token"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/acl",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/agree-to-terms",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/change",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/expires",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/login",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/logout",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/refresh",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/reset",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/roles",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/send-verify-email",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/session",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/session/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/sessions",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/auth/terms",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/contract/list-%7Btype%7D",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/csrfp",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/file-download",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/health-check",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/meteosource/point",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/meteosource/time-machine",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document-resend-mail/%7Bid%7D",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document-sign",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document-view",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document/cip/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document/construction/contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/ms-document/rw/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/oauth2/authorize",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/oauth2/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/oidc",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/oidc/bearer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/oidc/login",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/address",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/agency",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/contract-type",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/organization",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/out-for-bid-major-item-description",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/out-for-bid-major-item-number",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/state",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/option/work-type",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/quicklink",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/sentry-tunnel",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/banner-image-path",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/chart-theme",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/external-links",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/site-header-logo",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/table-results-per-page",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/theme",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/title",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/application/top",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/construction/connex-for-public-pages",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/trimble/use-trimble-access",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/settings/trimble/use-trimble-connect",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/synergy/connex",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/synergy/connex/agency",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/synergy/servers",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/synergy/session",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/synergy/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/cip/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/contract-completion",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/funding-split",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal-contractor",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal-detail",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal-equipment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal-lock-history",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/journal-note",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/material-on-hand",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/material-on-hand-adjustment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/offline-tracking",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/payment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project-completion",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project-item",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project-item-amount",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project-item-transaction",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/project-item-transaction-adjustment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/construction/public:contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/address",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/document:mail-log",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/logo",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/map-app",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/me:user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/model-approval-field",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-approval",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-approval-code",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-approval-workflow",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-comment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-extra",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-document-notify-user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/ms-template",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/my:page-filter-preference",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/record-tag",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/spatial-reference",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/core/user/scope/me",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/table/rw/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://connex.rtvision.com/api/update-log",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://connex.rtvision.com/contracts/out-for-bid?quick-filter=all"
+      ],
+      "count": 1
+    }
+  ]
+}

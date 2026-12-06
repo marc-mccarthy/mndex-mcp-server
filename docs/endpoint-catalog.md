@@ -267,3 +267,29 @@ Every page returns a Cloudflare block to MNdex; `/bids.aspx` is the likely bids 
 
 The archive pages (`/-npage-<n>`) and sort paths (`/-sortn-<column>/-sortd-<dir>`) share the archive row.
 Akamai returns 403 outside a real browser.
+
+### connex
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| QUERY  | `https://connex.rtvision.com/api/contract/list-out-for-bid` | `unclear` | sample, capture | not built |
+| QUERY  | `https://connex.rtvision.com/api/contract/list-upcoming` | `unclear` | sample | not built |
+| QUERY  | `https://connex.rtvision.com/api/contract/list-awarded` | `unclear` | sample, capture | not built |
+| GET    | `https://connex.rtvision.com/api/contract/69335` | `unclear` | sample, capture | not built |
+| QUERY  | `https://connex.rtvision.com/api/option/agency` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/api/auth/terms` | `unclear` | docs | not built |
+| GET    | `https://connex.rtvision.com/api/synergy/bidvault` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contracts/out-for-bid` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contract/out-for-bid/69335` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contract/awarded/57356` | `unclear` | capture | not built |
+| GET    | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:contract/208` | `unclear` | capture | not built |
+| GET    | `https://mn-ci-bloomington.app.rtvision.com/api/table/core/formSelect:organization/924` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/plan-holder` | `unclear` | sample, capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:bid-tab` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/ad-for-bid` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/addendum` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/project` | `unclear` | capture | not built |
+
+The contract id rows stand for `/api/contract/<id>` and `/contract/<list>/<id>`; the Bloomington rows stand for
+every agency's OneOffice site (`<appSite.fqdn>`). `captures/connex/endpoints.json` also holds about 100
+script-only paths from the app bundle (auth, plan downloads, bidding), all behind a login.

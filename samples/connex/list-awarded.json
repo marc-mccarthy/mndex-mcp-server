@@ -1,0 +1,43 @@
+{
+  "data": [
+    {
+      "id": 10917,
+      "name": "111",
+      "appSite": "Kittson County",
+      "agency": "Kittson County, MN",
+      "state": "Minnesota",
+      "geometry": null,
+      "award": "2007-05-29",
+      "completion": "2007-12-31",
+      "number": "111"
+    },
+    {
+      "id": 39599,
+      "name": "2007-0563",
+      "appSite": "Anoka County",
+      "agency": "Anoka County, MN",
+      "state": "Minnesota",
+      "geometry": null,
+      "award": "2007-07-17",
+      "completion": "2007-09-30",
+      "number": "2007-0563"
+    },
+    {
+      "id": 10918,
+      "name": "113",
+      "appSite": "Kittson County",
+      "agency": "Kittson County, MN",
+      "state": "Minnesota",
+      "geometry": null,
+      "award": "2007-09-04",
+      "completion": "2007-12-31",
+      "number": "113"
+    }
+  ],
+  "meta": {
+    "messages": [],
+    "resultCount": 50,
+    "totalRows": 5595,
+    "baseRowCount": 5595
+  }
+}

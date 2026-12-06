@@ -1,0 +1,119 @@
+{
+  "listOutForBid": {
+    "data": [
+      {
+        "id": 90001,
+        "name": "CP 099-001-001 Example Road Resurfacing",
+        "appSite": "Example County, MN OneOffice",
+        "agency": "Example County, MN",
+        "state": "Minnesota",
+        "geometry": null,
+        "bidOpening": "2027-01-12T20:00:00.000Z",
+        "workTypes": "Surfacing",
+        "type": "Maintenance",
+        "bidStatus": null,
+        "number": "20271"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 1, "totalRows": 1, "baseRowCount": 1 }
+  },
+  "listAwarded": {
+    "data": [
+      {
+        "id": 90002,
+        "name": "Example Street Reconstruction",
+        "appSite": "City of Example",
+        "agency": "City of Example, MN",
+        "state": "Minnesota",
+        "geometry": null,
+        "award": "2026-05-04",
+        "completion": "2026-10-30",
+        "number": "2026-101"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 1, "totalRows": 1, "baseRowCount": 1 }
+  },
+  "listUpcoming": {
+    "data": [
+      {
+        "id": 90003,
+        "name": "Example Bridge Replacement",
+        "appSite": "Example County, MN OneOffice",
+        "agency": "Example County, MN",
+        "state": "Minnesota",
+        "bidOpening": "2027-03-02T16:00:00.000Z",
+        "workTypes": null,
+        "number": "SAP 099-599-001"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 1, "totalRows": 1, "baseRowCount": 1 }
+  },
+  "contract": {
+    "id": 90001,
+    "appUid": 501,
+    "bidvaultContractId": null,
+    "appSite": { "id": 900, "fqdn": "mn-co-example.app.rtvision.com", "name": "Example County, MN OneOffice" },
+    "agency": { "id": 900, "name": "Example County, MN", "state": { "id": 23, "name": "Minnesota" } },
+    "number": "20271",
+    "name": "CP 099-001-001 Example Road Resurfacing",
+    "projects": "CP 099-001-001",
+    "bidOpening": "2027-01-12T20:00:00.000Z",
+    "award": "2027-01-20",
+    "description": "Example Road Resurfacing",
+    "constructionLocation": "Example Road from Sample Street to Test Avenue",
+    "city": "Example Township",
+    "highestFunding": "Local",
+    "otherProjects": null,
+    "type": "Maintenance",
+    "start": "2027-01-21",
+    "constructionStart": "2027-05-01",
+    "constructionEnd": "2027-08-31",
+    "ownerName": "Engineer, Example",
+    "ownerAddress": "100 Example Drive\nExample, MN 55000",
+    "ownerPhone": "555-555-0100",
+    "ownerFax": null,
+    "ownerEmail": "engineer@example.gov",
+    "ownerOther": null,
+    "engineerName": "Engineer, Example",
+    "engineerAddress": "100 Example Drive\nExample, MN 55000",
+    "engineerPhone": "555-555-0100",
+    "engineerFax": null,
+    "engineerEmail": "engineer@example.gov",
+    "engineerOther": null,
+    "dbe": false,
+    "fullAdUrl": null,
+    "approved": "2026-12-15",
+    "majorItems": [{ "item": "2360.509/22000", "description": "TYPE SP 9.5 WEARING COURSE MIX", "unit": "TON", "quantity": "1200" }],
+    "workTypes": ["Surfacing"],
+    "deletedReason": null,
+    "public": true,
+    "contractorId": null,
+    "releaseToPublic": "2026-12-15",
+    "geometry": null
+  },
+  "oneOfficeContract": {
+    "data": {
+      "id": 501,
+      "number": "20271",
+      "name": "CP 099-001-001 Example Road Resurfacing",
+      "public": true,
+      "target_start": "2027-05-01",
+      "target_end": "2027-08-31",
+      "contractor_id": 9001,
+      "connex_id": 90001
+    }
+  },
+  "oneOfficeOrganization": {
+    "data": { "id": 9001, "name": "Example Paving, Inc. [1 Sample Road, Example MN 55000]", "valid": true, "connex_id": 7001 }
+  },
+  "oneOfficePlanHolders": {
+    "data": [
+      { "id": 1, "contract_id": 501, "contractor_id": 9001, "valid": true, "contractor": { "id": 9001, "name": "Example Paving, Inc." } },
+      { "id": 2, "contract_id": 501, "contractor_id": 9002, "valid": true, "contractor": { "id": 9002, "name": "Sample Materials LLC" } }
+    ],
+    "meta": { "model": "construction/plan-holder", "resultCount": 2, "totalRows": 2 }
+  },
+  "oneOfficeBidTab": {
+    "data": [{ "contract_id": 501, "completed": null, "publish_bids": "no", "publish_estimate": false, "publish_abstract": false }]
+  }
+}

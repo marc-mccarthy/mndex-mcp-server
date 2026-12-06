@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "id": 40546,
+      "name": "1491 Ridgeview Rd Infrastructure",
+      "appSite": "City of Duluth, MN",
+      "agency": "City of Duluth, MN",
+      "state": "Minnesota",
+      "bidOpening": "2015-09-16T19:00:00.000Z",
+      "workTypes": null,
+      "number": "1491 Ridgeview Rd Infrastructure"
+    },
+    {
+      "id": 40009,
+      "name": "60521",
+      "appSite": "Winona County",
+      "agency": "Winona County, MN",
+      "state": "Minnesota",
+      "bidOpening": "2016-05-02T17:00:00.000Z",
+      "workTypes": null,
+      "number": "60521"
+    },
+    {
+      "id": 11421,
+      "name": "2029 CR 32 Reconstruction",
+      "appSite": "Sherburne County, MN",
+      "agency": "Sherburne County, MN",
+      "state": "Minnesota",
+      "bidOpening": "2025-01-15T18:00:00.000Z",
+      "workTypes": null,
+      "number": "22005"
+    }
+  ],
+  "meta": {
+    "messages": [],
+    "resultCount": 50,
+    "totalRows": 320,
+    "baseRowCount": 320
+  }
+}

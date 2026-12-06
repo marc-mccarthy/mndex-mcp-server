@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "id": 11380,
+      "contract_id": 208,
+      "contractor_id": 1018,
+      "valid": true,
+      "contractor": {
+        "id": 1018,
+        "name": "ABC Coating Co."
+      }
+    },
+    {
+      "id": 11182,
+      "contract_id": 208,
+      "contractor_id": 467,
+      "valid": true,
+      "contractor": {
+        "id": 467,
+        "name": "Anderson Engineering of Minnesota"
+      }
+    },
+    {
+      "id": 12139,
+      "contract_id": 208,
+      "contractor_id": 600,
+      "valid": true,
+      "contractor": {
+        "id": 600,
+        "name": "Aura Fabricators Inc."
+      }
+    }
+  ],
+  "meta": {
+    "model": "construction/plan-holder",
+    "resultCount": 42,
+    "totalRows": 42,
+    "messages": []
+  },
+  "note": "contact emails and phones removed from the sample; see docs/sources/connex.md"
+}

@@ -79,3 +79,13 @@ PART 0 COMPLETE
   saved); robots.txt allows the pages and there are no reuse terms. Access-options row added. Plans and bids
   for Carver (and likely Scott) go through RTVision Connex/OneOffice with bidVAULT. Next: Connex
   (`connex.rtvision.com/contracts/out-for-bid`, may list many Minnesota owners), then the 20 largest cities.
+- 2026-12-06, Part 1 discovery: `connex` verified, priority 1. RTVision's Connex contract board and each
+  agency's OneOffice public tables, plain HTTP JSON (HTTP QUERY method), no bot check or robots.txt, terms only
+  disclaim liability. 5,416 Minnesota awarded contracts since 2007 from 114 counties and cities (Scott, Carver,
+  Hennepin, Ramsey, Dakota, Anoka, Rochester, Duluth, Bloomington and more), with awarded contractor and
+  address, plan holders, bid openings and major items. Fixed the tracker to accept `QUERY` rows.
+- DECISION: from Connex plan holders, store company names only (what the contract page shows), not the
+  contact emails and phones the API also returns; HARD RULE 6 limits person data to what sources publish for
+  display, and the safest reading leaves out hidden contact fields.
+- Next: city bid portals for the 20 largest cities (Minneapolis, St. Paul, Rochester, Duluth, Bloomington
+  first), then building-permit portals.

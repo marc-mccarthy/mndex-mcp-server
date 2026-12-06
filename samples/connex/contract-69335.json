@@ -1,0 +1,91 @@
+{
+  "id": 69335,
+  "appUid": 296,
+  "bidvaultContractId": null,
+  "appSite": {
+    "id": 36,
+    "fqdn": "mn-co-aitkin.app.rtvision.com",
+    "name": "Aitkin County, MN OneOffice"
+  },
+  "agency": {
+    "id": 1,
+    "name": "Aitkin County",
+    "state": {
+      "id": 23,
+      "name": "Minnesota"
+    }
+  },
+  "number": "20272",
+  "name": "CP 001-090-050      2027 Crack Sealing",
+  "projects": "CP 001-090-050",
+  "bidOpening": "2026-12-07T20:00:00.000Z",
+  "award": "2026-12-15",
+  "description": "2027 Crack Sealing",
+  "constructionLocation": null,
+  "city": null,
+  "geometry": {
+    "type": "MultiLineString",
+    "note": "coordinates trimmed"
+  },
+  "highestFunding": "Local",
+  "otherProjects": null,
+  "type": {
+    "id": 8,
+    "name": "Maintenance"
+  },
+  "start": "2026-12-16",
+  "constructionStart": "2026-12-17",
+  "constructionEnd": "2027-06-25",
+  "ownerName": "Welle, John",
+  "ownerAddress": {
+    "line1": "1211 Air Park Drive",
+    "city": "Aitkin",
+    "state": "MN",
+    "zipCode": "56431",
+    "country": "U.S.A.",
+    "line2": null
+  },
+  "ownerPhone": "218-927-7469",
+  "ownerFax": null,
+  "ownerEmail": "john.welle@aitkincountymn.gov",
+  "ownerOther": null,
+  "engineerName": "Welle, John",
+  "engineerAddress": {
+    "line1": "1211 Air Park Drive",
+    "city": "Aitkin",
+    "state": "MN",
+    "zipCode": "56431",
+    "country": "U.S.A.",
+    "line2": null
+  },
+  "engineerPhone": "218-927-7469",
+  "engineerFax": null,
+  "engineerEmail": "john.welle@aitkincountymn.gov",
+  "engineerOther": null,
+  "dbe": false,
+  "abbreviatedText": "County Highway Project\nAitkin, Minnesota\nCLOSING DATE: Monday, December 7, 2026\n\nADVERTISEMENT FOR BIDS-\nSealed bids will be received until 2:00 PM on Monday, December 7, 2026, at the office of John Welle, Aitkin County Engineer - 1211 Air Park Drive, Aitkin, MN for the construction projects listed below. Proposals will be opened and read publicly at the Office of the County Engineer immediately after the hour set for receiving bids.\n\nPROJECT NUMBER: CP 001-090-050\nApproximate major items of work are:\nSeal Bituminous Pavement Cracks –  1006 Road Stations\nProposals and specifications may be examined at or requested from the Office of the County Engineer located at 1211 Air Park Drive, Aitkin, Minnesota 56431, (218) 927-3741. These documents are also available for viewing at www.aitkincountymn.gov by following the Highway Construction link.\n\nProposals must be on forms furnished by the County Highway Engineer. Proposals must be sealed, identified on the envelope, and each proposal must be accompanied by a bid bond or certified check made payable to the Aitkin County Treasurer in an amount equal to at least five (5) percent of the total amount bid.\n\nAitkin County reserves the right to reject any or all bids and to waive any irregularities or defects thereof.\n\n\nJohn Welle\nAitkin County Engineer",
+  "fullAdUrl": "https://mn-co-aitkin.app.rtvision.com/construction/bidding/contract?contract=296",
+  "approved": "2026-11-14T15:54:37.826Z",
+  "majorItems": [
+    {
+      "number": "2331.619/00030",
+      "description": "SEAL BITUMINOUS PAVEMENT CRACKS",
+      "unit": "RDST",
+      "quantity": "1008"
+    }
+  ],
+  "workTypes": [
+    {
+      "workType": {
+        "id": 11,
+        "name": "Surfacing"
+      }
+    }
+  ],
+  "afterApprovalDiff": null,
+  "deletedReason": null,
+  "abbrevAdJson": "{\"contract\":{\"abbreviatedText\":\"County Highway Project\\nAitkin, Minnesota\\nCLOSING DATE: Monday, December 7, 2026\\n\\nADVERTISEMENT FOR BIDS-\\nSealed bids will be received until 2:00 PM on Monday, December 7, 2026, at the office of John Welle, Aitkin County Engineer - 1211 Air Park Drive, Aitkin, MN for the construction projects listed below. Proposals will be opened and read publicly at the Office of the County Engineer immediately after the hour set for receiving bids.\\n\\nPROJECT NUMBER: CP 001-090-050\\nApproximate major items of work are:\\nSeal Bituminous Pavement Cracks –  1006 Road Stations\\nProposals and specifications may be examined at or requested from the Office of the County Engineer located at 1211 Air Park Drive, Aitkin, Minnesota 56431, (218) 927-3741. These documents are also available for viewing at www.aitkincountymn.gov by following the Highway Construction link.\\n\\nProposals must be on forms furnished by the County Highway Engineer. Proposals must be sealed, identified on the envelope, and each proposal must be accompanied by a bid bond or certified check made payable to the Aitkin County Treasurer in an amount equal to at least five (5) percent of the total amount bid.\\n\\nAitkin County reserves the right to reject any or all bids and to waive any irregularities or defects thereof.\\n\\n\\nJohn Welle\\nAitkin County Engineer\",\"city\":null,\"constructionEnd\":\"2027-06-25\",\"constructionLocation\":null,\"constructionStart\":\"2026-12-17\",\"dbe\":false,\"description\":\"2027 Crack Sealing\",\"engineerEmail\":\"john.welle@aitkincountymn.gov\",\"engineerFax\":null,\"engineerName\":\"Welle, John\",\"engineerOther\":null,\"engineerPhone\":\"218-927-7469\",\"award\":\"2026-12-15\",\"bidOpening\":\"2026-12-07T20:00:00.000Z\",\"fullAdUrl\":\"https://mn-co-aitkin.app.rtvision.com/construction/bidding/contract?contract=296\",\"highestFunding\":\"Local\",\"lastModified\":\"Thu, 12 Nov 2026 20:53:15 GMT\",\"number\":\"20272\",\"otherProjects\":null,\"ownerEmail\":\"john.welle@aitkincountymn.gov\",\"ownerFax\":null,\"ownerName\":\"Welle, John\",\"ownerOther\":null,\"ownerPhone\":\"218-927-7469\",\"releaseToPublic\":\"2026-11-11\",\"projects\":\"CP 001-090-050\",\"publish\":true,\"start\":\"2026-12-16\",\"typeId\":8,\"appAdLastSyncEmail\":null},\"geometry\":{\"type\":\"MultiLineString\",\"coordinates\":[[[-10365666.652117828,5814973.674130379],[-10365685.761374898,5810406.56169034],[-10362265.204359137,5810425.670947411],[-10361902.128474783,5810511.662604231],[-10361720.590532605,5810721.864432015],[-10361166.422077538,5811400.243058047],[-10360583.589736864,5811782.428199473],[-10359991.202767653,5811973.520770186],[-10359580.353740621,5811858.865227758],[-10359121.731570909,5811390.688429511],[-10359007.076028481,5811333.360658297],[-10358768.21031509,5811295.142144155]],[[-10423092.933924228,5851948.935263311],[-10422347.672898447,5851824.725092348],[-10422108.807185056,5851652.741778706],[-10421984.597014092,5851490.3130936],[-10421917.714614343,5851280.111265816],[-10421908.159985807,5849044.328188474],[-10421812.613700451,5848862.790246297],[-10421631.075758273,5848662.143047049],[-10421220.22673124,5848614.36990437],[-10420102.33519257,5848557.042133156],[-10419796.58707943,5848490.159733406],[-10418497.157598581,5847601.579279591],[-10418220.073371047,5847534.696879842],[-10418038.53542887,5847496.4783657],[-10410050.865973068,5847563.360765449]],[[-10390910.335158646,5927105.091270785],[-10391655.596184427,5926665.578358145],[-10392591.94978092,5926703.796872288],[-10392840.370122848,5926512.704301575],[-10392974.134922346,5926283.39321672]],[[-10392974.134922346,5926283.39321672],[-10392994.371883351,5925863.8412381215],[-10393281.010739421,5925156.798726484],[-10393414.77553892,5924430.646957775],[-10393816.069937417,5924010.2433022065],[-10393911.616222775,5923704.495189065],[-10393892.506965702,5922978.3434203565],[-10393816.069937417,5922557.939764787],[-10393682.305137917,5922022.880566792],[-10393968.943993988,5920857.215885443],[-10393930.725479845,5920398.593715731],[-10393605.868109632,5919175.601263168],[-10393281.010739421,5918373.012466175],[-10392784.170055568,5917589.532926251],[-10391714.051659575,5916366.540473688],[-10391618.50537422,5916060.792360548],[-10391752.270173717,5915621.279447908],[-10391886.034973217,5915181.766535268],[-10391962.472001502,5914360.068481202],[-10392401.98491414,5913882.33705442],[-10392917.934855066,5913595.698198351]]]},\"ownerAddress\":{\"line1\":\"1211 Air Park Drive\",\"line2\":null,\"city\":\"Aitkin\",\"state\":\"MN\",\"zipCode\":\"56431\",\"country\":\"U.S.A.\"},\"engineerAddress\":{\"line1\":\"1211 Air Park Drive\",\"line2\":null,\"city\":\"Aitkin\",\"state\":\"MN\",\"zipCode\":\"56431\",\"country\":\"U.S.A.\"},\"majorItems\":[{\"id\":10142,\"number\":\"2331.619/00030\",\"description\":\"SEAL BITUMINOUS PAVEMENT CRACKS\",\"unit\":\"RDST\",\"quantity\":\"1008\"}],\"workTypes\":[11]}",
+  "public": true,
+  "contractorId": null,
+  "releaseToPublic": "2026-11-11"
+}
