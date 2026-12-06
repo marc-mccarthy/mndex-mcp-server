@@ -1,0 +1,34 @@
+{
+  "current_public_works": {
+    "questcdn_url": "https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=7193&group=7193"
+  },
+  "bids_previously_received": [
+    {
+      "contract": "99-06",
+      "title": "2099 Example Pavement Rejuvenator (Area 2)",
+      "ad_for_bid_url": "/images/PublicWorks/Eng/99-06AdforBid.pdf",
+      "bids_received": "August 6, 2099",
+      "awarded_on": "October 6, 2099",
+      "awardee": "Example Asphalt Sealers, LLC",
+      "amount": "$116,841.37"
+    },
+    {
+      "contract": "99-17",
+      "title": "Example Sanitary Trunk Inspection",
+      "ad_for_bid_url": null,
+      "bids_received": "September 26, 2099",
+      "awarded_on": "October 7, 2099",
+      "awardee": "Example Pipe Services",
+      "amount": "$51,320.00"
+    }
+  ],
+  "requests_for_proposals": [],
+  "ad_for_bid": {
+    "contract": "99-06",
+    "title": "2099 Example Pavement Rejuvenator (Area 2)",
+    "questcdn_project": "99999999",
+    "bids_due": "10:30 A.M. on Thursday, August 6, 2099",
+    "items": [{ "item": "Example rejuvenating agent", "qty": "5,500", "unit": "GAL" }],
+    "published": ["Example Paper: July 9, 2099", "QuestCDN: July 8, 2099"]
+  }
+}

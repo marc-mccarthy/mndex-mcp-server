@@ -180,3 +180,10 @@ PART 0 COMPLETE
   bot clause, robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; cost_model
   free; access-options row added. Next: Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina,
   Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `eagan-bids` verified, priority 2, record_type contract_award. Joomla page
+  `/rfp`: 9 recent Public Works awards, each naming the awardee and base-bid amount, linking an Ad for Bid PDF
+  (items, QuestCDN number, deadline); RFPs when posted (none now). Open bids are only on QuestCDN (provider
+  7193, added to the plan-room list; never fetched). No terms beyond a copyright footer; robots.txt disallows
+  `/images/` where the PDFs live, so automation_allowed unclear; cost_model free; access-options row added.
+  Next: Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then
+  building permits.

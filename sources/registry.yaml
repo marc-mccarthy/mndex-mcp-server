@@ -757,3 +757,29 @@
   status: verified
   priority: 2
   notes: Same CivicPlus Bids markup as maple-grove-bids. Long history of construction, utility and road bids; recent ones name their QuestCDN project number. Only one bid is marked Awarded and none names an awardee or bidders.
+- id: eagan-bids
+  name: City of Eagan Ads for Bid, Public Notices and Requests for Proposal (city website)
+  agency: City of Eagan
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: contract_award
+  access_method: page_html
+  url: https://cityofeagan.com/rfp
+  auth: none
+  terms_summary: 'footer "© 2016 - 2026 Eagan, Minnesota"; privacy policy only, no terms of use, reuse or bot clause; robots.txt allows /rfp but disallows /images/, where the Ad for Bid PDFs live'
+  terms_url: https://cityofeagan.com/privacy-policy
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Eagan; its open Public Works bids are on QuestCDN (provider 7193, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: one page daily; key award entries by contract number and keep entries that drop off
+  est_records: 9 awards (Sep 2025 to Oct 2026), 0 RFPs on 2026-12-06
+  join_keys: city contract number (NN-NN), QuestCDN project number (in the Ad for Bid PDF), awardee company name, agency (City of Eagan)
+  sample_path: samples/eagan-bids/
+  fixture_path: fixtures/eagan-bids.json
+  status: verified
+  priority: 2
+  notes: Joomla page. Each award is one sentence with bid date, award date, awardee and base-bid amount, linking the Ad for Bid PDF (items, QuestCDN number, deadline). Open Public Works bids are only on QuestCDN. Eagan has 22 more awards in connex.

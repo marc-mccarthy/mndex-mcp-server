@@ -483,3 +483,14 @@ the same CivicPlus scripts and script finds as `maple-grove-bids`.
 The `bids.aspx` row covers the open list, the all-bids list (by category, or flat with
 `?CatID=All&txtSort=BidNumberDesc&showAllBids=on`) and each `?bidID=<id>`. The capture's other rows are the
 same CivicPlus scripts and script finds as `maple-grove-bids`.
+
+### eagan-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://cityofeagan.com/rfp` | `unclear` | sample, capture | not built |
+| GET    | `https://cityofeagan.com/images/PublicWorks/Eng/<NN-NN>AdforBid.pdf` | `unclear` | sample | not built |
+| GET    | `https://cityofeagan.com/privacy-policy` | `unclear` | docs | not built |
+
+The capture's other rows are Joomla's `index.php` and analytics beacons. Open Public Works bids are on QuestCDN
+(provider 7193), linked from the page and never fetched.
