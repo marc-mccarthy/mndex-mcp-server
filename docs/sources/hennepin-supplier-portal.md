@@ -26,7 +26,10 @@ Hennepin Purchasing to confirm republishing or for a feed (`docs/access-options.
 All on `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/`. PeopleSoft serves HTML, not JSON; every action
 is a form POST back to the same component with `ICAction` set to an element id, `ICStateNum` (page state
 counter) and `ICSID` (session id), both read from hidden fields of the previous response. A cookie jar keeps
-the guest session (`*-PORTAL-PSJSESSIONID`, F5 cookies).
+the guest session (`*-PORTAL-PSJSESSIONID`, F5 cookies): a cookie-less GET of the list answers 302 to the same
+URL with `?&` and sets the session cookie. A row's detail POST needs only `ICType=Panel`, `ICElementNum=0`,
+`ICStateNum`, `ICAction` and `ICSID` (checked 2026-12-06); it moves the page state on, so the next row needs a
+fresh list GET. `samples/hennepin-supplier-portal/open-events.html` and `event-detail.html` are the raw pages.
 
 | Endpoint                                                   | Use                                                         |
 | ---------------------------------------------------------- | ----------------------------------------------------------- |

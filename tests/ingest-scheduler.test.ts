@@ -33,6 +33,7 @@ describe('runIngest', () => {
       'maple-grove-bids',
       'anoka-county-bids',
       'bloomington-bids',
+      'hennepin-supplier-portal',
     ]);
   });
 

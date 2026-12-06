@@ -769,3 +769,23 @@ PART 1 DISCOVERY COMPLETE
   refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome format only: fixed), post-test PASS. Next: save the
   raw Hennepin list and detail HTML to `samples/hennepin-supplier-portal/`, then build `hennepin-supplier-portal`
   on the jar, then `saint-paul-bids`.
+- 2026-12-06, Part 1 build: `hennepin-supplier-portal` ingestion chunk. `src/ingest/hennepin-supplier-portal.ts` runs
+  daily through `withCookieJar`: one list GET (302 sets the guest session, then the grid with `ICStateNum` and
+  `ICSID`), then for each open event a row-action POST for its detail, with a fresh list GET before every POST after
+  the first (each POST moves the page state on). Rows go to opportunities: title `AUC_NAME`, description
+  `DESCRLONG`, category from the list, status from `AUC_STATUS` (Posted is open until its end date passes), posted
+  and due from the `CST`/`CDT` text, contact `NAME1`, type from the id prefix (`PFP` rfp, `CFB`/`NFB` bid, else
+  other), and a guest detail link with the event's round and version. A detail page for another event is refused;
+  an empty list is refused; an event gone from the list is marked removed. Raw list and detail HTML saved to
+  `samples/hennepin-supplier-portal/`. 18 tests pass (with the scheduler test); 100% coverage of the new file and
+  the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests`
+  still refused (NEEDS-HUMAN above). Verifier: pre-test PASS, post-test PASS. Process slip: the tests were run once
+  before the pre-test review; both reviews still ran, each by a fresh verifier. Next: `saint-paul-bids` on the
+  cookie jar, or another priority-1 source (`minneapolis-bids`, `state-register`, `mndot-lettings`,
+  `brooklyn-park-permits`, `logis-epermits`, `blaine-permits`, `st-cloud-permits`).
+- DECISION: `hennepin-supplier-portal` rereads every open event's detail each run (about 6 events, 13 requests)
+  instead of only new or changed ones: the list row carries no version, so a changed description is only seen in
+  the detail.
+- DECISION: the weekly `hennepin-supplier-portal` event search (Awarded, Cancelled, Not Awarded after an event
+  leaves the open list) is not built yet: an event that leaves the list is marked removed with its last status.
+  Guests see no awardee or amount, so the search would only add a status.
