@@ -861,3 +861,29 @@
   status: verified
   priority: 3
   notes: CivicPlus content page with a server-rendered News Flash widget (category Request for Proposals), empty on 2026-12-06, so the item shape in the fixture is the CivicPlus widget's, not seen live. RFP documents are Document Center PDFs. Construction bids link to the QuestCDN Bid Opportunities Portal.
+- id: apple-valley-bids
+  name: City of Apple Valley Bids (CivicPlus Bids module)
+  agency: City of Apple Valley
+  part: 1
+  audience: contractors, subcontractors, suppliers, equipment dealers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.applevalleymn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on
+  auth: none
+  terms_summary: 'copyright page "© 2006-2026 Apple Valley, MN and its representatives. All rights reserved."; no terms of use, reuse or bot clause; robots.txt disallows /bids.aspx for named AI and SEO crawlers (ClaudeBot and others), Crawl-delay 10'
+  terms_url: https://www.applevalleymn.gov/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Apple Valley; its plan sets and plan holders are on QuestCDN (needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: all-bids list daily; detail for new bidIDs and for any whose status or summary changed
+  est_records: 14 in all, 2 open on 2026-12-06; about 10 a year
+  join_keys: city project number (YYYY-NNN), QuestCDN project number (in the description), agency (City of Apple Valley)
+  sample_path: samples/apple-valley-bids/
+  fixture_path: fixtures/apple-valley-bids.json
+  status: verified
+  priority: 2
+  notes: Same CivicPlus Bids markup as maple-grove-bids plus a Bid Number row. Descriptions hold the full Advertisement for Bids. No awardees or bid results; statuses only Open and Closed. The Bid Postings in Official Newspaper category holds notices designating the city website for transportation bids, not bids.

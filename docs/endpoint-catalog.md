@@ -529,3 +529,15 @@ a Playwright browser. The capture's rows are Google Translate and analytics beac
 The RFP list is a server-rendered News Flash widget, empty on 2026-12-06. `/CivicAlerts.aspx` redirects to
 `/m/newsflash`. The capture's other rows are the same CivicPlus scripts and script finds as
 `maple-grove-bids`. Construction bids are on QuestCDN (group 7163), linked from the page and never fetched.
+
+### apple-valley-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.applevalleymn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.applevalleymn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on` | `unclear` | sample, capture | not built |
+| GET    | `https://www.applevalleymn.gov/bids.aspx?bidID=<id>` | `unclear` | sample | not built |
+| GET    | `https://www.applevalleymn.gov/copyright` | `unclear` | sample | not built |
+
+The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Plans and
+online bidding are on QuestCDN, named by project number in each description and never fetched.

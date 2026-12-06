@@ -206,3 +206,8 @@ PART 0 COMPLETE
   DECISION: verified with 0 open items, as for `lakeville-bids`; the fixture follows the CivicPlus News Flash
   item shape, which was not seen live here. Next: Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato;
   then building permits.
+- 2026-12-06, Part 1 discovery: `apple-valley-bids` verified, priority 2. CivicPlus Bids module over plain
+  HTTP, same markup as Maple Grove plus a Bid Number row: 2 open (one a standing notice) and 14 in all since
+  2022. Descriptions hold the full Advertisement for Bids with the QuestCDN project number; no awardees.
+  Copyright footer and robots.txt as Maple Grove, so automation_allowed unclear; cost_model free;
+  access-options row added. Next: Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
