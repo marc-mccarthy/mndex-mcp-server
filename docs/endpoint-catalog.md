@@ -773,6 +773,18 @@ The capture is the search page's load (status lists, search setup, menus, analyt
 contacts were called with the `saint-paul-permits` bodies and this tenant's headers and saved as samples; the
 other EnerGov detail calls are the same as Saint Paul's.
 
+### maplewood-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/maplewood/Default.aspx` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture | not built |
+| POST   | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=<>&capID2=<>&capID3=<>&agencyCode=MAPLEWOOD` | `unclear` | sample | not built |
+
+The POST row covers the search, paging and the CSV export postbacks. The Licenses, Planning and Fire modules
+were not evaluated.
+
 ### shakopee-bids
 
 | Method | Path | Class | Evidence | Tool |

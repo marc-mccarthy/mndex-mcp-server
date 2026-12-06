@@ -1901,3 +1901,29 @@
   status: verified
   priority: 3
   notes: Each list row has title, a short summary, posting date and time, and due date and time; the detail page holds the advertisement text with links to the bid PDF and the QuestCDN project. Non-transportation bids are also printed in the New Prague Times. Shakopee is not in connex. No awardees.
+- id: maplewood-permits
+  name: City of Maplewood Permits (Accela Citizen Access public search and record detail)
+  agency: City of Maplewood, Building Department
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_html
+  url: https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building
+  auth: none
+  terms_summary: 'city copyright notice "content © 2006-2026 City of Maplewood and its representatives. All rights reserved."; no reuse or bot clause; Accela has no terms and no robots.txt; city robots.txt Crawl-delay 10'
+  terms_url: https://maplewoodmn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: a permit export or written OK to republish from the City of Maplewood Building Department
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (records listed within two days of opening)
+  incremental_strategy: daily WebForms date-range search of the last 14 days (CSV export or 10-row grid pages), then the CapDetail page for each new record or changed status
+  est_records: about 3,500 building-module records a year (numbers reach BLD-26-03194 on 2026-12-06); history depth not measured
+  join_keys: Parcel Number = 12-digit Ramsey PIN, state_pin '27123-' || PIN (1 of 1 checked matched metrogis-parcels with the same address and owner); full address; licensed professional name and license number; owner name; Record Number
+  sample_path: samples/maplewood-permits/
+  fixture_path: fixtures/maplewood-permits.json
+  status: verified
+  priority: 2
+  notes: Building, plumbing and mechanical records (residential and commercial) from application on, with status. The grid has date, number, type, work type, address, status and description; the detail page adds licensed professional, owner with mailing address, job value and parcel with block, lot and subdivision. Placeholder professional NEED CITY LICENSE OR INFO until staff fill it. Same Accela WebForms search as rochester-permits; the CSV export was not captured.

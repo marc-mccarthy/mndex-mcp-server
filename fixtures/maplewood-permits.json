@@ -1,0 +1,46 @@
+{
+  "source": "https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building",
+  "fetched_at": "2026-01-02T12:00:00Z",
+  "search_rows": [
+    {
+      "date": "12/04/2026",
+      "record_number": "BLD-26-99001CB",
+      "record_type": "Commercial Alteration",
+      "project_name": "Alteration - Example Commons",
+      "address": "100 North Example Drive, Maplewood MN 55100",
+      "status": "Plan Review",
+      "description": "Example water restoration - insulation and drywall",
+      "detail_url": "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=00001&agencyCode=MAPLEWOOD"
+    },
+    {
+      "date": "12/03/2026",
+      "record_number": "BLD-26-99002RM",
+      "record_type": "Residential Mechanical",
+      "project_name": "Mechanical",
+      "address": "200 East Sample Avenue, Maplewood MN 55100",
+      "status": "Issued",
+      "description": "Replace furnace",
+      "detail_url": "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=00002&agencyCode=MAPLEWOOD"
+    }
+  ],
+  "details": [
+    {
+      "record_number": "BLD-26-99001CB",
+      "record_status": "Plan Review",
+      "licensed_professional": { "name": "NEED CITY LICENSE OR INFO", "license_type": "General", "license_number": "00-00000" },
+      "project_description": "Example water restoration - insulation and drywall",
+      "owner": { "name": "EXAMPLE COMMONS LLC", "address": "100 EXAMPLE DR N", "city_state_zip": "SAINT PAUL MN 55100" },
+      "job_value": "$25,000.00",
+      "parcel": { "number": "000000000001", "block": "1", "lot": "7", "subdivision": "EXAMPLE ADDITION" }
+    },
+    {
+      "record_number": "BLD-26-99002RM",
+      "record_status": "Issued",
+      "licensed_professional": { "name": "SAMPLE HEATING INC", "license_type": "Mechanical", "license_number": "99-99999" },
+      "project_description": "Replace furnace",
+      "owner": { "name": "JANE SAMPLE", "address": "200 SAMPLE AVE E", "city_state_zip": "MAPLEWOOD MN 55100" },
+      "job_value": "$6,000.00",
+      "parcel": { "number": "000000000002", "block": "2", "lot": "3", "subdivision": "SAMPLE PLAT" }
+    }
+  ]
+}

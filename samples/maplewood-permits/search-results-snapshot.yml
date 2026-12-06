@@ -1,0 +1,506 @@
+- generic [ref=e1]:
+  - generic:
+    - link "Skip Module Navigation":
+      - /url: "#FirstAnchorInACAMainContent"
+      - img "Skip Module Navigation"
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.maplewoodmn.gov
+        - img "Maplewood Logo" [ref=e7]
+      - generic [ref=e8]: Citizen Access
+    - generic [ref=e10]:
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - generic [ref=e14]:
+            - generic:
+              - link "Login" [ref=e16] [cursor=pointer]:
+                - /url: /MAPLEWOOD/Login.aspx
+              - link "Register for an Account" [ref=e18] [cursor=pointer]:
+                - /url: /MAPLEWOOD/CommunityView/account/new
+          - generic [ref=e21]:
+            - paragraph [ref=e22]:
+              - textbox "Search..." [ref=e23]
+            - generic "Search":
+              - img "Search" [ref=e24]
+            - link "Search History" [ref=e25] [cursor=pointer]:
+              - /url: "#"
+              - img "Search History"
+        - generic [ref=e28]:
+          - generic [ref=e30]:
+            - link "Home" [ref=e33] [cursor=pointer]:
+              - /url: javascript:void(0);
+            - link "Building" [ref=e36] [cursor=pointer]:
+              - /url: javascript:void(0);
+            - link "Licenses" [ref=e39] [cursor=pointer]:
+              - /url: javascript:void(0);
+            - link "Planning" [ref=e42] [cursor=pointer]:
+              - /url: javascript:void(0);
+            - link "Fire" [ref=e45] [cursor=pointer]:
+              - /url: javascript:void(0);
+          - link "Search Applications" [ref=e52] [cursor=pointer]:
+            - /url: javascript:void(0);
+      - generic [ref=e53]:
+        - link "Skip to main content":
+          - /url: "#mainContent"
+        - main [ref=e54]:
+          - generic [ref=e55]:
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - heading "Search for Records" [level=1] [ref=e58]
+                - generic [ref=e60]:
+                  - generic [ref=e61]: Record Search
+                  - generic [ref=e66]: "Enter any of the following to the fields below to begin your search: • Permit Information • Licensed Contractor Information • Address or Parcel Number Once complete, select Search"
+                  - generic [ref=e69]: "Search Tips:"
+                  - generic [ref=e72]: Address Search
+                  - generic [ref=e74]: For best results, enter only part of the address (e.g. '123 Main' instead of '123 Main St N')
+                  - generic [ref=e77]: Wildcard Search
+                  - generic [ref=e79]: Use % before and/or after your search term to find partial matches (e.g. %Maplewood% will find any records that contain the word Maplewood in it)
+              - generic [ref=e84]:
+                - generic [ref=e85]:
+                  - heading "General Search" [level=1]
+                  - 'combobox "Select a dropdown value to load the associated form. Keyboard Operating Instruction: Please hold ALT and press UP ARROW to expand the list, then press UP ARROW or DOWN ARROW to select an item, and finally press ENTER." [ref=e90]':
+                    - option "General Search" [selected]
+                    - option "Search by Address"
+                    - option "Search by Licensed Professional Information"
+                    - option "Search by Record Information"
+                - generic [ref=e91]:
+                  - generic [ref=e93]:
+                    - generic [ref=e240]:
+                      - generic [ref=e241]:
+                        - generic [ref=e242]:
+                          - generic [ref=e244]:
+                            - generic [ref=e245]: "Permit Number:"
+                            - textbox "Permit Number:" [ref=e247]
+                          - generic [ref=e249]:
+                            - generic [ref=e250]: "Permit Type:"
+                            - combobox "Permit Type:" [ref=e252]:
+                              - option "--Select--" [selected]
+                              - option "Business Occupancy Permit"
+                              - option "Com. Exterior Wall Covering"
+                              - option "Commercial Addition"
+                              - option "Commercial Alteration"
+                              - option "Commercial Electrical"
+                              - option "Commercial Mechanical"
+                              - option "Commercial New"
+                              - option "Commercial Plumbing"
+                              - option "Commercial Roofing"
+                              - option "Commercial Solar"
+                              - option "Demolition"
+                              - option "Electrical Solar"
+                              - option "General Building Intake"
+                              - option "Historic Permits"
+                              - option "Manufactured Homes"
+                              - option "Res. Accessory Structure"
+                              - option "Res. Exterior Wall Covering"
+                              - option "Res. Window/Door Replacement"
+                              - option "Residential Addition"
+                              - option "Residential Alteration"
+                              - option "Residential Deck"
+                              - option "Residential Egress Window"
+                              - option "Residential Electrical"
+                              - option "Residential Interior Remodel"
+                              - option "Residential Mechanical"
+                              - option "Residential New Building"
+                              - option "Residential Plumbing"
+                              - option "Residential Pool"
+                              - option "Residential Roofing"
+                              - option "Residential Solar"
+                              - option "Sign - Freestanding/Billboard"
+                              - option "Sign - Temporary"
+                              - option "Sign - Wall"
+                              - option "Truth in Housing Filing"
+                        - generic [ref=e253]:
+                          - generic [ref=e255]:
+                            - generic [ref=e256]:
+                              - text: "Start Date:"
+                              - link "Help" [ref=e257] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - generic [ref=e258]:
+                              - textbox "MM/DD/YYYY" [ref=e259]: 12/06/2016
+                              - link [ref=e260] [cursor=pointer]:
+                                - /url: ../Component/#
+                                - img "Click to show calendar" [ref=e261]
+                          - generic [ref=e263]:
+                            - generic [ref=e264]:
+                              - text: "End Date:"
+                              - link "Help" [ref=e265] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - generic [ref=e266]:
+                              - textbox "MM/DD/YYYY" [ref=e267]: 12/06/2026
+                              - link [ref=e268] [cursor=pointer]:
+                                - /url: ../Component/#
+                                - img "Click to show calendar" [ref=e269]
+                        - generic [ref=e271]:
+                          - generic [ref=e273]:
+                            - generic [ref=e274]: "Contractor License Type:"
+                            - combobox "Contractor License Type:" [ref=e276]:
+                              - option "--Select--" [selected]
+                              - option "Certificate of Exemption"
+                              - option "Class A Electrical Contractor"
+                              - option "Class B Electrical Contractor"
+                              - option "Commercial Building"
+                              - option "Driveway and Lot Paving"
+                              - option "Electrical"
+                              - option "Excavator"
+                              - option "Fire Protection"
+                              - option "General"
+                              - option "Manufactured Home Installer"
+                              - option "Mechanical"
+                              - option "Pipelaying Bond"
+                              - option "Plumbing"
+                              - option "Plumbing Contractor"
+                              - option "Registered Electrical Employer"
+                              - option "Registered Plumbing Employer"
+                              - option "Residential Building Contractor"
+                              - option "Residential Remodeler"
+                              - option "Residential Roofer Contractor"
+                              - option "Restricted Plumbing Contractor"
+                              - option "Right-of-Way"
+                              - option "Sanitary and Storm Sewer"
+                              - option "Satellite System Contractor"
+                              - option "Sign Contractor Bond"
+                              - option "Sign Installer"
+                              - option "SSTS"
+                              - option "Tank"
+                              - option "Technology Systems Contractor"
+                              - option "Tree"
+                              - option "Truth-in-Housing"
+                          - generic [ref=e278]:
+                            - generic [ref=e279]: "Contractor License No.:"
+                            - textbox "Contractor License No.:" [ref=e281]
+                        - generic [ref=e282]:
+                          - generic [ref=e284]:
+                            - generic [ref=e285]: "First:"
+                            - textbox "First:" [ref=e287]
+                          - generic [ref=e289]:
+                            - generic [ref=e290]: "Last:"
+                            - textbox "Last:" [ref=e292]
+                          - generic [ref=e294]:
+                            - generic [ref=e295]: "Name of Business:"
+                            - textbox "Name of Business:" [ref=e297]
+                        - generic [ref=e299]:
+                          - generic [ref=e301]:
+                            - generic [ref=e302]:
+                              - text: "Street No.:"
+                              - link "Help" [ref=e303] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - generic [ref=e305]:
+                              - textbox "Street No. From" [ref=e309]
+                              - generic [ref=e310]: "-"
+                              - textbox "Street No. To" [ref=e314]
+                          - generic [ref=e316]:
+                            - generic [ref=e317]:
+                              - text: "Street Name:"
+                              - link "Help" [ref=e318] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - textbox "Street Name:" [ref=e320]
+                          - generic [ref=e322]:
+                            - generic [ref=e323]: "Street Type:"
+                            - combobox "Street Type:" [ref=e325]:
+                              - option "--Select--" [selected]
+                              - option "Avenue"
+                              - option "Boulevard"
+                              - option "Circle"
+                              - option "Court"
+                              - option "Curve"
+                              - option "Drive"
+                              - option "Lane"
+                              - option "Parkway"
+                              - option "Place"
+                              - option "Road"
+                              - option "Street"
+                              - option "Terrace"
+                              - option "Trail"
+                              - option "Way"
+                          - generic [ref=e327]:
+                            - generic [ref=e328]:
+                              - text: "Direction:"
+                              - link "Help" [ref=e329] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - combobox "Direction:" [ref=e331]:
+                              - option "--Select--" [selected]
+                              - option "East"
+                              - option "North"
+                              - option "South"
+                              - option "West"
+                        - generic [ref=e332]:
+                          - generic [ref=e334]:
+                            - generic [ref=e335]:
+                              - text: "Unit Type:"
+                              - link "Help" [ref=e336] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - combobox "Unit Type:" [ref=e338]:
+                              - option "--Select--" [selected]
+                              - option "Apt"
+                              - option "Building"
+                              - option "Kiosk"
+                              - option "Suite"
+                              - option "Unit"
+                          - generic [ref=e340]:
+                            - generic [ref=e341]:
+                              - text: "Unit No.:"
+                              - link "Help" [ref=e342] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - textbox "Unit No.:" [ref=e344]
+                        - generic [ref=e345]:
+                          - generic [ref=e347]:
+                            - generic [ref=e348]: "City:"
+                            - textbox "City:" [ref=e350]
+                          - generic [ref=e352]:
+                            - generic [ref=e353]: "State:"
+                            - textbox "State:" [ref=e355]
+                          - generic [ref=e357]:
+                            - generic [ref=e358]: "Zip:"
+                            - textbox "Zip:" [ref=e360]
+                        - generic [ref=e363]:
+                          - generic [ref=e364]: "Parcel No.:"
+                          - textbox "Parcel No.:" [ref=e366]
+                      - link [ref=e368] [cursor=pointer]:
+                        - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$btnGSLoadASI','');var p = new ProcessLoading();p.showLoading(false);
+                        - img "Expand" [ref=e369]
+                        - text: Search Additional Criteria
+                    - generic [ref=e371]:
+                      - link "Search" [ref=e375]:
+                        - /url: javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions("ctl00$PlaceHolderMain$btnNewSearch", "", true, "", "", false, true));var p = new ProcessLoading();p.showLoading(true);;if (typeof(myValidationErrorPanel)!='undefined') myValidationErrorPanel.printErrors();
+                      - link "Clear" [ref=e379] [cursor=pointer]:
+                        - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$btnResetSearch','');var p = new ProcessLoading();p.showLoading(false);
+                  - generic [ref=e380]:
+                    - generic [ref=e381]:
+                      - generic [ref=e382]:
+                        - separator
+                      - generic [ref=e383]:
+                        - generic [ref=e384]: 100+ Record results matching your search results
+                        - generic [ref=e385]: Click any of the results below to view more details.
+                    - table "Record list" [ref=e389]:
+                      - rowgroup [ref=e390]:
+                        - row [ref=e391]:
+                          - cell "Showing 1-10 of 100+ | Download results" [ref=e392]:
+                            - generic [ref=e393]:
+                              - generic [ref=e394] [cursor=pointer]: Showing 1-10 of 100+
+                              - text: "|"
+                              - link "Download results" [ref=e395] [cursor=pointer]:
+                                - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$gdvPermitListtop4btnExport','');var p = new ProcessLoading();p.showLoading(false);
+                        - row [ref=e396]:
+                          - columnheader [ref=e397]:
+                            - checkbox "To select all records in current page." [ref=e398]
+                          - columnheader [ref=e399]:
+                            - link "Date" [ref=e401] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkDateHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader [ref=e402]:
+                            - link "Record Number" [ref=e404] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkPermitNumberHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader [ref=e405]:
+                            - link "Record Type" [ref=e407] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkPermitTypeHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader [ref=e408]:
+                            - link "Project Name" [ref=e410] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkPermitSearchProjectNameHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader [ref=e411]:
+                            - link "Address" [ref=e413] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkAddressHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader [ref=e414]:
+                            - link "Status" [ref=e416] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkStatusHeader','');var p = new ProcessLoading();p.showLoading(false);
+                          - columnheader "Action" [ref=e417]
+                          - columnheader [ref=e419]:
+                            - link "Description" [ref=e421] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl01$lnkDescHeader','');var p = new ProcessLoading();p.showLoading(false);
+                        - row [ref=e422]:
+                          - cell [ref=e423]:
+                            - checkbox "To select one record in current page." [ref=e424]
+                          - cell "12/04/2026" [ref=e425]
+                          - cell [ref=e427]:
+                            - generic [ref=e428]:
+                              - strong
+                              - link [ref=e429] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005H0&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e430]: BLD-26-03194RP
+                          - cell "Residential Plumbing" [ref=e431]
+                          - cell "Plumbing" [ref=e433]
+                          - cell "1705 North Atlantic Street, Maplewood MN 55109" [ref=e435]
+                          - cell "Submitted" [ref=e437]
+                          - cell [ref=e440]
+                          - cell "Plbg - basement shower to shower replacement - **Waiting for bldg permit approval 12/4 -JS**" [ref=e441]
+                        - row [ref=e443]:
+                          - cell [ref=e444]:
+                            - checkbox "To select one record in current page." [ref=e445]
+                          - cell "12/04/2026" [ref=e446]
+                          - cell [ref=e448]:
+                            - generic [ref=e449]:
+                              - strong
+                              - link [ref=e450] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GN&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e451]: BLD-26-03188RB
+                          - cell "Residential New Building" [ref=e452]
+                          - cell "New Construction" [ref=e454]
+                          - cell "2670 East Coneflower Avenue, Maplewood MN 55119" [ref=e456]
+                          - cell "Plan Review" [ref=e458]
+                          - cell [ref=e461]
+                          - cell "New Single Family Home" [ref=e462]
+                        - row [ref=e464]:
+                          - cell [ref=e465]:
+                            - checkbox "To select one record in current page." [ref=e466]
+                          - cell "12/04/2026" [ref=e467]
+                          - cell [ref=e469]:
+                            - generic [ref=e470]:
+                              - strong
+                              - link [ref=e471] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GS&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e472]: BLD-26-03190RB
+                          - cell "Residential Interior Remodel" [ref=e473]
+                          - cell "Interior Remodel" [ref=e475]
+                          - cell "2438 North Barclay Street, Maplewood MN 55109" [ref=e477]
+                          - cell "Plan Review" [ref=e479]
+                          - cell [ref=e482]
+                          - cell "repairs to two walls in basement from water damage" [ref=e483]
+                        - row [ref=e485]:
+                          - cell [ref=e486]:
+                            - checkbox "To select one record in current page." [ref=e487]
+                          - cell "12/04/2026" [ref=e488]
+                          - cell [ref=e490]:
+                            - generic [ref=e491]:
+                              - strong
+                              - link [ref=e492] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GZ&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e493]: BLD-26-03193RB
+                          - cell "Residential Interior Remodel" [ref=e494]
+                          - cell "Interior Remodel" [ref=e496]
+                          - cell "1705 North Atlantic Street, Maplewood MN 55109" [ref=e498]
+                          - cell "Plan Review" [ref=e500]
+                          - cell [ref=e503]
+                          - cell "basement shower to shower replacement - **There is a plbg permit entered to be paid/issued once bldg permit is approved 12/4 -JS**" [ref=e504]
+                        - row [ref=e506]:
+                          - cell [ref=e507]:
+                            - checkbox "To select one record in current page." [ref=e508]
+                          - cell "12/04/2026" [ref=e509]
+                          - cell [ref=e511]:
+                            - generic [ref=e512]:
+                              - strong
+                              - link [ref=e513] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GU&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e514]: BLD-26-03191RB
+                          - cell "Residential Alteration" [ref=e515]
+                          - cell "Alteration" [ref=e517]
+                          - cell "2433 East Highwood Avenue, Maplewood MN 55119" [ref=e519]
+                          - cell "Issued" [ref=e521]
+                          - cell [ref=e524]
+                          - cell "Kitchen remodel - exterior wall" [ref=e525]
+                        - row [ref=e527]:
+                          - cell [ref=e528]:
+                            - checkbox "To select one record in current page." [ref=e529]
+                          - cell "12/04/2026" [ref=e530]
+                          - cell [ref=e532]:
+                            - generic [ref=e533]:
+                              - strong
+                              - link [ref=e534] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GP&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e535]: BLD-26-03189RB
+                          - cell "Residential Alteration" [ref=e536]
+                          - cell "Change of Use" [ref=e538]
+                          - cell "1065 South Dennis Street, Maplewood MN 55119" [ref=e540]
+                          - cell "Plan Review" [ref=e542]
+                          - cell [ref=e545]
+                          - cell "Change of Use to Assisted Living" [ref=e546]
+                        - row [ref=e548]:
+                          - cell [ref=e549]:
+                            - checkbox "To select one record in current page." [ref=e550]
+                          - cell "12/04/2026" [ref=e551]
+                          - cell [ref=e553]:
+                            - generic [ref=e554]:
+                              - strong
+                              - link [ref=e555] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005GW&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e556]: BLD-26-03192CB
+                          - cell "Commercial Alteration" [ref=e557]
+                          - cell "Alteration - Lakeview Commons" [ref=e559]
+                          - cell "1200 North Lakewood Drive, Maplewood MN 55119" [ref=e561]
+                          - cell "Plan Review" [ref=e563]
+                          - cell [ref=e566]
+                          - cell "Water Restoration - Insulation/Drywall - at Lakeview Commons, Units 125 and 225" [ref=e567]
+                        - row [ref=e569]:
+                          - cell [ref=e570]:
+                            - checkbox "To select one record in current page." [ref=e571]
+                          - cell "12/03/2026" [ref=e572]
+                          - cell [ref=e574]:
+                            - generic [ref=e575]:
+                              - strong
+                              - link [ref=e576] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005FI&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e577]: BLD-26-03179RP
+                          - cell "Residential Plumbing" [ref=e578]
+                          - cell "Plumbing" [ref=e580]
+                          - cell "1940 North Jackson Street, Maplewood MN 55117" [ref=e582]
+                          - cell "Issued" [ref=e584]
+                          - cell [ref=e587]
+                          - cell "Replace water heater" [ref=e588]
+                        - row [ref=e590]:
+                          - cell [ref=e591]:
+                            - checkbox "To select one record in current page." [ref=e592]
+                          - cell "12/03/2026" [ref=e593]
+                          - cell [ref=e595]:
+                            - generic [ref=e596]:
+                              - strong
+                              - link [ref=e597] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005FP&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e598]: BLD-26-03183RM
+                          - cell "Residential Mechanical" [ref=e599]
+                          - cell "Mechanical" [ref=e601]
+                          - cell "58 North Sterling Street, Maplewood MN 55119" [ref=e603]
+                          - cell "Issued" [ref=e605]
+                          - cell [ref=e608]
+                          - cell "Replace AC" [ref=e609]
+                        - row [ref=e611]:
+                          - cell [ref=e612]:
+                            - checkbox "To select one record in current page." [ref=e613]
+                          - cell "12/03/2026" [ref=e614]
+                          - cell [ref=e616]:
+                            - generic [ref=e617]:
+                              - strong
+                              - link [ref=e618] [cursor=pointer]:
+                                - /url: /MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=005FO&agencyCode=MAPLEWOOD&IsToShowInspection=
+                                - strong [ref=e619]: BLD-26-03182RM
+                          - cell "Residential Mechanical" [ref=e620]
+                          - cell "Mechanical" [ref=e622]
+                          - cell "369 East Sophia Avenue, Maplewood MN 55117" [ref=e624]
+                          - cell "Issued" [ref=e626]
+                          - cell [ref=e629]
+                          - cell "Replace furnace" [ref=e630]
+                        - row [ref=e632]:
+                          - cell "< Prev 1 2 3 4 5 6 7 8 9 10 ... Next >" [ref=e633]:
+                            - generic [ref=e634]: < Prev
+                            - generic [ref=e635]: "1"
+                            - link "2" [ref=e636] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl03','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "3" [ref=e637] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl04','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "4" [ref=e638] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl05','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "5" [ref=e639] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl06','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "6" [ref=e640] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl07','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "7" [ref=e641] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl08','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "8" [ref=e642] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl09','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "9" [ref=e643] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl10','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "10" [ref=e644] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl11','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "..." [ref=e645] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl12','');var p = new ProcessLoading();p.showLoading(false);
+                            - link "Next >" [ref=e646] [cursor=pointer]:
+                              - /url: javascript:__doPostBack('ctl00$PlaceHolderMain$dgvPermitList$gdvPermitList$ctl13$ctl14','');var p = new ProcessLoading();p.showLoading(false);
+            - link "Page Results":
+              - /url: "#PageResult"
+    - paragraph [ref=e237]:
+      - text: Maplewood, Minnesota | 651-249-2000
+      - link "www.maplewoodmn.gov" [ref=e238] [cursor=pointer]:
+        - /url: https://maplewoodmn.gov/
+  - generic [ref=e647]:
+    - link [active] [ref=e649]:
+      - /url: "#"
+      - img "Please wait..." [ref=e650]
+    - generic [ref=e651]: Please wait...
+  - iframe [ref=e653]: Sorry, your browser does not support iframes; try a browser that supports W3 standards.

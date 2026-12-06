@@ -496,3 +496,11 @@ PART 0 COMPLETE
   `captures/maple-grove-permits/` (an earlier session's capture of the LOGIS city list, superseded by
   `captures/logis-epermits/`) in place; unattended rules forbid cleaning it. Next: Maplewood, Richfield,
   Cottage Grove, Roseville, then Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `maplewood-permits` verified, priority 2. maplewoodmn.gov/ACA redirects to
+  Accela Citizen Access (aca-prod.accela.com/maplewood); its Building search needs no login (Playwright: more
+  than 100 records opened since 2026-11-01, numbers reach BLD-26-03194) and each record's CapDetail page
+  answers plain HTTP with licensed professional, owner, job value and 12-digit Ramsey PIN (the one checked
+  matched metrogis-parcels with the same owner). The Download results click saved no file in Playwright; the
+  same Accela export worked for Rochester. City copyright "All rights reserved", no reuse clause, so
+  automation_allowed unclear; access-options row added. Next: Maplewood bids (CivicPlus bids.aspx), then
+  Richfield, Cottage Grove, Roseville, then Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
