@@ -394,3 +394,12 @@ PART 0 COMPLETE
   non-commercial-only. Only robots.txt, the home page and the terms were fetched; no capture, sample or
   fixture. access-options row added. Next: Moorhead bids and permits, then MnDOT lettings, Metropolitan
   Council bids, and the metro county permit and inspection sources.
+- 2026-12-06, Part 1 discovery: `mndot-lettings` verified, priority 1, record_type contract_award. The
+  Abstract.aspx WebForms search (year, then date or All, then Go, 10 rows a page) lists 143 awarded 2026
+  contracts from 21 lettings back to 1997; abstractCSV.aspx?ContractId= is a plain GET with the header,
+  every bid item with the engineer's and each bidder's unit prices, and the bidders (MnDOT vendor number,
+  name, total) low bidder first. Sample: 260124 (TH 90, Nobles County, 4 bidders). The advertisement page
+  had no letting scheduled. MnDOT's disclaimer has no reuse grant, so automation_allowed unclear;
+  cost_model free; access-options row added. DECISION: evaluated MnDOT lettings before Moorhead, since
+  statewide highway awards are worth more to the Part 1 audience than one city. Next: Moorhead bids and
+  permits, then Metropolitan Council bids, and the metro county permit and inspection sources.

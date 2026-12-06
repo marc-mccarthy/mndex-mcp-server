@@ -1459,3 +1459,29 @@
   status: needs-human
   priority: 1
   notes: Only robots.txt, the home page and the terms page were fetched, once each, to read the terms; no search, notice or sample. Newspapers upload voluntarily, so coverage is incomplete even with a license.
+- id: mndot-lettings
+  name: MnDOT highway construction lettings (abstracts of awarded contracts with every bidder, advertisements, apparent bid results)
+  agency: Minnesota Department of Transportation (MnDOT), Office of Construction and Innovative Contracting
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: state
+  record_type: contract_award
+  access_method: page_html
+  url: https://transport.dot.state.mn.us/PostLetting/Abstract.aspx
+  auth: none
+  terms_summary: 'MnDOT Disclaimer and Legal: data provided "as is", "The user accepts the data ... and assumes all risks associated with its use"; no reuse, bot or scraping clause and no public domain grant; www.dot.state.mn.us robots.txt disallows only /Admin/, transport.dot.state.mn.us has no robots.txt'
+  terms_url: https://www.dot.state.mn.us/information/disclaimer.html
+  automation_allowed: unclear
+  better_route: written OK to republish, or a bid data export, from the MnDOT letting coordinator (www.dot.state.mn.us/bidlet/contacts.html)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly (lettings about twice a month in season; abstracts posted about 4 weeks after each letting)
+  incremental_strategy: weekly, post back the current year's abstract list (All dates), page through it 10 rows at a time, GET abstractCSV.aspx?ContractId= for each new contract and upsert contract, bidders and items with content_hash
+  est_records: 143 awarded contracts in 2026 from 21 lettings, each with 1 to about 8 bidders and up to a few hundred bid items; years back to 1997
+  join_keys: Contract Id, SP number, Bidder Number (MnDOT vendor number), bidder name, county, district
+  sample_path: samples/mndot-lettings/
+  fixture_path: fixtures/mndot-lettings.json
+  status: verified
+  priority: 1
+  notes: Every bidder's total and unit prices for every trunk highway contract, low bidder first, so it answers who bid, who won and at what price. The list needs ASP.NET postbacks (viewstate) but the CSV is a plain GET. Advertisements and apparent bid results cover the weeks before an abstract posts; the advertisement page was empty on 2026-12-06 (no letting scheduled).

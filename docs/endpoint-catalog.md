@@ -882,3 +882,29 @@ The three `mn.gov/admin/bookstore` and `/admin/rest` URLs redirect to the Shield
 
 The terms forbid storing the content in any database or cache; only robots.txt, the home page and the terms
 were fetched (`docs/sources/public-notice-mn.md`).
+
+### mndot-lettings
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, POST | `https://transport.dot.state.mn.us/PostLetting/Abstract.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://transport.dot.state.mn.us/PostLetting/abstractCSV.aspx?ContractId=260124` | `unclear` | sample | not built |
+| GET, POST | `https://transport.dot.state.mn.us/PreLetting/advertisement.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/PostLetting/ItemsUsedForPastProjects.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refVendor.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refProjectId.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refItem.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/index.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/advertisements.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/postletting.html` | `unclear` | capture | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/abstract.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/abstract-emergency.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/letdate.html` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/Urlsearch?columns=docnumber,docname&folderid=36618412` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/UrlSearch?folderid=30998156&columns=DOCNUMBER,DOCNAME,WORKORD_NO,SP_NO_MULTI` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=30785965` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=38929156` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/robots.txt` | `unclear` | docs | not built |
+
+The other URLs in `captures/mndot-lettings/endpoints.json` (Google Analytics, Google Translate, mn.gov
+pages named in page scripts) are site furniture, not data.
