@@ -1381,3 +1381,29 @@
   status: verified
   priority: 2
   notes: Commercial building permits only (remodel, roof, tenant improvement, new construction, shell, retaining wall) with issue date, address, description, contractor and valuation; no residential or trade permits. Older reports by data request. The OpenGov public record search ran a Cloudflare Turnstile check that failed (401) in Playwright and never returned results; MNdex does not evade bot protection.
+- id: mankato-permits
+  name: City of Mankato monthly Building Permits reports (PDF)
+  agency: City of Mankato, Community Development (Building Inspections)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections
+  auth: none, but Akamai returns 403 to plain HTTP (curl with browser headers too); a Playwright browser reads the page and downloads the PDFs
+  terms_summary: 'footer "© 2026 City of Mankato, MN | Powered by Granicus"; its "Disclaimer & Copyright" and "Privacy Statement" links point to the home page, so no terms of use, reuse or bot clause exist; robots.txt (read in a browser) disallows only a disc golf page, staff directory and sandbox paths'
+  terms_url: none
+  automation_allowed: unclear
+  better_route: ask the City of Mankato to allowlist MNdex's user agent (SOURCE_USER_AGENT) on mankatomn.gov, or to send the monthly permit report or a permit export, and to state reuse terms
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (PDF posted on the first working day of the next month)
+  incremental_strategy: once reachable, monthly, list the reports page and year folders, fetch new PDFs, inflate their streams with DecompressionStream, parse Project Details (carry Project # onto second-contractor rows) and upsert by Project # with content_hash; backfill 2025-2026 and 2019-2021
+  est_records: 268 permits in 2026-11 (276 project rows); 3,187 in 2026 through November; about 3,400 a year; PDFs for 2019-2021 and 2025-2026 (2022-2024 missing)
+  join_keys: Project # (BLDC-0145-26); Project Site (street, no city or ZIP; Blue Earth and Nicollet counties are not in open-parcels); Contractor name (no license number) to dli-licenses
+  sample_path: samples/mankato-permits/
+  fixture_path: fixtures/mankato-permits.json
+  status: needs-human
+  priority: 2
+  notes: Every trade (building, mechanical, plumbing, fire, demolition) with project cost, type, contractor, address, issue date and fees, plus monthly and year-to-date totals by type. Ready to build except that a Worker's plain fetch gets an Akamai 403; MNdex does not evade bot protection, so it waits for allowlisting or another route.

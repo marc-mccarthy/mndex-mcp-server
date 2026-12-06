@@ -360,3 +360,16 @@ PART 0 COMPLETE
   added to `bsa-online` (registry, source doc, catalog, access-options) and to coverage. Next: the remaining
   20-largest cities without a permits entry (check coverage.md), then the metro county permit and
   inspection sources.
+- 2026-12-06, Part 1 discovery: `mankato-permits` needs-human, priority 2. The Building Inspections page
+  posts a monthly "City of Mankato Building Permits" PDF (2026 January to November, plus year folders 2025,
+  2021, 2020, 2019; 2022-2024 missing): totals by permit type for the month and year to date, then Project
+  Details with every permit's number, cost, type, contractor, address, issue date and fees. 268 permits in
+  2026-11, 3,187 in 2026 through November. No terms; robots.txt allows it. Akamai returns 403 to all plain
+  HTTP (curl with browser headers too) while a Playwright browser downloads the PDFs. DECISION:
+  needs-human rather than verified, because the Worker's plain fetch would get the same 403 and MNdex does
+  not evade bot protection; sample and fixture saved so it can be built once the city allowlists MNdex or
+  sends the reports. access-options row added. Next: every city in the coverage table now has a permits
+  entry; evaluate the remaining 20-largest cities not yet in coverage.md (Maplewood, Shakopee, Richfield,
+  Roseville, Cottage Grove, Inver Grove Heights, Andover, Brooklyn Center, Savage, Fridley, Oakdale, Chaska,
+  Ramsey, Prior Lake, Winona, Owatonna; check population ranks first), then the metro county permit and
+  inspection sources.

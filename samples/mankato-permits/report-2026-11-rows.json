@@ -1,0 +1,22 @@
+{
+  "source": "GET https://www.mankatomn.gov/files/181d0358-6c77-4e97-8a94-ff87b505def4/Permit-Report-November-2026.pdf (application/pdf, 327,668 bytes; saved through a Playwright browser download, plain HTTP gets an Akamai 403)",
+  "fetched_at": "2026-12-06T18:32:00Z",
+  "note": "Transcribed from the rendered pages of 'City of Mankato Building Permits, For November 2026' (19 pages, stamped 12/1/2026 10:02:37 AM). Pages 1 to 4: counts and valuation per permit type for this month, the same month last year, year to date and last year to date (Total: 268 permits, $22,489,605.27 this month; 3,187 and $268,243,646.23 year to date; 351 housing units YTD). From page 5: 'Project Details', one row per permit and contractor (a second contractor repeats the row without Project # and cost); last page 'Total 22489605.27', fees 199,440.64, '276 Projects'.",
+  "summary": [
+    { "permit_type": "Building (Non-Residential) - Alteration", "this_month": 8, "this_month_last_year": 7, "ytd": 69, "last_ytd": 84, "valuation_this_month": "1,804,166.40", "valuation_ytd": "19,586,208.32" },
+    { "permit_type": "Building (Residential) - Single Family Home", "this_month": 4, "this_month_last_year": 6, "ytd": 40, "last_ytd": 38, "valuation_this_month": "2,478,650.00", "valuation_ytd": "15,225,576.00" },
+    { "permit_type": "Total:", "this_month": 268, "this_month_last_year": 292, "ytd": 3187, "last_ytd": 3144, "valuation_this_month": "22,489,605.27", "valuation_ytd": "268,243,646.23" }
+  ],
+  "columns": ["Project #", "Project Cost", "Project Type", "Contractor", "Project Site", "Issue Date", "Fee + Surcharge"],
+  "rows": [
+    ["BLDC-0145-26", "2,560,890.00", "Building (Non-Residential) - New Apartment/Condo", "APX Construction", "1841 POHL RD", "11/12/2026", "20,180.09"],
+    ["", "", "Building (Non-Residential) - New Apartment/Condo", "APX Construction Group", "1841 POHL RD", "11/12/2026", "20,180.09"],
+    ["BLDC-0174-26", "174,850.00", "Building (Non-Residential) - Re-Roof, Flat Roof", "Schwickerts Tecta America LLC", "2019 3RD AVE", "11/12/2026", "2,652.79"],
+    ["BLDC-0209-26", "229,314.00", "Building (Non-Residential) - Re-Roof, Flat Roof", "Centimark", "174 CHESTNUT ST", "11/02/2026", "3,236.89"],
+    ["BLDC-0221-26", "500,000.00", "Building (Non-Residential) - Remodel", "WEB Construction Co, Inc", "100 POWER DR", "11/25/2026", "6,119.26"],
+    ["BLDR-0966-26", "900,000.00", "Building (Residential) - Single Family Home", "R Henry Construction, Inc", "128 BUTLER FALLS RD", "11/04/2026", "6,299.13"],
+    ["BLDR-1114-26", "578,650.00", "Building (Residential) - Single Family Home", "Johnson Reiland Builders", "3738 LUMA CIR", "11/06/2026", "4,457.79"],
+    ["PLMR-0867-26", "10,000.00", "Plumbing (Residential) - Water Heater/Water Conditioning Equipment", "Javens Mechanical Contracting Co", "338 BUNTING LN", "11/24/2026", "51.00"],
+    ["PLMR-0873-26", "0.00", "Plumbing (Residential) - New", "Blue Sky Mechanical", "1901 BLUESTEM DR", "11/30/2026", "111.00"]
+  ]
+}

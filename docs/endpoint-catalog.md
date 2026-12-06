@@ -834,3 +834,15 @@ A Cloudflare challenge blocks MNdex past the home page (`docs/sources/eagan-perm
 
 One Document Center PDF per month; the OpenGov search sits behind Cloudflare Turnstile
 (`docs/sources/burnsville-permits.md`).
+
+### mankato-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections` | `unclear` | capture | not built |
+| GET    | `https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_<guid>` | `unclear` | capture | not built |
+| POST   | `https://www.mankatomn.gov/ocapi/getdoc/folderlist` | `unclear` | capture | not built |
+| GET    | `https://www.mankatomn.gov/files/181d0358-6c77-4e97-8a94-ff87b505def4/Permit-Report-November-2026.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.mankatomn.gov/robots.txt` | `unclear` | docs | not built |
+
+Akamai returns 403 to plain HTTP; a browser reads all of these (`docs/sources/mankato-permits.md`).

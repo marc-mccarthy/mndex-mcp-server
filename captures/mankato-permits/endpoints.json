@@ -1,0 +1,134 @@
+{
+  "source": "mankato-permits",
+  "updatedAt": "2026-12-06T18:33:08.623Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://c.go-mpulse.net/api/config.json",
+      "query": [
+        "acao",
+        "ak.ai",
+        "d",
+        "key",
+        "plugins",
+        "si",
+        "sl",
+        "t",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/mankatomn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "query": [
+        "csp_test"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://maps.googleapis.com/maps_api_js_slo/log",
+      "query": [
+        "hasfast"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "ae",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "ep.file_extension",
+        "ep.file_name",
+        "ep.link_id",
+        "ep.link_text",
+        "ep.link_url",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 204,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.mankatomn.gov/ocapi/getdoc/folderlist",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_94c17ddb-d42e-4051-baa2-32d949419529"
+      ],
+      "status": 200,
+      "count": 3
+    }
+  ]
+}
