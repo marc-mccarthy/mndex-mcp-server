@@ -888,3 +888,23 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: the PDF reader ignores a trailing partial character code and an unmatched `Q`, and rejects a ToUnicode
   bfrange wider than 255 codes (the spec keeps a range within one high byte), so a malformed map fails loudly
   instead of looping.
+- 2026-12-06, Part 1 build: `brooklyn-park-permits` ingestion chunk. `src/ingest/brooklyn-park-permits.ts` runs
+  daily: it reads the WordPress REST page's report links, pairs each month's valuation and event PDFs by link text,
+  and loads every month not on the cursor's loaded list (so a late month such as September 2026 is still read; a
+  month without its event report yet is reread until it appears). Rows go to columns by the header's x positions;
+  a valuation report must match its Grand Totals count. Permits are keyed by permit number, with Issued To in
+  `contractor_name`, an `applicant` contact and a `permit_applicant` people_index row. Live check (2026-12-06, one
+  page request and two PDFs, cached under the gitignored `.cache/`): the November 2026 reports gave 181 permits,
+  equal to the Grand Totals, every one joined to its issue event; the page lists 22 months with both reports. The
+  fixture now holds report lines as [x, text] cells (still synthetic) so tests draw them into PDFs
+  (`reportPdf` in tests/pdf-file.ts); `samples/brooklyn-park-permits/page.json` is the real REST response. 32 tests
+  pass (with the scheduler and PDF tests); 100% coverage of the new file and the scheduler; lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above).
+  Verifier: pre-test PASS (notes taken: reread a month until its event report appears, refuse two reports for one
+  month, stale endpoint row in the source doc; rejected: `usDateToIso(first) as string` cannot be null, since
+  normalize.ts:127-130 returns null only when the shape regex fails and `EVENT_DATE` already requires that shape);
+  `pnpm typecheck` then caught `findLastIndex` (not in the lib target), replaced; post-test PASS. Next:
+  `st-cloud-permits` on the PDF reader, then `state-register`.
+- DECISION: `brooklyn-park-permits` reads a loaded month only once, so a report replaced after loading and later
+  status changes (`Permit Issued` to `Permit Complete`) are not seen; square footage and the event report's staff
+  User column are not stored.

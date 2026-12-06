@@ -36,7 +36,7 @@ Result: `automation_allowed: unclear` (reuse needs written consent, no bot claus
 
 | Endpoint | Use |
 | -------- | --- |
-| `GET https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=building-permit-reports&_fields=id,modified_gmt,link` | Page id 31774 and `modified_gmt` (2026-12-02T23:02:48 on 2026-12-06): poll this first |
+| `GET https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=building-permit-reports&_fields=id,modified_gmt,link,content` | Page id 31774, `modified_gmt` (2026-12-02T23:02:48 on 2026-12-06) and the report links in `content.rendered`: what ingestion reads daily |
 | `GET https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/` | Report links (also in the REST `content.rendered`) |
 | `GET https://www.brooklynpark.org/wp-content/uploads/<YYYY>/<MM>/<name>.pdf` | One monthly report |
 | `GET https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx?permitNumber=&permitType=<id>&serviceAddress=` | eSuite search results (HTML, 10 per page, max 100) |
@@ -81,9 +81,18 @@ about 4,000 for 2025 to 2026.
 
 ## Ingestion notes
 
-- Monthly. Poll the REST page `modified_gmt`; when it changes, collect report links not seen before, fetch the
-  valuation and event PDFs for each month, parse, join by permit number, and upsert by permit number with
-  `content_hash`.
+- `src/ingest/brooklyn-park-permits.ts`, daily. It reads the REST page's `content.rendered` (one request), pairs
+  each month's valuation and event links by link text, and loads every month whose valuation report it has not
+  loaded yet; the cursor lists loaded months, so a month posted late (September 2026) is still read. A month with
+  no event report yet loads without issue dates or scope and stays off the loaded list, so it is read again daily
+  until its event report appears. Two reports of one kind for the same month stop the run with an error. Each PDF's text comes from `src/ingest/pdf.ts`; cells go to
+  columns by the header's x positions, wrapped Issued To lines are joined, and the city line of the address is
+  dropped. A valuation report must list as many permits as its `Grand Totals` count. Each permit is upserted by
+  permit number with `content_hash`: `permit_type` from the group heading, `applied_on` from Created Date,
+  `issued_on` and `description` from the first `Permit Issued` event, fees and improvement value in cents. Square
+  footage and the event report's User column are not stored.
+- A loaded month is not read again, so a report replaced after loading is not picked up, and later status
+  changes (`Permit Issued` to `Permit Complete`) are not seen.
 - Join keys: Service Address to `metrogis-parcels` (Hennepin) by normalized address (not checked); Issued To
   to `dli-licenses` by normalized company name (no license number in the report).
 - Issued To holds people's names on owner-pulled permits: store as published, with source and as-of date

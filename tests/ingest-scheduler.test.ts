@@ -37,6 +37,7 @@ describe('runIngest', () => {
       'mndot-lettings',
       'logis-epermits',
       'blaine-permits',
+      'brooklyn-park-permits',
     ]);
   });
 

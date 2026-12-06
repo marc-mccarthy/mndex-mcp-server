@@ -1165,7 +1165,7 @@
   cost: free
   cost_model: free
   update_frequency: monthly (both reports posted in the first days of the next month; September 2026 missing)
-  incremental_strategy: poll the WordPress REST page modified_gmt; on change, fetch new valuation and event PDFs, inflate with DecompressionStream deflate, parse the text rows, join by permit number, upsert by Permit Number with content_hash
+  incremental_strategy: daily, read the WordPress REST page's report links; for each month not yet loaded (cursor lists loaded months, so a late report is still read), fetch its valuation and event PDFs, read their text with src/ingest/pdf.ts, join by permit number, upsert by Permit Number with content_hash
   est_records: about 150 to 250 permits a month (181 in 2026-11); about 4,000 for 2025-01 to 2026-11
   join_keys: Permit Number (also in eSuite); Service Address to metrogis-parcels Hennepin addresses (not checked); Issued To = contractor company name (no license number) or owner name
   sample_path: samples/brooklyn-park-permits/

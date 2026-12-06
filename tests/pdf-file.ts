@@ -59,6 +59,25 @@ export function objectStream(objects: Record<number, string>): StreamObject {
   };
 }
 
+// Report pages as lines of [x, text] cells, drawn top down 10 points apart, the way report generators place each cell.
+export type ReportPage = [number, string][][];
+
+export function reportPdf(pages: ReportPage[]): Promise<Uint8Array<ArrayBuffer>> {
+  const objects: PdfObjects = {
+    1: '<< /Type /Catalog /Pages 2 0 R >>',
+    2: `<< /Type /Pages /Kids [${pages.map((_, n) => `${10 + n * 2} 0 R`).join(' ')}] /Resources << /Font << /F1 3 0 R >> >> >>`,
+    3: '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+  };
+  pages.forEach((lines, n) => {
+    const cells = lines.flatMap((line, row) =>
+      line.map(([x, text]) => `BT /F1 8 Tf 1 0 0 1 ${x} ${560 - row * 10} Tm (${text.replace(/[\\()]/g, '\\$&')}) Tj ET`),
+    );
+    objects[10 + n * 2] = `<< /Type /Page /Parent 2 0 R /Contents ${11 + n * 2} 0 R >>`;
+    objects[11 + n * 2] = { data: cells.join('\n'), deflate: true };
+  });
+  return buildPdf(objects);
+}
+
 // A one-page PDF showing `content` with Helvetica as /F1, plus any extra objects (numbered from 10).
 export function onePage(content: string, extra: PdfObjects = {}, resources = '/Font << /F1 4 0 R >>'): Promise<Uint8Array<ArrayBuffer>> {
   return buildPdf({

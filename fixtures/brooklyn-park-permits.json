@@ -2,43 +2,162 @@
   "reportsPage": {
     "wpPage": {
       "id": 9999,
-      "modified_gmt": "2099-02-02T12:00:00",
+      "modified_gmt": "2099-03-02T12:00:00",
       "link": "https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/"
     },
-    "links": [
-      "https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitValuationReport-1.pdf",
-      "https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitEventReport-1.pdf"
-    ]
+    "html": "<h2>Permit Event Reports</h2><p><a href=\"https://www.brooklynpark.org/wp-content/uploads/2099/03/February-2099-PermitEventReport-2.pdf\">February&nbsp;2099</a><br><a href=\"https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitEventReport-1.pdf\" target=\"_blank\">January 2099</a></p><h2>Permit Valuation Reports</h2><p><a href=\"https://www.brooklynpark.org/wp-content/uploads/2099/03/FEB-2099-PERMIT-VALUATION-RPT.pdf\"><strong>February 2099</strong></a><br><a href=\"https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitValuationReport-1.pdf\">January 2099</a></p><p><a href=\"https://www.brooklynpark.org/wp-content/uploads/2099/01/Building-Permit-Guide.pdf\">Permit guide</a></p>"
   },
   "valuationReport": {
     "url": "https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitValuationReport-1.pdf",
-    "lines": [
-      "Permit Valuation Report",
-      "Permit Number Status Created Date Issued To Service Address Fees Paid Square Footage Improvement Value",
-      "Permit Type BPPC-C - Building Permit w PC - Com",
-      "2099-00000101 Permit Issued 01/05/2099 EXAMPLE BUILDERS INC 100 EXAMPLE AVE N BROOKLYN PARK, MN 55400 1,234.56 2,000.00 80,000.00",
-      "2099-00000102 Permit Complete 01/12/2099 SAMPLE CONTRACTING LLC 200 SAMPLE BLVD N BROOKLYN PARK, MN 55400 543.21 150.00 12,500.00",
-      "Totals 2 $1,777.77 2,150.00 $92,500.00",
-      "Average $888.89 1,075.00 $46,250.00",
-      "Permit Type RRW - Roof/Siding/Windows",
-      "2099-00000103 Permit Issued 01/20/2099 DOE, JANE 300 TEST RD N BROOKLYN PARK, MN 55400 112.18 .00 4,000.00",
-      "Totals 1 $112.18 0.00 $4,000.00",
-      "Average $112.18 0.00 $4,000.00",
-      "Grand Totals 3 $1,889.95 2,150.00 $96,500.00",
-      "Page 1 of 1"
+    "pages": [
+      [
+        [[522, "Permit Valuation Report"]],
+        [
+          [22.7, "Permit Number"],
+          [105.4, "Status"],
+          [176.7, "Created Date"],
+          [245.7, "Issued To"],
+          [401.7, "Service Address"],
+          [572.1, "Fees Paid"],
+          [622.9, "Square Footage"],
+          [695.4, "Improvement Value"]
+        ],
+        [[22.7, "Permit Type"], [65.2, "    "], [72.6, "BPPC-C - Building Permit w PC - Com"], [221.6, " "]],
+        [
+          [22.7, "2099-00000101"],
+          [105.4, "Permit Issued"],
+          [176.7, "12/05/2098"],
+          [245.7, "EXAMPLE BUILDERS CONSTRUCTION "],
+          [401.7, "100"],
+          [419.2, "  "],
+          [421.7, "85"],
+          [430.4, "TH AVE N #  "],
+          [475.7, "317"],
+          [565.9, "11,234.56"],
+          [647.4, "2,000.00"],
+          [725.2, "180,000.00"]
+        ],
+        [[245.7, "GROUP LLC"], [401.7, "BROOKLYN PARK, MN  "], [481.6, "55400"]],
+        [
+          [22.7, "2099-00000102"],
+          [105.4, "Permit Complete"],
+          [176.7, "01/12/2099"],
+          [245.7, "SAMPLE CONTRACTING LLC"],
+          [401.7, "200"],
+          [419.2, " SAMPLE BLVD N"],
+          [581.4, "543.21"],
+          [654.2, "150.00"],
+          [729.5, "12,500.00"]
+        ],
+        [[401.7, "Brooklyn Park, MN  "], [469.2, "55400"]],
+        [[433.2, "Totals           "], [483.5, "2"], [565.9, "$11,777.77"], [647.4, "2,150.00"], [720.8, "$192,500.00"]],
+        [[502.6, "Average"], [570.2, "$5,888.89"], [647.4, "1,075.00"], [725.2, "$96,250.00"]],
+        [[20, "Run by Example Clerk on 02/02/2099 02:12:42 PM"], [720.2, "Page 1 of 2"]]
+      ],
+      [
+        [[522, "Permit Valuation Report"]],
+        [
+          [22.7, "Permit Number"],
+          [105.4, "Status"],
+          [176.7, "Created Date"],
+          [245.7, "Issued To"],
+          [401.7, "Service Address"],
+          [572.1, "Fees Paid"],
+          [622.9, "Square Footage"],
+          [695.4, "Improvement Value"]
+        ],
+        [[22.7, "Permit Type"], [65.2, "    "], [72.6, "RRW - Roof/Siding/Windows"], [190.7, " "]],
+        [
+          [22.7, "2099-00000103"],
+          [105.4, "Permit Issued"],
+          [176.7, "01/20/2099"],
+          [245.7, "  DOE, JANE"],
+          [401.7, "300"],
+          [419.2, " TEST RD N"],
+          [581.4, "112.18"],
+          [667.3, ".00"],
+          [733.9, "4,000.00"]
+        ],
+        [[401.7, "BROOKLYN PARK, MN  "], [481.6, "55400"]],
+        [
+          [22.7, "2099-00000104"],
+          [105.4, "Permit Issued"],
+          [176.7, "01/28/2099"],
+          [245.7, "TEST ROOFING INC"],
+          [401.7, "400"],
+          [419.2, " EXAMPLE PKWY N"],
+          [581.4, "112.18"],
+          [667.3, ".00"],
+          [733.9, "6,000.00"]
+        ],
+        [[401.7, "BROOKLYN PARK, MN  "], [481.6, "55400"]],
+        [[433.2, "Totals           "], [483.5, "2"], [577.0, "$224.36"], [662.9, "0.00"], [725.2, "$10,000.00"]],
+        [[502.6, "Average"], [577.0, "$112.18"], [662.9, "0.00"], [729.5, "$5,000.00"]],
+        [[424.4, "Grand Totals     "], [483.5, "4"], [565.9, "$12,002.13"], [647.4, "2,150.00"], [714.0, "$202,500.00"]],
+        [[502.6, "Average"], [570.2, "$3,000.53"], [654.2, "537.50"], [725.2, "$50,625.00"]],
+        [[20, "Run by Example Clerk on 02/02/2099 02:12:42 PM"], [715.8, "Page 2 of 2"]]
+      ]
     ]
   },
   "eventReport": {
     "url": "https://www.brooklynpark.org/wp-content/uploads/2099/02/January-2099-PermitEventReport-1.pdf",
-    "lines": [
-      "Permit Event Report",
-      "Event Date 01/01/99 - 01/31/99",
-      "Event Date Permit Type Permit/App Number Address User Comments",
-      "Event Type Permit Issued",
-      "1/5/2099 Building Permit w PC - Com 2099-00000101 100 EXAMPLE AVE N esuite TENANT IMPROVEMENT",
-      "1/12/2099 Building Permit w PC - Com 2099-00000102 200 SAMPLE BLVD N esuite NEW CANOPY",
-      "1/20/2099 Roof/Siding/Windows 2099-00000103 300 TEST RD N esuite Re-roof",
-      "Page 1 of 1"
+    "pages": [
+      [
+        [[559.2, "Permit Event Report"]],
+        [[592.4, "Event Date 01/01/99 - 01/31/99"]],
+        [
+          [21, "Event Date"],
+          [102.2, "Permit Type"],
+          [245.9, "Permit/App Number"],
+          [329.6, "Address"],
+          [467.9, "User"],
+          [548.1, "Comments"]
+        ],
+        [[21, "Event Type"], [60.6, "  "], [63.1, "Permit Issued"], [119.3, " "]],
+        [
+          [31, "1/5/2099"],
+          [102.2, "Building Permit w PC - Com"],
+          [245.9, "2099-00000101"],
+          [329.6, "100 85TH AVE N # 317"],
+          [467.9, "Example Clerk"],
+          [548.1, "TENANT IMPROVEMENT FOR A NEW "]
+        ],
+        [[548.1, "SAMPLE CAFE"]],
+        [
+          [31, "1/12/2099"],
+          [102.2, "Building Permit w PC - Com"],
+          [245.9, "2099-00000102"],
+          [329.6, "200 SAMPLE BLVD N"],
+          [467.9, "esuite"],
+          [548.1, "NEW CANOPY"]
+        ],
+        [
+          [31, "1/20/2099"],
+          [102.2, "Roof/Siding/Windows"],
+          [245.9, "2099-00000103"],
+          [329.6, "300 TEST RD N"],
+          [467.9, "esuite"],
+          [548.1, "Re-roof"]
+        ],
+        [
+          [31, "1/27/2099"],
+          [102.2, "Roof/Siding/Windows"],
+          [245.9, "2099-00000103"],
+          [329.6, "300 TEST RD N"],
+          [467.9, "esuite"],
+          [548.1, "Re-roof, revised"]
+        ],
+        [[21, "Event Type"], [60.6, "  "], [63.1, "Permit Finaled"], [119.3, " "]],
+        [
+          [31, "1/30/2099"],
+          [102.2, "Building Permit w PC - Com"],
+          [245.9, "2099-00000102"],
+          [329.6, "200 SAMPLE BLVD N"],
+          [467.9, "esuite"],
+          [548.1, "Final passed"]
+        ],
+        [[20, "Run by Example Clerk on 02/02/2099 02:20:00 PM"], [715.8, "Page 1 of 1"]]
+      ]
     ]
   }
 }
