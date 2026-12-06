@@ -536,3 +536,9 @@ PART 0 COMPLETE
   Maplewood. No terms clause, so automation_allowed unclear; access-options row added. Bids: four free-text
   RFQ pages; Engineering bids go to ConneX MN, already in `connex` (64 Roseville awards). Next: the 20 largest
   cities are all evaluated; Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: wrote `docs/schema/normalized.md` for Part 1: provenance columns, parcels,
+  parcel_sales, licenses, license_events, opportunities, contract_awards, award_bidders, permits,
+  permit_contacts, inspections, inspection_violations, people_index, agencies, ingest_state and live_cache,
+  with a mapping for every verified Part 1 source, join keys and expected match rates. All Part 1 sources are
+  stored. Size estimate about 4.6 GB, so one D1 database; parcels move to their own binding first if later
+  parts pass 7 GB. Next: docs/tool-ideas.md for Part 1.

@@ -8,7 +8,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Stack
 
 - TypeScript on Cloudflare Workers; `@modelcontextprotocol/server` (`createMcpHandler`, `McpServer`).
-- D1 bound as `DB`. No schema yet; `docs/schema/normalized.md` will define it.
+- D1 bound as `DB`. `docs/schema/normalized.md` defines the tables; no migrations yet.
 - pnpm, Node 26 (`.node-version`), Biome (`biome.json`), vitest with v8 coverage, wrangler. No build step: wrangler bundles
   `src/worker.ts` on deploy.
 - Releases: release-please on `main` bumps `package.json`, `src/version.ts` and `CHANGELOG.md`.
