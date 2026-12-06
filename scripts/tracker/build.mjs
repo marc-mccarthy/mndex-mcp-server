@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT = 'docs/endpoint-tracker.html';
-const VERBS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD']);
+const VERBS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'QUERY']);
 const MANUAL_FIELDS = new Set(['ingest', 'tests', 'deployed', 'verifiedLive', 'note']);
 const REGISTRY_DONE = new Set(['verified']);
 const REGISTRY_HELD = new Set(['needs-human', 'skipped']);

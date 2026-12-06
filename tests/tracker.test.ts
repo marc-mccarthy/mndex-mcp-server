@@ -48,6 +48,17 @@ describe('parseCatalog', () => {
       ['GET https://dli.example/export.zip', 'dli-licenses', 'paid', ['mndex_missing']],
     ]);
   });
+
+  it('reads QUERY rows and skips unknown methods', () => {
+    const catalog = `### connex
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| QUERY | \`https://connex.example/api/list\` | \`unclear\` | capture | not built |
+| BREW | \`https://connex.example/api/coffee\` | \`unclear\` | capture | not built |
+`;
+    expect(parseCatalog(catalog).map((row) => row.key)).toEqual(['QUERY https://connex.example/api/list']);
+  });
 });
 
 describe('parseRegistry', () => {

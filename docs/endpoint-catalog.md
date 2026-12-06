@@ -16,7 +16,7 @@ row's data yet. The tracker flags a named tool that no file under `src/` registe
 
 ## Legend
 
-**Method**: the HTTP method, any of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`; several are
+**Method**: the HTTP method, any of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `QUERY`; several are
 comma-separated. Every endpoint found is recorded, whatever its method.
 
 **Path**: the full URL in backticks; several are comma-separated. The query string may be shown, but a
