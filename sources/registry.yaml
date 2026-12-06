@@ -1329,3 +1329,29 @@
   status: verified
   priority: 1
   notes: Every permit type (building, demolition, electrical, HVAC, plumbing, roofing/siding/windows, ventilation, sign) with address, project type, description, contractor, applied and issued dates; building permits add scope and valuation. Long cells are clipped in the rendered PDF. Text extraction not tried in discovery. Accela public search covers Building, Enforcement, Licenses, Env Health, Fire, Engineering and Planning with no login.
+- id: eagan-permits
+  name: City of Eagan LAMA permitting portal (permit search and Open Data reports)
+  agency: City of Eagan, Community Development (Building Inspections)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: none
+  url: https://eagan.onlama.com/Dashboard.aspx
+  auth: none to search, but a Cloudflare challenge blocks plain HTTP and Playwright on every page past the home page
+  terms_summary: 'no terms of use found; robots.txt (Cloudflare managed) "Content-Signal: search=yes,ai-train=no,use=reference", "Allow: /" for *, and Disallow: / for named AI crawlers including ClaudeBot'
+  terms_url: https://eagan.onlama.com/robots.txt
+  automation_allowed: unclear
+  better_route: ask the City of Eagan to allow MNdex's crawler on eagan.onlama.com, or for a recurring issued-permits report, and for reuse terms
+  access_mode: stored
+  cost: free
+  cost_model: unclear
+  update_frequency: unknown
+  incremental_strategy: unknown until the Open Data page can be read
+  est_records: unknown
+  join_keys: unknown (likely permit number, address, contractor name)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: The home page says the site lets anyone "search permit data on-line" and links Advanced Search and Open Data ("View and download from the available reports"); both returned a Cloudflare 403 challenge. Other LAMA cities' Open Data pages list monthly permit reports. MNdex does not evade bot protection.

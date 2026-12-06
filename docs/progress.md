@@ -339,3 +339,9 @@ PART 0 COMPLETE
   `rochester-permits`. CivicPlus "All rights reserved" footer, no bot clause, so automation_allowed unclear;
   cost_model free; access-options row added. Next: Eagan, Burnsville, Coon Rapids permits (check each for
   LOGIS, BS&A, iMS or a report page first), then the metro counties.
+- 2026-12-06, Part 1 discovery: `eagan-permits` needs-human, priority 2. Eagan runs permits in LAMA
+  (eagan.onlama.com), whose home page offers public permit search and Open Data report downloads, but
+  /Dashboard.aspx and /AdvancedSearch.aspx return a Cloudflare 403 challenge to plain HTTP and Playwright.
+  No terms; the managed robots.txt disallows ClaudeBot. No capture or sample; access-options row added.
+  Next: Burnsville, Coon Rapids permits (check each for LOGIS, BS&A, iMS, LAMA or a report page first), then
+  the metro counties.

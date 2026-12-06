@@ -809,3 +809,14 @@ carries the guest's `CurrentUserId` (`docs/sources/blaine-permits.md`).
 
 One Document Center PDF per month (`/DocumentCenter/View/<id>/<Month-YYYY>`); the Accela postback works as
 for `rochester-permits` (`docs/sources/st-cloud-permits.md`).
+
+### eagan-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://eagan.onlama.com/` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/Dashboard.aspx` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/AdvancedSearch.aspx` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/robots.txt` | `unclear` | docs | not built |
+
+A Cloudflare challenge blocks MNdex past the home page (`docs/sources/eagan-permits.md`).
