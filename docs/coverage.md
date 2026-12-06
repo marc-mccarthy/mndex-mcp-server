@@ -60,6 +60,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) | `woodbury-permits` (needs-human: city site blocked by Cloudflare; permit portal not identified) |             |
 | Shakopee    | `shakopee-bids` (a few RFPs and bids a year with QuestCDN project numbers; no awardees) | `shakopee-permits` (EnerGov search of 135,866 permits, every trade, daily, with Scott PIN, value, contractor and owner) |             |
 | Maplewood   | none (`maplewood-bids` skipped: the CivicPlus bid page is empty, closed bids included; bids go through QuestCDN) | `maplewood-permits` (Accela search and detail pages, about 3,500 building, plumbing and mechanical records a year, with Ramsey PIN, value, licensed professional and owner) |             |
+| Richfield   | none (`richfield-bids` skipped: the city's bid link redirects to QuestCDN and its CivicPlus bid list is empty) | `richfield-permits` (needs-human: Citizenserve portal behind a reCAPTCHA check) |             |
 
 The other largest cities are not evaluated yet. Savage, Ramsey, Crystal, Golden Valley, Farmington, South St.
 Paul, White Bear Lake, Waconia and Le Sueur permits are in `logis-epermits` (not searched yet).

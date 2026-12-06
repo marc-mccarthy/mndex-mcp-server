@@ -1953,3 +1953,55 @@
   status: skipped
   priority: 3
   notes: The CivicPlus Bids module page loads with no postings, and its "Show Closed/Awarded/Cancelled Bids" view (Bids.aspx?showAllBids=on) is empty too, so the city does not use it. Street and utility bids go through QuestCDN and the city's legal newspaper. If postings appear, the module serves the same bids.aspx list and Bids.aspx?bidID=<n> detail pages as other CivicPlus cities. Revisit then.
+- id: richfield-permits
+  name: City of Richfield Permits (Citizenserve online portal, installation 420)
+  agency: City of Richfield, Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: none
+  url: https://www5.citizenserve.com/Portal/?installationid=420
+  auth: none, but every portal page is gated by an invisible reCAPTCHA v3 check ("Verifying your request...") before it loads
+  terms_summary: 'no terms on the portal; Citizenserve robots.txt 404; city copyright "All content © 2006-2026 Richfield, MN and its representatives. All rights reserved."'
+  terms_url: https://www.richfieldmn.gov/copyright
+  automation_allowed: unclear
+  better_route: a permit export or written OK to republish from the City of Richfield Inspections (612-861-9860)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: unknown (not reached)
+  incremental_strategy: n/a until a route past the CAPTCHA exists
+  est_records: unknown
+  join_keys: unknown (Citizenserve permits usually carry address and parcel number)
+  sample_path: samples/richfield-permits/
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: The city's Permits, Inspections & Licenses page (/688) links the portal; the city says historical permits are under Permits, "Search for a Permit". Plain HTTP to any PortalController page returns the reCAPTCHA gate, not the page. Playwright passed the gate, then the app host www4.citizenserve.com timed out (browser and curl, 2026-12-06). Not built because getting past a CAPTCHA from a Worker means defeating a bot check. Electrical permits are DLI's.
+- id: richfield-bids
+  name: City of Richfield Projects for Bid (QuestCDN-hosted page)
+  agency: City of Richfield, Public Works
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.richfieldmn.gov/773/Projects-for-Bid
+  auth: none
+  terms_summary: the city link redirects to a QuestCDN page; QuestCDN terms forbid bots (see questcdn). The CivicPlus Bids module (Bids.aspx, closed bids included) is empty and robots.txt disallows it
+  terms_url: https://home.questcdn.com/wp-content/uploads/2025/09/termsOfuse.pdf
+  automation_allowed: no
+  better_route: QuestCDN license (questcdn, needs-human) or the city's legal newspaper notices
+  access_mode: stored
+  cost: n/a
+  cost_model: unclear
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 on the city's own bid page
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: The sitemap's "Projects for Bid" link (/773) redirected to a city-branded QuestCDN page, fetched once by curl before the redirect was known; nothing saved. The city's own bid list is empty. Covered by questcdn.

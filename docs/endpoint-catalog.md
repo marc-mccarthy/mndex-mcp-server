@@ -795,6 +795,26 @@ were not evaluated.
 Skipped: both views say "There are no open bid postings at this time." on 2026-12-06, closed, awarded and
 cancelled included. The capture's other rows are CivicPlus scripts. Construction bids go through QuestCDN.
 
+### richfield-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www5.citizenserve.com/Portal/?installationid=420` | `unclear` | capture | not built |
+| GET    | `https://www5.citizenserve.com/Portal/PortalController?Action=showSearchPage&ctzPagePrefix=Portal_&installationID=420` | `unclear` | sample | not built |
+| GET    | `https://www4.citizenserve.com/Portal/default.html?installationID=420` | `unclear` | docs | not built |
+
+Needs-human: every page answers first with a reCAPTCHA v3 gate (`portal_public_page`). Playwright passed it and
+was sent to the www4 host, which timed out on 2026-12-06.
+
+### richfield-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.richfieldmn.gov/773/Projects-for-Bid` | `no` | docs | not built |
+| GET    | `https://www.richfieldmn.gov/Bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on&Status=open` | `unclear` | docs | not built |
+
+Skipped: `/773` redirects to a QuestCDN page (terms forbid bots); the CivicPlus bid list is empty.
+
 ### shakopee-bids
 
 | Method | Path | Class | Evidence | Tool |

@@ -72,6 +72,7 @@ row per source (`docs/discovery-prompt.md`, HARD RULE 2); each needs the owner t
 | `shakopee-permits` | No terms of use or reuse clause on the ePortal or city site; robots.txt 404 on both hosts ([Building Inspections](https://shakopeemn.gov/government/departments/building-inspections)) | A permit export or open-data feed from the City of Shakopee | Free | Optional: ask Shakopee for a permit export and confirm MNdex may republish permits |
 | `shakopee-bids` | No terms of use or reuse clause on the city site; robots.txt 404 ([RFPs & Bids](https://shakopeemn.gov/business_development/rfps_bids.php)) | A written OK to republish from the City of Shakopee; plans on QuestCDN | Free | Optional: confirm Shakopee allows republishing its bid postings |
 | `maplewood-permits` | City copyright notice "All rights reserved", no reuse or bot clause; Accela shows no terms ([copyright](https://maplewoodmn.gov/site/copyright)) | A permit export, or a written OK to republish, from the Building Department | Free | Optional: ask Maplewood for a recurring permit export and confirm MNdex may republish permits |
+| `richfield-permits` | Citizenserve portal gates every page with reCAPTCHA; no portal terms; city copyright "All rights reserved" ([copyright](https://www.richfieldmn.gov/copyright)) | A recurring permit export from Richfield Inspections | Free | Ask Richfield Inspections (612-861-9860) for a permit export and confirm MNdex may republish permits |
 
 ## Court records
 

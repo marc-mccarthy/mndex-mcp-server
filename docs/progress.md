@@ -510,3 +510,11 @@ PART 0 COMPLETE
   Improvements, City Project 25-21, bids due 2026-04-28), so `questcdn` is the route. Page samples and
   capture saved; no fixture. Next: Richfield, Cottage Grove, Roseville, then Part 1's
   docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `richfield-permits` needs-human, priority 2, and `richfield-bids` skipped.
+  Richfield's site moved to CivicPlus (old Revize permit URLs are 404). Permits are in Citizenserve
+  (installation 420), where every page first serves an invisible reCAPTCHA v3 check; Playwright passed it,
+  then the www4 app host timed out. DECISION: no route past a CAPTCHA, so needs-human with a request for a
+  permit export (access-options row added). The city's "Projects for Bid" link (/773) redirects to a
+  QuestCDN page: curl followed it once before the redirect was known, nothing saved, no further fetches
+  (HARD RULE 2). The CivicPlus bid list is empty. Next: Cottage Grove, Roseville, then Part 1's
+  docs/schema/normalized.md and docs/tool-ideas.md.
