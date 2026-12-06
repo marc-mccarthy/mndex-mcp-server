@@ -785,6 +785,16 @@ other EnerGov detail calls are the same as Saint Paul's.
 The POST row covers the search, paging and the CSV export postbacks. The Licenses, Planning and Fire modules
 were not evaluated.
 
+### maplewood-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://maplewoodmn.gov/bids.aspx` | `unclear` | sample | not built |
+| GET    | `https://maplewoodmn.gov/Bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on&Status=open` | `unclear` | capture, sample | not built |
+
+Skipped: both views say "There are no open bid postings at this time." on 2026-12-06, closed, awarded and
+cancelled included. The capture's other rows are CivicPlus scripts. Construction bids go through QuestCDN.
+
 ### shakopee-bids
 
 | Method | Path | Class | Evidence | Tool |

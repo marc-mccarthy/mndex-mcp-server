@@ -504,3 +504,9 @@ PART 0 COMPLETE
   same Accela export worked for Rochester. City copyright "All rights reserved", no reuse clause, so
   automation_allowed unclear; access-options row added. Next: Maplewood bids (CivicPlus bids.aspx), then
   Richfield, Cottage Grove, Roseville, then Part 1's docs/schema/normalized.md and docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `maplewood-bids` skipped, priority 3. The CivicPlus Bids page at
+  maplewoodmn.gov/bids.aspx answers plain HTTP but lists no postings, and its Closed/Awarded/Cancelled
+  view is empty too. The city takes construction bids online through QuestCDN (2026 Maplewood Street
+  Improvements, City Project 25-21, bids due 2026-04-28), so `questcdn` is the route. Page samples and
+  capture saved; no fixture. Next: Richfield, Cottage Grove, Roseville, then Part 1's
+  docs/schema/normalized.md and docs/tool-ideas.md.

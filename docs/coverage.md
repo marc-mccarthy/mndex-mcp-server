@@ -59,7 +59,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Moorhead    | `moorhead-bids` (occasional service and materials RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) | `moorhead-permits` (monthly year-to-date New Homes report, about 60 to 100 permits a year, with builder, address, Clay County parcel and valuation; other permits only as monthly totals) |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) | `woodbury-permits` (needs-human: city site blocked by Cloudflare; permit portal not identified) |             |
 | Shakopee    | `shakopee-bids` (a few RFPs and bids a year with QuestCDN project numbers; no awardees) | `shakopee-permits` (EnerGov search of 135,866 permits, every trade, daily, with Scott PIN, value, contractor and owner) |             |
-| Maplewood   | not evaluated yet | `maplewood-permits` (Accela search and detail pages, about 3,500 building, plumbing and mechanical records a year, with Ramsey PIN, value, licensed professional and owner) |             |
+| Maplewood   | none (`maplewood-bids` skipped: the CivicPlus bid page is empty, closed bids included; bids go through QuestCDN) | `maplewood-permits` (Accela search and detail pages, about 3,500 building, plumbing and mechanical records a year, with Ramsey PIN, value, licensed professional and owner) |             |
 
 The other largest cities are not evaluated yet. Savage, Ramsey, Crystal, Golden Valley, Farmington, South St.
 Paul, White Bear Lake, Waconia and Le Sueur permits are in `logis-epermits` (not searched yet).

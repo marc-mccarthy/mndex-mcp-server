@@ -1927,3 +1927,29 @@
   status: verified
   priority: 2
   notes: Building, plumbing and mechanical records (residential and commercial) from application on, with status. The grid has date, number, type, work type, address, status and description; the detail page adds licensed professional, owner with mailing address, job value and parcel with block, lot and subdivision. Placeholder professional NEED CITY LICENSE OR INFO until staff fill it. Same Accela WebForms search as rochester-permits; the CSV export was not captured.
+- id: maplewood-bids
+  name: City of Maplewood Bid and Contract Opportunities (CivicPlus Bids module, city website)
+  agency: City of Maplewood
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://maplewoodmn.gov/bids.aspx
+  auth: none
+  terms_summary: 'city copyright notice "content © 2006-2026 City of Maplewood and its representatives. All rights reserved."; no reuse or bot clause; robots.txt Crawl-delay 10'
+  terms_url: https://maplewoodmn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: QuestCDN (questcdn, needs-human), where the city takes its construction bids online (2026 Maplewood Street Improvements, City Project 25-21, bids due 2026-04-28)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 on 2026-12-06, open or closed, awarded and cancelled included
+  join_keys: none
+  sample_path: samples/maplewood-bids/
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: The CivicPlus Bids module page loads with no postings, and its "Show Closed/Awarded/Cancelled Bids" view (Bids.aspx?showAllBids=on) is empty too, so the city does not use it. Street and utility bids go through QuestCDN and the city's legal newspaper. If postings appear, the module serves the same bids.aspx list and Bids.aspx?bidID=<n> detail pages as other CivicPlus cities. Revisit then.
