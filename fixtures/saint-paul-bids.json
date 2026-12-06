@@ -1,7 +1,13 @@
 {
   "openEvents": {
     "dataViewSet": {
-      "pagingInfo": { "sortOrderName": "SourcingEvent.ByCompany", "pageSize": 10, "hasNext": false, "hasPrevious": false, "isAscending": true },
+      "pagingInfo": {
+        "sortOrderName": "SourcingEvent.ByCompany",
+        "pageSize": 10,
+        "hasNext": false,
+        "hasPrevious": false,
+        "isAscending": true
+      },
       "data": [
         {
           "resourceId": "SourcingEvent[ByCompany](1,9901)",
@@ -51,7 +57,9 @@
       "SourcingEvent": { "value": 9901 },
       "Company": { "value": 1 },
       "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
-      "Description": { "value": "City of Saint Paul Public Works is looking for bids for Example Street Reconstruction. Curb and gutter, sidewalk and paving.\nTHE CLOSING TIME FOR THIS EVENT IS 2:00:00 P.M CENTRAL TIME ZONE." },
+      "Description": {
+        "value": "City of Saint Paul Public Works is looking for bids for Example Street Reconstruction. Curb and gutter, sidewalk and paving.\nTHE CLOSING TIME FOR THIS EVENT IS 2:00:00 P.M CENTRAL TIME ZONE."
+      },
       "SourcingEventType": { "value": "REQUEST FOR BID" },
       "QandAOpenDate": { "value": "2027010518000000" },
       "DerivedTextQAClose": { "value": "2027012820000000" },
@@ -72,8 +80,26 @@
     { "Attachment_prd_Title": "EVENT 9901 BID FORM.xlsx", "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
   ],
   "planHolders": [
-    { "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,501,1)", "SourcingEvent": 9901, "Company": 1, "NotifiedSupplier": "COSP 0000005010001", "DerivedSupplierName": "Example Paving Inc", "AwardedStatus": "No", "ResponseTag": "No response", "SourcingEvent_col_Status": 2 },
-    { "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,502,1)", "SourcingEvent": 9901, "Company": 1, "NotifiedSupplier": "COSP 0000005020001", "DerivedSupplierName": "Sample Utilities LLC", "AwardedStatus": "Yes", "ResponseTag": "Responded", "SourcingEvent_col_Status": 4 }
+    {
+      "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,501,1)",
+      "SourcingEvent": 9901,
+      "Company": 1,
+      "NotifiedSupplier": "COSP 0000005010001",
+      "DerivedSupplierName": "Example Paving Inc",
+      "AwardedStatus": "No",
+      "ResponseTag": "No response",
+      "SourcingEvent_col_Status": 2
+    },
+    {
+      "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,502,1)",
+      "SourcingEvent": 9901,
+      "Company": 1,
+      "NotifiedSupplier": "COSP 0000005020001",
+      "DerivedSupplierName": "Sample Utilities LLC",
+      "AwardedStatus": "Yes",
+      "ResponseTag": "Responded",
+      "SourcingEvent_col_Status": 4
+    }
   ],
   "bidTabulations": {
     "dataViewSet": {

@@ -39,8 +39,20 @@
         "buyer": "Example Buyer",
         "lastUpdated": "1/28/2027",
         "bids": [
-          { "name": "EXAMPLE PAVING, INC.", "description": "Example Street Resurfacing per specification and other project documents.", "uom": "LMP", "quantity": "1.00", "totalCost": "$1,234,567.00" },
-          { "name": "SAMPLE CONSTRUCTION, LLC", "description": "Example Street Resurfacing per specification and other project documents.", "uom": "LMP", "quantity": "1.00", "totalCost": "$1,300,000.50" }
+          {
+            "name": "EXAMPLE PAVING, INC.",
+            "description": "Example Street Resurfacing per specification and other project documents.",
+            "uom": "LMP",
+            "quantity": "1.00",
+            "totalCost": "$1,234,567.00"
+          },
+          {
+            "name": "SAMPLE CONSTRUCTION, LLC",
+            "description": "Example Street Resurfacing per specification and other project documents.",
+            "uom": "LMP",
+            "quantity": "1.00",
+            "totalCost": "$1,300,000.50"
+          }
         ]
       }
     }
