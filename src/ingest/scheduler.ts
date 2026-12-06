@@ -6,6 +6,7 @@ import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
+import { rochesterPermits } from './rochester-permits.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
 import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
@@ -30,6 +31,7 @@ export const SOURCES: IngestSource[] = [
   minneapolisPermits,
   saintPaulPermitsOpenData,
   saintPaulPermits,
+  rochesterPermits,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

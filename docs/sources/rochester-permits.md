@@ -94,10 +94,13 @@ first and last name, business name. CSV columns: `Date`, `Permit Number`, `Permi
 
 ## Incremental fetch
 
-Monthly: list the current-year folder (and January's archive folder for the prior year), fetch each
-`Detail Report Spreadsheet` not yet loaded or whose modified date changed, and upsert by `Permit ID` with
-`content_hash`. Backfill walks the year folders from 2018 (xlsx) one file per tick. The older `xls` files
-(BIFF) need a reader the Worker does not have; skip them (logged as a later option).
+`src/ingest/rochester-permits.ts` runs daily: it lists the root folder, `*Archive` and every year folder from 2018
+(about 13 listings; folders have `type` 0 and their `entryId` is the folder id, checked live on 2026-12-06), then
+fetches each `Detail Report Spreadsheet` (xlsx) not yet loaded or whose modified date (`data[9]`) changed, oldest
+month first (a permit listed again in a later month keeps the later row), and upserts by `Permit ID` with
+`content_hash`, resuming mid-file across ticks. `source_as_of` is the file's modified date. Permits are never
+marked removed, since each file holds one month's issued permits. The older `xls` files (BIFF) need a reader the
+Worker does not have and are skipped.
 
 A Worker can read the xlsx with no library: it is a zip of XML parts (`xl/sharedStrings.xml`,
 `xl/worksheets/sheet1.xml`) deflated with method 8, which `DecompressionStream('deflate-raw')` inflates
@@ -134,7 +137,8 @@ title in D2; the 2018 layout starts at column A with the header on row 2 and dif
   Olmsted parcel in `open-parcels` with that suffix (`089065` → `641133089065`, state_pin
   `27109-641133089065`); owners agreed for 2 (Bear Creek Development Center, St Marys Hospital), 1 is a
   likely successor (Wells Fargo on a Northwestern National Bank parcel), 1 differed (a bank tenant on a
-  Hy-Vee parcel). Match on suffix within Olmsted and confirm by address.
+  Hy-Vee parcel). Ingestion stores neither `county_pin` nor `state_pin`, since the suffix is not a full PIN;
+  `address_norm` moves the quadrant after the street (`1821 RESTORATION RD SW|ROCHESTER`), as parcels write it.
 - Contractor: first line of `Contractor` (company name), free text with no license number; match to
   `dli-licenses` by normalized name (possible matches only).
 - People: contractor company, contractor contact person and owner name go to `people_index` in their published

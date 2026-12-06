@@ -666,3 +666,21 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `saint-paul-permits` refetches detail and contacts only when a search column changes, so a value,
   description or contact edited with no change in the search row waits for the next search-row change; refetching
   every permit monthly would cost about 200,000 calls.
+- 2026-12-06, Part 1 build: `rochester-permits` ingestion chunk. `src/ingest/xlsx.ts` reads an xlsx's first sheet
+  with no library (zip central directory, `DecompressionStream('deflate-raw')`, shared and inline strings), for this
+  and later xlsx sources (`bloomington-permits`). `src/ingest/rochester-permits.ts` runs daily: it lists the Laserfiche
+  root, `*Archive` and year folders from 2018 (folder shape checked live once), then loads each new or modified
+  monthly Detail Report Spreadsheet, oldest first, 100 permits a batch, resumed mid-file across ticks. Columns are
+  found by header text (2018 and 2026 layouts). Rows go to permits (status `issued`, Excel serial issue dates,
+  valuation, `address_norm` with the quadrant moved last), permit_contacts (contractor and owner first lines, the
+  other lines as address) and people_index (`permit_contractor`, `permit_owner`). 24 tests pass; 100% coverage of
+  the two new files and the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (format, `<si/>` regex, load
+  order: fixed), PASS (minor notes fixed: throw on a missing file date, `<t/>` regex, comments); post-test PASS (doc
+  wrap and the normalized.md parcel note fixed). Next: `bloomington-permits` (xlsx, reuses the reader) or another
+  priority-1 source (`brooklyn-park-permits`, `logis-epermits`, `blaine-permits`, `st-cloud-permits`) or a bid source.
+- DECISION: `rochester-permits` stores no `county_pin` or `state_pin`: the sheet's `Parcel` is only the last 6 digits
+  of the Olmsted PIN, and resolving it by a suffix scan over Olmsted parcels per permit is too costly in D1; permits
+  join parcels by `address_norm`.
+- DECISION: `rochester-permits` loads files oldest month first (not newest first) so a permit that appears in two
+  months keeps the later row on a first load; a whole backfill (about 110 files) fits in two or three ticks anyway.

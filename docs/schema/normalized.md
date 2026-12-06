@@ -266,7 +266,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `minneapolis-permits` | `permitNumber` | type, `occupancyType` as sub type, work type, status, issued, completed (Central dates), `comments`, value, fees; `applicantName` contact (applicant, also `contractor_name` unless it is the owner's name), `fullName` (owner) | `APN` |
 | `saint-paul-permits` | `CaseId` | `CaseNumber`, type, work class, status, applied, issued, final, expire, address, detail description and value; contacts with roles | `MainParcel` |
 | `saint-paul-permits-open-data` | `PERMITNUMBER` | folder type, sub type, work type, status, issued, final and expiry dates, description, `EST_VALUE_OF_WORK` (`valuation_kind` `estimated`) else `STATE_VALUATION` (`state`); `CONTRACTORNAME` contact (contractor, also `contractor_name`) | `PIN` |
-| `rochester-permits` | `Permit ID` | type, category, issued, valuation, work description; contractor and owner (first line) | 6-digit suffix, resolved within Olmsted by address |
+| `rochester-permits` | `Permit ID` | type, category, issued, valuation, work description; contractor and owner (first line) | none stored (only a 6-digit suffix); `address_norm` with the quadrant moved last |
 | `bloomington-permits` | `Permit Number` | issued, location, description, total valuation; tenant contact | address |
 | `brooklyn-park-permits` | `Permit Number` | type, status, created, event date, fees, value, comments; `Issued To` (applicant) | address |
 | `logis-epermits` | city code + `Permit #` | type, sub type, work type, description, dates; contractor | address |

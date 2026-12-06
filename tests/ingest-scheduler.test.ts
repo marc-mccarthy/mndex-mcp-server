@@ -28,6 +28,7 @@ describe('runIngest', () => {
       'minneapolis-permits',
       'saint-paul-permits-open-data',
       'saint-paul-permits',
+      'rochester-permits',
     ]);
   });
 
