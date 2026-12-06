@@ -656,3 +656,28 @@ Ingestion uses search, permitdetail and contacts.
 | GET    | `https://www.arcgis.com/sharing/rest/content/items/85d285812604427c9270ea44842081d0` | `open` | docs | not built |
 
 The three services are views of one layer, frozen at 2025-07-01.
+
+### rochester-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetFolderListing2` | `unclear` | capture, sample | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/ElectronicFile.aspx` | `unclear` | sample | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/Browse.aspx` | `unclear` | capture | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/DocView.aspx` | `unclear` | docs | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetOpenSettings` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetBreadCrumbs` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/CacheTagInfo` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetColumnInfo` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetMetaData` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/JavascriptStrings.aspx/GetAllStrings` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/SharedService.aspx/SetTimeZoneOffset` | `unclear` | capture | not built |
+| GET    | `https://www.rochestermn.gov/council-administration/plans-reports-studies/building-permit-reports-archive/` | `unclear` | docs | not built |
+| GET, POST | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/WebService/AnnouncementService.asmx/GetAnnouncementOfSession` | `unclear` | capture | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/header.html` | `unclear` | capture | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/footer.html` | `unclear` | capture | not built |
+
+Ingestion lists folders with GetFolderListing2 and downloads each monthly Detail Report Spreadsheet with
+ElectronicFile.aspx (`docid`, `dbid=0`, `repo=ROCHESTER`). The CapHome POST is the WebForms search and its
+CSV export (status only). The capture also holds a Datadog analytics beacon, not listed.

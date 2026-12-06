@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetFolderListing2",
+    "headers": { "content-type": "application/json" },
+    "body": { "repoName": "ROCHESTER", "folderId": 3219605, "getNewListing": true, "start": 0, "end": 30, "sortColumn": "", "sortAscending": true }
+  },
+  "response_trimmed_to_two_results": {
+    "data": {
+      "name": "2025",
+      "folderId": 3219605,
+      "results": [
+        {
+          "name": "2025.01 Detail Report",
+          "entryId": 3057176,
+          "type": -2,
+          "extension": "pdf",
+          "isEdoc": true,
+          "data": ["2025.01 Detail Report", 3057176, null, -2, null, -2, "pdf", 17, "2/5/2025 2:46:01 PM", "2/5/2025 2:46:03 PM"]
+        },
+        {
+          "name": "2025.01 Detail Report Spreadsheet",
+          "entryId": 3057174,
+          "type": -2,
+          "extension": "xlsx",
+          "isEdoc": true,
+          "data": ["2025.01 Detail Report Spreadsheet", 3057174, null, -2, null, -2, "xlsx", 17, "2/5/2025 2:45:55 PM", "2/5/2025 2:45:57 PM"]
+        }
+      ],
+      "failed": false,
+      "errMsg": null,
+      "path": "\\*Public\\Reports\\Building Permit Reports\\*Archive\\2025",
+      "totalEntries": 63,
+      "sortAscending": true,
+      "sortColumn": ""
+    }
+  }
+}

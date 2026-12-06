@@ -257,3 +257,15 @@ PART 0 COMPLETE
   PAULIE is read only from 2025-07 on. PAULIE also lists inspections, code cases and licenses: revisit for
   inspections and Part 2. Next: Rochester, Duluth, Bloomington and the other largest cities' permits, then
   the metro counties.
+- 2026-12-06, Part 1 discovery: `rochester-permits` verified, priority 1. No open-data permit layer. The city
+  posts a Detail Report Spreadsheet (xlsx) of issued permits each month in its Laserfiche WebLink repository,
+  listed by a JSON folder service and downloaded by docid with plain HTTP and no session: about 1,400 permits a
+  month (1,384 in 2026-09), each with type, issue date, 6-digit parcel, address, value, scope, contractor
+  (company, contact, address) and owner. xlsx back to at least 2018 (older years are xls or PDF); latest is
+  2026.09. The 6-digit parcel is the tail of the Olmsted county_pin: 4 of 4 had one match in `open-parcels`.
+  Accela Citizen Access (aca-prod.accela.com/ROCHESTER) adds applications and current status through a
+  WebForms date-range search with a CSV export. No terms anywhere, so automation_allowed unclear;
+  access-options row added. DECISION: one entry with the spreadsheets as the ingest route and Accela as a
+  later status add-on; xlsx is read in the Worker with DecompressionStream('deflate-raw') (checked in a
+  browser), and the xls years are skipped. Next: Duluth, Bloomington and the other largest cities' permits,
+  then the metro counties.

@@ -1069,3 +1069,29 @@
   status: verified
   priority: 2
   notes: Building, electrical, mechanical, plumbing, warm air, fence, fire, elevator, sign, stucco, demolition and moving permits with contractor name and address, value and scope. Gives ten years of contractor history cheaply; PAULIE has the same permits but without the contractor unless each is fetched one by one. Field names are misspelled (LATITUE, LONGITUTE, DISTRINCT).
+- id: rochester-permits
+  name: City of Rochester Monthly Building Permit Detail Spreadsheets (Laserfiche WebLink) and Accela Citizen Access
+  agency: City of Rochester, Community Development (Building Safety)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER
+  auth: none
+  terms_summary: 'no terms of use or reuse clause on the city site, Laserfiche WebLink or Accela; footer "© 2026 City of Rochester"; www robots.txt allows the archive page, lf.rochestermn.gov and aca-prod.accela.com have no robots.txt'
+  terms_url: https://www.rochestermn.gov/council-administration/plans-reports-studies/building-permit-reports-archive/
+  automation_allowed: unclear
+  better_route: a permit open-data feed or API export from the City of Rochester (its Accela system has none public)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (one spreadsheet per month, usually 4 to 6 days after month end; October and November 2026 not posted by 2026-12-06); Accela search is live
+  incremental_strategy: list the year folder with GetFolderListing2, fetch each new or modified Detail Report Spreadsheet (xlsx, unzipped with DecompressionStream deflate-raw), upsert by Permit ID with content_hash; backfill one month per tick from 2018; optional later daily Accela date-range CSV export for applications and status
+  est_records: about 1,400 permits a month (1,384 in 2026-09); about 130,000 for 2018 to 2026 in xlsx; xls before about 2016 not readable in a Worker
+  join_keys: Parcel = last 6 digits of the Olmsted county_pin (4 of 4 checked had one Olmsted match in open-parcels; owner agreed for 2, 1 likely successor, 1 tenant); Address; Contractor company (first line, free text, no license number); Owner; Permit ID = Accela Permit Number
+  sample_path: samples/rochester-permits/
+  fixture_path: fixtures/rochester-permits.json
+  status: verified
+  priority: 1
+  notes: Issued permits with type, category, issue date, parcel, address, valuation, scope, contractor (company, contact, address) and owner (name, address). Column layout changed between 2018 (header row 2, column A) and 2026 (header row 5, column B); map by header text. Accela (aca-prod.accela.com/ROCHESTER) adds applications and current status via a WebForms date-range search with a CSV export, but no contractor, owner, parcel or value.
