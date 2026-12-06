@@ -668,6 +668,27 @@ permit service.
 
 Akamai returns 403; no public permit search or report was found.
 
+### washington-county-septic
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://washingtonseptic.onegov.rtvision.com/` | `login` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/618/Septic` | `open` | docs | not built |
+
+The portal landing page makes no data requests; record search needs an account.
+
+### dakota-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.co.dakota.mn.us/Environment/WaterResources/SepticSystem` | `open` | docs | not built |
+
+### anoka-county-inspections
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.anokacountymn.gov/1831/Food-Service-License` | `open` | docs | not built |
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |

@@ -452,3 +452,12 @@ PART 0 COMPLETE
   list was found; its OneGov portal is for highway permits only. access-options rows added. Next: Dakota,
   Anoka and Washington county permits and inspections, then the remaining 20-largest cities not in
   coverage.md.
+- 2026-12-06, Part 1 discovery: `washington-county-septic` needs-human (septic records only in a RTVision
+  OneGov portal that needs an account to search; captured the landing page), `dakota-county-permits` and
+  `anoka-county-inspections` skipped (no permit or inspection data published; records only by request; Anoka
+  issues no permits at all). None of the three publishes food inspection results. access-options rows added.
+  This finishes the 7 metro counties for permits and inspections: only `hennepin-septic` is usable. Next: the
+  remaining 20-largest cities not in coverage.md (Shakopee, Maplewood, Richfield, Cottage Grove, Roseville,
+  Inver Grove Heights, Andover, Brooklyn Center, Savage, Fridley, Oakdale, Chaska, Ramsey, Prior Lake,
+  Shoreview, Winona, Owatonna, Austin, Elk River, Rosemount, Hastings, Faribault), checking the 20 largest
+  first.

@@ -1693,3 +1693,81 @@
   status: needs-human
   priority: 3
   notes: Carver County issues building permits for its ten townships; cities review their own. No public permit search or report was found in search results; septic permits go to Environmental Services. MNdex does not evade bot protection.
+- id: washington-county-septic
+  name: Washington County septic system records (RTVision OneGov portal)
+  agency: Washington County, Department of Public Health and Environment
+  part: 1
+  audience: contractors (septic installers), home inspectors, investors, insurers
+  level: county
+  record_type: permit
+  access_method: none
+  url: https://washingtonseptic.onegov.rtvision.com/
+  auth: portal account ("Create a portal account. Hover over the Reports tab and click Search.")
+  terms_summary: records are searchable only after creating a portal account; terms not reachable without one
+  terms_url: https://washingtoncountymn.gov/618/Septic
+  automation_allowed: unclear
+  better_route: a septic permit and system export from Washington County Public Health and Environment (Septic@co.washington.mn.us), or a public records request
+  access_mode: stored
+  cost: free account (portal); export unknown
+  cost_model: unclear
+  update_frequency: unknown
+  incremental_strategy: unknown until the portal can be read
+  est_records: unknown
+  join_keys: unknown (likely Washington County PID and address)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: The county regulates septic systems and keeps permit and as-built records in a OneGov portal that needs an account even to search; discovery does not create accounts (HARD RULE 3), and a session login is not an API key a Worker could use. The landing page loads with no data requests. Washington County also licenses and inspects food service but publishes no results.
+- id: dakota-county-permits
+  name: Dakota County septic and building permits, and inspections
+  agency: Dakota County, Environmental Resources
+  part: 1
+  audience: contractors, home inspectors, investors, insurers
+  level: county
+  record_type: permit
+  access_method: none
+  url: https://www.co.dakota.mn.us/Environment/WaterResources/SepticSystem
+  auth: none
+  terms_summary: no permit or inspection data published; septic records by contacting the department
+  terms_url: https://www.co.dakota.mn.us/Environment/WaterResources/SepticSystem
+  automation_allowed: unclear
+  better_route: a septic permit export from Dakota County Environmental Resources (contact on the septic page), or a Data Practices Act request
+  access_mode: stored
+  cost: unknown (data request)
+  cost_model: unclear
+  update_frequency: none published
+  incremental_strategy: none
+  est_records: 0
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: Dakota County permits septic systems only in Hastings, Randolph, New Trier, Randolph and Waterford townships, and shoreland, floodplain and unincorporated areas; other cities and townships run their own. No online septic or building permit records, and no published food inspection results, were found. Skipped because only a data request would yield the records.
+- id: anoka-county-inspections
+  name: Anoka County food and lodging inspections and permits
+  agency: Anoka County, Environmental Services
+  part: 1
+  audience: investors, insurers, suppliers
+  level: county
+  record_type: inspection
+  access_method: none
+  url: https://www.anokacountymn.gov/1831/Food-Service-License
+  auth: none
+  terms_summary: no inspection data published; the county gives the report to the licensee at the inspection
+  terms_url: https://www.anokacountymn.gov/DocumentCenter/View/33256/2022-2-Food-and-Lodging-Ordinance
+  automation_allowed: unclear
+  better_route: a Data Practices Act request to Anoka County Environmental Services for food and lodging inspection results
+  access_mode: stored
+  cost: unknown (data request)
+  cost_model: unclear
+  update_frequency: none published
+  incremental_strategy: none
+  est_records: 0
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: Anoka County "does NOT issue permits nor inspect permitted projects" and keeps no septic records within municipalities (cities permit; some Linwood Township records). It licenses and inspects food and lodging but publishes no results. Skipped because only a data request would yield the records.
