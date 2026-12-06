@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "published": "Nov. 26, 2099",
+      "notice_type": "Advertisement for bids",
+      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991126-advertisement-for-bids-example.pdf",
+      "pdf_title": "Advertisement for bids for Example Building Roof Replacement project.",
+      "pdf_size": "(PDF, 120KB)",
+      "description": "2099 Example Building Roof Replacement"
+    },
+    {
+      "published": "Oct. 22 and 29, 2099",
+      "notice_type": "Request for proposals",
+      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991022_rfp-example-services.pdf",
+      "pdf_title": "Request for proposals for 2100 Example Services.",
+      "pdf_size": "(PDF, 90KB)",
+      "description": "Request for proposals for 2100 Example Services"
+    },
+    {
+      "published": "Oct. 15, 2099",
+      "notice_type": "Notice of public hearing",
+      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991015-notice-of-public-hearing-example.pdf",
+      "pdf_title": "Notice of public hearing for an example zoning amendment.",
+      "pdf_size": "(PDF, 60KB)",
+      "description": "Example zoning amendment hearing"
+    }
+  ]
+}

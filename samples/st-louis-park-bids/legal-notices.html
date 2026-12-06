@@ -1,0 +1,1019 @@
+<html class="js t-ff t-ff156 no-applicationcache audio audio-ogg audio-mp3 audio-opus audio-wav audio-m4a canvas canvastext geolocation hashchange history inputtypes-search inputtypes-tel inputtypes-url inputtypes-email no-inputtypes-datetime inputtypes-date no-inputtypes-month no-inputtypes-week inputtypes-time inputtypes-datetime-local inputtypes-number inputtypes-range inputtypes-color postmessage postmessage-structuredclones svg video no-video-ogg video-h264 no-video-h265 video-webm video-vp9 no-video-hls no-video-av1 webgl websockets cssanimations backgroundsize borderimage borderradius boxshadow csscolumns csscolumns-width csscolumns-span csscolumns-fill csscolumns-gap csscolumns-rule csscolumns-rulecolor csscolumns-rulestyle csscolumns-rulewidth no-csscolumns-breakbefore no-csscolumns-breakafter no-csscolumns-breakinside flexbox flexboxlegacy fontface generatedcontent cssgradients hsla multiplebgs opacity no-cssreflections rgba textshadow csstransforms supports csstransforms3d csstransitions localstorage sessionstorage no-websqldatabase svgclippaths inlinesvg smil webworkers tablesaw-enhanced no-os-high-contrast breakpoint-sc-size-1 indexeddb indexeddb-deletedatabase" lang="en-US"><!--<![endif]--><head>
+	<!-- Published by OpenCities, 1.38.1.0 -->
+
+    
+        
+    
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="theme-color" content="#FFFFFF">
+    <title>Legal Notices | St. Louis Park, MN</title>
+	<meta name="generator" content="OpenCities - https://granicus.com/product/opencities">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Using mobile-web-app-capable for now to enable full-screen experience on supported platforms -->
+    <!-- Note: This tag works mainly on Android Chrome. It does NOT enable full-screen mode on iOS Safari. -->
+    <!-- For iOS, the correct tag is: <meta name="apple-mobile-web-app-capable" content="yes"> -->
+    <!-- TODO: Monitor for updated meta tag standards from Apple or other browser vendors -->
+    <meta name="mobile-web-app-capable" content="yes">
+        <meta name="description" content="View recent legal notices, including requests for proposal, public hearing notices and notices related to city ordinances.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.stlouisparkmn.gov/Government/Legal-Notices">
+    <meta property="og:title" content="Legal Notices">
+    <meta property="og:description" content="View recent legal notices, including requests for proposal, public hearing notices and notices related to city ordinances.">
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="Legal Notices">
+    <meta property="twitter:description" content="View recent legal notices, including requests for proposal, public hearing notices and notices related to city ordinances.">
+    <link rel="canonical" href="https://www.stlouisparkmn.gov/Government/Legal-Notices">
+
+    
+    <link rel="icon" type="image/png" href="/files/ocfavicon/main/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/files/ocfavicon/main/favicon.svg">
+<link rel="shortcut icon" href="/files/ocfavicon/main/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/files/ocfavicon/main/apple-touch-icon.png">
+<link rel="manifest" href="/files/ocfavicon/main/site.webmanifest">
+    <script>
+        (function () {
+            if (window.__UNLOAD_LAZY_PATCH__) return;
+            window.__UNLOAD_LAZY_PATCH__ = true;
+
+            var supportsPageHide = ("onpagehide" in window);
+            var mappedType = supportsPageHide ? "pagehide" : "beforeunload";
+            var nativeAdd = window.addEventListener;
+            var nativeRemove = window.removeEventListener;
+            var unloadMap = null;
+            var patched = false;
+
+            function ensurePatched() {
+                if (patched) return;
+                unloadMap = new WeakMap();
+
+                window.addEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = function (evt) {
+                            if (supportsPageHide && evt.persisted) return;
+                            listener.call(this, evt);
+                        };
+                        unloadMap.set(listener, wrapped);
+                        return nativeAdd.call(this, mappedType, wrapped, options);
+                    }
+                    return nativeAdd.call(this, type, listener, options);
+                };
+
+                window.removeEventListener = function (type, listener, options) {
+                    if (type === "unload") {
+                        var wrapped = unloadMap.get(listener);
+                        if (wrapped) {
+                            nativeRemove.call(this, mappedType, wrapped, options);
+                            unloadMap.delete(listener);
+                        }
+                        return;
+                    }
+                    return nativeRemove.call(this, type, listener, options);
+                };
+
+                var orig = null;
+                Object.defineProperty(window, "onunload", {
+                    configurable: true, enumerable: true,
+                    get: function () { return orig; },
+                    set: function (h) {
+                        orig = h;
+                        if (typeof h === "function") window.addEventListener("unload", h);
+                    }
+                });
+                patched = true;
+            }
+
+            window.addEventListener = function (type, listener, options) {
+                if (type === "unload") {
+                    ensurePatched();
+                    return window.addEventListener(type, listener, options);
+                }
+                return nativeAdd.call(this, type, listener, options);
+            };
+
+            window.removeEventListener = function (type, listener, options) {
+                if (type === "unload" && !patched) {
+                    return;
+                }
+                return nativeRemove.call(this, type, listener, options);
+            };
+
+            function patchTelerik() {
+                ensurePatched();
+                var ns = window.RadAjaxNamespace;
+                if (!ns || !ns.EventManager || !ns.EventManager.Add || ns.EventManager.__UnloadPatched) return;
+                var origAdd = ns.EventManager.Add;
+                ns.EventManager.Add = function (el, evtName, handler, clientId) {
+                    if (el === window && evtName === "unload") {
+                        return window.addEventListener("unload", handler);
+                    }
+                    return origAdd.call(this, el, evtName, handler, clientId);
+                };
+                ns.EventManager.__UnloadPatched = true;
+            }
+
+            if (window.RadAjaxNamespace)
+                patchTelerik();
+            else (window.requestIdleCallback || function (cb)
+            {
+                setTimeout(cb, 120);
+            })(patchTelerik);
+        })();
+    </script>
+    <!-- Preconnecting to Google Fonts servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <!-- Defer Roboto font loading to avoid render-blocking -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const robotoLink = document.createElement('link');
+            robotoLink.rel = 'stylesheet';
+            robotoLink.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap';
+            document.head.appendChild(robotoLink);
+        });
+    </script>
+
+    <style>
+        .gm-style, .gm-style * {
+            font-family: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+        }
+    </style>
+
+    <script>
+        document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, "js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&amp;family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+    
+        
+            <script type="text/javascript">
+                window.__oc_flags_ImprovedBreakpointEventHandling = true;
+            </script>
+            
+        
+    
+    
+    
+        <script type="text/javascript">
+            var __metaQueryBreakpoints = {
+                'sc-size-4': '(max-width: 480px)',
+                'sc-size-3': '(min-width: 480px) and (max-width: 768px)',
+                'sc-size-2': '(min-width: 768px) and (max-width: 992px)',
+                'sc-size-1': '(min-width: 992px)'
+            }
+
+            var __ocSizePoints = [
+                { min: 0, name: 'sc-size-4' },
+                { min: 480, name: 'sc-size-3' },
+                { min: 768, name: 'sc-size-2' },
+                { min: 992, name: 'sc-size-1' }
+            ];
+
+        </script>
+    
+
+    <!-- Framework Section -->
+    
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="/files/templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/jquery-3.7.1.min.js?seamlessts=639311629831738862" ><\/script>')</script>
+
+    <!--Google Maps API Loader – Improved Version to avoid Warning
+    This script loads the Google Maps JavaScript API using a dynamic and async method.
+    It replaces the old static <script> tag to avoid performance warnings from Google.
+
+    Dynamically creates the <script> tag with loading = async for better performance
+    Builds the API URL with required libraries(places, geometry, marker, geocoding)
+    Uses a Promise and callback(google.maps.__ib__) to confirm when the script is ready
+
+    It Avoids Google’s warning about direct script loading
+    Improves page load speed by loading the API asynchronously-->
+
+    
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/modernizr.custom.710f3bf.js?seamlessts=639311629831738862" defer=""></script>
+    
+    <!--// End Framework Section -->
+    <!-- OpenCities Section -->
+    <script>
+        var OpenCities = OpenCities || {};
+        OpenCities.Paths = {
+            SiteTemplate: '/files/templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/',
+            ThemePath: '/files/templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/'
+        };
+    </script>
+    <script src="/ocapi/484e36b5-b4c9-47dd-a968-09dc99256814/en-US/websitesettings.js"></script>
+    <script src="/files/templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/oc_head.js?applied=20260710010150"></script>
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/oc_grid.css~oc_style.css~oc_wizard_style.css~oc_main.css~oc_forms.css~oc_wizard.css~oc_wizard_menu.css~oc_main_s1.css~oc_wizard_s1.css~oc_wizard_menu_s1.css~oc_grid_s1.css~OcScriptCombine_Minify0?uniqueid=20260710010150" rel="stylesheet" type="text/css">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/client_style.css~client.css~client_menu.css~client_s1.css~client_menu_s1.css~client_forms.css~OcScriptCombine_Minify0?uniqueid=20260710010150" rel="stylesheet" type="text/css">
+    <script>
+(function (BackgroundSettings, $, undefined) {
+    BackgroundSettings.initialise = function () {
+        this.Application = {"CSSSelector":".background-container","EnableFade":true,"MediaType":"image"};
+    };
+} (OpenCities.BackgroundSettings = OpenCities.BackgroundSettings || {}, jQuery));
+OpenCities.BackgroundSettings.initialise();
+</script>
+    
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<link href="/files/oc-templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/oc_print.css~client_print.css~OcScriptCombine_Minify0?uniqueid=20260710010150" rel="stylesheet" type="text/css" media="print">
+    <!-- Script Combine. To enter debug mode for this browser session, enter OcScriptCombineDebug=true as a querystring -->
+<script src="/files/oc-templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/external_plugins.js~oc_form_helper.js~oc_main.js~plugins.js~oc_main_init.js~OcScriptCombine_Minify0?uniqueid=20260710010150" defer="true"></script>
+    
+    
+
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="DYTCK-JM9C8-ED4EP-C3GGK-Z575H",function(){function e(){if(!r){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.appendChild(e),r=!0}}function t(e){r=!0;var n,t,a,i,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",i=(a.frameElement||a).style,i.width=0,i.height=0,i.border=0,i.display="none",o.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void 0;",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=14,window.BOOMR.url=n+"DYTCK-JM9C8-ED4EP-C3GGK-Z575H";var i=document.currentScript||document.getElementsByTagName("script")[0],o=i.parentNode,r=!1,d=document.createElement("link");if(d.relList&&"function"==typeof d.relList.supports&&d.relList.supports("preload")&&"as"in d)window.BOOMR.snippetMethod="p",d.href=window.BOOMR.url,d.rel="preload",d.as="script",d.addEventListener("load",e),d.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!r)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.appendChild(d);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="eycvtsqwhrsaajqacqmkaaaacvvrlhjq-f-f39fa409f-clienttons-s.akamaihd.net",i="false"=="true"?2:1,o={"ak.v":"41","ak.cp":"2058250","ak.ai":parseInt("1075935",10),"ak.ol":"0","ak.cr":41,"ak.ipv":6,"ak.proto":"h3","ak.rid":"3a3f2cf","ak.r":47480,"ak.a2":n,"ak.m":"dscb","ak.n":"essl","ak.cport":55717,"ak.gh":"23.32.237.183","ak.quicv":"0x00000001","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1796578608","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==ESmy623LUDx3+G0dV+XMir6+WwYAicQbAe0PHSP6DYTEdYgbCjuJNYmYEI4JQCJ7TD5Q+NeiiZ7fvWqwIbAT7FwyxHehmJzJsx8wR7gsmkW1+X3NQpxouvilzWF9pxh+1Kc0UKDVpZV5YddCj2tuXXuei7cldvCnOu3RrJNgZwD5mjfecZrIbyigWz0eq+qZ99N7q19Sh75HGLZmMKXEOlYkGo8eLwXfJj3TqdnHROiCng+Te+N3qX19dJLsURwRZNhssW1mSiRKmWComJ3k7zSTdOzwBBV/wzPx0kgNlQiXm3z3Ngx6qrEoCCsgumeTzjO76aEySYfo88KXfmxpjKJZn4rTGKPguFyXpL/9cLiebgtnLNb5Ye1YxgjlxjFGvyjX49pODCaGbUln26AuHtyWMdSKIEXagba/zwVYWBk=","ak.pv":"379","ak.dpoabenc":"","ak.tf":i};if(""!==t)o["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))o["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(o)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:o,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script><link href="https://s.go-mpulse.net/boomerang/DYTCK-JM9C8-ED4EP-C3GGK-Z575H" rel="preload" as="script"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap"><script id="boomr-scr-as" src="https://s.go-mpulse.net/boomerang/DYTCK-JM9C8-ED4EP-C3GGK-Z575H" async=""></script></head>
+<body class="body layout-modern site-search-always-visble content-type-oc-general content-template-oc-2-column-without-image group-template-oc-2-column-with-default-header page-name-legal-notices page-sequence-7 page-depth-2 page-section-5 website-type-primary device-desktop" id="body-top"><div id="skip-to-content-container">
+        <a href="#main-content" class="visuallyhidden focusable" id="skip-to-content-link">Skip to main content</a>
+    </div>
+    
+    <script>
+        // OCNOW-11988 (Cursor): Proactively focus skip link when returning from browser chrome.
+        // Must run inline (not deferred oc_main.js) so focus is intercepted before NVDA speaks footer.
+        (function () {
+            var awaitingReentry = false;
+            var inertSupported = 'inert' in HTMLElement.prototype;
+
+            function isExplicitlyOutsideDocument(node) {
+                return node != null && !document.documentElement.contains(node);
+            }
+
+            function getSkipContainer() {
+                return document.getElementById('skip-to-content-container');
+            }
+
+            function getSkipLink() {
+                return document.getElementById('skip-to-content-link');
+            }
+
+            function applyGuard() {
+                awaitingReentry = true;
+                if (!inertSupported) {
+                    return;
+                }
+                var skipContainer = getSkipContainer();
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    if (children[i] !== skipContainer) {
+                        children[i].setAttribute('inert', '');
+                    }
+                }
+            }
+
+            function clearGuard() {
+                awaitingReentry = false;
+                if (!inertSupported) {
+                    return;
+                }
+                var children = document.body.children;
+                for (var i = 0; i < children.length; i++) {
+                    children[i].removeAttribute('inert');
+                }
+            }
+
+            function isSkipLinkElement(target) {
+                if (!target) {
+                    return false;
+                }
+                var skipContainer = getSkipContainer();
+                return target.id === 'skip-to-content-link' ||
+                    (skipContainer && skipContainer.contains(target));
+            }
+
+            function focusSkipLink() {
+                var skipLink = getSkipLink();
+                if (!skipLink) {
+                    return;
+                }
+                if (window.scrollY > 0) {
+                    window.scrollTo(0, 0);
+                }
+                skipLink.focus({ preventScroll: true });
+            }
+
+            function scheduleGuardIfDocumentLostFocus() {
+                window.setTimeout(function () {
+                    if (!document.hasFocus()) {
+                        applyGuard();
+                    }
+                }, 0);
+            }
+
+            document.addEventListener('focusout', function (e) {
+                if (isExplicitlyOutsideDocument(e.relatedTarget)) {
+                    applyGuard();
+                }
+            }, true);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Tab') {
+                    scheduleGuardIfDocumentLostFocus();
+                } else if (e.key === 'F6' || (e.key === 'l' && e.ctrlKey)) {
+                    scheduleGuardIfDocumentLostFocus();
+                }
+            }, true);
+
+            window.addEventListener('focus', function () {
+                if (!awaitingReentry) {
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+            }, true);
+
+            document.addEventListener('focusin', function (e) {
+                var reentryFromChrome = awaitingReentry || isExplicitlyOutsideDocument(e.relatedTarget);
+                if (!reentryFromChrome) {
+                    return;
+                }
+                if (isSkipLinkElement(e.target)) {
+                    clearGuard();
+                    return;
+                }
+                applyGuard();
+                focusSkipLink();
+                clearGuard();
+            }, true);
+        })();
+    </script>
+    <form name="mainForm" method="post" action="/Government/Legal-Notices" id="mainForm">
+<div>
+<input type="hidden" name="ctl04_seamless_script_manager_TSM" id="ctl04_seamless_script_manager_TSM" value=";;System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35:en-GB:dd3ac3d5-1e29-4112-8fed-529caffa8f24:ea597d4b:b25378d2;;OpenCities.CustomControls:en-GB:f97714c8-19f6-43a7-aa7b-897791a075ff:8e1d32bf">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__SEAMLESSVIEWSTATE" id="__SEAMLESSVIEWSTATE" value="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">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['mainForm'];
+if (!theForm) {
+    theForm = document.mainForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZEwxevNHYVPiVa1Imd_CfwV7Ab8FE1aS0qMo2VVt5LKJo2QwSrlAqlF7-BPzzVxibA2&amp;t=639190653332169432" type="text/javascript"></script>
+
+
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl04_seamless_script_manager_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bSystem.Web.Extensions%2c+Version%3d4.0.0.0%2c+Culture%3dneutral%2c+PublicKeyToken%3d31bf3856ad364e35%3aen-GB%3add3ac3d5-1e29-4112-8fed-529caffa8f24%3aea597d4b%3ab25378d2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=aR3HkSWfqBgdpbeizQT4l4zutKfjED9cdqBEksXAehj3o76rqWXXNZphyjto5Rx2m2hX_UOTFYRgss0y-V7fuF57ZgJJBncBEshCXqtjRvNnF6reG8G_q8HZIN9-S076CxQnqMbvFmOUB6O7Obb0ZPIWjNpx05v7tNux1-MZ7RlvA69aLIOKjogsa_56JojupztYV09J7eHMTA0olF1-naytudS2JT5up33oyfHh3m7ftt7yA0FuJp1OIhy6V6g7CD2MYVSI1VXUHhYmv3G9vMZBeUXwPDAd3jYOSuD_XmgKc09AkTnoQKch1Jts21XRpKh1_wW3y2BNa7oCxp_8wf-TgKAy0LE_Bm4uPaarNrKQveSD-1nauAADpZsqvujwgk0AGvuoy1_BQo0kZeLjw-GUQ_U8IHnjD2t1P9HRCsK9Wo6AjzA11fZuV0_xs6qV0" type="text/javascript"></script>
+<script src="/Telerik.Web.UI.WebResource.axd?_TSM_HiddenField_=ctl04_seamless_script_manager_TSM&amp;compress=1&amp;_TSM_CombinedScripts_=%3b%3bOpenCities.CustomControls%3aen-GB%3af97714c8-19f6-43a7-aa7b-897791a075ff%3a8e1d32bf" type="text/javascript"></script>
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl04$seamless_script_manager', 'mainForm', [], [], [], 90, '');
+//]]>
+</script>
+
+<script type="text/javascript">
+    try{
+        function SeamlessEndRequestHandler(sender, args) {
+            try {
+                var dataItems = args.get_dataItems();
+                if(dataItems.ctl04_seamless_script_manager)
+                    document.getElementById('__SEAMLESSVIEWSTATE').value = dataItems.ctl04_seamless_script_manager;
+            }
+            catch (e) { }
+        }
+
+        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(SeamlessEndRequestHandler);
+    }
+    catch (e) { }
+</script>
+
+    
+    
+    <div hidden="">
+        <span id="new-window-0">opens in new tab or window </span>
+    </div>
+    <div class="overlay-container"></div>
+    
+    <div class="background-container"><div class="image-fade" style="background-image: linear-gradient(to top, rgb(255, 255, 255) 0px, transparent 100px); max-height: 6604.5px;"><img src="https://www.stlouisparkmn.gov/files/oc-templates/00000000-0000-0000-0000-000000000000/682a9a8d-4e7c-4ead-bf90-18807a5e6df2/v/92/image-interior-bg1x.jpg?t=639311629525635071" alt=""></div>
+        <div class="page-container">
+            <!-- OC Layout Element GROUP TEMPLATE -->
+            <!--groupTemplateStart--><header>
+            <div class="toolbar-outer-container">
+  <div class="toolbar-inner-container clearfix">
+    <div class="toolbar-item toolbar-quicklinks loaded toolbar-item-list toolbar-display-links"><div class="toolbar-item-list-heading visuallyhidden">Quick Links: </div>
+	<button type="button" aria-controls="toolbar-quicklinks-drop-down" aria-expanded="false" class="toolbar-button toolbar-button-quicklinks js-element"><span>Quick Links</span><i aria-hidden="true"></i></button>	
+	<div id="toolbar-quicklinks-drop-down" class="toolbar-quicklinks-drop-down clearfix toolbar-link-list" style="">
+		<ul>
+		  <li><a href="https://www.stlouisparkmn.gov/Our-City/Contact-Us" class="oc-icon-b oc-i--none link-type-internal opens-in-new-tab" target="_blank" aria-describedby="new-window-0"><span>Contact</span></a></li><li><a href="https://www.stlouisparkmn.gov/Our-City/Calendar" class="oc-icon-b oc-i--none link-type-internal"><span>Calendar</span></a></li><li><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Human-Resources/Jobs" class="oc-icon-b oc-i--none link-type-internal"><span>Jobs</span></a></li>
+		</ul>
+	</div>
+</div><div class="toolbar-item toolbar-language notranslate toolbar-display-dropdown"><div class="no-js-element">
+		  <ul>
+		    <li id="toolbar-language-option-en-us-noscript"><a href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=en-US" class="lang-item lang-en-us" data-translate-to="en-us" lang="en-US">English<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-es-noscript"><a href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-so-noscript"><a href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=so" class="lang-item lang-so" data-translate-to="so" lang="en">Somali<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li id="toolbar-language-option-ru-noscript"><a href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=ru" class="lang-item lang-ru" data-translate-to="ru" lang="en">Russian<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+          </ul>
+		</div>
+	<button type="button" role="combobox" aria-controls="toolbar-language-drop-down" aria-expanded="false" aria-haspopup="listbox" aria-autocomplete="none" aria-labelledby="toolbar-language-label" class="toolbar-button toolbar-button-language js-element">  
+        <span class="toolbar-language-globe-icon" aria-hidden="true"></span>
+        <span id="toolbar-language-label" class="current-language">English</span><span class="visuallyhidden"> is your current preferred language.</span>
+		<i aria-hidden="true"></i>
+	</button>
+	<div id="toolbar-language-drop-down" role="listbox" aria-label="Available languages" class="toolbar-drop-down toolbar-language-drop-down js-element clearfix">
+		<ul role="group">
+		    <li role="presentation"><a id="toolbar-language-option-es" role="option" aria-selected="false" href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=es" class="lang-item lang-es" data-translate-to="es" lang="en">Spanish<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-so" role="option" aria-selected="false" href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=so" class="lang-item lang-so" data-translate-to="so" lang="en">Somali<span class="visuallyhidden"> Select this as your preferred language</span></a></li><li role="presentation"><a id="toolbar-language-option-ru" role="option" aria-selected="false" href="https://www.stlouisparkmn.gov/Government/Legal-Notices?oc_lang=ru" class="lang-item lang-ru" data-translate-to="ru" lang="en">Russian<span class="visuallyhidden"> Select this as your preferred language</span></a></li>
+        </ul>
+	</div></div>
+  </div>
+</div>
+            <div class="header-outer-container">
+    <div class="header-container header-layout-2  clearfix">
+			<div class="header-site-logo">
+				<a href="https://www.stlouisparkmn.gov/Home" lang="en-US" aria-label="City of St. Louis Park, MN - Home - Logo">
+				</a>
+			</div>
+		    <div class="header-website-settings">
+                <button id="btn-mob-nav" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open side Menu" class="not-pressed">
+                    <i aria-hidden="true"></i><span class="side-menu-btn-text" aria-hidden="true">Menu</span>
+                </button>
+        	</div>
+			
+			<div class="header-search-control-container" id="header-search" role="search" aria-label="Sitewide search">
+				<div class="search-inner-container">
+					<div class="sc-search-panel" onkeypress="javascript:return WebForm_FireDefaultButton(event, 'ctl07_btnSearch')">
+	<label for="ctl07_txtSearch" id="ctl07_lblSearch" class="sc-search-label">Search</label><input name="ctl07$txtSearch" type="text" id="ctl07_txtSearch" class="sc-search-text" placeholder="Search..." autocomplete="off"><input type="submit" name="ctl07$btnSearch" value="Search" id="ctl07_btnSearch" class="sc-search-button">
+</div>
+					<div role="status" id="predictiveResults"></div>
+				</div>
+			</div>
+    </div>
+</div>
+<div class="navigation-outer-container">
+	<div id="nav" role="navigation" class="navigation-container navigation-container-option-1" data-menu-type="horizontal" aria-label="primary">
+        <div class="grid">
+            <div class="col-xs-12">                
+                <ul class="sf-menu mega-menu sf-js-enabled sf-arrows level-1 sf-desktop" id="sc-main-menu" style="touch-action: pan-y;" aria-describedby="horizontal-menu-description"><li class="nav-section-quarters-1 first-item nav-item-seq-1">
+<a href="https://www.stlouisparkmn.gov/Services" class="nav-level-1 nav-has-children sf-with-ul" target="">
+	<i class="item-icon" aria-hidden="true"></i><span class="item-text">Services</span>
+</a>
+<button aria-label="Expand 
+	Services
+" aria-controls="sc-menu-second-level-nav-item-seq-1" aria-haspopup="true" class="mobnav-subarrow" aria-expanded="false"><i aria-hidden="true"></i></button>
+<ul id="sc-menu-second-level-nav-item-seq-1" class="second-level-container ch-10" style="display: none;">
+
+          
+            <li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling" class="nav-has-children" target="">Garbage and Recycling</a><button aria-label="Expand Garbage and Recycling" aria-controls="sc-menu-third-level-nav-item-seq-1-nav-item-seq-1" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-1-nav-item-seq-1" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Garbage" target="">Garbage</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Organics" target="">Organics</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Recycling" target="">Recycling</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Yard-Waste" target="">Yard Waste</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Backyard-Composting" target="">Backyard Composting</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Brush-Drop-Off" target="">Brush Drop-Off</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/City-Cleanup-Days" target="">City Cleanup Days</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Rates-and-Fees" target="">Collection Rates and Fees</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Collection-Schedule" target="">Collection Schedule</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Household-Hazardous-Waste" target="">Household Hazardous Waste</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Garbage-and-Recycling/Waste-Reduction-and-Reuse" target="">Waste Reduction and Reuse</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Homestead-Filing-and-Related-Programs" class="opens-in-new-tab" target="_blank" aria-describedby="new-window-0">Homestead Filing and Related Programs</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Licenses" class="" target="">Licenses</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Make-a-Payment" class="" target="">Make a Payment</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Notary-Public" class="" target="">Notary Public</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Permits" class="" target="">Permits</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Report-a-Problem" class="opens-in-new-tab" target="_blank" aria-describedby="new-window-0">Report a Problem</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Snow-Plowing-and-Removal" class="" target="_self">Snow Plowing and Removal</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Utility-Billing" class="" target="_self">Utility Billing</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Services/Water-and-Sewer" class="opens-in-new-tab" target="_blank" aria-describedby="new-window-0">Water and Sewer</a></li></ul></li>
+          
+            <li class="nav-section-quarters-2 nav-item-seq-2">
+<a href="https://www.stlouisparkmn.gov/Our-City" class="nav-level-1 nav-has-children sf-with-ul" target="">Our City</a>
+<button aria-label="Expand Our City" aria-controls="sc-menu-second-level-nav-item-seq-2" aria-haspopup="true" class="mobnav-subarrow" aria-expanded="false"><i aria-hidden="true"></i></button>
+<ul id="sc-menu-second-level-nav-item-seq-2" class="second-level-container ch-10" style="display: none;">
+
+          
+            <li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/About-Us" class="nav-has-children" target="">About Us</a><button aria-label="Expand About Us" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-1" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-1" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/About-Us/City-Uniform-and-Vehicle-Identification" target="">City Uniform and Vehicle Identification</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/About-Us/Comprehensive-Plan" target="_self">Comprehensive Plan</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/About-Us/St-Louis-Parks-Industrial-Legacy" target="">St. Louis Park's Industrial Legacy</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/About-Us/Vision-St-Louis-Park" target="">Vision St. Louis Park</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Arts-and-Culture" class="nav-has-children" target="">Arts and Culture</a><button aria-label="Expand Arts and Culture" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-2" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-2" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Arts-and-Culture/Arts-Culture-Grant" target="">Arts &amp; Culture Grant</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Arts-and-Culture/Public-Art" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Public Art</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Arts-and-Culture/Sidewalk-Poetry-Program" target="">Sidewalk Poetry Program</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Getting-Around" class="nav-has-children" target="">Getting Around</a><button aria-label="Expand Getting Around" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-3" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-3" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Getting-Around/Parking-and-Vehicle" target="">Parking and Vehicle</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Getting-Around/Shared-Scooters-and-Bikes" target="_self">Shared Scooters and Bikes</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Maps" class="opens-in-new-tab" target="_blank" aria-describedby="new-window-0">Maps</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Neighborhoods" class="nav-has-children" target="">Neighborhoods</a><button aria-label="Expand Neighborhoods" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-5" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-5" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Neighborhoods/Block-PartyStreet-Closure" target="">Block Party/Street Closure</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Neighborhoods/Neighborhood-Revitalization-Program" target="">Neighborhood Revitalization Program</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility" class="nav-has-children" target="">Rent a Facility</a><button aria-label="Expand Rent a Facility" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-6" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-6" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Aquatic-Park" target="_self">Aquatic Park</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/City-Hall" target="">City Hall</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Court-Rentals" target="">Court Rentals</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Park-Buildings-Shelters-and-Amphitheater" target="">Park Buildings, Shelters and Amphitheater</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/ROC" target="_self">ROC (Recreation Outdoor Center)</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Splash-Pad" target="_self">Splash Pad</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/The-Rec-Center" target="_self">The Rec Center</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Warming-Houses-and-Outdoor-Hockey-Rinks" target="_self">Warming Houses and Outdoor Hockey Rinks</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Rent-a-Facility/Westwood-Hills-Nature-Center" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Westwood Hills Nature Center</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Resident-and-Community-Resources" class="" target="">Resident and Community Resources</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed" class="nav-has-children" target="">Stay Informed</a><button aria-label="Expand Stay Informed" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-8" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-8" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Community-Notifications-–-ParkAlert" target="">Community Notifications – ParkAlert</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Email-and-Text-Notifications" target="">Email and Text Notifications</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Federal-Action-Updates" target="">Federal Action Updates</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Helix-Apartment-Fire" target="">Helix Apartment Fire</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/News" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">News</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/ParkTV" target="">ParkTV</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Publications" target="">Publications</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do" class="nav-has-children" target="">Things to Do</a><button aria-label="Expand Things to Do" aria-controls="sc-menu-third-level-nav-item-seq-2-nav-item-seq-9" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-2-nav-item-seq-9" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Aquatic-Park" target="_self">Aquatic Park</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Dog-Parks" target="">Dog Parks</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Events" target="">Events</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Outdoor-Skate-Park" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Outdoor Skate Park</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Outdoor-Skating-and-Sledding" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Outdoor Skating and Sledding</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Parks" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Parks</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Public-Ice-Skating-and-Hockey" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Public Ice Skating and Hockey</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Recreational-Programs" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Recreational Programs</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Splash-Pad" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Splash Pad</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Summer-Concerts" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Summer Concerts</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Westwood-Hills-Nature-Center" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Westwood Hills Nature Center</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Our-City/Volunteer-Opportunities" class="" target="">Volunteer Opportunities</a></li></ul></li>
+          
+            <li class="nav-section-quarters-3 nav-item-seq-3">
+<a href="https://www.stlouisparkmn.gov/Business" class="nav-level-1 nav-has-children sf-with-ul" target="">Business</a>
+<button aria-label="Expand Business" aria-controls="sc-menu-second-level-nav-item-seq-3" aria-haspopup="true" class="mobnav-subarrow" aria-expanded="false"><i aria-hidden="true"></i></button>
+<ul id="sc-menu-second-level-nav-item-seq-3" class="second-level-container ch-8" style="display: none;">
+
+          
+            <li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Doing-Business" class="" target="">Doing Business</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Business-Support" class="" target="">Business Support</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Commercial-Property" class="nav-has-children" target="">Commercial Property</a><button aria-label="Expand Commercial Property" aria-controls="sc-menu-third-level-nav-item-seq-3-nav-item-seq-3" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-3-nav-item-seq-3" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Commercial-Property/Business-Recycling" target="_self">Business Recycling</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Commercial-Property/Commercial-Property-Listing-Mapping-Tool" target="">Commercial Property Listing Mapping Tool</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Commercial-Property/Selling-a-Commercial-Property" target="">Selling a Commercial Property</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Commercial-Property/Tenant-or-Land-Use-Change" target="">Tenant or Land Use Change</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Financing-Resources" class="" target="">Financing Resources</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Home-Businesses" class="" target="">Home Businesses</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Licenses" class="" target="_self">Licenses</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Permits" class="" target="_self">Permits</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Business/Zero-Waste-Packaging-Ordinance" class="" target="">Zero Waste Packaging Ordinance</a></li></ul></li>
+          
+            <li class="nav-section-quarters-4 nav-active-path nav-item-seq-4">
+<a href="https://www.stlouisparkmn.gov/Government" class="nav-level-1 nav-has-children sf-with-ul" target="">Government</a>
+<button aria-label="Expand Government" aria-controls="sc-menu-second-level-nav-item-seq-4" aria-haspopup="true" class="mobnav-subarrow" aria-expanded="false"><i aria-hidden="true"></i></button>
+<ul id="sc-menu-second-level-nav-item-seq-4" class="second-level-container ch-8" style="display: none;">
+
+          
+            <li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions" class="nav-has-children" target="">Boards and Commissions</a><button aria-label="Expand Boards and Commissions" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-1" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-1" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Board-of-Zoning-Appeals" target="">Board of Zoning Appeals</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Charter-Commission" target="">Charter Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Community-Technology-Advisory-Commission" target="">Community Technology Advisory Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Economic-Development-Authority" target="">Economic Development Authority</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Environment-and-Sustainability-Commission" target="">Environment and Sustainability Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Fire-Civil-Service-Commission" target="">Fire Civil Service Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Housing-Authority-Board" target="">Housing Authority Board</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Human-Rights-Commission" target="">Human Rights Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Parks-and-Recreation-Advisory-Commission" target="">Parks and Recreation Advisory Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Planning-Commission" target="">Planning Commission</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions/Police-Advisory-Commission" target="">Police Advisory Commission</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Code" class="nav-has-children" target="">City Code</a><button aria-label="Expand City Code" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-2" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-2" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Code/Proposed-Ordinances" target="">Proposed Ordinances</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Council" class="nav-has-children" target="">City Council</a><button aria-label="Expand City Council" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-3" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-3" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Council/Agendas-and-Minutes" target="">Agendas and Minutes</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Council/City-Council-Meetings" target="">City Council Meetings</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/City-Council/MayorCouncil-Members" target="">Mayor/Council Members</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Data-Requests" class="opens-in-new-tab" target="_blank" aria-describedby="new-window-0">Data Requests</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions" class="nav-has-children" target="">Departments / Divisions</a><button aria-label="Expand Departments / Divisions" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-5" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-5" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Assessing" target="">Assessing</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/City-Clerk" target="">City Clerk</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/City-Management" target="">City Management</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Communications-and-Technology" target="">Communications and Technology</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Community-Development" target="">Community Development</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Economic-Development" target="">Economic Development</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Engineering" target="">Engineering</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Finance" target="">Finance</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Fire-Department" target="">Fire Department</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Housing" target="">Housing</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Human-Resources" target="">Human Resources</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Natural-Resources" target="">Natural Resources</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Parks-Recreation" target="">Parks and Recreation</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Planning-and-Zoning" target="">Planning and Zoning</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Police-Department" target="">Police Department</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Public-Works" target="">Public Works</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Racial-Equity-and-Inclusion" target="">Racial Equity and Inclusion</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Sustainability" target="">Sustainability</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Water-and-Sewer" target="">Water and Sewer</a></li></ul></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections" class="nav-has-children" target="">Elections</a><button aria-label="Expand Elections" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-6" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-6" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Campaign-Finance-Reports" target="">Campaign Finance Reports</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Election-Workers" target="">Election Workers</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Ranked-Choice-Voting" target="">Ranked-Choice Voting</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Register-to-Vote" target="">Register to Vote</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Voting-Before-Election-Day" target="">Voting Before Election Day</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Voting-on-Election-Day" target="">Voting on Election Day</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Voting-Under-Special-Circumstances" target="">Voting Under Special Circumstances</a></li><li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Elections/Where-to-Vote" target="">Where to Vote</a></li></ul></li><li class="second-level-item nav-active-path nav-active-page"><a href="https://www.stlouisparkmn.gov/Government/Legal-Notices" class="" target="" aria-current="page">Legal Notices</a></li><li class="second-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Policies" class="nav-has-children" target="">Policies</a><button aria-label="Expand Policies" aria-controls="sc-menu-third-level-nav-item-seq-4-nav-item-seq-8" class="mobnav-subarrow-child" aria-expanded="false"><i aria-hidden="true"></i>
+              </button>
+<ul id="sc-menu-third-level-nav-item-seq-4-nav-item-seq-8" class="third-level-container">
+          
+            <li class="third-level-item  "><a href="https://www.stlouisparkmn.gov/Government/Policies/Privacy-Policy" target="">Privacy Policy</a></li></ul></li></ul></li>
+          
+            </ul><div class="visuallyhidden list_help" id="horizontal-menu-description"><p>Select the Escape key to close the menu. Focus will then be set to the first menu item.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+            </header>
+            <div class="content-outer-container">
+                <div id="main" role="main" class="main-outer-container clearfix">
+                        
+                        <div class="content-main-container">
+                            <div class="grid">
+					            <div class="col-xs-12">
+						            <nav id="breadcrumbs-container" aria-label="You Are Here :">
+							            <span role="list">
+<span role="listitem">
+	<a href="https://www.stlouisparkmn.gov/Home" lang="en-US">Home</a>
+	<span class="nav-separator" aria-hidden="true" role="presentation">/</span>
+</span>
+          <span role="listitem"><a href="https://www.stlouisparkmn.gov/Government">Government</a><span class="nav-separator" aria-hidden="true" role="presentation">/</span></span><span class="current-page" role="listitem" aria-current="page">Legal Notices</span></span>
+						            </nav>
+					            </div>
+                      
+					            <div class="col-xs-12">
+						            <div class="main-inner-container">
+                                        <div class="grid">							
+								            <div class="col-lg-4">								
+									            <div id="sub-navigation-outter-container" role="navigation" aria-label="Section Navigation">
+									            &nbsp;
+									            <div id="sub-navigation-container">
+                                <p class="sub-nav-header" role="heading" aria-level="2" id="in-this-section">
+	In This Section
+</p>
+<ul><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/Boards-and-Commissions" target="">Boards and Commissions</a>
+	
+</li><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/City-Code" target="">City Code</a>
+	
+</li><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/City-Council" target="">City Council</a>
+	
+</li><li class="nav-level-1   ">
+	<a href="https://www.stlouisparkmn.gov/Government/Data-Requests" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Data Requests</a>
+	
+</li><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions" target="">Departments / Divisions</a>
+	
+</li><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/Elections" target="">Elections</a>
+	
+</li><li class="nav-level-1 nav-active-path nav-active-page ">
+	<a href="https://www.stlouisparkmn.gov/Government/Legal-Notices" target="">Legal Notices</a>
+	
+</li><li class="nav-level-1   nav-has-children">
+	<a href="https://www.stlouisparkmn.gov/Government/Policies" target="">Policies</a>
+	
+</li></ul>
+									            </div>
+									            </div>
+								            </div>
+								            <div class="col-xs-12 col-lg-8">
+							                <div id="main-content" class="main-container clearfix">
+							                  
+                                <!-- OC Layout Element Conent Template -->
+							                  <!--normalTemplateStart--><h1 class="oc-page-title ">Legal Notices</h1>
+
+<p>All legal notices, including requests for proposal, public hearing notices and notices related to city ordinances, are posted to this page. If you have any questions, contact the person listed on the notice.</p>
+<!--PAGEWATCH-->
+<div class="tablesaw-bar tablesaw-mode-swipe tablesaw-all-cols-visible"><div class="tablesaw-advance"><a href="#" class="btn tablesaw-nav-btn tablesaw-btn btn-micro left disabled">Previous column</a><a href="#" class="btn tablesaw-nav-btn tablesaw-btn btn-micro right disabled">Next column</a></div><div class="tablesaw-advance minimap" style="display: block;"><ul class="tablesaw-advance-dots"><li><i></i></li><li><i></i></li><li><i></i></li></ul></div></div><table class="sc-responsive-table tablesaw-swipe tablesaw" style="" data-tablesaw-mode="swipe" data-tablesaw-minimap="" id="tablesaw-8824">
+<thead>
+<tr>
+<th style="" data-tablesaw-sortable-col="" scope="col" data-tablesaw-priority="persist" class="tablesaw-swipe-cellpersist">Date</th>
+<th style="" data-tablesaw-sortable-col="" scope="col">Legal notice</th>
+<th style="" data-tablesaw-sortable-col="" scope="col">Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Dec. 3, 2026&nbsp;</td>
+<td><a title="Public Hearing for Beltline zoning amendment.pdf" href="/files/assets/main/v/1/administration/documents/legal-notices/261123_public_hearing-beltline-zoning-amendment-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;91KB)</span></a></td>
+<td>Beltline Mixed Use LLC application for amendment to the zoning ordinance to expand the non-residential uses that are permitted with standards within PUD 22.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Nov. 26, 2026&nbsp;</td>
+<td><a title="Advertisement for bids for City Hall Window Replacement and Electrical Upgrade project." href="/files/assets/main/v/2/administration/documents/legal-notices/0010001-advertisement-for-bids_jason-eisold.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Advertisement for bids<span class="file-info">(PDF,&nbsp;155KB)</span></a> &nbsp;</td>
+<td>2027 City Hall Window Replacement and Electrical Upgrade</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Nov. 26, 2026</td>
+<td><a title="Notice of public hearing to consider an alleged violation of state law and city ordinance regulating liquor establishments by Yayin Gadol LLC dba Top Ten Liquors." href="/files/assets/main/v/1/administration/documents/legal-notices/261118-notice-of-public-hearing-yayin-gadol-llc-top-ten-liquors-liquor-violation.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;80KB)</span></a> &nbsp;</td>
+<td>Alleged intoxicating liquor license violation&nbsp;Yayin Gadol LLC dba Top Ten Liquors for the premises located at 5111 Excelsior Boulevard in St. Louis Park</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Nov. 26, 2026</td>
+<td><a title="Notice of public hearing to review the proposed 2027 budget and tax levies, commonly called the Truth in Taxation hearing." href="/files/assets/main/v/1/administration/documents/legal-notices/102926_notice-of-public-hearing-truth-in-taxation.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;67KB)</span></a></td>
+<td>Truth in Taxation hearing for the proposed 2027 budget and tax levies</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Nov. 26, 2026&nbsp;</td>
+<td><a title="Summary ordinance 2708-26 vacating easement 3130 Monterey Ave S" href="/files/assets/main/v/1/administration/documents/legal-notices/261117_summary-ordinance-2708-26-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Ordinance summary<span class="file-info">(PDF,&nbsp;74KB)</span></a> &nbsp;</td>
+<td>Ordinance 2708-26 vacating drainage and utility easement, 3130 Monterey Ave S.</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Nov. 12, 2026&nbsp;</td>
+<td><a title="Declaration of public nuisiance 2604 Hampshire Ave S" href="/files/assets/main/v/1/administration/documents/legal-notices/261112_declaration-of-public-nuisiance-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Declaration of public nuisance<span class="file-info">(PDF,&nbsp;58KB)</span></a> &nbsp;</td>
+<td>2604 Hampshire Ave S. - declared a public nuisance&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 22, 2026&nbsp;</td>
+<td><a title="2027 Social Services RFP and sample contract" href="/files/assets/main/v/1/administration/documents/legal-notices/2027-social-services-rfp-and-sample.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Request for proposals<span class="file-info">(PDF,&nbsp;356KB)</span></a> &nbsp;</td>
+<td>2027 Social services request for proposal; full details and sample contract&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 22, 2026&nbsp;</td>
+<td><a title="Request for proposals for 2027 social services.pdf" href="/files/assets/main/v/1/administration/documents/legal-notices/261022_rfp-social-services-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Request for proposals<span class="file-info">(PDF,&nbsp;112KB)</span></a> &nbsp;</td>
+<td>Request for proposals for 2027 Social Services &nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 15 and 22, 2026&nbsp;</td>
+<td><a title="Notice of State General Election" href="/files/assets/main/v/1/administration/documents/legal-notices/261015-22_notice-of-state-general-election-mk.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;169KB)</span></a> &nbsp;</td>
+<td>Notice of State General Election&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 15, 2026</td>
+<td><a title="Notice of Public Accuracy Test" href="/files/assets/main/v/1/administration/documents/legal-notices/261015_-notice-of-public-accuracy-test-state-general-election-mk.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;153KB)</span></a> &nbsp;</td>
+<td>Notice of Public Test of Voting Equipment&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 15, 2026&nbsp;</td>
+<td><a title="Public hearing notice - Creekline Flats TIF" href="/files/assets/main/v/1/administration/documents/legal-notices/261015_phn-creekline-tif.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;3MB)</span></a></td>
+<td>Proposed establishment of Creekline Flats tax increment financing district&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 15, 2026&nbsp;</td>
+<td><a title="Public hearing for issuance of bonds" href="/files/assets/main/v/1/administration/documents/legal-notices/261015-bonds-creekline-flats-legal-notice.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;102KB)</span></a> &nbsp;</td>
+<td>Issuance of conduit revenue bonds for housing project at Boone Ave S. and W 36th Street.&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 15, 2026&nbsp;</td>
+<td><a title="Notice of Public Hearing - 3130 Monterey Ave S" href="/files/assets/main/v/1/administration/documents/legal-notices/261005_notice-of-public-hearing-3130-monterey-ave-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;117KB)</span></a> &nbsp;</td>
+<td>
+<p>Application for drainage and utility easement vacation - 3130 Monterey Ave. S.&nbsp;&nbsp;</p>
+</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 8, 2026</td>
+<td><a title="2707-26-summary-ordinance.pdf" href="/files/assets/main/v/1/administration/documents/legal-notices/2707-26-summary-ordinance.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance summary<span class="file-info">(PDF,&nbsp;73KB)</span></a></td>
+<td>Ordinance No. 2707-26 adopting fees for calendar year 2027&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 8, 2026</td>
+<td><a title="261008-15_aeration-system.pdf" href="/files/assets/main/v/1/administration/documents/legal-notices/261008-15_aeration-system.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;83KB)</span></a></td>
+<td>Commencement of aeration system in Wolfe Lake</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 8, 2026 and Oct. 15, 2026</td>
+<td><a title="Advertisement for bids Hamilton House fire doors and electrical replacement project" href="/files/assets/main/v/1/administration/documents/legal-notices/260930-ad-for-bid-fire-doors-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Advertisement for bids<span class="file-info">(PDF,&nbsp;87KB)</span></a></td>
+<td>Hamilton House apartments fire doors and electrical replacement project&nbsp;</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Oct. 1, 2026&nbsp;</td>
+<td><a title="Ordinance summary 2706-26 amending zoning ordinance" href="/files/assets/main/v/1/administration/documents/legal-notices/261001_-summary-for-publication-zoning-ordinance-medical-office-an.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Ordinance Summary<span class="file-info">(PDF,&nbsp;76KB)</span></a> &nbsp;</td>
+<td>Ordinance No. 2706-26 amending the St. Louis Park zoning ordinance</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Sept. 3, 2026</td>
+<td><a title="Notice of public hearing to consider, and possibly adopt, the collection of delinquent charges by certification of unpaid utility bills and unpaid special charge invoices" href="/files/assets/main/v/2/administration/documents/legal-notices/090326_2026-cert-public-hearing-notice-for-sun-sailo_kaitlyn-finkel.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;81KB)</span></a> &nbsp;</td>
+<td>Assessment of delinquent charges</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Sept. 3, 2026</td>
+<td><a title="Climate Action Plan update RFP" href="/files/assets/main/v/1/administration/documents/legal-notices/260903_climate-action-plan-update-rfp.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Request for proposal<span class="file-info">(PDF,&nbsp;316KB)</span></a></td>
+<td>2027 Climate Action Plan update RFP (invitation only)</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 27, 2026</td>
+<td><a title="Notice of public hearing - Housing Authority 2027 annual plan" href="/files/assets/main/v/1/administration/documents/legal-notices/260818_notice-of-public-hearing-housing-authority-annual-plan-an.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;77KB)</span></a></td>
+<td>Notice of public - Housing Authority 2027 annual plan</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 20, 2026</td>
+<td><a title="Notice of public hearing - 5430 Minnetonka Blvd." href="/files/assets/main/v/1/administration/documents/legal-notices/260810_notice-of-public-hearing-5430-minnetonka-blvd-an.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;87KB)</span></a></td>
+<td>Notice of public hearing - 5430 Minnetonka Blvd. variance for second-set-back for story porches</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 20, 2026</td>
+<td><a title="Notice of public hearing - 8800 Highway 7" href="/files/assets/main/v/1/administration/documents/legal-notices/260810_notice-of-public-hearing-8800-highway-7-an.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;88KB)</span></a></td>
+<td>Notice of public hearing - 8800 Hwy 7 - redevelopment for 208-unit apartment building</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 13, 2026</td>
+<td><a title="Ordinance summary zoning map amendment" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_ordinance-summary-zoning-map-amendement.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Ordinance summary<span class="file-info">(PDF,&nbsp;190KB)</span></a></td>
+<td>Ordinance No. 2705-26 amending the St. Louis Park zoning map</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 13, 2026</td>
+<td><a title="Ordinance summary zoning ordinance amendment" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_ordinance-summary-zoning-ordinance-amendement.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Ordinance summary<span class="file-info">(PDF,&nbsp;83KB)</span></a></td>
+<td>Ordinance No. 2704-26 amending the St. Louis Park zoning ordinance</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 6, 2026</td>
+<td><a title="RFP HSA account administration" href="/files/assets/main/v/1/administration/documents/legal-notices/260806_rfp-hsa-account-administration.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Request for proposals<span class="file-info">(PDF,&nbsp;81KB)</span></a></td>
+<td>HSA Account Administration</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 6, 2026</td>
+<td><a title="2027 non-utility fees" href="/files/assets/main/v/1/administration/documents/legal-notices/260806_2027-nonutility-city-fees.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;75KB)</span></a></td>
+<td>2027 city fees</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 6, 2026</td>
+<td><a title="Notice of public hearing 4000 Cedarwood Road variance" href="/files/assets/main/v/1/administration/documents/legal-notices/260806_notice-of-public-hearing-4000-cedarwood-road-variance.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;90KB)</span></a></td>
+<td>Application to consider Cedarwood Road as the front yard (instead of France Avenue) for 4000 Cedarwood Road</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">Aug. 6, 2026</td>
+<td><a title="Notice of public hearing amendment to zoning ordinance for medical office" href="/files/assets/main/v/1/administration/documents/legal-notices/260806_notice-of-public-hearing-amendment-to-zoning-ordinance-medical-office.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;91KB)</span></a></td>
+<td>Application to allow medical office as a permitted with standards use in the Neighborhood-2 zoning district</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 6" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-6.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;100KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 6</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 5" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-5.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;100KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 5</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 4" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-4.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;100KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 4</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 3" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-3.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;104KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 3</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 2" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-2.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;100KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 2</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 30 and Aug. 13, 2026</td>
+<td><a title="Notice of public hearing annual service charge for special service district 1" href="/files/assets/main/v/1/administration/documents/legal-notices/260813_notice-of-public-hearing-annual-service-charge-special-service-district-1.pdf" target="_blank" class="document ext-pdf opens-in-new-tab" aria-describedby="new-window-0"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;81KB)</span></a></td>
+<td>2027 annual service charge proposed for Special Service District No. 1</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 23 and 30, 2026</td>
+<td><a title="Westwood Hills Nature Center Ad for bid for habitat restoration, July 2026" href="/files/assets/main/v/2/administration/documents/legal-notices/260723-and-260730_advertisement-for-bid_westwood-hills-nature-center-habitat-restoration.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Advertisement for bids<span class="file-info">(PDF,&nbsp;129KB)</span></a></td>
+<td>Westwood Hills Nature Center habitat restoration</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 23 and 30, 2026</td>
+<td><a title="Public notice of the State Primary Election" href="/files/assets/main/v/3/administration/documents/legal-notices/260723-and-260730_public-notice_state-primary-election.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;173KB)</span></a></td>
+<td>Notice of State Primary Election</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 23, 2026</td>
+<td><a title="Public notice of the public accuracy test for the state primary election" href="/files/assets/main/v/2/administration/documents/legal-notices/260723_public-notice_public-accuracy-test-state-primary-election.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;158KB)</span></a></td>
+<td>Notice of Public Test of Voting Equipment</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">July 16, 2026</td>
+<td><a title="Ordinance Summary 2703-26" href="/files/assets/main/v/3/administration/documents/legal-notices/260716_ordinance-amending-city-code-related-to-temporary-liquor-license.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Ordinance summary<span class="file-info">(PDF,&nbsp;85KB)</span></a></td>
+<td>Ordinance 2703-26 amending St. Louis Park City Code chapter 3, section 57(h) related to temporary on-sale intoxicating liquor licenses</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">June 25, 2026</td>
+<td><a title="Notice of public hearing Best of India Inc liquor license" href="/files/assets/main/v/2/administration/documents/legal-notices/260625_notice-of-public-hearing_best-of-india-liquor-license.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;80KB)</span></a></td>
+<td>Application for on-sale intoxicating liquor license for Best of India Inc dba Best of India</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">June 4, 2026</td>
+<td><a title="Notice of public hearing Create Restaurants LLC Hazelwood Food and Drink liquor license" href="/files/assets/main/v/2/administration/documents/legal-notices/260604_notice-of-public-hearing_hazelwood-food-and-drink-liquor-license.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;80KB)</span></a></td>
+<td>Application for on-sale intoxicating liquor license for Create Restaurants MN LLC dba Hazelwood Food and Drink</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">June 4, 2026</td>
+<td><a title="Notice of public hearing comprehensive plan and zoning amendment" href="/files/assets/main/v/2/administration/documents/legal-notices/260604_notice-of-public-hearing_comprehensive-plan-and-zoning-amendment.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Notice of public hearing<span class="file-info">(PDF,&nbsp;67KB)</span></a></td>
+<td>Proposed comprehensive plan amendment and zoning amendment</td>
+</tr>
+<tr>
+<td class="tablesaw-swipe-cellpersist">May 28 and June 11, 2026</td>
+<td><a title="Public notice Housing Authority 1-and 2-bed waiting lists" href="/files/assets/main/v/3/administration/documents/legal-notices/260528-and-260611_public-notice_housing-authority-1-and-2-bed-waiting-lists.pdf" target="_self" class="document ext-pdf"><i aria-hidden="true"></i>Public notice<span class="file-info">(PDF,&nbsp;221KB)</span></a></td>
+<td>One- and two-bedroom public housing waiting lists</td>
+</tr>
+</tbody>
+</table>
+<!--/PAGEWATCH-->
+
+      
+
+
+<!--normalTemplateEnd-->
+                                
+                                
+                                
+							                </div>
+							                </div>
+							             </div>
+						            </div>
+						            </div>
+                        
+					                  </div>
+                        </div>
+                        <div class="back-to-top-container text-center">
+                            <a href="#body-top" id="back-to-top" style="right: -50px;"><i aria-hidden="true"></i><span class="js-visuallyhidden">Back to top</span></a>
+                        </div>
+                </div>
+            </div><!--groupTemplateEnd-->
+            <footer>
+                
+                    <div class="footer-outer-container footer-first-row">
+                        <div class="footer-container clearfix">
+                            <div class="grid grid-pad">
+                                <div class="col-xs-12 col-s-12 col-m-12 col-lg-12 visuallyhidden" style="min-height: 237px;">
+	
+	<h2>Footer Title</h2>
+
+
+	
+	
+</div><div class="col-xs-12 col-s-6 col-m-6 col-lg-3 contact-us-widget" style="min-height: 237px;">
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Contact Us</h3>
+			
+	<p>5005 Minnetonka Blvd.</p>
+<p>St. Louis Park, MN 55416</p>
+<p><a href="https://maps.app.goo.gl/kcEh6r6RvmTkU1kW9">View on Map</a></p>
+<p><a href="tel:9529242500">952.924.2500</a></p>
+<p><a href="mailto:info@stlouisparkmn.gov">info@stlouisparkmn.gov</a></p>
+
+
+	
+	
+</div><div class="col-xs-12 col-s-6 col-m-6 col-lg-3 get-involved-widget" style="min-height: 237px;">
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Get Involved</h3>
+			
+	
+	<ul class="footer-links without-icons ">  <li>
+<a href="https://www.stlouisparkmn.gov/Our-City/Stay-Informed/Publications" target="_self">City Publications</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Our-City/Things-to-Do/Events" target="_self">Events</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Government/Departments-Divisions/Human-Resources/Jobs" target="_self">Jobs</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Our-City/Volunteer-Opportunities" target="_self">Volunteer</a>
+</li>
+           </ul>
+	
+</div><div class="col-xs-12 col-s-6 col-m-6 col-lg-3 quick-links-widget" style="min-height: 237px;">
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Quick Links</h3>
+			
+	
+	<ul class="footer-links without-icons ">  <li>
+<a href="https://www.stlouisparkmn.gov/Business" target="_self">Businesses</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Government/City-Council" target="_self">City Council</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Government/Elections" target="_self">Elections</a>
+</li>
+          <li>
+<a href="https://www.stlouisparkmn.gov/Services/Make-a-Payment" target="_self">Make a Payment</a>
+</li>
+           </ul>
+	
+</div><div class="col-xs-12 col-s-6 col-m-6 col-lg-3 follow-us-widget" style="min-height: 237px;">
+	
+			<h2 class="visuallyhidden">Site Footer</h2>
+			<h3 class="footer-title">Follow Us</h3>
+			
+	
+	<ul class="footer-links with-icons social-media-links">  <li class="footer-link-facebook">
+	<a href="https://www.facebook.com/stlouispark" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>Facebook
+</a>
+</li>
+          <li class="footer-link-instagram">
+	<a href="https://www.instagram.com/stlouispark/" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>Instagram
+</a>
+</li>
+          <li class="footer-link-linkedin">
+	<a href="https://www.linkedin.com/company/city-of-st.-louis-park" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>LinkedIn
+</a>
+</li>
+          <li class="footer-link-nextdoor">
+	<a href="https://nextdoor.com/agency-detail/mn/st-louis-park/city-of-st-louis-park/" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>Nextdoor
+</a>
+</li>
+          <li class="footer-link-tiktok">
+	<a href="https://www.tiktok.com/@stlouisparkmn" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>TikTok
+</a>
+</li>
+          <li class="footer-link-youtube">
+	<a href="https://www.youtube.com/user/slpcable" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">
+<i aria-hidden="true"></i>YouTube
+</a>
+</li>
+           </ul>
+	
+</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                <div class="footer-outer-container footer-second-row">
+                    <div class="footer-container clearfix">
+                        <div class="grid grid-pad footer-secondary-links">
+                            <div class="col-xs-12 col-m-7">
+                                
+                                    <div><a href="https://www.stlouisparkmn.gov/Government/Policies" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Policies</a>&nbsp;| <a href="https://www.stlouisparkmn.gov/Sitemap" target="_self">Sitemap</a>&nbsp;| <a href="https://www.stlouisparkmn.gov/Government/Policies/Privacy-Policy" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Privacy Policy</a></div>
+                                
+                            </div>
+                            <div class="col-xs-12 col-m-5 powered-by">
+                                <div class="right">
+                                    © 2026 City of St. Louis Park, MN&nbsp;|&nbsp;<span class="powered-by">Powered by <a href="https://granicus.com/solution/govaccess/opencities/" target="_blank" aria-describedby="new-window-0" class="opens-in-new-tab">Granicus</a></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <div id="oc-aria-status" role="status" class="visuallyhidden"></div></footer>
+        </div>
+    </div>
+
+    <script src="/files/oc-resources/7799e3d1-63f0-403c-b7e2-adbea4005d3e/JsTextSnippets.js?ocsvclang=en-US" type="text/javascript"></script><script></script>
+    
+    
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9W2W1VNYP0"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-9W2W1VNYP0');
+</script>
+    
+    
+
+<script type="text/javascript">
+//<![CDATA[
+window.__TsmHiddenField = $get('ctl04_seamless_script_manager_TSM');//]]>
+</script>
+</form>
+
+</body></html>

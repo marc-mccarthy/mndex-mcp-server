@@ -565,3 +565,16 @@ Document Center PDFs found by web search.
 Akamai returns 403 to plain HTTP; the page was read in a Playwright browser. The capture's rows are a Granicus
 font-size cookie call and an Akamai mPulse beacon. Open bids render server-side as accordion items. The Wayback
 Machine row is how the item shape was seen while the live list was empty.
+
+### st-louis-park-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.stlouisparkmn.gov/Government/Legal-Notices` | `unclear` | sample, capture | not built |
+| GET    | `https://www.stlouisparkmn.gov/files/assets/main/v/<n>/administration/documents/legal-notices/<file>.pdf` | `unclear` | docs | not built |
+| GET    | `https://www.stlouisparkmn.gov/Government/Departments-Divisions/Engineering/Bid-Notices` | `unclear` | docs | not built |
+| GET    | `https://www.stlouisparkmn.gov/Government/Policies` | `unclear` | sample | not built |
+
+Akamai returns 403 to plain HTTP for the page and the PDFs; both load in a Playwright browser. The capture's rows
+are Google Analytics beacons. Specifications and bid tabulations are in the city's OneOffice/BidVAULT plan room
+(`https://mn-ci-st-louis-park.app.rtvision.com/`), not evaluated and never fetched.

@@ -1,0 +1,87 @@
+{
+  "source": "st-louis-park-bids",
+  "updatedAt": "2026-12-06T17:36:53.986Z",
+  "endpoints": [
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_p",
+        "_s",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "ecid",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.stlouisparkmn.gov/Government/Legal-Notices"
+      ],
+      "status": 204,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_p",
+        "_s",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.stlouisparkmn.gov/Government/Legal-Notices"
+      ],
+      "status": 204,
+      "count": 2
+    }
+  ]
+}

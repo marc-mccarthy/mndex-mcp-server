@@ -939,3 +939,29 @@
   status: verified
   priority: 2
   notes: Granicus accordion items, each a full Advertisement for Bids with deadline, location and a quantities table. No posted date, awardees or results. The item shape comes from a Wayback Machine copy, as the live page was empty. Ingest needs a browser-grade fetch or the owner's OK; a Worker fetch may get Akamai's 403 (not tested from Workers).
+- id: st-louis-park-bids
+  name: City of St. Louis Park Legal Notices (bids and RFPs, Granicus OpenCities website)
+  agency: City of St. Louis Park
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.stlouisparkmn.gov/Government/Legal-Notices
+  auth: none, but Akamai returns 403 to plain HTTP for the page and its PDFs; a Playwright browser reads both
+  terms_summary: 'footer "© 2026 City of St. Louis Park, MN"; no terms of use or reuse clause; the website security policy covers only attempts "to upload or change information or otherwise cause damage"; robots.txt allows the page and /files/'
+  terms_url: https://www.stlouisparkmn.gov/Government/Policies
+  automation_allowed: unclear
+  better_route: written OK or a notice feed from the City of St. Louis Park (Akamai blocks non-browser clients); specifications and bid tabulations are in its OneOffice/BidVAULT plan room (https://mn-ci-st-louis-park.app.rtvision.com/, not evaluated)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: fetch the one page daily; key by PDF path; keep bid and RFP rows; rows age off after about six months, so mark them removed as expired
+  est_records: 42 legal notices on 2026-12-06 (May 28 to Dec. 3, 2026), 7 of them bids or RFPs; about 15 bids and RFPs a year
+  join_keys: project title, agency (City of St. Louis Park)
+  sample_path: samples/st-louis-park-bids/
+  fixture_path: fixtures/st-louis-park-bids.json
+  status: verified
+  priority: 2
+  notes: One server-rendered table of all legal notices (date, notice type with PDF link, description). Deadlines and scope are only in the PDFs, which load in a browser but were not saved (decoding a binary from the browser session needs a step this unattended run cannot use). No awardees. The old /business/bid-notices URL is gone. Ingest needs a browser-grade fetch or the owner's OK; a Worker fetch may get Akamai's 403 (not tested from Workers).

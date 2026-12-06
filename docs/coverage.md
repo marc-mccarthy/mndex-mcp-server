@@ -53,6 +53,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Coon Rapids | `coon-rapids-bids` (occasional RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) |         |             |
 | Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room |         |             |
 | Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) |         |             |
+| St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) |         |             |
 | Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 

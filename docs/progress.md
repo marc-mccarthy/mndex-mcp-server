@@ -224,3 +224,11 @@ PART 0 COMPLETE
   number. Empty on 2026-12-06; the item shape comes from the 2026-03-14 Wayback Machine copy (2 bids). No terms
   of use or copyright notice, robots.txt allows the page, so automation_allowed unclear; cost_model free;
   access-options row added. Next: St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `st-louis-park-bids` verified, priority 2. Granicus OpenCities Legal Notices page
+  behind Akamai (403 to plain HTTP for the page and PDFs; a Playwright browser reads both): one table of 42
+  notices from May 28 to Dec. 3, 2026, 7 of them bid ads or RFPs, each with date, title and a PDF. Specs and bid
+  tabulations are in the city's OneOffice/BidVAULT plan room (not evaluated). Copyright footer, no reuse terms,
+  robots.txt allows the page, so automation_allowed unclear; cost_model free; access-options row added.
+  BLOCKED: st-louis-park-bids PDF sample: the PDF loads in the browser (200, 158,285 bytes), but decoding it
+  out of the session needs `base64 -D`, which this run's permissions refuse ("requires approval"). Next:
+  Mankato; then building permits.
