@@ -1,0 +1,87 @@
+{
+  "objectIdFieldName": "OBJECTID",
+  "exceededTransferLimit": false,
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 1,
+        "ADDRESS": "100 EXAMPLE AVE",
+        "STATUS": "Active/Issued",
+        "ISSUEDATE": 1751320640000,
+        "EXPIRATIONDATE": 1766793600000,
+        "FINALDATE": null,
+        "FOLDER_TYPE": "Plumbing/Gasfitting/Inside Water Piping",
+        "SUB_TYPE": "Plumbing/Inside Water (All)",
+        "WORK_TYPE": "Residential Replace",
+        "FOLDERDESCRIPTION": "Install example basement bath ",
+        "PROPERTYRSN": 100001,
+        "PIN": "000000000001",
+        "PROPX": 565000.5,
+        "PROPY": 156000.25,
+        "LATITUE": "44.94",
+        "LONGITUTE": "-93.13",
+        "PERMITNUMBER": "25-000001",
+        "EST_VALUE_OF_WORK": 9000,
+        "STATE_VALUATION": null,
+        "WARD": "1",
+        "DISTRINCT": 8,
+        "CONTRACTORNAME": "JANE SAMPLE EXAMPLE PLBG",
+        "CONTRACTORADDRESS": "1 FAKE AVE S SAMPLETON MN 55100 0000"
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 2,
+        "ADDRESS": "200 FICTION ST",
+        "STATUS": "Closed",
+        "ISSUEDATE": 1600000000000,
+        "EXPIRATIONDATE": 1615000000000,
+        "FINALDATE": 1605000000000,
+        "FOLDER_TYPE": "Building Permit",
+        "SUB_TYPE": "Commercial",
+        "WORK_TYPE": "Repair",
+        "FOLDERDESCRIPTION": "Example roof and gutter repairs",
+        "PROPERTYRSN": 100002,
+        "PIN": "000000000002",
+        "PROPX": 574000.75,
+        "PROPY": 156300.5,
+        "LATITUE": "44.95",
+        "LONGITUTE": "-93.10",
+        "PERMITNUMBER": "20-000002",
+        "EST_VALUE_OF_WORK": 175000,
+        "STATE_VALUATION": 175000,
+        "WARD": "2",
+        "DISTRINCT": 17,
+        "CONTRACTORNAME": "JOHN EXAMPLE EXAMPLE ROOFING INC",
+        "CONTRACTORADDRESS": "2 SAMPLE RD FAKETOWN MN 55100"
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 3,
+        "ADDRESS": "300 PRETEND AVE",
+        "STATUS": "Active/Issued",
+        "ISSUEDATE": 1751306822000,
+        "EXPIRATIONDATE": 1766793600000,
+        "FINALDATE": null,
+        "FOLDER_TYPE": "Building Permit",
+        "SUB_TYPE": "Single Family Dwelling",
+        "WORK_TYPE": "Express Repair",
+        "FOLDERDESCRIPTION": "Rebuild example chimney",
+        "PROPERTYRSN": 100003,
+        "PIN": "000000000003",
+        "PROPX": 556000.4,
+        "PROPY": 169600.9,
+        "LATITUE": "44.98",
+        "LONGITUTE": "-93.16",
+        "PERMITNUMBER": "25-000003",
+        "EST_VALUE_OF_WORK": null,
+        "STATE_VALUATION": 3995,
+        "WARD": "4",
+        "DISTRINCT": 10,
+        "CONTRACTORNAME": "EXAMPLE MASONRY COMPANY",
+        "CONTRACTORADDRESS": "3 MOCK BLVD SAMPLETON MN 55100"
+      }
+    }
+  ]
+}

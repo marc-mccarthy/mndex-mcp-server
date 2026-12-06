@@ -606,3 +606,53 @@ scripts and OpenCities script finds (`/api/v1/myarea/search` and others), none a
 | GET       | `https://opendata.minneapolismn.gov/datasets/cityoflakes::ccs-permits/about` | `open` | capture | not built |
 
 Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, basemap styles and sprites.
+
+### saint-paul-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/permitdetail` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/inspections/search/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/permits/search/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search/summary` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/summary/search/remainingfeestotoal` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/events/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/holds//search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/itemreviews/search/items` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/customfields/data/` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/address/locationData` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/entityattachments/{caseId}/1/true` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/capFileTypes/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/conditions/isentityconditionsexist/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/activities/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/donut/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/actionPermission/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/{permitTypeId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/contact/{typeWorkclassId}/{workclassId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/project/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/setup` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/inspections/settings` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/common/setup/sort` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/criteria` | `unclear` | sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/GetTenants` | `unclear` | capture | not built |
+
+The search call was replayed and saved as a sample; the capture holds a permit detail page's calls (the
+earlier search page's calls were not kept). The capture's other rows are page setup, settings and analytics.
+Ingestion uses search, permitdetail and contacts.
+
+### saint-paul-permits-open-data
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0/query` | `open` | docs, sample | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0` | `open` | docs | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Building_Permits_/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Permit_Tppe_Demolition_Permit/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://information.stpaul.gov/api/search/v1/collections/dataset/items` | `open` | docs | not built |
+| GET    | `https://www.arcgis.com/sharing/rest/content/items/85d285812604427c9270ea44842081d0` | `open` | docs | not built |
+
+The three services are views of one layer, frozen at 2025-07-01.

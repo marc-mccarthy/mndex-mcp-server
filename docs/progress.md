@@ -247,3 +247,13 @@ PART 0 COMPLETE
   checked matched `metrogis-parcels` with the same address. OBJECTID is not stable, so key by permitNumber;
   incremental by date window plus active statuses, with a monthly full pass. automation_allowed yes; cost_model
   free. Next: St. Paul permits, then the other largest cities and the metro counties.
+- 2026-12-06, Part 1 discovery: `saint-paul-permits` verified, priority 1, and `saint-paul-permits-open-data`
+  verified, priority 2. The city's public-domain ArcGIS permit layer (317,968 permits with contractor names) stops
+  at 2025-06-30, when PAULIE (Tyler EnerGov Self Service) replaced AMANDA. PAULIE's public search is JSON over
+  POST with tenant headers and no login: 1,366,218 permits from 1999 to today, 100 per page, sortable by issue
+  date; permitdetail adds value and scope, contacts add applicant, contractor company and stated owner. Ramsey
+  PINs: 3 of 3 matched `metrogis-parcels`. PAULIE has no terms, so automation_allowed unclear; access-options row
+  added. DECISION: two entries, so the frozen layer loads ten years of contractor history in 160 requests and
+  PAULIE is read only from 2025-07 on. PAULIE also lists inspections, code cases and licenses: revisit for
+  inspections and Part 2. Next: Rochester, Duluth, Bloomington and the other largest cities' permits, then
+  the metro counties.

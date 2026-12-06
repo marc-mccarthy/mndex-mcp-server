@@ -1017,3 +1017,55 @@
   status: verified
   priority: 1
   notes: Building (Res, Commercial, Site, Wrecking), Plumbing and Mechanical permits with value, fees, scope, status, milestone, issue and completion dates. OBJECTID is not stable; key by permitNumber. Point geometry duplicated as Latitude and Longitude attributes, so fetch with returnGeometry=false.
+- id: saint-paul-permits
+  name: City of Saint Paul PAULIE Permits (Tyler EnerGov Self Service public search)
+  agency: City of Saint Paul, Department of Safety and Inspections and Public Works
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_json
+  url: https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search
+  auth: none (tenant headers tenantid 1, tenantname cityofstpaulmnprod)
+  terms_summary: no terms of use, reuse or bot clause on PAULIE or the city website (website policies cover privacy only); robots.txt 404
+  terms_url: https://www.stpaul.gov/website-policies
+  automation_allowed: unclear
+  better_route: a PAULIE permit export or open-data feed from the City of Saint Paul (it published one for AMANDA until 2025-06-30)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (permits listed the day they are issued)
+  incremental_strategy: daily search sorted by IssueDate descending down to the cursor (100 per page), then permitdetail and contacts per new permit (about 100 a day, 3 requests each); monthly pass sorted by FinalDate for status changes; skip issue dates after the fetch date; history before 2025-07 comes from saint-paul-permits-open-data
+  est_records: 1366218 in the search (1999 to today, migrated history included); about 100 new a day
+  join_keys: MainParcel = Ramsey PIN, state_pin '27123-' || MainParcel (3 of 3 checked matched metrogis-parcels); site address; contractor company (GlobalEntityName, free text, no license number) and GlobalEntityId; CaseNumber (migrated YY-NNNNNN numbers equal saint-paul-permits-open-data PERMITNUMBER)
+  sample_path: samples/saint-paul-permits/
+  fixture_path: fixtures/saint-paul-permits.json
+  status: verified
+  priority: 1
+  notes: PAULIE replaced the AMANDA system in mid-2025. Search rows lack value and contractor; detail adds value, scope and expiry, contacts add applicant, contractor and stated owner. The same search also covers inspections, code cases and licenses (not evaluated yet; candidates for inspections and Part 2 licenses). Search calls take about 8 seconds. Some migrated issue dates are impossible (year 5014, 2105). Do not store AssignedToEmail.
+- id: saint-paul-permits-open-data
+  name: City of Saint Paul Approved Building Permits (Open Information, ArcGIS FeatureServer, frozen)
+  agency: City of Saint Paul, Department of Safety and Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: api
+  url: https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0
+  auth: none
+  terms_summary: 'item license "Public Domain", provided "as is" with no warranty that the data are "error-free, complete, current, or accurate"; services1.arcgis.com has no robots.txt'
+  terms_url: https://information.stpaul.gov/datasets/85d285812604427c9270ea44842081d0_0/about
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: none since 2025-07-01 (frozen when PAULIE replaced AMANDA)
+  incremental_strategy: one full load (160 pages of 2000 by OBJECTID); check dataLastEditDate quarterly and reload only if it changes
+  est_records: 317968 (issued 2015-06-30 to 2025-06-30)
+  join_keys: PIN = Ramsey PIN, state_pin '27123-' || PIN; ADDRESS; PERMITNUMBER (YY-NNNNNN, same as migrated PAULIE CaseNumber); CONTRACTORNAME (person and company run together)
+  sample_path: samples/saint-paul-permits-open-data/
+  fixture_path: fixtures/saint-paul-permits-open-data.json
+  status: verified
+  priority: 2
+  notes: Building, electrical, mechanical, plumbing, warm air, fence, fire, elevator, sign, stucco, demolition and moving permits with contractor name and address, value and scope. Gives ten years of contractor history cheaply; PAULIE has the same permits but without the contractor unless each is fetched one by one. Field names are misspelled (LATITUE, LONGITUTE, DISTRINCT).
