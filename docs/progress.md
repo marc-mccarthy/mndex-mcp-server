@@ -588,3 +588,12 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: rejected a verifier finding that people_index rows lose `first_seen_at` when a parcel changes or
   returns: docs/schema/normalized.md (people_index) says "Rows are rewritten with their record", as
   src/ingest/dli-licenses.ts does.
+- 2026-12-06, Part 1 build: `open-parcels` ingestion chunk. The ArcGIS GAC parcel reader moved from
+  `metrogis-parcels.ts` to `src/ingest/parcel-layer.ts` (`parcelLayerSource`); both parcel sources are now
+  configs of it. `src/ingest/open-parcels.ts` reads MnGeo's layer weekly through `co_code NOT IN` the 7 metro
+  FIPS (53 counties, about 1.56 million rows; checked live once), with lowercase fields, centroids
+  (`returnCentroid`) and the compiler's zero-filled fields (tax_year, year_built, fin_sq_ft, num_units,
+  sale_value) read as unknown. Most counties publish no `exp_date`, so their `source_as_of` is null. 23 tests
+  pass; 100% coverage of the parcel files; lint and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). Verifier: pre-test PASS (one note, fixed: keep metrogis fingerprint keys
+  unchanged), post-test PASS. Next: Part 1 bid sources' ingestion, starting with `state-register` or `osp-solicitations`.
