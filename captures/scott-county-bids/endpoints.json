@@ -1,0 +1,34 @@
+{
+  "source": "scott-county-bids",
+  "updatedAt": "2026-12-06T16:33:17.091Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www.scottcountymn.gov/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.scottcountymn.gov/"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.scottcountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.8649311044632172:1796571319:8wRtaT7lkM90gW1BR2ijpG0UchFGxOjqteQY_GyTmJI/a65cb1062b7d4bce",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.scottcountymn.gov/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    }
+  ]
+}

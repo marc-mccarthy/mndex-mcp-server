@@ -239,3 +239,14 @@ Public Purchase, catalogued under `public-purchase`.
 | GET    | `https://docaccess.com/domains/washingtoncountymn.gov/domain.json` | `unclear` | capture | not built |
 
 `/bids.aspx` takes `bidID` for one bid and `CatID`, `txtSort`, `showAllBids` for the list; one row covers all.
+
+### scott-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.scottcountymn.gov/` | `unclear` | capture | not built |
+| GET    | `https://www.scottcountymn.gov/bids.aspx` | `unclear` | docs | not built |
+| POST   | `https://www.scottcountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.8649311044632172:1796571319:8wRtaT7lkM90gW1BR2ijpG0UchFGxOjqteQY_GyTmJI/a65cb1062b7d4bce` | `unclear` | capture | not built |
+
+Every page returns a Cloudflare block to MNdex; `/bids.aspx` is the likely bids page, not confirmed
+(`docs/sources/scott-county-bids.md`).

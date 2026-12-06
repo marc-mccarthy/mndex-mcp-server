@@ -19,7 +19,7 @@ Metro parcels come from `metrogis-parcels` (quarterly, fresher); the other opt-i
 | Dakota (metro)     | `metrogis-parcels` | `dakota-county-bids` (services, parks, IT); `questcdn` (construction and transportation, needs-human) |         |             |
 | Hennepin (metro)   | `metrogis-parcels` | `hennepin-supplier-portal` (goods/services); `hennepin-procureware` (construction, needs-human) |         |             |
 | Ramsey (metro)     | `metrogis-parcels` | `ramsey-county-opportunities` (a few services and grants); `demandstar` (most bids, needs-human) |         |             |
-| Scott (metro)      | `metrogis-parcels` |      |         |             |
+| Scott (metro)      | `metrogis-parcels` | `scott-county-bids` (needs-human: site blocked by Cloudflare) |         |             |
 | Washington (metro) | `metrogis-parcels` | `washington-county-bids` (Public Works and services, since 2012) |         |             |
 
 The other 53 counties in `open-parcels`: Aitkin, Becker, Benton, Big Stone, Carlton, Cass, Chippewa, Chisago,

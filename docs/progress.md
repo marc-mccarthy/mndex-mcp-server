@@ -68,3 +68,8 @@ PART 0 COMPLETE
   publication and closing dates and documents, no awardees. "All rights reserved" footer, and robots.txt
   disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; access-options row added. Next:
   Scott County bids, then Carver.
+- 2026-12-06, Part 1 discovery: `scott-county-bids` needs-human. The county's CivicPlus site is behind a
+  Cloudflare firewall: plain HTTP and headless Chrome get 403, and Playwright loaded the home page once, then
+  got "You are unable to access civicplus.io" on `/bids.aspx` and every other page, so no terms, samples or
+  fixture. Bid aggregators show construction bids go through BidVault. Access-options row added. Next: Carver
+  County bids.

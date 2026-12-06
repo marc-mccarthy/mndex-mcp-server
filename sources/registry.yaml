@@ -328,3 +328,28 @@
   status: verified
   priority: 1
   notes: CivicPlus Bids module HTML. Detail has publication date, newspaper, closing date and documents; no awardees or bid numbers. Includes auction and vendor notices. Honor Crawl-delay 10.
+- id: scott-county-bids
+  name: Scott County bids (county website, CivicPlus)
+  agency: Scott County
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://www.scottcountymn.gov/bids.aspx
+  auth: none, but a Cloudflare firewall blocks plain HTTP, headless Chrome and, after one page, Playwright
+  terms_summary: not read; robots.txt and /site/copyright are behind the same Cloudflare block
+  terms_url: https://www.scottcountymn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: ask Scott County (or CivicPlus) to allow MNdex's crawler by user agent, or for a bid feed, and for reuse terms
+  access_mode: stored
+  cost: free
+  update_frequency: unknown
+  incremental_strategy: unknown until the pages can be read
+  est_records: unknown
+  join_keys: unknown (likely bidID and agency, as for washington-county-bids)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: CivicPlus site behind Cloudflare ("You are unable to access civicplus.io"). /bids.aspx is the likely bids page, not confirmed. Aggregators show construction bids submitted through BidVault per the county's Electronic Bidding Guide. MNdex does not evade bot protection.
