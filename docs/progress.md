@@ -20,3 +20,7 @@ PART 0 COMPLETE
   public domain, quarterly, fresher than open-parcels for metro.
 - DECISION: metro parcels come from `metrogis-parcels`, the other 53 counties from `open-parcels`, so each
   `state_pin` has one source. Next: DLI license/registration export.
+- 2026-12-06, Part 1 discovery: `dli-licenses` verified. 12 nightly per-trade CSVs, 282,618 licenses, one
+  shared header, public domain. iMS lookup needs a login, so no search API. Next: Office of State Procurement
+  solicitations.
+- DECISION: ingest the per-trade CSVs, not the zip, so the Worker needs no zip reader.

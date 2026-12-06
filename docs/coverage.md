@@ -9,17 +9,18 @@ Which record types MNdex has for each county and major city, by part. Source ids
 
 ### Counties
 
-Parcels from `open-parcels` (60 opt-in counties, quarterly):
+Metro parcels come from `metrogis-parcels` (quarterly, fresher); the other opt-in counties from `open-parcels`
+(quarterly):
 
-| County            | Parcels        | Bids | Permits | Inspections |
-| ----------------- | -------------- | ---- | ------- | ----------- |
-| Anoka (metro)     | `open-parcels` |      |         |             |
-| Carver (metro)    | `open-parcels` |      |         |             |
-| Dakota (metro)    | `open-parcels` |      |         |             |
-| Hennepin (metro)  | `open-parcels` |      |         |             |
-| Ramsey (metro)    | `open-parcels` |      |         |             |
-| Scott (metro)     | `open-parcels` |      |         |             |
-| Washington (metro)| `open-parcels` |      |         |             |
+| County             | Parcels            | Bids | Permits | Inspections |
+| ------------------ | ------------------ | ---- | ------- | ----------- |
+| Anoka (metro)      | `metrogis-parcels` |      |         |             |
+| Carver (metro)     | `metrogis-parcels` |      |         |             |
+| Dakota (metro)     | `metrogis-parcels` |      |         |             |
+| Hennepin (metro)   | `metrogis-parcels` |      |         |             |
+| Ramsey (metro)     | `metrogis-parcels` |      |         |             |
+| Scott (metro)      | `metrogis-parcels` |      |         |             |
+| Washington (metro) | `metrogis-parcels` |      |         |             |
 
 The other 53 counties in `open-parcels`: Aitkin, Becker, Benton, Big Stone, Carlton, Cass, Chippewa, Chisago,
 Clay, Clearwater, Cook, Crow Wing, Dodge, Douglas, Fillmore, Grant, Houston, Isanti, Itasca, Jackson,
@@ -37,7 +38,8 @@ Not evaluated yet.
 
 ### Statewide
 
-Contractor licenses, state bids: not evaluated yet.
+- Contractor and trade licenses (all counties): `dli-licenses`, daily.
+- State bids: not evaluated yet.
 
 ## Part 2: Minnesota businesses
 

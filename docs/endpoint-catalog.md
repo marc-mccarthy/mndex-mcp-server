@@ -82,3 +82,23 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | GET       | `https://opendata.arcgis.com/api/v3/datasets/136b28bd0d874076b702ca55b9aafffc`                             | `open` | capture               | not built |
 | GET       | `https://gis.data.mn.gov/maps/136b28bd0d874076b702ca55b9aafffc/about`                                      | `open` | capture               | not built |
 | GET       | `https://metrogis.org/how-do-i-get/parcel-data`                                                            | `open` | docs                  | not built |
+
+### dli-licenses
+
+| Method | Path                                                                                             | Class  | Evidence     | Tool      |
+| ------ | ------------------------------------------------------------------------------------------------ | ------ | ------------ | --------- |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport.zip`                            | `open` | docs         | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Boiler.csv`                     | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Building_Officials.csv`         | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Contractor_Registrations.csv`   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Continuing_Education.csv`       | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Electrical.csv`                 | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Elevator.csv`                   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_High_Pressure_Piping.csv`       | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Manufactured_Structures.csv`    | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Mechanical_Contractor_Bond.csv` | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Plumbing.csv`                   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Residential_Contractors.csv`    | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Water_Conditioning.csv`         | `open` | docs, sample | not built |
+| GET    | `https://www.dli.mn.gov/license-and-registration-lookup`                                         | `open` | capture      | not built |
+| GET    | `https://ims.dli.mn.gov/ims/Account/Login`                                                       | `login` | capture     | not built |

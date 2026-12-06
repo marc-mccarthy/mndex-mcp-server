@@ -49,3 +49,28 @@
   status: verified
   priority: 1
   notes: Same GAC schema as open-parcels but uppercase field names, original county casing, fresher (Hennepin exported 2026-10, latest sale 2026-09) and with sale dates. Ingest metro parcels from here and open-parcels only for the other 53 counties. Points layer has one point per tax parcel (condo units included); polygons stay out of D1.
+- id: dli-licenses
+  name: DLI License, Registration and Certificate Export
+  agency: Minnesota Department of Labor and Industry (DLI)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, insurers, homeowners vetting a contractor
+  level: state
+  record_type: license
+  access_method: bulk_file
+  url: https://secure.doli.state.mn.us/ccld/data/
+  auth: none
+  terms_summary: '"All of the information and documents on the DLI website are in the public domain"; attribution requested'
+  terms_url: https://www.dli.mn.gov/about-department/about-dli/disclaimer
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: conditional GET per CSV (ETag / Last-Modified); full diff by Lic_Number and content_hash; cursor is file name plus row offset; removed_at for rows gone from a full pass
+  est_records: 282618
+  join_keys: Lic_Number (reliable, unique), Name and DBA_Name (business name or person, free text), address
+  sample_path: samples/dli-licenses/
+  fixture_path: fixtures/dli-licenses.json
+  status: verified
+  priority: 1
+  notes: 12 per-trade CSVs with one shared header (also bundled as MNDLILicRegCertExport.zip). Personal rows publish home addresses and some phones and emails; store as published. Enforcement_Action flag is valuable for vetting. No link between a qualifying person and the company license.
