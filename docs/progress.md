@@ -161,3 +161,8 @@ PART 0 COMPLETE
   rights reserved" and robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear;
   cost_model free; access-options row added. Next: Lakeville, Blaine, St. Cloud, Eagan, Burnsville, Eden
   Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `lakeville-bids` verified, priority 3. CivicPlus Bids module, same markup as
+  Maple Grove plus a Bid Number row, but nearly unused: 0 open, 2 closed Public Works bids in 2026. The city's
+  67 road and utility awards are in `connex`. Same terms and robots.txt as Maple Grove, so automation_allowed
+  unclear; cost_model free; access-options row added. Next: Blaine, St. Cloud, Eagan, Burnsville, Eden
+  Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.

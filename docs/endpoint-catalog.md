@@ -449,3 +449,15 @@ search.
 The `bids.aspx` row covers the open list, the all-bids list
 (`?CatID=showStatus&txtSort=Category&showAllBids=on`) and each bid (`?bidID=<id>`). The RSS row is from robots.txt,
 never fetched. The `/api/...` and `.ashx` paths are CivicPlus script finds, not called on load.
+
+### lakeville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.lakevillemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.lakevillemn.gov/DocumentCenter/View/18506` | `unclear` | docs | not built |
+| GET    | `https://www.lakevillemn.gov/site/copyright` | `unclear` | sample | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`; the Document Center row
+stands for each bid's documents. The capture's other rows are the same CivicPlus scripts and script finds as
+`maple-grove-bids`.

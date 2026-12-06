@@ -679,3 +679,29 @@
   status: verified
   priority: 1
   notes: Same CivicPlus Bids markup as washington-county-bids. Awarded bids carry the council award sentence and often every bidder with amount in the description. Contact is the consulting engineer firm and phone. Plans and plan holders on QuestCDN.
+- id: lakeville-bids
+  name: City of Lakeville Bid Postings (CivicPlus Bids module, city website)
+  agency: City of Lakeville
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.lakevillemn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on
+  auth: none
+  terms_summary: 'footer "All content © 2006-2026 Lakeville, MN and its representatives. All rights reserved."; no terms, reuse or bot clause; robots.txt disallows /bids.aspx only for named AI and SEO crawlers, Crawl-delay 10'
+  terms_url: https://www.lakevillemn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of Lakeville; its construction contracts and awardees are in connex
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: all-bids list daily (one small page); detail for new bidIDs
+  est_records: 0 open, 2 in all (2026) on 2026-12-06
+  join_keys: bidID, Bid Number (YY-NN), agency (City of Lakeville)
+  sample_path: samples/lakeville-bids/
+  fixture_path: fixtures/lakeville-bids.json
+  status: verified
+  priority: 3
+  notes: Rarely used module with the same CivicPlus Bids markup as maple-grove-bids, plus a Bid Number row. No awardees; Lakeville's 67 road and utility awards are in connex.

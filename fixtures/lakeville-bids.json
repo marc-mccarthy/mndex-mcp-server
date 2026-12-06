@@ -1,0 +1,24 @@
+{
+  "list": [
+    {
+      "bid_id": 901,
+      "title": "Example Ground Storage Tank Rehabilitation",
+      "category": "Public Works",
+      "status": "Closed",
+      "closes": "2/5/2099 10:30 AM"
+    }
+  ],
+  "details": [
+    {
+      "bid_id": 901,
+      "bid_number": "99-11",
+      "bid_title": "Example Ground Storage Tank Rehabilitation",
+      "category": "Public Works",
+      "status": "Closed",
+      "description_html": "<p>Sealed bids will be received for an example tank rehabilitation.</p>",
+      "publication": "1/16/2099 12:00 AM",
+      "closing": "2/5/2099 10:30 AM",
+      "related_documents": ["/DocumentCenter/View/99506"]
+    }
+  ]
+}

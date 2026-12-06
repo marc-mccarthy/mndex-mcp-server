@@ -44,6 +44,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Brooklyn Park | `brooklyn-park-bids` (service and goods RFPs with closing date and PDFs); `connex` (road and utility contracts and awardees); construction plans on `questcdn` (needs-human) |         |             |
 | Plymouth    | `plymouth-bids` (needs-human: open Engineering projects with PDFs, behind an Akamai bot block); bidding documents and results on `questcdn` (needs-human) |         |             |
 | Maple Grove | `maple-grove-bids` (construction bids with awardees and every bidder's amount; plans on `questcdn`, needs-human) |         |             |
+| Lakeville   | `connex` (road and utility contracts and awardees); `lakeville-bids` (rarely used: 2 Public Works bids in 2026) |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 
 The other largest cities are not evaluated yet.
