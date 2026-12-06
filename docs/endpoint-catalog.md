@@ -505,3 +505,13 @@ The capture's other rows are Joomla's `index.php` and analytics beacons. Open Pu
 
 The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Construction
 bids are on QuestCDN (provider 7093), linked from the page and never fetched.
+
+### eden-prairie-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.edenprairiemn.gov/city-government/departments/public-works/engineering/bid-requests` | `unclear` | capture | not built |
+
+No bid listing exists: the page is one paragraph linking the city's QuestCDN plan room (provider 5167361, group
+1081, catalogued under `questcdn`; never fetched). The site returns 403 (Akamai) to plain HTTP and was read in
+a Playwright browser. The capture's rows are Google Translate and analytics beacons.

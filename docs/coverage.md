@@ -49,6 +49,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | St. Cloud   | `st-cloud-bids` (311 bids since 2012, recent ones with their QuestCDN project number; no awardees; plans on `questcdn`, needs-human) |         |             |
 | Eagan       | `eagan-bids` (recent Public Works awards with awardee and amount, RFPs when posted; open bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) |         |             |
 | Burnsville  | `burnsville-bids` (open RFPs as PDF links; construction bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) |         |             |
+| Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 
 The other largest cities are not evaluated yet.

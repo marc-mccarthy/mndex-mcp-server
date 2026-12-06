@@ -193,3 +193,8 @@ PART 0 COMPLETE
   awards on the page; Burnsville's 37 awards are in `connex`. Copyright footer only, so automation_allowed
   unclear; cost_model free; access-options row added. Next: Eden Prairie, Coon Rapids, Apple Valley, Edina,
   Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `eden-prairie-bids` skipped. Granicus GovAccess site behind Akamai (403 to plain
+  HTTP; a Playwright browser works). The Engineering "Bid Requests" page is one paragraph linking the city's
+  QuestCDN plan room (provider 5167361, group 1081, added to the plan-room list; never fetched); web searches
+  found no city RFP listing, and `connex` has no Eden Prairie awards. Next: Coon Rapids, Apple Valley, Edina,
+  Minnetonka, St. Louis Park, Mankato; then building permits.
