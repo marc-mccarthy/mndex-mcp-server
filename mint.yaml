@@ -1,0 +1,16 @@
+version: 1
+name: MNdex
+slug: mndex
+summary: >-
+  Minnesota public records for Claude — bids, contractor licenses, building
+  permits, parcels and inspections first, then businesses and statewide
+  public data
+examples:
+  - prompt: >-
+      Is MNdex up, and which version is running?
+    note: Calls mndex_status, the only tool until Part 1 sources are ingested.
+# Served from a Cloudflare Worker that reads its own D1 database, so the
+# server needs no settings, no data directory and no outbound hosts.
+env: []
+egress:
+  allow: []

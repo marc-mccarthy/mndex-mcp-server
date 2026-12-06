@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { buildConfig, CLOUDFLARE_SETTINGS, childEnv } from '../scripts/wrangler.mjs';
+
+const ENV = {
+  CLOUDFLARE_ACCOUNT_ID: 'acct',
+  WORKER_NAME: 'mndex',
+  COMPATIBILITY_DATE: '2026-11-01',
+  COMPATIBILITY_FLAGS: 'nodejs_compat, ',
+  D1_DATABASE_NAME: 'mndex',
+  D1_DATABASE_ID: 'db-id',
+  WORKERS_DEV: 'true',
+  PREVIEW_URLS: 'false',
+  OBSERVABILITY_ENABLED: 'true',
+  OBSERVABILITY_HEAD_SAMPLING_RATE: '0.5',
+  OBSERVABILITY_LOGS_PERSIST: 'false',
+  OBSERVABILITY_INVOCATION_LOGS: 'true',
+  OBSERVABILITY_TRACES_ENABLED: 'false',
+};
+
+describe('buildConfig', () => {
+  it('builds the Worker config with the D1 binding', () => {
+    expect(buildConfig(ENV, '/repo')).toEqual({
+      name: 'mndex',
+      account_id: 'acct',
+      main: '/repo/src/worker.ts',
+      compatibility_date: '2026-11-01',
+      compatibility_flags: ['nodejs_compat'],
+      d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id' }],
+      workers_dev: true,
+      preview_urls: false,
+      observability: {
+        enabled: true,
+        head_sampling_rate: 0.5,
+        logs: { enabled: true, head_sampling_rate: 0.5, persist: false, invocation_logs: true },
+        traces: { enabled: false },
+      },
+    });
+  });
+
+  it('adds a custom domain route when set', () => {
+    expect(buildConfig({ ...ENV, CUSTOM_DOMAIN: ' mndex.example ' }).routes).toEqual([{ pattern: 'mndex.example', custom_domain: true }]);
+  });
+
+  it('refuses an unresolved 1Password reference', () => {
+    expect(() => buildConfig({ ...ENV, D1_DATABASE_ID: 'op://MNdex/MNdex/D1_DATABASE_ID' })).toThrow(/unresolved op:\/\//);
+  });
+
+  it('names every empty setting', () => {
+    expect(() => buildConfig({ ...ENV, WORKER_NAME: ' ', D1_DATABASE_ID: undefined })).toThrow(
+      'empty in the MNdex 1Password item: WORKER_NAME, D1_DATABASE_ID',
+    );
+    expect(CLOUDFLARE_SETTINGS).toEqual(Object.keys(ENV));
+  });
+
+  it('refuses a flag that is not true or false', () => {
+    expect(() => buildConfig({ ...ENV, WORKERS_DEV: 'yes' })).toThrow('WORKERS_DEV must be true or false, got "yes"');
+  });
+
+  it('refuses a sampling rate outside 0 to 1', () => {
+    expect(() => buildConfig({ ...ENV, OBSERVABILITY_HEAD_SAMPLING_RATE: '2' })).toThrow(
+      'OBSERVABILITY_HEAD_SAMPLING_RATE must be a number from 0 to 1, got "2"',
+    );
+  });
+});
+
+describe('childEnv', () => {
+  it('passes only what wrangler needs, and no empty value', () => {
+    expect(childEnv({ PATH: '/bin', CLOUDFLARE_API_TOKEN: '', CLOUDFLARE_ACCOUNT_ID: 'acct', D1_DATABASE_ID: 'db-id' })).toEqual({
+      PATH: '/bin',
+      CLOUDFLARE_ACCOUNT_ID: 'acct',
+    });
+  });
+});
