@@ -1641,3 +1641,55 @@
   status: skipped
   priority: 3
   notes: No Ramsey County building or septic permit data was found; the cities issue building permits. Its open data Hub (data-ramseygis.opendata.arcgis.com) lists only parcels, structures, survey and boundary layers; parcels come from metrogis-parcels. Food, pool and lodging inspections of the suburbs are public but only on request or at the office; skipped because a data request is out of scope for the free version (access-options row added).
+- id: scott-county-permits
+  name: Scott County building permits for townships (ePermit portal)
+  agency: Scott County, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: county
+  record_type: permit
+  access_method: none
+  url: https://www.scottcountymn.gov/1783/ePermit-Information
+  auth: the ePermit portal needs an account (per third-party permit guides; the county page could not be read)
+  terms_summary: not read; the county site returns a Cloudflare 403 to plain HTTP and to Playwright, as for scott-county-bids
+  terms_url: https://www.scottcountymn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: an issued-permit report or export from Scott County Building Inspections, or a request through its Request Data page (https://www.scottcountymn.gov/2216/Request-Data)
+  access_mode: stored
+  cost: unknown
+  cost_model: unclear
+  update_frequency: unknown
+  incremental_strategy: unknown until a public list is found
+  est_records: unknown
+  join_keys: unknown (likely Scott County PID and address)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: Scott County enforces the building code only in its townships; the cities issue their own permits (Credit River since 2021-01-15). The site search lists ePermit Information, Basic, Mechanical and Demolition Permits pages and a Request Data page, all behind Cloudflare. gis.co.scott.mn.us lists only Basemaps, Imagery and Utilities folders. MNdex does not evade bot protection.
+- id: carver-county-permits
+  name: Carver County building permits for townships (Land Management)
+  agency: Carver County, Land Management
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: county
+  record_type: permit
+  access_method: none
+  url: https://www.carvercountymn.gov/departments/public-services/land-management/building-permits
+  auth: none found; the county's OneGov portal covers highway permits only
+  terms_summary: not read; the county site returns an Akamai 403 to plain HTTP, as for carver-county-bids
+  terms_url: https://www.carvercountymn.gov/
+  automation_allowed: unclear
+  better_route: an issued-permit report or export from Carver County Land Management (landmanagement@co.carver.mn.us, 952-361-1820)
+  access_mode: stored
+  cost: unknown
+  cost_model: unclear
+  update_frequency: unknown
+  incremental_strategy: unknown until a public list is found
+  est_records: unknown
+  join_keys: unknown (likely Carver County PID and address)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: Carver County issues building permits for its ten townships; cities review their own. No public permit search or report was found in search results; septic permits go to Environmental Services. MNdex does not evade bot protection.

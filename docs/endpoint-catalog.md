@@ -648,6 +648,26 @@ Ingestion reads only layers 31 and 33. The app's script also builds document lin
 `https://gis.hennepin.us/septic_attachments/<DOC_NAME>`; the one tried returned 404, so it has no row. The
 capture's other rows are basemap tiles and Esri services.
 
+### scott-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.scottcountymn.gov/1783/ePermit-Information` | `unclear` | docs | not built |
+| GET    | `https://www.scottcountymn.gov/2183/Basic-Building-Permits` | `unclear` | docs | not built |
+| GET    | `https://www.scottcountymn.gov/2216/Request-Data` | `unclear` | docs | not built |
+| GET    | `https://gis.co.scott.mn.us/arcgis/rest/services` | `open` | docs | not built |
+
+The page URLs come from the county's site search; each returned a Cloudflare 403. The GIS server has no
+permit service.
+
+### carver-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.carvercountymn.gov/departments/public-services/land-management/building-permits` | `unclear` | docs | not built |
+
+Akamai returns 403; no public permit search or report was found.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |
