@@ -12,7 +12,7 @@ with each step from discovery to live, read from the repo or ticked in `docs/end
 method is colored the same way.
 
 In the Tool column, name each MCP tool in backticks (`mndex_...`); `not built` means no tool reads the
-row's data yet. The tracker flags a named tool that `src/server.ts` does not register.
+row's data yet. The tracker flags a named tool that no file under `src/` registers.
 
 ## Legend
 
@@ -30,8 +30,8 @@ row is keyed by method, origin and path only.
 - `paid`: a fee or license agreement is needed (`needs-human`; never ordered by discovery).
 - `unclear`: reachable with no login, but robots.txt disallows it or the terms limit reuse or are unclear.
   Captured; the terms are quoted in `docs/sources/<id>.md` so the owner can decide on republishing.
-- `blocked-terms`: the terms explicitly forbid automated access. Never captured; the row records the
-  endpoint, and `docs/sources/<id>.md` the legitimate route (bulk agreement, subscription, data request).
+- `blocked-terms`: the terms explicitly forbid automated access. Never fetched; the row records the
+  endpoint, and `docs/access-options.md` the legal route (bulk agreement, subscription, data request).
 
 **Evidence**: `docs` (the source's official API or file documentation), `sample` (a sample saved under
 `samples/<source_id>/`), `capture` (recorded by `pnpm capture` in `captures/<source_id>/endpoints.json`).

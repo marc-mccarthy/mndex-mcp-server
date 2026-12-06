@@ -30,7 +30,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   leave `docs/progress.md` unchanged.
 - `docs/discovery-prompt.md`: the discovery and build brief. Discovery outputs: `sources/registry.yaml`,
   `docs/sources/<id>.md`, `docs/schema/normalized.md`, `docs/coverage.md`, `docs/tool-ideas.md`,
-  `docs/endpoint-catalog.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`, `fixtures/<id>.json`.
+  `docs/endpoint-catalog.md`, `docs/access-options.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`,
+  `fixtures/<id>.json`.
   Build outputs: `migrations/`, `src/ingest/<id>.ts`, `src/tools/<name>.ts`.
 
 ## Commands

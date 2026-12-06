@@ -174,7 +174,7 @@ describe('renderHtml', () => {
     expect(html).toContain('class="ok" title="">network');
     expect(html).toContain('class="warn" title="found in page code, never seen on the network">script only');
     expect(html).toContain('class="warn" title="">needs-human');
-    expect(html).toContain('class="bad" title="named in the catalog but not registered in src/server.ts: mndex_missing">missing');
+    expect(html).toContain('class="bad" title="named in the catalog but not registered anywhere in src/: mndex_missing">missing');
     expect(html).toContain('class="ok" title="">0.2.0');
     expect(html).toContain('class="plain" title="">checked');
   });
@@ -207,6 +207,8 @@ describe('readRepo', () => {
     write('sources/registry.yaml', '- id: open-parcels\n  status: verified\n');
     write('docs/schema/normalized.md', 'open-parcels');
     write('src/server.ts', "registerTool('mndex_parcel'");
+    write('src/tools/person.ts', "server.registerTool('mndex_person_records', {});");
+    write('src/tools/notes.md', "registerTool('mndex_ignored'");
     const repo = readRepo(root);
     expect(repo.catalog).toHaveLength(4);
     expect([...repo.captures.keys()]).toEqual(['open-parcels']);
@@ -215,7 +217,7 @@ describe('readRepo', () => {
     expect([...repo.sourceDocs]).toEqual(['open-parcels']);
     expect(repo.registry.get('open-parcels')).toBe('verified');
     expect(repo.schema).toBe('open-parcels');
-    expect([...repo.tools]).toEqual(['mndex_parcel']);
+    expect([...repo.tools].sort()).toEqual(['mndex_parcel', 'mndex_person_records']);
     expect(repo.manual).toEqual({ [`GET ${QUERY}`]: { tests: true } });
   });
 

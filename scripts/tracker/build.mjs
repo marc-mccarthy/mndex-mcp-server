@@ -7,7 +7,7 @@ const OUT = 'docs/endpoint-tracker.html';
 const VERBS = new Set(['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD']);
 const MANUAL_FIELDS = new Set(['ingest', 'tests', 'deployed', 'verifiedLive', 'note']);
 const REGISTRY_DONE = new Set(['verified']);
-const REGISTRY_HELD = new Set(['needs-human', 'blocked-terms', 'skipped']);
+const REGISTRY_HELD = new Set(['needs-human', 'skipped']);
 
 const ticks = (cell) => [...cell.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
 const bare = (url) => url.split('?')[0];
@@ -133,7 +133,7 @@ function registryCell(status) {
 
 function toolCell(row) {
   if (row.missingTools.length > 0)
-    return cell('bad', 'missing', `named in the catalog but not registered in src/server.ts: ${row.missingTools.join(', ')}`);
+    return cell('bad', 'missing', `named in the catalog but not registered anywhere in src/: ${row.missingTools.join(', ')}`);
   return row.tools.length > 0 ? cell('ok', row.tools.join(', ')) : cell('todo', '—', row.toolNote);
 }
 
@@ -194,6 +194,11 @@ thead th{position:sticky;top:0;background:var(--bg)}tr.section th{background:var
 }
 
 const readIfExists = (path) => (existsSync(path) ? readFileSync(path, 'utf8') : null);
+const sourceText = (dir) =>
+  readdirSync(dir, { recursive: true })
+    .filter((name) => name.endsWith('.ts'))
+    .map((name) => readFileSync(join(dir, name), 'utf8'))
+    .join('\n');
 const namesIn = (dir, keep) =>
   new Set(
     existsSync(dir)
@@ -224,7 +229,7 @@ export function readRepo(root = ROOT) {
     sourceDocs: namesIn(join(root, 'docs/sources'), (name) => name.endsWith('.md')),
     registry: parseRegistry(readIfExists(join(root, 'sources/registry.yaml')) ?? ''),
     schema: readIfExists(join(root, 'docs/schema/normalized.md')) ?? '',
-    tools: parseRegisteredTools(readFileSync(join(root, 'src/server.ts'), 'utf8')),
+    tools: parseRegisteredTools(sourceText(join(root, 'src'))),
     manual: manualJson === null ? {} : parseManual(manualJson, new Set(catalog.map((row) => row.key))),
   };
 }
