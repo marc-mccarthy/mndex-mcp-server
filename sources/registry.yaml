@@ -1563,3 +1563,29 @@
   status: needs-human
   priority: 1
   notes: Regional construction and service bids (LRT stations, wastewater plants and interceptors, transit services) with issue and due dates; each number links /getdoc/<guid>/Number.aspx, a PDF Advertisement for Bids with bid opening time, project number, QuestCDN eBidDoc number, scope and county. No awards or tabulations are published. DECISION (docs/progress.md) needs-human like mankato-permits, since a Worker's plain fetch gets the Cloudflare 403. A Forecasted Contracting Opportunities PDF lists future projects with estimated values; Council Invoice Payments is a Part 2 lead. Level county because the Met Council is a regional body over the 7 metro counties.
+- id: minneapolis-food-inspections
+  name: City of Minneapolis Food Inspections (Open Data, ArcGIS FeatureServer)
+  agency: City of Minneapolis, Health Department, Environmental Health
+  part: 1
+  audience: investors, insurers, home inspectors, suppliers
+  level: city
+  record_type: inspection
+  access_method: api
+  url: https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0
+  auth: none
+  terms_summary: 'item license CC0: "City of Minneapolis has waived all copyright and related or neighboring rights to Open Data"; no warranty of completeness or accuracy; services.arcgis.com has no robots.txt'
+  terms_url: https://opendata.minneapolismn.gov/datasets/cityoflakes::food-inspections/about
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly (republished in full on Fridays)
+  incremental_strategy: weekly query for DateOfInspection in the last 60 days (about 2,000 rows, one page); monthly full pass (3 pages of 16,000) for removed_at; upsert by InspectionIDNumber and ViolationIDNumber with content_hash
+  est_records: 46296 rows (about 7,500 inspections, 2023-01-03 to 2026-12-03; the current year and three before it)
+  join_keys: APN = Hennepin PID, state_pin '27053-' || APN (same scheme as minneapolis-permits); FullAddress site address; HealthFacilityIDNumber (city food license number); BusinessName (often the legal entity)
+  sample_path: samples/minneapolis-food-inspections/
+  fixture_path: fixtures/minneapolis-food-inspections.json
+  status: verified
+  priority: 2
+  notes: One row per violation plus a header row per inspection (ViolationIDNumber -1) carrying the score. Restaurants, institutions, groceries, food trucks, meat markets and others; breweries, nursing homes and hospitals are not published. OBJECTID is not stable across the weekly republish. Stored, not live, so property_profile can join it to parcels and permits by PID and people_index can list sole-proprietor licensees. Hennepin County and MDH inspect the suburbs and publish no data.

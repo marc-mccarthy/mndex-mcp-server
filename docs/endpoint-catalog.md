@@ -607,6 +607,26 @@ scripts and OpenCities script finds (`/api/v1/myarea/search` and others), none a
 
 Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, basemap styles and sprites.
 
+### minneapolis-food-inspections
+
+| Method    | Path | Class | Evidence | Tool |
+| --------- | ---- | ----- | -------- | ---- |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer` | `open` | docs, capture | not built |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0` | `open` | docs, capture | not built |
+| GET       | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query` | `open` | docs, sample | not built |
+| POST      | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/layers` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab` | `open` | docs, capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/data` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/groups` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/relationships` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/info/metadata/metadata.xml` | `open` | docs, capture | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets` | `open` | docs, capture | not built |
+| GET       | `https://opendata.arcgis.com/api/discussions/v2/settings/4eea8bf452e34f8c9d9ac07c54c0b4ab` | `open` | capture | not built |
+| GET       | `https://opendata.minneapolismn.gov/datasets/cityoflakes::food-inspections/about` | `open` | capture | not built |
+
+Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, Hub newsletter and event
+APIs, basemap styles and sprites.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |

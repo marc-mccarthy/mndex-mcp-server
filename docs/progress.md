@@ -424,3 +424,11 @@ PART 0 COMPLETE
   Invoice Payments noted as a Part 2 lead. Next: the metro county permit and inspection sources (Hennepin,
   Ramsey, Dakota, Anoka, Washington, Scott, Carver), then the remaining 20-largest cities not in
   coverage.md.
+- 2026-12-06, Part 1 discovery: `minneapolis-food-inspections` verified, priority 2. ArcGIS FeatureServer
+  Food_Inspections (CC0, no auth, maxRecordCount 16000): 46,296 rows, one per violation plus a header row
+  per inspection (ViolationIDNumber -1) with the score, about 7,500 inspections from 2023-01-03 to
+  2026-12-03, republished weekly on Fridays. Carries the Hennepin PID (APN) and the city food license
+  number, so property_profile can join it to parcels and permits. Stored: weekly 60-day window plus a monthly
+  full pass for removed_at. Hennepin County and MDH inspect the suburbs and publish no data. Next: the metro
+  county permit and inspection sources (Hennepin, Ramsey, Dakota, Anoka, Washington, Scott, Carver), then the
+  remaining 20-largest cities not in coverage.md.
