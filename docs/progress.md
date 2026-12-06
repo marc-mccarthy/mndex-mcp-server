@@ -89,3 +89,5 @@ PART 0 COMPLETE
   display, and the safest reading leaves out hidden contact fields.
 - Next: city bid portals for the 20 largest cities (Minneapolis, St. Paul, Rochester, Duluth, Bloomington
   first), then building-permit portals.
+- NEEDS-HUMAN: `pnpm typecheck:tests` was refused by this session's permissions after the tracker `QUERY` fix
+  (149d6d3); `pnpm test tests/tracker.test.ts` (15 passed) and `pnpm lint` passed. Run the typecheck once.
