@@ -221,3 +221,21 @@ Public Purchase, catalogued under `public-purchase`.
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
 | GET    | `https://publicpurchase.com/gems/anokacounty,mn/buyer/public/home` | `blocked-terms` | docs | not built |
+
+### washington-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://washingtoncountymn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://washingtoncountymn.gov/DocumentCenter/View/80256` | `unclear` | docs | not built |
+| GET    | `https://washingtoncountymn.gov/antiforgery` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/v1/SplashModal/Get` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Pages/MenuMain/HiddenMainSubMenus` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/washingtoncountymn.gov/domain.json` | `unclear` | capture | not built |
+
+`/bids.aspx` takes `bidID` for one bid and `CatID`, `txtSort`, `showAllBids` for the list; one row covers all.

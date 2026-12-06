@@ -302,3 +302,29 @@
   status: needs-human
   priority: 3
   notes: Never fetched beyond the user agreement and robots.txt (HARD RULE 2). Anoka's listings are covered by anoka-county-bids; only the documents live here.
+
+- id: washington-county-bids
+  name: Washington County bids (CivicPlus Bids module, county website)
+  agency: Washington County
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://washingtoncountymn.gov/bids.aspx
+  auth: none
+  terms_summary: footer "All content © 2006-2026 Washington County, MN and its representatives. All rights reserved."; no bot or reuse terms; robots.txt disallows /bids.aspx only for named AI and SEO crawlers, Crawl-delay 10
+  terms_url: https://washingtoncountymn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: ask Washington County for written OK to republish and a bid feed
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: /bids.aspx daily; detail for new or changed bidIDs; weekly showAllBids=on fetch for later status changes
+  est_records: 7 open, 810 total since 2012
+  join_keys: bidID, category (department), agency (Washington County)
+  sample_path: samples/washington-county-bids/
+  fixture_path: fixtures/washington-county-bids.json
+  status: verified
+  priority: 1
+  notes: CivicPlus Bids module HTML. Detail has publication date, newspaper, closing date and documents; no awardees or bid numbers. Includes auction and vendor notices. Honor Crawl-delay 10.

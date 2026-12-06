@@ -63,3 +63,8 @@ PART 0 COMPLETE
 - 2026-12-06, Part 1 discovery: `public-purchase` needs-human. Its user agreement bans robots and charging
   others for bid notices taken from the site, so it is never fetched; access-options row added. Added the
   Dakota and Anoka plan rooms to `docs/sources/questcdn.md`. Next: Washington County bids, then Scott, Carver.
+- 2026-12-06, Part 1 discovery: `washington-county-bids` verified, priority 1. CivicPlus Bids module, plain
+  HTTP: 7 open and 810 total bids since 2012 (Public Works construction, services, auction notices), with
+  publication and closing dates and documents, no awardees. "All rights reserved" footer, and robots.txt
+  disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; access-options row added. Next:
+  Scott County bids, then Carver.
