@@ -1,0 +1,113 @@
+{
+  "reportsPage": {
+    "url": "https://www.ci.stcloud.mn.us/812/Building-Permit-Reports",
+    "links": [
+      { "href": "/DocumentCenter/View/90001/January-2099", "text": "January (PDF)" },
+      { "href": "https://ci.stcloud.mn.us/DocumentCenter/View/90002/February-2099", "text": "February (PDF)" },
+      { "href": "/DocumentCenter/View/90003/Year-End-2098", "text": "Year-End 2098 (PDF)" }
+    ]
+  },
+  "report": {
+    "month": "2099-01",
+    "summary": {
+      "title": "Building Permits - Summary",
+      "issuedBetween": ["1/1/2099", "1/31/2099"],
+      "grandTotal": { "qty": 4, "valuation": "$1,250,000.00", "fees": "$9,876.50" }
+    },
+    "tables": [
+      {
+        "title": "Commercial Building Permits",
+        "columns": [
+          "Permit Number",
+          "Site Address",
+          "Permit Type",
+          "Project Type",
+          "Project Scope",
+          "Permit Description",
+          "BUSINESS NAME",
+          "Applied Date",
+          "Issued Date",
+          "Project Valuation"
+        ],
+        "rows": [
+          [
+            "CBLD99-0001",
+            "100 EXAMPLE AVE S, ST CLOUD, MN 56301",
+            "Commercial Building Permit",
+            "Commercial/Industrial",
+            "Alteration/Tenant Finish",
+            "Tenant finish for a sample office",
+            "EXAMPLE BUILDERS INC",
+            "12/15/2098",
+            "1/5/2099",
+            "$1,200,000.00"
+          ]
+        ]
+      },
+      {
+        "title": "Residential Building Permits",
+        "columns": [
+          "Permit Number",
+          "Site Address",
+          "Permit Type",
+          "Project Type",
+          "Project Scope",
+          "Permit Description",
+          "BUSINESS NAME",
+          "Applied Date",
+          "Issued Date",
+          "Project Valuation"
+        ],
+        "rows": [
+          [
+            "RBLD99-0001",
+            "200 SAMPLE ST N, ST CLOUD, MN 56303",
+            "Residential Building Permit",
+            "Single Family",
+            "Alteration",
+            "Finish basement",
+            "",
+            "1/8/2099",
+            "1/9/2099",
+            "$50,000.00"
+          ]
+        ]
+      },
+      {
+        "title": "Residential Electrical Permits",
+        "columns": [
+          "Permit Number",
+          "Site Address",
+          "Permit Type",
+          "Project Type",
+          "Description",
+          "Contractor Name",
+          "Applied Date",
+          "Issued Date"
+        ],
+        "rows": [
+          [
+            "ELEC99-0001",
+            "300 TEST RD, ST CLOUD, MN 56304",
+            "Residential Electrical Permit",
+            "Remodel",
+            "Replace panel",
+            "SAMPLE ELECTRIC LLC",
+            "1/12/2099",
+            "1/12/2099"
+          ],
+          [
+            "ELEC99-0002",
+            "400 FAKE LN, ST CLOUD, MN 56301",
+            "Residential Electrical Permit",
+            "Remodel",
+            "Add circuits",
+            "SAMPLE ELECTRIC LLC",
+            "1/20/2099",
+            "1/21/2099"
+          ]
+        ]
+      }
+    ]
+  }
+}

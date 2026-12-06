@@ -331,3 +331,11 @@ PART 0 COMPLETE
   day at a time. No iMS terms, robots.txt 404, city footer "All rights reserved", so automation_allowed
   unclear; cost_model free; access-options row added. Next: St. Cloud, Eagan, Burnsville, Coon Rapids
   permits (check each for LOGIS, BS&A or iMS first), then the metro counties.
+- 2026-12-06, Part 1 discovery: `st-cloud-permits` verified, priority 1. Building Safety posts a PDF per month
+  (since at least 2022, plus year-end PDFs): a summary by permit type, then one table per type listing every
+  permit issued with number, address, project type, description, contractor or business name, applied and
+  issued dates, and valuation for building permits. 457 permits in 2026-11. Text PDF with compressed object
+  streams; extraction not tried yet. Accela Citizen Access (agency scmn) has a no-login record search, like
+  `rochester-permits`. CivicPlus "All rights reserved" footer, no bot clause, so automation_allowed unclear;
+  cost_model free; access-options row added. Next: Eagan, Burnsville, Coon Rapids permits (check each for
+  LOGIS, BS&A, iMS or a report page first), then the metro counties.

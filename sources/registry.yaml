@@ -1303,3 +1303,29 @@
   status: verified
   priority: 1
   notes: CSV has permit number, type, subtype, milestone, address, county, applicant and description, but no issue date (search one day at a time), valuation, owner or parcel. Detail pages (Base/Details?EncrID=) add contacts by role (Contractor, Owner), charges and reviews. Residential, commercial, fire, sign and hydrant permits; no electrical type seen. Guest mode also searches planning cases, business and rental licenses and contractor licenses (not evaluated).
+- id: st-cloud-permits
+  name: City of St. Cloud monthly Building Permit Reports (PDF), and Accela Citizen Access
+  agency: City of St. Cloud, Building Safety
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://www.ci.stcloud.mn.us/812/Building-Permit-Reports
+  auth: none
+  terms_summary: 'Footer: "All content © 2006-2026 St. Cloud, MN and its representatives. All rights reserved."; disclaimer covers accuracy only; no reuse, bot or scraping clause; robots.txt Crawl-delay: 10, /DocumentCenter allowed'
+  terms_url: https://www.ci.stcloud.mn.us/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish, or a permit export (CSV), from St. Cloud Building Safety; Accela Citizen Access (aca-prod.accela.com/scmn) for daily status
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (PDF posted on the first working day of the next month)
+  incremental_strategy: monthly, list the reports page for new month links, fetch the PDF, inflate its object streams with DecompressionStream, parse the detail tables and upsert by Permit Number with content_hash; backfill one month per tick from 2022
+  est_records: 457 permits issued in 2026-11; about 5,000 to 6,000 a year; monthly PDFs since at least 2022
+  join_keys: Permit Number (also in Accela); Site Address (full, with ZIP) to open-parcels (Stearns, Benton, Sherburne); Business/Contractor Name (no license number) to dli-licenses
+  sample_path: samples/st-cloud-permits/
+  fixture_path: fixtures/st-cloud-permits.json
+  status: verified
+  priority: 1
+  notes: Every permit type (building, demolition, electrical, HVAC, plumbing, roofing/siding/windows, ventilation, sign) with address, project type, description, contractor, applied and issued dates; building permits add scope and valuation. Long cells are clipped in the rendered PDF. Text extraction not tried in discovery. Accela public search covers Building, Enforcement, Licenses, Env Health, Fire, Engineering and Planning with no login.

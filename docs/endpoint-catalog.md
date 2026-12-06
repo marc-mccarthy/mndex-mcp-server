@@ -795,3 +795,17 @@ per-permit records).
 
 `Find3` and `Reports` take `cat=Permits`, `Approvals`, `Licenses`, `Locations` or `Pros`; the export URL
 carries the guest's `CurrentUserId` (`docs/sources/blaine-permits.md`).
+
+### st-cloud-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ci.stcloud.mn.us/812/Building-Permit-Reports` | `unclear` | capture | not built |
+| GET    | `https://ci.stcloud.mn.us/DocumentCenter/View/33323/November-2026` | `unclear` | sample | not built |
+| GET    | `https://aca-prod.accela.com/scmn/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | docs | not built |
+| POST   | `https://aca-prod.accela.com/scmn/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/scmn/APO/APOLookup.aspx?TabName=Home` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/scmn/GeneralProperty/PropertyLookUp.aspx?isLicensee=Y&TabName=Home` | `unclear` | docs | not built |
+
+One Document Center PDF per month (`/DocumentCenter/View/<id>/<Month-YYYY>`); the Accela postback works as
+for `rochester-permits` (`docs/sources/st-cloud-permits.md`).
