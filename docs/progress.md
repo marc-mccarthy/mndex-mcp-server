@@ -789,3 +789,11 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: the weekly `hennepin-supplier-portal` event search (Awarded, Cancelled, Not Awarded after an event
   leaves the open list) is not built yet: an event that leaves the list is marked removed with its last status.
   Guests see no awardee or amount, so the search would only add a status.
+- BLOCKED: `saint-paul-bids` ingestion: on 2026-12-06 (about 3:40 PM Central) `www.stpaulbids.com` now answers with
+  one 302 straight to `land/99-2` (no SSO servlet hop), and every portal URL, the landing page included, returns
+  `HTTP/2 200` with `content-length: 0`, with or without the session cookies (`AWSALB`, `INFORTAM`), for
+  `list/SourcingEvent.XiOpenForBid`, `list/SourcingEvent.XiAllEvents` and `menu/XiSupplierHome`. Discovery fetched
+  the same lists that way earlier the same day, so the portal is likely down or changed. Retry later; when it works,
+  build from the all-events list, whose rows carry `_op_DerivedStatusForSupplier_spc_translation_cp_` (Open,
+  Awarded, Cancelled, Pending Award), so one daily list read gives every event's status without marking closed
+  events removed.
