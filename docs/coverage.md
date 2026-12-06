@@ -83,8 +83,7 @@ The other largest cities are not evaluated yet.
 | -------- | ---- |
 | Anoka-Hennepin (ISD 11) | `anoka-hennepin-schools-bids` (needs-human: Cloudflare; 6 open bids on 2026-12-06, construction and goods, no awards) |
 | Minneapolis (SSD 1) | `mpls-schools-bids` (needs-human: Cloudflare; 5 open on 2026-12-06, four roofing projects and an ERP RFP, no awards) |
-
-Saint Paul Public Schools (spps.org, bids through GetAll) is not evaluated yet.
+| Saint Paul (ISD 625) | `spps-bids` (GetAll open list: number, type, buyer, closing and pre-bid dates; 2 current on 2026-12-06, no awards) |
 
 ## Part 2: Minnesota businesses
 

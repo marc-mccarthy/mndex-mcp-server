@@ -1823,3 +1823,29 @@
   status: needs-human
   priority: 2
   notes: Finalsite Open Bids and Proposals list (title, post link, document links, RFP tag); procurement.mpls.k12.mn.us redirects here. FY 2027 roofing replacements at four schools and a cloud ERP RFP on 2026-12-06. No awards published. needs-human like anoka-hennepin-schools-bids, since a Worker's plain fetch gets the Cloudflare 403.
+- id: spps-bids
+  name: Saint Paul Public Schools (ISD 625) open bids and RFPs on GetAll
+  agency: Saint Paul Public Schools, Purchasing Services
+  part: 1
+  audience: contractors, subcontractors, suppliers, service providers, architects and engineers
+  level: district
+  record_type: bid
+  access_method: page_html
+  url: https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625
+  auth: none for the list (plain HTTP works); solicitation details and documents need a free GetAll vendor account
+  terms_summary: no terms found on spps.org or GetAll; GetAll has no robots.txt and the list page sets meta robots noindex; spps.org robots.txt Crawl-delay 5 and does not disallow the bids page
+  terms_url: https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps
+  automation_allowed: unclear
+  better_route: a written OK to republish from SPPS Purchasing Services; a free GetAll vendor account for solicitation documents
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: as posted (2 current and 1 stale row on 2026-12-06)
+  incremental_strategy: daily full read of the one-page table; key by solicitation number, first_seen_at marks new bids, removed_at when a row leaves
+  est_records: tens of solicitations a year; a few rows listed at a time
+  join_keys: solicitation number with agency ISD 625; school name and district project number in facilities titles; no address, parcel or contractor
+  sample_path: samples/spps-bids/
+  fixture_path: fixtures/spps-bids.json
+  status: verified
+  priority: 2
+  notes: The spps.org bids page is behind Cloudflare but embeds this GetAll iframe, which is not. Columns Sol Name, Type (ITB/RFP), Buyer, Synopsis, Closing and Pre-Conf. date and time, Link (to a GetAll sign-up form). Expired rows can stay listed. No awards. Other GetAll agencies would use the same page with their own c= name.

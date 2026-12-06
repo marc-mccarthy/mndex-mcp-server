@@ -1,0 +1,26 @@
+{
+  "source": "https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625",
+  "fetched_at": "2026-01-02T12:00:00Z",
+  "solicitations": [
+    {
+      "sol_name": "27-0901-FAC - Example Elementary School Roof Replacement Project No. 9999-26-01",
+      "number": "27-0901-FAC",
+      "type": "ITB",
+      "buyer": "Alex Example",
+      "synopsis": "Login to Getall to see ITB documents available in ARC in the link at the far-right column....",
+      "closing": "1/20/2027 at 14:00 Hours CST",
+      "pre_conference": "1/08/2027 at 09:00 Hours CST",
+      "link": "https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=Saint Paul Public Schools ISD 625&p=27-0901-FAC&d=1/20/2027&g="
+    },
+    {
+      "sol_name": "A999001-A - Sample Paper Goods",
+      "number": "A999001-A",
+      "type": "RFP",
+      "buyer": "Sam Sample",
+      "synopsis": "Provide paper goods to ISD #625 for School Year 2027-2028 per the RFP document....",
+      "closing": "2/03/2027 at 14:00 Hours CST",
+      "pre_conference": "--",
+      "link": "https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=Saint Paul Public Schools ISD 625&p=A999001-A&d=2/03/2027&g="
+    }
+  ]
+}

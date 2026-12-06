@@ -711,6 +711,17 @@ Cloudflare challenges plain HTTP and headless Chrome; the sample is a Playwright
 Cloudflare challenges plain HTTP and headless Chrome on both hosts; the sample is a Playwright snapshot of
 the list. The capture's other rows are Cloudflare challenge and analytics calls.
 
+### spps-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625` | `unclear` | capture, sample | not built |
+| GET    | `https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=<agency>&p=<number>&d=<closing date>&g=` | `unclear` | sample | not built |
+| GET    | `https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps` | `unclear` | capture | not built |
+
+The spps.org page is behind Cloudflare; the GetAll list it embeds answers plain HTTP. Row links open a
+GetAll sign-up form.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |

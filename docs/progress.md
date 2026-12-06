@@ -479,3 +479,11 @@ PART 0 COMPLETE
   Saint Paul Public Schools (spps.org advertised bids, GetAll), then the cities past the 20 largest
   (Shakopee, Maplewood, Richfield, Cottage Grove, Roseville), then Part 1's docs/schema/normalized.md and
   docs/tool-ideas.md.
+- 2026-12-06, Part 1 discovery: `spps-bids` verified, priority 2. The spps.org Advertised Bids and RFPs page
+  is behind Cloudflare, but Playwright showed it embeds a GetAll (Integratise) iframe,
+  `erfp.integratise.com/getall/agency_specific_open.asp?c=Saint Paul Public Schools ISD 625`, which plain
+  HTTP reads: one table of number, type, buyer, synopsis, closing and pre-bid date. 3 rows on 2026-12-06
+  (two FY 2027 facilities solicitations and a stale 2023 ITB). Row links go to a GetAll sign-up form; no
+  awards. No terms found, so automation_allowed unclear; access-options row added. Next: the cities past
+  the 20 largest (Shakopee, Maplewood, Richfield, Cottage Grove, Roseville), then Part 1's
+  docs/schema/normalized.md and docs/tool-ideas.md.
