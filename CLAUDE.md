@@ -23,7 +23,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `csv.ts` streams CSV;
-  `normalize.ts` holds `name_norm`, dates and `content_hash`. One `<source_id>.ts` per stored source.
+  `normalize.ts` holds `name_norm`, `address_norm`, dates and `content_hash`. One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.

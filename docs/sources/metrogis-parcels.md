@@ -58,6 +58,16 @@ marks more pages.
 Total 1,152,206. Published quarterly (January, April, July, October). `EDIT_DATE` is filled for some counties
 but is the county's edit date, not a publish date; there is no modified-since query, so refresh in full.
 
+## Ingestion
+
+`src/ingest/metrogis-parcels.ts` runs weekly. It first asks the aggregate layer for a statistics fingerprint
+(`groupByFieldsForStatistics=CO_CODE` with count, max `EXP_DATE` and max `OBJECTID`; verified 2026-12-06,
+one row per county). An unchanged fingerprint ends the run. A new one starts a full pass: pages of 1,000 by
+`OBJECTID`, written in batches of 160 parcels, resumed from the last `OBJECTID` over as many hourly ticks as it
+takes; parcels the pass did not see are marked removed. `source_as_of` is the row's `EXP_DATE`. Each sale
+date goes to `parcel_sales`, and `OWNER_NAME` and `TAX_NAME` go to people_index with the `state_pin` as
+shared key. County OBJECTIDs sit in blocks of one million (Anoka from 1, Carver from 1,000,000, and so on).
+
 ## Fields
 
 The open-parcels field list in uppercase (`COUNTY_PIN`, `STATE_PIN`, address parts, `OWNER_NAME`, `OWNER_MORE`,

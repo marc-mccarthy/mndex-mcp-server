@@ -43,7 +43,7 @@
   cost: free
   cost_model: free
   update_frequency: quarterly (January, April, July, October)
-  incremental_strategy: none; full refresh each quarter per county (CO_NAME), paged by OBJECTID; upsert by STATE_PIN with content_hash, removed_at for rows gone after a full pass
+  incremental_strategy: none; a weekly statistics query (count, max EXP_DATE and max OBJECTID per CO_CODE) detects a new export, which starts a full refresh of the aggregate layer paged by OBJECTID; upsert by STATE_PIN with content_hash, removed_at for rows gone after a full pass
   est_records: 1152206
   join_keys: STATE_PIN (reliable), COUNTY_PIN, PIN, parsed site address, OWNER_NAME and TAX_NAME (free text), SCHOOL_DST
   sample_path: samples/metrogis-parcels/

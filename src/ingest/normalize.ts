@@ -9,16 +9,74 @@ export function blankToNull(value: string | undefined): string | null {
   return trimmed === '' ? null : trimmed;
 }
 
-export function normalizeName(name: string | null): string | null {
-  if (name === null) return null;
-  const normalized = name
+function cleanName(name: string): string {
+  return name
     .toUpperCase()
     .replace(/&/g, ' AND ')
     .replace(/[.'’]/g, '')
     .replace(/[^A-Z0-9]+/g, ' ')
-    .trim()
-    .replace(BUSINESS_SUFFIX, '');
+    .trim();
+}
+
+export function normalizeName(name: string | null): string | null {
+  if (name === null) return null;
+  const normalized = cleanName(name).replace(BUSINESS_SUFFIX, '');
   return normalized === '' ? null : normalized;
+}
+
+export function isBusinessName(name: string): boolean {
+  return BUSINESS_SUFFIX.test(cleanName(name));
+}
+
+// USPS street suffix and direction abbreviations (Publication 28), for the street types Minnesota sources use.
+const USPS: Record<string, string> = {
+  ALLEY: 'ALY',
+  AVENUE: 'AVE',
+  BEND: 'BND',
+  BOULEVARD: 'BLVD',
+  CIRCLE: 'CIR',
+  COURT: 'CT',
+  COVE: 'CV',
+  CROSSING: 'XING',
+  CURVE: 'CURV',
+  DRIVE: 'DR',
+  EXPRESSWAY: 'EXPY',
+  FREEWAY: 'FWY',
+  GLEN: 'GLN',
+  HIGHWAY: 'HWY',
+  HILL: 'HL',
+  LA: 'LN',
+  LANE: 'LN',
+  PARKWAY: 'PKWY',
+  PLACE: 'PL',
+  POINT: 'PT',
+  RIDGE: 'RDG',
+  ROAD: 'RD',
+  SQUARE: 'SQ',
+  STREET: 'ST',
+  TERRACE: 'TER',
+  TRAIL: 'TRL',
+  NORTH: 'N',
+  SOUTH: 'S',
+  EAST: 'E',
+  WEST: 'W',
+  NORTHEAST: 'NE',
+  NORTHWEST: 'NW',
+  SOUTHEAST: 'SE',
+  SOUTHWEST: 'SW',
+};
+
+// `address_norm`: a street without its unit, uppercase with USPS abbreviations, then `|` and the city.
+export function normalizeAddress(street: string | null, city: string | null): string | null {
+  if (street === null || city === null) return null;
+  const words = street
+    .toUpperCase()
+    .replace(/[.,#']/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word !== '')
+    .map((word) => USPS[word] ?? word);
+  const cityNorm = city.toUpperCase().replace(/\s+/g, ' ').trim();
+  return words.length === 0 || cityNorm === '' ? null : `${words.join(' ')}|${cityNorm}`;
 }
 
 export function usDateToIso(value: string): string | null {

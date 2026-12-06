@@ -573,3 +573,18 @@ PART 1 DISCOVERY COMPLETE
   `ingest_state.last_error` (shown by `mndex_status`) instead of guessing a value.
 - NEEDS-HUMAN: fill `SOURCE_USER_AGENT` in the MNdex 1Password item (e.g. `MNdex/0.1 (+<your contact>)`);
   `pnpm worker:deploy` refuses while it is empty.
+- 2026-12-06, Part 1 build: `metrogis-parcels` ingestion chunk. `src/ingest/metrogis-parcels.ts` runs weekly: a
+  statistics query (count, max `EXP_DATE`, max `OBJECTID` per county; checked live once) fingerprints the layer,
+  and only a new fingerprint starts a full pass over the aggregate points layer, pages of 1,000 by `OBJECTID`,
+  batches of 160 parcels, resumed from the last `OBJECTID` across ticks. Rows go to parcels (centroid from the
+  point, sales after today dropped), parcel_sales and people_index (owner and taxpayer, `state_pin` as shared
+  key, `business` by suffix else `unknown`); parcels the pass missed are marked removed. `normalize.ts` gains
+  `normalizeAddress` (USPS forms, `|CITY`) and `isBusinessName`. 31 tests pass; 100% coverage of the new code;
+  lint and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test
+  FAIL (format, more-pages flag, zero house number: fixed) then PASS, post-test PASS. Next: `open-parcels`
+  ingestion for the 53 non-metro counties.
+- DECISION: metrogis-parcels pages the whole aggregate layer by `OBJECTID` rather than one county at a time
+  (registry first said per county): one cursor, same rows, and county OBJECTIDs are contiguous blocks anyway.
+- DECISION: rejected a verifier finding that people_index rows lose `first_seen_at` when a parcel changes or
+  returns: docs/schema/normalized.md (people_index) says "Rows are rewritten with their record", as
+  src/ingest/dli-licenses.ts does.

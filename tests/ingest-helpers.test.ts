@@ -2,7 +2,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Env } from '../src/env.js';
 import { parseCsv } from '../src/ingest/csv.js';
 import { createSourceFetch } from '../src/ingest/fetch.js';
-import { blankToNull, contentHash, httpDateToIso, isoSeconds, normalizeName, usDateToIso } from '../src/ingest/normalize.js';
+import {
+  blankToNull,
+  contentHash,
+  httpDateToIso,
+  isBusinessName,
+  isoSeconds,
+  normalizeAddress,
+  normalizeName,
+  usDateToIso,
+} from '../src/ingest/normalize.js';
 
 function streamOf(chunks: string[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
@@ -27,6 +36,21 @@ describe('normalize', () => {
     expect(normalizeName('ACME CO')).toBe('ACME');
     expect(normalizeName('...')).toBeNull();
     expect(normalizeName(null)).toBeNull();
+  });
+
+  it('tells business names by their suffix', () => {
+    expect(isBusinessName('Example Holdings, L.L.C.')).toBe(true);
+    expect(isBusinessName('ACME CORPORATION')).toBe(true);
+    expect(isBusinessName('JANE Q SAMPLE')).toBe(false);
+  });
+
+  it('normalizes addresses to USPS forms with the city', () => {
+    expect(normalizeAddress('2715 Upper Afton Road East', 'Maplewood')).toBe('2715 UPPER AFTON RD E|MAPLEWOOD');
+    expect(normalizeAddress('10390 Ranier La. North', 'Maple  Grove ')).toBe('10390 RANIER LN N|MAPLE GROVE');
+    expect(normalizeAddress('1 Main St', null)).toBeNull();
+    expect(normalizeAddress(null, 'Maplewood')).toBeNull();
+    expect(normalizeAddress(' . ', 'Maplewood')).toBeNull();
+    expect(normalizeAddress('1 Main St', ' ')).toBeNull();
   });
 
   it('trims and blanks values', () => {
