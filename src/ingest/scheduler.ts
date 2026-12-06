@@ -6,6 +6,7 @@ import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
+import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
 
 // A tick stops well inside the Cron limits: 15 minutes of wall time and 1,000 D1 queries per invocation.
@@ -20,7 +21,7 @@ interface StateRow {
   last_success_at: string | null;
 }
 
-export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels, connex, minneapolisPermits];
+export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels, connex, minneapolisPermits, saintPaulPermitsOpenData];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
   const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';

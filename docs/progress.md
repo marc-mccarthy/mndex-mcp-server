@@ -634,3 +634,15 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `minneapolis-permits` stores the applicant as `contractor_name` (the source has no contractor field
   and the applicant is usually the contractor) unless its normalized name equals the owner's, and maps statuses
   it does not know to `other` with the source's value in `status_raw`, since the permits enum has that value.
+- 2026-12-06, Part 1 build: `saint-paul-permits-open-data` ingestion chunk. `src/ingest/saint-paul-permits-open-data.ts`
+  runs quarterly over the frozen Saint Paul Approved Building Permits layer: it skips the run when the layer's
+  `dataLastEditDate` has not moved (1751374384984, 2025-07-01, checked live), else reads all 317,968 permits (all
+  `PERMITNUMBER`s distinct, checked live) by keyset on `OBJECTID`, 2,000 a page and batches of 140, resumed across
+  ticks, then marks the permits the pass missed removed. Rows go to permits (UTC dates, since the layer stores
+  Central wall-clock times as UTC; expiry date; `EST_VALUE_OF_WORK` as `estimated` else `STATE_VALUATION` as `state`;
+  `state_pin` `27123-` + `PIN`), a contractor permit_contacts row and a `permit_contractor` people_index row. 17 tests
+  pass; 100% coverage of the new file and the scheduler; lint and `pnpm typecheck` clean; `pnpm typecheck:tests`
+  still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (format and import order only: fixed by
+  `biome check --write`), PASS; post-test PASS. Next: `saint-paul-permits` (PAULIE, issued from 2025-07-01).
+- DECISION: fixtures/saint-paul-permits-open-data.json used status `Closed`, which the layer never has; it now uses
+  `Finaled`. Live statuses: Finaled, Active/Issued, Inspected, Issued, Finaled - No Inspection, In Process.

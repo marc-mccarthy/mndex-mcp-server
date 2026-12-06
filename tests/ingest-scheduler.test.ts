@@ -20,7 +20,14 @@ async function state(env: Env) {
 
 describe('runIngest', () => {
   it('registers every stored source', () => {
-    expect(SOURCES.map((s) => s.id)).toEqual(['dli-licenses', 'metrogis-parcels', 'open-parcels', 'connex', 'minneapolis-permits']);
+    expect(SOURCES.map((s) => s.id)).toEqual([
+      'dli-licenses',
+      'metrogis-parcels',
+      'open-parcels',
+      'connex',
+      'minneapolis-permits',
+      'saint-paul-permits-open-data',
+    ]);
   });
 
   it('builds the paced fetch from env when none is given', async () => {

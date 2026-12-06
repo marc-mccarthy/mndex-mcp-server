@@ -35,8 +35,9 @@ Base: `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services` (ArcG
 | `GET {base}/Building_Permits_/FeatureServer/0/query`       | View: `Building Permit` type only    |
 | `GET {base}/Permit_Tppe_Demolition_Permit/FeatureServer/0/query` | View: demolition only          |
 
-Query params as for ArcGIS: `where=1=1`, `outFields=*`, `orderByFields=OBJECTID`, `resultOffset`,
-`resultRecordCount` ≤ 2000, `returnGeometry=false`, `f=json`.
+Query params as for ArcGIS: `where=OBJECTID > <last seen>` (keyset paging; `resultOffset` also works),
+`outFields`, `orderByFields=OBJECTID`, `resultRecordCount` ≤ 2000, `returnGeometry=false`, `f=json`.
+`PERMITNUMBER` is unique (317,968 distinct values, checked 2026-12-06).
 
 ## Size (2026-12-06)
 
@@ -56,8 +57,8 @@ changes.
 | `PERMITNUMBER`      | string         | `YY-NNNNNN`; the record ID, same numbers as migrated PAULIE permits |
 | `FOLDER_TYPE`       | string         | Permit type (see counts)                                    |
 | `SUB_TYPE`, `WORK_TYPE` | string     | e.g. `Single Family Dwelling`, `Express Repair`             |
-| `STATUS`            | string         | e.g. `Active/Issued`, `Closed`                              |
-| `ISSUEDATE`, `EXPIRATIONDATE`, `FINALDATE` | date (epoch ms) | Exported as UTC; the item notes the city meant Central time |
+| `STATUS`            | string         | `Finaled` 250,097; `Active/Issued` 45,209; `Inspected` 21,873; `Issued` 687; `Finaled - No Inspection` 84; `In Process` 18 |
+| `ISSUEDATE`, `EXPIRATIONDATE`, `FINALDATE` | date (epoch ms) | Central wall-clock times stored as UTC (expiry dates sit at 00:00Z), so ingestion reads the UTC date |
 | `FOLDERDESCRIPTION` | string         | Scope of work                                               |
 | `EST_VALUE_OF_WORK`, `STATE_VALUATION` | double | Job value; either may be null                        |
 | `ADDRESS`           | string         | Site address without city                                   |

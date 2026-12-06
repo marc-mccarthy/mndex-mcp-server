@@ -33,7 +33,7 @@
       "attributes": {
         "OBJECTID": 2,
         "ADDRESS": "200 FICTION ST",
-        "STATUS": "Closed",
+        "STATUS": "Finaled",
         "ISSUEDATE": 1600000000000,
         "EXPIRATIONDATE": 1615000000000,
         "FINALDATE": 1605000000000,
