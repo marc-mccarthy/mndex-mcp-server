@@ -240,7 +240,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `dakota-county-bids` | AEM path | title (prefix `RFP - ` removed), description, due from "Proposals due:" with the year from `lastModified`, documents |
 | `anoka-county-bids` | `Bid#` (path when `N/A`) | title, description, due `Opening Date`, SP number; award `Awarded To`, `Award Amount` (free text, `award_text` kept) |
 | `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped |
-| `connex` | contract id | title `name`, `number`, description, due `bidOpening`, city, SAP/SP/CP refs; award date `award`, awardee organization name and id; Minnesota rows only |
+| `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id (people_index `shared_key` `connex:<id>`); Minnesota rows only |
 | `minneapolis-bids` | Event ID | title `Event Name`, category, posted `Start Date`, due `End Date`; tabulation bidders and totals to award_bidders by opportunity |
 | `saint-paul-bids` | event + company | title, `EventReference`, type, posted `OpenDate`, due `CloseDate`, description, buyer; awardee from `AwardedStatus=Yes`; tabulation to award_bidders |
 | `rochester-bids` | accordion title | title, posted and due from prose, PDF documents |

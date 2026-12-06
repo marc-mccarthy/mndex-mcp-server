@@ -411,7 +411,7 @@
   cost: free
   cost_model: free
   update_frequency: daily
-  incremental_strategy: out-for-bid and upcoming lists daily; awarded list daily, detail and OneOffice contractor and plan-holder calls for new or changed ids
+  incremental_strategy: all three lists daily (GET, one page each); detail for new, returned, out-for-bid or moved ids, and OneOffice contractor calls for awarded ones; at most 400 contracts a tick, resumed next tick; removed_at for ids gone from every list
   est_records: 5,416 Minnesota awarded contracts since 2007 (about 450 a year), 24 out for bid, about 300 upcoming
   join_keys: Connex contract id, agency contract number, state aid project number (SAP/SP/CP), agency name, awarded contractor name and address (to licenses and businesses)
   sample_path: samples/connex/

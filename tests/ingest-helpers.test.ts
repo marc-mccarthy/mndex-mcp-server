@@ -3,7 +3,9 @@ import type { Env } from '../src/env.js';
 import { parseCsv } from '../src/ingest/csv.js';
 import { createSourceFetch } from '../src/ingest/fetch.js';
 import {
+  agencyId,
   blankToNull,
+  centralDate,
   contentHash,
   httpDateToIso,
   isBusinessName,
@@ -66,6 +68,17 @@ describe('normalize', () => {
     expect(httpDateToIso('not a date')).toBeNull();
     expect(httpDateToIso(null)).toBeNull();
     expect(isoSeconds(new Date('2026-12-06T15:00:00.123Z'))).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('turns agency names into agency ids', () => {
+    expect(agencyId('Scott County, MN')).toBe('county-scott');
+    expect(agencyId('City of Maple Grove')).toBe('city-maple-grove');
+    expect(agencyId("St. Paul's Water District, MN")).toBe('st-pauls-water-district');
+  });
+
+  it('gives the Central-time calendar date of an instant', () => {
+    expect(centralDate(new Date('2026-03-03T05:30:00Z'))).toBe('2026-03-02');
+    expect(centralDate(new Date('2026-07-01T12:00:00Z'))).toBe('2026-07-01');
   });
 
   it('hashes values to 16 hex characters, order-sensitive', async () => {

@@ -1,4 +1,5 @@
 import type { Env } from '../env.js';
+import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { metrogisParcels } from './metrogis-parcels.js';
@@ -18,7 +19,7 @@ interface StateRow {
   last_success_at: string | null;
 }
 
-export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels];
+export const SOURCES: IngestSource[] = [dliLicenses, metrogisParcels, openParcels, connex];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
   const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';

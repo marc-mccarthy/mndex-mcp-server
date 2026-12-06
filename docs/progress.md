@@ -597,3 +597,23 @@ PART 1 DISCOVERY COMPLETE
   pass; 100% coverage of the parcel files; lint and `pnpm typecheck` clean; `pnpm typecheck:tests` still
   refused (NEEDS-HUMAN above). Verifier: pre-test PASS (one note, fixed: keep metrogis fingerprint keys
   unchanged), post-test PASS. Next: Part 1 bid sources' ingestion, starting with `state-register` or `osp-solicitations`.
+- 2026-12-06, Part 1 build: `connex` ingestion chunk (taken before `state-register`, whose PDF text extraction in a
+  Worker is still untried, and `osp-solicitations`, which is needs-human). `src/ingest/connex.ts` runs daily: it
+  reads the out-for-bid, upcoming and awarded lists with plain GET (one page each; checked live: same totals as
+  the browser's QUERY, POST is 404), keeps Minnesota rows, marks contracts gone from every list removed (and
+  awards gone from the awarded list, with their people_index rows), then fetches the detail of new, returned,
+  open or moved contracts, at most 400 a tick, resuming the pass from `passStartedAt`. Awarded contracts add two
+  OneOffice calls (contract, then organization) for the awardee; people_index gets an `awardee` row with
+  `shared_key` `connex:<contractor id>`. `normalize.ts` gains `agencyId` and `centralDate`. 35 tests pass; 100%
+  coverage of connex, normalize and scheduler; lint and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). Verifier: pre-test PASS (notes fixed: endpoint tables now show GET, a test for the
+  contractor id fallback), post-test PASS. Next: another bid source (`saint-paul-bids`, `minneapolis-bids` or
+  `hennepin-supplier-portal`), or `state-register` once its PDF extraction is tried.
+- DECISION: fixtures/connex.json was corrected to the real API shapes in samples/connex/ (detail wrapped in
+  `data`, `type` an object, `workTypes` a list of `{workType}` objects, addresses as objects); the discovery
+  fixture had flattened them.
+- DECISION: Connex upcoming contracts are stored with status `unknown` and `status_raw` `upcoming`, since the
+  opportunities status enum has no "planned" value; tools can filter on `status_raw`.
+- DECISION: kept two verifier notes as accepted risks: one contract whose detail or OneOffice call keeps failing
+  stops the connex pass with a named error in `ingest_state.last_error` (explicit errors over skipping), and an
+  awarded contract with neither an award date nor an awardee is not rechecked for an awardee.

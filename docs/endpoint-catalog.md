@@ -272,9 +272,9 @@ Akamai returns 403 outside a real browser.
 
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
-| QUERY  | `https://connex.rtvision.com/api/contract/list-out-for-bid` | `unclear` | sample, capture | not built |
-| QUERY  | `https://connex.rtvision.com/api/contract/list-upcoming` | `unclear` | sample | not built |
-| QUERY  | `https://connex.rtvision.com/api/contract/list-awarded` | `unclear` | sample, capture | not built |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-out-for-bid` | `unclear` | sample, capture | not built |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-upcoming` | `unclear` | sample | not built |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-awarded` | `unclear` | sample, capture | not built |
 | GET    | `https://connex.rtvision.com/api/contract/69335` | `unclear` | sample, capture | not built |
 | QUERY  | `https://connex.rtvision.com/api/option/agency` | `unclear` | capture | not built |
 | GET    | `https://connex.rtvision.com/api/auth/terms` | `unclear` | docs | not built |

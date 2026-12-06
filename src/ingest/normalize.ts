@@ -79,6 +79,26 @@ export function normalizeAddress(street: string | null, city: string | null): st
   return words.length === 0 || cityNorm === '' ? null : `${words.join(' ')}|${cityNorm}`;
 }
 
+// `agency_id`: `county-<name>` for "<name> County", `city-<name>` for "City of <name>", else the whole name; a trailing ", MN" is dropped.
+export function agencyId(name: string): string {
+  const base = name.replace(/,\s*MN$/i, '').trim();
+  const county = /^(.+?)\s+County$/i.exec(base);
+  const city = /^City of\s+(.+)$/i.exec(base);
+  const [prefix, rest] = county ? ['county-', county[1]] : city ? ['city-', city[1]] : ['', base];
+  const slug = rest
+    .toLowerCase()
+    .replace(/['’.]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return prefix + slug;
+}
+
+const CENTRAL_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+export function centralDate(date: Date): string {
+  return CENTRAL_DATE.format(date);
+}
+
 export function usDateToIso(value: string): string | null {
   const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
   if (match === null) return null;

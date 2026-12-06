@@ -27,9 +27,9 @@ Connex (`https://connex.rtvision.com`):
 
 | Endpoint                                                | Use                                                    |
 | ------------------------------------------------------- | ------------------------------------------------------ |
-| `QUERY /api/contract/list-out-for-bid?limit=&offset=`   | Contracts open for bids, all states                    |
-| `QUERY /api/contract/list-upcoming?limit=&offset=`      | Contracts planned, not yet advertised                  |
-| `QUERY /api/contract/list-awarded?limit=&offset=`       | Awarded contracts since 2007                           |
+| `QUERY` or `GET /api/contract/list-out-for-bid?limit=&offset=` | Contracts open for bids, all states     |
+| `QUERY` or `GET /api/contract/list-upcoming?limit=&offset=`    | Contracts planned, not yet advertised   |
+| `QUERY` or `GET /api/contract/list-awarded?limit=&offset=`     | Awarded contracts since 2007            |
 | `GET /api/contract/<id>`                                | One contract: ad text, dates, major items, owner       |
 | `QUERY /api/option/agency?limit=&offset=`               | Agency names and ids                                   |
 | `GET /api/auth/terms`                                   | Terms text (HTML)                                      |
@@ -39,7 +39,9 @@ The list calls use the HTTP `QUERY` method with a JSON body: `{"includeNullGeome
 "sortColumn":"bidOpening"|"award","bbox":{xmin,ymin,xmax,ymax}}` (Web Mercator). Leave out `bbox` for every
 contract. `limit` and `offset` page the list; `limit=6000` returned all 5,595 awarded rows at once (4.6 MB with
 geometry). `sortDirection` is ignored: rows come oldest first with null dates last. `meta.totalRows` gives the
-count. Filter to `state == "Minnesota"` client-side; no state filter was found.
+count. Filter to `state == "Minnesota"` client-side; no state filter was found. A plain `GET` on the same list
+paths, with no body, returns the same full lists (27, 320 and 5,595 rows on 2026-12-06); `POST` answers 404.
+Ingestion uses `GET`, since it is not known whether a Worker's `fetch` can send `QUERY`.
 
 OneOffice, per agency (`https://<appSite.fqdn>`, for example `mn-ci-bloomington.app.rtvision.com`), keyed by
 `appUid` from `/api/contract/<id>`:
@@ -59,11 +61,13 @@ List rows: `id` (Connex contract id, the key), `name`, `number` (agency contract
 `bidOpening` (ISO UTC), `workTypes`, `type`, `bidStatus` (out-for-bid) or `award` and `completion` (dates,
 awarded).
 
-Detail (`/api/contract/<id>`): `number`, `name`, `projects` (state aid or county project numbers such as
+Detail (`/api/contract/<id>`, wrapped in `{"data": ..., "meta": ...}`; an unknown id answers 404 with `data:
+null`): `number`, `name`, `projects` (state aid or county project numbers such as
 `SAP 010-611-023` or `CP 001-090-050`), `bidOpening`, `award`, `start`, `constructionStart`,
 `constructionEnd`, `description`, `constructionLocation`, `city`, `highestFunding` (Local, State, Federal),
-`type`, `workTypes`, `dbe`, `majorItems` (item code, description, unit, quantity), `abbreviatedText` (the ad
-for bid), owner and engineer name, address, phone and email (the agency's engineer), `contractorId` (Connex
+`type` (`{id, name}`), `workTypes` (`[{workType: {id, name}}]`), `dbe`, `majorItems` (item code, description,
+unit, quantity), `abbreviatedText` (the ad for bid), `fullAdUrl`, owner and engineer name, address (`{line1,
+line2, city, state, zipCode, country}`), phone and email (the agency's engineer), `contractorId` (Connex
 contractor id), `appUid`, `appSite.fqdn`, `releaseToPublic`.
 
 OneOffice: the organization `name` holds the awarded contractor with its address in brackets (`C.S. McCrossan
@@ -80,6 +84,16 @@ Scott County 73, Carver 45, Hennepin 69, Ramsey 39, Dakota 21, Anoka 15, Rochest
 Bloomington 70, Lakeville 67, Roseville 64, Burnsville 37, Brooklyn Park 33, Eagan 22, Minneapolis 22, and
 others. Incremental: the out-for-bid and upcoming lists daily (small); the awarded list daily, new or changed
 ids only; detail and OneOffice calls for new ids.
+
+## Ingestion
+
+`src/ingest/connex.ts`, daily. Each tick reads the three lists (Minnesota rows; a contract on two lists counts
+as its later stage), marks contracts gone from every list removed and awards gone from the awarded list removed,
+then fetches the detail of each contract that is new, came back, is out for bid, or whose list name, number,
+bid opening or award date moved, plus recent awards (90 days) still without an awardee. Open bids go first,
+then upcoming, then awards newest first, at most 400 contracts a tick; the pass resumes on the next tick. Awarded
+contracts add two OneOffice calls for the awardee. A contract whose detail answers 404 is stored from its list
+row. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
 
 ## Quirks
 
