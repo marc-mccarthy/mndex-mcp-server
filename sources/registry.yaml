@@ -250,3 +250,29 @@
   status: verified
   priority: 2
   notes: Adobe Experience Manager; JSON at /content/mndakotacountywebsite/us/en/main/<path>.model.json. Due dates are prose without a year. Construction and transportation bids are on QuestCDN (never fetched). No awardees.
+
+- id: anoka-county-bids
+  name: Anoka County current and awarded bids and proposals, and highway bid advertisements (county website)
+  agency: Anoka County (Purchasing; Highway Department)
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://www.anokacountymn.gov/288/Current-Bids-and-Proposals
+  auth: none
+  terms_summary: footer "All content © 2006-2026 Anoka County, MN and its representatives. All rights reserved."; no bot or reuse terms; robots.txt allows /288 and /338 with Crawl-delay 10
+  terms_url: https://www.anokacountymn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: ask Anoka County Purchasing for written OK to republish and a bid and award feed (documents are on Public Purchase and QuestCDN, both of which ban robots)
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: fetch /288 and /338 daily; diff rows by Bid# (project number for highway bids); removed_at when a row drops out
+  est_records: 10 current, 34 awarded, 1 highway bid
+  join_keys: Bid#, highway project number (SP), awardee company name, agency (Anoka County)
+  sample_path: samples/anoka-county-bids/
+  fixture_path: fixtures/anoka-county-bids.json
+  status: verified
+  priority: 1
+  notes: CivicPlus HTML tables keyed by data-th. Awarded table has awardee and amount (free text, often blank). Current rows stay past their opening date. Bids.aspx module unused. Honor Crawl-delay 10.

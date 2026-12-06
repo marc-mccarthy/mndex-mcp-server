@@ -193,3 +193,25 @@ Each section is headed by the source id from `sources/registry.yaml`:
 
 Dakota's construction and transportation bids are on QuestCDN (groups `7956508` and `6261`), catalogued under
 `questcdn`.
+
+### anoka-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.anokacountymn.gov/288/Current-Bids-and-Proposals` | `unclear` | sample, capture | not built |
+| GET    | `https://www.anokacountymn.gov/338/Advertisements-for-Bid` | `unclear` | sample, capture | not built |
+| GET    | `https://www.anokacountymn.gov/DocumentCenter/View/44527` | `unclear` | docs | not built |
+| GET    | `https://www.anokacountymn.gov/Bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/antiforgery` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/v1/SplashModal/Get` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Pages/MenuMain/HiddenMainSubMenus` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/anokacountymn.gov/domain.json` | `unclear` | capture | not built |
+| POST   | `https://www.google-analytics.com/g/collect` | `unclear` | capture | not built |
+
+Anoka's highway plans are on QuestCDN (group `6091`), catalogued under `questcdn`; its bid documents are on
+Public Purchase, catalogued under `public-purchase`.

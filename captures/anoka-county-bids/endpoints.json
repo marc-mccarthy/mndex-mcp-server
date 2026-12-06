@@ -1,0 +1,476 @@
+{
+  "source": "anoka-county-bids",
+  "updatedAt": "2026-12-06T16:28:58.113Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/anokacountymn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/288/Current-Bids-and-Proposals",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/Bids.aspx",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://www.anokacountymn.gov/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ibt",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://breeze.aimon.applicationinsights.io/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc-int.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "callback",
+        "key",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 6
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacounty.us/101/Services",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacountymn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacountymn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacountymn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacountymn.gov/api/v1/SplashModal/Get",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.anokacountymn.gov/Services/ValidateEmail.ashx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.anokacountymn.gov/288",
+        "https://www.anokacountymn.gov/338/Advertisements-for-Bid",
+        "https://www.anokacountymn.gov/Bids.aspx"
+      ],
+      "count": 3
+    }
+  ]
+}

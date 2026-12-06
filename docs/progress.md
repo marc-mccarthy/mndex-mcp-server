@@ -55,3 +55,8 @@ PART 0 COMPLETE
   awardees. Construction and transportation bids are on QuestCDN (never fetched). Terms require only lawful use
   with a copyright footer and no reuse grant, so automation_allowed unclear; access-options row added. Next:
   Anoka County bids, then Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `anoka-county-bids` verified, priority 1. CivicPlus HTML pages, plain HTTP:
+  10 current solicitations, 34 awarded ones with awardee and amount (the first metro county source with
+  awards), and highway bid openings. Documents are on Public Purchase and QuestCDN. Footer "All rights
+  reserved" and no other terms, so automation_allowed unclear; access-options row added. Next: Public Purchase
+  (its user agreement bans robots), then Washington, Scott, Carver.

@@ -1,0 +1,37 @@
+{
+  "current_solicitations": [
+    {
+      "Bid#": "2099-01",
+      "Description": "<strong>RFB - Example Parking Lot Resurfacing</strong><div><br></div><div class=\"\">Authorized Representative: <a href=\"mailto:pat.example@example.gov\">Pat.Example@example.gov</a></div><div><br></div><div class=\"\">Bids will be accepted <strong>via email</strong> to: <a href=\"mailto:pat.example@example.gov\">Pat.Example@example.gov</a> no later than 3:00 PM on Tuesday, December 22, 2026.</div>",
+      "Opening Date": "12/22/2026"
+    },
+    {
+      "Bid#": "N/A",
+      "Description": "<strong>LOI – Example Youth Services Letter of Interest</strong> (Not posted on Public Purchase)<div><br></div><div class=\"\">Letter of Interest accepted <strong>via email</strong> to: <a href=\"mailto:sam.example@example.gov\">Sam.Example@example.gov</a> no later than 4:30 PM on Friday, December 18, 2026.</div>",
+      "Opening Date": "12/18/2026"
+    }
+  ],
+  "awarded_solicitations": [
+    {
+      "Bid #": "2099-02",
+      "Description": "RFB - Example Garage Roof Replacement",
+      "Awarded To": "Example Roofing Co.",
+      "Award Amount (if available)": "$123,456.00"
+    },
+    {
+      "Bid #": "2099-03",
+      "Description": "RFP - Example Software",
+      "Awarded To": "No Award - Bids rejected",
+      "Award Amount (if available)": ""
+    }
+  ],
+  "highway_bids": [
+    {
+      "opening": "Tuesday, January 12, 2099 10:00 AM",
+      "project_number": "SP 002-999-001",
+      "location": "City of Example, Anoka County",
+      "title": "Intersection of CSAH 99 and CR 999",
+      "document_url": "/DocumentCenter/View/99999"
+    }
+  ]
+}
