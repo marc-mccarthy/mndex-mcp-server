@@ -897,7 +897,7 @@
   access_method: none
   url: https://www.edinamn.gov/bids.aspx
   auth: none, but Cloudflare returns a 403 challenge to plain HTTP and headless Chrome; a Playwright browser reads the site
-  terms_summary: 'no terms of use, reuse or bot clause found; robots.txt (read in a browser) disallows /bids.aspx and /CivicAlerts.aspx for named AI and SEO crawlers (ClaudeBot and others), Crawl-delay 10 for all'
+  terms_summary: "no terms of use, reuse or bot clause found; robots.txt (read in a browser) disallows /bids.aspx and /CivicAlerts.aspx for named AI and SEO crawlers (ClaudeBot and others), Crawl-delay 10 for all"
   terms_url: none
   automation_allowed: unclear
   better_route: the city's QuestCDN plan room (group 7223; QuestCDN terms forbid scraping, needs-human), or a bid and RFP feed from the City of Edina

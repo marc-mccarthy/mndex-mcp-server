@@ -10,7 +10,18 @@
           "type": -2,
           "extension": "xlsx",
           "isEdoc": true,
-          "data": ["2026.09 Detail Report Spreadsheet", 9000101, null, -2, null, -2, "xlsx", 17, "10/6/2026 9:00:00 AM", "10/6/2026 9:00:02 AM"]
+          "data": [
+            "2026.09 Detail Report Spreadsheet",
+            9000101,
+            null,
+            -2,
+            null,
+            -2,
+            "xlsx",
+            17,
+            "10/6/2026 9:00:00 AM",
+            "10/6/2026 9:00:02 AM"
+          ]
         },
         {
           "name": "2026.09 Monthly Report",

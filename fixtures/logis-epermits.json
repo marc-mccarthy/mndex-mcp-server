@@ -1,8 +1,5 @@
 {
-  "cities": [
-    { "code": "mg", "name": "Maple Grove", "permitPrefix": "MG" },
-    { "code": "ed", "name": "Edina", "permitPrefix": "ED" }
-  ],
+  "cities": [{ "code": "mg", "name": "Maple Grove", "permitPrefix": "MG" }, { "code": "ed", "name": "Edina", "permitPrefix": "ED" }],
   "searchPage": {
     "url": "https://epermits.logis.org/search.aspx?city=mg",
     "hiddenFields": {
