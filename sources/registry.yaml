@@ -991,3 +991,29 @@
   status: skipped
   priority: 3
   notes: The page links "View Public Works Projects Out for Bid" to QuestCDN and lists nothing itself. RFPs (water meter replacement, CMaR for Vetter Stone Amphitheater and the airport tower) appear only as PDFs in City Council agenda packets on public.destinyhosted.com (not evaluated). Revisit if the city fills the bids table.
+- id: minneapolis-permits
+  name: City of Minneapolis CCS Permits (Open Data, ArcGIS FeatureServer)
+  agency: City of Minneapolis, Construction Code Services
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: api
+  url: https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0
+  auth: none
+  terms_summary: 'item license CC0: "City of Minneapolis has waived all copyright and related or neighboring rights to Open Data"; no warranty of completeness or accuracy; services.arcgis.com has no robots.txt'
+  terms_url: https://opendata.minneapolismn.gov/datasets/cityoflakes::ccs-permits/about
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (republished in full, a day behind)
+  incremental_strategy: daily query for issueDate or completeDate in the last 14 days plus every permit with an active status (about 24,500 rows); monthly full pass paged by permitNumber for other status changes and removed_at; upsert by permitNumber with content_hash
+  est_records: 402744 (issued 2016-12-01 to 2026-12-04; about 40,000 a year)
+  join_keys: APN = Hennepin PID, state_pin '27053-' || APN (3 of 3 checked matched metrogis-parcels); Display site address; applicantName (contractor, free text, no license number); fullName (owner)
+  sample_path: samples/minneapolis-permits/
+  fixture_path: fixtures/minneapolis-permits.json
+  status: verified
+  priority: 1
+  notes: Building (Res, Commercial, Site, Wrecking), Plumbing and Mechanical permits with value, fees, scope, status, milestone, issue and completion dates. OBJECTID is not stable; key by permitNumber. Point geometry duplicated as Latitude and Longitude attributes, so fetch with returnGeometry=false.

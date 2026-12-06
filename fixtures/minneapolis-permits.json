@@ -1,0 +1,90 @@
+{
+  "objectIdFieldName": "OBJECTID",
+  "exceededTransferLimit": false,
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 1,
+        "Display": "100 EXAMPLE AVE S",
+        "APN": "0000000000001",
+        "Longitude": -93.25,
+        "Latitude": 44.95,
+        "Neighborhoods_Desc": "Sampleton",
+        "Wards": "1",
+        "applicantName": "Example Masonry Inc",
+        "permitNumber": "BLDG0000001",
+        "dwellingUnitsNew": "0",
+        "dwellingUnitsEliminated": "0",
+        "permitType": "Res",
+        "occupancyType": "SFD",
+        "workType": "Misc",
+        "status": "Issued",
+        "milestone": "Final Inspection",
+        "permit_Value": 5000,
+        "totalFees": 170.5,
+        "comments": "Rebuild example chimney above roof",
+        "issueDate": 1796400000000,
+        "completeDate": null,
+        "fullName": "JANE Q SAMPLE",
+        "applicantAddress1": "1 Fake St N",
+        "applicantCity": "Sampleton"
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 2,
+        "Display": "200 FICTION ST S",
+        "APN": "0000000000002",
+        "Longitude": -93.27,
+        "Latitude": 44.97,
+        "Neighborhoods_Desc": "Downtown Example",
+        "Wards": "7",
+        "applicantName": "EXAMPLE CONSTRUCTION",
+        "permitNumber": "BLDG0000002",
+        "dwellingUnitsNew": "12",
+        "dwellingUnitsEliminated": "0",
+        "permitType": "Commercial",
+        "occupancyType": "Apartment",
+        "workType": "New",
+        "status": "Closed",
+        "milestone": "Closed",
+        "permit_Value": 2500000,
+        "totalFees": 18250.75,
+        "comments": "New example 12-unit apartment building",
+        "issueDate": 1767225600000,
+        "completeDate": 1790000000000,
+        "fullName": "EXAMPLE HOLDINGS LLC",
+        "applicantAddress1": "2 Sample Rd",
+        "applicantCity": "Faketown"
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 3,
+        "Display": "300 PRETEND AVE N",
+        "APN": "0000000000003",
+        "Longitude": -93.3,
+        "Latitude": 45,
+        "Neighborhoods_Desc": "Sampleton",
+        "Wards": "4",
+        "applicantName": "Example Heating & Plumbing",
+        "permitNumber": "BLDG0000003",
+        "dwellingUnitsNew": "0",
+        "dwellingUnitsEliminated": "0",
+        "permitType": "Mechanical",
+        "occupancyType": null,
+        "workType": "ExistRes",
+        "status": "Expired",
+        "milestone": "Inspection",
+        "permit_Value": 0,
+        "totalFees": 75,
+        "comments": null,
+        "issueDate": 1735689600000,
+        "completeDate": null,
+        "fullName": "JOHN EXAMPLE",
+        "applicantAddress1": "3 Mock Blvd",
+        "applicantCity": "Sampleton"
+      }
+    }
+  ]
+}

@@ -240,3 +240,10 @@ PART 0 COMPLETE
   goes to the home page; robots.txt allows the page. access-options row added. No sample saved: the page has no
   bid data, and saving its HTML from the browser needs a decode step this run cannot use. This finishes the
   largest-city bid pages on the list. Next: building permits (metro counties and the largest cities).
+- 2026-12-06, Part 1 discovery: `minneapolis-permits` verified, priority 1. The City's CCS_Permits ArcGIS
+  FeatureServer (CC0, no auth, 2000 per page): 402,744 building, plumbing, mechanical and wrecking permits
+  issued 2016-12-01 to 2026-12-04, republished daily. Each has the permit number, type, status, value, fees, scope,
+  issue and completion dates, the applicant (usually the contractor) and the owner. APN is the Hennepin PID: 3 of 3
+  checked matched `metrogis-parcels` with the same address. OBJECTID is not stable, so key by permitNumber;
+  incremental by date window plus active statuses, with a monthly full pass. automation_allowed yes; cost_model
+  free. Next: St. Paul permits, then the other largest cities and the metro counties.
