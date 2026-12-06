@@ -461,3 +461,12 @@ PART 0 COMPLETE
   Inver Grove Heights, Andover, Brooklyn Center, Savage, Fridley, Oakdale, Chaska, Ramsey, Prior Lake,
   Shoreview, Winona, Owatonna, Austin, Elk River, Rosemount, Hastings, Faribault), checking the 20 largest
   first.
+- 2026-12-06, Part 1 discovery: `anoka-hennepin-schools-bids` needs-human, priority 2. The district's
+  Procurement page (Finalsite) lists requests for quotes, bids, proposals and information by title and post
+  link; 6 open bids on 2026-12-06 (HVAC, skylights, serving equipment, E-Rate, food). Cloudflare 403s plain
+  HTTP and headless Chrome; Playwright read the list once and was challenged on a post. DECISION:
+  needs-human like `metro-council-bids`. No awards published. Sample from the Playwright snapshot; fixture
+  and access-options row added. Next: Minneapolis Public Schools (procurement.mpls.k12.mn.us) and Saint Paul
+  Public Schools (spps.org advertised bids, GetAll), then the cities past the 20 largest (Shakopee,
+  Maplewood, Richfield, Cottage Grove, Roseville), then Part 1's docs/schema/normalized.md and
+  docs/tool-ideas.md, which do not exist yet.

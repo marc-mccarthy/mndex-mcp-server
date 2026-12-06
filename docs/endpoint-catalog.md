@@ -689,6 +689,16 @@ The portal landing page makes no data requests; record search needs an account.
 | ------ | ---- | ----- | -------- | ---- |
 | GET    | `https://www.anokacountymn.gov/1831/Food-Service-License` | `open` | docs | not built |
 
+### anoka-hennepin-schools-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ahschools.us/purchasing` | `unclear` | capture, sample | not built |
+| GET    | `https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/<slug>` | `unclear` | sample | not built |
+| POST   | `https://www.ahschools.us/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d8c8e79b64c96/CvUFimrvC_oBWLc4jugU--E6hi69cA9Zvc2N-ZU06cRrgsdcfOnjj5QdoEREd8DM4kP3paW1Xy0uzKJCmFRxVw8-HRt05liylgMmluTec9AQJGNRx4hhzxtm2DjWaU0r` | `unclear` | capture | not built |
+
+Cloudflare challenges plain HTTP and headless Chrome; the sample is a Playwright snapshot of the list.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |

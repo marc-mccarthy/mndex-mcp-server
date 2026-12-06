@@ -1,0 +1,34 @@
+{
+  "source": "anoka-hennepin-schools-bids",
+  "updatedAt": "2026-12-06T19:03:09.019Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www.ahschools.us/purchasing",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.ahschools.us/purchasing"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ahschools.us/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d8c8e79b64c96/CvUFimrvC_oBWLc4jugU--E6hi69cA9Zvc2N-ZU06cRrgsdcfOnjj5QdoEREd8DM4kP3paW1Xy0uzKJCmFRxVw8-HRt05liylgMmluTec9AQJGNRx4hhzxtm2DjWaU0r",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.ahschools.us/purchasing"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    }
+  ]
+}

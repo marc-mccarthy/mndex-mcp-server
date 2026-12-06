@@ -1771,3 +1771,29 @@
   status: skipped
   priority: 3
   notes: Anoka County "does NOT issue permits nor inspect permitted projects" and keeps no septic records within municipalities (cities permit; some Linwood Township records). It licenses and inspects food and lodging but publishes no results. Skipped because only a data request would yield the records.
+- id: anoka-hennepin-schools-bids
+  name: Anoka-Hennepin School District (ISD 11) requests for quotes, bids and proposals
+  agency: Anoka-Hennepin School District, Procurement
+  part: 1
+  audience: contractors, subcontractors, suppliers, service providers
+  level: district
+  record_type: bid
+  access_method: page_html
+  url: https://www.ahschools.us/purchasing
+  auth: none, but Cloudflare returns 403 to plain HTTP and headless Chrome; Playwright passed once, then was challenged
+  terms_summary: no site terms or reuse clause found; robots.txt Crawl-delay 5 and does not disallow /purchasing or /services/
+  terms_url: https://www.ahschools.us/purchasing
+  automation_allowed: unclear
+  better_route: crawler allowlisting or a bid feed, and a written OK to republish, from the district's Procurement Department
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: as posted (6 open bids on 2026-12-06)
+  incremental_strategy: daily read of the four lists; key by bid number (e.g. 27027B), first_seen_at marks new bids
+  est_records: about 60 bids and quotes a fiscal year (FY 2026 reached at least 26054B)
+  join_keys: bid number with agency ISD 11; school name in the title; no address, parcel or contractor
+  sample_path: samples/anoka-hennepin-schools-bids/
+  fixture_path: fixtures/anoka-hennepin-schools-bids.json
+  status: needs-human
+  priority: 2
+  notes: Finalsite page with Request for quotes, bids, proposals and information lists (title and post link only); posts hold the advertisement. Construction (HVAC, skylights, roofing, paving, pools) and goods and E-Rate services. No awards published. DECISION (docs/progress.md) needs-human like metro-council-bids, since a Worker's plain fetch gets the Cloudflare 403. MNdex does not evade bot protection.

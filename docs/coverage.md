@@ -77,6 +77,15 @@ The other largest cities are not evaluated yet.
 - Newspaper legal notices, including bid ads, all counties: `public-notice-mn` (needs-human: terms are
   non-commercial only and forbid storing the notices).
 
+### School districts
+
+| District | Bids |
+| -------- | ---- |
+| Anoka-Hennepin (ISD 11) | `anoka-hennepin-schools-bids` (needs-human: Cloudflare; 6 open bids on 2026-12-06, construction and goods, no awards) |
+
+Minneapolis Public Schools (procurement.mpls.k12.mn.us) and Saint Paul Public Schools (spps.org, bids
+through GetAll) are not evaluated yet.
+
 ## Part 2: Minnesota businesses
 
 Not started.
