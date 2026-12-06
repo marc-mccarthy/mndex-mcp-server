@@ -730,3 +730,16 @@ endpoints (analytics, accessibility widget, Drupal asset APIs from script finds)
 
 Each month's PDFs have their own path under `/wp-content/uploads/<YYYY>/<MM>/`; read the links from the
 reports page. `captures/brooklyn-park-permits/endpoints.json` holds the eSuite page's other requests.
+
+### bsa-online
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://bsaonline.com/Home/MunicipalityHome?uid=2691` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/BuildingDepartmentRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/AdvancedRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/SpecialAssessmentRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/TermsOfUse/BsaoTermsOfUse` | `blocked-terms` | docs | not built |
+
+The terms ban bots and commercial use without BS&A's written consent; the legal routes are in
+`docs/access-options.md`.

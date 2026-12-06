@@ -1173,3 +1173,29 @@
   status: verified
   priority: 1
   notes: Valuation report has status, created date, Issued To (contractor), address, fees, square footage and improvement value, grouped by permit type; the event report adds issue date and scope comment. SSRS text PDFs, not scanned. eSuite public search (nwesuite.brooklynpark.org) caps type searches at 100 permits, oldest first, so it serves single-address history only.
+- id: bsa-online
+  name: BS&A Online building department and property records (City of Plymouth, uid 2691, and other BS&A municipalities)
+  agency: BS&A Software (hosts permit, assessing and special-assessment records for the City of Plymouth and other local governments)
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: none
+  url: https://bsaonline.com/Home/MunicipalityHome?uid=2691
+  auth: none to search; account to apply or pay
+  terms_summary: 'Terms forbid bots: "BS&A Software expressly prohibits the use of any software, including scripts, bots, automated processes ... to scrape data, content, products or services made available by or through bsaonline.com"; "Use of this service for commercial benefit, either monetary or informational, is prohibited" except listed cases; robots.txt allows * but disallows ClaudeBot, GPTBot and other AI crawlers'
+  terms_url: https://bsaonline.com/TermsOfUse/BsaoTermsOfUse
+  automation_allowed: no
+  better_route: written consent or a data license from BS&A Software, or a permit export (CSV or monthly report) from each city's building division, starting with Plymouth Building Inspection (inspections@plymouthmn.gov)
+  access_mode: stored
+  cost: unknown (commercial use needs BS&A's written consent)
+  cost_model: unclear
+  update_frequency: daily
+  incremental_strategy: n/a until licensed or exported by the city
+  est_records: unknown (Plymouth issued 3,683 permits in Q3 2023 per its quarterly report)
+  join_keys: parcel number (Hennepin PID), address, permit number, contractor name
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer.

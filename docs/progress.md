@@ -292,3 +292,10 @@ PART 0 COMPLETE
   oldest first, so it cannot list new permits. Terms ban reuse without written consent but have no bot clause,
   so automation_allowed unclear, as for `brooklyn-park-bids`; cost_model free; access-options row added.
   Next: Plymouth, Maple Grove and the other largest cities' permits, then the metro counties.
+- 2026-12-06, Part 1 discovery: `bsa-online` needs-human, priority 1 (Plymouth permits). Plymouth's only public
+  permit record is BS&A Online (uid 2691), whose terms forbid "scripts, bots, automated processes ... to scrape
+  data" and commercial use without BS&A's written consent, so automation_allowed no; fetched only robots.txt,
+  the Plymouth home page and the terms page, with no capture or sample. The city site has no permit report or
+  open-data layer. Entry made per platform, like `questcdn`, since other cities may use BS&A; access-options
+  row added. Next: Maple Grove and the other largest cities' permits (check each for BS&A first), then the
+  metro counties.
