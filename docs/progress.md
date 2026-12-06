@@ -232,3 +232,11 @@ PART 0 COMPLETE
   BLOCKED: st-louis-park-bids PDF sample: the PDF loads in the browser (200, 158,285 bytes), but decoding it
   out of the session needs `base64 -D`, which this run's permissions refuse ("requires approval"). Next:
   Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `mankato-bids` skipped. Granicus OpenCities site behind Akamai (403 to plain HTTP
+  and to curl with browser headers; headless Chrome and a Playwright browser work). The "Bids and Requests for
+  Proposals" page lists nothing: one link to the city's QuestCDN plan room (group 7383, added to the plan-room
+  list; never fetched) and an unfilled "INSERT BIDS TABLE" placeholder. RFPs appear only as PDFs in City Council
+  agenda packets (public.destinyhosted.com, not evaluated). No terms: the footer's "Disclaimer & Copyright" link
+  goes to the home page; robots.txt allows the page. access-options row added. No sample saved: the page has no
+  bid data, and saving its HTML from the browser needs a decode step this run cannot use. This finishes the
+  largest-city bid pages on the list. Next: building permits (metro counties and the largest cities).

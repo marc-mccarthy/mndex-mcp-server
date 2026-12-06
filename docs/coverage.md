@@ -55,6 +55,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) |         |             |
 | St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) |         |             |
 | Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs |         |             |
+| Mankato     | none: `mankato-bids` skipped, the city bids page only links its QuestCDN plan room; RFPs appear in council packets |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 
 The other largest cities are not evaluated yet.

@@ -965,3 +965,29 @@
   status: verified
   priority: 2
   notes: One server-rendered table of all legal notices (date, notice type with PDF link, description). Deadlines and scope are only in the PDFs, which load in a browser but were not saved (decoding a binary from the browser session needs a step this unattended run cannot use). No awardees. The old /business/bid-notices URL is gone. Ingest needs a browser-grade fetch or the owner's OK; a Worker fetch may get Akamai's 403 (not tested from Workers).
+- id: mankato-bids
+  name: City of Mankato Bids and Requests for Proposals (Granicus OpenCities city website)
+  agency: City of Mankato
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: none
+  url: https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals
+  auth: none, but Akamai returns 403 to plain HTTP (curl with browser headers too); headless Chrome and a Playwright browser read the site
+  terms_summary: 'footer "© 2026 City of Mankato, MN"; its "Disclaimer & Copyright" and "Privacy Statement" links point to the home page, so no terms of use, reuse or bot clause exist; robots.txt (read in a browser) disallows only a disc golf page, staff directory and sandbox paths'
+  terms_url: none
+  automation_allowed: unclear
+  better_route: the city's QuestCDN plan room (group 7383; QuestCDN terms forbid scraping, needs-human), or a bid and RFP feed from the City of Mankato
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: n/a
+  incremental_strategy: n/a
+  est_records: 0 listed; the page holds one QuestCDN link and an unfilled "INSERT BIDS TABLE" placeholder
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: The page links "View Public Works Projects Out for Bid" to QuestCDN and lists nothing itself. RFPs (water meter replacement, CMaR for Vetter Stone Amphitheater and the airport tower) appear only as PDFs in City Council agenda packets on public.destinyhosted.com (not evaluated). Revisit if the city fills the bids table.

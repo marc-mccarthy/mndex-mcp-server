@@ -578,3 +578,14 @@ Machine row is how the item shape was seen while the live list was empty.
 Akamai returns 403 to plain HTTP for the page and the PDFs; both load in a Playwright browser. The capture's rows
 are Google Analytics beacons. Specifications and bid tabulations are in the city's OneOffice/BidVAULT plan room
 (`https://mn-ci-st-louis-park.app.rtvision.com/`), not evaluated and never fetched.
+
+### mankato-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals` | `unclear` | capture | not built |
+
+No bid listing exists: the page holds one link to the city's QuestCDN plan room (group 7383, catalogued under
+`questcdn`; never fetched) and an unfilled "INSERT BIDS TABLE" placeholder. Akamai returns 403 to plain HTTP;
+headless Chrome and a Playwright browser get 200. The capture's other rows are analytics beacons, Google Maps
+scripts and OpenCities script finds (`/api/v1/myarea/search` and others), none about bids.

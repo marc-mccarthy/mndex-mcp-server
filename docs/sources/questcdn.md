@@ -47,5 +47,6 @@ saved. No other posting page was fetched or captured.
 | City of Coon Rapids            | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=&group=7163&provider=7163` |
 | City of Eden Prairie           | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=5167361&group=1081` |
 | City of Edina                  | `https://qcpi.questcdn.com/cdn/posting/?projType=&group=7223&provider=7223`                     |
+| City of Mankato                | `https://qcpi.questcdn.com/cdn/posting/?projType=&group=7383&provider=7383`                     |
 
 Discovery adds an owner here when a county, city or district bid page points to QuestCDN.

@@ -1,0 +1,330 @@
+{
+  "source": "mankato-bids",
+  "updatedAt": "2026-12-06T17:40:04.117Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://c.go-mpulse.net/api/config.json",
+      "query": [
+        "acao",
+        "ak.ai",
+        "d",
+        "key",
+        "plugins",
+        "si",
+        "sl",
+        "t",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "status": 204,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/mankatomn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "query": [
+        "csp_test"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://c.go-mpulse.net/api/config.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps-api-v3/api/js/65/14a",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps-api-v3/api/js/65/14a/main.js",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js/GeoPhotoService.GetMetadata",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js/GeoPhotoService.SingleImageSearch",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/mapConfigs:batchGet",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.gstatic.com/maps-api-v3/api/images/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail",
+      "query": [
+        "hl"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/tile",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/v1/myarea/search",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/v1/myarea/searchbyid",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.mankatomn.gov/api/v1/myarea/searchfuzzy",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals"
+      ],
+      "count": 1
+    }
+  ]
+}
