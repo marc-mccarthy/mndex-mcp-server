@@ -28,7 +28,8 @@ row is keyed by method, origin and path only.
 - `key`: a free API key or token is needed (`needs-human` until the owner gets one).
 - `login`: only behind an account (`needs-human`; never automated by discovery).
 - `paid`: a fee or license agreement is needed (`needs-human`; never ordered by discovery).
-- `blocked-terms`: the terms or robots.txt forbid automated access; never called.
+- `blocked-terms`: the terms or robots.txt forbid automated access. Discovery still captures it; the
+  terms are quoted in `docs/sources/<id>.md` so the owner can judge whether its data may be republished.
 
 **Evidence**: `docs` (the source's official API or file documentation), `sample` (a sample saved under
 `samples/<source_id>/`), `capture` (recorded by `pnpm capture` in `captures/<source_id>/endpoints.json`).
