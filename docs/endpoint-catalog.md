@@ -147,3 +147,9 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | POST   | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_MRU_Update` | `unclear` | capture | not built |
 | GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/NUI_FRAMEWORK.PTGPLT_APP_TILE_FL.GBL` | `unclear` | capture | not built |
 | GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/PTGP_MENU.PTGP_GROUPLETS_FL.GBL` | `unclear` | capture | not built |
+
+### demandstar
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.demandstar.com/app/agencies/minnesota/ramsey-county/procurement-opportunities/98cdb2f5-ed67-485d-8b2e-291e644403e5/` | `blocked-terms` | docs | not built |

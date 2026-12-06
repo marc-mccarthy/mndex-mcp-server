@@ -42,3 +42,6 @@ PART 0 COMPLETE
   an event search over 876 awarded events. No awardee names or amounts for guests. No terms page, only an
   "All rights reserved" footer, so automation_allowed unclear; access-options row added. Next: Ramsey County
   bids, then Dakota, Anoka, Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `demandstar` needs-human. Ramsey County posts most solicitations on DemandStar,
+  whose terms ban robots, scraping and commercial data aggregation, so it is never fetched; access-options row
+  added. Next: Ramsey County's own "Open opportunities" pages, then Dakota, Anoka, Washington, Scott, Carver.

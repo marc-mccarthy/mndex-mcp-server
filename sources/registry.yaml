@@ -174,3 +174,28 @@
   status: verified
   priority: 1
   notes: PeopleSoft HTML with form POSTs (ICAction, ICStateNum, ICSID) and a guest session cookie; plain HTTP works, no bot check. No awardee names or amounts visible to guests, so no contract award signal.
+- id: demandstar
+  name: DemandStar (Euna OpenBid) bid network, used by Ramsey County and other agencies
+  agency: DemandStar Corporation (hosts bids for Ramsey County and other public agencies)
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: county
+  record_type: bid
+  access_method: none
+  url: https://www.demandstar.com/app/agencies/minnesota/ramsey-county/procurement-opportunities/98cdb2f5-ed67-485d-8b2e-291e644403e5/
+  auth: account to access bid documents; listing visibility not checked
+  terms_summary: 'Terms forbid bots: no "robot, spider, data scraping, crawler or other extraction tool ... to monitor or copy DemandStar''s web pages or Content"; no commercial data aggregation or republishing'
+  terms_url: https://network.demandstar.com/terms-of-use/
+  automation_allowed: no
+  better_route: data license from DemandStar / Euna; otherwise each agency's own bid page or official newspaper notice
+  access_mode: stored
+  cost: unknown (commercial license)
+  update_frequency: daily
+  incremental_strategy: n/a until licensed
+  est_records: unknown
+  join_keys: agency, bid number
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: Never fetched beyond robots.txt and the terms page (HARD RULE 2). Ramsey County posts most solicitations here and some on its own site.
