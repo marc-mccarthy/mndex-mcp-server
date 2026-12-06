@@ -1,0 +1,18 @@
+{
+  "openRfps": {
+    "url": "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+    "items": [{ "title": "RFP Example Services", "href": "/news/posts/rfp-example-services/" }],
+    "empty_text": "There are no open Requests for Proposal."
+  },
+  "post": {
+    "url": "https://www.moorheadmn.gov/news/posts/rfp-example-services/",
+    "title": "RFP Example Services",
+    "posted": "July 1, 2099",
+    "body": ["The City of Example seeks proposals from providers for example services."],
+    "documents": [
+      { "text": "Request for Proposal", "href": "/media/aaaa0001/2099-rfp-example-services.pdf" },
+      { "text": "Attachment 1", "href": "/media/aaaa0002/2099-rfp-example-services-attachments.pdf" }
+    ],
+    "timeline": ["RFP closes at 2:00 pm on August 1, 2099", "City Council approval of RFP selection on August 10, 2099"]
+  }
+}

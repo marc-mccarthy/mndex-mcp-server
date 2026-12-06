@@ -908,3 +908,36 @@ were fetched (`docs/sources/public-notice-mn.md`).
 
 The other URLs in `captures/mndot-lettings/endpoints.json` (Google Analytics, Google Translate, mn.gov
 pages named in page scripts) are site furniture, not data.
+
+### moorhead-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.moorheadmn.gov/business-development/bids-and-procurement/` | `open` | capture, sample | not built |
+| GET    | `https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/` | `open` | capture | not built |
+| GET    | `https://www.moorheadmn.gov/news/rfp-professional-services/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/news/posts/rfp-snow-removal-services/` | `open` | sample | not built |
+| GET    | `https://www.moorheadmn.gov/media/vuvb5xu4/2026-rfp-snow-removal-services.pdf` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/government/city-administration/website-copyright-and-licensing/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/robots.txt` | `open` | docs | not built |
+
+The RFP post row is the 2026-08-09 Wayback copy; the live post is gone. The other `/news/rfp-<department>/`
+feeds have the same shape (`docs/sources/moorhead-bids.md`). The other URLs in
+`captures/moorhead-bids/endpoints.json` (Google Analytics, Google site search, oEmbed and YouTube URLs from
+page scripts) are site furniture, not data.
+
+### moorhead-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.moorheadmn.gov/news/building-and-housing/` | `open` | capture | not built |
+| GET    | `https://www.moorheadmn.gov/news/posts/october-2026-building-housing-update/` | `open` | capture | not built |
+| GET    | `https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/5fhmhvdj/october-new-homes-2026.pdf` | `open` | sample | not built |
+| GET    | `https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/hcjpmatv/october-bpv-2026.pdf` | `open` | sample | not built |
+| GET    | `https://www.moorheadmn.gov/property-services/building-and-home-improvement/building-permits/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/property-services/building-and-home-improvement/permit-history/` | `open` | docs | not built |
+| GET, POST | `https://www.moorheadproperty.org/Disc.aspx` | `unclear` | docs | not built |
+
+moorheadproperty.org gates per-property permit history behind a disclaimer that must be accepted; only the
+disclaimer page was fetched (`docs/sources/moorhead-permits.md`). The other URLs in
+`captures/moorhead-permits/endpoints.json` are site furniture, not data.

@@ -1485,3 +1485,55 @@
   status: verified
   priority: 1
   notes: Every bidder's total and unit prices for every trunk highway contract, low bidder first, so it answers who bid, who won and at what price. The list needs ASP.NET postbacks (viewstate) but the CSV is a plain GET. Advertisements and apparent bid results cover the weeks before an abstract posts; the advertisement page was empty on 2026-12-06 (no letting scheduled).
+- id: moorhead-bids
+  name: City of Moorhead Open RFPs (GovStack city website news posts)
+  agency: City of Moorhead
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.moorheadmn.gov/business-development/bids-and-procurement/
+  auth: none
+  terms_summary: '"This website and its contents, unless otherwise specified or owned by another entity, are licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License"; attribution and share-alike required, "These requirements can be waived by requesting permission"; robots.txt disallows only /bin/, /config/, /install/, /umbraco/ and /views/'
+  terms_url: https://www.moorheadmn.gov/government/city-administration/website-copyright-and-licensing/
+  automation_allowed: yes
+  better_route: a share-alike waiver from the City of Moorhead (Governmental Affairs contact form), so MNdex need not license its derived bid data under CC BY-SA; construction plans and tabulations are on QuestCDN group 7465 (questcdn, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: fetch the bids page daily; for each item in the Open RFPs feed, fetch its news post and upsert by post URL with content_hash; a post that leaves the feed is closed (the post itself is deleted, so keep the stored copy and set removed_at)
+  est_records: 0 open on 2026-12-06; web search found 6 RFPs and RFQs from 2025 and 2026 (snow removal, asphalt materials, asphalt emulsions, native prairie maintenance, airport A/E RFQ, a demolition RFQ), so a handful a year
+  join_keys: post URL, RFP title, agency (City of Moorhead)
+  sample_path: samples/moorhead-bids/
+  fixture_path: fixtures/moorhead-bids.json
+  status: verified
+  priority: 3
+  notes: Non-engineering RFPs only (services, materials, airport); engineering construction bids, plans, addenda, tabulations and plan holders are on QuestCDN. Each RFP is a news post in an rfp-<department> category (/news/rfp-public-works/ and 8 others) with a posted date, description, PDF links and a closing timeline; the city deletes the post after it closes (the snow removal RFP 404s; its shape comes from a 2026-08-09 Wayback copy). No awardees.
+- id: moorhead-permits
+  name: City of Moorhead monthly New Homes and Building Permit Valuation reports (PDF)
+  agency: City of Moorhead, Building Codes Division
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_html
+  url: https://www.moorheadmn.gov/news/building-and-housing/
+  auth: none
+  terms_summary: '"This website and its contents, unless otherwise specified or owned by another entity, are licensed under the Creative Commons Attribution-ShareAlike 3.0 Unported License"; attribution and share-alike required, "These requirements can be waived by requesting permission"; robots.txt disallows only /bin/, /config/, /install/, /umbraco/ and /views/. The parcel site moorheadproperty.org (per-property permit history) sits behind a click-through disclaimer that was not accepted (HARD RULE 3).'
+  terms_url: https://www.moorheadmn.gov/government/city-administration/website-copyright-and-licensing/
+  automation_allowed: yes
+  better_route: a share-alike waiver and an export of all issued permits (every trade, with contractor and parcel) from the Moorhead Building Codes Division; per-property permit history is on moorheadproperty.org behind a click-through disclaimer
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (a Building & Housing Update news post early each month, with year-to-date PDFs)
+  incremental_strategy: monthly, read the building-and-housing news list, open the newest update post, fetch its New Homes PDF (year to date, so each report repeats earlier rows) and upsert by permit number with content_hash; read month totals from the BPV PDF
+  est_records: new dwelling permits only, 61 in 2026 through October (58 detached, 3 attached), 105 residential in 2025; BPV totals count 2,615 permits of every trade in 2026 through October, not listed one by one
+  join_keys: permit number (PBYY-NNNN), parcel number (58.NNN.NNNN, Clay County), street address, contractor name (no license number)
+  sample_path: samples/moorhead-permits/
+  fixture_path: fixtures/moorhead-permits.json
+  status: verified
+  priority: 2
+  notes: The New Homes report names the builder, address, Clay County parcel, legal description and valuation of every new house and apartment permit, which is the high-value slice for builders, suppliers and insurers. Remodels, trade and commercial permits appear only as monthly counts and valuations in the BPV report. Permit applications are paper or PDF; there is no online permit portal. The update post for September is /news/posts/building-housing-update-2/, so find posts by the list, not by a URL pattern.

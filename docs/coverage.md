@@ -56,6 +56,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
 | Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs | `logis-epermits` (every trade, daily, with contractor and dates; 601 issued in 2026-11) |             |
 | Mankato     | none: `mankato-bids` skipped, the city bids page only links its QuestCDN plan room; RFPs appear in council packets | `mankato-permits` (needs-human: monthly PDF reports of every permit, about 270 a month, with contractor, cost and issue date; Akamai blocks non-browser clients) |             |
+| Moorhead    | `moorhead-bids` (occasional service and materials RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) | `moorhead-permits` (monthly year-to-date New Homes report, about 60 to 100 permits a year, with builder, address, Clay County parcel and valuation; other permits only as monthly totals) |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) | `woodbury-permits` (needs-human: city site blocked by Cloudflare; permit portal not identified) |             |
 
 The other largest cities are not evaluated yet.

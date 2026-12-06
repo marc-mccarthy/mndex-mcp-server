@@ -403,3 +403,14 @@ PART 0 COMPLETE
   cost_model free; access-options row added. DECISION: evaluated MnDOT lettings before Moorhead, since
   statewide highway awards are worth more to the Part 1 audience than one city. Next: Moorhead bids and
   permits, then Metropolitan Council bids, and the metro county permit and inspection sources.
+- 2026-12-06, Part 1 discovery: `moorhead-permits` verified, priority 2, and `moorhead-bids` verified,
+  priority 3. GovStack site, plain HTTP works, whole site CC BY-SA 3.0 (commercial use allowed; share-alike
+  waiver "by requesting permission"), robots.txt allows; automation_allowed yes, cost_model free,
+  access-options row for the waiver. Permits: no online portal; a monthly Building & Housing Update post
+  links a year-to-date New Homes PDF (61 permits in 2026 to October, each with permit number, builder,
+  address, Clay County parcel 58.NNN.NNNN, legal and valuation) and a BPV PDF of monthly totals (2,615
+  permits of every trade). Bids: engineering construction bids are on QuestCDN group 7465; other RFPs are
+  news posts in an Open RFPs feed, none open, deleted after closing (shape from a Wayback copy). DECISION:
+  did not accept the moorheadproperty.org disclaimer (per-property permit history), as clicking "Yes" is
+  agreeing to terms (HARD RULE 3). Next: Metropolitan Council bids, then the metro county permit and
+  inspection sources, then the remaining 20-largest cities not in coverage.md.
