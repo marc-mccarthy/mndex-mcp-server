@@ -57,9 +57,12 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
 ## FOR EACH SOURCE, IN THIS ORDER
 
 1. Look for an official API, open-data portal (Socrata, ArcGIS Hub/REST, CKAN), bulk file or RSS feed. Read its docs.
-2. If none exists, open the public search page with the browser and capture its network traffic (browser_network_requests and browser_network_request). Most modern search pages call a JSON endpoint underneath; document that endpoint, its params and its pagination.
+2. Record every endpoint the source exposes, with no limit on how many: every method, every API path, every file. Two tools do the capture, and both write captures/<source_id>/endpoints.json (committed) plus raw HARs (gitignored):
+   - `pnpm capture <source_id> <url>` loads one page in headless Chrome, records every data request it makes (assets skipped) and mines the page's JavaScript for API URLs it never called on load. Run it on every page worth knowing: landing page, search page, results page, detail page.
+   - Playwright CLI (`playwright-cli -s=<source_id> open <url>`, then `snapshot`, `fill`, `click`, `select`, `press`) drives a page like a person: run a search, open a result, go to the next page, change a filter. Those actions trigger the JSON endpoints a plain page load never calls. `playwright-cli -s=<source_id> requests` and `request <n>` show each one's params and response; then `pnpm capture <source_id> --playwright <source_id>` saves them all to endpoints.json. Close the session with `playwright-cli -s=<source_id> close`.
+     Document each endpoint's params and pagination, and add every endpoint to docs/endpoint-catalog.md.
 3. Read the terms of use, data license and robots.txt. Quote the relevant lines in the source file.
-4. Fetch ONE small sample (a few records). Save it to samples/<source_id>/ and write a matching SYNTHETIC fixture to fixtures/<source_id>.json (same shape, fake values).
+4. Fetch a sample (a few records per endpoint you document). Save it to samples/<source_id>/ and write a matching SYNTHETIC fixture to fixtures/<source_id>.json (same shape, fake values).
 5. Measure: approximate record count, update frequency, date of the latest record, and whether incremental fetch is possible (modified-since param, sorted by date, daily files).
 6. Identify join keys: parcel ID (state_pin / county_pin), normalized street address, DLI license number, business name / Secretary of State file number, agency, county/city code. Record which keys each source carries and how reliably.
 
@@ -71,7 +74,8 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
 4. docs/coverage.md: one section per part; every county and major city, with which record types we have.
 5. docs/tool-ideas.md: for each part, the 5–10 MCP tools the audience would use most (name, what it answers, which tables it reads), e.g. search_bids, lookup_license, property_history, business_profile, contract_awards_for, lake_info, road_conditions.
 6. docs/progress.md: append-only log (timestamp, part, what was done, what's next).
-7. docs/endpoint-catalog.md: every endpoint, file or page you call or document, one row per method and path, grouped by source, in the format its legend sets.
+7. docs/endpoint-catalog.md: every endpoint, file or page you find, one row per method and full URL, under a `### <source_id>` heading, in the format its legend sets. `pnpm tracker` renders it to docs/endpoint-tracker.html; never hand-edit that page.
+8. captures/<source_id>/endpoints.json: written only by `pnpm capture`.
 
 ## SESSION DISCIPLINE
 

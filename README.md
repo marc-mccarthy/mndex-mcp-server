@@ -15,7 +15,8 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Source discovery for Part 1 is next (`docs/discovery-prompt.md`, log in `docs/progress.md`). The
+Source discovery for Part 1 is next: `pnpm discover` runs it unattended from `docs/discovery-prompt.md`
+and logs to `docs/progress.md`. `pnpm tracker` shows every endpoint found and how far each has got. The
 server runs, but its only tool is `mndex_status`, which reports the version and whether the database
 answers.
 

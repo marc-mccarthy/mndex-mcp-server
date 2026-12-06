@@ -19,9 +19,16 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/server.ts`: `createMndexServer(env)` and its tools. Today only `mndex_status`.
 - `src/env.ts`: the Worker bindings. `src/version.ts`: name and version.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
+- `scripts/tracker/build.mjs`: renders `docs/endpoint-catalog.md` to `docs/endpoint-tracker.html`, with
+  each step read from the repo (captures, samples, fixtures, source docs, registry, schema, tools) or
+  ticked in `docs/endpoint-status.json`.
+- `scripts/capture/`: records a source's endpoints into `captures/<id>/endpoints.json`, from a headless
+  Chrome page load (plus a HAR) or from a Playwright CLI session's requests.
+- `scripts/discover.mjs`: runs headless Claude Code sessions with `docs/discovery-prompt.md` until
+  `docs/progress.md` has `DISCOVERY COMPLETE`; stops after 3 sessions in a row leave it unchanged.
 - `docs/discovery-prompt.md`: the source-discovery brief. Its outputs: `sources/registry.yaml`,
   `docs/sources/<id>.md`, `docs/schema/normalized.md`, `docs/coverage.md`, `docs/tool-ideas.md`,
-  `docs/endpoint-catalog.md`, `docs/progress.md`, `samples/<id>/`, `fixtures/<id>.json`.
+  `docs/endpoint-catalog.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`, `fixtures/<id>.json`.
 
 ## Commands
 
@@ -33,6 +40,10 @@ pnpm test                              # whole suite (vitest run)
 pnpm test tests/x.test.ts              # named test files
 pnpm test:watch                        # vitest in watch mode
 pnpm test:coverage                     # whole suite, fails below 100%
+pnpm tracker                           # write docs/endpoint-tracker.html and open it
+pnpm capture <id> <url>                # record one page's endpoints (headless Chrome)
+pnpm capture <id> --playwright <name>  # record what a playwright-cli session has requested so far
+pnpm discover                          # unattended discovery sessions until DISCOVERY COMPLETE
 pnpm worker:dev                        # local Worker through op run and app.env
 pnpm worker:deploy                     # deploy through op run and app.env
 ```
@@ -41,4 +52,6 @@ pnpm worker:deploy                     # deploy through op run and app.env
 
 - `app.env` holds only 1Password references (vault and item `MNdex`) and is committed. Every field in
   `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses.
+- `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
+  `PATH`. `pnpm discover` needs `claude` on `PATH` and allows only the tools in its `ALLOWED_TOOLS`.
 - `/mcp` has no auth yet. Every record served is public; add auth before the paid alerts tier.

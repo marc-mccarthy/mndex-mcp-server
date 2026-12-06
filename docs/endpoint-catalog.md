@@ -7,13 +7,20 @@ knowledge comes from, and which MCP tool reads its data. Discovery (`docs/discov
 section per source as it evaluates it; `sources/registry.yaml` holds the source-level facts and
 `docs/sources/<id>.md` the field lists.
 
-In the Tool column, `not built` means no tool reads the row's data yet.
+`pnpm tracker` turns this file into `docs/endpoint-tracker.html` (gitignored): one row per method and URL,
+with each step from discovery to live, read from the repo or ticked in `docs/endpoint-status.json`. Every
+method is colored the same way.
+
+In the Tool column, name each MCP tool in backticks (`mndex_...`); `not built` means no tool reads the
+row's data yet. The tracker flags a named tool that `src/server.ts` does not register.
 
 ## Legend
 
-**Method**: the HTTP method the source expects. Every call MNdex makes only reads public data; a POST
-row is a read sent as POST (for example an ArcGIS `query` with a long `where`). Hard rule 4 of the
-discovery prompt forbids any request that creates, changes or sends something, so no such row exists.
+**Method**: the HTTP method, any of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`; several are
+comma-separated. Every endpoint found is recorded, whatever its method.
+
+**Path**: the full URL in backticks; several are comma-separated. The query string may be shown, but a
+row is keyed by method, origin and path only.
 
 **Class**:
 
@@ -24,7 +31,7 @@ discovery prompt forbids any request that creates, changes or sends something, s
 - `blocked-terms`: the terms or robots.txt forbid automated access; never called.
 
 **Evidence**: `docs` (the source's official API or file documentation), `sample` (a sample saved under
-`samples/<source_id>/`), `har` (seen in a browser network capture of the public search page).
+`samples/<source_id>/`), `capture` (recorded by `pnpm capture` in `captures/<source_id>/endpoints.json`).
 
 ## Sources
 

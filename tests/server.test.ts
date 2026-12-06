@@ -30,7 +30,9 @@ describe('mndex_status', () => {
   it('reports the version and a database that answers', async () => {
     const { result } = await callStatus(envWith(async () => ({ 1: 1 })));
     expect(result.isError).toBe(false);
-    expect(result.content).toEqual([{ type: 'text', text: JSON.stringify({ server: 'mndex', version: VERSION, database: 'ok' }) }]);
+    expect(result.content).toEqual([
+      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'ok' }) },
+    ]);
   });
 
   it('reports a database error as a tool error', async () => {
@@ -41,14 +43,14 @@ describe('mndex_status', () => {
     );
     expect(result.isError).toBe(true);
     expect(result.content).toEqual([
-      { type: 'text', text: JSON.stringify({ server: 'mndex', version: VERSION, database: 'error: D1 unavailable' }) },
+      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'error: D1 unavailable' }) },
     ]);
   });
 
   it('reports a non-Error rejection as text', async () => {
     const { result } = await callStatus(envWith(() => Promise.reject('down')));
     expect(result.content).toEqual([
-      { type: 'text', text: JSON.stringify({ server: 'mndex', version: VERSION, database: 'error: down' }) },
+      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'error: down' }) },
     ]);
   });
 });

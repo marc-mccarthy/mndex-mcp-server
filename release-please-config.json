@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "packages": {
     ".": {
-      "package-name": "mndex",
+      "package-name": "mndex-mcp-server",
       "release-type": "node",
       "changelog-sections": [
         {
