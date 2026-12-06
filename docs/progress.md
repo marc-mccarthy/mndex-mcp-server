@@ -646,3 +646,23 @@ PART 1 DISCOVERY COMPLETE
   `biome check --write`), PASS; post-test PASS. Next: `saint-paul-permits` (PAULIE, issued from 2025-07-01).
 - DECISION: fixtures/saint-paul-permits-open-data.json used status `Closed`, which the layer never has; it now uses
   `Finaled`. Live statuses: Finaled, Active/Issued, Inspected, Issued, Finaled - No Inspection, In Process.
+- 2026-12-06, Part 1 build: `saint-paul-permits` ingestion chunk. `src/ingest/saint-paul-permits.ts` runs daily over
+  PAULIE's EnerGov search: one-week date windows with `SearchModule: 2` (checked live: `SearchModule: 1` ignores the
+  date filters, and paging stops at 10,000 rows), sorted by permit number, for permits issued or finaled in the
+  last 14 days; every 30 days, and on the first load, every permit issued since 2025-07-01 (about 100,000). Only
+  permits issued 2025-07-01 to today are kept. A permit whose search columns match the stored row is skipped; a new
+  or changed one gets permitdetail and contacts, at most 400 a run, with the time budget checked before each permit.
+  Rows go to permits (value as `estimated`, `state_pin` `27123-` + `MainParcel`, `detail_url`), permit_contacts
+  (every contact, `entity_ref` = `GlobalEntityId`) and people_index (applicant, contractor, owner, `shared_key`
+  `paulie:<GlobalEntityId>`). 18 tests pass; 100% coverage of the new file and the scheduler; lint (one false
+  `useMathMinMax` hint on date strings) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused
+  (NEEDS-HUMAN above). Verifier: pre-test FAIL (doc said `SearchModule: 1` and contacts `PageSize` 10, fixed and
+  PageSize 100 checked live; time budget now checked per permit), PASS; post-test PASS. Next: another priority-1
+  permit source (`rochester-permits`, `brooklyn-park-permits`, `logis-epermits`, `blaine-permits`,
+  `st-cloud-permits`) or a bid source.
+- DECISION: `saint-paul-permits` rescans permits finaled in the last 14 days daily instead of monthly (as
+  docs/sources/saint-paul-permits.md first planned): the final-date filter makes it cheap (about 10 pages), and it
+  reuses the issue-date scan code. Permits with no issue date (some completed cases) are not stored.
+- DECISION: `saint-paul-permits` refetches detail and contacts only when a search column changes, so a value,
+  description or contact edited with no change in the search row waits for the next search-row change; refetching
+  every permit monthly would cost about 200,000 calls.

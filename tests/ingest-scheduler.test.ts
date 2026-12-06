@@ -27,6 +27,7 @@ describe('runIngest', () => {
       'connex',
       'minneapolis-permits',
       'saint-paul-permits-open-data',
+      'saint-paul-permits',
     ]);
   });
 

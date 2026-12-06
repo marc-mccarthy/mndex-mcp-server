@@ -1035,8 +1035,8 @@
   cost: free
   cost_model: free
   update_frequency: daily (permits listed the day they are issued)
-  incremental_strategy: daily search sorted by IssueDate descending down to the cursor (100 per page), then permitdetail and contacts per new permit (about 100 a day, 3 requests each); monthly pass sorted by FinalDate for status changes; skip issue dates after the fetch date; history before 2025-07 comes from saint-paul-permits-open-data
-  est_records: 1366218 in the search (1999 to today, migrated history included); about 100 new a day
+  incremental_strategy: daily SearchModule 2 searches in one-week date windows (paging stops at 10,000 rows), sorted by permit number, for permits issued or finaled in the last 14 days; every 30 days all permits issued since 2025-07-01; permitdetail and contacts only for new or changed search rows, at most 400 permits a run; history before 2025-07 comes from saint-paul-permits-open-data
+  est_records: 1366218 in the search (1999 to today, migrated history included); about 100,000 issued since 2025-07-01, about 125 new a day
   join_keys: MainParcel = Ramsey PIN, state_pin '27123-' || MainParcel (3 of 3 checked matched metrogis-parcels); site address; contractor company (GlobalEntityName, free text, no license number) and GlobalEntityId; CaseNumber (migrated YY-NNNNNN numbers equal saint-paul-permits-open-data PERMITNUMBER)
   sample_path: samples/saint-paul-permits/
   fixture_path: fixtures/saint-paul-permits.json

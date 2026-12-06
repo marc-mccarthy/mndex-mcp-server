@@ -28,7 +28,7 @@ Base: `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api`. Ev
 
 | Endpoint                                   | Use                                                            |
 | ------------------------------------------ | -------------------------------------------------------------- |
-| `POST {base}/energov/search/search`        | Search all modules; `SearchModule: 1` with `FilterModule: 2` is permits |
+| `POST {base}/energov/search/search`        | Search; `FilterModule: 2` is permits, `SearchModule: 2` applies their date filters |
 | `POST {base}/energov/permits/permitdetail` | One permit: value, description, dates, expiry, ward, inspector |
 | `POST {base}/energov/entity/contacts/search/search` | One permit's contacts: applicant, contractor, owner    |
 | `POST {base}/energov/entity/inspections/search/search` | One permit's inspections                           |
@@ -36,30 +36,44 @@ Base: `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api`. Ev
 | `GET {base}/energov/search/criteria`       | Search form setup                                              |
 | `GET {base}/Home/GetTenants`, `{base}/CommonSetting/` and others | Page setup (not needed)                  |
 
-Search body (`samples/saint-paul-permits/search-request.json` holds a full one): `Keyword` (empty for all),
-`ExactMatch`, `SearchModule: 1`, `FilterModule: 2`, `PageNumber` (from 1), `PageSize` (up to 100 tested), `SortBy`
-(`IssueDate`, `PermitNumber.keyword`, `FinalDate`, `MainAddress`), `SortAscending`, and a `PermitCriteria` object
-with the same sort. `PermitCriteria.IssueDateFrom` was ignored in a replay (the total stayed 1,366,218), so
-incremental fetch sorts by `IssueDate` descending and stops at the cursor.
+Search body (`samples/saint-paul-permits/search-request.json` holds the page's full one): `Keyword` (empty for
+all), `ExactMatch`, `SearchModule`, `FilterModule: 2`, `PageNumber` (from 1), `PageSize` (up to 100 tested),
+`SortBy` (`IssueDate`, `PermitNumber.keyword`, `FinalDate`, `MainAddress`), `SortAscending`, and a `PermitCriteria`
+object with the same paging and sort. Checked live on 2026-12-06:
+
+- With `SearchModule: 1` the server ignores `PermitCriteria` date filters (the total stays 1,366,218). With
+  `SearchModule: 2` and the paging repeated inside `PermitCriteria`, `IssueDateFrom`/`IssueDateTo` and
+  `FinalDateFrom`/`FinalDateTo` work, and `To` includes the whole day
+  (`samples/saint-paul-permits/search-response-finaled.json`).
+- The other modules' criteria may be empty objects (`{}`) but must be present, else the answer is
+  `{"Message":"An error has occurred."}`. The sort lists are not needed.
+- Paging stops at 10,000 rows: page 100 of 100 answers, page 101 is empty.
+
+## Ingestion
+
+`src/ingest/saint-paul-permits.ts`, daily. It searches one week of dates at a time (`SearchModule: 2`, sorted by
+`PermitNumber.keyword` so pages stay stable, 100 a page): permits issued in the last 14 days and permits finaled in
+the last 14 days; every 30 days, and on the first load, every permit issued since 2025-07-01. It keeps only
+permits issued from 2025-07-01 to today (earlier years come from `saint-paul-permits-open-data`; this also drops
+impossible migrated dates). A permit whose search columns match the stored row is skipped; a new or changed one
+gets its detail and contacts (two calls), at most 400 permits a run, resumed across ticks. Nothing is marked
+removed: the search keeps cancelled permits with their status. A changed value or description with no change in
+the search row is picked up only when the search row changes too. A refetched permit's contacts and people_index
+rows are rewritten, so their `first_seen_at` becomes the refetch time, as in the other permit sources.
 
 Detail body: `{"EntityId": "<CaseId>", "ModuleId": 1}`. Contacts body:
-`{"EntityId": "<CaseId>", "ModuleId": 1, "PageNumber": 1, "PageSize": 10, "SortField": "", "IsSortedInAscendingOrder": true}`.
+`{"EntityId": "<CaseId>", "ModuleId": 1, "PageNumber": 1, "PageSize": 100, "SortField": "", "IsSortedInAscendingOrder": true}`.
 
 ## Size and freshness (2026-12-06)
 
 - 1,366,218 permits in the search, 13,663 pages of 100. Permits issued today are already listed: 97 of the 100
   newest were issued 2026-12-01 to 2026-12-06.
 - Search calls take about 8 seconds.
+- July 2025 had about 7,600 permits and the week of 2026-11-30 about 870 (counted with the date filter), so
+  about 100,000 permits since 2025-07-01. With `SOURCE_REQUEST_DELAY_MS` at 1,000, a 10-minute tick fetches about
+  250 permits, so the first load takes about 400 hourly ticks (two to three weeks).
 - New-system permit numbers carry a type prefix and year (`DSIBLDRC-070503-2026`); migrated ones are
   `YY-NNNNNN` (`14-199903`) or `00-NNNNNN`.
-
-## Incremental fetch
-
-Daily: page the search by `IssueDate` descending until issue dates fall 14 days behind the last run, then call
-detail and contacts for each new or changed permit (3 requests per permit, about 100 permits a day). Skip issue
-dates after the fetch date (bad migrated dates such as year 5014). Status changes on older permits come
-through a monthly pass sorted by `FinalDate` descending. No full history load: 2015-06-30 to 2025-06-30 comes
-from `saint-paul-permits-open-data`.
 
 ## Fields
 
