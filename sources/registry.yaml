@@ -1797,3 +1797,29 @@
   status: needs-human
   priority: 2
   notes: Finalsite page with Request for quotes, bids, proposals and information lists (title and post link only); posts hold the advertisement. Construction (HVAC, skylights, roofing, paving, pools) and goods and E-Rate services. No awards published. DECISION (docs/progress.md) needs-human like metro-council-bids, since a Worker's plain fetch gets the Cloudflare 403. MNdex does not evade bot protection.
+- id: mpls-schools-bids
+  name: Minneapolis Public Schools (SSD 1) open bids and proposals
+  agency: Minneapolis Public Schools, Procurement & Supply Chain Management
+  part: 1
+  audience: contractors, subcontractors, suppliers, service providers
+  level: district
+  record_type: bid
+  access_method: page_html
+  url: https://www.mpschools.org/departments/finance/procurement
+  auth: none, but Cloudflare returns a 403 managed challenge to plain HTTP and headless Chrome; Playwright passed once, then was challenged on a post
+  terms_summary: no site terms or reuse clause found; robots.txt Crawl-delay 5, allows the Procurement page, its posts and /fs/resource-manager/view/ documents
+  terms_url: https://www.mpschools.org/departments/finance/procurement
+  automation_allowed: unclear
+  better_route: crawler allowlisting or a bid feed, and a written OK to republish, from the district's Procurement department
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: as posted (5 open on 2026-12-06)
+  incremental_strategy: daily read of the list; key by bid number (OP27-2708, RFP 27-02), first_seen_at marks new bids
+  est_records: tens of bids and RFPs a fiscal year
+  join_keys: bid number with agency SSD 1; school name in the title; no address, parcel or contractor
+  sample_path: samples/mpls-schools-bids/
+  fixture_path: fixtures/mpls-schools-bids.json
+  status: needs-human
+  priority: 2
+  notes: Finalsite Open Bids and Proposals list (title, post link, document links, RFP tag); procurement.mpls.k12.mn.us redirects here. FY 2027 roofing replacements at four schools and a cloud ERP RFP on 2026-12-06. No awards published. needs-human like anoka-hennepin-schools-bids, since a Worker's plain fetch gets the Cloudflare 403.

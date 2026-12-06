@@ -1,0 +1,47 @@
+{
+  "source": "https://www.mpschools.org/departments/finance/procurement",
+  "fetched_at": "2026-12-06T19:05:26Z",
+  "method": "playwright-cli snapshot of the Open Bids and Proposals list (filters: All, RFP)",
+  "open_bids_and_proposals": [
+    {
+      "title": "OP27-2708 FY27 Armatage School Roofing Replacement Project",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project",
+      "documents": [{ "label": "View OP", "url": "https://www.mpschools.org/fs/resource-manager/view/c2007b89-544f-4ede-a87e-a6ed566d0f2d" }],
+      "categories": []
+    },
+    {
+      "title": "OP27-2707 FY27 Webster School Roofing Replacement Project",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2707-fy27-webster-school-roofing-replacement",
+      "documents": [{ "label": "View OP", "url": "https://www.mpschools.org/fs/resource-manager/view/e558b096-e9ff-4adc-801b-e8b3ef88ece3" }],
+      "categories": []
+    },
+    {
+      "title": "OP27-2706 FY27 Camden High School Roofing Replacement Project",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2706-fy27-camden-high-school-roofing-replacement-project",
+      "documents": [{ "label": "View OP", "url": "https://www.mpschools.org/fs/resource-manager/view/d6c3646a-8f26-46c6-bd50-31e34e897719" }],
+      "categories": []
+    },
+    {
+      "title": "OP27-2705 FY27 Bethune Arts Elementary Roofing Replacement Project",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2705-fy27-bethune-arts-elementary-roofing-replacement-project",
+      "documents": [{ "label": "View OP", "url": "https://www.mpschools.org/fs/resource-manager/view/a8ce17ad-67c1-4f04-a215-c5e0465cb9bb" }],
+      "categories": []
+    },
+    {
+      "title": "RFP 27-02 Cloud Based ERP SaaS Solution",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/rfp-27-02-cloud-based-erp-saas-solution",
+      "documents": [
+        { "label": "View RFP", "url": "https://www.mpschools.org/fs/resource-manager/view/e564b918-57d3-4254-860f-1dfc02fdf1b5" },
+        { "label": "View Addendum 1", "url": "https://www.mpschools.org/fs/resource-manager/view/3bc58019-b69b-4b60-af63-14697626a436" },
+        { "label": "View Addendum 2", "url": "https://www.mpschools.org/fs/resource-manager/view/e9701722-9c0c-4226-a497-7bc3eb76f345" },
+        { "label": "View Addendum 3", "url": "https://www.mpschools.org/fs/resource-manager/view/ac3fa346-3d02-4e73-9a1b-09c1390ceb74" },
+        { "label": "View Questions & Answers", "url": "https://www.mpschools.org/fs/resource-manager/view/55ec6305-cdec-46d3-82c7-099a778bd401" },
+        { "label": "View Benefits Guide", "url": "https://www.mpschools.org/fs/resource-manager/view/8a46b1ed-8e9c-4927-8390-ffca93021134" },
+        { "label": "View Headcount Report", "url": "https://www.mpschools.org/fs/resource-manager/view/40626a44-e871-4992-9021-8eadcc395c19" },
+        { "label": "View Staff Automated Reporting (STAR)", "url": "https://mn.gov/pelsb/districts/star/" },
+        { "label": "View Addendum 4", "url": "https://www.mpschools.org/fs/resource-manager/view/32109506-e74b-4af0-8a82-ba602e23ff5d" }
+      ],
+      "categories": ["RFP"]
+    }
+  ]
+}

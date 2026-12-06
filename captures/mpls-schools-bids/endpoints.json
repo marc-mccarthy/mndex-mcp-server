@@ -1,0 +1,140 @@
+{
+  "source": "mpls-schools-bids",
+  "updatedAt": "2026-12-06T19:05:40.765Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a65d902c0fa8fd0d/1796583938178/2469b0d2fdd456ce667ace35192208cc1f66bb9ea678ac4c6a486f5062254fee/CjL38ltNo8MkPJ5STtB1u7-DZLqKHcnxzEYSpcfj43yHVn1URa4AN2jGymh7IYNiySxZWGADdCyD5SFCBzjSRErRxsvEgSqcJ5sxSMSyt8wRk1YEWAaBsP84obB9zqZwNQMRG9ITsxhwXeWoU6_6qEJSDqqYkVz-Stpc5bq5Y7CGKP3tRuhFbYdt_fbhVpXG2SixWMTMlhHSX_L5S1wCo7cN4Cz6FUBX4uXPDQIpaoTJYa94T6r8TwiZDYRD2LXrJ9Gh5c1uLw42EsH39YZvbKVPlTPpO00jHRRHsY07hjYcux0HenxB58tejhV_itLsluuxxBUTUC36YQlL0-3To_A1XDowjTAuntNWcz-RHdLbdkvIUXPQZBKPNq8v9HgssXdC-RYqgBUzi3U2axBRfnbRiGDYtLkcL-XszatpYtK4eVY52Y2L_pTAXr_VbSrdXNy-MwTPe5XZrz63SzBou__XrBZcrVWtZEHS4zpXKLKqXMDJRlqp6Ix4hw8LTt9nHg1vQJZMT9Pr7qpMoPIly62ww3is31SDmNQrrhmIl3McAZ0t2EAuBOOdZmuv7WGFr1oe4LpZMtwJIZU8NDcmNxtVd1z1v6l05IAtLdFqEArqYZjC5IbYq-U6brrSfnH_kNHpc15YteKzKvAkyMGxWbm0gp9XzC_X",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 401,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://hagen.challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/i/a65d902c0fa8fd0d/Cn9jmv7X0uC_5cAG5CF6odNAIKAt7e_LpOCLjRnIFgDMFes2ft4mw6KayOZqyiqr_XiCm_wTQu_1ZT9kCYr_mKhwfPhpMdC9tvUiT7NPd4opUIzkzs8HxMmHHqai6FJJNw",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 204,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://procurement.mpls.k12.mn.us/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://procurement.mpls.k12.mn.us/"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 403,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/4068921051:1796582126:PEFjByzgXtrT7o6brUoBchVQle9hgczZRtvDifEj0ZE/a65d902c0fa8fd0d/Cn9jmv7X0uC_5cAG5CF6odNAIKAt7e_LpOCLjRnIFgDMFes2ft4mw6KayOZqyiqr_XiCm_wTQu_1ZT9kCYr_mKhwfPhpMdC9tvUiT7NPd4opUIzkzs8HxMmHHqai6FJJNw",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://procurement.mpls.k12.mn.us/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d8f915f5da1bf/CtFVahWw3ZjTmF0c760xdAWlJ5h1Hg4a4o8V3uh0HOjagBZBDGVUU9jBRxf7j-HW5vzrA5OjyjDfN1XIkcOY8kKQ8D_gxqNTUg7hCAPsT5sNxbKm2HKRZnrElVed-TbM",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://procurement.mpls.k12.mn.us/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_et",
+        "_eu",
+        "_p",
+        "_s",
+        "_tu",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gdid",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 204,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.mpschools.org/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d9028e9f6acfc/Cqa75JB5w2wh1rG_3ZK3vLTgzkKNCNThzDzfgeLFZXDYMGxOSiWDAaOvhkvLRe2ZBurUad-noKWTROLZCJQxNoAhA3ODbGJ4YNJC0DCWc_hM-bJTWXtUWqPA8AlMfIhd",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/op27-2708-fy27-armatage-school-roofing-replacement-project"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

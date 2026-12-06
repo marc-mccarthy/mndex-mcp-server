@@ -699,6 +699,18 @@ The portal landing page makes no data requests; record search needs an account.
 
 Cloudflare challenges plain HTTP and headless Chrome; the sample is a Playwright snapshot of the list.
 
+### mpls-schools-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://procurement.mpls.k12.mn.us/` | `unclear` | capture | not built |
+| GET    | `https://www.mpschools.org/departments/finance/procurement` | `unclear` | sample | not built |
+| GET    | `https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/<slug>` | `unclear` | capture, sample | not built |
+| GET    | `https://www.mpschools.org/fs/resource-manager/view/<uuid>` | `unclear` | sample | not built |
+
+Cloudflare challenges plain HTTP and headless Chrome on both hosts; the sample is a Playwright snapshot of
+the list. The capture's other rows are Cloudflare challenge and analytics calls.
+
 ### saint-paul-permits
 
 | Method | Path | Class | Evidence | Tool |
