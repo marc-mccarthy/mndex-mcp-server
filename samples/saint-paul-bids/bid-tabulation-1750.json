@@ -1,0 +1,31 @@
+{
+  "note": "Text read from the bid tabulation PDF the portal generates for event 1750 (GET navigation/SourcingEvent[ByCompany](1,1750).BidTabulation, 38 KB, 2 pages, printed December 6, 2026). The PDF itself was not committed; these are its values as printed.",
+  "title": "Tabulation Of Bids",
+  "disclaimer": "\" As Read \" Bid Totals May Contain Errors; Values Are Subject To Verification.",
+  "event": "1750",
+  "version": "1",
+  "name": "RFB-PW-2026 CITYWIDE SEWER REPAIRS PROJECT",
+  "reference": "RFB-PW-2026 CITYWIDE SEWER REPAIRS PROJECT",
+  "openDate": "10/12/2026 05:00:00 PM",
+  "closeDate": "11/10/2026 02:00:00 PM",
+  "currency": "USD",
+  "bids": [
+    { "supplier": "Meyer Contracting Inc.", "address": "11000 93rd Ave N, Maple Grove, MN 55369", "bidAmount": "989,630.82" },
+    { "supplier": "PCiRoads, LLC", "address": "7865 Jefferson Highway, Maple Grove, MN 55369", "bidAmount": "1.00" },
+    { "supplier": "Engineering & Construction Inn", "address": "7002 6th Street North, Oakdale, MN 55128", "bidAmount": "1,333,966.90" },
+    { "supplier": "Minger Construction Co. Inc.", "address": "620 Corporate Drive, Jordan, MN 55352", "bidAmount": "1,012,298.00" }
+  ],
+  "items": [
+    {
+      "item": "TOTAL PROJECT BID",
+      "unitOfMeasure": "8P",
+      "quantity": "1.0000",
+      "lines": [
+        { "supplier": "Meyer Contracting Inc.", "quantity": "1.0000", "unitPrice": "989,630.820", "extendedAmount": "989,630.82" },
+        { "supplier": "PCiRoads, LLC", "quantity": "1.0000", "unitPrice": "1.000", "extendedAmount": "1.00" },
+        { "supplier": "Engineering & Construction Inn", "quantity": "1.0000", "unitPrice": "1,333,966.900", "extendedAmount": "1,333,966.90" },
+        { "supplier": "Minger Construction Co. Inc.", "quantity": "1.0000", "unitPrice": "1,012,298.000", "extendedAmount": "1,012,298.00" }
+      ]
+    }
+  ]
+}

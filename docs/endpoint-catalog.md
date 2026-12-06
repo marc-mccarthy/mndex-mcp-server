@@ -310,3 +310,34 @@ script-only paths from the app bundle (auth, plan downloads, bidding), all behin
 The eSupplier rows sit behind a Cloudflare managed challenge (the `cdn-cgi` row); the POST is the PeopleSoft
 postback for sorting and "Go to Event", which returned 403. The PDF row stands for every tabulation PDF.
 `captures/minneapolis-bids/endpoints.json` also holds the page's analytics and ad beacons, which carry no data.
+
+### saint-paul-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/land/99-2` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/menu/XiSupplierHome` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid` | `unclear` | sample | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%29.XiSupplierPortalSummary` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent.XiSupplierPortalSummary` | `unclear` | capture | not built |
+| POST   | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%7CNotificationStatus%3D2%29` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventAttachment.ListAttachmentCardList` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PlanHoldersCardList` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PrimeContractorListSupplier` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventContact.ListContactCardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQandA.SupplierQAndACardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQuestion.SupplierQuestionsCardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/navigation/SourcingEvent%5BByCompany%5D%281%2C1750%29.BidTabulation` | `unclear` | sample | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/LandingPageWidget.LandingPageWidgetPreviewList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/apps` | `unclear` | capture | not built |
+| GET, POST | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/banner/home` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/ssoconfig/SSOCfgInfoServlet` | `unclear` | capture | not built |
+
+The event-specific rows (event 1778, event 1750) stand for every event: the path carries
+`SourcingEvent[ByCompany](<company>,<event>)`. The `BidTabulation` row returns a PDF built on request. `apps`,
+`banner/home` (the POST is telemetry), `LandingPageWidget` and `SSOCfgInfoServlet` are app-shell calls with no
+records. The capture's `developer.mozilla.org` script find is not an endpoint.

@@ -15,6 +15,7 @@
   better_route: none
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: quarterly
   incremental_strategy: none; full refresh each quarter, paged by objectid (2,000 per page), per county; upsert by state_pin with content_hash, rows missing after a full pass get removed_at
   est_records: 2714537
@@ -40,6 +41,7 @@
   better_route: none
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: quarterly (January, April, July, October)
   incremental_strategy: none; full refresh each quarter per county (CO_NAME), paged by OBJECTID; upsert by STATE_PIN with content_hash, removed_at for rows gone after a full pass
   est_records: 1152206
@@ -65,6 +67,7 @@
   better_route: none
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: conditional GET per CSV (ETag / Last-Modified); full diff by Lic_Number and content_hash; cursor is file name plus row offset; removed_at for rows gone from a full pass
   est_records: 282618
@@ -90,6 +93,7 @@
   better_route: ask OSP for a solicitation feed (or crawler allowlisting) through osp.admin.mn.gov contacts; SWIFT supplier registration for full event details
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: whole list each day (about 60 postings); key by REFERENCE NUMBER; removed_at when a posting leaves the list
   est_records: 63 open at a time
@@ -115,6 +119,7 @@
   better_route: data license or feed from Hubexo; otherwise each owner's own bid page or official newspaper notice
   access_mode: stored
   cost: unknown (commercial license)
+  cost_model: unclear
   update_frequency: daily
   incremental_strategy: n/a until licensed
   est_records: unknown
@@ -140,6 +145,7 @@
   better_route: ask Hennepin County Purchasing and Contract Services for a bid and award feed or a data request
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: weekly
   incremental_strategy: page newest first by bid number, stop at a known unchanged bid; status and awardee changes update by content_hash
   est_records: 217
@@ -165,6 +171,7 @@
   better_route: ask Hennepin County Purchasing and Contract Services to confirm republishing, or for a solicitation and award feed
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: open list daily (one page, key by event ID, removed_at when an event leaves it, detail POST per new or changed event); weekly event search by end date for status changes (Awarded, Cancelled, Not Awarded)
   est_records: about 6 open at a time; 876 awarded events in history
@@ -190,6 +197,7 @@
   better_route: data license from DemandStar / Euna; otherwise each agency's own bid page or official newspaper notice
   access_mode: stored
   cost: unknown (commercial license)
+  cost_model: unclear
   update_frequency: daily
   incremental_strategy: n/a until licensed
   est_records: unknown
@@ -215,6 +223,7 @@
   better_route: ask Ramsey County Purchasing and Contracting for a solicitation feed covering DemandStar postings
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: listing JSON daily; detail JSON for new or changed links; removed_at when a link leaves both lists
   est_records: 2 open, 6 closed
@@ -241,6 +250,7 @@
   better_route: ask Dakota County for written OK to republish and a feed covering its QuestCDN bids
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: listing .model.json daily; detail .model.json when an item's lastModified changes; removed_at when an item leaves the list
   est_records: 11 open (no archive of closed requests)
@@ -267,6 +277,7 @@
   better_route: ask Anoka County Purchasing for written OK to republish and a bid and award feed (documents are on Public Purchase and QuestCDN, both of which ban robots)
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: fetch /288 and /338 daily; diff rows by Bid# (project number for highway bids); removed_at when a row drops out
   est_records: 10 current, 34 awarded, 1 highway bid
@@ -293,6 +304,7 @@
   better_route: written permission or data license from Public Purchase; otherwise each agency's own bid page (Anoka County lists all its solicitations)
   access_mode: stored
   cost: unknown
+  cost_model: unclear
   update_frequency: daily
   incremental_strategy: n/a until licensed
   est_records: unknown
@@ -319,6 +331,7 @@
   better_route: ask Washington County for written OK to republish and a bid feed
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: /bids.aspx daily; detail for new or changed bidIDs; weekly showAllBids=on fetch for later status changes
   est_records: 7 open, 810 total since 2012
@@ -344,6 +357,7 @@
   better_route: ask Scott County (or CivicPlus) to allow MNdex's crawler by user agent, or for a bid feed, and for reuse terms
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: unknown
   incremental_strategy: unknown until the pages can be read
   est_records: unknown
@@ -369,6 +383,7 @@
   better_route: ask Carver County for crawler allowlisting or a bid feed and written OK to republish; plans and bids are in RTVision Connex/OneOffice (account)
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: weekly
   incremental_strategy: open list and archive page 1 daily; detail for new rfpIds
   est_records: 0 open, about 60 archived since 2022
@@ -394,6 +409,7 @@
   better_route: ask RTVision (UCCS) for written OK to republish, or a contract feed, covering Minnesota agencies
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: out-for-bid and upcoming lists daily; awarded list daily, detail and OneOffice contractor and plan-holder calls for new or changed ids
   est_records: 5,416 Minnesota awarded contracts since 2007 (about 450 a year), 24 out for bid, about 300 upcoming
@@ -419,6 +435,7 @@
   better_route: ask the city (Procurement, via 311) for written consent to republish and for crawler allowlisting or a feed of eSupplier events
   access_mode: stored
   cost: free
+  cost_model: free
   update_frequency: daily
   incremental_strategy: eSupplier list daily (new event ids); tabulations page daily, parse new PDFs; future opportunities weekly
   est_records: 25 open events, 23 upcoming, 35 tabulation PDFs (about 3 months); about 4,400 event ids since eSupplier began
@@ -428,3 +445,29 @@
   status: verified
   priority: 1
   notes: Tabulation PDFs list every bidder and total cost, not the award. Event names are cut at 50 characters. The Worker cannot pass the eSupplier Cloudflare challenge; the city pages work over plain HTTP. Road and utility contracts with awardees are also in connex.
+- id: saint-paul-bids
+  name: Saint Paul Supplier Portal (stpaulbids.com, Infor CloudSuite) open events, all events, plan holders and bid tabulations
+  agency: City of Saint Paul (Procurement and Contract Analysis Services) and Saint Paul Regional Water Services
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: page_json
+  url: https://www.stpaulbids.com/
+  auth: none to browse events, plan holders and tabulations (anonymous Infor SSO session cookie); account to respond
+  terms_summary: no copyright, reuse, bot or scraping terms on stpaul.gov (website policies cover only accessibility and privacy) or the portal; portal host has no robots.txt (404); stpaul.gov robots.txt is the Drupal default
+  terms_url: https://www.stpaul.gov/website-policies
+  automation_allowed: unclear
+  better_route: ask Saint Paul Procurement (stpaulbids@ci.stpaul.mn.us) for written OK to republish event, plan-holder and tabulation data
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily
+  incremental_strategy: open list daily (new event numbers or version strings); all-events list newest first until a known unchanged event; tabulation list daily, PDF for each newly finalized event; plan holders of open and recently closed events daily for awarded status
+  est_records: 5 open events; about 1,800 event numbers since the portal began; about 7 tabulations a month
+  join_keys: event number plus company (1 City, 8 SPRWS), NotifiedSupplier id, bidder and plan-holder company names and addresses (to licenses and businesses), department prefix in the event name
+  sample_path: samples/saint-paul-bids/
+  fixture_path: fixtures/saint-paul-bids.json
+  status: verified
+  priority: 1
+  notes: Infor FSM JSON lists with fk/lk key paging. Plain HTTP works after following the stpaulbids.com redirect chain with a cookie jar. Times are UTC (YYYYMMDDhhmmss00). Tabulation PDFs are "as read" bids with supplier addresses, not awards; plan-holder AwardedStatus is the award signal. Store plan-holder company, supplier id and awarded status only, not contact names, emails or phones.

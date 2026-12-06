@@ -98,3 +98,15 @@ PART 0 COMPLETE
   total by event id. Terms forbid reuse without written consent; eSupplier robots.txt disallows all, so
   automation_allowed unclear; access-options row added. Next: St. Paul bids, then Rochester, Duluth,
   Bloomington.
+- 2026-12-06, Part 1 discovery: `saint-paul-bids` verified, priority 1. Supplier Portal at stpaulbids.com
+  (Infor CloudSuite FSM) for the City and Saint Paul Regional Water Services: anonymous JSON lists of open events
+  (5), all events (about 1,800 numbers), events with plan holders and bid tabulations (about 7 a month), plus
+  event summary, attachments and plan holders with awarded status; tabulation PDFs list every bidder with address
+  and "as read" amount. Plain HTTP works after following the stpaulbids.com SSO redirect with a cookie jar. No
+  copyright, reuse or bot terms and no robots.txt on the portal, so automation_allowed unclear; cost_model free;
+  access-options row added. Plan-holder sample trimmed to company, supplier id and awarded status.
+- DECISION: added `cost_model` to every registry entry (FOR EACH SOURCE step 3): `free` for every entry with
+  `cost: free` (no fee, plan or key seen), `unclear` for `questcdn`, `demandstar` and `public-purchase`, whose
+  commercial license cost is unknown and never asked for. Their status is already needs-human.
+- Next: Rochester bids, then Duluth, Bloomington and the rest of the 20 largest cities, then building-permit
+  portals.

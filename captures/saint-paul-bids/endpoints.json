@@ -1,0 +1,392 @@
+{
+  "source": "saint-paul-bids",
+  "updatedAt": "2026-12-06T17:00:15.608Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/apps",
+      "query": [
+        "csk.SupplierGroup",
+        "output"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation?csk.SupplierGroup=CoSP&menu=SPEvents.BidTabulations",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?csk.SupplierGroup=CoSP&menu=SPEvents.SearchAllEvents",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders?csk.SupplierGroup=CoSP&menu=SPEvents.EventsWithPlanHolders",
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 5
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/banner/home",
+      "query": [
+        "csk.SupplierGroup",
+        "mv",
+        "output",
+        "requestType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation?csk.SupplierGroup=CoSP&menu=SPEvents.BidTabulations",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?csk.SupplierGroup=CoSP&menu=SPEvents.SearchAllEvents",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders?csk.SupplierGroup=CoSP&menu=SPEvents.EventsWithPlanHolders",
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 10
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent.XiSupplierPortalSummary",
+      "query": [
+        "_feg",
+        "action",
+        "csk.SupplierGroup",
+        "output"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 304,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%29.XiSupplierPortalSummary",
+      "query": [
+        "csk.SupplierGroup",
+        "list",
+        "pageop",
+        "pagesize",
+        "pk"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/land/99-2",
+      "query": [
+        "csk.3x",
+        "csk.SupplierGroup",
+        "csk.hidemenubar",
+        "csk.hidetitlebar",
+        "internal"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/LandingPageWidget.LandingPageWidgetPreviewList",
+      "query": [
+        "_",
+        "fc.LandingPageWidget",
+        "pageop",
+        "pagesize"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation",
+      "query": [
+        "_feg",
+        "csk.SupplierGroup",
+        "fk",
+        "hasNext",
+        "hasPrevious",
+        "isAscending",
+        "lk",
+        "menu",
+        "output",
+        "pageop",
+        "pagesize",
+        "previousDisabled",
+        "rk",
+        "sortOrderName"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation?csk.SupplierGroup=CoSP&menu=SPEvents.BidTabulations"
+      ],
+      "status": 200,
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents",
+      "query": [
+        "_feg",
+        "csk.SupplierGroup",
+        "menu",
+        "output",
+        "pageop",
+        "pagesize"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?csk.SupplierGroup=CoSP&menu=SPEvents.SearchAllEvents"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders",
+      "query": [
+        "_feg",
+        "csk.SupplierGroup",
+        "menu",
+        "output",
+        "pageop",
+        "pagesize"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders?csk.SupplierGroup=CoSP&menu=SPEvents.EventsWithPlanHolders"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventAttachment.ListAttachmentCardList",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventContact.ListContactCardList",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PlanHoldersCardList",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PrimeContractorListSupplier",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQandA.SupplierQAndACardList",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQuestion.SupplierQuestionsCardList",
+      "query": [
+        "csk.SupplierGroup",
+        "dependentList",
+        "pageop",
+        "pagesize",
+        "relation"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/menu/XiSupplierHome",
+      "query": [
+        "allLevels",
+        "csk.SupplierGroup",
+        "output"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation?csk.SupplierGroup=CoSP&menu=SPEvents.BidTabulations",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?csk.SupplierGroup=CoSP&menu=SPEvents.SearchAllEvents",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders?csk.SupplierGroup=CoSP&menu=SPEvents.EventsWithPlanHolders",
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 5
+    },
+    {
+      "method": "GET",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/ssoconfig/SSOCfgInfoServlet",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.stpaulbids.com/"
+      ],
+      "status": 200,
+      "contentType": "text/xml",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/banner/home",
+      "query": [
+        "csk.SupplierGroup",
+        "mv",
+        "output",
+        "requestType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation?csk.SupplierGroup=CoSP&menu=SPEvents.BidTabulations",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?csk.SupplierGroup=CoSP&menu=SPEvents.SearchAllEvents",
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders?csk.SupplierGroup=CoSP&menu=SPEvents.EventsWithPlanHolders"
+      ],
+      "status": 200,
+      "count": 4
+    },
+    {
+      "method": "POST",
+      "url": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%7CNotificationStatus%3D2%29",
+      "query": [
+        "csk.SupplierGroup"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281,1778%29.XiSupplierPortalSummary?action=_open&list=SourcingEvent%5BByCompany%5D%28_niu_,_niu_%7CNotificationStatus%3D2%29.XiOpenForBid&csk.SupplierGroup=CoSP&pk=SourcingEvent%5BSourcingEvent.ByCompany%5D%281,1778%7CNotificationStatus%3D2%29&selectedPanel=EventInformation"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.stpaulbids.com/"
+      ],
+      "count": 1
+    }
+  ]
+}
