@@ -46,6 +46,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Maple Grove | `maple-grove-bids` (construction bids with awardees and every bidder's amount; plans on `questcdn`, needs-human) |         |             |
 | Lakeville   | `connex` (road and utility contracts and awardees); `lakeville-bids` (rarely used: 2 Public Works bids in 2026) |         |             |
 | Blaine      | `blaine-bids` (6 postings since 2024, mostly service RFPs; construction plans on QuestCDN, needs-human) |         |             |
+| St. Cloud   | `st-cloud-bids` (311 bids since 2012, recent ones with their QuestCDN project number; no awardees; plans on `questcdn`, needs-human) |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 
 The other largest cities are not evaluated yet.

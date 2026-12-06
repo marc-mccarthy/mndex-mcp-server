@@ -731,3 +731,29 @@
   status: verified
   priority: 3
   notes: Same CivicPlus Bids markup as maple-grove-bids and lakeville-bids, plus Bid Recipient, Publication Information, Fee and Plan & Spec rows. Mostly service RFPs and EDA programs; the Public Works bid names its QuestCDN Bid ID. No awardees, and Blaine has no awards in connex.
+- id: st-cloud-bids
+  name: City of St. Cloud Bid Postings (CivicPlus Bids module, city website)
+  agency: City of St. Cloud
+  part: 1
+  audience: contractors, subcontractors, suppliers, consultants
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.ci.stcloud.mn.us/bids.aspx?CatID=All&txtSort=BidNumberDesc&showAllBids=on
+  auth: none
+  terms_summary: 'footer "© 2006-2026 St. Cloud, MN and its representatives. All rights reserved."; disclaimer page covers accuracy and links only; no reuse or bot clause; robots.txt disallows /bids.aspx only for named AI and SEO crawlers, Crawl-delay 10'
+  terms_url: https://www.ci.stcloud.mn.us/755/Disclaimer---Accuracy-of-Information
+  automation_allowed: unclear
+  better_route: written OK to republish from the City of St. Cloud; its construction plans are on QuestCDN (group 7707, needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: flat all-bids list daily (one page); detail for new bidIDs
+  est_records: 0 open, 311 in all (2012 to Dec 2026) on 2026-12-06
+  join_keys: bidID, Bid No. (QuestCDN project number on 33 bids), agency (City of St. Cloud)
+  sample_path: samples/st-cloud-bids/
+  fixture_path: fixtures/st-cloud-bids.json
+  status: verified
+  priority: 2
+  notes: Same CivicPlus Bids markup as maple-grove-bids. Long history of construction, utility and road bids; recent ones name their QuestCDN project number. Only one bid is marked Awarded and none names an awardee or bidders.

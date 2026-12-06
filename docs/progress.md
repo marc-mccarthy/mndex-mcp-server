@@ -173,3 +173,10 @@ PART 0 COMPLETE
   robots.txt as Maple Grove, so automation_allowed unclear; cost_model free; access-options row added. Next:
   St. Cloud, Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park,
   Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `st-cloud-bids` verified, priority 2. CivicPlus Bids module over plain HTTP,
+  same markup as Maple Grove: 0 open, 311 in all since 2012 (latest closed 12/4/2026), 1 marked Awarded with no
+  awardee named. 33 bids carry their QuestCDN project number as `Bid No.`, a join key to the city's QuestCDN
+  plan room (group 7707, added to the plan-room list; never fetched). Footer "All rights reserved", no reuse or
+  bot clause, robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; cost_model
+  free; access-options row added. Next: Eagan, Burnsville, Eden Prairie, Coon Rapids, Apple Valley, Edina,
+  Minnetonka, St. Louis Park, Mankato; then building permits.

@@ -471,3 +471,15 @@ stands for each bid's documents. The capture's other rows are the same CivicPlus
 
 The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`. The capture's other rows are
 the same CivicPlus scripts and script finds as `maple-grove-bids`.
+
+### st-cloud-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ci.stcloud.mn.us/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ci.stcloud.mn.us/755/Disclaimer---Accuracy-of-Information` | `unclear` | sample | not built |
+| GET    | `https://www.ci.stcloud.mn.us/copyright` | `unclear` | docs | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list (by category, or flat with
+`?CatID=All&txtSort=BidNumberDesc&showAllBids=on`) and each `?bidID=<id>`. The capture's other rows are the
+same CivicPlus scripts and script finds as `maple-grove-bids`.
