@@ -30,6 +30,7 @@ describe('runIngest', () => {
       'saint-paul-permits',
       'rochester-permits',
       'washington-county-bids',
+      'maple-grove-bids',
     ]);
   });
 

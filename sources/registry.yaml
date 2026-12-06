@@ -671,7 +671,7 @@
   cost: free
   cost_model: free
   update_frequency: daily
-  incremental_strategy: all-bids list daily; detail for new bidIDs and for any whose status or summary changed
+  incremental_strategy: all-bids list daily and every detail page (about 20 at the 10-second crawl delay), since an award edits only the description
   est_records: 3 open, 20 in all (24-15 to 26-21) on 2026-12-06; about 20 a year
   join_keys: bidID, bid number (YY-NN in the title), awardee and bidder company names, agency (City of Maple Grove)
   sample_path: samples/maple-grove-bids/

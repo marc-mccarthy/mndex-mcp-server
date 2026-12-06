@@ -10,6 +10,7 @@ import {
   httpDateToIso,
   isBusinessName,
   isoSeconds,
+  monthDateToIso,
   normalizeAddress,
   normalizeName,
   usDateTimeToIso,
@@ -65,6 +66,10 @@ describe('normalize', () => {
   it('parses dates and times to ISO', () => {
     expect(usDateToIso('1/5/2015')).toBe('2015-01-05');
     expect(usDateToIso('2015-01-05')).toBeNull();
+    expect(monthDateToIso('March 2, 2026')).toBe('2026-03-02');
+    expect(monthDateToIso('Sept. 14, 2026')).toBe('2026-09-14');
+    expect(monthDateToIso('Octember 2, 2026')).toBeNull();
+    expect(monthDateToIso('3/2/2026')).toBeNull();
     expect(httpDateToIso('Sat, 05 Dec 2026 10:32:00 GMT')).toBe('2026-12-05T10:32:00Z');
     expect(httpDateToIso('not a date')).toBeNull();
     expect(httpDateToIso(null)).toBeNull();

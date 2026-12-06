@@ -700,3 +700,22 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: CivicPlus bids are reread only when open or when their list row changes, not on a schedule, so an
   edit to a closed bid's description that leaves title, status and closing alone is not picked up; rereading all
   810 Washington bids at a 10-second crawl delay would take about 20 ticks a pass.
+- 2026-12-06, Part 1 build: `maple-grove-bids` ingestion chunk on the shared CivicPlus reader, which gained optional
+  per-site hooks: `readEveryBid`, `bidNumber` (to `agency_number`, now part of every CivicPlus opportunity hash) and
+  `award`. `src/ingest/maple-grove-bids.ts` runs daily and rereads all about 20 detail pages each pass; `parseAward`
+  reads the award sentence (awardee, amount when printed, meeting date as `awarded_on`), the bid opening date and the
+  bidder lines after the first "results" line (rank when printed, estimate lines skipped) into contract_awards,
+  award_bidders and people_index (`awardee`, `bidder`). A changed award replaces its bidders and people_index rows; a
+  description that no longer names an award marks it and its people_index rows removed. `normalize.ts` gained
+  `monthDateToIso`; the test HTML builders moved to `tests/civicplus-html.ts`. 50 tests pass; 100% coverage of the
+  new file, `civicplus-bids.ts`, `normalize.ts` and the scheduler; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (import
+  order and format only: fixed), PASS; post-test PASS. Next: `lakeville-bids`, `blaine-bids`, `st-cloud-bids` or
+  `apple-valley-bids` on the same reader (adding `Bid Number` and the QuestCDN number), or another priority-1 source.
+- DECISION: a `maple-grove-bids` award is not marked removed when its bid leaves the all-bids list: the city prunes
+  old bids from the list (nothing older than 24-15 on 2026-12-06), which does not undo the award. The opportunity
+  itself is still marked removed.
+- DECISION: `maple-grove-bids` sets `award_cents` only from "in the amount of" in the award sentence, never from the
+  low bidder's amount; awards with results only in a PDF get no bidders.
+- DECISION: adding `agency_number` to the CivicPlus opportunity hash makes every stored `washington-county-bids` row
+  count as changed once on its next read (`agency_number` stays null there).

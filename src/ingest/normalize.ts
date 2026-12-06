@@ -130,6 +130,16 @@ export function usDateToIso(value: string): string | null {
   return `${match[3]}-${match[1].padStart(2, '0')}-${match[2].padStart(2, '0')}`;
 }
 
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+// `March 2, 2026` (or `Mar. 2, 2026`) as `2026-03-02`.
+export function monthDateToIso(value: string): string | null {
+  const match = /^([a-z]{3,9})\.? (\d{1,2}), (\d{4})$/i.exec(value.trim());
+  const month = match === null ? -1 : MONTHS.findIndex((name) => name.startsWith(match[1].toLowerCase()));
+  if (match === null || month === -1) return null;
+  return `${match[3]}-${String(month + 1).padStart(2, '0')}-${match[2].padStart(2, '0')}`;
+}
+
 export function httpDateToIso(value: string | null): string | null {
   if (value === null) return null;
   const date = new Date(value);

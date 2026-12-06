@@ -1,4 +1,4 @@
-import { agencyId, contentHash, usDateTimeToIso } from './normalize.js';
+import { agencyId, contentHash, isBusinessName, normalizeName, usDateTimeToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 // A site's CivicPlus Bids module: the all-bids list page and one detail page per bid.
@@ -8,6 +8,26 @@ export interface CivicPlusSite {
   agencyName: string;
   crawlDelayMs: number;
   skip: (bid: ListedBid) => boolean;
+  // Small sites reread every bid each pass, since an award can edit the description and leave the list row alone.
+  readEveryBid?: boolean;
+  bidNumber?: (title: string) => string | null;
+  // Reads the award from the detail description, as text.
+  award?: (description: string) => ParsedAward | null;
+}
+
+export interface Bidder {
+  rank: number | null;
+  name: string;
+  cents: number;
+}
+
+export interface ParsedAward {
+  awardee: string;
+  awardCents: number | null;
+  awardedOn: string | null;
+  bidOpenedOn: string | null;
+  text: string;
+  bidders: Bidder[];
 }
 
 export interface ListedBid {
@@ -37,6 +57,7 @@ const COLUMNS = [
   'description',
   'solicitation_type',
   'category',
+  'agency_number',
   'status',
   'status_raw',
   'posted_at',
@@ -48,6 +69,20 @@ const COLUMNS = [
 ] as const;
 export type OpportunityRow = Record<(typeof COLUMNS)[number], string | null>;
 
+const AWARD_COLUMNS = [
+  'agency_id',
+  'title',
+  'contract_number',
+  'opportunity_source_record_id',
+  'awardee_name',
+  'awardee_name_norm',
+  'award_cents',
+  'awarded_on',
+  'bid_opened_on',
+  'award_text',
+] as const;
+type AwardRow = Record<(typeof AWARD_COLUMNS)[number], string | number | null>;
+
 interface StoredRow {
   id: string;
   fetched_at: string;
@@ -58,14 +93,41 @@ interface StoredRow {
   removed_at: string | null;
 }
 
-const UPSERT = `INSERT INTO opportunities (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${COLUMNS.join(', ')})
-  VALUES (${Array(7 + COLUMNS.length)
+const upsertSql = (table: string, columns: readonly string[]) =>
+  `INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
+  VALUES (${Array(7 + columns.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
-    changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
+    changed_at = CASE WHEN ${table}.content_hash = excluded.content_hash THEN ${table}.changed_at ELSE excluded.changed_at END,
+    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}
   RETURNING changed_at`;
+const UPSERT = upsertSql('opportunities', COLUMNS);
+const AWARD_UPSERT = upsertSql('contract_awards', AWARD_COLUMNS);
+
+// ?1 is the source id and ?2 the bidID throughout; ?3 is the new award hash in the stale-award statements.
+const AWARD_ID = 'SELECT id FROM contract_awards WHERE source_id = ?1 AND source_record_id = ?2';
+const STALE_AWARD_ID = `${AWARD_ID} AND (content_hash <> ?3 OR removed_at IS NOT NULL)`;
+const awardPeople = (awardIds: string) => `(record_table = 'contract_awards' AND record_id IN (${awardIds}))
+  OR (record_table = 'award_bidders' AND record_id IN (SELECT id FROM award_bidders WHERE award_id IN (${awardIds})))`;
+const STALE_PEOPLE_DELETE = `DELETE FROM people_index WHERE ${awardPeople(STALE_AWARD_ID)}`;
+const STALE_BIDDERS_DELETE = `DELETE FROM award_bidders WHERE award_id IN (${STALE_AWARD_ID})`;
+const BIDDER_INSERT = `INSERT INTO award_bidders (source_id, award_id, rank, bidder_name, bidder_name_norm, bid_cents)
+  SELECT ?1, id, ?3, ?4, ?5, ?6 FROM contract_awards WHERE source_id = ?1 AND source_record_id = ?2 AND NOT EXISTS
+    (SELECT 1 FROM award_bidders b WHERE b.award_id = contract_awards.id AND b.bidder_name = ?4 AND b.bid_cents = ?6)`;
+const AWARDEE_PEOPLE_INSERT = `INSERT INTO people_index
+  (name, name_norm, entity_kind, role, record_table, record_id, source_id, source_as_of, first_seen_at)
+  SELECT ?3, ?4, ?5, 'awardee', 'contract_awards', id, source_id, source_as_of, ?6 FROM contract_awards
+  WHERE source_id = ?1 AND source_record_id = ?2 AND NOT EXISTS
+    (SELECT 1 FROM people_index p WHERE p.record_table = 'contract_awards' AND p.record_id = contract_awards.id AND p.role = 'awardee')`;
+const BIDDER_PEOPLE_INSERT = `INSERT INTO people_index
+  (name, name_norm, entity_kind, role, record_table, record_id, source_id, source_as_of, first_seen_at)
+  SELECT b.bidder_name, b.bidder_name_norm, ?3, 'bidder', 'award_bidders', b.id, a.source_id, a.source_as_of, ?4
+  FROM award_bidders b JOIN contract_awards a ON a.id = b.award_id
+  WHERE a.source_id = ?1 AND a.source_record_id = ?2 AND b.bidder_name = ?5 AND b.bid_cents = ?6 AND NOT EXISTS
+    (SELECT 1 FROM people_index p WHERE p.record_table = 'award_bidders' AND p.record_id = b.id)`;
+const AWARD_PEOPLE_REMOVE = `UPDATE people_index SET removed_at = ?3 WHERE removed_at IS NULL AND (${awardPeople(AWARD_ID)})`;
+const AWARD_REMOVE = 'UPDATE contract_awards SET removed_at = ?3 WHERE source_id = ?1 AND source_record_id = ?2 AND removed_at IS NULL';
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -158,6 +220,7 @@ export function toOpportunity(site: CivicPlusSite, bid: ListedBid, detail: Map<s
     description: text('Description') ?? bid.summary,
     solicitation_type: solicitationType(`${title} ${category}`),
     category,
+    agency_number: site.bidNumber?.(title) ?? null,
     status: STATUS[statusRaw.toLowerCase()] ?? 'unknown',
     status_raw: statusRaw,
     posted_at: published === null ? null : usDateTimeToIso(published),
@@ -169,11 +232,26 @@ export function toOpportunity(site: CivicPlusSite, bid: ListedBid, detail: Map<s
   };
 }
 
+export function toAward(bid: ListedBid, opportunity: OpportunityRow, award: ParsedAward): AwardRow {
+  return {
+    agency_id: opportunity.agency_id,
+    title: opportunity.title,
+    contract_number: opportunity.agency_number,
+    opportunity_source_record_id: bid.bidId,
+    awardee_name: award.awardee,
+    awardee_name_norm: normalizeName(award.awardee),
+    award_cents: award.awardCents,
+    awarded_on: award.awardedOn,
+    bid_opened_on: award.bidOpenedOn,
+    award_text: award.text,
+  };
+}
+
 // A bid is read again when it is new, came back, is open, or its list title, status or closing changed.
-export function needsDetail(bid: ListedBid, stored: StoredRow | undefined, passStartedAt: string): boolean {
+export function needsDetail(bid: ListedBid, stored: StoredRow | undefined, passStartedAt: string, readEveryBid = false): boolean {
   if (stored === undefined) return true;
   if (stored.fetched_at >= passStartedAt) return false;
-  if (stored.removed_at !== null || bid.status.toLowerCase() === 'open') return true;
+  if (readEveryBid || stored.removed_at !== null || bid.status.toLowerCase() === 'open') return true;
   if (stored.title !== bid.title || stored.status_raw !== bid.status) return true;
   const dueAt = usDateTimeToIso(bid.closes);
   return dueAt === null ? stored.due_text !== (bid.closes === '' ? null : bid.closes) : stored.due_at !== dueAt;
@@ -201,14 +279,51 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     return bids.filter((bid) => !site.skip(bid));
   }
 
-  async function bidStatement(context: IngestContext, bid: ListedBid): Promise<D1PreparedStatement> {
+  // The award and its bidders replace the stored ones when they change; a bid whose description no longer names one loses it.
+  async function awardStatements(
+    context: IngestContext,
+    bid: ListedBid,
+    opportunity: OpportunityRow,
+    award: ParsedAward | null,
+  ): Promise<D1PreparedStatement[]> {
+    const { db, now } = context;
+    const statement = (sql: string, ...values: unknown[]) => db.prepare(sql).bind(site.id, bid.bidId, ...values);
+    if (award === null) return [statement(AWARD_PEOPLE_REMOVE, now), statement(AWARD_REMOVE, now)];
+    const row = toAward(bid, opportunity, award);
+    const values = AWARD_COLUMNS.map((column) => row[column]);
+    const hash = await contentHash([...values, award.bidders]);
+    const statements = [
+      statement(STALE_PEOPLE_DELETE, hash),
+      statement(STALE_BIDDERS_DELETE, hash),
+      db.prepare(AWARD_UPSERT).bind(site.id, bid.bidId, now, null, hash, now, now, ...values),
+    ];
+    if (row.awardee_name_norm !== null) {
+      const kind = isBusinessName(award.awardee) ? 'business' : 'unknown';
+      statements.push(statement(AWARDEE_PEOPLE_INSERT, award.awardee, row.awardee_name_norm, kind, now));
+    }
+    for (const bidder of award.bidders) {
+      const nameNorm = normalizeName(bidder.name);
+      statements.push(statement(BIDDER_INSERT, bidder.rank, bidder.name, nameNorm, bidder.cents));
+      if (nameNorm === null) continue;
+      const kind = isBusinessName(bidder.name) ? 'business' : 'unknown';
+      statements.push(statement(BIDDER_PEOPLE_INSERT, kind, now, bidder.name, bidder.cents));
+    }
+    return statements;
+  }
+
+  async function bidStatements(context: IngestContext, bid: ListedBid): Promise<D1PreparedStatement[]> {
     const html = await getHtml(`${site.baseUrl}bids.aspx?bidID=${bid.bidId}`, context);
     const detail = html === null ? null : parseBidDetail(html);
     if (detail !== null && !detail.has('Bid Title')) throw new Error(`${site.id}: bid ${bid.bidId} has no Bid details table`);
     const row = toOpportunity(site, bid, detail);
     const values = COLUMNS.map((column) => row[column]);
     const { now } = context;
-    return context.db.prepare(UPSERT).bind(site.id, bid.bidId, now, null, await contentHash(values), now, now, ...values);
+    const statements = [context.db.prepare(UPSERT).bind(site.id, bid.bidId, now, null, await contentHash(values), now, now, ...values)];
+    // Only a detail page has the whole description; a bid read from its list row alone keeps its stored award.
+    if (site.award === undefined || detail === null) return statements;
+    const description = htmlToText(detail.get('Description') ?? '');
+    const award = description === null ? null : site.award(description);
+    return [...statements, ...(await awardStatements(context, bid, row, award))];
   }
 
   async function markRemoved(context: IngestContext, bids: ListedBid[]): Promise<number> {
@@ -233,7 +348,7 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     const isOpen = (bid: ListedBid) => bid.status.toLowerCase() === 'open';
     // Open bids first, then the newest bids.
     return bids
-      .filter((bid) => needsDetail(bid, stored.get(bid.bidId), passStartedAt))
+      .filter((bid) => needsDetail(bid, stored.get(bid.bidId), passStartedAt, site.readEveryBid))
       .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || Number(b.bidId) - Number(a.bidId));
   }
 
@@ -246,12 +361,14 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     let rowsChanged = await markRemoved(context, bids);
     const pending = await pendingBids(context, bids, passStartedAt);
     let statements: D1PreparedStatement[] = [];
+    let bidsInBatch = 0;
     const flush = async () => {
       if (statements.length === 0) return;
       const results = await context.db.batch<{ changed_at: string }>(statements);
       context.budget.queriesLeft -= 1;
       rowsChanged += results.filter((result) => result.results[0]?.changed_at === context.now).length;
       statements = [];
+      bidsInBatch = 0;
     };
     for (const [index, bid] of pending.entries()) {
       // At the crawl delay a batch takes minutes, so the budget is checked before each bid.
@@ -259,8 +376,9 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
         await flush();
         return pause(rowsChanged);
       }
-      statements.push(await bidStatement(context, bid));
-      if (statements.length === BIDS_PER_BATCH) await flush();
+      statements.push(...(await bidStatements(context, bid)));
+      bidsInBatch += 1;
+      if (bidsInBatch === BIDS_PER_BATCH) await flush();
     }
     await flush();
     return { done: true, cursor: null, rowsChanged };

@@ -56,8 +56,23 @@ Detail (`table summary="Bid details"` and `table summary="Bid Details"`):
 ## Size and freshness
 
 3 open and 20 in all (bid numbers 24-15 to 26-21) on 2026-12-06; the all-bids list holds nothing older, so the city seems to delete old bids.
-About 20 a year. Incremental: fetch the all-bids list daily, the detail for new `bidID`s and for any whose
-status or summary changed (an award edits the description).
+About 20 a year. The list is small enough to reread every detail page daily (see Ingestion).
+
+## Ingestion
+
+`src/ingest/maple-grove-bids.ts`, through the shared `src/ingest/civicplus-bids.ts` (see
+`docs/sources/washington-county-bids.md`), runs daily. Unlike Washington County it rereads every listed bid's
+detail page each day (about 20, 10 seconds apart), because an award or bid results can be added to the
+description without changing the list row. The bid number (`YY-NN` before ` - ` in the title) goes to
+`agency_number`. From the detail description it reads the award sentence ("At their <date> meeting, council
+awarded a contract to <awardee>[ in the amount of $<amount>].") into contract_awards (`awarded_on` from the
+meeting date, `award_cents`, `award_text`), the bid opening date ("Bid opening was", "bid results of", "Bids
+were opened") into `bid_opened_on`, and each line after the first line mentioning "results" that ends in a
+dollar amount into award_bidders (rank when printed; "estimate" lines skipped). The awardee and each bidder go
+to people_index (`awardee`, `bidder`). When the award changes, its bidders and people_index rows are replaced;
+when the description no longer names an award, the award and its people_index rows are marked removed. An award
+stays when its bid leaves the list, since the city prunes old bids. Bid results published only as a PDF are not
+read.
 
 ## Join keys
 

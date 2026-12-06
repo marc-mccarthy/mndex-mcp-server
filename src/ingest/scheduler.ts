@@ -2,6 +2,7 @@ import type { Env } from '../env.js';
 import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
+import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { isoSeconds } from './normalize.js';
@@ -34,6 +35,7 @@ export const SOURCES: IngestSource[] = [
   saintPaulPermits,
   rochesterPermits,
   washingtonCountyBids,
+  mapleGroveBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
