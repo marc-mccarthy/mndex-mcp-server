@@ -388,3 +388,9 @@ PART 0 COMPLETE
 - 2026-12-06, Part 1 discovery: DECISION: `captures/maple-grove-permits/` (untracked, 2026-12-06 12:09) is
   an earlier session's capture of epermits.logis.org before Maple Grove permits became `logis-epermits`;
   it is left untracked and uncommitted, since no `maple-grove-permits` entry exists.
+- 2026-12-06, Part 1 discovery: `public-notice-mn` needs-human, priority 1. The MNA terms grant only
+  "personal, non-commercial use" and forbid putting the content "in any database, compilation, archive or
+  cache"; robots.txt disallows ClaudeBot and other AI crawlers. automation_allowed no, cost_model
+  non-commercial-only. Only robots.txt, the home page and the terms were fetched; no capture, sample or
+  fixture. access-options row added. Next: Moorhead bids and permits, then MnDOT lettings, Metropolitan
+  Council bids, and the metro county permit and inspection sources.

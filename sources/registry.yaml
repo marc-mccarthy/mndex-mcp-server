@@ -1433,3 +1433,29 @@
   status: verified
   priority: 1
   notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 17 MB with the cover photo; extraction in a Worker not tried yet.
+- id: public-notice-mn
+  name: Public Notice Minnesota (statewide newspaper legal notices, including advertisements for bids)
+  agency: Minnesota Newspaper Association (MNA)
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: state
+  record_type: bid
+  access_method: none
+  url: https://www.mnpublicnotice.com/
+  auth: none to search; Smart Search sign-in for saved searches and alerts
+  terms_summary: '"limited right to access and use this Site for your personal, non-commercial use only"; "You may not, for example, incorporate the content in any database, compilation, archive or cache"; no copying, republishing or reselling for commercial purposes; robots.txt disallows / for ClaudeBot, anthropic-ai, GPTBot, CCBot, Scrapy and other AI crawlers'
+  terms_url: https://www.mnpublicnotice.com/Terms-of-Use.aspx
+  automation_allowed: no
+  better_route: a written commercial license or feed from MNA (admin@mnpublicnotice.com); otherwise each public body's own bid page and the free state-register
+  access_mode: stored
+  cost: unknown (commercial license from MNA)
+  cost_model: non-commercial-only
+  update_frequency: daily
+  incremental_strategy: n/a until licensed
+  est_records: unknown
+  join_keys: public body (county checklist), newspaper, notice date
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: Only robots.txt, the home page and the terms page were fetched, once each, to read the terms; no search, notice or sample. Newspapers upload voluntarily, so coverage is incomplete even with a license.

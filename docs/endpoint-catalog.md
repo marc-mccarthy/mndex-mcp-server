@@ -867,3 +867,18 @@ Akamai returns 403 to plain HTTP; a browser reads all of these (`docs/sources/ma
 The three `mn.gov/admin/bookstore` and `/admin/rest` URLs redirect to the ShieldSquare check
 (`validate.perfdrive.com`); ingestion uses the Revisor pages and the `/admin/assets/` PDFs
 (`docs/sources/state-register.md`).
+
+### public-notice-mn
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, POST | `https://www.mnpublicnotice.com/default.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Search.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Details.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Archive/ArchiveSearch.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/authenticate.aspx` | `login` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Terms-of-Use.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/robots.txt` | `blocked-terms` | docs | not built |
+
+The terms forbid storing the content in any database or cache; only robots.txt, the home page and the terms
+were fetched (`docs/sources/public-notice-mn.md`).

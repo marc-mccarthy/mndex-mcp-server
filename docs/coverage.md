@@ -69,6 +69,8 @@ The other largest cities are not evaluated yet.
 - State bids: `osp-solicitations` (needs-human: ShieldSquare bot block); `state-register` (weekly, State
   Contracts P/T solicitations over $50,000 and Non-State bids from local bodies such as watershed districts
   and the Metropolitan Airports Commission).
+- Newspaper legal notices, including bid ads, all counties: `public-notice-mn` (needs-human: terms are
+  non-commercial only and forbid storing the notices).
 
 ## Part 2: Minnesota businesses
 
