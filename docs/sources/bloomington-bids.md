@@ -65,3 +65,12 @@ closed, one gone from both lists gets `removed_at`.
 - Some rows have no project number (the mural RFQ, the hearing officer RFQ at `/node/19948`).
 - Titles mix case (`26-56 IT TICKETING SYSTEM`).
 - No awards on the city site; construction awardees come from `connex`.
+
+## Ingestion
+
+`src/ingest/bloomington-bids.ts` reads the list page daily (one request) into opportunities; detail pages are not
+read, since the list carries the body. Record id: the project number, else the `NN-NN` prefix of the title, else
+the detail path. The prefix is cut from the stored title. Open rows are `open` until their deadline passes, then
+`closed`; Recently Closed rows are `closed` and keep the description, deadline and documents stored from their
+open row. A deadline that is not a date goes to `due_text`. Body links are the documents. Rows gone from both
+lists get `removed_at`; a page with no rows is refused.

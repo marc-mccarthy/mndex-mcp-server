@@ -32,6 +32,7 @@ describe('runIngest', () => {
       'washington-county-bids',
       'maple-grove-bids',
       'anoka-county-bids',
+      'bloomington-bids',
     ]);
   });
 

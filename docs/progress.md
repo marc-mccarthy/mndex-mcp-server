@@ -740,3 +740,15 @@ PART 1 DISCOVERY COMPLETE
   it is marked removed only when its row lists fewer awardees or "No Award", as for `maple-grove-bids`.
 - DECISION: an `anoka-county-bids` awarded row with a blank `Awarded To` is stored as `awarded` with no award row,
   because the county lists it under Awarded Solicitations.
+- 2026-12-06, Part 1 build: `bloomington-bids` ingestion chunk. `src/ingest/bloomington-bids.ts` runs daily and
+  reads the one list page (open-bids and recently-closed Drupal views) into opportunities: record id is the project
+  number, else the title's `NN-NN` prefix, else the detail path; deadlines marked `Z` read as Central; open rows
+  close once their deadline passes; Recently Closed rows keep the stored description, deadline and documents; body
+  links are the documents; rows gone from both lists are marked removed and an empty page is refused. 18 tests pass
+  (with the scheduler test); 100% coverage of the new file and the scheduler; lint (the known `useMathMinMax` hint
+  only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test
+  PASS, post-test PASS. Next: another priority-1 source (`hennepin-supplier-portal`, `saint-paul-bids`,
+  `minneapolis-bids`, `state-register`, `mndot-lettings`, `brooklyn-park-permits`, `logis-epermits`,
+  `blaine-permits`, `st-cloud-permits`).
+- DECISION: `bloomington-bids` maps "Request for Developer Interest" to `rfi`, not `loi`: it asks for interest
+  before any solicitation, like a request for information.
