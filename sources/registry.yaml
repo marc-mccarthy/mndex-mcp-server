@@ -1225,3 +1225,29 @@
   status: verified
   priority: 1
   notes: Every trade (building, electrical, mechanical, plumbing, fire, sign, sewer and water) with type, sub type, work type, description, address, contractor, issued, applied, final, expiration and cancelled dates. No valuation, owner or parcel. Cities and codes are in docs/sources/logis-epermits.md; only Maple Grove and Edina were searched. Covers the permit side of Apple Valley, Eden Prairie, Edina, Minnetonka, St. Louis Park and Maple Grove among the largest cities.
+- id: woodbury-permits
+  name: City of Woodbury building permits (city website, CivicPlus; permit portal not identified)
+  agency: City of Woodbury, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: none
+  url: https://www.woodburymn.gov/1346/Building-Permits-Inspections
+  auth: none, but a Cloudflare firewall blocks plain HTTP, WebFetch and, after the home page, Playwright
+  terms_summary: not read; robots.txt, /disclaimer and /copyright are behind the same Cloudflare block
+  terms_url: https://www.woodburymn.gov/disclaimer
+  automation_allowed: unclear
+  better_route: ask the City of Woodbury (or CivicPlus) to allow MNdex's crawler by user agent, or for a permit export or monthly permit report, and for reuse terms
+  access_mode: stored
+  cost: free
+  cost_model: unclear
+  update_frequency: unknown
+  incremental_strategy: unknown until the pages can be read
+  est_records: unknown
+  join_keys: unknown (likely permit number, address, Washington County PIN)
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: CivicPlus site behind Cloudflare ("You are unable to access civicplus.io"). The home page links Building Permits to /1346/Building-Permits-Inspections, which returned 403. Third-party guides say the permit portal is Tyler EnerGov; URL not found. Not a LOGIS ePermits city. MNdex does not evade bot protection.

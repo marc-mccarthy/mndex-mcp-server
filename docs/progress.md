@@ -311,3 +311,9 @@ PART 0 COMPLETE
   by `captures/logis-epermits/` and not committed; the owner can delete it. Next: Woodbury, Lakeville,
   Blaine, St. Cloud, Eagan, Burnsville, Coon Rapids permits (check each for LOGIS or BS&A first), then the
   metro counties.
+- 2026-12-06, Part 1 discovery: `woodbury-permits` needs-human, priority 2. The city's CivicPlus site now
+  blocks MNdex everywhere: curl and WebFetch get 403 on robots.txt, the permit page, disclaimer and copyright;
+  Playwright loaded the home page once, then the Building Permits page (/1346/Building-Permits-Inspections)
+  returned a Cloudflare 403. Terms unread, permit portal unidentified (third-party guides say Tyler EnerGov).
+  No capture or sample; access-options row added. Next: Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
+  Coon Rapids permits (check each for LOGIS or BS&A first), then the metro counties.

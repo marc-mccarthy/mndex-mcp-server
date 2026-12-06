@@ -757,3 +757,12 @@ The terms ban bots and commercial use without BS&A's written consent; the legal 
 
 The POST is both the search and the Export to Excel postback; `city=<code>` picks one of 15 member cities
 (codes in `docs/sources/logis-epermits.md`).
+
+### woodbury-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.woodburymn.gov/1346/Building-Permits-Inspections` | `unclear` | docs | not built |
+
+Cloudflare blocks MNdex on this page; the permit portal behind it is not identified
+(`docs/sources/woodbury-permits.md`).
