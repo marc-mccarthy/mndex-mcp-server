@@ -61,4 +61,6 @@ pnpm worker:deploy                     # deploy through op run and app.env
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
+- Biome skips `captures/`, `samples/` and Markdown under `docs/` (`biome.json`): the discovery run writes
+  them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
 - `/mcp` has no auth yet. Every record served is public; add auth before the paid alerts tier.
