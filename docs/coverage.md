@@ -42,6 +42,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Duluth      | `duluth-bids` (needs-human: current and archived bids since 2019 with bid summaries naming every bidder; commercial use needs the city's written permission); `connex` (road and utility contracts and awardees) |         |             |
 | Bloomington | `bloomington-bids` (open bids with project number and deadline, recently closed titles; documents on bids&tenders, never fetched); `connex` (road and utility contracts and awardees) |         |             |
 | Brooklyn Park | `brooklyn-park-bids` (service and goods RFPs with closing date and PDFs); `connex` (road and utility contracts and awardees); construction plans on `questcdn` (needs-human) |         |             |
+| Plymouth    | `plymouth-bids` (needs-human: open Engineering projects with PDFs, behind an Akamai bot block); bidding documents and results on `questcdn` (needs-human) |         |             |
 
 The other largest cities are not evaluated yet.
 

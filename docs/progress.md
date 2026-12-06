@@ -143,3 +143,10 @@ PART 0 COMPLETE
   (group 7073, added to the questcdn plan-room list; never fetched) and 33 awards are in `connex`. Terms ban
   reuse without written consent but say nothing on bots, so automation_allowed unclear, as for Minneapolis;
   cost_model free; access-options row added. Next: Plymouth, then the rest of the largest cities.
+- 2026-12-06, Part 1 discovery: `plymouth-bids` needs-human, priority 2. Granicus GovAccess "Projects Out To
+  Bid" page: an "Open for Bidding" accordion (1 project with plan set and addendum PDFs, no due date or number)
+  and a QuestCDN button (provider 7545, added to the plan-room list; never fetched). Akamai returns 403 to plain
+  HTTP, robots.txt included; read and captured in a Playwright browser. No reuse or bot terms, so
+  automation_allowed unclear; cost_model free; needs-human for allowlisting, as for Carver County.
+  Access-options row added. Next: Woodbury, Maple Grove, Lakeville, Blaine, St. Cloud, Eagan, Burnsville,
+  Eden Prairie, Coon Rapids, Apple Valley, Edina, Minnetonka, St. Louis Park, Mankato; then building permits.

@@ -601,3 +601,29 @@
   status: verified
   priority: 2
   notes: WordPress REST API returns the page with modified time and rendered HTML; one table (name, closing date M/D/YYYY, PDF links). Closed rows stay until staff edit the page. Construction bids only behind the QuestCDN button; 33 road and utility awards are in connex.
+- id: plymouth-bids
+  name: City of Plymouth Projects Out To Bid page (Engineering projects, Granicus GovAccess city website)
+  agency: City of Plymouth (Public Works, Engineering)
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid
+  auth: none, but Akamai returns 403 to plain HTTP; a Playwright browser reads it
+  terms_summary: privacy and notices page covers privacy, cookies and links only; no copyright, reuse, bot or scraping clause; robots.txt allows the bid page (disallows /scripts, /admin, *.asmx)
+  terms_url: https://www.plymouthmn.gov/about/digital-accessibility-privacy-policy-and-notices
+  automation_allowed: unclear
+  better_route: ask the City of Plymouth for crawler allowlisting or a bid feed and written OK to republish; bidding documents and results are on QuestCDN (provider 7545, terms ban bots)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily
+  incremental_strategy: read the Open for Bidding accordion daily; diff projects by advertisement document id
+  est_records: 1 open project on 2026-12-06
+  join_keys: agency (City of Plymouth), document id; no bid number on the page
+  sample_path: samples/plymouth-bids/
+  fixture_path: fixtures/plymouth-bids.json
+  status: needs-human
+  priority: 2
+  notes: Granicus GovAccess accordion with each project's advertisement PDF, plan set and addenda; no due date or bid number on the page. Akamai bot block means no Worker ingestion without allowlisting, as for carver-county-bids.

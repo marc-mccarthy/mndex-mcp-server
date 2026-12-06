@@ -407,3 +407,18 @@ Rows come from links on the Bloomington page and the portal's robots.txt; never 
 
 The upload row stands for every bid packet and addendum PDF. Construction bids are on QuestCDN (group 7073,
 catalogued under `questcdn`) and awards under `connex`.
+
+### plymouth-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid` | `unclear` | sample | not built |
+| GET    | `https://www.plymouthmn.gov/home/showpublisheddocument/29773/639305840302900000` | `unclear` | docs | not built |
+| GET    | `https://www.plymouthmn.gov/Shared/GetFontSizeCookie` | `unclear` | capture | not built |
+| GET    | `https://www.plymouthmn.gov/about/digital-accessibility-privacy-policy-and-notices` | `unclear` | docs | not built |
+| GET    | `https://www.plymouthmn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html` | `blocked-terms` | docs | not built |
+
+All plymouthmn.gov rows return 403 to plain HTTP (Akamai) and were read in a Playwright browser. The document
+row stands for every `/home/showpublisheddocument/<docId>/<version>` PDF. The QuestCDN row is Plymouth's plan
+room (provider 7545), linked from the page and never fetched.
