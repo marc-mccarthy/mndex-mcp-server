@@ -681,3 +681,20 @@ The three services are views of one layer, frozen at 2025-07-01.
 Ingestion lists folders with GetFolderListing2 and downloads each monthly Detail Report Spreadsheet with
 ElectronicFile.aspx (`docid`, `dbid=0`, `repo=ROCHESTER`). The CapHome POST is the WebForms search and its
 CSV export (status only). The capture also holds a Datadog analytics beacon, not listed.
+
+### duluth-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/Home/GetTenants` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/inspections/search/setup` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/codecases/search/setup` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/arcgis/search/address` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/arcgis/search/parcel` | `unclear` | capture | not built |
+| GET    | `https://duluthmn.gov/eplace` | `unclear` | capture | not built |
+
+Commercial use needs the city's written permission (`docs/access-options.md`). The permitdetail and contacts
+calls are the same as `saint-paul-permits`; `captures/duluth-permits/endpoints.json` holds the other 99
+endpoints (page setup, settings, script finds).

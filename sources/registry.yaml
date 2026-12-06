@@ -1095,3 +1095,29 @@
   status: verified
   priority: 1
   notes: Issued permits with type, category, issue date, parcel, address, valuation, scope, contractor (company, contact, address) and owner (name, address). Column layout changed between 2018 (header row 2, column A) and 2026 (header row 5, column B); map by header text. Accela (aca-prod.accela.com/ROCHESTER) adds applications and current status via a WebForms date-range search with a CSV export, but no contractor, owner, parcel or value.
+- id: duluth-permits
+  name: City of Duluth ePlace Permits (Tyler EnerGov Self Service public search)
+  agency: City of Duluth, Construction Services & Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_json
+  url: https://eplace.duluthmn.gov/energov_prod/selfservice#/search
+  auth: none (tenant headers tenantid 1, tenantname DuluthMN_PROD); more detail needs a free ePlace account
+  terms_summary: 'city Disclaimers: "you may not ... "mirror" this information on your server without our permission ... Commercial use of the materials is prohibited without the written permission of the City of Duluth"; no bot clause; robots.txt 404'
+  terms_url: https://duluthmn.gov/disclaimers/
+  automation_allowed: unclear
+  better_route: written permission from the City of Duluth for commercial use, or a permit data export from Construction Services & Inspections
+  access_mode: stored
+  cost: free
+  cost_model: non-commercial-only
+  update_frequency: daily (permits listed the day they are issued)
+  incremental_strategy: as saint-paul-permits (EnerGov search sorted by IssueDate descending down to the cursor, then detail and contacts per new permit), once permission is granted
+  est_records: 242998 in the search (likely every permit since 1992)
+  join_keys: MainParcel = St. Louis County parcel with dashes (010-2710-05450), in open-parcels (not matched yet); site address; contractor via the contacts call
+  sample_path: samples/duluth-permits/
+  fixture_path: fixtures/duluth-permits.json
+  status: needs-human
+  priority: 1
+  notes: Same Tyler EnerGov API as saint-paul-permits. No open-data permit layer or report download found. Not built until the city grants written permission for commercial use (same terms as duluth-bids).

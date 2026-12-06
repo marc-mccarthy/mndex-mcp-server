@@ -269,3 +269,9 @@ PART 0 COMPLETE
   later status add-on; xlsx is read in the Worker with DecompressionStream('deflate-raw') (checked in a
   browser), and the xls years are skipped. Next: Duluth, Bloomington and the other largest cities' permits,
   then the metro counties.
+- 2026-12-06, Part 1 discovery: `duluth-permits` needs-human, priority 1. ePlace is Tyler EnerGov Self Service,
+  the same JSON search as `saint-paul-permits`, reachable with tenant headers and no login: 242,998 permits
+  (the date filter in the replayed body seems ignored), newest issued 2026-12-04, with St. Louis County parcel
+  numbers. No open-data layer or report download. The city's Disclaimers forbid commercial use without written
+  permission (as for `duluth-bids`), so cost_model non-commercial-only; captured and sampled, access-options
+  row added. Next: Bloomington and the other largest cities' permits, then the metro counties.

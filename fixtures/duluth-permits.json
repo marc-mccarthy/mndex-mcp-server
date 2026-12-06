@@ -1,0 +1,50 @@
+{
+  "search": {
+    "Result": {
+      "EntityResults": [
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000101",
+          "CaseNumber": "CSBLDGRM-2612-0001",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000001a1",
+          "CaseType": "Roofing - 1 and 2 Family Dwelling",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000001b1",
+          "CaseWorkclass": "CS Roofing",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000001c1",
+          "CaseStatus": "Issued",
+          "ProjectName": "",
+          "IssueDate": "2026-12-04T00:00:00",
+          "ApplyDate": "2026-12-03T20:16:39.09",
+          "ExpireDate": "2027-06-02T00:00:00",
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "Rd",
+            "PreDirection": " ",
+            "PostDirection": " ",
+            "AddressLine1": "100",
+            "AddressLine2": "Example",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "Duluth",
+            "StateName": "MN",
+            "PostalCode": "55800",
+            "IsMain": true,
+            "FullAddress": "100   Example Rd   Duluth MN 55800"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "100  Example Rd  Duluth MN 55800",
+          "MainParcel": "010-0000-00001",
+          "Description": "",
+          "Highlights": []
+        }
+      ],
+      "TotalPages": 1,
+      "PermitsFound": 1,
+      "TotalFound": 1
+    },
+    "Success": true,
+    "ErrorMessage": "",
+    "StatusCode": 200,
+    "BrokenRules": []
+  }
+}
