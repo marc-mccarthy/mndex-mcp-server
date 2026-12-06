@@ -1,0 +1,30 @@
+{
+  "list": [
+    {
+      "rfpId": "901",
+      "rfpNumber": "CP 99-0001",
+      "title": "Example County Road Resurfacing",
+      "starting": "01/05/2027 10:00 AM",
+      "closing": "02/02/2027 10:00 AM",
+      "status": "Closed"
+    },
+    {
+      "rfpId": "902",
+      "rfpNumber": "",
+      "title": "Example Software Services",
+      "starting": "01/10/2027",
+      "closing": "02/15/2027 2:00 PM",
+      "status": "Awarded"
+    }
+  ],
+  "detail": {
+    "rfpId": "901",
+    "title": "Example County Road Resurfacing",
+    "Department": "Public Works",
+    "RFP Number": "CP 99-0001",
+    "Start Date": "01/05/2027 10:00 AM",
+    "Close Date": "02/02/2027 10:00 AM",
+    "content": "<p>EXAMPLE COUNTY SOLICITS BIDS FOR CONSTRUCTION</p><p><b>LOCATION</b>: Example Road from Example Street to Sample Avenue</p><p><b>TYPE OF WORK:</b> Mill and overlay</p>",
+    "documents": [{ "title": "Example County Road Resurfacing Ad for Bid", "href": "/home/showpublisheddocument/99999/000000000000000000" }]
+  }
+}

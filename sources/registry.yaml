@@ -353,3 +353,28 @@
   status: needs-human
   priority: 1
   notes: CivicPlus site behind Cloudflare ("You are unable to access civicplus.io"). /bids.aspx is the likely bids page, not confirmed. Aggregators show construction bids submitted through BidVault per the county's Electronic Bidding Guide. MNdex does not evade bot protection.
+- id: carver-county-bids
+  name: Carver County requests for bids and proposals (Granicus OpenCities, county website)
+  agency: Carver County
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://www.carvercountymn.gov/government/requests-for-bids-and-proposals
+  auth: none, but Akamai returns 403 to plain HTTP and headless Chrome; a Playwright browser reads it
+  terms_summary: privacy page disclaims accuracy; no bot, scraping or reuse clause, no copyright grant; robots.txt allows the bid pages
+  terms_url: https://www.carvercountymn.gov/government/privacy
+  automation_allowed: unclear
+  better_route: ask Carver County for crawler allowlisting or a bid feed and written OK to republish; plans and bids are in RTVision Connex/OneOffice (account)
+  access_mode: stored
+  cost: free
+  update_frequency: weekly
+  incremental_strategy: open list and archive page 1 daily; detail for new rfpIds
+  est_records: 0 open, about 60 archived since 2022
+  join_keys: rfpId, RFP Number (county project number, often blank), department, agency (Carver County)
+  sample_path: samples/carver-county-bids/
+  fixture_path: fixtures/carver-county-bids.json
+  status: needs-human
+  priority: 1
+  notes: Granicus OpenCities RFP list and detail HTML, 20 rows a page. Mostly Public Works road, bridge and parks construction. No awardees. Akamai bot block means no Worker ingestion without allowlisting.

@@ -250,3 +250,20 @@ Public Purchase, catalogued under `public-purchase`.
 
 Every page returns a Cloudflare block to MNdex; `/bids.aspx` is the likely bids page, not confirmed
 (`docs/sources/scott-county-bids.md`).
+
+### carver-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.carvercountymn.gov/government/requests-for-bids-and-proposals` | `unclear` | capture | not built |
+| GET    | `https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive` | `unclear` | sample | not built |
+| GET    | `https://www.carvercountymn.gov/Home/Components/RFP/RFP/306/3369` | `unclear` | sample | not built |
+| GET    | `https://www.carvercountymn.gov/home/showpublisheddocument/28711/639155643421330000` | `unclear` | docs | not built |
+| GET    | `https://connex.rtvision.com/contracts/out-for-bid` | `login` | docs | not built |
+| GET    | `https://api.userway.org/api/a11y-data/v0/page/https%3A%2F%2Fwww.carvercountymn.gov%2Fgovernment%2Frequests-for-bids-and-proposals%2Frfp-archive%2F-npage-2/DESKTOP/WIDGET_OFF/status` | `unclear` | capture | not built |
+| POST   | `https://api.userway.org/api/v1/tunings/ZPSIRjZtfS` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/carvercountymn.gov/domain.json` | `unclear` | capture | not built |
+| GET    | `https://settings.luckyorange.com/5ae36b18` | `unclear` | capture | not built |
+
+The archive pages (`/-npage-<n>`) and sort paths (`/-sortn-<column>/-sortd-<dir>`) share the archive row.
+Akamai returns 403 outside a real browser.

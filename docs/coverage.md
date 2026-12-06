@@ -15,7 +15,7 @@ Metro parcels come from `metrogis-parcels` (quarterly, fresher); the other opt-i
 | County             | Parcels            | Bids | Permits | Inspections |
 | ------------------ | ------------------ | ---- | ------- | ----------- |
 | Anoka (metro)      | `metrogis-parcels` | `anoka-county-bids` (current and awarded, highway openings); documents on `questcdn` and `public-purchase` (needs-human) |         |             |
-| Carver (metro)     | `metrogis-parcels` |      |         |             |
+| Carver (metro)     | `metrogis-parcels` | `carver-county-bids` (road, bridge and parks construction since 2022; needs-human: Akamai bot block) |         |             |
 | Dakota (metro)     | `metrogis-parcels` | `dakota-county-bids` (services, parks, IT); `questcdn` (construction and transportation, needs-human) |         |             |
 | Hennepin (metro)   | `metrogis-parcels` | `hennepin-supplier-portal` (goods/services); `hennepin-procureware` (construction, needs-human) |         |             |
 | Ramsey (metro)     | `metrogis-parcels` | `ramsey-county-opportunities` (a few services and grants); `demandstar` (most bids, needs-human) |         |             |

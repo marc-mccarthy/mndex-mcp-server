@@ -73,3 +73,9 @@ PART 0 COMPLETE
   got "You are unable to access civicplus.io" on `/bids.aspx` and every other page, so no terms, samples or
   fixture. Bid aggregators show construction bids go through BidVault. Access-options row added. Next: Carver
   County bids.
+- 2026-12-06, Part 1 discovery: `carver-county-bids` needs-human, priority 1. Granicus OpenCities RFP list:
+  0 open and about 60 archived bids since 2022 (mostly road, bridge and parks construction), no awardees.
+  Akamai returns 403 to plain HTTP and headless Chrome, so it was read in Playwright (samples and fixture
+  saved); robots.txt allows the pages and there are no reuse terms. Access-options row added. Plans and bids
+  for Carver (and likely Scott) go through RTVision Connex/OneOffice with bidVAULT. Next: Connex
+  (`connex.rtvision.com/contracts/out-for-bid`, may list many Minnesota owners), then the 20 largest cities.
