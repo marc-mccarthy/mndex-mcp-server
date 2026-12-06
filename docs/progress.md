@@ -299,3 +299,15 @@ PART 0 COMPLETE
   open-data layer. Entry made per platform, like `questcdn`, since other cities may use BS&A; access-options
   row added. Next: Maple Grove and the other largest cities' permits (check each for BS&A first), then the
   metro counties.
+- 2026-12-06, Part 1 discovery: `logis-epermits` verified, priority 1 (Maple Grove permits, and 14 more LOGIS
+  member cities: Apple Valley, Crystal, Eden Prairie, Edina, Farmington, Golden Valley, Le Sueur, Minnetonka,
+  Ramsey, Savage, South St. Paul, St. Louis Park, Waconia, White Bear Lake). One ASP.NET site with a public
+  search by issued or applied date and an Export to Excel postback that returns every match as xlsx: 1,051
+  Maple Grove permits issued in 2026-11 in one 96 KB file, every trade, with contractor, description, address
+  and issued, applied, final, expiration and cancelled dates; no value, owner or parcel. Edina's search works
+  the same (601 in 2026-11); the other 13 were not searched. robots.txt disallows all and there are no terms,
+  so automation_allowed unclear; cost_model free; access-options row added. DECISION: one platform entry, not
+  one per city. `captures/maple-grove-permits/` (an early capture under a city id, untracked) is superseded
+  by `captures/logis-epermits/` and not committed; the owner can delete it. Next: Woodbury, Lakeville,
+  Blaine, St. Cloud, Eagan, Burnsville, Coon Rapids permits (check each for LOGIS or BS&A first), then the
+  metro counties.

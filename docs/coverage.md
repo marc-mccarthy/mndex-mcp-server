@@ -43,18 +43,18 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Bloomington | `bloomington-bids` (open bids with project number and deadline, recently closed titles; documents on bids&tenders, never fetched); `connex` (road and utility contracts and awardees) | `bloomington-permits` (monthly spreadsheets of issued building permits since 2021, about 150 a month, with address, scope and value; no contractor, owner or parcel; CityView portal behind a CAPTCHA) |             |
 | Brooklyn Park | `brooklyn-park-bids` (service and goods RFPs with closing date and PDFs); `connex` (road and utility contracts and awardees); construction plans on `questcdn` (needs-human) | `brooklyn-park-permits` (monthly PDF reports since 2025-01, about 180 permits a month, with contractor, address, value and status) |             |
 | Plymouth    | `plymouth-bids` (needs-human: open Engineering projects with PDFs, behind an Akamai bot block); bidding documents and results on `questcdn` (needs-human) | `bsa-online` (needs-human: permits only in BS&A Online, whose terms ban bots and commercial use without consent; no city report or open data) |             |
-| Maple Grove | `maple-grove-bids` (construction bids with awardees and every bidder's amount; plans on `questcdn`, needs-human) |         |             |
+| Maple Grove | `maple-grove-bids` (construction bids with awardees and every bidder's amount; plans on `questcdn`, needs-human) | `logis-epermits` (every trade, daily, with contractor and issued, applied and final dates; 1,051 issued in 2026-11; no value or parcel) |             |
 | Lakeville   | `connex` (road and utility contracts and awardees); `lakeville-bids` (rarely used: 2 Public Works bids in 2026) |         |             |
 | Blaine      | `blaine-bids` (6 postings since 2024, mostly service RFPs; construction plans on QuestCDN, needs-human) |         |             |
 | St. Cloud   | `st-cloud-bids` (311 bids since 2012, recent ones with their QuestCDN project number; no awardees; plans on `questcdn`, needs-human) |         |             |
 | Eagan       | `eagan-bids` (recent Public Works awards with awardee and amount, RFPs when posted; open bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) |         |             |
 | Burnsville  | `burnsville-bids` (open RFPs as PDF links; construction bids on `questcdn`, needs-human); `connex` (road and utility contracts and awardees) |         |             |
-| Apple Valley | `apple-valley-bids` (14 bids since 2022, construction ones with city and QuestCDN project numbers; no awardees) |         |             |
+| Apple Valley | `apple-valley-bids` (14 bids since 2022, construction ones with city and QuestCDN project numbers; no awardees) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
 | Coon Rapids | `coon-rapids-bids` (occasional RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) |         |             |
-| Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room |         |             |
-| Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) |         |             |
-| St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) |         |             |
-| Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs |         |             |
+| Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
+| Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
+| St. Louis Park | `st-louis-park-bids` (bid ads and RFPs among the city's legal notices, title and date with a PDF; about 15 a year) | `logis-epermits` (every trade, daily, with contractor and dates; not searched yet) |             |
+| Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs | `logis-epermits` (every trade, daily, with contractor and dates; 601 issued in 2026-11) |             |
 | Mankato     | none: `mankato-bids` skipped, the city bids page only links its QuestCDN plan room; RFPs appear in council packets |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 

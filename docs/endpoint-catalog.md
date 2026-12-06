@@ -743,3 +743,17 @@ reports page. `captures/brooklyn-park-permits/endpoints.json` holds the eSuite p
 
 The terms ban bots and commercial use without BS&A's written consent; the legal routes are in
 `docs/access-options.md`.
+
+### logis-epermits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://epermits.logis.org/search.aspx?city=mg` | `unclear` | capture | not built |
+| POST   | `https://epermits.logis.org/search.aspx?city=mg` | `unclear` | sample | not built |
+| GET    | `https://epermits.logis.org/default.aspx` | `unclear` | capture | not built |
+| GET    | `https://epermits.logis.org/home.aspx?city=mg` | `unclear` | docs | not built |
+| GET    | `https://epermits.logis.org/privacy.aspx?city=mg` | `unclear` | docs | not built |
+| GET    | `https://epermits.logis.org/robots.txt` | `unclear` | docs | not built |
+
+The POST is both the search and the Export to Excel postback; `city=<code>` picks one of 15 member cities
+(codes in `docs/sources/logis-epermits.md`).

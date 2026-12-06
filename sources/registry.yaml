@@ -1199,3 +1199,29 @@
   status: needs-human
   priority: 1
   notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer.
+- id: logis-epermits
+  name: LOGIS ePermits public permit search and Excel export (15 member cities, including Maple Grove, Edina, Eden Prairie, Minnetonka, St. Louis Park and Apple Valley)
+  agency: LOGIS (Local Government Information Systems) for its member cities' building inspection departments
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: page_html
+  url: https://epermits.logis.org/default.aspx
+  auth: none (ASP.NET session cookie and viewstate from the search page)
+  terms_summary: 'no terms of use on ePermits; privacy statement: "all of the information that you provide for an on-line permit application is considered public and is available to anyone"; LOGIS footer "© Copyright 2026 LOGIS"; Maple Grove "All content © 2006-2026 Maple Grove, MN ... All rights reserved."; robots.txt User-agent: * Disallow: /'
+  terms_url: https://epermits.logis.org/privacy.aspx?city=mg
+  automation_allowed: unclear
+  better_route: a permit data feed or written OK from LOGIS covering all member cities, or each city's permit export
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (permits appear when issued)
+  incremental_strategy: per city, daily GET search.aspx then POST the Export to Excel postback for an issued-date window of the last 30 days; upsert by city and Permit # with content_hash; backfill one city-month per request
+  est_records: Maple Grove 1,051 and Edina 601 permits issued in 2026-11; perhaps 6,000 to 10,000 a month across 15 cities; history depth not measured
+  join_keys: Permit # (city prefix); Address (street only, add the city) to metrogis-parcels; Contractor company name to dli-licenses (no license number)
+  sample_path: samples/logis-epermits/
+  fixture_path: fixtures/logis-epermits.json
+  status: verified
+  priority: 1
+  notes: Every trade (building, electrical, mechanical, plumbing, fire, sign, sewer and water) with type, sub type, work type, description, address, contractor, issued, applied, final, expiration and cancelled dates. No valuation, owner or parcel. Cities and codes are in docs/sources/logis-epermits.md; only Maple Grove and Edina were searched. Covers the permit side of Apple Valley, Eden Prairie, Edina, Minnetonka, St. Louis Park and Maple Grove among the largest cities.
