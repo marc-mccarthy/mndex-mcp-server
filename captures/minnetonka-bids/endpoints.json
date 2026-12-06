@@ -1,0 +1,44 @@
+{
+  "source": "minnetonka-bids",
+  "updatedAt": "2026-12-06T17:34:28.898Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://c.go-mpulse.net/api/config.json",
+      "query": [
+        "acao",
+        "ak.ai",
+        "d",
+        "key",
+        "plugins",
+        "si",
+        "sl",
+        "t",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minnetonkamn.gov/services/projects/bid-postings"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.minnetonkamn.gov/Shared/GetFontSizeCookie",
+      "query": [
+        "_"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minnetonkamn.gov/services/projects/bid-postings"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

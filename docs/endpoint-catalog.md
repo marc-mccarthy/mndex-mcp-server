@@ -553,3 +553,15 @@ No bid listing exists: in a Playwright browser `/bids.aspx` lands on the city's 
 catalogued under `questcdn`). That one load was the redirect's doing; nothing from QuestCDN was saved. Plain HTTP
 and headless Chrome get a Cloudflare challenge (403), which is the capture's two rows. RFPs appear only as
 Document Center PDFs found by web search.
+
+### minnetonka-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.minnetonkamn.gov/services/projects/bid-postings` | `unclear` | sample, capture | not built |
+| GET    | `https://web.archive.org/cdx/search/cdx?url=minnetonkamn.gov/services/projects/bid-postings&output=json` | `unclear` | sample | not built |
+| GET    | `https://www.minnetonkamn.gov/government/contact-us/privacy-policy` | `unclear` | docs | not built |
+
+Akamai returns 403 to plain HTTP; the page was read in a Playwright browser. The capture's rows are a Granicus
+font-size cookie call and an Akamai mPulse beacon. Open bids render server-side as accordion items. The Wayback
+Machine row is how the item shape was seen while the live list was empty.

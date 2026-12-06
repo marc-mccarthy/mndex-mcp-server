@@ -913,3 +913,29 @@
   status: skipped
   priority: 3
   notes: /bids.aspx sends a browser to the city's QuestCDN plan room, so the city lists no bids itself. RFPs (2050 Comprehensive Plan, inclusionary housing study, classification study) are Document Center PDFs found only by web search, with no listing page. Revisit if the city adds a listing.
+- id: minnetonka-bids
+  name: City of Minnetonka Bid Postings (Granicus city website)
+  agency: City of Minnetonka
+  part: 1
+  audience: contractors, subcontractors, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.minnetonkamn.gov/services/projects/bid-postings
+  auth: none, but Akamai returns 403 to plain HTTP; a Playwright browser reads the site
+  terms_summary: 'no terms of use, copyright notice, reuse or bot clause; the privacy policy covers only visitor data; page says it "is provided as a courtesy to the public, and is not the legal posting of bids"; robots.txt (read in a browser) allows the page'
+  terms_url: https://www.minnetonkamn.gov/government/contact-us/privacy-policy
+  automation_allowed: unclear
+  better_route: written OK or a bid feed from the City of Minnetonka (Akamai blocks non-browser clients); its plans and bidding are on QuestCDN (needs-human)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly
+  incremental_strategy: fetch the one page daily; key by city project number; mark items that disappear as removed
+  est_records: 0 open on 2026-12-06; 2 in the 2026-03-14 Wayback copy; about 5 to 10 a year
+  join_keys: city project number, city bid number (YYYY-NNN-ENG), QuestCDN bid document number, agency (City of Minnetonka)
+  sample_path: samples/minnetonka-bids/
+  fixture_path: fixtures/minnetonka-bids.json
+  status: verified
+  priority: 2
+  notes: Granicus accordion items, each a full Advertisement for Bids with deadline, location and a quantities table. No posted date, awardees or results. The item shape comes from a Wayback Machine copy, as the live page was empty. Ingest needs a browser-grade fetch or the owner's OK; a Worker fetch may get Akamai's 403 (not tested from Workers).

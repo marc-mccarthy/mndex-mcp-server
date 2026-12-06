@@ -218,3 +218,9 @@ PART 0 COMPLETE
   robots.txt disallows `/bids.aspx` for named AI crawlers, so automation_allowed unclear; access-options row
   added. DECISION: from now on, check a city's bids URL for a QuestCDN redirect with a no-follow HEAD request
   before opening it in a browser. Next: Minnetonka, St. Louis Park, Mankato; then building permits.
+- 2026-12-06, Part 1 discovery: `minnetonka-bids` verified, priority 2. Granicus content page behind Akamai (403
+  to plain HTTP; a Playwright browser works) whose "Active Bids" accordion holds each open bid's full
+  Advertisement for Bids: city project number, bid number, deadline, quantities table and QuestCDN document
+  number. Empty on 2026-12-06; the item shape comes from the 2026-03-14 Wayback Machine copy (2 bids). No terms
+  of use or copyright notice, robots.txt allows the page, so automation_allowed unclear; cost_model free;
+  access-options row added. Next: St. Louis Park, Mankato; then building permits.

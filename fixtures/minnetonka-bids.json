@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "accordion_id": "2099ExampleStreetReconstruction",
+      "title": "2099 Example Street Reconstruction",
+      "city_project_number": "99901",
+      "bid_number": "2099-001-ENG",
+      "bid_deadline": "1 p.m. local time on Thursday, March 12, 2099",
+      "location": "Bids will be opened at Example City Hall, 100 Example Blvd., Example, MN",
+      "overview": "Bids will be received electronically at the QuestCDN bidding site and will then be opened publicly and read aloud for the furnishing of all labor, material and equipment for construction of the following approximate major quantities:",
+      "quantities": [
+        { "item": "Example Wearing Course Mix", "quantity": "1000", "unit": "Ton" },
+        { "item": "Example Concrete Curb and Gutter", "quantity": "500", "unit": "Lin Ft" }
+      ],
+      "questcdn_document_number": "99999991",
+      "contact": "Example Engineer, Example Engineering, 555-555-0100"
+    },
+    {
+      "accordion_id": "ExampleTrail",
+      "title": "Example Trail",
+      "city_project_number": "99902",
+      "bid_number": null,
+      "bid_deadline": "10 a.m. local time on Tuesday, April 7, 2099",
+      "location": "Bids will be opened at Example City Hall, 100 Example Blvd., Example, MN",
+      "overview": "Bids will be received electronically at the QuestCDN bidding site.",
+      "quantities": [{ "item": "Example Bituminous Trail", "quantity": "2000", "unit": "Sq Yd" }],
+      "questcdn_document_number": "99999992",
+      "contact": null
+    }
+  ]
+}

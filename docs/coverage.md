@@ -52,6 +52,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Apple Valley | `apple-valley-bids` (14 bids since 2022, construction ones with city and QuestCDN project numbers; no awardees) |         |             |
 | Coon Rapids | `coon-rapids-bids` (occasional RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) |         |             |
 | Eden Prairie | none: `eden-prairie-bids` skipped, the city page only links its QuestCDN plan room |         |             |
+| Minnetonka  | `minnetonka-bids` (open construction bids with quantities and city and QuestCDN project numbers; none open on 2026-12-06) |         |             |
 | Edina       | none: `edina-bids` skipped, the city bids page sends visitors to its QuestCDN plan room; RFPs are loose PDFs |         |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) |         |             |
 
