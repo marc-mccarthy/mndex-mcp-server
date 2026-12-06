@@ -684,3 +684,19 @@ PART 1 DISCOVERY COMPLETE
   join parcels by `address_norm`.
 - DECISION: `rochester-permits` loads files oldest month first (not newest first) so a permit that appears in two
   months keeps the later row on a first load; a whole backfill (about 110 files) fits in two or three ticks anyway.
+- 2026-12-06, Part 1 build: `washington-county-bids` ingestion chunk, with the shared CivicPlus Bids reader
+  `src/ingest/civicplus-bids.ts` for the later CivicPlus sites (`maple-grove-bids`, `lakeville-bids`, `blaine-bids`,
+  `st-cloud-bids`, `apple-valley-bids`). It runs daily: reads the all-bids list (refusing an empty one), marks bids
+  gone from it removed, then reads the detail page of each bid that is new, came back, is open, or whose list title,
+  status or closing changed, open first then highest `bidID`, at most 40 a tick with the 10-second robots.txt
+  Crawl-delay and the budget checked before each bid. Rows go to opportunities (Central times as UTC via the new
+  `usDateTimeToIso`, non-date closings in `due_text`, documents as absolute URLs, type from the title). Vendor
+  Information notices and equipment auctions are skipped. 39 tests pass; 100% coverage of the new files,
+  `normalize.ts` and the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (tests would wait the real
+  crawl delay; batch could overrun the deadline: fixed), FAIL (a deadline cut in the last batch reported done:
+  fixed), PASS; post-test PASS. Next: `maple-grove-bids` on the same reader, adding the bid number, award sentence
+  and bidder lines.
+- DECISION: CivicPlus bids are reread only when open or when their list row changes, not on a schedule, so an
+  edit to a closed bid's description that leaves title, status and closing alone is not picked up; rereading all
+  810 Washington bids at a 10-second crawl delay would take about 20 ticks a pass.

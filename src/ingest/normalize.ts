@@ -99,6 +99,31 @@ export function centralDate(date: Date): string {
   return CENTRAL_DATE.format(date);
 }
 
+const CENTRAL_PARTS = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Chicago',
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+});
+
+function centralWallClock(instant: number): number {
+  const part = (type: string) => Number(CENTRAL_PARTS.formatToParts(instant).find((entry) => entry.type === type)?.value);
+  return Date.UTC(part('year'), part('month') - 1, part('day'), part('hour'), part('minute'));
+}
+
+// `M/D/YYYY h:mm AM` read as Minnesota wall-clock time, returned as UTC.
+export function usDateTimeToIso(value: string): string | null {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(value.trim());
+  if (match === null) return null;
+  const hour = (Number(match[4]) % 12) + (match[6].toUpperCase() === 'PM' ? 12 : 0);
+  const wall = Date.UTC(Number(match[3]), Number(match[1]) - 1, Number(match[2]), hour, Number(match[5]));
+  const guess = wall + 6 * 60 * 60 * 1000;
+  return isoSeconds(new Date(guess + wall - centralWallClock(guess)));
+}
+
 export function usDateToIso(value: string): string | null {
   const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
   if (match === null) return null;

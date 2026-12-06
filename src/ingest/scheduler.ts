@@ -10,6 +10,7 @@ import { rochesterPermits } from './rochester-permits.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
 import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
+import { washingtonCountyBids } from './washington-county-bids.js';
 
 // A tick stops well inside the Cron limits: 15 minutes of wall time and 1,000 D1 queries per invocation.
 const TICK_MS = 10 * 60 * 1000;
@@ -32,6 +33,7 @@ export const SOURCES: IngestSource[] = [
   saintPaulPermitsOpenData,
   saintPaulPermits,
   rochesterPermits,
+  washingtonCountyBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

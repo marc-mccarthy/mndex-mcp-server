@@ -25,7 +25,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `normalize.ts` holds
   `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
-  standard (`metrogis-parcels`, `open-parcels`). One `<source_id>.ts` per stored source.
+  standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
+  with the site's crawl delay (`washington-county-bids`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.

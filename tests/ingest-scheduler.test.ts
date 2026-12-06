@@ -29,6 +29,7 @@ describe('runIngest', () => {
       'saint-paul-permits-open-data',
       'saint-paul-permits',
       'rochester-permits',
+      'washington-county-bids',
     ]);
   });
 

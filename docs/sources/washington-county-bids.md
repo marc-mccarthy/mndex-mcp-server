@@ -47,12 +47,20 @@ seen.
 
 ## Size and freshness
 
-7 open bids and 810 in all (back to 2012) on 2026-12-06. New bids a few times a month. Incremental: fetch
-`/bids.aspx` daily, fetch the detail for new `bidID`s and for any whose status or closing changed; a weekly
-all-bids fetch catches status changes after a bid leaves the open list.
+7 open bids and 810 in all (back to 2012) on 2026-12-06. New bids a few times a month.
+
+## Ingestion
+
+`src/ingest/washington-county-bids.ts`, through the shared `src/ingest/civicplus-bids.ts`, runs daily: it reads
+the all-bids list, marks bids gone from it removed, then reads the detail page of every bid that is new, came
+back, is open, or whose list title, status or closing changed. Open bids go first, then the highest `bidID`s.
+It waits 10 seconds between requests and reads at most 40 details a tick, so the first load of about 800
+bids takes about 20 hourly ticks. Dates are Central wall-clock times stored as UTC; a closing that is not a
+date (`Upon Contract`) goes to `due_text`. A bid whose detail page answers 404 is stored from its list row.
 
 ## Quirks
 
 - Categories include non-bid notices ("Vendor Information", equipment auctions under Minn. Stat. 373.01 that
-  point to mnbid.mn.gov); filter by title or category if only bids are wanted.
-- Honor `Crawl-delay: 10` in production.
+  point to mnbid.mn.gov); ingestion skips the `Vendor Information` category and titles starting
+  `Equipment for Auction`.
+- `Crawl-delay: 10` is honored.

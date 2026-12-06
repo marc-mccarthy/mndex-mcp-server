@@ -12,6 +12,7 @@ import {
   isoSeconds,
   normalizeAddress,
   normalizeName,
+  usDateTimeToIso,
   usDateToIso,
 } from '../src/ingest/normalize.js';
 
@@ -79,6 +80,13 @@ describe('normalize', () => {
   it('gives the Central-time calendar date of an instant', () => {
     expect(centralDate(new Date('2026-03-03T05:30:00Z'))).toBe('2026-03-02');
     expect(centralDate(new Date('2026-07-01T12:00:00Z'))).toBe('2026-07-01');
+  });
+
+  it('reads a Central wall-clock date and time as UTC', () => {
+    expect(usDateTimeToIso('1/12/2027 2:00 PM')).toBe('2027-01-12T20:00:00Z');
+    expect(usDateTimeToIso('7/1/2026 12:00 AM')).toBe('2026-07-01T05:00:00Z');
+    expect(usDateTimeToIso(' 12/31/2026 12:30 pm ')).toBe('2026-12-31T18:30:00Z');
+    expect(usDateTimeToIso('Upon Contract')).toBeNull();
   });
 
   it('hashes values to 16 hex characters, order-sensitive', async () => {
