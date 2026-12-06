@@ -5,7 +5,7 @@ Created: 2026-12-06 · Last updated: 2026-12-06
 Hennepin County Purchasing and Contract Services posts its construction and transportation bids, with due
 dates and awardees, on ProcureWare (a Bentley Systems product): <https://hennepin.procureware.com/Bids>.
 Goods, general, human and professional services go on the county's PeopleSoft Supplier Portal
-(`https://supplier.hennepin.us/`), not covered here. County page:
+(`docs/sources/hennepin-supplier-portal.md`). County page:
 <https://www.hennepincounty.gov/services/business-support/contracting-county/becoming-a-vendor-for-the-county>.
 Registry entry: `hennepin-procureware`.
 

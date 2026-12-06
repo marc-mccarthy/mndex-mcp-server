@@ -1,0 +1,59 @@
+{
+  "open_events": [
+    {
+      "SCP_PUB_AUC_VW_AUC_NAME": "Example Facility Roof Maintenance Services",
+      "SCP_PUB_AUC_VW_AUC_ID": "NFB9900001",
+      "HC_AUC_TP_OP_VW_XLATLONGNAME": "General Services",
+      "SCP_COSP_WK_FL_SCP_STRT_DATE_CHAR": "11/03/2026 08:00 AM CST",
+      "SCP_COSP_WK_FL_SCP_END_DATE_CHAR": "12/15/2026 02:00 PM CST"
+    },
+    {
+      "SCP_PUB_AUC_VW_AUC_NAME": "Example Network Equipment",
+      "SCP_PUB_AUC_VW_AUC_ID": "CFB9900002",
+      "HC_AUC_TP_OP_VW_XLATLONGNAME": "Commodities/Goods",
+      "SCP_COSP_WK_FL_SCP_STRT_DATE_CHAR": "11/23/2026 01:30 PM CST",
+      "SCP_COSP_WK_FL_SCP_END_DATE_CHAR": "12/22/2026 02:00 PM CST"
+    }
+  ],
+  "event_detail": {
+    "SCP_P_AUCDTL_VW_AUC_NAME": "Example Facility Roof Maintenance Services",
+    "BUS_UNIT_AUC_VW_DESCR": "",
+    "SCP_P_AUCDTL_VW_AUC_ID": "NFB9900001",
+    "SCP_P_AUCDTL_VW_AUC_STATUS": "Posted",
+    "PO_OPRDEFN_VW_OPRDEFNDESC": "Pat Example",
+    "SCP_COSP_WK_FL_DESCR5": "Yes",
+    "SCP_P_AUCDTL_VW_MULTIPLE_BIDS_FLG": "Not Allowed",
+    "SCP_P_AUCDTL_VW_NAME1": "Pat Example",
+    "SCP_P_AUCDTL_VW_DESCRLONG": "INVITATION FOR BIDS: Example roof maintenance. SUBMIT QUESTIONS TO: pat.example@example.gov",
+    "SCP_P_AUCDTL_VW_SCP_STRT_DATE_CHAR": "11/03/2026 08:00 AM CST",
+    "SCP_P_AUCDTL_VW_SCP_END_DATE_CHAR": "12/15/2026 02:00 PM CST",
+    "SCP_P_AUCDTL_VW_AUC_ROUND": "1",
+    "SCP_P_AUCDTL_VW_AUC_VERSION": "1",
+    "SCP_P_AUCDTL_VW_AUC_FORMAT": "Sell",
+    "SCP_P_AUCDTL_VW_AUC_TYPE": "RFx",
+    "SCP_COSP_WK_FL_AUC_INFO_SMSG2": "Yes",
+    "PYMT_TR_EFF_VW_DESCR": "Net 30",
+    "lines": [{ "SCP_COSP_WK_FL_QTY_REQ_C": "1.0000", "description": "Provide the total cost of your bid." }]
+  },
+  "awarded_events": {
+    "total": 2,
+    "rows": [
+      {
+        "event_id": "HNCTY-PFP9900003",
+        "event_name": "Example Planning Study",
+        "type_of_opportunity": "Professional Services",
+        "format": "Sell",
+        "type": "RFx",
+        "status": "Awarded"
+      },
+      {
+        "event_id": "HNCTY-CFB9900004",
+        "event_name": "Example Repair Parts",
+        "type_of_opportunity": "Commodities/Goods",
+        "format": "Sell",
+        "type": "RFx",
+        "status": "Awarded"
+      }
+    ]
+  }
+}

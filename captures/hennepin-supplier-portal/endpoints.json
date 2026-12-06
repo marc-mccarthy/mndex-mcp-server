@@ -1,0 +1,84 @@
+{
+  "source": "hennepin-supplier-portal",
+  "updatedAt": "2026-12-06T11:20:58.758Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/NUI_FRAMEWORK.PTGPLT_APP_TILE_FL.GBL",
+      "query": ["ICAction", "ICDoModal", "ICGrouplet", "PTPPB_GROUPLET_ID", "nHeight", "nWidth", "tH", "tW"],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/PTGP_MENU.PTGP_GROUPLETS_FL.GBL",
+      "query": [
+        "AGComp",
+        "ICAction",
+        "ICDoModal",
+        "ICGrouplet",
+        "ICLoc",
+        "PAGE",
+        "PTGP_TYPE",
+        "TEMPLATE_ID",
+        "nHeight",
+        "nWidth",
+        "scname"
+      ],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_INFRAME",
+      "query": ["c", "favcontent", "mode", "navtype", "pt_fname", "recentsearch", "templateid", "templatetype"],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PTGPLT.ISCRIPT1.FieldFormula.IScript_GroupletBuilder",
+      "query": ["ICDoModal", "ICGrouplet", "PTPPB_GROUPLET_ID", "nHeight", "nWidth", "tH", "tW"],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_AUC.GBL",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_MRU_Update",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": [
+        "https://supplier.hennepin.us/psp/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL?Page=AUC_RESP_INQ_DTL&Action=U&AUC_ID=PFP0000551&AUC_ROUND=1&AUC_VERSION=2&BIDDER_ID=9999999999&BIDDER_LOC=1&BIDDER_SETID=HNCTY&BIDDER_TYPE=B&BUSINESS_UNIT=HNCTY"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

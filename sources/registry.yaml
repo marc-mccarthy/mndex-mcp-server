@@ -148,4 +148,29 @@
   fixture_path: fixtures/hennepin-procureware.json
   status: needs-human
   priority: 1
-  notes: Includes awardees (contract award signal). Goods and services bids are on the county PeopleSoft Supplier Portal (supplier.hennepin.us), not yet evaluated.
+  notes: Includes awardees (contract award signal). Goods and services bids are on the county Supplier Portal (hennepin-supplier-portal).
+- id: hennepin-supplier-portal
+  name: Hennepin County Supplier Portal (goods, services and grant solicitations)
+  agency: Hennepin County Purchasing and Contract Services
+  part: 1
+  audience: contractors, subcontractors, suppliers, service providers
+  level: county
+  record_type: bid
+  access_method: page_html
+  url: https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL
+  auth: none to view events as a guest; account to respond
+  terms_summary: no terms page; robots.txt 404; county pages say "© Copyright 2026 Hennepin County. All rights reserved" with no reuse terms; county help page says vendors need not register to view open solicitations
+  terms_url: https://www.hennepincounty.gov/services/business-support/contracting-county/supplier-portal-help
+  automation_allowed: unclear
+  better_route: ask Hennepin County Purchasing and Contract Services to confirm republishing, or for a solicitation and award feed
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: open list daily (one page, key by event ID, removed_at when an event leaves it, detail POST per new or changed event); weekly event search by end date for status changes (Awarded, Cancelled, Not Awarded)
+  est_records: about 6 open at a time; 876 awarded events in history
+  join_keys: event ID (CFB/NFB/PFP/GFP prefix), agency (Hennepin County)
+  sample_path: samples/hennepin-supplier-portal/
+  fixture_path: fixtures/hennepin-supplier-portal.json
+  status: verified
+  priority: 1
+  notes: PeopleSoft HTML with form POSTs (ICAction, ICStateNum, ICSID) and a guest session cookie; plain HTTP works, no bot check. No awardee names or amounts visible to guests, so no contract award signal.

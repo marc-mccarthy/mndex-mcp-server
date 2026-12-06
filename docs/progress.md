@@ -37,3 +37,8 @@ PART 0 COMPLETE
   awardees behind a public Kendo grid, but robots.txt disallows all and the grid JSON returns 403 to non-browser
   clients. Captured in Playwright with a sample and fixture; access-options row added. Next: Hennepin's
   PeopleSoft Supplier Portal (goods and services bids), then Ramsey, Dakota, Anoka, Washington, Scott, Carver.
+- 2026-12-06, Part 1 discovery: `hennepin-supplier-portal` verified. PeopleSoft guest pages (HTML and form
+  POSTs) read with plain HTTP, no bot check, no robots.txt: about 6 open goods, services and grant events, and
+  an event search over 876 awarded events. No awardee names or amounts for guests. No terms page, only an
+  "All rights reserved" footer, so automation_allowed unclear; access-options row added. Next: Ramsey County
+  bids, then Dakota, Anoka, Washington, Scott, Carver.

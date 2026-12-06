@@ -131,3 +131,19 @@ Each section is headed by the source id from `sources/registry.yaml`:
 | GET       | `https://hennepin.procureware.com/signalr/negotiate`         | `unclear` | capture         | not built |
 | GET       | `https://hennepin.procureware.com/signalr/start`             | `unclear` | capture         | not built |
 | POST      | `https://hennepin.procureware.com/signalr/send`              | `unclear` | capture         | not built |
+
+### hennepin-supplier-portal
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://supplier.hennepin.us/` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL` | `unclear` | docs | not built |
+| GET, POST | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | sample | not built |
+| POST   | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_AUC.GBL` | `unclear` | sample, capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/HC_AUC.HC_BID_TABU_FL.GBL` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PTGPLT.ISCRIPT1.FieldFormula.IScript_GroupletBuilder` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_INFRAME` | `unclear` | capture | not built |
+| POST   | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_MRU_Update` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/NUI_FRAMEWORK.PTGPLT_APP_TILE_FL.GBL` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/PTGP_MENU.PTGP_GROUPLETS_FL.GBL` | `unclear` | capture | not built |
