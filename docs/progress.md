@@ -873,3 +873,18 @@ PART 1 DISCOVERY COMPLETE
   there gets `entity_kind` `unknown` in people_index. Detail pages, which list Contractor and Owner roles, are not read.
 - DECISION: `blaine-permits` leaves `detail_url` null: the CSV has no `EncrID`, and result pages link only the first
   14 permits of a search.
+- 2026-12-06, Part 1 build: PDF reader chunk. `src/ingest/pdf.ts` reads the positioned text of a PDF with no
+  library (FlateDecode through `DecompressionStream`, object streams, WinAnsi simple fonts, ToUnicode maps, text and
+  graphics state, form XObjects; inline images skipped) and `textLines` groups it into lines. It is the base for the
+  three remaining priority-1 sources, which publish only PDFs (`brooklyn-park-permits`, `st-cloud-permits`,
+  `state-register`). Live check (2026-12-06): the November 2026 Brooklyn Park valuation and event reports and the
+  St. Cloud report all parsed, with every row's cells on one line (`2026-00004140 | Permit Issued | 08/28/2026 |
+  MGT INSULATION INC | 2901 86TH LN N ...`); Brooklyn Park splits an address's ordinal suffix into its own string,
+  so the source chunk must join cells within a column. 6 tests pass; 100% coverage of the new file; lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above).
+  Verifier: pre-test FAIL (expected string, CRLF and dead branches, loose inline-image search, unbounded bfrange and
+  form recursion: fixed), FAIL (Biome format, an untested sort arm: fixed), PASS; post-test PASS. Next:
+  `brooklyn-park-permits` ingestion on this reader.
+- DECISION: the PDF reader ignores a trailing partial character code and an unmatched `Q`, and rejects a ToUnicode
+  bfrange wider than 255 codes (the spec keeps a range within one high byte), so a malformed map fails loudly
+  instead of looping.
