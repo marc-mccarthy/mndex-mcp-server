@@ -2,17 +2,27 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
 import { SERVER_NAME, VERSION } from './version.js';
 
-async function databaseStatus(db: D1Database): Promise<string> {
+interface SourceStatus {
+  source_id: string;
+  last_success_at: string | null;
+  next_due_at: string | null;
+  last_error: string | null;
+  rows_changed: number;
+}
+
+async function databaseStatus(db: D1Database): Promise<{ database: string; sources: SourceStatus[] }> {
   try {
-    await db.prepare('SELECT 1').first();
-    return 'ok';
+    const { results } = await db
+      .prepare('SELECT source_id, last_success_at, next_due_at, last_error, rows_changed FROM ingest_state ORDER BY source_id')
+      .all<SourceStatus>();
+    return { database: 'ok', sources: results };
   } catch (error) {
-    return `error: ${error instanceof Error ? error.message : String(error)}`;
+    return { database: `error: ${error instanceof Error ? error.message : String(error)}`, sources: [] };
   }
 }
 
 export async function statusResult(env: Env): Promise<CallToolResult> {
-  const status = { server: SERVER_NAME, version: VERSION, database: await databaseStatus(env.DB) };
+  const status = { server: SERVER_NAME, version: VERSION, ...(await databaseStatus(env.DB)) };
   return {
     content: [{ type: 'text', text: JSON.stringify(status) }],
     isError: status.database !== 'ok',
@@ -25,7 +35,8 @@ export function createMndexServer(env: Env): McpServer {
     'mndex_status',
     {
       title: 'MNdex status',
-      description: 'Reports the server version and whether the records database answers.',
+      description:
+        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due and its last error.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),

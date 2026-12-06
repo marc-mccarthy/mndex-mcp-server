@@ -1,0 +1,125 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Env } from '../src/env.js';
+import { parseCsv } from '../src/ingest/csv.js';
+import { createSourceFetch } from '../src/ingest/fetch.js';
+import { blankToNull, contentHash, httpDateToIso, isoSeconds, normalizeName, usDateToIso } from '../src/ingest/normalize.js';
+
+function streamOf(chunks: string[]): ReadableStream<Uint8Array> {
+  const encoder = new TextEncoder();
+  return new ReadableStream({
+    start(controller) {
+      for (const chunk of chunks) controller.enqueue(encoder.encode(chunk));
+      controller.close();
+    },
+  });
+}
+
+async function records(chunks: string[]): Promise<string[][]> {
+  const out: string[][] = [];
+  for await (const record of parseCsv(streamOf(chunks))) out.push(record);
+  return out;
+}
+
+describe('normalize', () => {
+  it('normalizes names for matching', () => {
+    expect(normalizeName('Example Builders, L.L.C.')).toBe('EXAMPLE BUILDERS');
+    expect(normalizeName("O'Brien & Sons  Inc")).toBe('OBRIEN AND SONS');
+    expect(normalizeName('ACME CO')).toBe('ACME');
+    expect(normalizeName('...')).toBeNull();
+    expect(normalizeName(null)).toBeNull();
+  });
+
+  it('trims and blanks values', () => {
+    expect(blankToNull(' Sampleton ')).toBe('Sampleton');
+    expect(blankToNull('  ')).toBeNull();
+    expect(blankToNull(undefined)).toBeNull();
+  });
+
+  it('parses dates and times to ISO', () => {
+    expect(usDateToIso('1/5/2015')).toBe('2015-01-05');
+    expect(usDateToIso('2015-01-05')).toBeNull();
+    expect(httpDateToIso('Sat, 05 Dec 2026 10:32:00 GMT')).toBe('2026-12-05T10:32:00Z');
+    expect(httpDateToIso('not a date')).toBeNull();
+    expect(httpDateToIso(null)).toBeNull();
+    expect(isoSeconds(new Date('2026-12-06T15:00:00.123Z'))).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('hashes values to 16 hex characters, order-sensitive', async () => {
+    const hash = await contentHash(['a', 1, null]);
+    expect(hash).toMatch(/^[0-9a-f]{16}$/);
+    expect(await contentHash(['a', 1, null])).toBe(hash);
+    expect(await contentHash([1, 'a', null])).not.toBe(hash);
+  });
+});
+
+describe('parseCsv', () => {
+  it('reads quoted fields, escaped quotes, commas and newlines across chunks', async () => {
+    expect(await records(['a,"b ""q"", c"\r\n"multi', '\nline",', '"x"\n\nlast,row'])).toEqual([
+      ['a', 'b "q", c'],
+      ['multi\nline', 'x'],
+      ['last', 'row'],
+    ]);
+  });
+
+  it('ends a quoted field at the end of the stream', async () => {
+    expect(await records(['"a",""'])).toEqual([['a', '']]);
+    expect(await records(['a,'])).toEqual([['a', '']]);
+    expect(await records([''])).toEqual([]);
+  });
+
+  it('cancels the stream when the reader stops early', async () => {
+    const cancel = vi.fn();
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        controller.enqueue(new TextEncoder().encode('x\n'));
+      },
+      cancel,
+    });
+    for await (const record of parseCsv(body)) {
+      expect(record).toEqual(['x']);
+      break;
+    }
+    expect(cancel).toHaveBeenCalled();
+  });
+});
+
+describe('createSourceFetch', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  const env = (delay: string, agent?: string) => ({ SOURCE_REQUEST_DELAY_MS: delay, SOURCE_USER_AGENT: agent }) as unknown as Env;
+
+  it('refuses a bad delay or an empty User-Agent', () => {
+    expect(() => createSourceFetch(env('soon', 'MNdex'))).toThrow('SOURCE_REQUEST_DELAY_MS must be a number of milliseconds, got "soon"');
+    expect(() => createSourceFetch(env('100', ' '))).toThrow('SOURCE_USER_AGENT is empty');
+    expect(() => createSourceFetch(env('100'))).toThrow('SOURCE_USER_AGENT is empty');
+  });
+
+  it('sends the User-Agent and waits the delay between two requests to one host', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const calls: { url: string; agent: string | null; at: number }[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init: RequestInit) => {
+        calls.push({ url, agent: new Headers(init.headers).get('User-Agent'), at: Date.now() });
+        return new Response('ok');
+      }),
+    );
+    const sourceFetch = createSourceFetch(env('1000', 'MNdex/0.1 (+owner)'));
+    await sourceFetch('https://a.example/1', { headers: { 'If-None-Match': '"x"' } });
+    await sourceFetch('https://b.example/1');
+    const third = sourceFetch('https://a.example/2');
+    await vi.advanceTimersByTimeAsync(1000);
+    await third;
+    vi.setSystemTime(5000);
+    await sourceFetch('https://a.example/3');
+    expect(calls).toEqual([
+      { url: 'https://a.example/1', agent: 'MNdex/0.1 (+owner)', at: 0 },
+      { url: 'https://b.example/1', agent: 'MNdex/0.1 (+owner)', at: 0 },
+      { url: 'https://a.example/2', agent: 'MNdex/0.1 (+owner)', at: 1000 },
+      { url: 'https://a.example/3', agent: 'MNdex/0.1 (+owner)', at: 5000 },
+    ]);
+  });
+});

@@ -1,0 +1,78 @@
+import type { Env } from '../env.js';
+import { dliLicenses } from './dli-licenses.js';
+import { createSourceFetch, type SourceFetch } from './fetch.js';
+import { isoSeconds } from './normalize.js';
+import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
+
+// A tick stops well inside the Cron limits: 15 minutes of wall time and 1,000 D1 queries per invocation.
+const TICK_MS = 10 * 60 * 1000;
+const TICK_QUERIES = 900;
+const HOUR_MS = 60 * 60 * 1000;
+
+interface StateRow {
+  source_id: string;
+  cursor: string | null;
+  next_due_at: string | null;
+  last_success_at: string | null;
+}
+
+export const SOURCES: IngestSource[] = [dliLicenses];
+
+function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
+  const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';
+  return sources.filter((source) => dueAt(source) <= now).sort((a, b) => dueAt(a).localeCompare(dueAt(b)));
+}
+
+function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined) {
+  const nowIso = isoSeconds(now);
+  const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : (previous?.next_due_at ?? nowIso);
+  const lastSuccess = result.done ? nowIso : (previous?.last_success_at ?? null);
+  return db
+    .prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed) VALUES (?, ?, ?, ?, NULL, ?)
+       ON CONFLICT (source_id) DO UPDATE SET cursor = excluded.cursor, next_due_at = excluded.next_due_at,
+         last_success_at = excluded.last_success_at, last_error = NULL, rows_changed = excluded.rows_changed`,
+    )
+    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged)
+    .run();
+}
+
+function saveError(db: D1Database, source: IngestSource, message: string, now: Date) {
+  return db
+    .prepare(
+      `INSERT INTO ingest_state (source_id, next_due_at, last_error) VALUES (?, ?, ?)
+       ON CONFLICT (source_id) DO UPDATE SET last_error = excluded.last_error`,
+    )
+    .bind(source.id, isoSeconds(now), message)
+    .run();
+}
+
+// One hourly tick: drop expired live_cache rows, then run each due source, oldest first, until the budget is spent.
+export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
+  const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  const nowIso = isoSeconds(now);
+  await env.DB.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
+  const { results } = await env.DB.prepare('SELECT source_id, cursor, next_due_at, last_success_at FROM ingest_state').all<StateRow>();
+  budget.queriesLeft -= 2;
+  const states = new Map(results.map((row) => [row.source_id, row]));
+  for (const source of dueSources(sources, states, nowIso)) {
+    if (!hasBudget(budget)) break;
+    const previous = states.get(source.id);
+    try {
+      const result = await source.run({
+        db: env.DB,
+        fetch,
+        now: nowIso,
+        cursor: previous?.cursor ?? null,
+        firstLoad: previous?.last_success_at == null,
+        budget,
+      });
+      await saveResult(env.DB, source, result, now, previous);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`[mndex] ingest ${source.id} failed: ${message}`);
+      await saveError(env.DB, source, message, now);
+    }
+    budget.queriesLeft -= 1;
+  }
+}

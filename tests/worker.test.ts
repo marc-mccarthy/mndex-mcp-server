@@ -13,6 +13,9 @@ vi.mock('@modelcontextprotocol/server', async (importOriginal) => ({
 const createMndexServerMock = vi.fn();
 vi.mock('../src/server.js', () => ({ createMndexServer: (...args: unknown[]) => createMndexServerMock(...args) }));
 
+const runIngestMock = vi.fn(async () => {});
+vi.mock('../src/ingest/scheduler.js', () => ({ runIngest: (...args: unknown[]) => runIngestMock(...(args as [])) }));
+
 import type { Env } from '../src/env.js';
 import worker, { MCP_PATH } from '../src/worker.js';
 
@@ -39,6 +42,14 @@ describe('worker', () => {
     handlers[0].options.onerror(new Error('bad request'));
     expect(log).toHaveBeenCalledWith('[mndex] mcp error: bad request');
     log.mockRestore();
+  });
+
+  it('runs the ingest tick at the scheduled time and keeps the Worker alive for it', async () => {
+    const waitUntil = vi.fn();
+    const scheduledTime = Date.parse('2026-12-06T15:00:00Z');
+    await worker.scheduled({ scheduledTime, cron: '0 * * * *' } as ScheduledController, ENV, { waitUntil } as unknown as ExecutionContext);
+    expect(runIngestMock).toHaveBeenCalledWith(ENV, new Date(scheduledTime));
+    expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
   });
 
   it('answers 404 for any other path', async () => {

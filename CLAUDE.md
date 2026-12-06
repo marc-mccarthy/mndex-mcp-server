@@ -15,9 +15,15 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 
 ## Layout
 
-- `src/worker.ts`: the Worker entry; `/mcp` goes to a per-request MCP handler, any other path is 404.
-- `src/server.ts`: `createMndexServer(env)` and its tools. Today only `mndex_status`.
-- `src/env.ts`: the Worker bindings. `src/version.ts`: name and version.
+- `src/worker.ts`: the Worker entry; `/mcp` goes to a per-request MCP handler, any other path is 404, and the
+  hourly Cron Trigger runs `runIngest`.
+- `src/server.ts`: `createMndexServer(env)` and its tools. Today only `mndex_status`, which also reports each
+  source's `ingest_state` (last success, next due, last error).
+- `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
+- `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
+  first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
+  interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `csv.ts` streams CSV;
+  `normalize.ts` holds `name_norm`, dates and `content_hash`. One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
@@ -60,6 +66,8 @@ pnpm worker:deploy                     # deploy through op run and app.env
 - `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
   field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses. Discovery
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
+  `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
+  Worker vars; production ingestion paces and identifies itself with them, separate from discovery's delay.
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.

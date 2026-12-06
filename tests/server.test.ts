@@ -4,10 +4,13 @@ import { describe, expect, it } from 'vitest';
 import type { Env } from '../src/env.js';
 import { createMndexServer } from '../src/server.js';
 import { VERSION } from '../src/version.js';
+import { createTestDb } from './d1.js';
 
-function envWith(first: () => Promise<unknown>): Env {
-  return { DB: { prepare: () => ({ first }) } } as unknown as Env;
+function envWith(all: () => Promise<unknown>): Env {
+  return { DB: { prepare: () => ({ all }) } } as unknown as Env;
 }
+
+const NO_SOURCES = async () => ({ results: [] });
 
 async function callStatus(env: Env) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
@@ -20,19 +23,42 @@ async function callStatus(env: Env) {
   return { tools, result };
 }
 
+const statusText = (database: string, sources: unknown[] = []) => [
+  { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database, sources }) },
+];
+
 describe('mndex_status', () => {
   it('is the only tool and is read-only', async () => {
-    const { tools } = await callStatus(envWith(async () => ({ 1: 1 })));
+    const { tools } = await callStatus(envWith(NO_SOURCES));
     expect(tools.tools.map((tool) => tool.name)).toEqual(['mndex_status']);
     expect(tools.tools[0].annotations?.readOnlyHint).toBe(true);
   });
 
   it('reports the version and a database that answers', async () => {
-    const { result } = await callStatus(envWith(async () => ({ 1: 1 })));
+    const { result } = await callStatus(envWith(NO_SOURCES));
     expect(result.isError).toBe(false);
-    expect(result.content).toEqual([
-      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'ok' }) },
-    ]);
+    expect(result.content).toEqual(statusText('ok'));
+  });
+
+  it("reports each source's freshness and last error", async () => {
+    const DB = createTestDb();
+    await DB.prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed)
+       VALUES ('dli-licenses', '{}', '2026-12-07T10:00:00Z', '2026-12-06T10:00:00Z', 'HTTP 503', 12)`,
+    ).run();
+    const { result } = await callStatus({ DB } as Env);
+    expect(result.isError).toBe(false);
+    expect(result.content).toEqual(
+      statusText('ok', [
+        {
+          source_id: 'dli-licenses',
+          last_success_at: '2026-12-06T10:00:00Z',
+          next_due_at: '2026-12-07T10:00:00Z',
+          last_error: 'HTTP 503',
+          rows_changed: 12,
+        },
+      ]),
+    );
   });
 
   it('reports a database error as a tool error', async () => {
@@ -42,15 +68,11 @@ describe('mndex_status', () => {
       }),
     );
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([
-      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'error: D1 unavailable' }) },
-    ]);
+    expect(result.content).toEqual(statusText('error: D1 unavailable'));
   });
 
   it('reports a non-Error rejection as text', async () => {
     const { result } = await callStatus(envWith(() => Promise.reject('down')));
-    expect(result.content).toEqual([
-      { type: 'text', text: JSON.stringify({ server: 'mndex-mcp-server', version: VERSION, database: 'error: down' }) },
-    ]);
+    expect(result.content).toEqual(statusText('error: down'));
   });
 });

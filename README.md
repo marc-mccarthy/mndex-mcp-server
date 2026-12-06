@@ -16,12 +16,14 @@ answers questions about it through MCP tools. It is built in three parts:
 ## Status
 
 Part 1 discovery is done and its build is under way: the database tables are in `migrations/`, described
-in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. `pnpm discover` runs discovery and then the build for each part unattended, from
+in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. An hourly Cron Trigger loads
+each source on its own schedule; the first is the Department of Labor and Industry's nightly contractor
+license export. `pnpm discover` runs discovery and then the build for each part unattended, from
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server runs, but its only tool is `mndex_status`, which reports the version and whether the database
-answers.
+server runs, but its only tool is `mndex_status`, which reports the version, whether the database
+answers, and how fresh each source is.
 
 ## Use
 

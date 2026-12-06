@@ -1,0 +1,144 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Env } from '../src/env.js';
+import { runIngest, SOURCES } from '../src/ingest/scheduler.js';
+import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
+import { createTestDb } from './d1.js';
+
+const NOW = new Date('2026-12-06T15:00:00Z');
+const noFetch = vi.fn(async () => {
+  throw new Error('no network in tests');
+});
+
+function source(id: string, run: (context: IngestContext) => Promise<IngestResult>, intervalHours = 24): IngestSource {
+  return { id, intervalHours, run: vi.fn(run) };
+}
+
+async function state(env: Env) {
+  const { results } = await env.DB.prepare('SELECT * FROM ingest_state ORDER BY source_id').all();
+  return results;
+}
+
+describe('runIngest', () => {
+  it('registers dli-licenses', () => {
+    expect(SOURCES.map((s) => s.id)).toEqual(['dli-licenses']);
+  });
+
+  it('builds the paced fetch from env when none is given', async () => {
+    const env = { DB: createTestDb(), SOURCE_REQUEST_DELAY_MS: '0', SOURCE_USER_AGENT: '' } as Env;
+    await expect(runIngest(env, NOW, [])).rejects.toThrow('SOURCE_USER_AGENT is empty');
+  });
+
+  it('runs a new source, records success and schedules it by its interval', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO live_cache VALUES ('old', '{}', '2026-12-06T14:00:00Z'), ('new', '{}', '2026-12-06T16:00:00Z')",
+    ).run();
+    const daily = source('daily', async (context) => {
+      expect(context).toMatchObject({ now: '2026-12-06T15:00:00Z', cursor: null, firstLoad: true });
+      return { done: true, cursor: '{"etags":{}}', rowsChanged: 7 };
+    });
+    await runIngest(env, NOW, [daily], noFetch);
+    expect(await state(env)).toEqual([
+      {
+        source_id: 'daily',
+        cursor: '{"etags":{}}',
+        next_due_at: '2026-12-07T15:00:00Z',
+        last_success_at: '2026-12-06T15:00:00Z',
+        last_error: null,
+        rows_changed: 7,
+      },
+    ]);
+    const { results } = await env.DB.prepare('SELECT key FROM live_cache').all();
+    expect(results).toEqual([{ key: 'new' }]);
+  });
+
+  it('skips sources not yet due, runs due ones oldest first, and keeps an unfinished one due', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at) VALUES
+       ('later', NULL, '2026-12-07T00:00:00Z', '2026-12-06T00:00:00Z'),
+       ('newer', NULL, '2026-12-06T12:00:00Z', '2026-12-05T12:00:00Z'),
+       ('older', 'c1', '2026-12-05T00:00:00Z', '2026-12-04T00:00:00Z')`,
+    ).run();
+    const order: string[] = [];
+    const record = (id: string, result: IngestResult) =>
+      source(id, async (context) => {
+        order.push(`${id}:${context.cursor}:${context.firstLoad}`);
+        return result;
+      });
+    const later = record('later', { done: true, cursor: null, rowsChanged: 0 });
+    await runIngest(
+      env,
+      NOW,
+      [
+        later,
+        record('newer', { done: true, cursor: null, rowsChanged: 1 }),
+        record('older', { done: false, cursor: 'c2', rowsChanged: 3 }),
+      ],
+      noFetch,
+    );
+    expect(order).toEqual(['older:c1:false', 'newer:null:false']);
+    expect(later.run).not.toHaveBeenCalled();
+    expect((await state(env)).find((row) => row.source_id === 'older')).toEqual({
+      source_id: 'older',
+      cursor: 'c2',
+      next_due_at: '2026-12-05T00:00:00Z',
+      last_success_at: '2026-12-04T00:00:00Z',
+      last_error: null,
+      rows_changed: 3,
+    });
+  });
+
+  it('keeps a new unfinished source due now', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await runIngest(env, NOW, [source('big', async () => ({ done: false, cursor: 'c', rowsChanged: 0 }))], noFetch);
+    expect(await state(env)).toMatchObject([{ source_id: 'big', cursor: 'c', next_due_at: '2026-12-06T15:00:00Z', last_success_at: null }]);
+  });
+
+  it('records a failure, keeps the cursor and goes on to the next source', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare("INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('bad', 'keep', '2026-12-06T00:00:00Z')").run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const good = source('good', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('bad', async () => {
+          throw new Error('HTTP 503');
+        }),
+        source('worse', () => Promise.reject('down')),
+        good,
+      ],
+      noFetch,
+    );
+    expect(log).toHaveBeenCalledWith('[mndex] ingest bad failed: HTTP 503');
+    log.mockRestore();
+    const rows = await state(env);
+    expect(rows.find((row) => row.source_id === 'bad')).toMatchObject({ cursor: 'keep', last_error: 'HTTP 503' });
+    expect(rows.find((row) => row.source_id === 'worse')).toMatchObject({
+      cursor: null,
+      last_error: 'down',
+      next_due_at: '2026-12-06T15:00:00Z',
+    });
+    expect(good.run).toHaveBeenCalled();
+  });
+
+  it('stops starting sources once the tick budget is spent', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const second = source('second', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('first', async (context) => {
+          context.budget.queriesLeft = 1;
+          return { done: false, cursor: 'c', rowsChanged: 0 };
+        }),
+        second,
+      ],
+      noFetch,
+    );
+    expect(second.run).not.toHaveBeenCalled();
+  });
+});

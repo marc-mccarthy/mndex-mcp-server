@@ -15,6 +15,8 @@ const ENV = {
   OBSERVABILITY_LOGS_PERSIST: 'false',
   OBSERVABILITY_INVOCATION_LOGS: 'true',
   OBSERVABILITY_TRACES_ENABLED: 'false',
+  SOURCE_REQUEST_DELAY_MS: '1000',
+  SOURCE_USER_AGENT: ' MNdex/0.1 (+owner) ',
 };
 
 describe('buildConfig', () => {
@@ -26,6 +28,8 @@ describe('buildConfig', () => {
       compatibility_date: '2026-11-01',
       compatibility_flags: ['nodejs_compat'],
       d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id' }],
+      triggers: { crons: ['0 * * * *'] },
+      vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)' },
       workers_dev: true,
       preview_urls: false,
       observability: {
@@ -54,6 +58,12 @@ describe('buildConfig', () => {
 
   it('refuses a flag that is not true or false', () => {
     expect(() => buildConfig({ ...ENV, WORKERS_DEV: 'yes' })).toThrow('WORKERS_DEV must be true or false, got "yes"');
+  });
+
+  it('refuses a request delay that is not whole milliseconds', () => {
+    expect(() => buildConfig({ ...ENV, SOURCE_REQUEST_DELAY_MS: '1.5s' })).toThrow(
+      'SOURCE_REQUEST_DELAY_MS must be a whole number of milliseconds, got "1.5s"',
+    );
   });
 
   it('refuses a sampling rate outside 0 to 1', () => {

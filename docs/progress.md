@@ -557,3 +557,19 @@ PART 1 DISCOVERY COMPLETE
 - NEEDS-HUMAN: `pnpm typecheck:tests` is refused by this session's permissions ("This command requires
   approval"); run it once and allow it for `pnpm discover` sessions.
 - NEEDS-HUMAN: apply `migrations/` to the remote D1 database (`wrangler d1 migrations apply`) before deploying.
+- 2026-12-06, Part 1 build: `dli-licenses` ingestion chunk, with the shared ingest code it needs. `src/ingest/`
+  holds the hourly scheduler (`runIngest`: due sources oldest first, 10 minutes and 900 D1 queries a tick, cursor
+  in `ingest_state`), a paced fetch, a streaming CSV parser and the normalizers. `dli-licenses` reads the 12
+  per-trade CSVs in 100-row batches, resumes from file and row offset, skips files whose ETag is unchanged, writes
+  license_events (none on the first load) and people_index, and marks rows missing from a full pass removed.
+  `scheduled()` is in `src/worker.ts`; `scripts/wrangler.mjs` adds the `0 * * * *` cron and the
+  `SOURCE_REQUEST_DELAY_MS` and `SOURCE_USER_AGENT` vars (`app.env`); `mndex_status` reports each source's state.
+  54 tests pass; 100% coverage of the new code; lint and `pnpm typecheck` clean. Verifier: pre-test FAIL
+  (enforcement event stored "1.0", fixed) then PASS, post-test PASS. Next: `metrogis-parcels` ingestion.
+- DECISION: a `db.batch()` is counted as one D1 query against the per-tick budget, as DATA DESIGN 5 says; a
+  verifier could not confirm how Cloudflare counts batch statements. If production shows "Too many API
+  requests by single Worker invocation", lower `TICK_QUERIES` in `src/ingest/scheduler.ts` or `CHUNK_ROWS`.
+- DECISION: an unknown DLI status, holder kind, date or flag stops the source with a named error in
+  `ingest_state.last_error` (shown by `mndex_status`) instead of guessing a value.
+- NEEDS-HUMAN: fill `SOURCE_USER_AGENT` in the MNdex 1Password item (e.g. `MNdex/0.1 (+<your contact>)`);
+  `pnpm worker:deploy` refuses while it is empty.
