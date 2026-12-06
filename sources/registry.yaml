@@ -1615,3 +1615,29 @@
   status: verified
   priority: 3
   notes: County-administered SSTS permits in the cities that leave septic to the county (Corcoran, Minnetrista, Greenfield, Rogers, Brooklyn Park, Plymouth, Maple Grove and others). No dates except the year in PERMIT_NO; PERMIT_TYPE is an undocumented code. Permit PDFs (installer, design) are listed in layer 34 but the one tried 404s. Hennepin County issues no building permits (all land is in cities) and publishes no food, pool or lodging inspection results.
+- id: ramsey-county-inspections
+  name: Ramsey County Food, Pool and Lodging Inspections and county permits
+  agency: Saint Paul - Ramsey County Public Health, Environmental Health
+  part: 1
+  audience: investors, insurers, suppliers
+  level: county
+  record_type: inspection
+  access_method: none
+  url: https://www.ramseycountymn.gov/node/3121
+  auth: none
+  terms_summary: no inspection data is published; the county food ordinance says the most recent inspection report "may be viewed at Public Health's offices"; the county Hub's robots.txt sets Crawl-delay 60
+  terms_url: https://www.ramseycounty.us/sites/default/files/Ordinances/Food_Ordinance%20%282002-398%29_Revised%2010.19.2018%20.pdf
+  automation_allowed: unclear
+  better_route: a Minnesota Data Practices Act request to Saint Paul - Ramsey County Public Health for inspection results of the suburbs it licenses (all but Saint Paul and Maplewood)
+  access_mode: stored
+  cost: unknown (data request)
+  cost_model: unclear
+  update_frequency: none published
+  incremental_strategy: none
+  est_records: 0
+  join_keys: none
+  sample_path: none
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: No Ramsey County building or septic permit data was found; the cities issue building permits. Its open data Hub (data-ramseygis.opendata.arcgis.com) lists only parcels, structures, survey and boundary layers; parcels come from metrogis-parcels. Food, pool and lodging inspections of the suburbs are public but only on request or at the office; skipped because a data request is out of scope for the free version (access-options row added).

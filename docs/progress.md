@@ -439,3 +439,9 @@ PART 0 COMPLETE
   robots.txt disallows all and the app says "All Rights Reserved" with no reuse grant, so automation_allowed
   unclear; access-options row added. Permit PDFs 404. Next: Ramsey, Dakota, Anoka, Washington, Scott and
   Carver county permits and inspections, then the remaining 20-largest cities not in coverage.md.
+- 2026-12-06, Part 1 discovery: `ramsey-county-inspections` skipped. Saint Paul - Ramsey County Public Health
+  licenses and inspects food, pools and lodging in every Ramsey city but Saint Paul and Maplewood, and
+  publishes no results (reports on request or at its offices); the county open data Hub has only parcels,
+  structures, survey and boundary layers, and no county building or septic permit data was found. A data
+  request is out of scope; access-options row added. Next: Scott and Carver (county building permits in
+  townships), then Dakota, Anoka and Washington, then the remaining 20-largest cities not in coverage.md.
