@@ -34,7 +34,11 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 
 ### Cities
 
-Not evaluated yet.
+| City        | Bids | Permits | Inspections |
+| ----------- | ---- | ------- | ----------- |
+| Minneapolis | `minneapolis-bids` (eSupplier open events, upcoming list, bid tabulations with every bidder); `connex` (road and utility contracts and awardees) |         |             |
+
+The other largest cities are not evaluated yet.
 
 ### Statewide
 

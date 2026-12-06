@@ -293,3 +293,20 @@ Akamai returns 403 outside a real browser.
 The contract id rows stand for `/api/contract/<id>` and `/contract/<list>/<id>`; the Bloomington rows stand for
 every agency's OneOffice site (`<appSite.fqdn>`). `captures/connex/endpoints.json` also holds about 100
 script-only paths from the app bundle (auth, plan downloads, bidding), all behind a login.
+
+### minneapolis-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | sample, capture | not built |
+| POST   | `https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | capture | not built |
+| POST   | `https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot` | `unclear` | capture | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/future-opportunties/` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/` | `unclear` | sample, capture | not built |
+| GET    | `https://www.minneapolismn.gov/media/-www-content-assets/documents/bid-tabulations/Bid-Tab-Event-4339---PW---Folwell-Safe-Routes-to-School.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/media/minneapolismngov/site-assets/javascript/site-wide-notices/emergency-en.json` | `unclear` | capture | not built |
+
+The eSupplier rows sit behind a Cloudflare managed challenge (the `cdn-cgi` row); the POST is the PeopleSoft
+postback for sorting and "Go to Event", which returned 403. The PDF row stands for every tabulation PDF.
+`captures/minneapolis-bids/endpoints.json` also holds the page's analytics and ad beacons, which carry no data.

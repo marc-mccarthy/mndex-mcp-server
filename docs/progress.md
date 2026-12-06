@@ -91,3 +91,10 @@ PART 0 COMPLETE
   first), then building-permit portals.
 - NEEDS-HUMAN: `pnpm typecheck:tests` was refused by this session's permissions after the tracker `QUERY` fix
   (149d6d3); `pnpm test tests/tracker.test.ts` (15 passed) and `pnpm lint` passed. Run the typecheck once.
+- 2026-12-06, Part 1 discovery: `minneapolis-bids` verified, priority 1. eSupplier (PeopleSoft) public event
+  list: 25 open bids and RFPs, read only through Playwright because a Cloudflare challenge returns 403 to plain
+  HTTP and headless Chrome, and the "Go to Event" postback got 403 too, so no event detail. The city site (plain
+  HTTP) has an upcoming-events list (23) and bid tabulation PDFs (35, about 3 months) with every bidder and
+  total by event id. Terms forbid reuse without written consent; eSupplier robots.txt disallows all, so
+  automation_allowed unclear; access-options row added. Next: St. Paul bids, then Rochester, Duluth,
+  Bloomington.

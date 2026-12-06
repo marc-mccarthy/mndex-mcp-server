@@ -403,3 +403,28 @@
   status: verified
   priority: 1
   notes: Lists use the HTTP QUERY method with a JSON body. Covers Scott, Carver, Hennepin, Ramsey, Dakota, Anoka counties and Rochester, Duluth, Bloomington and many other cities. Awardee and plan holders come from each agency's OneOffice site. Store plan-holder company names only, not their contact emails or phones.
+- id: minneapolis-bids
+  name: Minneapolis bids (eSupplier PeopleSoft event list, future opportunities and bid tabulations)
+  agency: City of Minneapolis
+  part: 1
+  audience: contractors, subcontractors, service providers, suppliers
+  level: city
+  record_type: bid
+  access_method: page_html
+  url: https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/
+  auth: none; eSupplier is behind a Cloudflare managed challenge (plain HTTP and headless Chrome get 403, event detail postbacks get 403 even in Playwright)
+  terms_summary: '"All rights reserved. Any reuse or republishing of the text or images on this website without prior written consent of the copyright holder is prohibited."; no bot clause; city site has no robots.txt; eSupplier robots.txt Disallow: /'
+  terms_url: https://www.minneapolismn.gov/about/terms-of-use/
+  automation_allowed: unclear
+  better_route: ask the city (Procurement, via 311) for written consent to republish and for crawler allowlisting or a feed of eSupplier events
+  access_mode: stored
+  cost: free
+  update_frequency: daily
+  incremental_strategy: eSupplier list daily (new event ids); tabulations page daily, parse new PDFs; future opportunities weekly
+  est_records: 25 open events, 23 upcoming, 35 tabulation PDFs (about 3 months); about 4,400 event ids since eSupplier began
+  join_keys: eSupplier event id (list, tabulation PDF), bidder company names (to licenses and businesses), department prefix in the event name, agency (City of Minneapolis)
+  sample_path: samples/minneapolis-bids/
+  fixture_path: fixtures/minneapolis-bids.json
+  status: verified
+  priority: 1
+  notes: Tabulation PDFs list every bidder and total cost, not the award. Event names are cut at 50 characters. The Worker cannot pass the eSupplier Cloudflare challenge; the city pages work over plain HTTP. Road and utility contracts with awardees are also in connex.
