@@ -6,8 +6,14 @@
   "post": {
     "url": "https://www.moorheadmn.gov/news/posts/january-2099-building-housing-update/",
     "links": [
-      { "href": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/aaaa0001/january-bpv-2099.pdf", "text": "2099 year-to-date Building Permit Valuation Report" },
-      { "href": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/aaaa0002/january-new-homes-2099.pdf", "text": "2099 year-to-date New Homes Report" }
+      {
+        "href": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/aaaa0001/january-bpv-2099.pdf",
+        "text": "2099 year-to-date Building Permit Valuation Report"
+      },
+      {
+        "href": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/aaaa0002/january-new-homes-2099.pdf",
+        "text": "2099 year-to-date New Homes Report"
+      }
     ]
   },
   "newHomes": {
@@ -15,11 +21,40 @@
     "columns": ["#", "DATE", "PERMIT NUMBER", "CONTRACTOR", "ADDRESS", "PARCEL NUMBER", "LEGAL DESCRIPTION", "VALUATION"],
     "sections": {
       "SINGLE FAMILY DETACHED": [
-        ["1", "01/05/99", "PB99-0001", "EXAMPLE CUSTOM HOMES", "100 1 AVE S", "58.900.0010", "EXAMPLE ADDITION, BLOCK 1, LOT 1", "$300,000.00"],
-        ["2", "01/12/99", "PB99-0004", "SAMPLE HOMES, LLC", "102 1 AVE S", "58.900.0020", "EXAMPLE ADDITION, BLOCK 1, LOT 2", "$250,000.00"],
-        ["3", "01/20/99", "PB99-0007", "SELF (DOE JOHN & JANE)", "9 TEST ST NW", "58.901.0050", "TEST ADDITION, BLOCK 2, LOT 5", "$500,000.00"]
+        [
+          "1",
+          "01/05/99",
+          "PB99-0001",
+          "EXAMPLE CUSTOM HOMES",
+          "100 1 AVE S",
+          "58.900.0010",
+          "EXAMPLE ADDITION, BLOCK 1, LOT 1",
+          "$300,000.00"
+        ],
+        [
+          "2",
+          "01/12/99",
+          "PB99-0004",
+          "SAMPLE HOMES, LLC",
+          "102 1 AVE S",
+          "58.900.0020",
+          "EXAMPLE ADDITION, BLOCK 1, LOT 2",
+          "$250,000.00"
+        ],
+        [
+          "3",
+          "01/20/99",
+          "PB99-0007",
+          "SELF (DOE JOHN & JANE)",
+          "9 TEST ST NW",
+          "58.901.0050",
+          "TEST ADDITION, BLOCK 2, LOT 5",
+          "$500,000.00"
+        ]
       ],
-      "SINGLE FAMILY ATTACHED": [["1", "01/22/99", "PB99-0009", "FAKE PROPERTIES LLC", "200 SAMPLE LN", "58.902.0010", "SAMPLE ADDITION", "$1,000,000.00"]],
+      "SINGLE FAMILY ATTACHED": [
+        ["1", "01/22/99", "PB99-0009", "FAKE PROPERTIES LLC", "200 SAMPLE LN", "58.902.0010", "SAMPLE ADDITION", "$1,000,000.00"]
+      ],
       "DUPLEX": [],
       "TOWNHOMES": [],
       "THREE AND FOUR FAMILY APARTMENTS": [],

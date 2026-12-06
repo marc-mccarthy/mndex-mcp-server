@@ -2,8 +2,18 @@
   "volumePage": {
     "url": "https://www.revisor.mn.gov/state_register/99/",
     "rows": [
-      { "href": "https://www.revisor.mn.gov/state_register/99/2/", "number": "2", "date": "Jan&nbsp;11,&nbsp;2099", "pages": "17&nbsp;-&nbsp;40" },
-      { "href": "https://www.revisor.mn.gov/state_register/99/1/", "number": "1", "date": "Jan&nbsp;4,&nbsp;2099", "pages": "1&nbsp;-&nbsp;16" }
+      {
+        "href": "https://www.revisor.mn.gov/state_register/99/2/",
+        "number": "2",
+        "date": "Jan&nbsp;11,&nbsp;2099",
+        "pages": "17&nbsp;-&nbsp;40"
+      },
+      {
+        "href": "https://www.revisor.mn.gov/state_register/99/1/",
+        "number": "1",
+        "date": "Jan&nbsp;4,&nbsp;2099",
+        "pages": "1&nbsp;-&nbsp;16"
+      }
     ]
   },
   "issueRedirect": {

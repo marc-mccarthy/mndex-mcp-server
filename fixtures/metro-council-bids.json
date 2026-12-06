@@ -5,14 +5,48 @@
       "Requests For Proposals (RFP) and Invitations For Bids (IFB)": {
         "columns": ["Division", "Number", "Number href", "Title/General Description", "Issue Date", "Due Date", "Type"],
         "rows": [
-          ["Transit", "99P001", "/getdoc/00000000-0000-0000-0000-000000000001/Number.aspx", "Example Station Renovation Construction", "1/5/2099", "2/5/2099", "IFB"],
-          ["ES", "99P002R", "/getdoc/00000000-0000-0000-0000-000000000002/Number.aspx", "Sample Pump Repair (Rebid)", "1/6/2099", "2/6/2099", "IFB"],
-          ["MTS", "99P003", "/getdoc/00000000-0000-0000-0000-000000000003/Number.aspx", "NEW Test Transit Services (Contracting - with Small Business Goal)", "1/7/2099", "3/1/2099", "RFP"]
+          [
+            "Transit",
+            "99P001",
+            "/getdoc/00000000-0000-0000-0000-000000000001/Number.aspx",
+            "Example Station Renovation Construction",
+            "1/5/2099",
+            "2/5/2099",
+            "IFB"
+          ],
+          [
+            "ES",
+            "99P002R",
+            "/getdoc/00000000-0000-0000-0000-000000000002/Number.aspx",
+            "Sample Pump Repair (Rebid)",
+            "1/6/2099",
+            "2/6/2099",
+            "IFB"
+          ],
+          [
+            "MTS",
+            "99P003",
+            "/getdoc/00000000-0000-0000-0000-000000000003/Number.aspx",
+            "NEW Test Transit Services (Contracting - with Small Business Goal)",
+            "1/7/2099",
+            "3/1/2099",
+            "RFP"
+          ]
         ]
       },
       "MCUB Select small business opportunities": { "rows": [] },
       "Small contract opportunities (under $175,000)": {
-        "rows": [["RA", "99P004", "/getdoc/00000000-0000-0000-0000-000000000004/Number.aspx", "Example Office Supplies", "1/8/2099", "1/22/2099", "RFQ"]]
+        "rows": [
+          [
+            "RA",
+            "99P004",
+            "/getdoc/00000000-0000-0000-0000-000000000004/Number.aspx",
+            "Example Office Supplies",
+            "1/8/2099",
+            "1/22/2099",
+            "RFQ"
+          ]
+        ]
       }
     }
   },

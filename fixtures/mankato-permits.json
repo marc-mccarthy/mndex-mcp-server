@@ -2,20 +2,54 @@
   "reportsPage": {
     "url": "https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections",
     "links": [
-      { "href": "https://www.mankatomn.gov/files/00000000-0000-0000-0000-000000000001/Permit-Report-January-2099.pdf", "text": "Permit-Report-January-2099.pdf(PDF, 300 KB)" },
-      { "href": "https://www.mankatomn.gov/files/00000000-0000-0000-0000-000000000002/12-2098-Permit-Report.pdf", "text": "12-2098-Permit-Report.pdf(PDF, 290 KB)" }
+      {
+        "href": "https://www.mankatomn.gov/files/00000000-0000-0000-0000-000000000001/Permit-Report-January-2099.pdf",
+        "text": "Permit-Report-January-2099.pdf(PDF, 300 KB)"
+      },
+      {
+        "href": "https://www.mankatomn.gov/files/00000000-0000-0000-0000-000000000002/12-2098-Permit-Report.pdf",
+        "text": "12-2098-Permit-Report.pdf(PDF, 290 KB)"
+      }
     ]
   },
   "report": {
     "title": "City of Mankato Building Permits",
     "month": "For January 2099",
     "summary": [
-      { "permit_type": "Building (Residential) - Reroof", "this_month": 2, "this_month_last_year": 1, "ytd": 2, "last_ytd": 1, "valuation_this_month": "20,000.00", "valuation_this_month_last_year": "9,000.00", "valuation_ytd": "20,000.00", "valuation_last_ytd": "9,000.00" },
-      { "permit_type": "Total:", "this_month": 3, "this_month_last_year": 1, "ytd": 3, "last_ytd": 1, "valuation_this_month": "1,220,000.00", "valuation_this_month_last_year": "9,000.00", "valuation_ytd": "1,220,000.00", "valuation_last_ytd": "9,000.00" }
+      {
+        "permit_type": "Building (Residential) - Reroof",
+        "this_month": 2,
+        "this_month_last_year": 1,
+        "ytd": 2,
+        "last_ytd": 1,
+        "valuation_this_month": "20,000.00",
+        "valuation_this_month_last_year": "9,000.00",
+        "valuation_ytd": "20,000.00",
+        "valuation_last_ytd": "9,000.00"
+      },
+      {
+        "permit_type": "Total:",
+        "this_month": 3,
+        "this_month_last_year": 1,
+        "ytd": 3,
+        "last_ytd": 1,
+        "valuation_this_month": "1,220,000.00",
+        "valuation_this_month_last_year": "9,000.00",
+        "valuation_ytd": "1,220,000.00",
+        "valuation_last_ytd": "9,000.00"
+      }
     ],
     "columns": ["Project #", "Project Cost", "Project Type", "Contractor", "Project Site", "Issue Date", "Fee + Surcharge"],
     "rows": [
-      ["BLDC-0001-99", "1,200,000.00", "Building (Non-Residential) - Alteration", "Example Builders LLC", "100 EXAMPLE RD", "01/05/2099", "9,876.50"],
+      [
+        "BLDC-0001-99",
+        "1,200,000.00",
+        "Building (Non-Residential) - Alteration",
+        "Example Builders LLC",
+        "100 EXAMPLE RD",
+        "01/05/2099",
+        "9,876.50"
+      ],
       ["", "", "Building (Non-Residential) - Alteration", "Sample Electric Inc", "100 EXAMPLE RD", "01/05/2099", "9,876.50"],
       ["BLDR-0001-99", "12,000.00", "Building (Residential) - Reroof", "Test Roofing Co", "200 SAMPLE ST", "01/12/2099", "101.00"],
       ["BLDR-0002-99", "8,000.00", "Building (Residential) - Reroof", "Doe Jane", "300 FAKE AVE", "01/20/2099", "101.00"]

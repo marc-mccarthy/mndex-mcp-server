@@ -6,8 +6,24 @@
     "total": 2,
     "columns": ["Letting Date", "View Abstract (CSV)", "Contract Id", "S.P Number", "District", "Posted Date", "Job Description"],
     "rows": [
-      ["01/20/2099", "abstractCSV.aspx?ContractId=990001", "990001", "9999-01", "Metro", "02/15/2099", "9999-01 (TH 999=99) In Example County on TH 999 From Sample Road to Test Avenue Grading, Bituminous Surfacing and Lighting 1.25 Miles"],
-      ["02/10/2099", "abstractCSV.aspx?ContractId=990002", "990002", "9998-02", "Duluth", "03/01/2099", "9998-02 (TH 998=98) Bridge No. 99001 Over Example Creek Bridge Replacement 0.10 Miles"]
+      [
+        "01/20/2099",
+        "abstractCSV.aspx?ContractId=990001",
+        "990001",
+        "9999-01",
+        "Metro",
+        "02/15/2099",
+        "9999-01 (TH 999=99) In Example County on TH 999 From Sample Road to Test Avenue Grading, Bituminous Surfacing and Lighting 1.25 Miles"
+      ],
+      [
+        "02/10/2099",
+        "abstractCSV.aspx?ContractId=990002",
+        "990002",
+        "9998-02",
+        "Duluth",
+        "03/01/2099",
+        "9998-02 (TH 998=98) Bridge No. 99001 Over Example Creek Bridge Replacement 0.10 Miles"
+      ]
     ]
   },
   "abstractCsv": {
