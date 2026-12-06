@@ -820,3 +820,16 @@ for `rochester-permits` (`docs/sources/st-cloud-permits.md`).
 | GET    | `https://eagan.onlama.com/robots.txt` | `unclear` | docs | not built |
 
 A Cloudflare challenge blocks MNdex past the home page (`docs/sources/eagan-permits.md`).
+
+### burnsville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.burnsvillemn.gov/1549/Permit-Reports` | `unclear` | docs | not built |
+| GET    | `https://www.burnsvillemn.gov/DocumentCenter/View/35309/November-2026-Commercial-Building-Report` | `unclear` | sample | not built |
+| GET    | `https://burnsvillemn.gov/DocumentCenter/View/25814` | `unclear` | docs | not built |
+| GET    | `https://burnsvillemn.portal.opengov.com/search` | `unclear` | capture | not built |
+| GET    | `https://api-east.viewpointcloud.com/v2/burnsvillemn/general_settings/1` | `unclear` | capture | not built |
+
+One Document Center PDF per month; the OpenGov search sits behind Cloudflare Turnstile
+(`docs/sources/burnsville-permits.md`).

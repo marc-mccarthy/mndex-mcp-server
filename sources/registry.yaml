@@ -1355,3 +1355,29 @@
   status: needs-human
   priority: 2
   notes: The home page says the site lets anyone "search permit data on-line" and links Advanced Search and Open Data ("View and download from the available reports"); both returned a Cloudflare 403 challenge. Other LAMA cities' Open Data pages list monthly permit reports. MNdex does not evade bot protection.
+- id: burnsville-permits
+  name: City of Burnsville monthly Commercial Building Permit Reports (PDF)
+  agency: City of Burnsville, Building Inspections
+  part: 1
+  audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
+  level: city
+  record_type: permit
+  access_method: bulk_file
+  url: https://www.burnsvillemn.gov/1549/Permit-Reports
+  auth: none
+  terms_summary: 'No reuse terms; copyright page only "CivicPlus Content Management System © 1997-2026 CivicPlus. All rights reserved."; /disclaimer 404; robots.txt Crawl-delay: 10 for *, ClaudeBot in an AI group with the same Disallow list, neither blocks /1549/ or /DocumentCenter/'
+  terms_url: https://www.burnsvillemn.gov/copyright
+  automation_allowed: unclear
+  better_route: written OK to republish, or a permit export covering residential and trade permits, from Burnsville Building Inspections; the OpenGov portal (burnsvillemn.portal.opengov.com) search sits behind Cloudflare Turnstile
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: monthly (one PDF per month)
+  incremental_strategy: monthly, list the reports page for new month links (read the month from the link text), fetch the PDF, inflate its streams with DecompressionStream, parse the one table and upsert by Record # with content_hash; backfill from 2024-01
+  est_records: 14 commercial permits in 2026-11, 11 in 2024-01; about 150 to 250 a year; 35 monthly PDFs since 2024-01
+  join_keys: Record # (OpenGov record, BCOM-YY-n); Location (street and unit, no city or ZIP) to metrogis-parcels / open-parcels (Dakota); Contractor name (no license number) to dli-licenses
+  sample_path: samples/burnsville-permits/
+  fixture_path: fixtures/burnsville-permits.json
+  status: verified
+  priority: 2
+  notes: Commercial building permits only (remodel, roof, tenant improvement, new construction, shell, retaining wall) with issue date, address, description, contractor and valuation; no residential or trade permits. Older reports by data request. The OpenGov public record search ran a Cloudflare Turnstile check that failed (401) in Playwright and never returned results; MNdex does not evade bot protection.

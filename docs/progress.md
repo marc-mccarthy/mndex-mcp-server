@@ -345,3 +345,11 @@ PART 0 COMPLETE
   No terms; the managed robots.txt disallows ClaudeBot. No capture or sample; access-options row added.
   Next: Burnsville, Coon Rapids permits (check each for LOGIS, BS&A, iMS, LAMA or a report page first), then
   the metro counties.
+- 2026-12-06, Part 1 discovery: `burnsville-permits` verified, priority 2. The Permit Reports page posts a
+  one-page PDF per month since 2024-01 (older by data request) listing commercial building permits only:
+  record number (OpenGov `BCOM-YY-n`), issue date, address, construction type, description, contractor and
+  valuation. 14 permits in 2026-11, 11 in 2024-01; residential and trade permits are not reported. The
+  OpenGov Citizen Services search (no login) runs Cloudflare Turnstile, which failed with 401 in Playwright,
+  so it is not used. No reuse terms (copyright page covers only the CMS), robots.txt does not block the
+  reports, so automation_allowed unclear; cost_model free; access-options row added. Next: Coon Rapids
+  permits (check for LOGIS, BS&A, iMS, LAMA, OpenGov or a report page first), then the metro counties.

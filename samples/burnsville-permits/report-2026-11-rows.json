@@ -1,0 +1,22 @@
+{
+  "source": "GET https://www.burnsvillemn.gov/DocumentCenter/View/35309/November-2026-Commercial-Building-Report (application/pdf, 30,829 bytes)",
+  "fetched_at": "2026-12-06T18:27:00Z",
+  "note": "All 14 rows of the one-page 'Commercial Building Report, November 2026', transcribed from the PDF text. Valuation keeps the PDF's '$ ' prefix and padding removed.",
+  "columns": ["Record #", "Date Issued", "Location", "Construction Type", "Description of Work", "Contractor", "Valuation"],
+  "rows": [
+    ["BCOM-26-162", "11/9/2026", "12701 SHERIDAN AVE S, Unit 106", "Remodel", "Cheer Twin Cities", "Elkin Hernandez", "$45,000.00"],
+    ["BCOM-26-191", "11/2/2026", "501 CLIFF RD E", "Remodel", "Rudolph Community and Care (RCC) 15,000 sf interior remodeling and roof replacement", "Gardner Builders LLC", "$2,500,000.00"],
+    ["BCOM-26-221", "11/5/2026", "1301 COUNTY ROAD 42 E", "Remodel", "Stonebridge Church Nursery Door & Lobby Reconfiguration", "Stonebridge Church", "$7,500.00"],
+    ["BCOM-26-228", "11/2/2026", "12224 NICOLLET AVE S", "Roof", "Nicollet Corporate Center 3", "Quality Trusted Commercial Construction and Roofing", "$155,800.00"],
+    ["BCOM-26-229", "11/23/2026", "14300 JUDICIAL RD", "Remodel", "Employee Entrance Refresh - Collins Aerospace", "Knutson Construction", "$676,612.00"],
+    ["BCOM-26-230", "11/3/2026", "501 CLIFF RD E", "Roof", "501 Re Roof", "horizon roofing inc", "$122,431.00"],
+    ["BCOM-26-231", "11/9/2026", "12001 COUNTY ROAD 11", "Roof", "Farah Roof", "VQZ Construction LLC", "$52,888.00"],
+    ["BCOM-26-232", "11/12/2026", "3201 COUNTY ROAD 42 W, Unit 105", "Tenant Improvement", "LLMC", "Roskop Construction", "$49,267.00"],
+    ["BCOM-26-233", "11/30/2026", "12421 RIVER RIDGE BLVD, Unit B206", "Tenant Improvement", "Nuuro Therapy", "Fifth Coat", "$7,500.00"],
+    ["BCOM-26-234", "11/4/2026", "1313 HIGHWAY 13 E", "Roof", "Eden Baptist Church Roof Replacement - Asphalt Shingle - 3 Sections Only", "Foremost Exteriors", "$52,190.09"],
+    ["BCOM-26-239", "11/16/2026", "3304 DANA DR", "Remodel", "Legacy Care Assisted Living - Change of Occupancy", "Legacy Care Assisted Living LLC", "$10,500.00"],
+    ["BCOM-26-240", "11/24/2026", "14500 BURNHAVEN DR, Unit 193", "Remodel", "Suite Remodel to fit Accent Care (tenant) needs", "Minnesota's Handyman", "$35,373.75"],
+    ["BCOM-26-241", "11/18/2026", "12900 NICOLLET AVE S", "Retaining Wall", "Retaining Wall replacement at Garage 101 - Ridgeview Condos", "Zippy's Construction Services Inc", "$24,125.00"],
+    ["BCOM-26-243", "11/10/2026", "2000 OLD COUNTY ROAD 34 PL", "Shell", "Public Storage Solar Project", "Cedar Creek Energy Corporation", "$78,913.00"]
+  ]
+}

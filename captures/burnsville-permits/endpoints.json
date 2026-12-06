@@ -1,0 +1,641 @@
+{
+  "source": "burnsville-permits",
+  "updatedAt": "2026-12-06T18:28:18.334Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://api-east.viewpointcloud.com/v2/burnsvillemn/general_settings/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 304,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://app.launchdarkly.com/sdk/evalx/59f8e22c1a8b620acbf7b28e/users/eyJrZXkiOiJjaXQtYnVybnN2aWxsZW1uIn0",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://app.launchdarkly.com/sdk/goals/59f8e22c1a8b620acbf7b28e",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://burnsvillemn.portal.opengov.com/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a65d5941bb18a1e5/1796581689367/c2ff7d815ac323663fb58f4611503db67f78d4015392950d3f135f7217496cc8/Cjo9dQ2JbWyUzUI-iKX1W2ehLwjKhpWFLLto41FiEhBN4w6BUrEH5Fa3cWNV015zAEPhfQUtuKBPebx2sWILucWud8-4uDI_iZtGS64xPSzzWIYWsZxcD3a2gqB1rJd6zPTuggcWyLTfLkfbkD4KkK_NxChBmGITnbf5OQdGLECQ1jhZYPe54XPO-zczwHa5TLNBIPRIK4fd61U8fFtUQZktyZRuY3tPKzKis82LajuHjU0hqZXtzUh2QbeJc5gIAlJJLfDvOk5GLxnoh4FLV45A-uzXSVr8hTR7QF4T5FKlRRTodKYLKsrHPWFIHfiH8AWT6MKlN3UEt7y5-XtakSWCuTN0yowSQ7fc0G1aJdg-nkWSwmK-QoB5sNWivDdIMnbq4tJj7NhqoU8Hjm8nEWmOm0mtKkO3q_v1jkxa548GIPyy2-u5kjieN936uIXJ6Hudp4ol2uPKx3D2MnDQncFs6oslGueCfnnQwTwG-RJwS8KfaYP0BGRRa-boSRbm0hXqB4bbeitET6Kb0tbIIId8RW-R3jor-vaiqxiEPkQrN5YbMrfkEXZ9_b-Qtj0CoYmLlgPiv9CahSr_MZU8vcxX3H1ZmoRqJrDWMw7fjTQ0gNWiZasGbiGwMoq1RW22UXN3jKvLt-Unfde2zrhoj8vFMkc",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 401,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://hagen.challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/i/a65d5941bb18a1e5/CiTAUxX9uxSa6m9DPJcuPbZQTFP9_OCTz96Fub37uvsF_cL1tym6t4JmsNLN_FH5ApUSSn6aNU59ULlmALlFY0pgjr1XfU3RmhWW8647TDHOC__pKIHb3U_n_h_SumBjXQ",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 204,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "query": [
+        "csp_test"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://api-east.viewpointcloud.com/v2/burnsvillemn/error-logger",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://api-east.viewpointcloud.com/v2/burnsvillemn/general_settings/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/649409325:1796578522:1VKvKQCjfvh3AODQOCecQy2fd5RMs71B6AWSK93kmus/a65d5941bb18a1e5/CiTAUxX9uxSa6m9DPJcuPbZQTFP9_OCTz96Fub37uvsF_cL1tym6t4JmsNLN_FH5ApUSSn6aNU59ULlmALlFY0pgjr1XfU3RmhWW8647TDHOC__pKIHb3U_n_h_SumBjXQ",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://events.launchdarkly.com/events/bulk/59f8e22c1a8b620acbf7b28e",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 202,
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://events.launchdarkly.com/events/diagnostic/59f8e22c1a8b620acbf7b28e",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "status": 202,
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://emberjs.com/api/classes/Ember.html",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://emberjs.com/api/classes/Ember.Templates.helpers.html",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://localhost:3020/seps-plugins/stripe/api/graphql",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://localhost:9411/api/v2/spans",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.stripe.com/v1/terminal/locations",
+      "query": [
+        "limit"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bugs.chromium.org/p/v8/issues/detail",
+      "query": [
+        "id"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://burnsvillemn.portal.opengov.com/api/1/people/1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://burnsvillemn.portal.opengov.com/api/1/post/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://burnsvillemn.portal.opengov.com/api/current_user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://burnsvillemn.portal.opengov.com/api/posts/123.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://burnsvillemn.portal.opengov.com/api/v1/person",
+      "query": [
+        "ids[]",
+        "page"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdn.plaid.com/link/v2/stable",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://challenges.cloudflare.com/turnstile/v0/api.js",
+      "query": [
+        "render"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cloudflare-eth.com/v1/mainnet",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/pageXOffset",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dme0ih8comzn4.cloudfront.net/imaging/v3/editor.js",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://docs.mapbox.com/mapbox-gl-js/api/geography/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://docs.mapbox.com/mapbox-gl-js/api/map/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://docs.mapbox.com/mapbox-gl-js/api/markers/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://js.stripe.com/terminal/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://js.stripe.com/v3",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://localhost:3010/demo/graphql",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps-api-v3/api/js/67/3d",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "jsapiRedirect"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js/GeoPhotoService.GetMetadata",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js/GeoPhotoService.SingleImageSearch",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/streetview",
+      "query": [
+        "size"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.gstatic.com/maps-api-v3/api/images/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://nodejs.org/dist/latest/docs/api/util.html",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://opengov-cit-seps-processor-api.azurewebsites.net/elavon/rest/redirecturl",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail",
+      "query": [
+        "hl"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/tile",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://tanstack.com/query/latest/docs/framework/react/devtools",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.emberjs.com/api/ember/3.2/classes/EmberObject/methods/notifyPropertyChange",
+      "query": [
+        "anchor"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://burnsvillemn.portal.opengov.com/search"
+      ],
+      "count": 1
+    }
+  ]
+}

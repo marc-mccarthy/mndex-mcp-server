@@ -1,0 +1,19 @@
+{
+  "reportsPage": {
+    "url": "https://www.burnsvillemn.gov/1549/Permit-Reports",
+    "links": [
+      { "href": "/DocumentCenter/View/90001/January-2099-Commercial-Building-Report", "text": "January 2099" },
+      { "href": "https://burnsvillemn.gov/DocumentCenter/View/90002", "text": "December 2098" }
+    ]
+  },
+  "report": {
+    "title": "Commercial Building Report",
+    "month": "January 2099",
+    "columns": ["Record #", "Date Issued", "Location", "Construction Type", "Description of Work", "Contractor", "Valuation"],
+    "rows": [
+      ["BCOM-99-1", "1/4/2099", "100 EXAMPLE AVE S, Unit 101", "Tenant Improvement", "Sample Cafe buildout", "Example Builders LLC", "$ 120,000.00"],
+      ["BCOM-98-250", "1/12/2099", "200 SAMPLE RD E", "Roof", "Sample Plaza re-roof", "Test Roofing Inc", "$ 64,500.50"],
+      ["BCOM-99-3", "1/28/2099", "300 FAKE BLVD", "New Construction", "Example warehouse", "Example Builders LLC", "$ 2,400,000.00"]
+    ]
+  }
+}
