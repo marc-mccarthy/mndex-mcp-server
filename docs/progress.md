@@ -353,3 +353,10 @@ PART 0 COMPLETE
   so it is not used. No reuse terms (copyright page covers only the CMS), robots.txt does not block the
   reports, so automation_allowed unclear; cost_model free; access-options row added. Next: Coon Rapids
   permits (check for LOGIS, BS&A, iMS, LAMA, OpenGov or a report page first), then the metro counties.
+- 2026-12-06, Part 1 discovery: Coon Rapids permits evaluated, no new entry. The Building Inspections page
+  sends every permit type to BS&A Online (uid 3100, never fetched; terms ban bots), and the city site has no
+  permit report, list or open-data layer (sitemap, Reports & News and Annual Report pages checked).
+  DECISION: no `coon-rapids-permits` entry, since there is nothing city-side to evaluate; Coon Rapids is
+  added to `bsa-online` (registry, source doc, catalog, access-options) and to coverage. Next: the remaining
+  20-largest cities without a permits entry (check coverage.md), then the metro county permit and
+  inspection sources.

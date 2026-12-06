@@ -1174,7 +1174,7 @@
   priority: 1
   notes: Valuation report has status, created date, Issued To (contractor), address, fees, square footage and improvement value, grouped by permit type; the event report adds issue date and scope comment. SSRS text PDFs, not scanned. eSuite public search (nwesuite.brooklynpark.org) caps type searches at 100 permits, oldest first, so it serves single-address history only.
 - id: bsa-online
-  name: BS&A Online building department and property records (City of Plymouth, uid 2691; City of Lakeville, uid 3059; and other BS&A municipalities)
+  name: BS&A Online building department and property records (City of Plymouth, uid 2691; City of Lakeville, uid 3059; City of Coon Rapids, uid 3100; and other BS&A municipalities)
   agency: BS&A Software (hosts permit, assessing and special-assessment records for the City of Plymouth and other local governments)
   part: 1
   audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers
@@ -1198,7 +1198,7 @@
   fixture_path: none
   status: needs-human
   priority: 1
-  notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer. Lakeville also takes permits in BS&A Online (uid 3059, never fetched); its own site posts only monthly totals (`lakeville-permits`, skipped).
+  notes: Plymouth's only public permit record is BS&A Online (the city's "My Property Info" and "Online Permits" links). Never fetched beyond robots.txt, the Plymouth home page and the terms page (HARD RULE 2); no capture or sample. The city site has no permit report or open-data layer. Lakeville also takes permits in BS&A Online (uid 3059, never fetched); its own site posts only monthly totals (`lakeville-permits`, skipped). Coon Rapids takes permits in BS&A Online too (uid 3100, never fetched); its site has no permit report, list or open-data layer, so it has no separate entry.
 - id: logis-epermits
   name: LOGIS ePermits public permit search and Excel export (15 member cities, including Maple Grove, Edina, Eden Prairie, Minnetonka, St. Louis Park and Apple Valley)
   agency: LOGIS (Local Government Information Systems) for its member cities' building inspection departments

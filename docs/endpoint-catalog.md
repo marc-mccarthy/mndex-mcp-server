@@ -736,6 +736,7 @@ reports page. `captures/brooklyn-park-permits/endpoints.json` holds the eSuite p
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
 | GET    | `https://bsaonline.com/Home/MunicipalityHome?uid=2691` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/CD_PermitAjaxApplication/ApplyForPermit?uid=3100` | `blocked-terms` | docs | not built |
 | GET    | `https://bsaonline.com/SiteSearch/BuildingDepartmentRecordSearch` | `blocked-terms` | docs | not built |
 | GET    | `https://bsaonline.com/SiteSearch/AdvancedRecordSearch` | `blocked-terms` | docs | not built |
 | GET    | `https://bsaonline.com/SiteSearch/SpecialAssessmentRecordSearch` | `blocked-terms` | docs | not built |

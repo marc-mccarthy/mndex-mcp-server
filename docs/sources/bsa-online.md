@@ -7,6 +7,10 @@ BS&A Software hosts building department, assessing and special-assessment record
 the city's "My Property Info" and "Online Permits" links both go there, and the city site has no permit report
 or open-data layer. Registry entry: `bsa-online`, status `needs-human`.
 
+Other BS&A permit cities found so far: Lakeville (`uid=3059`; its site posts only monthly totals,
+`lakeville-permits`) and Coon Rapids (`uid=3100`; its [Building Inspections](https://www.coonrapidsmn.gov/595/Building-Inspections)
+page links only "apply for a permit online" in BS&A, and the city site has no permit report).
+
 ## Terms
 
 [BS&A Online Terms of Use](https://bsaonline.com/TermsOfUse/BsaoTermsOfUse), shown as a banner on every page
