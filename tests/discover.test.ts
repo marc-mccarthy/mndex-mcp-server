@@ -93,6 +93,12 @@ describe('claudeArgs', () => {
     for (const tool of ['Agent', 'Bash(pnpm capture:*)', 'Bash(pnpm test:*)', 'Bash(git revert:*)', 'Bash(sleep:*)']) {
       expect(ALLOWED_TOOLS).toContain(tool);
     }
+  });
+
+  it('allows the colon scripts by exact name, since a `:*` prefix rule does not match them', () => {
+    for (const tool of ['Bash(pnpm typecheck:tests)', 'Bash(pnpm test:coverage)', 'Bash(pnpm local:smoke)']) {
+      expect(ALLOWED_TOOLS).toContain(tool);
+    }
     expect(ALLOWED_TOOLS.some((tool) => /push|deploy|install|worker:|op /.test(tool))).toBe(false);
   });
 });

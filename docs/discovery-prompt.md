@@ -20,6 +20,9 @@ Keep it that way: no OurFamilyWizard code, names or settings may come back.
 PART 1 — CONTRACTORS & TRADES (launch product, paid tier for alerts)
 Audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers.
 Record types: bids, contractor licenses, building permits, parcels, inspections.
+PAID LAUNCH — right after PART 1 COMPLETE and before Part 2: accounts, API keys, plans, metering, Stripe billing,
+watchlists and alerts, public pages and local end-to-end testing, so MNdex is a paid app from day one. The design is
+docs/plans/paid-launch.md; see the PAID LAUNCH section below.
 PART 2 — MINNESOTA BUSINESSES (expands the paid product)
 Audience: business owners, B2B sales teams, lenders, insurers, anyone vetting a company.
 Record types: business filings, professional/occupational licenses, state contract awards and vendor payments, business-related permits.
@@ -130,10 +133,25 @@ A chunk is one logical change with its tests. Match the existing code and CLAUDE
 4. Run the checks: `pnpm test <the chunk's test files>`, `pnpm lint`, `pnpm typecheck` and `pnpm typecheck:tests`. Fix the code until they pass; never change a test only to make it pass.
 5. After tests: spawn a new verifier with the chunk goal, the changed files, the test files and the check output, and tell it the tests ran. It runs them again itself.
 6. On `VERDICT: FAIL`, fix, run the checks again and spawn a new verifier, up to 3 rounds.
-7. On PASS: commit only the chunk's paths as "feat(part<N>): <chunk>" and append the chunk to docs/progress.md.
+7. On PASS: update every doc the chunk makes stale in the same commit (README.md for what MNdex does and how to use it, CLAUDE.md for layout, commands and gotchas, and the docs/ page it implements), then commit only the chunk's paths as "feat(part<N>): <chunk>" ("feat(launch): <chunk>" in PAID LAUNCH) and append the chunk to docs/progress.md.
 8. If either review still fails after 3 rounds, or the checks never pass: commit the chunk as "wip(blocked): <chunk>", then run `git revert --no-edit HEAD`, so the work stays in history but leaves the tree. Append `BLOCKED:` with both commit hashes and the open findings, then move on. Chunks that depend on a blocked chunk are blocked too.
 
 Never skip a review, and never let the same verifier review a chunk twice.
+
+`pnpm typecheck:tests` was refused by an allowlist bug until 2026-12-07, so about 22 test type errors built up (Uint8Array/ArrayBuffer typing in test fetch bodies and streams, and a `bidId` missing in tests/maple-grove-bids.test.ts). Before any other chunk, fix them as one chunk "fix(part1): test type errors", through VERIFICATION; fix the code or the test's types, never weaken a test's assertions.
+
+## PAID LAUNCH (after PART 1 COMPLETE)
+
+Build docs/plans/paid-launch.md in chunks, each through VERIFICATION, in this order:
+
+1. Plans and keys: `src/billing/plans.ts`, the customers, api_keys, usage and watch tables (a migration), key creation and hashing.
+2. Auth and metering on `/mcp` and `/mcp/k/<key>`: no key means the Free limits per IP; a bad key is a 401; over the limit is a clear tool error. `mndex_status` stays free.
+3. Stripe: `/stripe/webhook` with signature checks, plan changes, and `/welcome`, tested with recorded payloads signed by a test secret. Never call the live Stripe API in tests or locally.
+4. Watchlists and alerts: the watch tools, `mndex_alerts`, and the signed webhook delivery after an ingest tick.
+5. Public pages: `/`, `/signup`, `/terms` and `/privacy`, with the wording the plan requires.
+6. Local end to end: `pnpm local:smoke` as the plan describes (local Wrangler config, local D1, `wrangler dev --local --test-scheduled`, MCP calls with a test key). It must never use `--remote`, deploy or need 1Password. From then on, run it in VERIFICATION step 4 for every chunk that changes the Worker.
+
+The owner's launch steps (Stripe account and links, secrets, remote migrations, deploy) are `NEEDS-HUMAN:` lines, one per step, each with the exact command or dashboard page. When every chunk is done or blocked and `pnpm local:smoke` passes, move the plan's lasting content into README.md (plans, prices, how to connect) and docs/ (billing and alerts design), delete docs/plans/paid-launch.md in the same commit, append exactly "PAID LAUNCH COMPLETE" to docs/progress.md, and start Part 2.
 
 ## SESSION DISCIPLINE
 
@@ -143,4 +161,4 @@ Resume from docs/progress.md. Work on the current part and phase only, one sourc
 
 Discovery, for each part: every starting source and every metro county/major city relevant to that part has been evaluated, every registry entry for the part has a final status with a reason, docs/schema/normalized.md maps every verified source and its join keys, and docs/tool-ideas.md has that part's tools. Then append exactly "PART <N> DISCOVERY COMPLETE" to docs/progress.md and start that part's build.
 
-Build, for each part: the part's tables have migrations, every verified source has ingestion or a `BLOCKED:`/`NEEDS-HUMAN:` line, and every tool in docs/tool-ideas.md for the part is registered or blocked. Then append exactly "PART <N> COMPLETE" and move to the next part. After Part 3, append exactly "ALL PARTS COMPLETE" and stop.
+Build, for each part: the part's tables have migrations, every verified source has ingestion or a `BLOCKED:`/`NEEDS-HUMAN:` line, and every tool in docs/tool-ideas.md for the part is registered or blocked. Then append exactly "PART <N> COMPLETE" and move to the next part; after Part 1 the next step is PAID LAUNCH, then Part 2. After Part 3, run the whole suite once with `pnpm test:coverage` and `pnpm local:smoke`, fix what fails through VERIFICATION, make sure README.md, CLAUDE.md and every docs/ page match the code, then append exactly "ALL PARTS COMPLETE" and stop.

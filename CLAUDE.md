@@ -54,6 +54,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   retries a failed session every 15 minutes (24 in a row stop it), and stops after 3 sessions in a row
   leave `docs/progress.md` unchanged. It prints each tool call (verifier calls indented), the first line
   of each message and each session's summary, timestamped, from `claude -p --output-format stream-json`.
+  It re-reads the prompt and `DISCOVERY_REQUEST_DELAY_MS` at the start of every session, so edits apply
+  without a restart; changes to `discover.mjs` itself still need one.
+- `docs/plans/paid-launch.md`: the paid-launch design (plans, keys, Stripe, metering, alerts, public pages,
+  `pnpm local:smoke`), built right after Part 1; its lasting content moves to README.md and docs/ when done.
 - `docs/discovery-prompt.md`: the discovery and build brief. Discovery outputs: `sources/registry.yaml`,
   `docs/sources/<id>.md`, `docs/schema/normalized.md`, `docs/coverage.md`, `docs/tool-ideas.md`,
   `docs/endpoint-catalog.md`, `docs/access-options.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`,

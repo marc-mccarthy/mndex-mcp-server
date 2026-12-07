@@ -28,8 +28,11 @@ export const ALLOWED_TOOLS = [
   'mcp__playwright',
   'Bash(pnpm capture:*)',
   'Bash(pnpm test:*)',
+  'Bash(pnpm test:coverage)',
   'Bash(pnpm lint:*)',
   'Bash(pnpm typecheck:*)',
+  'Bash(pnpm typecheck:tests)',
+  'Bash(pnpm local:smoke)',
   'Bash(pnpm exec biome:*)',
   'Bash(playwright-cli:*)',
   'Bash(sleep:*)',
@@ -181,8 +184,6 @@ function stayAwake() {
 }
 
 async function main() {
-  const prompt = readFileSync(PROMPT_PATH, 'utf8');
-  const delayMs = requestDelayMs(readFileSync(APP_ENV_PATH, 'utf8'));
   stayAwake();
   let stalls = 0;
   let failures = 0;
@@ -192,6 +193,9 @@ async function main() {
       console.error(`discover: ${DONE_MARK} is in docs/progress.md; nothing left to do`);
       return;
     }
+    // Read fresh each session so prompt and delay edits apply without a restart.
+    const prompt = readFileSync(PROMPT_PATH, 'utf8');
+    const delayMs = requestDelayMs(readFileSync(APP_ENV_PATH, 'utf8'));
     console.error(`discover: starting session ${session}`);
     const result = await runSession(claudeArgs(prompt, delayMs));
     if (result.status !== 0) {
