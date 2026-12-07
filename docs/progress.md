@@ -2190,3 +2190,9 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   and email it to dmc@airnowtech.org, and tell the MPCA Data Desk (datadesk.mpca@state.mn.us) that MNdex shows its
   AQI and forecasts, before `mpca-air` goes live in a tool.
   Next: Part 3 discovery, public meeting agendas and minutes (state, metro counties, largest cities).
+- BLOCKED: Part 3 public meetings, Legistar (Saint Paul first): `https://webapi.legistar.com/v1/stpaul/events`,
+  `/v1/stpaul/bodies`, `https://stpaul.legistar.com/robots.txt` and (headless Chrome) `/Calendar.aspx` all returned
+  `403` with an Akamai "Access Denied ... Reference #18.b4923a17..." page, with and without a browser user agent.
+  Backing off per HARD RULE 5; retry Legistar in a later session. Nothing kept.
+  Next: Part 3 discovery, public meetings on non-Legistar sites (Minneapolis LIMS, metro county agenda portals,
+  the state's public meeting calendars), then Secretary of State elections.
