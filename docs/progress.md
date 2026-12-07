@@ -1966,3 +1966,17 @@ PART 2 DISCOVERY COMPLETE
   first word is one of them is unlikely, and the permit grid spells directions out.
   Next: Part 2 ingestion, the priority 3 sources (`roseville-licenses` is a thin site file over
   `accela-licenses.ts`, with `lblProjectName` as the contractor's name).
+- 2026-12-07, Part 2 build: `roseville-licenses` ingestion (`src/ingest/roseville-licenses.ts`, daily), a site file
+  over `src/ingest/accela-licenses.ts`. A new `AccelaLicenseSite.projectName` says what the grid's project name column
+  holds: Maplewood's DBA (`dba`) or Roseville's contractor name (`name`, still split on `dba`). The real Roseville
+  license grid has no Date column, so `AccelaSearchSite.noDateColumn` lets `gridRecords` leave the opened date null
+  there (no `applied_on`); every other site still fails on a missing or unreadable date. The synthetic fixture was
+  corrected to the real grid's shape (expiration cells, no date cells). Two pre-test verifiers (the second after the
+  date fix) and one post-test verifier passed; `tests/roseville-licenses.test.ts`, `tests/maplewood-licenses.test.ts`,
+  `tests/maplewood-permits.test.ts`, `tests/roseville-permits.test.ts` and `tests/ingest-scheduler.test.ts` 47 passed,
+  `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  DECISION: grid only, no detail page, as `maplewood-licenses`; the registry's earlier plan of detail pages is
+  replaced, since the schema maps only grid fields.
+  DECISION: the first load starts at 2010-01-01, unchecked (the form defaults to the last two years).
+  Next: Part 2 ingestion, `rochester-licenses` (Accela, detail page for owner and managers) and
+  `mngeo-health-facilities` (priority 3).

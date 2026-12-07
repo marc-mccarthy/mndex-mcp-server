@@ -2465,14 +2465,14 @@
   cost: free
   cost_model: free
   update_frequency: live (rows change the same day; contractor licenses renew in December)
-  incremental_strategy: as roseville-permits - Accela general search one week of dates at a time (the grid caps at 200+ rows), detail page for new or changed records; upsert by record number with content_hash
+  incremental_strategy: as maplewood-licenses - Accela general search one week of dates at a time (the grid caps at 200+ rows), grid only (no detail page); new or changed rows upserted by record number with content_hash
   est_records: not measured (the grid caps at 200+)
   join_keys: contractor business name (name_norm, to dli-licenses and roseville-permits contractors, possible matches); rental address (address_norm, to parcels)
   sample_path: samples/roseville-licenses/
   fixture_path: fixtures/roseville-licenses.json
   status: verified
   priority: 3
-  notes: Same Accela site and reader as roseville-permits, module Licenses. Types - City Contractor License, Rental License, Rental Registration, Short-Term Rental License (each with application or renewal records) and Historic Licenses (converted, not checked). No liquor or other business license types in the list. Mapped in docs/schema/normalized.md.
+  notes: Same Accela site as roseville-permits, module Licenses; ingested by src/ingest/roseville-licenses.ts over the maplewood-licenses reader (src/ingest/accela-licenses.ts), with lblProjectName as the contractor's name. Types - City Contractor License, Rental License, Rental Registration, Short-Term Rental License (each with application or renewal records) and Historic Licenses (converted, not checked). No liquor or other business license types in the list. Mapped in docs/schema/normalized.md.
 - id: duluth-licenses
   name: Duluth Licenses (ePlace, Tyler EnerGov Self Service - rental and other city licenses)
   agency: City of Duluth

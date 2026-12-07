@@ -13,6 +13,8 @@ export interface AccelaSearchSite {
   city: string;
   countyFips: string;
   firstOpenedDate: string;
+  // The grid has no Date column, so a record's opened date is unknown (Roseville's license grid).
+  noDateColumn?: true;
 }
 
 export interface AccelaSite extends AccelaSearchSite {
@@ -113,7 +115,7 @@ export interface Permit {
 export interface GridRecord {
   number: string;
   href: string;
-  opened: string;
+  opened: string | null;
   expires: string | null;
   type: string | null;
   subtype: string | null;
@@ -223,8 +225,9 @@ export function gridRecords(site: AccelaSearchSite, html: string): GridRecord[] 
     const number = span(row, 'lblPermitNumber1');
     if (number === null) throw new Error(`${site.id}: a result row links ${href} but has no record number`);
     const date = span(row, 'lblUpdatedTime');
-    const opened = usDateToIso(date ?? '');
-    if (opened === null) throw new Error(`${site.id}: ${number} has an unreadable date "${date}"`);
+    const noDate = date === null && site.noDateColumn === true;
+    const opened = noDate ? null : usDateToIso(date ?? '');
+    if (opened === null && !noDate) throw new Error(`${site.id}: ${number} has an unreadable date "${date}"`);
     // Only some sites show the Expiration Date column, and a record may leave it empty.
     const expiration = span(row, 'lblExpirationDate');
     const expires = expiration === null ? null : usDateToIso(expiration);

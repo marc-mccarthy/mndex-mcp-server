@@ -68,7 +68,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `accela-permits.ts` reads an Accela Citizen Access Building search (WebForms postbacks, one week at a time, with
   each record's detail page) from a per-site base URL, module and county (`maplewood-permits`, `roseville-permits`),
   and shares its search (`searchWindow`) and passes (`runAccelaPasses`) with `accela-licenses.ts`, which reads a
-  Licenses module's grid only into business_licenses (`maplewood-licenses`);
+  Licenses module's grid only into business_licenses, its project name column as a DBA or the licensee's name per
+  site, with no opened date where a grid lacks the Date column (`maplewood-licenses`, `roseville-licenses`);
   `energov-licenses.ts` reads a whole EnerGov license search with public contacts each run, page by page, and
   starts the pass over when it saw fewer licenses than the search lists (`shakopee-licenses`, `cottage-grove-licenses`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies

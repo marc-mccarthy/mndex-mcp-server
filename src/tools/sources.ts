@@ -117,6 +117,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Rochester monthly building permit detail',
     url: 'https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER',
   },
+  'roseville-licenses': {
+    name: 'City of Roseville licenses (Accela Citizen Access)',
+    url: 'https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses',
+  },
   'roseville-permits': {
     name: 'City of Roseville permits (Accela Citizen Access)',
     url: 'https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building',

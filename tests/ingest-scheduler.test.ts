@@ -72,6 +72,7 @@ describe('runIngest', () => {
       'shakopee-licenses',
       'cottage-grove-licenses',
       'maplewood-licenses',
+      'roseville-licenses',
     ]);
   });
 

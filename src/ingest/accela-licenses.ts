@@ -10,6 +10,11 @@ import {
 import { contentHash, isBusinessName, normalizeName } from './normalize.js';
 import type { IngestContext, IngestResult, IngestSource } from './source.js';
 
+export interface AccelaLicenseSite extends AccelaSearchSite {
+  // What the grid's project name column holds: a trade name (Maplewood) or the licensee's own name (Roseville).
+  projectName: 'dba' | 'name';
+}
+
 // At most five statements per license keeps a batch under 250; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 
@@ -89,16 +94,21 @@ export function category(type: string | null): string {
 }
 
 // "Mayer Mechanical, Inc. dba: AEM Mechanical Services" names the company and its trade name; otherwise the column is
-// the DBA, or the therapist's own name.
-export function names(type: string | null, project: string | null): { name: string | null; dba: string | null } {
+// what the site puts there, or the therapist's own name.
+export function names(
+  type: string | null,
+  project: string | null,
+  projectName: AccelaLicenseSite['projectName'] = 'dba',
+): { name: string | null; dba: string | null } {
   if (project === null || (type !== null && RENTAL_TYPE.test(type))) return { name: null, dba: null };
   if (type !== null && PERSON_TYPE.test(type)) return { name: project, dba: null };
   const split = /^(.+?),?\s+dba:?\s+(.+)$/i.exec(project);
-  return split === null ? { name: null, dba: project } : { name: split[1], dba: split[2] };
+  if (split !== null) return { name: split[1], dba: split[2] };
+  return projectName === 'name' ? { name: project, dba: null } : { name: null, dba: project };
 }
 
-export function toRow(site: AccelaSearchSite, record: GridRecord): LicenseRow {
-  const { name, dba } = names(record.type, record.projectName);
+export function toRow(site: AccelaLicenseSite, record: GridRecord): LicenseRow {
+  const { name, dba } = names(record.type, record.projectName, site.projectName);
   return {
     license_number: record.number,
     agency_id: site.agencyId,
@@ -122,7 +132,7 @@ export function toRow(site: AccelaSearchSite, record: GridRecord): LicenseRow {
   };
 }
 
-export function licenseRows(site: AccelaSearchSite, html: string): LicenseRow[] {
+export function licenseRows(site: AccelaLicenseSite, html: string): LicenseRow[] {
   return gridRecords(site, html)
     .filter((record) => record.type === null || !SKIPPED_TYPE.test(record.type))
     .map((record) => toRow(site, record));
@@ -183,17 +193,17 @@ async function writeLicenses(site: AccelaSearchSite, context: IngestContext, row
   return changed;
 }
 
-function readWindow(site: AccelaSearchSite, context: IngestContext, from: string, to: string): Promise<WindowResult> {
+function readWindow(site: AccelaLicenseSite, context: IngestContext, from: string, to: string): Promise<WindowResult> {
   return searchWindow(site, context, from, to, async (html, result) => {
     result.changed += await writeLicenses(site, context, await changedRows(site, context, licenseRows(site, html)));
   });
 }
 
 // The grid carries every stored field, so no detail page is fetched; only new or changed rows are written.
-export function ingestAccelaLicenses(site: AccelaSearchSite, context: IngestContext): Promise<IngestResult> {
+export function ingestAccelaLicenses(site: AccelaLicenseSite, context: IngestContext): Promise<IngestResult> {
   return runAccelaPasses(site, context, (from, to) => readWindow(site, context, from, to));
 }
 
-export function accelaLicensesSource(site: AccelaSearchSite): IngestSource {
+export function accelaLicensesSource(site: AccelaLicenseSite): IngestSource {
   return { id: site.id, intervalHours: 24, run: (context) => ingestAccelaLicenses(site, context) };
 }

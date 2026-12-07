@@ -33,7 +33,8 @@ goes one short date window at a time.
 Result grid: the same span ids as the permit grid: record number, record type (`City Contractor License`, `Rental
 Registration Application`), `lblProjectName` (the contractor's business name, `Garlock- French Roofing`; empty for
 rentals), address (rentals), expiration date (contractor licenses run one year, `12/04/2027`), status (`Active`,
-`Issued`, `In Review`) and short notes.
+`Issued`, `In Review`) and short notes. Unlike the permit grid, it has no Date column, so a record's opened date is
+unknown (the search still filters by it).
 
 ## Size and freshness (2026-12-07)
 
@@ -42,11 +43,12 @@ rentals), address (rentals), expiration date (contractor licenses run one year, 
 
 ## Ingestion plan
 
-Stored, daily, with the `roseville-permits` Accela reader (`src/ingest/accela-permits.ts`) pointed at
-`module=Licenses`: one week of dates at a time and the detail page for new or changed records. Keep the `License`,
-`Registration` and `Renewal` records (applications only until their license appears). Map to business_licenses as
-in `docs/schema/normalized.md`: City Contractor License as `trade_card` with the contractor name in `name`, rental
-types as `rental` with the address to `address_norm`, then `state_pin` by address.
+Built: `src/ingest/roseville-licenses.ts`, a site file over the `maplewood-licenses` reader
+(`src/ingest/accela-licenses.ts`), daily: one week of opened dates at a time from 2010-01-01, grid only (no detail
+page), only new or changed rows written. Application, License and Renewal records are each stored, since the grid
+does not link them. Mapped to business_licenses as in `docs/schema/normalized.md`: City Contractor License as
+`trade_card` with the contractor name (`lblProjectName`) in `name`, no `applied_on`, rental types as `rental` with the address to
+`address_norm`, then `state_pin` by address when one live parcel matches.
 
 ## Join keys
 

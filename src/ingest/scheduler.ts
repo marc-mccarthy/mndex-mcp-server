@@ -41,6 +41,7 @@ import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
 import { rochesterBids } from './rochester-bids.js';
 import { rochesterPermits } from './rochester-permits.js';
+import { rosevilleLicenses } from './roseville-licenses.js';
 import { rosevillePermits } from './roseville-permits.js';
 import { saintPaulLicenses } from './saint-paul-licenses.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
@@ -120,6 +121,7 @@ export const SOURCES: IngestSource[] = [
   shakopeeLicenses,
   cottageGroveLicenses,
   maplewoodLicenses,
+  rosevilleLicenses,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
