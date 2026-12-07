@@ -1298,3 +1298,18 @@ answered with a Radware bot challenge; ingestion uses the Commons FeatureServer.
 The DPS terms have no bot clause, but the host's Radware bot manager answered a plain HTTP client's second request
 with a 302 challenge; the POST to `https://app.dps.mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24` in the capture is
 that bot manager's sensor, not data.
+
+### minneapolis-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Plumber_Gas_Specific/FeatureServer/0/query`, `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Mechanical_Heating/FeatureServer/0/query`, `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Residential_Specialty/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://opendata.minneapolismn.gov/api/search/v1/collections/dataset/items` | `open` | docs | not built |
+
+All items are CC0. The three trade license layers are stale (every row expired by 2024-12-01) and are not ingested.
+Saint Paul's open data `Liquor_Licenses` view
+(`https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Liquor_Licenses/FeatureServer/0`, 306 rows) has
+not changed since 2025-07-01.

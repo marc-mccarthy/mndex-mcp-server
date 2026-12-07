@@ -2291,3 +2291,29 @@
   status: needs-human
   priority: 2
   notes: Code On Time app. Searches POST JSON to https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/GetPage (controller SearchResults for licenses, OwnerOfficersSearchResults for owners/officers; ExternalFilter Parameters_City, Parameters_ChangeDate, Parameters_Iden; PageIndex/PageSize; TotalRowCount). Rows are arrays in Fields order - iden, LicenseeName, DBA, LicenseStatus (Approved, Canceled), Address, suitebuildingNumber, City, State, ZipCode, LicenseTypeCode (ONSS, MOOFSL, CTCMBS ...; no code list found), ExpiredDate, IssuingAuthority, County, modifiedDate (Change Date), Lic_Start_Date. Owner officers add LastName, firstName, liqOwnerOfficer_ID. Permit Search and Brand Search pages exist but were not driven. A browser session (Playwright) was never shown a captcha; a plain curl POST worked once, then got a Radware 302 to validate.perfdrive.com. Discovery does not bypass bot challenges, so status is needs-human until AGED offers an export or an allowlist; the fixture is ready for the ingest chunk.
+- id: minneapolis-licenses
+  name: City of Minneapolis Licenses (Open Data, ArcGIS FeatureServers - on-sale liquor, off-sale liquor, active rental licenses)
+  agency: City of Minneapolis, Regulatory Services and Business Licensing
+  part: 2
+  audience: beverage distributors and B2B sales teams selling to bars, restaurants and landlords; lenders and insurers; investors and property managers researching rental owners
+  level: city
+  record_type: license
+  access_method: api
+  url: https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0
+  auth: none
+  terms_summary: 'item license CC0-1.0: "City of Minneapolis has waived all copyright and related or neighboring rights to Open Data"; "does not warrant or guarantee that the Geographic Information Systems (GIS) data or maps are complete, current, or accurate"; services.arcgis.com has no robots.txt'
+  terms_url: https://opendata.minneapolismn.gov/datasets/281d9fb06eb6413ab1c9d3ac7bfb4830_0/about
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: rental weekly (Fridays 2:45 AM); liquor monthly (last Friday of the month)
+  incremental_strategy: rental weekly full refresh by OBJECTID pages of 2000 (12 pages), upsert by licenseNumber with content_hash, removed_at for dropped licenses; liquor monthly full load of both layers (one page each), lastUpdateDate shows changed rows
+  est_records: 24143 (23320 active rental licenses, 641 on-sale and 182 off-sale liquor licenses, 2026-12-07)
+  join_keys: apn = Hennepin PID, state_pin '27053-' || apn (3 of 3 checked matched metrogis-parcels); licenseNumber (city LIC number); premises and rental address (address_norm); licenseName (business name, name_norm, to age-liquor-licenses and businesses); rental ownerName and applicantName (people_index, possible matches)
+  sample_path: samples/minneapolis-licenses/
+  fixture_path: fixtures/minneapolis-licenses.json
+  status: verified
+  priority: 2
+  notes: Three layers - On_Sale_Liquor and Off_Sale_Liquor (licenseNumber, apn, licenseType, licenseStatus Approved/Pending/Inactive, liquorType, issueDate, expirationDate, licenseName, address, endorsements, ward, neighborhood, lat/long, lastUpdateDate) and Active_Rental_Licenses (licenseNumber, rentalID, apn, category, milestone, tier, status, issueDate and expirationDate as text, address, owner and applicant name and mailing address, licensedUnits, shortTermRental, ward, neighborhood, lat/long). Owner and applicant phone and email are published but not stored (DECISION 2026-12-07). The trade license layers Plumber_Gas_Specific, Mechanical_Heating and Residential_Specialty are stale (all rows expire 2023-12-01 to 2024-12-01) and are not ingested; dli-licenses covers those trades. No general business-license layer exists. Saint Paul's open data Liquor_Licenses view (services1.arcgis.com/9meaaHE3uiba0zr8, 306 rows, public domain) stopped at 2025-07-01 with AMANDA; current Saint Paul licenses are in the PAULIE license search (next source). Schema mapping waits for the Part 2 schema chunk.

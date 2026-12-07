@@ -105,7 +105,14 @@ Statewide:
 | Environmental permits and sites | `mpca-wimn` (191,564 MPCA sites statewide: air, stormwater, septic, feedlot, hazardous waste, tanks, cleanups; weekly) |
 | Licensed health facilities | `mngeo-health-facilities` (142 hospital and 359 nursing and boarding care home rows, annual; the full daily MDH directory returns 403 to automated clients) |
 | Professional licenses | none yet: `mn-licensing-boards` (needs-human: health boards and AELSLAGID lookups sit behind a captcha challenge; licensee lists are paid); `commerce-licenses` (needs-human: Vertafore terms are non-commercial only and forbid building a database) |
-| Liquor licenses | none yet: `age-liquor-licenses` (needs-human: every state liquor license with owners/officers and a daily change date, free JSON, but the host's Radware bot manager challenges plain HTTP clients) |
+| Liquor licenses | none statewide yet: `age-liquor-licenses` (needs-human: every state liquor license with owners/officers and a daily change date, free JSON, but the host's Radware bot manager challenges plain HTTP clients). Minneapolis only: `minneapolis-licenses` |
+
+Cities:
+
+| City | Business and rental licenses |
+| ---- | ---------------------------- |
+| Minneapolis | `minneapolis-licenses` (641 on-sale and 182 off-sale liquor licenses, monthly; 23,320 active rental licenses with owner, applicant and units, weekly; Hennepin PID). No general business-license layer; the trade license layers are stale (2023) |
+| Saint Paul | none yet: the open data liquor layer (306 rows) stopped at 2025-07-01; current licenses are in the PAULIE search (not yet evaluated) |
 
 ## Part 3: all things Minnesota
 

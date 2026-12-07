@@ -1758,3 +1758,17 @@ PAID LAUNCH COMPLETE
   against `fixtures/age-liquor-licenses.json`.
   Next: Part 2, city business licenses (Minneapolis and Saint Paul open data), then CourtListener bulk files and the
   Part 2 schema and tool ideas.
+- 2026-12-07, Part 2 discovery: `minneapolis-licenses` (City of Minneapolis open data). No general business-license
+  layer exists. Three current CC0 ArcGIS layers: On_Sale_Liquor (641) and Off_Sale_Liquor (182), monthly, with
+  license number, Hennepin PID, type, status, dates, business name, address and a lastUpdateDate; and
+  Active_Rental_Licenses (23,320), weekly, with owner and applicant names and mailing addresses, units, tier and
+  Hennepin PID (3 of 3 checked matched metrogis-parcels). `cost_model: free`, `automation_allowed: yes`,
+  `status: verified`, priority 2, stored. The trade license layers (Plumber_Gas_Specific, Mechanical_Heating,
+  Residential_Specialty) are stale, every row expired by 2024-12-01, so they are not ingested. Saint Paul's open data
+  has only a Liquor_Licenses view frozen at 2025-07-01 (306 rows); its `Business` layer is a business-location map,
+  not licenses. Samples, fixture, capture, source doc, registry, catalog and coverage added.
+  DECISION: rental owner and applicant phone numbers and emails are published but not sampled or stored. Names and
+  mailing addresses are enough for person search and joins, and leaving out contact details keeps MNdex clear of
+  HARD RULE 6's limit on phone numbers and emails.
+  Next: Part 2, Saint Paul licenses in the PAULIE (EnerGov) license search, then CourtListener bulk files and the
+  Part 2 schema and tool ideas.
