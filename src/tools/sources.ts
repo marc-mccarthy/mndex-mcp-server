@@ -70,6 +70,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Minneapolis food inspections (Open Data)',
     url: 'https://opendata.minneapolismn.gov/datasets/cityoflakes::food-inspections/about',
   },
+  'minneapolis-licenses': {
+    name: 'City of Minneapolis liquor and rental licenses (Open Data)',
+    url: 'https://opendata.minneapolismn.gov/datasets/281d9fb06eb6413ab1c9d3ac7bfb4830_0/about',
+  },
   'minneapolis-permits': {
     name: 'City of Minneapolis CCS permits (Open Data)',
     url: 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0',

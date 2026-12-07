@@ -1870,3 +1870,16 @@ PART 2 DISCOVERY COMPLETE
   `Mozilla/5.0 (compatible; MNdex/1.0; +mailto:<contact>)`, then check one tick's `mndex_status` for
   `mmb-transparency`. The build session could not test that form against the live site.
   Next: Part 2 ingestion, `minneapolis-licenses`.
+- 2026-12-07, Part 2 build: `minneapolis-licenses` ingestion (`src/ingest/minneapolis-licenses.ts`, daily check).
+  Reads the on-sale liquor, off-sale liquor and active rental license layers into business_licenses, rental owners
+  and applicants with mailing addresses into license_contacts (phone and email never requested), and people_index
+  `business_licensee`, `license_owner` and `license_applicant` rows. A full pass runs when any layer's edit date
+  changes, resumes by OBJECTID across ticks, marks unseen licenses removed, and restarts if a layer is republished
+  mid-pass. Both verifiers passed; `tests/minneapolis-licenses.test.ts` and `tests/ingest-scheduler.test.ts` 23
+  passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass. One test was wrong (it fed 2-row pages without
+  the more-rows flag, which the code reads as the last page, as `minneapolis-food-inspections` does) and was split
+  into a flagged multi-page test and a 2,001-row no-flag test.
+  DECISION: a liquor epoch date at exact UTC midnight keeps its UTC date; other values use the Central date. Older
+  rows are stamped at UTC midnight (off-sale `issueDate` 1475539200000), newer ones at a Central time, so one rule
+  would shift one group by a day.
+  Next: Part 2 ingestion, `saint-paul-licenses`.

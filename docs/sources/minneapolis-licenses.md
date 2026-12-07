@@ -81,8 +81,12 @@ clause; `services.arcgis.com` has no robots.txt. No fee.
 - Stored: owner and applicant names go to people_index (rental owner role), license names join to businesses and
   state liquor licenses (`age-liquor-licenses`) by `name_norm` and address, and alerts report new and dropped
   licenses.
-- Liquor: monthly full load of both layers (one page each); `lastUpdateDate` lets a run skip unchanged rows.
-- Rental: weekly full refresh, 12 pages of 2000 by `OBJECTID`, upsert by `licenseNumber` with `content_hash`,
-  `removed_at` for licenses that drop out. About 23,000 rows at roughly 500 bytes, about 12 MB.
+- Built in `src/ingest/minneapolis-licenses.ts`. Each day it reads every layer's `editingInfo.dataLastEditDate`; when
+  any changed (rental weekly, liquor monthly) or is missing, one full pass reads all three layers in pages of 2000 by
+  `OBJECTID`, resuming across ticks, upserts by `liquor:` or `rental:` plus `licenseNumber` with `content_hash`, and
+  then sets `removed_at` on licenses the pass did not see. A layer republished during the pass restarts it, since
+  `OBJECTID` is not stable. A full pass is about 350 D1 batches. About 23,000 rows at roughly 500 bytes, about 12 MB.
+- Liquor dates are epoch ms: older rows are stamped at UTC midnight (that UTC date is kept), newer ones at a Central
+  time (the Central date is used).
 - Saint Paul has no current license layer: its open data `Liquor_Licenses` view (306 rows, public domain) stopped at
   2025-07-01, when PAULIE replaced AMANDA. Saint Paul licenses are a separate source (PAULIE license search).
