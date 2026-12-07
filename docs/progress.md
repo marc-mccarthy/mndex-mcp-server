@@ -2071,3 +2071,13 @@ PART 2 DISCOVERY COMPLETE
   source_as_of; round 2 PASS). `tests/vendor-payments.test.ts` and `tests/server.test.ts` 15 passed, `pnpm lint`,
   both typechecks and `pnpm local:smoke` pass.
   Next: Part 2 tools, `environmental_sites`.
+- 2026-12-07, Part 2 build: `environmental_sites` tool (`src/tools/environmental-sites.ts`,
+  `mndex_environmental_sites`). MPCA sites (`mpca-wimn`) by site name (whole name or first words, as possible
+  matches), street address and city (`address_norm`), parcel id, city, county name ("County" dropped), program or
+  activity words, or the active flag; active sites first, then by name, paged with a row-value cursor; each with its
+  address, activity, activities, programs, program codes and MPCA ids (JSON lists parsed), industry, institutional
+  control flag, location, source name, link and as-of date. One pre-test verifier (PASS; a note that a 300-character
+  cursor limit could cut a long name, raised to 1000) and one post-test verifier (PASS; 100% coverage of the new file).
+  `tests/environmental-sites.test.ts` and `tests/server.test.ts` 15 passed, `pnpm lint`, both typechecks and
+  `pnpm local:smoke` pass.
+  Next: Part 2 tools, `person_records` extended to the Part 2 roles.

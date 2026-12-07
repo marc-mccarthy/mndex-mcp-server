@@ -5,6 +5,7 @@ import { alerts, alertsInput } from './tools/alerts.js';
 import { businessProfile, businessProfileInput } from './tools/business-profile.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
+import { environmentalSites, environmentalSitesInput } from './tools/environmental-sites.js';
 import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-history.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
@@ -294,6 +295,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => vendorPayments(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_environmental_sites',
+    {
+      title: 'Environmental sites',
+      description:
+        'Minnesota Pollution Control Agency sites (air permits, stormwater, tanks, leak sites, cleanups and other programs) by site name (whole name or first words, as possible matches), street address and city, parcel id, city, county, program or activity words, or active flag; active sites first, then by name. Each site carries its address, programs, activities, MPCA ids, industry, institutional control flag, location, source name, link and as-of date; for due diligence on a property or business.',
+      inputSchema: environmentalSitesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => environmentalSites(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
