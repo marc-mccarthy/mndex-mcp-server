@@ -73,6 +73,7 @@ describe('runIngest', () => {
       'cottage-grove-licenses',
       'maplewood-licenses',
       'roseville-licenses',
+      'rochester-licenses',
     ]);
   });
 

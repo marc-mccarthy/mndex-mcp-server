@@ -167,7 +167,7 @@ export function decodeHtml(value: string): string {
   });
 }
 
-function text(value: string | null | undefined): string | null {
+export function text(value: string | null | undefined): string | null {
   if (value === null || value === undefined) return null;
   const trimmed = decodeHtml(value.replace(/<[^>]*>/g, ' '))
     .replace(/\s+/g, ' ')
@@ -269,7 +269,7 @@ export function gridRows(site: AccelaSite, html: string): SearchRow[] {
 
 // Some modules shorten the leading direction ("2120 No Mississippi Street").
 const SHORT_DIRECTIONS: Record<string, string> = { NO: 'North', SO: 'South', EA: 'East', WE: 'West' };
-const DIRECTIONS = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/i;
+const DIRECTIONS = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest|N|S|E|W|NE|NW|SE|SW)$/i;
 
 // "2515 North White Bear Avenue, Unit 14, Maplewood MN 55109": the street, then the city before the state and ZIP.
 // Some sites show only the street ("534 Lovell Ave W Unit 7"), which is in the site's own city.
@@ -326,7 +326,7 @@ function professional(html: string): Professional | null {
   };
 }
 
-function owner(html: string): Party | null {
+export function owner(html: string): Party | null {
   const block = labelled(html, 'Owner:');
   if (block === null) return null;
   // The blue star marks the primary owner.
@@ -379,7 +379,7 @@ export function toPermit(site: AccelaSite, searchRow: SearchRow, detail: Detail)
   };
 }
 
-async function readPage(site: AccelaSearchSite, response: Response, what: string): Promise<string> {
+export async function readPage(site: AccelaSearchSite, response: Response, what: string): Promise<string> {
   if (!response.ok) throw new Error(`${site.id}: ${what} answered HTTP ${response.status}`);
   return response.text();
 }

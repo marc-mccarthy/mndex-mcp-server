@@ -113,6 +113,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Rochester bid and proposal requests',
     url: 'https://www.rochestermn.gov/business-development/bid-proposal-requests/',
   },
+  'rochester-licenses': {
+    name: 'City of Rochester rental housing licenses (Accela Citizen Access)',
+    url: 'https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses',
+  },
   'rochester-permits': {
     name: 'City of Rochester monthly building permit detail',
     url: 'https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER',

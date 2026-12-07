@@ -40,6 +40,7 @@ import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
 import { rochesterBids } from './rochester-bids.js';
+import { rochesterLicenses } from './rochester-licenses.js';
 import { rochesterPermits } from './rochester-permits.js';
 import { rosevilleLicenses } from './roseville-licenses.js';
 import { rosevillePermits } from './roseville-permits.js';
@@ -122,6 +123,7 @@ export const SOURCES: IngestSource[] = [
   cottageGroveLicenses,
   maplewoodLicenses,
   rosevilleLicenses,
+  rochesterLicenses,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

@@ -1980,3 +1980,24 @@ PART 2 DISCOVERY COMPLETE
   DECISION: the first load starts at 2010-01-01, unchecked (the form defaults to the last two years).
   Next: Part 2 ingestion, `rochester-licenses` (Accela, detail page for owner and managers) and
   `mngeo-health-facilities` (priority 3).
+- 2026-12-07, Part 2 build: `rochester-licenses` ingestion (`src/ingest/rochester-licenses.ts`, daily), a site file
+  over `src/ingest/accela-licenses.ts`, which gains an optional per-site `readDetail`: a new or changed grid row gets
+  its detail page (at most 400 a run), whose units go to `units`, other application fields and the 6-digit parcel
+  number to `details`, the owner with mailing address to license_contacts (`owner`; people_index `license_owner`) and
+  each manager person and company to license_contacts (`other`, `Manager` and `Manager company`). Batches now split
+  by statement count (250). Shared changes: `R Rental Housing` is `rental`; `Expired-First Warning`,
+  `Expired-Final Warning` (expired) and `Terminated` (inactive) statuses; the Accela `addressNorm` also moves a leading
+  abbreviated quadrant (`220 S BROADWAY AVE`) last. The synthetic fixture was corrected to the real pages (quadrant
+  first, the Owner block's markup) and gained a search form. Three pre-test verifiers (round 1: a wrong expected
+  key order in a test and a batch that could pass 250 statements; round 2: an ambiguous column in a test query and a
+  lint error; round 3: untested batch split and contact branches, closed with new tests) and one post-test verifier
+  (PASS). `tests/rochester-licenses.test.ts`, `tests/maplewood-licenses.test.ts`, `tests/roseville-licenses.test.ts`,
+  `tests/maplewood-permits.test.ts`, `tests/roseville-permits.test.ts` and `tests/ingest-scheduler.test.ts` 57
+  passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass. The coverage command needed approval and was not
+  run.
+  DECISION: a manager's person and company are two license_contacts rows, so the company name joins by `name_norm`;
+  managers stay out of people_index, as the schema maps only the owner there.
+  DECISION: the detail page is fetched only when the grid row changes, as for Accela permits; a manager change alone
+  waits for the next grid change.
+  DECISION: the first load starts at 2010-01-01, unchecked (the form defaults to 1994).
+  Next: Part 2 ingestion, `mngeo-health-facilities` (priority 3).

@@ -47,14 +47,15 @@ block, lot, subdivision).
 - Not measured: the grid caps at 100+. The Broadway rows were issued between 2023 and 2025 and expire two years out,
   so the list is current.
 
-## Ingestion plan
+## Ingestion
 
-Stored, daily, with the Accela reader (`src/ingest/accela-permits.ts`) pointed at `module=Licenses` and the
-Rochester base URL: one week of dates at a time, the grid rows, and the detail page for new or changed records. Map
-to business_licenses as in `docs/schema/normalized.md`: category `rental`, license number, status, expiration date,
-address, units and building type in `details`; the owner and managers to license_contacts. Parcel: as
-`rochester-permits`, by `address_norm` with the quadrant moved last; the detail's 6-digit parcel number (the last 6
-digits of the Olmsted county PIN) is kept in `details`.
+`src/ingest/rochester-licenses.ts`, daily: a site file over `src/ingest/accela-licenses.ts` with a `readDetail` for
+this site's detail page. One week of opened dates at a time from 2010-01-01 (unchecked; the form defaults to 1994),
+the grid rows, and the detail page only for a new row or one whose grid columns changed (at most 400 a run). A
+change seen only on the detail page (a new manager) is picked up when the grid row next changes. Mapped to
+business_licenses as in `docs/schema/normalized.md`. Parcel: `state_pin` by `address_norm` at write time, with the
+grid's leading quadrant (`220 S BROADWAY AVE`) moved last as parcels write it; the detail's 6-digit parcel number
+(the last 6 digits of the Olmsted county PIN) is kept in `details`.
 
 ## Join keys
 
