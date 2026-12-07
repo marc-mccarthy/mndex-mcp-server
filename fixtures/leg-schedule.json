@@ -1,0 +1,35 @@
+{
+  "day": {
+    "date": "3/17/2026",
+    "items": [
+      { "id": "h_99001", "chamber": "House", "time": "8:15 AM", "committee": "Example Finance and Policy" },
+      { "id": "s_99002", "chamber": "Senate", "time": "8:30 AM", "committee": "Example Education Committee" }
+    ]
+  },
+  "details": {
+    "h_99001": {
+      "chamber": "House",
+      "time": "8:15 AM",
+      "committee": "Example Finance and Policy",
+      "location": "Capitol G3",
+      "chair": "Rep. Example Chair",
+      "agenda": "HF9901 (Sample) Example bill on contractor reporting. Presentations on an example topic.",
+      "bills": [{ "bill": "HF9901", "author": "Sample", "title": "Example bill on contractor reporting." }],
+      "committee_href": "https://www.house.leg.state.mn.us/cmte/Home/?comm=99016",
+      "media_href": "https://www.lrl.mn.gov/media/file?mtgid=9990001",
+      "permalink": "https://www.leg.mn.gov/cal?type=single&mtgid=h_99001&d1=3/17/2026"
+    },
+    "s_99002": {
+      "chamber": "Senate",
+      "time": "8:30 AM",
+      "committee": "Example Education Committee",
+      "location": "Minnesota Senate Bldg, Room 1150",
+      "chair": "Sen. Example Chair",
+      "agenda": "SF9902 (Example) Example school bill.",
+      "bills": [{ "bill": "SF9902", "author": "Example", "title": "Example school bill." }],
+      "committee_href": null,
+      "media_href": null,
+      "permalink": "https://www.leg.mn.gov/cal?type=single&mtgid=s_99002&d1=3/17/2026"
+    }
+  }
+}

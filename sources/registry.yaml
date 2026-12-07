@@ -2837,3 +2837,29 @@
   status: verified
   priority: 2
   notes: 'One reader for every CivicPlus Agenda Center; per-site config is host, agency and county. Row fields - file_id _MMDDYYYY-id, meeting date, title, agenda PDF, minutes PDF (empty until approved), body. Agenda text only in the PDF (packets up to 12 MB), so store the row and link. Apple Valley, Blaine, Burnsville and Lakeville have empty Agenda Centers; Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth have none; Minnetonka, Plymouth, Eden Prairie and Carver County answer a Cloudflare challenge. Stored, not live - no query API, and alerts can diff new agendas by body. Honor Crawl-delay 10.'
+- id: leg-schedule
+  name: Minnesota Legislature combined meeting calendar (House, Senate and joint committee meetings and floor sessions)
+  agency: Minnesota Legislature, Legislative Reference Library
+  part: 3
+  audience: residents, journalists, lobbyists and trade associations, businesses tracking bills that affect them
+  level: state
+  record_type: meeting
+  access_method: page_html
+  url: https://www.leg.mn.gov/cal
+  auth: none
+  terms_summary: 'No terms, copyright or disclaimer page on leg.mn.gov, house.mn.gov or senate.mn (/disclaimer answers 404); robots.txt does not disallow /cal or /cal_details and sets no crawl delay. No fee, key or bot check.'
+  terms_url: https://www.leg.mn.gov/robots.txt
+  automation_allowed: unclear
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (meetings and agendas posted days ahead and amended until the meeting)
+  incremental_strategy: daily, GET /cal?d1=<day> for today through 14 days ahead, plus cal_details for each meeting; re-read until the date passes; upsert by item id with content_hash
+  est_records: about 2,000 meetings a year (28 on 2026-03-17, none in the December interim)
+  join_keys: item id (h_/s_ number), bill numbers (HF/SF with session), committee, date
+  sample_path: samples/leg-schedule/
+  fixture_path: fixtures/leg-schedule.json
+  status: verified
+  priority: 2
+  notes: 'Day page lists div.cal_item cards (chamber, committee, time); cal_details returns location, chair, agenda text, bills with authors and titles, committee and media links. A d1-d2 range returned fewer meetings than one of its days, so read one day per request. Stored - no query API, and alerts can report hearings on a watched bill or committee.'

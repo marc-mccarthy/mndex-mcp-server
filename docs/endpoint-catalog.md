@@ -1563,3 +1563,19 @@ other MPCA water layers sit in the same folder.
 Every CivicPlus site serves the same Agenda Center paths; only the landing pages read are listed for the other
 sites. `Search/` answered 404 with the parameters the page script builds. The last two rows are site chrome
 (splash modal, chat agent config) with no meeting data.
+
+### leg-schedule
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.leg.mn.gov/calendarday` | `open` | sample, capture | not built |
+| GET    | `https://www.leg.mn.gov/cal?d1={M/D/YYYY}` | `open` | sample | not built |
+| GET    | `https://www.leg.mn.gov/cal_details?id={item id}&type=day&d1={M/D/YYYY}` | `open` | sample | not built |
+| GET    | `https://www.leg.mn.gov/cal.aspx?type=week` | `open` | sample | not built |
+| GET    | `https://www.lrl.mn.gov/media/file?mtgid={n}` | `open` | sample | not built |
+| GET    | `https://www.house.leg.state.mn.us/Schedules/{MDYYYY}` | `open` | sample | not built |
+| GET    | `https://www.senate.mn/schedule/senate/upcoming-all` | `open` | sample | not built |
+| GET    | `https://www.leg.state.mn.us/search` | `open` | capture | not built |
+
+`/cal` with `type=all`, `type=week` or `type=single&mtgid=` uses the same path. The House and Senate schedule
+pages were found as links on the calendar, not read; the combined calendar covers both.

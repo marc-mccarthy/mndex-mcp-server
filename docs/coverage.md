@@ -138,4 +138,5 @@ Statewide:
 | School report cards (tests, graduation) | none yet: `mde-report-card` (needs-human: the Report Card and MDE data pages answer scripts with a captcha) |
 | Air quality | `mpca-air` (live: current AQI, yesterday's AQI and MPCA's forecasts for 17 Minnesota reporting areas, PM2.5 and ozone, through EPA AirNow's public file) |
 | Water quality | `mpca-impaired-waters` (live, no use constraints: EPA-approved 2024 impaired waters list, 1,745 lakes and 2,103 stream reaches with pollutants and listing years, plus beaches and wetlands) |
+| Public meetings (Legislature) | `leg-schedule` (stored: every House, Senate and joint committee meeting and floor session with room, chair, agenda and bills, about 2,000 a year) |
 | Public meetings (local) | `civicplus-agendas` (stored: agendas and minutes links by public body and meeting date for Washington County, Anoka County, Maple Grove and St. Cloud's senior center board); Hennepin and Ramsey counties and Saint Paul (Legistar) and Minneapolis (LIMS) are blocked by bot checks; Dakota, Carver and Scott counties and the other large cities not yet covered |

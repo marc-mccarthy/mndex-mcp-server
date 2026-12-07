@@ -2215,3 +2215,10 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   (no Agenda Center).
   Next: Part 3 discovery, the state's public meetings (Legislature schedules, state boards' meeting notices), then
   Secretary of State elections.
+- 2026-12-07, Part 3 discovery: `leg-schedule` (Minnesota Legislature combined meeting calendar). `/cal?d1=<day>`
+  lists each day's House, Senate and joint meetings, and `/cal_details?id=<item>` gives room, chair, agenda text
+  and bills with authors. 28 meetings on 2026-03-17; none in the December interim. No terms or disclaimer page
+  exists on any Legislature site and robots.txt allows `/cal`, so `automation_allowed: unclear`,
+  `cost_model: free`. Verified, stored. Captured, sampled, fixture written.
+  Next: Part 3 discovery, state boards' meeting notices (the State Register's meeting notices or mn.gov public
+  meetings), then Secretary of State elections.
