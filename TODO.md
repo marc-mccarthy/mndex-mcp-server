@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-030
+Next ID: T-034
 
 ## Launch (owner)
 
@@ -36,6 +36,9 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 - [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
+- [ ] T-031 @owner In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and
+      cancelling, and save the configuration; `/billing` answers 500 until it exists (docs/billing.md step 3).
+      after T-001
 - [ ] T-006 @owner Send the connector link to five prospects (general contractors, property managers, insurance
       agents) and ask whether they would pay $29 a month for license-change alerts. Adjust prices in
       `src/billing/plans.ts` from what they say. after T-004
@@ -83,8 +86,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       whether the city moved its bids, and update the source or mark it skipped.
 - [ ] T-022 @ai Add OAuth so MNdex can be listed in the claude.ai connector directory. Needs the
       `@cloudflare/workers-oauth-provider` package, so ask the owner to approve the install first.
-- [ ] T-023 @ai Email alerts, once the owner picks a sending service (Cloudflare Email Service or another); webhook
-      alerts already work.
+- [ ] T-023 @ai Email alerts through Cloudflare Email Service (included in the $5 plan: 3,000 a month, then $0.35 per
+      1,000), built to switch on once a sending domain exists (T-029); webhook alerts already work.
 
 ## Issues
 
@@ -94,6 +97,16 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       meeting feed instead.
 - [ ] T-026 @owner Delete the 7.4 MB browser export `.playwright-cli/Contracts-2-0---Main-Report.csv` (gitignored
       leftover from discovery) when convenient.
+- [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
+      customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
+      subscription automatically through the Stripe API, so the owner never has to.
+- [ ] T-032 @ai The first `pnpm local:live` run shows loaders failing a whole source on one unexpected record:
+      `dli-licenses` (unknown status "Withdrawn"), `open-parcels` (a parcel with no PIN), `connex` (an unexpected
+      OneOffice host); `metrogis-parcels` lost its connection. Make every loader skip and count bad records instead
+      of failing the source, and report the count in `mndex_status`. Full list when the run finishes.
+- [ ] T-033 @ai A source that keeps failing is retried every hourly tick with no back-off (`saveError` in
+      src/ingest/scheduler.ts keeps `next_due_at`). Back off after repeated failures so a blocked site is not asked
+      24 times a day.
 
 ## Ideas
 
