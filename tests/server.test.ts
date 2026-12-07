@@ -1,9 +1,12 @@
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
 import { createMndexServer } from '../src/server.js';
+import { errorResult } from '../src/tools/result.js';
 import { VERSION } from '../src/version.js';
+import { callTool } from './bid-rows.js';
 import { createTestDb } from './d1.js';
 
 function envWith(all: () => Promise<unknown>): Env {
@@ -12,9 +15,9 @@ function envWith(all: () => Promise<unknown>): Env {
 
 const NO_SOURCES = async () => ({ results: [] });
 
-async function callStatus(env: Env) {
+async function callStatus(env: Env, meter: Meter = async () => null) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer(env).connect(serverSide);
+  await createMndexServer(env, meter).connect(serverSide);
   const client = new Client({ name: 'test', version: '0.0.0' });
   await client.connect(clientSide);
   const tools = await client.listTools();
@@ -86,5 +89,34 @@ describe('mndex_status', () => {
   it('reports a non-Error rejection as text', async () => {
     const { result } = await callStatus(envWith(() => Promise.reject('down')));
     expect(result.content).toEqual(statusText('error: down'));
+  });
+
+  it('is never metered', async () => {
+    const meter = vi.fn(async () => errorResult('Daily limit reached'));
+    const { result } = await callStatus(envWith(NO_SOURCES), meter);
+    expect(result.isError).toBe(false);
+    expect(meter).not.toHaveBeenCalled();
+  });
+});
+
+describe('metering', () => {
+  const noQueries = {
+    prepare: () => {
+      throw new Error('queried the database');
+    },
+  } as unknown as D1Database;
+
+  it('refuses a read tool over the limit before any query runs', async () => {
+    const meter = vi.fn(async () => errorResult('Daily limit reached'));
+    const result = await callTool(noQueries, 'mndex_new_bids', { since: '2026-12-01' }, meter);
+    expect(result).toMatchObject({ isError: true, content: [{ type: 'text', text: 'Daily limit reached' }] });
+    expect(meter).toHaveBeenCalledOnce();
+  });
+
+  it('runs the tool when the meter allows it', async () => {
+    const meter = vi.fn(async () => null);
+    const result = await callTool(createTestDb(), 'mndex_lookup_license', { name: 'Acme' }, meter);
+    expect(result.isError).toBeFalsy();
+    expect(meter).toHaveBeenCalledOnce();
   });
 });

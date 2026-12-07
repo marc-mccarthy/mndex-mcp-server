@@ -44,7 +44,10 @@ license number, address or parcel id. Each record comes with its source name, li
 ## Use
 
 Add the server's `/mcp` URL as a custom connector in Claude (Settings → Connectors). It speaks MCP
-over Streamable HTTP and needs no sign-in today.
+over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a day per IP. With an API key,
+send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the connector URL, and the key's plan sets the
+daily limit (Free 25, Pro 2,000, Business 20,000). `mndex_status` is never counted. Over the limit, a tool
+answers with an error that names the limit and the reset time (midnight UTC).
 
 ## Develop
 

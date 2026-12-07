@@ -1,5 +1,6 @@
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
+import type { Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
 import { createMndexServer } from '../src/server.js';
 import { createTestDb } from './d1.js';
@@ -73,9 +74,9 @@ export async function dbWithBids(bids: Bid[]): Promise<D1Database> {
   return db;
 }
 
-export async function callTool(DB: D1Database, name: string, args: Record<string, unknown>) {
+export async function callTool(DB: D1Database, name: string, args: Record<string, unknown>, meter: Meter = async () => null) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer({ DB } as Env).connect(serverSide);
+  await createMndexServer({ DB } as Env, meter).connect(serverSide);
   const client = new Client({ name: 'test', version: '0.0.0' });
   await client.connect(clientSide);
   const result = await client.callTool({ name, arguments: args });

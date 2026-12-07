@@ -1,0 +1,62 @@
+import type { CallToolResult } from '@modelcontextprotocol/server';
+import { errorResult } from '../tools/result.js';
+import { hashApiKey } from './keys.js';
+import { PLANS, type Plan, planFor } from './plans.js';
+
+export const KEY_PATH_PREFIX = '/mcp/k/';
+
+export interface Caller {
+  subject: string;
+  plan: Plan;
+}
+
+export type Meter = () => Promise<CallToolResult | null>;
+
+const unauthorized = (message: string) => Response.json({ error: message }, { status: 401, headers: { 'WWW-Authenticate': 'Bearer' } });
+
+function keyFrom(request: Request, url: URL): string | null | Response {
+  const header = request.headers.get('Authorization');
+  if (header !== null) {
+    const match = /^Bearer\s+(\S+)$/i.exec(header);
+    return match === null ? unauthorized('the Authorization header must be "Bearer <key>"') : match[1];
+  }
+  return url.pathname.startsWith(KEY_PATH_PREFIX) ? url.pathname.slice(KEY_PATH_PREFIX.length) : null;
+}
+
+export async function resolveCaller(db: D1Database, request: Request, url: URL): Promise<Caller | Response> {
+  const key = keyFrom(request, url);
+  if (key instanceof Response) return key;
+  if (key === null) {
+    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+    return { subject: `ip:${await hashApiKey(ip)}`, plan: PLANS.free };
+  }
+  const customer = await db
+    .prepare(
+      `SELECT customers.id, customers.plan FROM api_keys JOIN customers ON customers.id = api_keys.customer_id
+       WHERE api_keys.key_hash = ? AND api_keys.revoked_at IS NULL`,
+    )
+    .bind(await hashApiKey(key))
+    .first<{ id: number; plan: string }>();
+  if (customer === null) return unauthorized('unknown or revoked API key');
+  return { subject: `customer:${customer.id}`, plan: planFor(customer.plan) };
+}
+
+function nextMidnightUtc(now: Date): string {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
+}
+
+export async function meterCall(db: D1Database, caller: Caller, now: Date, upgradeUrl: string): Promise<CallToolResult | null> {
+  // The count only rises while under the limit, in one statement, so concurrent calls cannot overshoot it.
+  const calls = await db
+    .prepare(
+      `INSERT INTO usage (subject, day, calls) VALUES (?1, ?2, 1)
+       ON CONFLICT (subject, day) DO UPDATE SET calls = calls + 1 WHERE calls < ?3 RETURNING calls`,
+    )
+    .bind(caller.subject, now.toISOString().slice(0, 10), caller.plan.callsPerDay)
+    .first<number>('calls');
+  if (calls !== null) return null;
+  return errorResult(
+    `Daily limit reached: the ${caller.plan.name} plan allows ${caller.plan.callsPerDay} tool calls a day. ` +
+      `It resets at ${nextMidnightUtc(now)}. Upgrade for more: ${upgradeUrl}`,
+  );
+}

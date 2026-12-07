@@ -1513,3 +1513,20 @@ PART 1 COMPLETE
   DECISION: customer email is not unique, so a signup with someone else's email never hands out a key to their
   account.
   Next: PAID LAUNCH chunk 2, auth and metering on `/mcp` and `/mcp/k/<key>`.
+- 2026-12-07, PAID LAUNCH: chunk 2, auth and metering. `src/billing/metering.ts` finds the caller of `/mcp` and
+  `/mcp/k/<key>`: an `Authorization: Bearer` key (a header that is not Bearer is a 401) or the path key, looked up by
+  hash among unrevoked keys (an unknown or revoked key is a 401 with `WWW-Authenticate: Bearer`), or with no key the
+  Free plan counted per SHA-256 of `CF-Connecting-IP`. `meterCall` counts the call in `usage` and refuses it over
+  the plan's daily limit with an error naming the limit, the reset time (next midnight UTC) and the upgrade link.
+  `createMndexServer(env, meter)` runs the meter before every tool but `mndex_status`. README Use and CLAUDE.md
+  updated. 109 tests pass (metering, server, worker, billing-keys and the ten tool tests that call the server);
+  lint (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier:
+  pre-test FAIL (a malformed `%` path key threw instead of a 401; fixed by not decoding the path key, as keys are
+  URL-safe), PASS; post-test PASS.
+  DECISION: the upgrade link in the limit error is the Worker's own `/` until the public pages chunk builds it; the
+  Payment Link URLs come with the Stripe chunk.
+  DECISION: the meter raises the count only while under the limit, in one upsert, so refused calls are not counted
+  and concurrent calls cannot overshoot.
+  DECISION: IPs are hashed with plain SHA-256, a pseudonym rather than anonymous; the privacy page (chunk 5) must
+  say daily call counts are kept per hashed IP for calls without a key.
+  Next: PAID LAUNCH chunk 3, Stripe (`/stripe/webhook`, plan changes, `/welcome`).

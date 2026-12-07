@@ -16,24 +16,52 @@ vi.mock('../src/server.js', () => ({ createMndexServer: (...args: unknown[]) => 
 const runIngestMock = vi.fn(async () => {});
 vi.mock('../src/ingest/scheduler.js', () => ({ runIngest: (...args: unknown[]) => runIngestMock(...(args as [])) }));
 
+import { createApiKey, createCustomer } from '../src/billing/keys.js';
+import type { Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
 import worker, { MCP_PATH } from '../src/worker.js';
+import { createTestDb } from './d1.js';
 
-const ENV = { marker: 'env' } as unknown as Env;
+let ENV: Env;
 const fetchWorker = (path: string) => worker.fetch(new Request(`https://mndex.example${path}`) as Parameters<typeof worker.fetch>[0], ENV);
 
 beforeEach(() => {
+  ENV = { DB: createTestDb() } as Env;
   handlers.length = 0;
   createMndexServerMock.mockReset();
 });
 
+async function meterOf(handler: (typeof handlers)[number]): Promise<Meter> {
+  handler.factory();
+  expect(createMndexServerMock).toHaveBeenCalledWith(ENV, expect.any(Function));
+  return createMndexServerMock.mock.calls[0][1] as Meter;
+}
+
 describe('worker', () => {
-  it('hands /mcp to an MCP handler built for this request', async () => {
+  it('hands /mcp to an MCP handler built for this request, metered per IP on the Free plan', async () => {
     const response = await fetchWorker(MCP_PATH);
     expect(await response.text()).toBe('from the handler');
     expect(handlers).toHaveLength(1);
-    handlers[0].factory();
-    expect(createMndexServerMock).toHaveBeenCalledWith(ENV);
+    const meter = await meterOf(handlers[0]);
+    expect(await meter()).toBeNull();
+    expect(await ENV.DB.prepare('SELECT subject, calls FROM usage').first()).toEqual({ subject: expect.stringMatching(/^ip:/), calls: 1 });
+  });
+
+  it('meters a /mcp/k/<key> call against its customer and links the upgrade page', async () => {
+    const customerId = await createCustomer(ENV.DB, 'a@example.com', '2026-12-07T00:00:00Z');
+    const { key } = await createApiKey(ENV.DB, customerId, '2026-12-07T00:00:00Z');
+    await ENV.DB.prepare('INSERT INTO usage (subject, day, calls) VALUES (?, ?, 25)')
+      .bind(`customer:${customerId}`, new Date().toISOString().slice(0, 10))
+      .run();
+    await fetchWorker(`/mcp/k/${key}`);
+    const refusal = await (await meterOf(handlers[0]))();
+    expect(JSON.stringify(refusal)).toContain('Upgrade for more: https://mndex.example/');
+  });
+
+  it('answers 401 for a bad key without starting MCP', async () => {
+    const response = await fetchWorker('/mcp/k/mndex_nope');
+    expect(response.status).toBe(401);
+    expect(handlers).toHaveLength(0);
   });
 
   it('logs MCP errors to stderr', async () => {

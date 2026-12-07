@@ -1,4 +1,5 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
+import type { Meter } from './billing/metering.js';
 import type { Env } from './env.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
@@ -39,8 +40,9 @@ export async function statusResult(env: Env): Promise<CallToolResult> {
   };
 }
 
-export function createMndexServer(env: Env): McpServer {
+export function createMndexServer(env: Env, meter: Meter): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: VERSION });
+  const metered = async (run: () => Promise<CallToolResult>) => (await meter()) ?? run();
   server.registerTool(
     'mndex_status',
     {
@@ -60,7 +62,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: newBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => newBids(env.DB, args),
+    (args) => metered(() => newBids(env.DB, args)),
   );
   server.registerTool(
     'mndex_search_bids',
@@ -71,7 +73,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: searchBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => searchBids(env.DB, args),
+    (args) => metered(() => searchBids(env.DB, args)),
   );
   server.registerTool(
     'mndex_license_changes',
@@ -82,7 +84,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: licenseChangesInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => licenseChanges(env.DB, args),
+    (args) => metered(() => licenseChanges(env.DB, args)),
   );
   server.registerTool(
     'mndex_contractor_profile',
@@ -93,7 +95,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: contractorProfileInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => contractorProfile(env.DB, args),
+    (args) => metered(() => contractorProfile(env.DB, args)),
   );
   server.registerTool(
     'mndex_property_profile',
@@ -104,7 +106,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: propertyProfileInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => propertyProfile(env.DB, args),
+    (args) => metered(() => propertyProfile(env.DB, args)),
   );
   server.registerTool(
     'mndex_new_permits',
@@ -115,7 +117,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: newPermitsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => newPermits(env.DB, args),
+    (args) => metered(() => newPermits(env.DB, args)),
   );
   server.registerTool(
     'mndex_lookup_license',
@@ -126,7 +128,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: lookupLicenseInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => lookupLicense(env.DB, args),
+    (args) => metered(() => lookupLicense(env.DB, args)),
   );
   server.registerTool(
     'mndex_contract_awards_for',
@@ -137,7 +139,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: contractAwardsForInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => contractAwardsFor(env.DB, args),
+    (args) => metered(() => contractAwardsFor(env.DB, args)),
   );
   server.registerTool(
     'mndex_person_records',
@@ -148,7 +150,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: personRecordsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => personRecords(env.DB, args),
+    (args) => metered(() => personRecords(env.DB, args)),
   );
   server.registerTool(
     'mndex_inspection_history',
@@ -159,7 +161,7 @@ export function createMndexServer(env: Env): McpServer {
       inputSchema: inspectionHistoryInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    (args) => inspectionHistory(env.DB, args),
+    (args) => metered(() => inspectionHistory(env.DB, args)),
   );
   return server;
 }

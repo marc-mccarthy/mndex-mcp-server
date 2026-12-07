@@ -1,20 +1,28 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
+import { KEY_PATH_PREFIX, type Meter, meterCall, resolveCaller } from './billing/metering.js';
 import type { Env } from './env.js';
 import { runIngest } from './ingest/scheduler.js';
 import { createMndexServer } from './server.js';
 
 export const MCP_PATH = '/mcp';
 
-function handleMcp(request: Request, env: Env): Promise<Response> {
-  const handler = createMcpHandler(() => createMndexServer(env), {
+function handleMcp(request: Request, env: Env, meter: Meter): Promise<Response> {
+  const handler = createMcpHandler(() => createMndexServer(env, meter), {
     onerror: (error) => console.error(`[mndex] mcp error: ${error.message}`),
   });
   return handler.fetch(request);
 }
 
+async function handleMcpCaller(request: Request, env: Env, url: URL): Promise<Response> {
+  const caller = await resolveCaller(env.DB, request, url);
+  if (caller instanceof Response) return caller;
+  return handleMcp(request, env, () => meterCall(env.DB, caller, new Date(), new URL('/', url).href));
+}
+
 export default {
   fetch: (request, env) => {
-    if (new URL(request.url).pathname === MCP_PATH) return handleMcp(request, env);
+    const url = new URL(request.url);
+    if (url.pathname === MCP_PATH || url.pathname.startsWith(KEY_PATH_PREFIX)) return handleMcpCaller(request, env, url);
     return new Response('Not found', { status: 404 });
   },
   scheduled: (controller, env, ctx) => {

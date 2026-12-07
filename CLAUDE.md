@@ -15,9 +15,9 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 
 ## Layout
 
-- `src/worker.ts`: the Worker entry; `/mcp` goes to a per-request MCP handler, any other path is 404, and the
-  hourly Cron Trigger runs `runIngest`.
-- `src/server.ts`: `createMndexServer(env)` registers the tools: `mndex_status`, which also reports each
+- `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
+  handler with that caller's meter, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
+- `src/server.ts`: `createMndexServer(env, meter)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records` and `mndex_inspection_history`.
@@ -29,7 +29,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   must have an entry. Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call, a failing
   database).
 - `src/billing/`: paid plans. `plans.ts` holds each plan's price and limits (`PLANS`, `planFor`); `keys.ts` creates
-  customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit).
+  customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit);
+  `metering.ts` finds the caller (a `Bearer` key, a `/mcp/k/<key>` path key, or no key: Free per hashed IP; a bad key
+  is a 401) and counts each tool call in `usage`, refusing it over the daily limit. `createMndexServer(env, meter)`
+  meters every tool but `mndex_status`.
 - `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
@@ -100,4 +103,5 @@ pnpm worker:deploy                     # deploy through op run and app.env
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
 - Biome skips `captures/`, `samples/` and Markdown under `docs/` (`biome.json`): the discovery run writes
   them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
-- `/mcp` has no auth yet. Every record served is public; add auth before the paid alerts tier.
+- `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
+  share one `unknown` IP count.
