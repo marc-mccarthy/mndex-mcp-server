@@ -224,7 +224,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Person records',
       description:
-        'Every Minnesota record in MNdex where a name appears in its published role: parcel owner or taxpayer, license holder or DBA, permit owner, applicant or contractor, contract awardee or bidder, inspected food facility. Matches the whole name or its first words; results are possible matches, joined only by a shared license number, parcel PIN or vendor id. Each match carries a summary of its record, its source name, link and as-of date.',
+        'Every Minnesota record in MNdex where a name appears in its published role: parcel owner or taxpayer, license holder or DBA, permit owner, applicant or contractor, contract awardee or bidder, inspected food facility, business licensee or DBA, license owner, officer, applicant or trade card holder, health facility administrator, state contract or payment payee, MPCA environmental site. Matches the whole name or its first words, and state payees also with the last word first (SWIFT lists people as LAST FIRST); results are possible matches, joined only by a shared license number, parcel PIN, vendor id or business id. Each match carries a summary of its record, its source name, link and as-of date.',
       inputSchema: personRecordsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

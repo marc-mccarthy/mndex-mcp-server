@@ -2081,3 +2081,14 @@ PART 2 DISCOVERY COMPLETE
   `tests/environmental-sites.test.ts` and `tests/server.test.ts` 15 passed, `pnpm lint`, both typechecks and
   `pnpm local:smoke` pass.
   Next: Part 2 tools, `person_records` extended to the Part 2 roles.
+- 2026-12-07, Part 2 build: `person_records` extended to the Part 2 roles (`src/tools/person-records.ts`). The role
+  filter takes the ten Part 2 roles (business licensee and DBA, license owner, officer and applicant, card holder,
+  facility administrator, contract and payment payee, environmental site); matches on business_licenses, payments and
+  environmental_sites carry a record summary, and state contract summaries add contract type, start and end dates.
+  `contract_payee` and `payment_payee` rows also match the given name with its last word first (SWIFT lists people
+  as LAST FIRST); each match says `matched_by` (`name` or `name_last_word_first`). `case_party` stays out until
+  `courtlistener` is unblocked. One pre-test verifier (FAIL: one test line too long for Biome, fixed with
+  `biome check --write`) and one post-test verifier (PASS; its shell was blocked, so it reviewed by reading; the
+  pre-test verifier ran the test file, 7 passed). `tests/person-records.test.ts` and `tests/server.test.ts` 15
+  passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  Next: Part 2 tools, `rental_licenses`.

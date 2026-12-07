@@ -115,6 +115,7 @@ describe('mndex_person_records', () => {
     expect(matches).toEqual([
       {
         name: 'JANE SAMPLE',
+        matched_by: 'name',
         entity_kind: 'person',
         role: 'parcel_owner',
         shared_key: '27053-001',
@@ -133,6 +134,7 @@ describe('mndex_person_records', () => {
       },
       {
         name: 'JANE SAMPLE',
+        matched_by: 'name',
         entity_kind: 'person',
         role: 'license_holder',
         shared_key: 'QB000002',
@@ -149,6 +151,7 @@ describe('mndex_person_records', () => {
       },
       {
         name: 'Jane Sample',
+        matched_by: 'name',
         entity_kind: 'person',
         role: 'bidder',
         shared_key: null,
@@ -165,6 +168,7 @@ describe('mndex_person_records', () => {
       },
       {
         name: 'Jane Sample',
+        matched_by: 'name',
         entity_kind: 'unknown',
         role: 'facility',
         shared_key: null,
@@ -174,6 +178,7 @@ describe('mndex_person_records', () => {
       },
       {
         name: 'JANE SAMPLE',
+        matched_by: 'name',
         entity_kind: 'person',
         role: 'permit_owner',
         shared_key: null,
@@ -183,6 +188,7 @@ describe('mndex_person_records', () => {
       },
       {
         name: 'Jane Sample Construction',
+        matched_by: 'name',
         entity_kind: 'business',
         role: 'permit_contractor',
         shared_key: null,
@@ -242,6 +248,7 @@ describe('mndex_person_records', () => {
     expect(body(await call(db, { name: 'Sample Tacos' })).matches).toEqual([
       {
         name: 'SAMPLE TACOS',
+        matched_by: 'name',
         entity_kind: 'unknown',
         role: 'facility',
         shared_key: 'LIC000002',
@@ -258,6 +265,143 @@ describe('mndex_person_records', () => {
         source: source('minneapolis-food-inspections', SOURCE_INFO['minneapolis-food-inspections'].url, '2026-11-01T08:00:00Z'),
       },
     ]);
+  });
+
+  it('summarizes the Part 2 records and matches state payees with the last word first', async () => {
+    const db = createTestDb();
+    const records = [
+      `INSERT INTO business_licenses (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        license_number, city_name, category, license_type, license_subtype, name, name_norm, dba_name, status, issued_on,
+        expires_on, address, state_pin, detail_url)
+      VALUES (1, 'saint-paul-licenses', 'L1', ${PROVENANCE}, 'LIC-1', 'Saint Paul', 'liquor', 'Liquor On Sale', 'Class A',
+        'Sample Pub LLC', 'SAMPLE PUB', 'The Sample', 'active', '2026-01-02', '2027-01-01', '5 FAKE AVE', '27123-005',
+        'https://example.test/licenses/L1')`,
+      `INSERT INTO payments (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        payer_agency_id, payee_name, payee_name_norm, budget_year, amount_cents)
+      VALUES (1, 'mmb-transparency', '2026:SAMPLE JANE Q', ${PROVENANCE}, 'state-mn', 'SAMPLE JANE Q', 'SAMPLE JANE Q', 2026,
+        250050)`,
+      `INSERT INTO contract_awards (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        agency_id, title, contract_number, awardee_name, award_cents, contract_type, starts_on, ends_on)
+      VALUES (1, 'mmb-transparency', 'C9', ${PROVENANCE}, 'state-health', 'Professional/Technical', 'C9', 'SAMPLE JANE',
+        1000000, 'Professional/Technical', '2026-01-01', '2026-12-31')`,
+      `INSERT INTO environmental_sites (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        site_id, name, name_norm, active, address, city_name, county_name, activity, state_pin, detail_url)
+      VALUES (1, 'mpca-wimn', 'S1', ${PROVENANCE}, 'S1', 'Jane Sample Cleaners', 'JANE SAMPLE CLEANERS', 1, '9 FAKE RD',
+        'Duluth', 'Saint Louis', 'Hazardous waste generator', '27137-009', 'https://example.test/sites/S1')`,
+    ];
+    for (const sql of records) await db.prepare(sql).run();
+    const people: Person[] = [
+      [1, 'Jane Sample', 'JANE SAMPLE', 'person', 'license_owner', 'business_licenses', 1, 'B1', 'saint-paul-licenses', null, null],
+      [2, 'SAMPLE JANE Q', 'SAMPLE JANE Q', 'unknown', 'payment_payee', 'payments', 1, null, 'mmb-transparency', '2026-11-30', null],
+      [3, 'SAMPLE JANE', 'SAMPLE JANE', 'unknown', 'contract_payee', 'contract_awards', 1, null, 'mmb-transparency', null, null],
+      [
+        4,
+        'Jane Sample Cleaners',
+        'JANE SAMPLE CLEANERS',
+        'unknown',
+        'environmental_site',
+        'environmental_sites',
+        1,
+        null,
+        'mpca-wimn',
+        null,
+        null,
+      ],
+      [5, 'SAMPLE JANE', 'SAMPLE JANE', 'person', 'parcel_owner', 'parcels', 9, null, 'metrogis-parcels', null, null],
+    ];
+    for (const person of people) {
+      await db
+        .prepare(
+          `INSERT INTO people_index (id, name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id,
+            source_as_of, removed_at, first_seen_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '2026-11-01T08:00:00Z')`,
+        )
+        .bind(...person)
+        .run();
+    }
+    const asOf = '2026-11-01T08:00:00Z';
+    expect(body(await call(db, { name: 'Jane Sample' })).matches).toEqual([
+      {
+        name: 'Jane Sample',
+        matched_by: 'name',
+        entity_kind: 'person',
+        role: 'license_owner',
+        shared_key: 'B1',
+        record_table: 'business_licenses',
+        record: {
+          license_number: 'LIC-1',
+          city_name: 'Saint Paul',
+          category: 'liquor',
+          license_type: 'Liquor On Sale',
+          license_subtype: 'Class A',
+          name: 'Sample Pub LLC',
+          dba_name: 'The Sample',
+          status: 'active',
+          issued_on: '2026-01-02',
+          expires_on: '2027-01-01',
+          address: '5 FAKE AVE',
+          state_pin: '27123-005',
+        },
+        source: source('saint-paul-licenses', 'https://example.test/licenses/L1', asOf),
+      },
+      {
+        name: 'Jane Sample Cleaners',
+        matched_by: 'name',
+        entity_kind: 'unknown',
+        role: 'environmental_site',
+        shared_key: null,
+        record_table: 'environmental_sites',
+        record: {
+          site_id: 'S1',
+          name: 'Jane Sample Cleaners',
+          active: 1,
+          address: '9 FAKE RD',
+          city_name: 'Duluth',
+          county_name: 'Saint Louis',
+          activity: 'Hazardous waste generator',
+          state_pin: '27137-009',
+        },
+        source: source('mpca-wimn', 'https://example.test/sites/S1', asOf),
+      },
+      {
+        name: 'SAMPLE JANE',
+        matched_by: 'name_last_word_first',
+        entity_kind: 'unknown',
+        role: 'contract_payee',
+        shared_key: null,
+        record_table: 'contract_awards',
+        record: {
+          agency_id: 'state-health',
+          title: 'Professional/Technical',
+          contract_number: 'C9',
+          awardee_name: 'SAMPLE JANE',
+          award_dollars: 10000,
+          awarded_on: null,
+          contract_type: 'Professional/Technical',
+          starts_on: '2026-01-01',
+          ends_on: '2026-12-31',
+        },
+        source: source('mmb-transparency', SOURCE_INFO['mmb-transparency'].url, asOf),
+      },
+      {
+        name: 'SAMPLE JANE Q',
+        matched_by: 'name_last_word_first',
+        entity_kind: 'unknown',
+        role: 'payment_payee',
+        shared_key: null,
+        record_table: 'payments',
+        record: {
+          payer_agency_id: 'state-mn',
+          payee_name: 'SAMPLE JANE Q',
+          budget_year: 2026,
+          amount_dollars: 2500.5,
+        },
+        source: source('mmb-transparency', SOURCE_INFO['mmb-transparency'].url, '2026-11-30'),
+      },
+    ]);
+    expect(roles(await call(db, { name: 'Sample Jane' }))).toEqual(['contract_payee', 'parcel_owner', 'payment_payee']);
+    expect(roles(await call(db, { name: 'Jane', role: 'payment_payee' }))).toEqual([]);
+    expect(roles(await call(db, { name: 'Jane Sample', role: 'payment_payee' }))).toEqual(['payment_payee']);
   });
 
   it('pages with next_cursor in name order', async () => {
