@@ -105,6 +105,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `docs/endpoint-catalog.md`, `docs/access-options.md`, `docs/progress.md`, `captures/<id>/`, `samples/<id>/`,
   `fixtures/<id>.json`.
   Build outputs: `migrations/`, `src/ingest/<id>.ts`, `src/tools/<name>.ts`.
+- `TODO.md`: open work, as `T-NNN` items tagged `@owner` or `@ai`; its top section says how to add, tick and
+  close items.
 
 ## Commands
 

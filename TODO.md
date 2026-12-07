@@ -1,0 +1,108 @@
+# To Do's
+
+Created: 2026-12-07 · Last updated: 2026-12-07
+
+Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
+what is left and who does it.
+
+## How to use this file
+
+- One line per item: `- [ ] T-NNN @owner|@ai Title. Next step. (links)`. IDs never change and are never
+  reused; the next free ID is in the "Next ID" line below.
+- `@owner` items need a person: money, a signature, an account, a phone call or a decision. `@ai` items are
+  code, docs or research an AI session can do alone. `after T-NNN` means it waits on that item.
+- Add: append to the right section with the next ID, then bump "Next ID". Found a bug or issue: add it under
+  Issues. Done: tick the box, add the date and commit, and move it to Done. Dropped: move it to Done as
+  `[~]` with the reason. Change an item in place; never renumber.
+- AI sessions: read this file first, take the first unticked `@ai` item that is not waiting on an open item,
+  and update this file in the same commit as the work (`T-NNN` in the commit message).
+- Prune Done items older than 30 days; git history keeps them.
+
+Next ID: T-030
+
+## Launch (owner)
+
+Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
+
+- [ ] T-001 @owner Create the Stripe account, the Pro and Business products (monthly prices with lookup keys
+  `pro` and `business`) and their Payment Links (success URL `https://<host>/welcome?session_id={CHECKOUT_SESSION_ID}`).
+  Put the link URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`.
+- [ ] T-002 @owner Put `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in 1Password and set them as Worker secrets:
+  `pnpm exec wrangler secret put STRIPE_SECRET_KEY --name <WORKER_NAME>` (same for the webhook secret). after T-001
+- [ ] T-003 @owner Fill `SOURCE_USER_AGENT` in 1Password, starting with a browser token and naming MNdex and your
+  contact, e.g. `Mozilla/5.0 (compatible; MNdex/1.0; +mailto:<contact>)`. The state payments source
+  (`mmb-transparency`) refuses anything that does not look like a browser.
+- [ ] T-004 @owner Run `pnpm local:smoke`, apply `migrations/` to the remote D1 database, then `pnpm worker:deploy`.
+  after T-001 T-002 T-003
+- [ ] T-005 @owner Add the Stripe webhook `https://<host>/stripe/webhook` (Developers → Webhooks) for
+  `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`. after T-004
+- [ ] T-006 @owner Send the connector link to five prospects (general contractors, property managers, insurance
+  agents) and ask whether they would pay $29 a month for license-change alerts. Adjust prices in
+  `src/billing/plans.ts` from what they say. after T-004
+
+## Data access (owner)
+
+Each unlocks more data. Free asks first; paid ones only once revenue covers them. Details and contacts are in
+[docs/access-options.md](docs/access-options.md) and [docs/progress.md](docs/progress.md).
+
+- [ ] T-007 @owner Sign and return the AirNow Data Exchange Guidelines form
+  (https://docs.airnowapi.org/docs/DataUseGuidelines.pdf) and tell the MPCA Data Desk. Unlocks `air_quality`.
+- [ ] T-008 @owner Decide how to load CourtListener's bzip2 bulk files: approve a bzip2 library for a Worker reader,
+  run a quarterly off-Worker filter that loads Minnesota dockets into D1, or ask Free Law Project about its API.
+  Unlocks `court_cases_for`.
+- [ ] T-009 @owner Ask the City of Minnetonka and the City of St. Louis Park to allow MNdex's User-Agent. Their
+  Akamai returns 403, so `minnetonka-bids` and `st-louis-park-bids` will log 403 in `mndex_status`. after T-004
+- [ ] T-010 @owner Ask Alcohol and Gambling Enforcement (651-201-7507) for a scheduled export of liquor licenses and
+  owners, or to allow MNdex on its DataAccess page. Unlocks `age-liquor-licenses`.
+- [ ] T-011 @owner Ask the Commerce Licensing Unit (licensing.commerce@state.mn.us, 651-539-1599) whether it publishes
+  real estate, appraiser and insurance licensee lists, and on what reuse terms (`commerce-licenses`).
+- [ ] T-012 @owner Ask the SOS Elections Division for the exemption its terms name, so MNdex may download election
+  results and polling places automatically (`sos-election-results`).
+- [ ] T-013 @owner Ask the agencies whose free bid or permit pages block bots to allow MNdex or send a feed:
+  `osp-solicitations`, `hennepin-procureware`, `metro-council-bids`, `scott-county-bids`, `carver-county-bids`,
+  `plymouth-bids`, `anoka-hennepin-schools-bids`, `mpls-schools-bids`, `mankato-permits`, `richfield-permits`,
+  `mde-report-card`. One row each in docs/access-options.md.
+- [ ] T-014 @owner Read the terms of the sources marked `unclear` and decide yes or no: `bsa-online`, `demandstar`,
+  `questcdn`, `public-purchase`, `bids-and-tenders`, `eagan-permits`, `woodbury-permits`, `carver-county-permits`,
+  `scott-county-permits`, `washington-county-septic`.
+- [ ] T-015 @owner Later, once revenue covers it: Secretary of State Business Bulk Data ($710 per file, MBLS account
+  and license agreement), licensing board lists (Dentistry $5 per license type; ask Medical Practice and Nursing),
+  and licenses for the non-commercial-only sources (`duluth-bids`, `duluth-permits`, `duluth-licenses`,
+  `public-notice-mn`, `commerce-licenses`, `dnr-lakefinder`, `dnr-commons`).
+
+## AI
+
+- [ ] T-016 @ai Build the `air_quality` tool from `mpca-air`. after T-007
+- [ ] T-017 @ai Build the CourtListener loader and `court_cases_for` the way T-008 decides. after T-008
+- [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
+- [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
+  steps in docs/discovery-prompt.md.
+- [ ] T-020 @ai Retry Legistar (Saint Paul, Hennepin, Ramsey, Dakota) for public meetings: its API answered 500
+  (an outage) on the last try, and the calendar pages 403. Use only what answers without getting past a bot check.
+- [ ] T-021 @ai Re-check `saint-paul-bids`: since 2026-12-06 every portal URL returns 200 with an empty body. Find
+  whether the city moved its bids, and update the source or mark it skipped.
+- [ ] T-022 @ai Add OAuth so MNdex can be listed in the claude.ai connector directory. Needs the
+  `@cloudflare/workers-oauth-provider` package, so ask the owner to approve the install first.
+- [ ] T-023 @ai Email alerts, once the owner picks a sending service (Cloudflare Email Service or another); webhook
+  alerts already work.
+
+## Issues
+
+- [ ] T-024 @ai `minneapolis-bids` sits behind a Cloudflare managed challenge (403), so it is blocked. Look for the
+  city's bids in a feed or open-data source that does not challenge, or mark it skipped.
+- [ ] T-025 @ai The Minneapolis LIMS meeting calendar returns a Cloudflare challenge. Look for the city's open-data
+  meeting feed instead.
+- [ ] T-026 @owner Delete the 7.4 MB browser export `.playwright-cli/Contracts-2-0---Main-Report.csv` (gitignored
+  leftover from discovery) when convenient.
+
+## Ideas
+
+- [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
+  docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage).
+- [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
+- [ ] T-029 @owner Pick a custom domain for MNdex (optional; workers.dev works without one).
+
+## Done
+
+- [x] Discovery and build of Parts 1 to 3 and the paid launch: 30 tools, 1,111 tests at 100% coverage, local smoke
+  test passing (2026-12-07, `ALL PARTS COMPLETE` in docs/progress.md).
