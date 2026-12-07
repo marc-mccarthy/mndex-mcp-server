@@ -95,7 +95,11 @@ Farmington is a LOGIS member but has no public permit search.
 
 ## Part 2: Minnesota businesses
 
-Not started.
+Statewide:
+
+| Record type | Sources |
+| ----------- | ------- |
+| Business filings | none: `sos-business-data` (needs-human: paid bulk file, $710 a month, and site terms forbid scraping) |
 
 ## Part 3: all things Minnesota
 

@@ -2109,3 +2109,29 @@
   status: skipped
   priority: 3
   notes: Bids, RFPs & RFQs (/890) is a CivicPlus content page whose child pages are the requests, free text with no list structure or status; current and past requests are mixed. The Construction Bidding page (/2950) says "Bid information for Engineering projects is posted on" ConneX MN, with preliminary results and the bid abstract on OneOffice, so construction bids are covered by connex. Revisit if the city starts using a structured list.
+- id: sos-business-data
+  name: Secretary of State Business Bulk Data, Active Business Data and Business Filings Online
+  agency: Office of the Minnesota Secretary of State (OSS), Business Services
+  part: 2
+  audience: business owners, B2B sales teams, lenders, insurers, anyone vetting a company
+  level: state
+  record_type: business
+  access_method: data_request
+  url: https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available
+  auth: signed license agreement, fee and a registered MBLS online account for the bulk and active files; none for the Business Filings Online search
+  terms_summary: 'Site terms: "data scraping and data collection by Users, either with or without the use of bots ... is strictly prohibited" (except journalists, researchers and non-commercial MBLS requesters); headless or automated browsers are blocked. Bulk license: "may not resell in bulk or repackage in bulk any substantial part of the Records"; "Nothing in this agreement prohibits Licensee from charging its customers a fee for access"'
+  terms_url: https://www.sos.mn.gov/about-the-office/about-the-office/web-site-terms-and-conditions-of-use
+  automation_allowed: no
+  better_route: commercial Business Bulk Data order ($710 per monthly snapshot, signed Electronic Media License Agreement, MBLS account) or Active Business Data ($30 a week, names and primary addresses only); https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available
+  access_mode: stored
+  cost: $710 per Business Bulk Data order (one-time set, rebuilt monthly); Active Business Data $30 one time or $30 a week; name searches $35 each; free only for news media, journalists, researchers and non-commercial users
+  cost_model: paid
+  update_frequency: monthly (bulk file created at the start of each month); active file weekly
+  incremental_strategy: n/a until ordered; each bulk order is a full monthly snapshot (master, filing, filing party and address records) to diff by file number
+  est_records: unknown (not stated on the pages read)
+  join_keys: SOS file number, business name, filing party (officer, agent) names and addresses
+  sample_path: samples/sos-business-data/
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: The core Part 2 business registry, but paid for commercial use and its site terms forbid scraping, so the free version cannot use it (FREE VERSION, HARD RULE 2). The free no-charge tier is only for news media, researchers and non-commercial use; MNdex is sold, so it does not qualify. The license lets a licensee publish to its customers and charge them, but not resell or repackage a substantial part in bulk. Business names come instead from free sources (state vendor payments, licenses). sos.mn.gov answered later plain HTTP with a Radware bot challenge (validate.perfdrive.com); never fetch sos.mn.gov or mblsportal.sos.mn.gov again.

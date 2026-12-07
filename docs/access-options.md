@@ -1,6 +1,6 @@
 # Access Options
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Where to get data the legal or better way, for sources whose terms forbid or limit automated access
 or reuse, or that offer a better official route than the public pages MNdex captures. Discovery adds a
@@ -75,6 +75,7 @@ row per source (`docs/discovery-prompt.md`, HARD RULE 2); each needs the owner t
 | `richfield-permits` | Citizenserve portal gates every page with reCAPTCHA; no portal terms; city copyright "All rights reserved" ([copyright](https://www.richfieldmn.gov/copyright)) | A recurring permit export from Richfield Inspections | Free | Ask Richfield Inspections (612-861-9860) for a permit export and confirm MNdex may republish permits |
 | `cottage-grove-permits` | City copyright "All rights reserved", no reuse or bot clause; EnerGov host robots.txt `Disallow: /`; public search stops in early 2023 and the city takes permit history requests by email ([Permit History](https://www.cottagegrovemn.gov/787/Permit-History)) | A recurring permit export from the Building Division (building@cottagegrovemn.gov), or making current permits public in EnerGov | Free | Ask Cottage Grove for a recurring permit export (with contractor, value and PIN) and confirm MNdex may republish permits |
 | `roseville-permits` | City copyright notice "All rights reserved", no reuse or bot clause; Accela shows no terms and has no robots.txt ([copyright](https://www.cityofroseville.com/site/copyright)) | A permit export, or a written OK to republish, from Building Inspections | Free | Optional: ask Roseville for a recurring permit export and confirm MNdex may republish permits |
+| `sos-business-data` | "data scraping and data collection by Users, either with or without the use of 'bots' ... is strictly prohibited", except for media, researchers and non-commercial users; automated browsers blocked ([terms](https://www.sos.mn.gov/about-the-office/about-the-office/web-site-terms-and-conditions-of-use)). The bulk license allows publishing to paying customers but not bulk resale or repackaging ([license](https://www.sos.mn.gov/media/5125/business-bulk-la.pdf)) | Commercial [Business Bulk Data](https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available) (businesses, filings, officers, agents and addresses), or the Active Business Data file (names and primary addresses) | $710 per monthly bulk file; Active Business Data $30 a week | When paying customers justify it: create an MBLS account, sign the license agreement and order the bulk file; ask whether a recurring monthly order needs a separate agreement |
 
 ## Court records
 

@@ -1,6 +1,6 @@
 # Endpoint Catalog
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Every endpoint, bulk file or page MNdex calls or has documented, what it costs to reach, where the
 knowledge comes from, and which MCP tool reads its data. Discovery (`docs/discovery-prompt.md`) adds a
@@ -1193,3 +1193,21 @@ disclaimer page was fetched (`docs/sources/moorhead-permits.md`). The other URLs
 Cloudflare answers plain HTTP with 403 on every row but robots.txt; a browser passes. The other URLs in
 `captures/metro-council-bids/endpoints.json` (`/API/GlobalNav*.ashx` menu JSON, Cloudflare challenge and RUM,
 Kentico web analytics, Clarity, Google Analytics, page links mined from scripts) are site furniture, not data.
+
+### sos-business-data
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available` | `blocked-terms` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/5125/business-bulk-la.pdf` | `paid` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/5124/bulkrequestcorp_commercialusers.pdf` | `paid` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/d3skshdo/business-bulk-order-implementation-guide-and-record-layout.pdf` | `paid` | docs | not built |
+| GET    | `https://www.sos.mn.gov/media/3973/acitvebusinessdataorderrequest.pdf` | `paid` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/new-business-filings-2026/` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/minnesota-business-snapshot-data/` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/snapshot-reports/` | `blocked-terms` | docs | not built |
+| GET    | `https://mblsportal.sos.mn.gov/Business/Search` | `blocked-terms` | docs | not built |
+
+The site terms forbid scraping, so nothing here is fetched again. The bulk and active business files are paid
+orders delivered to an MBLS account. The first three rows were fetched once, before the terms were read; after that,
+sos.mn.gov answered with a Radware bot challenge (`validate.perfdrive.com`).

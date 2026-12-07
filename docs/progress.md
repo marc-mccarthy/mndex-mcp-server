@@ -1644,3 +1644,21 @@ PART 1 COMPLETE
   because of the `MCP_PATH` export.
   Next: Part 2 discovery, starting with the Secretary of State business data terms.
 PAID LAUNCH COMPLETE
+- 2026-12-07, Part 2 discovery: `sos-business-data` (Secretary of State business filings). Commercial Business Bulk
+  Data costs $710 per monthly file with a signed Electronic Media License Agreement and an MBLS account; Active
+  Business Data (names and primary addresses) $30 a week; name searches $35 each. Free only for media, researchers and
+  non-commercial use, which MNdex is not. The license allows publishing to paying customers but not bulk resale or
+  repackaging. The site terms forbid scraping (wording from a search excerpt; the page itself was blocked) and
+  sos.mn.gov now answers with a Radware bot challenge, so `cost_model: paid`, `automation_allowed: no`,
+  `status: needs-human`; never fetched again. Registry, docs/sources/sos-business-data.md, access options, endpoint
+  catalog and coverage (new Part 2 section) updated.
+  DECISION: business names in Part 2 come from free sources (state vendor payments and contract awards, licenses),
+  without SOS file numbers, as the prompt's free route says.
+  NEEDS-HUMAN: when paying customers justify it, order the commercial Business Bulk Data
+  (https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available): MBLS account, signed license
+  agreement, $710 per file. Also read the site terms page in a browser to confirm the quoted scraping ban.
+  NEEDS-HUMAN: delete `samples/sos-business-data/new-business-filings-2026.html` and
+  `samples/sos-business-data/minnesota-business-snapshot-data.html` (uncommitted bot-challenge pages, not data; this
+  session cannot delete files).
+  Note: `captures/maple-grove-permits/` is untracked from an earlier session; left as is.
+  Next: Part 2, state contract awards and vendor payments (Minnesota Management and Budget transparency data).
