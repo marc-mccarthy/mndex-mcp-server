@@ -918,3 +918,13 @@ PART 1 DISCOVERY COMPLETE
   tests pass (PDF and Brooklyn Park); 100% coverage of pdf.ts; lint (the known `useMathMinMax` hint only) and
   `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (two
   Biome `useIterableCallbackReturn` errors: fixed), PASS; post-test PASS. Next: `st-cloud-permits` ingestion.
+- 2026-12-06, Part 1 build: PDF reader item-width chunk. `src/ingest/pdf.ts` now sets `TextItem.width` (page-space
+  advance) whenever the font gives glyph widths (`/Widths`, Type0 `/W` and `/DW`); fonts without them leave it unset.
+  St. Cloud's report tables center each cell under its heading, so its parser needs a string's center, not its start.
+  Live check (2026-12-06): every item of the November 2026 St. Cloud report has a width, and cell centers sit within
+  about a point of their heading's center (`Site Address` heading center 139.1, cells 139.3 and 140.5). 8 PDF tests
+  and 19 Brooklyn Park tests pass; 100% coverage of pdf.ts; lint (the known `useMathMinMax` hint only, plus the
+  untracked `tests/scratch-stc.test.ts` live-check file) and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). Verifier: pre-test PASS (note taken: a malformed non-number width would give NaN; not
+  seen in any real file); post-test PASS. Next: rotated pages (September 2026 St. Cloud summary pages are
+  `/Rotate 90`), then `st-cloud-permits` ingestion.

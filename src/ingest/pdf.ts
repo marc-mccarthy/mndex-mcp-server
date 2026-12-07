@@ -19,6 +19,8 @@ export interface TextItem {
   x: number;
   y: number;
   text: string;
+  // Page-space advance of the text, set when the font gives glyph widths; centered table cells need it.
+  width?: number;
 }
 
 export interface TextLine {
@@ -440,25 +442,32 @@ class PageReader {
       const chosen = font;
       if (chosen === undefined) throw new Error(`pdf: page ${this.page} shows text before choosing a font`);
       const split = parts.some((part) => typeof part === 'number' && part < CELL_GAP);
+      const measured = split || chosen.defaultWidth !== undefined;
       let text = '';
       let start = 0;
+      let end = 0;
       let offset = 0;
+      const pageX = (tx: number) => multiply(multiply([1, 0, 0, 1, tx, 0], tm), ctm);
       const push = () => {
-        const at = multiply(multiply([1, 0, 0, 1, start, 0], tm), ctm);
-        this.items.push({ page: this.page, x: at[4], y: at[5], text });
+        const at = pageX(start);
+        const item: TextItem = { page: this.page, x: at[4], y: at[5], text };
+        if (measured) item.width = pageX(end)[4] - at[4];
+        this.items.push(item);
       };
       for (const part of parts) {
         if (part instanceof PdfString) {
           text += decodeText(chosen, part.bytes);
-          if (split) offset += textWidth(chosen, part.bytes, state);
+          if (measured) offset += textWidth(chosen, part.bytes, state);
+          end = offset;
           continue;
         }
         const gap = part as number;
-        if (split) offset -= (gap / 1000) * state.size * state.scale;
+        if (measured) offset -= (gap / 1000) * state.size * state.scale;
         if (gap < CELL_GAP) {
           push();
           text = '';
           start = offset;
+          end = offset;
         } else if (gap < WORD_GAP) text += ' ';
       }
       push();

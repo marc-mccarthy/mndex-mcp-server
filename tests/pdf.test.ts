@@ -59,7 +59,7 @@ describe('readPdfText', () => {
       at(1, 8, 10, 'form'),
       at(1, 0, 0, 'plain form'),
       at(1, 0, 0, 'img'),
-      at(2, 10, 10, 'AéabcX��'),
+      { ...at(2, 10, 10, 'AéabcX��'), width: 64 },
     ]);
   });
 
@@ -81,7 +81,7 @@ describe('readPdfText', () => {
     expect(items.map((item) => item.text)).toEqual(['ZB', 'Q', 'Z', 'a\nb\rc\td\be\ff\\gqhijk(l)m', 'A@']);
   });
 
-  it('splits a TJ at gaps wider than an em into cells placed by glyph widths and text state', async () => {
+  it('splits a TJ at gaps wider than an em into cells placed and measured by glyph widths and text state', async () => {
     const content = [
       'BT /F6 10 Tf 1 0 0 1 100 200 Tm [(AB) -300 (A) -2000 (B A)] TJ',
       '1 0 0 1 0 100 Tm 2 Tw 1 Tc 50 Tz [(A B) -2000 (A)] TJ',
@@ -101,21 +101,21 @@ describe('readPdfText', () => {
     };
     const resources = '/Font << /F6 10 0 R /F7 12 0 R /F8 13 0 R /F9 14 0 R >>';
     const items = await readPdfText(await onePage(content, extra, resources));
-    expect(items.map(({ x, y, text }) => [x, y, text])).toEqual([
-      [100, 200, 'AB A'],
-      [139, 200, 'B A'],
-      [0, 100, 'A B'],
-      [20, 100, 'A'],
-      [0, 50, 'A'],
-      [0, 50, ' '],
-      [28, 50, 'B'],
-      [0, 0, 'A'],
-      [20, 0, 'A'],
-      [0, 0, 'AB'],
-      [26, 0, 'C'],
-      [48, 0, 'I'],
-      [0, 0, 'A'],
-      [25, 0, 'A'],
+    expect(items.map(({ x, y, text, width }) => [x, y, text, width])).toEqual([
+      [100, 200, 'AB A', 19],
+      [139, 200, 'B A', 15],
+      [0, 100, 'A B', 10],
+      [20, 100, 'A', 3],
+      [0, 50, 'A', 6],
+      [0, 50, ' ', 8],
+      [28, 50, 'B', 7],
+      [0, 0, 'A', 0],
+      [20, 0, 'A', 0],
+      [0, 0, 'AB', 11],
+      [26, 0, 'C', 7],
+      [48, 0, 'I', 3],
+      [0, 0, 'A', 10],
+      [25, 0, 'A', 10],
     ]);
   });
 
