@@ -36,15 +36,20 @@ describe('resolveCaller', () => {
   it('meters a call without a key as Free, by a hash of the IP', async () => {
     expect(await caller(createTestDb(), '/mcp', { 'CF-Connecting-IP': '203.0.113.9' })).toEqual({
       subject: `ip:${await hashApiKey('203.0.113.9')}`,
+      customerId: null,
       plan: PLANS.free,
     });
-    expect(await caller(createTestDb(), '/mcp')).toEqual({ subject: `ip:${await hashApiKey('unknown')}`, plan: PLANS.free });
+    expect(await caller(createTestDb(), '/mcp')).toEqual({
+      subject: `ip:${await hashApiKey('unknown')}`,
+      customerId: null,
+      plan: PLANS.free,
+    });
   });
 
   it('finds the customer and plan from a Bearer key or a /mcp/k/ path key', async () => {
     const { db, customerId, key } = await withKey();
     await db.prepare("UPDATE customers SET plan = 'pro' WHERE id = ?").bind(customerId).run();
-    const expected = { subject: `customer:${customerId}`, plan: PLANS.pro };
+    const expected = { subject: `customer:${customerId}`, customerId, plan: PLANS.pro };
     expect(await caller(db, '/mcp', { Authorization: `Bearer ${key}` })).toEqual(expected);
     expect(await caller(db, `/mcp/k/${key}`)).toEqual(expected);
   });
@@ -67,7 +72,7 @@ describe('resolveCaller', () => {
 });
 
 describe('meterCall', () => {
-  const free: Caller = { subject: 'customer:1', plan: PLANS.free };
+  const free: Caller = { subject: 'customer:1', customerId: 1, plan: PLANS.free };
 
   it('allows the plan limit each UTC day, then refuses with the limit, reset time and upgrade link', async () => {
     const db = createTestDb();
@@ -90,7 +95,7 @@ describe('meterCall', () => {
     const db = createTestDb();
     const now = new Date(NOW);
     for (let call = 0; call < 25; call += 1) await meterCall(db, free, now, UPGRADE);
-    expect(await meterCall(db, { subject: 'customer:2', plan: PLANS.free }, now, UPGRADE)).toBeNull();
+    expect(await meterCall(db, { subject: 'customer:2', customerId: 2, plan: PLANS.free }, now, UPGRADE)).toBeNull();
     expect(await meterCall(db, { ...free, plan: PLANS.pro }, now, UPGRADE)).toBeNull();
   });
 });

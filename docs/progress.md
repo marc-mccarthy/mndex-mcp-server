@@ -1561,3 +1561,35 @@ PART 1 COMPLETE
   NEEDS-HUMAN: in the Stripe dashboard (Developers → Webhooks), add `https://<host>/stripe/webhook` for
   `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
   Next: PAID LAUNCH chunk 4, watchlists and alerts.
+- 2026-12-07, PAID LAUNCH: chunk 4, watchlists and alerts. `src/tools/watch.ts` (`mndex_watch_add`, `mndex_watch_list`,
+  `mndex_watch_remove`, `mndex_alert_webhook`) and `src/tools/alerts.ts` (`mndex_alerts`); `src/billing/alerts.ts`
+  holds one query per watch kind (license events and permits for a license number; license events, permits and
+  contract awards for a contractor name; parcel changes and permits for a PIN; new bids or new permits for a saved
+  search by words, county and city); `src/billing/alert-webhook.ts` (`pushAlerts`) runs after each ingest tick.
+  `migrations/0009_alerts.sql` adds `ingest_ticks` and `watch_items.pushed_at`. `createMndexServer(env, access)` now
+  takes the caller, meter and upgrade link; `Caller` carries `customerId`. README Use, CLAUDE.md, the schema doc and
+  the plan's Alerts section updated. 76 tests pass in the chunk's six test files, plus 78 in the 10 tool tests that
+  share `tests/bid-rows.ts`; lint (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests`
+  clean. Verifier: pre-test FAIL (lint; changes past 100 per item lost silently; webhook query budget; no
+  carry-over test), PASS after fixes; post-test PASS.
+  Rejected finding: "each statement in a `db.batch()` counts toward the 1,000-query limit" (src/billing/alert-webhook.ts:4).
+  The design (docs/discovery-prompt.md DATA DESIGN 5) counts a batch as one query, and every ingest source relies on
+  it; a push costs 3 queries per customer, 77 at the 25-customer cap, inside the 100 the 900-query tick leaves.
+  DECISION: alerts end at `ingest_ticks.finished_tick_at`, the start of the last finished tick, because ingestion
+  stamps every row with its tick's start but commits over up to 10 minutes; reading up to "now" could skip rows a
+  running tick commits later.
+  DECISION: pulls (`checked_at`) and webhook pushes (`pushed_at`) keep separate cursors, so one never uses up the
+  other's alerts.
+  DECISION: an item lists at most 100 changes per window, newest first; with `more: true` its `since` and the notice
+  point to the read tools for the rest, since one tick shares one timestamp and a finer cursor is impossible.
+  DECISION: `mndex_alerts` checks 25 items a call (up to 50), least recently checked first, and reports
+  `items_pending`; a tick pushes to at most 25 webhook customers, picked at random so failing webhooks cannot hold
+  every slot, and 100 items each. A failed POST (non-2xx, redirect or 10-second timeout) is logged and retried next
+  tick.
+  DECISION: the plan named no way to set the webhook, so `mndex_alert_webhook` sets or clears it and returns a new
+  `whsec_` secret once (stored as-is in `customers.webhook_secret`, as it must sign). Its header copies Stripe's:
+  `MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
+  DECISION: keyed Free customers may list and remove watch items and clear the webhook (so a downgraded account can
+  clean up); adding items, alerts and setting a webhook need Pro or Business. Calls without a key get an error.
+  DECISION: watch tools count toward the daily call limit like the read tools.
+  Next: PAID LAUNCH chunk 5, public pages (`/`, `/signup`, `/terms`, `/privacy`).

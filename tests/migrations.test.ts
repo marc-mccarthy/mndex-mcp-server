@@ -29,6 +29,7 @@ const ALL_TABLES = [
   'api_keys',
   'usage',
   'watch_items',
+  'ingest_ticks',
 ].sort();
 
 async function columns(db: D1Database, table: string): Promise<string[]> {

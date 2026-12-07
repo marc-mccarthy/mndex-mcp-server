@@ -6,7 +6,7 @@ import type { Env } from '../src/env.js';
 import { createMndexServer } from '../src/server.js';
 import { errorResult } from '../src/tools/result.js';
 import { VERSION } from '../src/version.js';
-import { callTool } from './bid-rows.js';
+import { ANONYMOUS, accessFor, callTool } from './bid-rows.js';
 import { createTestDb } from './d1.js';
 
 function envWith(all: () => Promise<unknown>): Env {
@@ -17,7 +17,7 @@ const NO_SOURCES = async () => ({ results: [] });
 
 async function callStatus(env: Env, meter: Meter = async () => null) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer(env, meter).connect(serverSide);
+  await createMndexServer(env, accessFor(ANONYMOUS, meter)).connect(serverSide);
   const client = new Client({ name: 'test', version: '0.0.0' });
   await client.connect(clientSide);
   const tools = await client.listTools();
@@ -31,8 +31,9 @@ const statusText = (database: string, sources: unknown[] = []) => [
 ];
 
 describe('mndex_status', () => {
-  it('is listed with the other tools, all read-only', async () => {
+  it('is listed with the other tools, all read-only but the ones that change the watch list or webhook', async () => {
     const { tools } = await callStatus(envWith(NO_SOURCES));
+    const writers = ['mndex_watch_add', 'mndex_watch_remove', 'mndex_alerts', 'mndex_alert_webhook'];
     expect(tools.tools.map((tool) => tool.name)).toEqual([
       'mndex_status',
       'mndex_new_bids',
@@ -45,8 +46,13 @@ describe('mndex_status', () => {
       'mndex_contract_awards_for',
       'mndex_person_records',
       'mndex_inspection_history',
+      'mndex_watch_add',
+      'mndex_watch_list',
+      'mndex_watch_remove',
+      'mndex_alerts',
+      'mndex_alert_webhook',
     ]);
-    for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
+    for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(!writers.includes(tool.name));
   });
 
   it('reports the version and a database that answers', async () => {

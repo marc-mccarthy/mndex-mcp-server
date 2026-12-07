@@ -53,6 +53,14 @@ Pro and Business are paid through Stripe. After checkout, `/welcome` shows a new
 the connector URL; an existing customer who upgrades keeps their key. Stripe tells MNdex about plan changes
 through `/stripe/webhook`, and an ended or unpaid subscription drops back to Free.
 
+Pro (250 items) and Business (2,500 items) can watch records with `mndex_watch_add`: a DLI license number, a
+contractor name, a parcel by statewide PIN, or a saved search for new bids or new permits by words, county or city.
+`mndex_alerts` then lists what changed for each item since the last call (license events, new or changed permits,
+parcel changes, contract awards, new matching bids and permits), up to the last finished hourly ingest run.
+`mndex_watch_list` and `mndex_watch_remove` manage the list. `mndex_alert_webhook` sets an HTTPS URL that receives
+the same alerts as a POST after each ingest run, signed with a secret shown once: the `MNdex-Signature` header is
+`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
+
 ## Develop
 
 Needs Node 26, pnpm and the 1Password CLI (`op`). Commands, layout and test rules are in

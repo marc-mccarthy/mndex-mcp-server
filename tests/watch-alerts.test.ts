@@ -1,0 +1,477 @@
+import { createHmac } from 'node:crypto';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ITEMS_PER_CUSTOMER, pushAlerts, signWebhook } from '../src/billing/alert-webhook.js';
+import { CHANGES_PER_ITEM, recordFinishedTick } from '../src/billing/alerts.js';
+import { createCustomer } from '../src/billing/keys.js';
+import type { Caller } from '../src/billing/metering.js';
+import { PLANS, type PlanId } from '../src/billing/plans.js';
+import { ANONYMOUS, callTool, failingDb, type ToolResult } from './bid-rows.js';
+import { createTestDb } from './d1.js';
+
+const CREATED = '2026-12-07T10:00:00Z';
+const TICK = '2026-12-07T11:00:00Z';
+const BEFORE = '2026-12-07T09:00:00Z';
+const PROVENANCE = { fetched_at: TICK, content_hash: 'h' };
+
+let db: D1Database;
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(CREATED));
+  db = createTestDb();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+async function customer(plan: PlanId = 'pro'): Promise<Caller> {
+  const id = await createCustomer(db, `c${Math.random()}@example.com`, CREATED);
+  await db.prepare('UPDATE customers SET plan = ? WHERE id = ?').bind(plan, id).run();
+  return { subject: `customer:${id}`, customerId: id, plan: PLANS[plan] };
+}
+
+function insert(table: string, row: Record<string, unknown>) {
+  const columns = Object.keys(row);
+  return db
+    .prepare(`INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`)
+    .bind(...Object.values(row))
+    .run();
+}
+
+const call = (caller: Caller, name: string, args: Record<string, unknown> = {}) => callTool(db, name, args, undefined, caller);
+
+function body(result: ToolResult) {
+  const [content] = result.content as { text: string }[];
+  return JSON.parse(content.text);
+}
+
+function errorText(result: ToolResult): string {
+  expect(result.isError).toBe(true);
+  return (result.content as { text: string }[])[0].text;
+}
+
+describe('mndex_watch_add', () => {
+  it('needs a key, then a paid plan', async () => {
+    expect(errorText(await call(ANONYMOUS, 'mndex_watch_add', { kind: 'parcel_pin', value: 'P1' }))).toBe(
+      'Watchlists need an API key; see the plans at https://mndex.example/',
+    );
+    expect(errorText(await call(await customer('free'), 'mndex_watch_add', { kind: 'parcel_pin', value: 'P1' }))).toBe(
+      'Watchlists and alerts need the Pro or Business plan: https://mndex.example/',
+    );
+  });
+
+  it('adds each kind, normalizing contractor names, and returns an existing item instead of a duplicate', async () => {
+    const pro = await customer();
+    expect(body(await call(pro, 'mndex_watch_add', { kind: 'contractor_name', value: ' Acme Builders, LLC ' }))).toEqual({
+      added: { id: 1, kind: 'contractor_name', value: 'ACME BUILDERS', county_fips: null, city: null },
+    });
+    expect(body(await call(pro, 'mndex_watch_add', { kind: 'contractor_name', value: 'acme builders' }))).toEqual({
+      already_watched: { id: 1, kind: 'contractor_name', value: 'ACME BUILDERS', county_fips: null, city: null },
+    });
+    expect(body(await call(pro, 'mndex_watch_add', { kind: 'bid_search', county_fips: '27053', city: 'Edina' }))).toEqual({
+      added: { id: 2, kind: 'bid_search', value: '', county_fips: '27053', city: 'Edina' },
+    });
+    expect(body(await call(pro, 'mndex_watch_add', { kind: 'bid_search', county_fips: '27053', city: 'Edina' })).already_watched.id).toBe(
+      2,
+    );
+    const { results } = await db.prepare('SELECT customer_id, created_at, checked_at FROM watch_items').all();
+    expect(results).toEqual([
+      { customer_id: pro.customerId, created_at: CREATED, checked_at: null },
+      { customer_id: pro.customerId, created_at: CREATED, checked_at: null },
+    ]);
+  });
+
+  it('refuses bad input', async () => {
+    const pro = await customer();
+    const refuse = async (args: Record<string, unknown>) => errorText(await call(pro, 'mndex_watch_add', args));
+    expect(await refuse({ kind: 'license_number', value: 'BC1', city: 'Edina' })).toBe(
+      'county_fips and city apply only to bid_search and permit_search',
+    );
+    expect(await refuse({ kind: 'parcel_pin' })).toBe('parcel_pin needs a value');
+    expect(await refuse({ kind: 'contractor_name', value: '!!' })).toBe('the contractor name has no letters or digits');
+    expect(await refuse({ kind: 'permit_search', value: '  ' })).toBe('a search needs words, a county or a city');
+  });
+
+  it("stops at the plan's watch item limit", async () => {
+    const pro = await customer();
+    const other = await customer();
+    for (let n = 0; n < PLANS.pro.watchItems; n += 1) {
+      await insert('watch_items', { customer_id: pro.customerId, kind: 'parcel_pin', value: `P${n}`, created_at: CREATED });
+    }
+    expect(errorText(await call(pro, 'mndex_watch_add', { kind: 'parcel_pin', value: 'NEW' }))).toBe(
+      'The Pro plan allows 250 watch items; remove one or upgrade: https://mndex.example/',
+    );
+    expect(body(await call(other, 'mndex_watch_add', { kind: 'parcel_pin', value: 'NEW' })).added.value).toBe('NEW');
+  });
+
+  it('reports a database failure as a tool error', async () => {
+    const pro = await customer();
+    const result = await callTool(failingDb(new Error('D1 down')), 'mndex_watch_add', { kind: 'parcel_pin', value: 'P' }, undefined, pro);
+    expect(errorText(result)).toMatch(/^watch_add failed: /);
+  });
+});
+
+describe('mndex_watch_list and mndex_watch_remove', () => {
+  it("lists only the caller's items, in pages, with the webhook URL", async () => {
+    const pro = await customer();
+    const other = await customer();
+    await insert('watch_items', { customer_id: other.customerId, kind: 'parcel_pin', value: 'THEIRS', created_at: CREATED });
+    for (let n = 0; n < 101; n += 1) {
+      await insert('watch_items', { customer_id: pro.customerId, kind: 'parcel_pin', value: `P${n}`, created_at: CREATED });
+    }
+    const first = body(await call(pro, 'mndex_watch_list'));
+    expect(first).toMatchObject({ plan: 'Pro', watch_item_limit: 250, webhook_url: null, next_cursor: '101' });
+    expect(first.items).toHaveLength(100);
+    expect(first.items[0]).toEqual({
+      id: 2,
+      kind: 'parcel_pin',
+      value: 'P0',
+      county_fips: null,
+      city: null,
+      created_at: CREATED,
+      checked_at: null,
+    });
+    const second = body(await call(pro, 'mndex_watch_list', { cursor: first.next_cursor }));
+    expect(second.items.map((item: { value: string }) => item.value)).toEqual(['P100']);
+    expect(second.next_cursor).toBeNull();
+  });
+
+  it('lets any keyed customer list and remove, but only their own items', async () => {
+    const free = await customer('free');
+    const other = await customer();
+    await insert('watch_items', { customer_id: free.customerId, kind: 'parcel_pin', value: 'MINE', created_at: CREATED });
+    await insert('watch_items', { customer_id: other.customerId, kind: 'parcel_pin', value: 'THEIRS', created_at: CREATED });
+    expect(errorText(await call(ANONYMOUS, 'mndex_watch_list'))).toMatch(/^Watchlists need an API key/);
+    expect(errorText(await call(ANONYMOUS, 'mndex_watch_remove', { id: 1 }))).toMatch(/^Watchlists need an API key/);
+    expect(errorText(await call(free, 'mndex_watch_remove', { id: 2 }))).toBe('no watch item 2 on this account');
+    expect(body(await call(free, 'mndex_watch_remove', { id: 1 }))).toEqual({ removed: 1 });
+    expect(await db.prepare('SELECT value FROM watch_items').raw()).toEqual([['THEIRS']]);
+  });
+
+  it('reports database failures as tool errors', async () => {
+    const pro = await customer();
+    const broken = failingDb(new Error('D1 down'));
+    expect(errorText(await callTool(broken, 'mndex_watch_list', {}, undefined, pro))).toMatch(/^watch_list failed: /);
+    const remove = { prepare: () => ({ bind: () => ({ first: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
+    expect(errorText(await callTool(remove, 'mndex_watch_remove', { id: 1 }, undefined, pro))).toBe('watch_remove failed: D1 down');
+  });
+});
+
+describe('mndex_alert_webhook', () => {
+  it('sets an https URL with a new secret shown once, and clears it', async () => {
+    const pro = await customer();
+    const set = body(await call(pro, 'mndex_alert_webhook', { url: 'https://hooks.example/mndex' }));
+    expect(set).toMatchObject({
+      webhook_url: 'https://hooks.example/mndex',
+      signing_secret: expect.stringMatching(/^whsec_[0-9a-f]{64}$/),
+    });
+    const stored = await db.prepare('SELECT webhook_url, webhook_secret FROM customers WHERE id = ?').bind(pro.customerId).first();
+    expect(stored).toEqual({ webhook_url: 'https://hooks.example/mndex', webhook_secret: set.signing_secret });
+    expect(body(await call(pro, 'mndex_watch_list')).webhook_url).toBe('https://hooks.example/mndex');
+    expect(body(await call(pro, 'mndex_alert_webhook'))).toEqual({ webhook_url: null });
+    expect(await db.prepare('SELECT webhook_url, webhook_secret FROM customers WHERE id = ?').bind(pro.customerId).first()).toEqual({
+      webhook_url: null,
+      webhook_secret: null,
+    });
+  });
+
+  it('refuses plain http, credentials, junk, and setting one on Free', async () => {
+    const pro = await customer();
+    for (const url of ['http://hooks.example/', 'https://user:pw@hooks.example/', 'not a url']) {
+      expect(errorText(await call(pro, 'mndex_alert_webhook', { url }))).toBe('url must be an https:// URL with no user name or password');
+    }
+    const free = await customer('free');
+    expect(errorText(await call(free, 'mndex_alert_webhook', { url: 'https://hooks.example/' }))).toMatch(/need the Pro or Business plan/);
+    expect(body(await call(free, 'mndex_alert_webhook'))).toEqual({ webhook_url: null });
+  });
+
+  it('reports a database failure as a tool error', async () => {
+    const pro = await customer();
+    const broken = { prepare: () => ({ bind: () => ({ run: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
+    expect(errorText(await callTool(broken, 'mndex_alert_webhook', {}, undefined, pro))).toBe('alert_webhook failed: D1 down');
+  });
+});
+
+async function seedRecords() {
+  const license = {
+    source_id: 'dli-licenses',
+    ...PROVENANCE,
+    first_seen_at: BEFORE,
+    changed_at: TICK,
+    holder_kind: 'business',
+    status: 'expired',
+  };
+  await insert('licenses', {
+    ...license,
+    source_record_id: 'BC1',
+    license_number: 'BC1',
+    name: 'Acme Builders LLC',
+    name_norm: 'ACME BUILDERS',
+  });
+  await insert('licenses', { ...license, source_record_id: 'BC2', license_number: 'BC2', name: 'Other Co', name_norm: 'OTHER' });
+  await insert('license_events', {
+    license_number: 'BC1',
+    event: 'status_changed',
+    old_value: 'issued',
+    new_value: 'expired',
+    observed_at: TICK,
+  });
+  await insert('license_events', { license_number: 'BC1', event: 'added', observed_at: BEFORE });
+  await insert('license_events', { license_number: 'BC2', event: 'status_changed', observed_at: TICK });
+  const permit = { source_id: 'logis-epermits', ...PROVENANCE, status: 'issued', city_name: 'Edina', county_fips: '27053' };
+  await insert('permits', {
+    ...permit,
+    source_record_id: 'R1',
+    permit_number: 'R1',
+    first_seen_at: TICK,
+    changed_at: TICK,
+    permit_type: 'Roofing',
+    state_pin: '27053-P1',
+    contractor_name: 'Acme Builders',
+    contractor_name_norm: 'ACME BUILDERS',
+    valuation_cents: 1234500,
+    detail_url: 'https://epermits.example/R1',
+  });
+  await insert('permits', {
+    ...permit,
+    source_record_id: 'R2',
+    permit_number: 'R2',
+    first_seen_at: BEFORE,
+    changed_at: TICK,
+    description: 'roof',
+  });
+  await insert('permits', {
+    ...permit,
+    source_record_id: 'R3',
+    permit_number: 'R3',
+    first_seen_at: BEFORE,
+    changed_at: BEFORE,
+    state_pin: '27053-P1',
+  });
+  const permitId = await db.prepare("SELECT id FROM permits WHERE permit_number = 'R2'").first<number>('id');
+  await insert('permit_contacts', {
+    source_id: 'logis-epermits',
+    permit_id: permitId,
+    role: 'contractor',
+    name: 'Acme',
+    license_number: 'BC1',
+  });
+  await insert('parcels', {
+    source_id: 'metrogis-parcels',
+    ...PROVENANCE,
+    source_record_id: 'P1',
+    first_seen_at: BEFORE,
+    changed_at: TICK,
+    state_pin: '27053-P1',
+    county_pin: 'P1',
+    county_fips: '27053',
+    owner_name: 'Pat Owner',
+    sale_value_cents: 30000000,
+  });
+  const bid = { source_id: 'mndot-lettings', ...PROVENANCE, changed_at: TICK, status: 'open', county_fips: '27053' };
+  await insert('opportunities', { ...bid, source_record_id: 'B1', first_seen_at: TICK, title: 'Bridge repair' });
+  await insert('opportunities', { ...bid, source_record_id: 'B2', first_seen_at: BEFORE, title: 'Bridge painting' });
+  await insert('opportunities', { ...bid, source_record_id: 'B3', first_seen_at: TICK, title: 'Bridge deck', removed_at: TICK });
+  await insert('opportunities', { ...bid, source_record_id: 'B4', first_seen_at: TICK, title: 'Road work' });
+  await insert('contract_awards', {
+    source_id: 'mndot-lettings',
+    ...PROVENANCE,
+    source_record_id: 'A1',
+    first_seen_at: TICK,
+    changed_at: TICK,
+    title: 'Paving',
+    awardee_name: 'Acme Builders LLC',
+    awardee_name_norm: 'ACME BUILDERS',
+    award_cents: 500000,
+  });
+}
+
+async function watch(caller: Caller, kind: string, value: string, extra: Record<string, unknown> = {}) {
+  await insert('watch_items', { customer_id: caller.customerId, kind, value, created_at: CREATED, ...extra });
+}
+
+const changesOf = (alerts: { watch: { kind: string }; changes: { record: string; change: string }[] }[], kind: string) =>
+  alerts.find((alert) => alert.watch.kind === kind)?.changes.map((change) => `${change.record}:${change.change}`);
+
+describe('mndex_alerts', () => {
+  it('needs a paid plan and says when no ingest run has finished', async () => {
+    expect(errorText(await call(await customer('free'), 'mndex_alerts'))).toMatch(/need the Pro or Business plan/);
+    expect(body(await call(await customer(), 'mndex_alerts'))).toEqual({
+      notice: 'No ingest run has finished yet, so there are no alerts.',
+      as_of: null,
+      alerts: [],
+      items_pending: 0,
+    });
+  });
+
+  it("reports each watch item's changes up to the last finished tick, then nothing until the next one", async () => {
+    const pro = await customer();
+    await seedRecords();
+    await watch(pro, 'license_number', 'BC1');
+    await watch(pro, 'contractor_name', 'ACME BUILDERS');
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await watch(pro, 'bid_search', 'bridge', { county: '27053' });
+    await watch(pro, 'permit_search', 'roof', { city: 'edina' });
+    await watch(pro, 'parcel_pin', 'QUIET');
+    await recordFinishedTick(db, TICK);
+    const first = body(await call(pro, 'mndex_alerts'));
+    expect(first).toMatchObject({ as_of: TICK, items_checked: 6, items_pending: 0 });
+    expect(changesOf(first.alerts, 'license_number')).toEqual(['license:status_changed', 'permit:changed']);
+    expect(changesOf(first.alerts, 'contractor_name')).toEqual(['contract_award:new', 'license:status_changed', 'permit:new']);
+    expect(changesOf(first.alerts, 'parcel_pin')).toEqual(['parcel:changed', 'permit:new']);
+    expect(changesOf(first.alerts, 'bid_search')).toEqual(['bid:new']);
+    expect(changesOf(first.alerts, 'permit_search')).toEqual(['permit:new']);
+    expect(first.alerts).toHaveLength(5);
+    const statusChange = first.alerts[0].changes[0];
+    expect(statusChange).toEqual({
+      record: 'license',
+      change: 'status_changed',
+      at: TICK,
+      license_number: 'BC1',
+      name: 'Acme Builders LLC',
+      dba_name: null,
+      license_type: null,
+      status: 'expired',
+      expires_on: null,
+      old_value: 'issued',
+      new_value: 'expired',
+      source: expect.objectContaining({ id: 'dli-licenses', as_of: TICK }),
+    });
+    const permit = first.alerts[1].changes[2];
+    expect(permit).toMatchObject({ permit_number: 'R1', valuation_dollars: 12345, source: { link: 'https://epermits.example/R1' } });
+    expect(first.alerts.find((alert: { watch: { kind: string } }) => alert.watch.kind === 'bid_search').changes[0].title).toBe(
+      'Bridge repair',
+    );
+    expect(await db.prepare('SELECT DISTINCT checked_at FROM watch_items').raw()).toEqual([[TICK]]);
+
+    const again = body(await call(pro, 'mndex_alerts'));
+    expect(again).toMatchObject({ alerts: [], items_checked: 0, items_pending: 0 });
+  });
+
+  it('checks the least recently checked items first, a page at a time', async () => {
+    const pro = await customer();
+    await watch(pro, 'parcel_pin', 'A', { checked_at: '2026-12-07T10:30:00Z' });
+    await watch(pro, 'parcel_pin', 'B');
+    await recordFinishedTick(db, TICK);
+    const first = body(await call(pro, 'mndex_alerts', { limit: 1 }));
+    expect(first).toMatchObject({ items_checked: 1, items_pending: 1 });
+    expect(await db.prepare("SELECT checked_at FROM watch_items WHERE value = 'B'").first('checked_at')).toBe(TICK);
+    expect(body(await call(pro, 'mndex_alerts', { limit: 1 }))).toMatchObject({ items_checked: 1, items_pending: 0 });
+  });
+
+  it('skips items added after the last finished tick', async () => {
+    const pro = await customer();
+    await watch(pro, 'parcel_pin', 'LATE', { created_at: '2026-12-07T11:30:00Z' });
+    await recordFinishedTick(db, TICK);
+    expect(body(await call(pro, 'mndex_alerts'))).toMatchObject({ items_checked: 0, items_pending: 0 });
+    expect(await db.prepare('SELECT checked_at FROM watch_items').first('checked_at')).toBeNull();
+  });
+
+  it(`caps each item at ${CHANGES_PER_ITEM} changes and says there are more`, async () => {
+    const pro = await customer();
+    for (let n = 0; n <= CHANGES_PER_ITEM; n += 1) {
+      await insert('opportunities', {
+        source_id: 'mndot-lettings',
+        ...PROVENANCE,
+        source_record_id: `B${n}`,
+        first_seen_at: TICK,
+        changed_at: TICK,
+        status: 'open',
+        title: `Job ${n}`,
+      });
+    }
+    await watch(pro, 'bid_search', 'job');
+    await recordFinishedTick(db, TICK);
+    const [alert] = body(await call(pro, 'mndex_alerts')).alerts;
+    expect(alert.changes).toHaveLength(CHANGES_PER_ITEM);
+    expect(alert.more).toBe(true);
+    expect(alert.since).toBe(CREATED);
+  });
+
+  it('reports a database failure as a tool error', async () => {
+    const pro = await customer();
+    const broken = { prepare: () => ({ first: () => Promise.reject(new Error('D1 down')) }) } as unknown as D1Database;
+    expect(errorText(await callTool(broken, 'mndex_alerts', {}, undefined, pro))).toBe('alerts failed: D1 down');
+  });
+});
+
+describe('pushAlerts', () => {
+  async function hooked(plan: PlanId = 'pro', url = 'https://hooks.example/a') {
+    const caller = await customer(plan);
+    await db.prepare("UPDATE customers SET webhook_url = ?, webhook_secret = 'whsec_test' WHERE id = ?").bind(url, caller.customerId).run();
+    return caller;
+  }
+
+  it('does nothing before the first finished tick', async () => {
+    const fetcher = vi.fn<typeof fetch>();
+    await watch(await hooked(), 'parcel_pin', '27053-P1');
+    await pushAlerts(db, fetcher);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("POSTs each paid customer's new alerts, signed with their secret, and moves their push mark", async () => {
+    const pro = await hooked();
+    const free = await hooked('free', 'https://hooks.example/free');
+    const quiet = await hooked('business', 'https://hooks.example/quiet');
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await watch(free, 'parcel_pin', '27053-P1');
+    await watch(quiet, 'parcel_pin', 'QUIET');
+    await recordFinishedTick(db, TICK);
+    const fetcher = vi.fn<typeof fetch>(async () => new Response('ok'));
+    await pushAlerts(db, fetcher);
+    expect(fetcher).toHaveBeenCalledOnce();
+    const [url, init] = fetcher.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://hooks.example/a');
+    const sent = JSON.parse(init.body as string);
+    expect(sent.as_of).toBe(TICK);
+    expect(sent.alerts[0].changes.map((change: { record: string }) => change.record)).toEqual(['parcel', 'permit']);
+    const signature = (init.headers as Record<string, string>)['MNdex-Signature'];
+    const t = Number(/^t=(\d+),/.exec(signature)?.[1]);
+    expect(signature).toBe(await signWebhook('whsec_test', init.body as string, t));
+    const marks = await db.prepare('SELECT customer_id, pushed_at FROM watch_items ORDER BY id').raw();
+    expect(marks).toEqual([
+      [pro.customerId, TICK],
+      [free.customerId, null],
+      [quiet.customerId, TICK],
+    ]);
+    fetcher.mockClear();
+    await pushAlerts(db, fetcher);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it('logs a failed POST and retries it next tick', async () => {
+    const pro = await hooked();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await pushAlerts(
+      db,
+      vi.fn<typeof fetch>(async () => new Response('no', { status: 500 })),
+    );
+    expect(log).toHaveBeenCalledWith(`[mndex] alert webhook for customer ${pro.customerId} failed: HTTP 500`);
+    log.mockRestore();
+    expect(await db.prepare('SELECT pushed_at FROM watch_items').first('pushed_at')).toBeNull();
+    const fetcher = vi.fn<typeof fetch>(async () => new Response('ok'));
+    await pushAlerts(db, fetcher);
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+
+  it(`checks at most ${ITEMS_PER_CUSTOMER} items per customer a tick and carries the rest to the next`, async () => {
+    const pro = await hooked();
+    for (let n = 0; n <= ITEMS_PER_CUSTOMER; n += 1) await watch(pro, 'parcel_pin', `P${n}`);
+    await recordFinishedTick(db, TICK);
+    const unpushed = () => db.prepare('SELECT count(*) AS n FROM watch_items WHERE pushed_at IS NULL').first('n');
+    await pushAlerts(db, vi.fn<typeof fetch>());
+    expect(await unpushed()).toBe(1);
+    await pushAlerts(db, vi.fn<typeof fetch>());
+    expect(await unpushed()).toBe(0);
+  });
+
+  it('signs like Stripe: hex HMAC-SHA256 of "<t>.<body>"', async () => {
+    const expected = createHmac('sha256', 'whsec_test').update('1765000000.{"a":1}').digest('hex');
+    expect(await signWebhook('whsec_test', '{"a":1}', 1765000000)).toBe(`t=1765000000,v1=${expected}`);
+  });
+});

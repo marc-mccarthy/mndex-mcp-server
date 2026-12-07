@@ -1,6 +1,7 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
-import type { Meter } from './billing/metering.js';
+import type { Access } from './billing/metering.js';
 import type { Env } from './env.js';
+import { alerts, alertsInput } from './tools/alerts.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-history.js';
@@ -11,6 +12,16 @@ import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
+import {
+  alertWebhook,
+  alertWebhookInput,
+  watchAdd,
+  watchAddInput,
+  watchList,
+  watchListInput,
+  watchRemove,
+  watchRemoveInput,
+} from './tools/watch.js';
 import { SERVER_NAME, VERSION } from './version.js';
 
 interface SourceStatus {
@@ -40,9 +51,70 @@ export async function statusResult(env: Env): Promise<CallToolResult> {
   };
 }
 
-export function createMndexServer(env: Env, meter: Meter): McpServer {
+function registerWatchTools(
+  server: McpServer,
+  env: Env,
+  access: Access,
+  metered: (run: () => Promise<CallToolResult>) => Promise<CallToolResult>,
+) {
+  server.registerTool(
+    'mndex_watch_add',
+    {
+      title: 'Watch',
+      description:
+        'Pro and Business: watch a DLI license number, a contractor name, a parcel by statewide PIN, or save a search for new bids or new permits by words, county or city. mndex_alerts then reports what changed. Adding the same item twice returns the existing one.',
+      inputSchema: watchAddInput,
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => watchAdd(env.DB, access, args)),
+  );
+  server.registerTool(
+    'mndex_watch_list',
+    {
+      title: 'Watch list',
+      description: "The account's watch items, its plan's watch item limit and its alert webhook URL, in the order they were added.",
+      inputSchema: watchListInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => watchList(env.DB, access, args)),
+  );
+  server.registerTool(
+    'mndex_watch_remove',
+    {
+      title: 'Stop watching',
+      description: 'Remove one watch item by its id from mndex_watch_list.',
+      inputSchema: watchRemoveInput,
+      annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => watchRemove(env.DB, access, args)),
+  );
+  server.registerTool(
+    'mndex_alerts',
+    {
+      title: 'Alerts',
+      description:
+        'Pro and Business: what changed for each watch item since the last call: license events (added, status or expiry changed, enforcement flagged, removed), new or changed permits, parcel changes, contract awards and new bids or permits matching a saved search, newest first. Each change carries its source name, link and as-of date.',
+      inputSchema: alertsInput,
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => metered(() => alerts(env.DB, access, args)),
+  );
+  server.registerTool(
+    'mndex_alert_webhook',
+    {
+      title: 'Alert webhook',
+      description:
+        'Pro and Business: set an HTTPS URL that receives new alerts as a signed POST after each hourly ingest run, or leave url out to stop. Setting a URL returns a new signing secret, shown once.',
+      inputSchema: alertWebhookInput,
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    (args) => metered(() => alertWebhook(env.DB, access, args)),
+  );
+}
+
+export function createMndexServer(env: Env, access: Access): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: VERSION });
-  const metered = async (run: () => Promise<CallToolResult>) => (await meter()) ?? run();
+  const metered = async (run: () => Promise<CallToolResult>) => (await access.meter()) ?? run();
   server.registerTool(
     'mndex_status',
     {
@@ -163,5 +235,6 @@ export function createMndexServer(env: Env, meter: Meter): McpServer {
     },
     (args) => metered(() => inspectionHistory(env.DB, args)),
   );
+  registerWatchTools(server, env, access, metered);
   return server;
 }

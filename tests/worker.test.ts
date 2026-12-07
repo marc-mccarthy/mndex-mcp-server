@@ -17,7 +17,7 @@ const runIngestMock = vi.fn(async () => {});
 vi.mock('../src/ingest/scheduler.js', () => ({ runIngest: (...args: unknown[]) => runIngestMock(...(args as [])) }));
 
 import { createApiKey, createCustomer } from '../src/billing/keys.js';
-import type { Meter } from '../src/billing/metering.js';
+import type { Access, Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
 import worker, { MCP_PATH } from '../src/worker.js';
 import { createTestDb } from './d1.js';
@@ -31,11 +31,13 @@ beforeEach(() => {
   createMndexServerMock.mockReset();
 });
 
-async function meterOf(handler: (typeof handlers)[number]): Promise<Meter> {
+function accessOf(handler: (typeof handlers)[number]): Access {
   handler.factory();
-  expect(createMndexServerMock).toHaveBeenCalledWith(ENV, expect.any(Function));
-  return createMndexServerMock.mock.calls[0][1] as Meter;
+  expect(createMndexServerMock).toHaveBeenCalledWith(ENV, expect.objectContaining({ upgradeUrl: 'https://mndex.example/' }));
+  return createMndexServerMock.mock.calls[0][1] as Access;
 }
+
+const meterOf = async (handler: (typeof handlers)[number]): Promise<Meter> => accessOf(handler).meter;
 
 describe('worker', () => {
   it('hands /mcp to an MCP handler built for this request, metered per IP on the Free plan', async () => {
@@ -54,6 +56,7 @@ describe('worker', () => {
       .bind(`customer:${customerId}`, new Date().toISOString().slice(0, 10))
       .run();
     await fetchWorker(`/mcp/k/${key}`);
+    expect(accessOf(handlers[0]).caller.customerId).toBe(customerId);
     const refusal = await (await meterOf(handlers[0]))();
     expect(JSON.stringify(refusal)).toContain('Upgrade for more: https://mndex.example/');
   });

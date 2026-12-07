@@ -207,7 +207,7 @@ permit contacts 2.0M, licenses 0.3M, awards and bidders 40,000) at 170 B, about 
 
 ### Billing (paid launch)
 
-Customer tables, not public records, so no provenance columns (`migrations/0008_billing.sql`; plans and limits
+Customer tables, not public records, so no provenance columns (`migrations/0008_billing.sql`, `0009_alerts.sql`; plans and limits
 in `src/billing/plans.ts`, design in `docs/plans/paid-launch.md`).
 
 - `customers`: `id`, `email`, `plan` (`free` | `pro` | `business`), `stripe_customer_id` (unique),
@@ -217,8 +217,11 @@ in `src/billing/plans.ts`, design in `docs/plans/paid-launch.md`).
 - `usage`: `subject`, `day` (UTC date), `calls`; key `(subject, day)`. The subject is `customer:<id>`, or a hashed
   IP for calls without a key.
 - `watch_items`: `id`, `customer_id` (cascade), `kind` (`license_number` | `contractor_name` | `parcel_pin` |
-  `bid_search` | `permit_search`), `value`, `county`, `city`, `created_at`, `checked_at`; one row per customer, kind,
-  value and place.
+  `bid_search` | `permit_search`), `value` (contractor names as `name_norm`; a search's words, or empty), `county`
+  (FIPS), `city`, `created_at`, `checked_at` (where `mndex_alerts` last read to), `pushed_at` (where the alert webhook
+  last sent to); one row per customer, kind, value and place (`migrations/0009_alerts.sql` adds `pushed_at`).
+- `ingest_ticks`: one row (`id` 1), `finished_tick_at`: the start time of the last finished ingest tick. Alert
+  windows end there, because every row a tick writes carries that tick's start time.
 
 ## Size
 

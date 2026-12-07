@@ -1,6 +1,7 @@
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
-import type { Meter } from '../src/billing/metering.js';
+import type { Access, Caller, Meter } from '../src/billing/metering.js';
+import { PLANS } from '../src/billing/plans.js';
 import type { Env } from '../src/env.js';
 import { createMndexServer } from '../src/server.js';
 import { createTestDb } from './d1.js';
@@ -74,9 +75,24 @@ export async function dbWithBids(bids: Bid[]): Promise<D1Database> {
   return db;
 }
 
-export async function callTool(DB: D1Database, name: string, args: Record<string, unknown>, meter: Meter = async () => null) {
+export const ANONYMOUS: Caller = { subject: 'ip:test', customerId: null, plan: PLANS.free };
+export const UPGRADE_URL = 'https://mndex.example/';
+
+export const accessFor = (caller: Caller = ANONYMOUS, meter: Meter = async () => null): Access => ({
+  caller,
+  meter,
+  upgradeUrl: UPGRADE_URL,
+});
+
+export async function callTool(
+  DB: D1Database,
+  name: string,
+  args: Record<string, unknown>,
+  meter: Meter = async () => null,
+  caller: Caller = ANONYMOUS,
+) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer({ DB } as Env, meter).connect(serverSide);
+  await createMndexServer({ DB } as Env, accessFor(caller, meter)).connect(serverSide);
   const client = new Client({ name: 'test', version: '0.0.0' });
   await client.connect(clientSide);
   const result = await client.callTool({ name, arguments: args });

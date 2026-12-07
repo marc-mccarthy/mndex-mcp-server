@@ -7,10 +7,17 @@ export const KEY_PATH_PREFIX = '/mcp/k/';
 
 export interface Caller {
   subject: string;
+  customerId: number | null;
   plan: Plan;
 }
 
 export type Meter = () => Promise<CallToolResult | null>;
+
+export interface Access {
+  caller: Caller;
+  meter: Meter;
+  upgradeUrl: string;
+}
 
 const unauthorized = (message: string) => Response.json({ error: message }, { status: 401, headers: { 'WWW-Authenticate': 'Bearer' } });
 
@@ -28,7 +35,7 @@ export async function resolveCaller(db: D1Database, request: Request, url: URL):
   if (key instanceof Response) return key;
   if (key === null) {
     const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    return { subject: `ip:${await hashApiKey(ip)}`, plan: PLANS.free };
+    return { subject: `ip:${await hashApiKey(ip)}`, customerId: null, plan: PLANS.free };
   }
   const customer = await db
     .prepare(
@@ -38,7 +45,7 @@ export async function resolveCaller(db: D1Database, request: Request, url: URL):
     .bind(await hashApiKey(key))
     .first<{ id: number; plan: string }>();
   if (customer === null) return unauthorized('unknown or revoked API key');
-  return { subject: `customer:${customer.id}`, plan: planFor(customer.plan) };
+  return { subject: `customer:${customer.id}`, customerId: customer.id, plan: planFor(customer.plan) };
 }
 
 function nextMidnightUtc(now: Date): string {

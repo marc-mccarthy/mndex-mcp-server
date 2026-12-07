@@ -1,5 +1,5 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
-import { KEY_PATH_PREFIX, type Meter, meterCall, resolveCaller } from './billing/metering.js';
+import { type Access, KEY_PATH_PREFIX, meterCall, resolveCaller } from './billing/metering.js';
 import { handleStripeWebhook } from './billing/stripe.js';
 import { handleWelcome } from './billing/welcome.js';
 import type { Env } from './env.js';
@@ -8,8 +8,8 @@ import { createMndexServer } from './server.js';
 
 export const MCP_PATH = '/mcp';
 
-function handleMcp(request: Request, env: Env, meter: Meter): Promise<Response> {
-  const handler = createMcpHandler(() => createMndexServer(env, meter), {
+function handleMcp(request: Request, env: Env, access: Access): Promise<Response> {
+  const handler = createMcpHandler(() => createMndexServer(env, access), {
     onerror: (error) => console.error(`[mndex] mcp error: ${error.message}`),
   });
   return handler.fetch(request);
@@ -18,7 +18,8 @@ function handleMcp(request: Request, env: Env, meter: Meter): Promise<Response> 
 async function handleMcpCaller(request: Request, env: Env, url: URL): Promise<Response> {
   const caller = await resolveCaller(env.DB, request, url);
   if (caller instanceof Response) return caller;
-  return handleMcp(request, env, () => meterCall(env.DB, caller, new Date(), new URL('/', url).href));
+  const upgradeUrl = new URL('/', url).href;
+  return handleMcp(request, env, { caller, upgradeUrl, meter: () => meterCall(env.DB, caller, new Date(), upgradeUrl) });
 }
 
 export default {

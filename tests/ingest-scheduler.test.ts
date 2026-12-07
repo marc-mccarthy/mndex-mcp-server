@@ -186,4 +186,13 @@ describe('runIngest', () => {
     );
     expect(second.run).not.toHaveBeenCalled();
   });
+
+  it('marks the tick finished at its start time, never moving the mark back', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const mark = () => env.DB.prepare('SELECT finished_tick_at FROM ingest_ticks').first<string>('finished_tick_at');
+    await runIngest(env, NOW, [], noFetch);
+    expect(await mark()).toBe('2026-12-06T15:00:00Z');
+    await runIngest(env, new Date('2026-12-06T14:00:00Z'), [], noFetch);
+    expect(await mark()).toBe('2026-12-06T15:00:00Z');
+  });
 });

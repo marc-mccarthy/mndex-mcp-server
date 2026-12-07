@@ -74,6 +74,11 @@ after Part 1 (`docs/discovery-prompt.md`, PAID LAUNCH). These are the owner's de
   the customer's watch items since they last asked, from `changed_at` and `first_seen_at`).
 - Optional webhook: a customer can set one HTTPS URL; after each ingest tick that changes a watched record, the
   Worker POSTs the new alerts there, signed with a per-customer secret. Outgoing fetches cost nothing.
+- Built: `mndex_alert_webhook` sets or clears the URL and returns a new secret once; the `MNdex-Signature` header is
+  `t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. Alerts end at the last finished tick (`ingest_ticks`), and
+  each watch item has its own pull and push cursors. An item lists at most 100 changes per window (`more: true` plus
+  its `since` point the caller to the read tools for the rest). A tick pushes to at most 25 customers (picked at
+  random) and 100 items each; a failed POST is retried next tick.
 - Email alerts are a later step (email sending may cost money).
 
 ## Public pages

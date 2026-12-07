@@ -16,12 +16,14 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Layout
 
 - `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
-  handler with that caller's meter, `/stripe/webhook` and `/welcome` go to `src/billing/`, any other path is 404, and
-  the hourly Cron Trigger runs `runIngest`.
-- `src/server.ts`: `createMndexServer(env, meter)` registers the tools: `mndex_status`, which also reports each
+  handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook` and `/welcome` go to
+  `src/billing/`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
+- `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
-  `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records` and `mndex_inspection_history`.
+  `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`, and the
+  account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
+  (`src/tools/watch.ts`, `src/tools/alerts.ts`).
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
   permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `result.ts`
@@ -32,15 +34,20 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/billing/`: paid plans. `plans.ts` holds each plan's price and limits (`PLANS`, `planFor`); `keys.ts` creates
   customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit);
   `metering.ts` finds the caller (a `Bearer` key, a `/mcp/k/<key>` path key, or no key: Free per hashed IP; a bad key
-  is a 401) and counts each tool call in `usage`, refusing it over the daily limit. `createMndexServer(env, meter)`
-  meters every tool but `mndex_status`. `stripe.ts` checks webhook signatures, reads Stripe with plain `fetch`
+  is a 401) and counts each tool call in `usage`, refusing it over the daily limit. `createMndexServer(env, access)`
+  meters every tool but `mndex_status`. `alerts.ts` holds the watch kinds and one SQL query per kind for a watch
+  item's changes in a window that ends at `ingest_ticks.finished_tick_at` (the start of the last finished tick,
+  since ingestion stamps rows with its tick's start but commits over minutes); `alert-webhook.ts` (`pushAlerts`,
+  run after each tick) POSTs paid customers' new alerts to their webhook, signed like Stripe (`MNdex-Signature`).
+  Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook. `stripe.ts` checks webhook signatures, reads Stripe with plain `fetch`
   (`stripeGet`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`, `business`), always
   re-reading the subscription because Stripe events can arrive out of order; `welcome.ts` serves `/welcome`, which
   shows a new paid customer's first key once (`createFirstApiKey`).
 - `src/pages/html.ts`: `htmlPage` and `escapeHtml` for the Worker's plain HTML pages.
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
-  first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
+  first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`, then marks the tick finished and
+  runs `pushAlerts` in the remaining query budget; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
