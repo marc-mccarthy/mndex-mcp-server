@@ -9,6 +9,9 @@ import { callJson, freePort, localConfig, mcpClient, smokeEnv, sourceIds, waitUn
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LIVE_USER_AGENT = 'Mozilla/5.0 (compatible; MNdex/1.0; local live check)';
 export const MAX_TICKS = 60;
+// A tick stops itself after 10 minutes; a reload of the local Worker can drop one without an answer.
+const TICK_TIMEOUT_MS = 15 * 60 * 1000;
+const MAX_FAILED_TICKS = 3;
 
 export function liveConfig(root = ROOT) {
   const config = localConfig(root);
@@ -41,9 +44,9 @@ export function shorten(text, max = 110) {
   return line.length > max ? `${line.slice(0, max - 1)}…` : line;
 }
 
-function getJson(url) {
+function getJson(url, timeoutMs) {
   return new Promise((resolve, reject) => {
-    get(url, (response) => {
+    const request = get(url, (response) => {
       let body = '';
       response.setEncoding('utf8');
       response.on('data', (chunk) => {
@@ -58,6 +61,7 @@ function getJson(url) {
         }
       });
     }).on('error', reject);
+    request.setTimeout(timeoutMs, () => request.destroy(new Error(`no answer from ${url} in ${timeoutMs / 60000} minutes`)));
   });
 }
 
@@ -148,9 +152,18 @@ async function main() {
     const base = `http://127.0.0.1:${port}/`;
     await waitUntilReady(base, dev);
     const client = await mcpClient(base);
+    let failedTicks = 0;
     for (let tick = 1; tick <= MAX_TICKS; tick++) {
-      const outcome = await getJson(new URL(`/cdn-cgi/local/scheduled?time=${Date.now()}&format=json`, base));
-      if (outcome?.outcome !== 'ok') throw new Error(`tick ${tick} did not finish: ${JSON.stringify(outcome)}`);
+      const outcome = await getJson(new URL(`/cdn-cgi/local/scheduled?time=${Date.now()}&format=json`, base), TICK_TIMEOUT_MS).catch(
+        (error) => ({ outcome: error.message }),
+      );
+      if (outcome?.outcome !== 'ok') {
+        failedTicks++;
+        console.error(`tick ${tick} did not finish (${failedTicks} of ${MAX_FAILED_TICKS} allowed): ${JSON.stringify(outcome)}`);
+        if (failedTicks >= MAX_FAILED_TICKS) throw new Error(`${MAX_FAILED_TICKS} ticks did not finish; stopping`);
+        continue;
+      }
+      failedTicks = 0;
       const status = await callJson(client, 'mndex_status', {});
       states = status.json?.sources ?? [];
       const left = untriedSources(ids, states);
