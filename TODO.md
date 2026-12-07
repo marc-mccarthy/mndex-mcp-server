@@ -88,8 +88,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       (an outage) on the last try, and the calendar pages 403. Use only what answers without getting past a bot check.
 - [ ] T-021 @ai Re-check `saint-paul-bids`: since 2026-12-06 every portal URL returns 200 with an empty body. Find
       whether the city moved its bids, and update the source or mark it skipped.
-- [ ] T-023 @ai Email alerts through Cloudflare Email Service (included in the $5 plan: 3,000 a month, then $0.35 per
-      1,000), built to switch on once a sending domain exists (T-029); webhook alerts already work.
 
 ## Issues
 
@@ -113,10 +111,13 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage).
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
 - [ ] T-029 @owner Pick a custom domain for MNdex and add it to Cloudflare. workers.dev works for the MCP server,
-      but email alerts (T-023) need a domain on Cloudflare DNS to send from; the account has none today.
+      but email alerts (T-023) need a domain on Cloudflare DNS to send from; the account has none today. Then onboard
+      it in Cloudflare Email Service and set `EMAIL_FROM` (for example `alerts@<domain>`) in `app.env`.
 
 ## Done
 
+- [x] T-023 Email alert digests (`mndex_alert_email`, at most one a day, Cloudflare Email Service binding `EMAIL`),
+      off until `EMAIL_FROM` is set (T-029) (2026-12-07, 9f65348).
 - [x] T-022 OAuth sign-in at `/oauth/mcp` with `@cloudflare/workers-oauth-provider` 1.2.4: consent page takes the
       customer's API key, grants slide 30 days while used and end a year after sign-in, dead grants are revoked
       (2026-12-07, fe9b44f and 34779d2).
