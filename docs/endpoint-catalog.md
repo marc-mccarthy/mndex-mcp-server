@@ -1328,3 +1328,16 @@ not changed since 2025-07-01; current Saint Paul licenses are under `saint-paul-
 The search is the permit search with `FilterModule: 10`. License contacts answer 412 (not public); the other
 calls the detail page makes (holds, inspections, fees, attachments, custom fields) are in
 `captures/saint-paul-licenses/endpoints.json`.
+
+### courtlistener
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/dockets-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/opinion-clusters-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/courts-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET    | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?list-type=2&prefix=bulk-data/` | `open` | docs | not built |
+| GET    | `https://www.courtlistener.com/api/rest/v4/search/` | `key` | docs | not built |
+
+The bulk keys are `bulk-data/<type>-<YYYY-MM-DD>.csv.bz2`, a new set each quarter; the S3 listing stops at early
+2025 keys. The REST API needs a token and, for a product, a commercial agreement.

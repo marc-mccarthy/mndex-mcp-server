@@ -1782,3 +1782,16 @@ PAID LAUNCH COMPLETE
   catalog, coverage and access options added.
   Next: Part 2, CourtListener bulk files (federal District of Minnesota and Minnesota appellate), then the Part 2
   schema and tool ideas.
+- 2026-12-07, Part 2 discovery: `courtlistener` (Free Law Project bulk data). Quarterly public-domain CSV snapshots
+  in S3 (`bulk-data/<type>-<date>.csv.bz2`; latest 2026-09-30): dockets 5.14 GB and opinion clusters 2.47 GB, every
+  court in one file, bzip2. Columns checked against `scripts/make_bulk_data.sh` (dockets carry no party table; names
+  only in `case_name_full`). Terms (read in a browser; plain clients get a CloudFront 403) forbid any FCRA use and
+  ask products to get a commercial agreement for the REST API, which also needs a token (125 requests a day).
+  `cost_model: free`, `automation_allowed: yes`, `status: needs-human`, priority 3: a Worker cannot read bzip2 and
+  the files are all-courts. Synthetic fixture from the column lists (no sample: the session cannot run bzip2),
+  source doc, registry, catalog, coverage and access options added.
+  NEEDS-HUMAN: for court cases, either approve a bzip2 library for a resumable Worker reader of the quarterly
+  CourtListener files (keeping only Minnesota court ids), or run a quarterly off-Worker filter that loads Minnesota
+  dockets into D1; or ask Free Law Project about a commercial API agreement.
+  Next: Part 2 schema (docs/schema/normalized.md mapping for every verified Part 2 source) and Part 2 tool ideas,
+  then PART 2 DISCOVERY COMPLETE.

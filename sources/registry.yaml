@@ -2343,3 +2343,29 @@
   status: verified
   priority: 2
   notes: Same EnerGov API as saint-paul-permits, FilterModule 10. ModuleName 8 business licenses (liquor, food, tobacco and other DSI licenses, number like DSIBLLIQ-000182-2025) and 9 trade competency cards (ventilation, steam/hot water and others, master and journeyworker). Details - GET licenses/business/{CaseId} and GET licenses/professional/{CaseId} (holder FirstName, LastName, Company). License contacts answer 412 (not public). Not yet checked that every license has an ApplicationDate; the ingest chunk must compare the monthly sums with the unfiltered total. Schema mapping waits for the Part 2 schema chunk.
+- id: courtlistener
+  name: CourtListener Bulk Data (Free Law Project) - federal District of Minnesota and Minnesota appellate dockets and opinions
+  agency: Free Law Project (non-profit), from federal PACER and Minnesota appellate court publications
+  part: 2
+  audience: lenders, insurers and B2B teams vetting a company for litigation history; journalists
+  level: state
+  record_type: court_case
+  access_method: bulk_file
+  url: https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/dockets-2026-09-30.csv.bz2
+  auth: none (bulk files); REST API needs a token
+  terms_summary: 'bulk files "free of known copyright restrictions" (CC Public Domain Mark 1.0); terms forbid using the data "as a factor in establishing an individual''s eligibility for credit, insurance, employment, government benefits, housing, or any other FCRA purpose"; API "If you need access for a product or a team, talk to us about a commercial agreement."; robots.txt answers 403 to plain HTTP clients'
+  terms_url: https://www.courtlistener.com/terms/
+  automation_allowed: yes
+  better_route: none for the bulk files; the REST API (Minnesota-only queries, daily freshness) needs a commercial agreement with Free Law Project
+  access_mode: stored
+  cost: free (bulk files); API commercial agreement price unknown
+  cost_model: free
+  update_frequency: quarterly (last day of March, June, September and December)
+  incremental_strategy: none from the source (full snapshots); quarterly full read filtered to Minnesota court ids, upsert by docket id with content_hash, removed_at for dockets that disappear (blocked or sealed)
+  est_records: not measured (all-courts dockets file is 5.14 GB bz2, opinion clusters 2.47 GB bz2, 2026-09-30)
+  join_keys: court_id + docket_number; cluster docket_id; party and company names only inside case_name / case_name_full (name_norm, possible matches, no shared identifier)
+  sample_path: none (bz2 files could not be decompressed in discovery)
+  fixture_path: fixtures/courtlistener.json
+  status: needs-human
+  priority: 3
+  notes: S3 bucket com-courtlistener-storage, keys bulk-data/<type>-<YYYY-MM-DD>.csv.bz2 (courts, dockets, opinion-clusters, opinions, citation-map, people-db, financial-disclosures); the bucket listing stops at early 2025 but newer keys answer HEAD. Columns verified from scripts/make_bulk_data.sh (dockets 54, clusters 37, courts 20). Workers' DecompressionStream has no bzip2 and the files cover every court, so the owner must approve a bzip2 library and a resumable reader, or run a quarterly off-Worker filter to Minnesota courts (expected ids mnd, mnb, minn, minnctapp, unchecked). Court results must carry the FCRA limit and "not an official record" notice.
