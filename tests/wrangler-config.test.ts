@@ -16,6 +16,7 @@ const ENV = {
   COMPATIBILITY_FLAGS: 'nodejs_compat, ',
   D1_DATABASE_NAME: 'mndex',
   D1_DATABASE_ID: 'db-id',
+  OAUTH_KV_NAMESPACE_ID: 'kv-id',
   WORKERS_DEV: 'true',
   PREVIEW_URLS: 'false',
   OBSERVABILITY_ENABLED: 'true',
@@ -28,7 +29,7 @@ const ENV = {
 };
 
 describe('buildConfig', () => {
-  it('builds the Worker config with the D1 binding', () => {
+  it('builds the Worker config with the D1 and OAuth KV bindings', () => {
     expect(buildConfig(ENV, '/repo')).toEqual({
       name: 'mndex',
       account_id: 'acct',
@@ -36,6 +37,7 @@ describe('buildConfig', () => {
       compatibility_date: '2026-11-01',
       compatibility_flags: ['nodejs_compat'],
       d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id', migrations_dir: '/repo/migrations' }],
+      kv_namespaces: [{ binding: 'OAUTH_KV', id: 'kv-id' }],
       triggers: { crons: ['0 * * * *'] },
       vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)', PRO_PAYMENT_LINK: '', BUSINESS_PAYMENT_LINK: '' },
       workers_dev: true,

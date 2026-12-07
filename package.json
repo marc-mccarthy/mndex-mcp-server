@@ -31,6 +31,7 @@
     "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy"
   },
   "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.4",
     "@modelcontextprotocol/server": "^2.4.0"
   },
   "devDependencies": {

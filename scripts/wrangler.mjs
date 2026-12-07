@@ -14,6 +14,7 @@ export const CLOUDFLARE_SETTINGS = [
   'COMPATIBILITY_FLAGS',
   'D1_DATABASE_NAME',
   'D1_DATABASE_ID',
+  'OAUTH_KV_NAMESPACE_ID',
   'WORKERS_DEV',
   'PREVIEW_URLS',
   'OBSERVABILITY_ENABLED',
@@ -76,6 +77,7 @@ export function buildConfig(env, root = ROOT) {
     d1_databases: [
       { binding: 'DB', database_name: env.D1_DATABASE_NAME, database_id: env.D1_DATABASE_ID, migrations_dir: join(root, 'migrations') },
     ],
+    kv_namespaces: [{ binding: 'OAUTH_KV', id: env.OAUTH_KV_NAMESPACE_ID }],
     triggers: { crons: [INGEST_CRON] },
     vars: {
       SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'),

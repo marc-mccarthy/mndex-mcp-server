@@ -47,19 +47,46 @@ export function clientAddress(request: Request): string {
   return /^[0-9a-f:]+$/i.test(ip) && ip.includes(':') ? ipv6Network(ip) : ip;
 }
 
-export async function resolveCaller(db: D1Database, request: Request, url: URL): Promise<Caller | Response> {
-  const key = keyFrom(request, url);
-  if (key instanceof Response) return key;
-  if (key === null) return { subject: `ip:${await hashApiKey(clientAddress(request))}`, customerId: null, plan: PLANS.free };
-  const customer = await db
+interface Customer {
+  id: number;
+  plan: string;
+}
+
+const customerCaller = (customer: Customer): Caller => ({
+  subject: `customer:${customer.id}`,
+  customerId: customer.id,
+  plan: planFor(customer.plan),
+});
+
+export async function customerForKey(db: D1Database, key: string): Promise<Customer | null> {
+  return db
     .prepare(
       `SELECT customers.id, customers.plan FROM api_keys JOIN customers ON customers.id = api_keys.customer_id
        WHERE api_keys.key_hash = ? AND api_keys.revoked_at IS NULL`,
     )
     .bind(await hashApiKey(key))
-    .first<{ id: number; plan: string }>();
+    .first<Customer>();
+}
+
+// An OAuth token names a customer, not a key: it stays good while the customer has any active key.
+export async function callerForCustomer(db: D1Database, customerId: number): Promise<Caller | null> {
+  const customer = await db
+    .prepare(
+      `SELECT id, plan FROM customers
+       WHERE id = ? AND EXISTS (SELECT 1 FROM api_keys WHERE customer_id = customers.id AND revoked_at IS NULL)`,
+    )
+    .bind(customerId)
+    .first<Customer>();
+  return customer === null ? null : customerCaller(customer);
+}
+
+export async function resolveCaller(db: D1Database, request: Request, url: URL): Promise<Caller | Response> {
+  const key = keyFrom(request, url);
+  if (key instanceof Response) return key;
+  if (key === null) return { subject: `ip:${await hashApiKey(clientAddress(request))}`, customerId: null, plan: PLANS.free };
+  const customer = await customerForKey(db, key);
   if (customer === null) return unauthorized('unknown or revoked API key');
-  return { subject: `customer:${customer.id}`, customerId: customer.id, plan: planFor(customer.plan) };
+  return customerCaller(customer);
 }
 
 function nextMidnightUtc(now: Date): string {

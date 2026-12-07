@@ -40,7 +40,7 @@ async function callerFor(env: Env, key: string): Promise<Caller> {
 }
 
 describe('localConfig', () => {
-  it('is local only: no account, a placeholder database id and the repo migrations', () => {
+  it('is local only: no account, placeholder database and KV ids and the repo migrations', () => {
     const config = localConfig('/repo');
     expect(config).not.toHaveProperty('account_id');
     expect(config).not.toHaveProperty('routes');
@@ -48,6 +48,7 @@ describe('localConfig', () => {
     expect(config.d1_databases).toEqual([
       { binding: 'DB', database_name: 'mndex-local', database_id: 'local', migrations_dir: '/repo/migrations' },
     ]);
+    expect(config.kv_namespaces).toEqual([{ binding: 'OAUTH_KV', id: 'local' }]);
   });
 
   it('points at the repo by default', () => {

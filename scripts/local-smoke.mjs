@@ -25,6 +25,7 @@ export function localConfig(root = ROOT) {
     compatibility_date: '2026-11-01',
     compatibility_flags: ['nodejs_compat'],
     d1_databases: [{ binding: 'DB', database_name: 'mndex-local', database_id: 'local', migrations_dir: join(root, 'migrations') }],
+    kv_namespaces: [{ binding: 'OAUTH_KV', id: 'local' }],
     vars: {
       SOURCE_REQUEST_DELAY_MS: '1000',
       SOURCE_USER_AGENT: 'MNdex local smoke test',
@@ -127,11 +128,44 @@ export async function callJson(client, name, args) {
   return { isError: result.isError === true, text, json: result.isError ? null : JSON.parse(text) };
 }
 
+async function oauthChecks(base) {
+  const resource = new URL('/oauth/mcp', base).href;
+  const metadata = await fetch(new URL('/.well-known/oauth-protected-resource/oauth/mcp', base));
+  const document = await metadata.json().catch(() => null);
+  check(
+    'the /oauth/mcp metadata names its authorization server',
+    metadata.ok && document?.resource === resource && document?.authorization_servers?.[0] === new URL(base).origin,
+    document ?? `status ${metadata.status}`,
+  );
+  const challenge = await fetch(resource, { method: 'POST' });
+  check(
+    '/oauth/mcp without a token is a 401 challenge',
+    challenge.status === 401 && (challenge.headers.get('WWW-Authenticate') ?? '').includes('resource_metadata='),
+    `status ${challenge.status}`,
+  );
+  const registration = await fetch(new URL('/oauth/register', base), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      client_name: 'MNdex local smoke',
+      redirect_uris: ['https://claude.ai/api/mcp/auth_callback'],
+      token_endpoint_auth_method: 'none',
+    }),
+  });
+  const client = await registration.json().catch(() => null);
+  check(
+    '/oauth/register accepts a dynamic registration',
+    registration.status === 201 && typeof client?.client_id === 'string',
+    client ?? `status ${registration.status}`,
+  );
+}
+
 async function runChecks(base, keys, tickMs) {
   const home = await fetch(base);
   check('GET / serves the home page', home.ok && (await home.text()).includes('MNdex'), `status ${home.status}`);
   const badKey = await fetch(new URL('/mcp', base), { method: 'POST', headers: { Authorization: 'Bearer mndex_wrong' } });
   check('a bad key is a 401', badKey.status === 401, `status ${badKey.status}`);
+  await oauthChecks(base);
 
   const anonymous = await mcpClient(base);
   const { tools } = await anonymous.listTools();

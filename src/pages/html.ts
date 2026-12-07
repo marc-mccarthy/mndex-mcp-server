@@ -21,12 +21,18 @@ ${body}
   return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...headers, ...NO_FRAMING } });
 }
 
-// One text field of a posted form, or null when the body is not a form or lacks the field.
-export async function formField(request: Request, name: string): Promise<string | null> {
+// Reads a posted form once; each field is its text, or null when the body is not a form or lacks the field.
+export async function formFields(request: Request): Promise<(name: string) => string | null> {
   const type = request.headers.get('Content-Type') ?? '';
-  if (!type.startsWith('application/x-www-form-urlencoded') && !type.startsWith('multipart/form-data')) return null;
+  const isForm = type.startsWith('application/x-www-form-urlencoded') || type.startsWith('multipart/form-data');
   // A malformed body is the sender's error: the caller answers with the form and a 400, not a 500.
-  const form = await request.formData().catch(() => null);
-  const value = form?.get(name);
-  return typeof value === 'string' ? value : null;
+  const form = isForm ? await request.formData().catch(() => null) : null;
+  return (name) => {
+    const value = form?.get(name);
+    return typeof value === 'string' ? value : null;
+  };
+}
+
+export async function formField(request: Request, name: string): Promise<string | null> {
+  return (await formFields(request))(name);
 }

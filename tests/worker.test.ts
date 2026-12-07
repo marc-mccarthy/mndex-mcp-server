@@ -23,7 +23,9 @@ import worker from '../src/worker.js';
 import { createTestDb } from './d1.js';
 
 let ENV: Env;
-const fetchWorker = (path: string) => worker.fetch(new Request(`https://mndex.example${path}`) as Parameters<typeof worker.fetch>[0], ENV);
+const CTX = {} as ExecutionContext;
+const fetchWorker = (path: string) =>
+  worker.fetch(new Request(`https://mndex.example${path}`) as Parameters<typeof worker.fetch>[0], ENV, CTX);
 
 beforeEach(() => {
   ENV = { DB: createTestDb() } as Env;
@@ -92,6 +94,7 @@ describe('worker', () => {
     const webhook = await worker.fetch(
       new Request('https://mndex.example/stripe/webhook', { method: 'POST', body: '{}' }) as Parameters<typeof worker.fetch>[0],
       ENV,
+      CTX,
     );
     expect(await webhook.json()).toEqual({ error: 'bad or expired Stripe-Signature' });
     const welcome = await fetchWorker('/welcome');
@@ -100,6 +103,7 @@ describe('worker', () => {
     const put = await worker.fetch(
       new Request('https://mndex.example/welcome', { method: 'PUT' }) as Parameters<typeof worker.fetch>[0],
       ENV,
+      CTX,
     );
     expect(put.status).toBe(405);
     expect(handlers).toHaveLength(0);
@@ -118,6 +122,7 @@ describe('worker', () => {
     const response = await worker.fetch(
       new Request('https://mndex.example/terms', { method: 'POST' }) as Parameters<typeof worker.fetch>[0],
       ENV,
+      CTX,
     );
     expect(response.status).toBe(405);
     expect(response.headers.get('Allow')).toBe('GET, HEAD');

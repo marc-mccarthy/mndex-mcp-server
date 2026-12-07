@@ -87,10 +87,13 @@ for that key. `/terms` and `/privacy` hold the terms and what is stored.
 | Pro      | $29 a month | 2,000              | 250         | 1        |
 | Business | $99 a month | 20,000             | 2,500       | 5        |
 
-Add the server's `/mcp` URL as a custom connector in Claude (Settings → Connectors). It speaks MCP
-over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a day per IP. With an API key,
-send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the connector URL, and the key's plan sets the
-daily limit. `mndex_status` is never counted. Over the limit, a tool
+To connect from claude.ai, add the custom connector (Settings → Connectors)
+`https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp` and sign in on the MNdex page it opens by pasting
+your MNdex API key (no key yet: `/signup`). The connection then runs on that key's account and plan.
+
+Any MCP client can also use the server's `/mcp` URL, over Streamable HTTP. Without a key it allows the Free plan's
+25 tool calls a day per IP. With an API key, send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the
+connector URL, and the key's plan sets the daily limit. `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
 
 Pro and Business are paid through Stripe Payment Links (`PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in
@@ -123,7 +126,7 @@ pnpm worker:dev
 
 `pnpm local:smoke` runs the whole Worker on your machine with no Cloudflare account and no 1Password: a local
 database in a temporary folder, a Pro and a Free test key, one ingest run that fetches nothing, and checks of the
-home page, a bad key, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
+home page, a bad key, the `/oauth/mcp` metadata, its 401 challenge and a client registration, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
 before every deploy.
 
 ### Deploy

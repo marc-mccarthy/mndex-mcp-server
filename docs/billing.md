@@ -20,11 +20,18 @@ plan, and Stripe keeps only a fee per payment.
 
 - An API key identifies each customer. Keys are random (32 bytes, `mndex_` prefix), shown once, and stored only
   as a SHA-256 hash in D1 (`customers`, `api_keys`).
-- Clients send the key as `Authorization: Bearer <key>`. claude.ai custom connectors cannot send headers
-  without OAuth, so `/mcp/k/<key>` also works; it is the connector URL a customer pastes into claude.ai.
+- Clients send the key as `Authorization: Bearer <key>`, or put it in the path: `/mcp/k/<key>`.
+- claude.ai (and its connector directory) signs in with OAuth at `/oauth/mcp`. A request there without a token gets a
+  401 pointing at `/.well-known/oauth-protected-resource/oauth/mcp`; the client registers (`/oauth/register`, or a
+  Client ID Metadata Document) and opens `/oauth/authorize`. That page shows the client's name, its verified domain
+  for a metadata-document client, the scope (`mndex`) and the host the access goes to, and asks for an API key in a
+  POST form bound to the browser by a one-time handle and cookie. A good key completes the grant for that key's
+  customer; a bad one shows the form again and grants nothing. Each `/oauth/mcp` call reads the customer from the
+  token and resolves the plan like a key, so limits, watchlists and alerts are the same; once the customer has no
+  active key, the token is refused. Tokens last an hour, refresh tokens 30 days from sign-in (library defaults), all in
+  the `OAUTH_KV` namespace.
 - `/signup` takes an email and shows a Free key on the page, at most 3 signups per hashed IP per UTC day. No email
   is sent, so ownership of the email is not checked.
-- OAuth (needed for the claude.ai directory listing) needs a package and is a later step.
 
 ## Stripe
 
@@ -110,7 +117,8 @@ Plain HTML from the Worker (`src/pages/public.ts`, `src/billing/signup.ts`, `src
 `pnpm local:smoke` (`scripts/local-smoke.mjs`) runs the whole Worker locally with no Cloudflare account and no
 1Password, and never uses `--remote` or deploys. It seeds a local D1 so every source is never due (the tick fetches
 nothing), adds a Pro and a Free key (the Free one over its daily limit) and a permit stamped between the watch item
-and the tick, then checks the home page, a bad key, the tool list, a Free call, a call over the limit, and a watch
+and the tick, then checks the home page, a bad key, the `/oauth/mcp` metadata, its 401 challenge and a client
+registration, the tool list, a Free call, a call over the limit, and a watch
 item and its alert.
 
 ## Launch steps (owner)
@@ -124,11 +132,13 @@ Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp
    `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
    key and webhook secret in the `MNdex` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
    URLs in `app.env`; each deploy uploads the two secrets.
-2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
+2. Add `global_fetch_strictly_public` to the `MNdex` item's `COMPATIBILITY_FLAGS`, so clients that sign in with a
+   Client ID Metadata Document can use `/oauth/mcp`; without it they must register through `/oauth/register`.
+3. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
    worker:deploy` does the same from your Mac.)
-3. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
+4. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
    save the default configuration (`/billing` fails until one exists).
-4. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+5. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
    (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
    `customer.subscription.deleted`.
-5. Send the connector link to the first prospects.
+6. Send the connector link to the first prospects.

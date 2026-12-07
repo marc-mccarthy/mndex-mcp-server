@@ -9,13 +9,16 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 
 - TypeScript on Cloudflare Workers; `@modelcontextprotocol/server` (`createMcpHandler`, `McpServer`).
 - D1 bound as `DB`. `docs/schema/normalized.md` defines the tables; `migrations/` creates them.
+- `@cloudflare/workers-oauth-provider` (`OAuthProvider`, combined mode) for `/oauth/*`, storing in the KV namespace bound
+  as `OAUTH_KV`.
 - pnpm, Node 26 (`.node-version`), Biome (`biome.json`), vitest with v8 coverage, wrangler. No build step: wrangler bundles
   `src/worker.ts` on deploy.
 - Releases: release-please on `main` bumps `package.json`, `src/version.ts` and `CHANGELOG.md`.
 
 ## Layout
 
-- `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
+- `src/worker.ts`: the Worker entry; `/oauth/*` and `/.well-known/oauth-*` go to `src/billing/oauth.ts`; `/mcp` and
+  `/mcp/k/<key>` resolve the caller and go to a per-request MCP
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
@@ -54,8 +57,14 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `/billing`, which takes a pasted key and sends a paying customer to the Stripe billing portal or shows a Free one
   Subscribe links; `signup.ts` serves `/signup`, which
   creates a Free customer and shows its key once, at most `SIGNUPS_PER_IP_PER_DAY` per hashed IP (counted in `usage`
-  as `signup:<hash>` through `countUnderDailyLimit`).
-- `src/pages/html.ts`: `htmlPage` (which forbids framing on every page), `escapeHtml` and `formField` for the
+  as `signup:<hash>` through `countUnderDailyLimit`). `oauth.ts` builds an `OAuthProvider` per request for that
+  request's origin (resource `<origin>/oauth/mcp`; token `/oauth/token`, registration `/oauth/register`, scope
+  `mndex`, CIMD only under `global_fetch_strictly_public`) and serves `/oauth/mcp` as the customer the token's props
+  name (`callerForCustomer`: refused once the customer has no active key); `authorize.ts` serves `/oauth/authorize`, the
+  consent page that takes a pasted API key (`customerForKey`) and completes the grant with `userId` and
+  `props.customerId` set to the customer id. OAuth tests share `tests/oauth-flow.ts` (register, consent, token) and
+  `tests/kv.ts` (an in-memory KV); `vitest.config.ts` aliases `cloudflare:workers` to `tests/cloudflare-workers.ts`.
+- `src/pages/html.ts`: `htmlPage` (which forbids framing on every page), `escapeHtml`, `formFields` and `formField` for the
   Worker's plain HTML pages and forms. `public.ts`: the home page (sources and their as-of dates from `ingest_state`,
   how to connect, the `/billing` form `BILLING_FORM`), `/terms`, `/privacy`, and `plansTable`, whose Subscribe links
   are the Payment Links (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK`) with a Free customer's `upgrade_token` as
@@ -161,9 +170,13 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
 - Biome skips `captures/`, `samples/` and Markdown under `docs/` (`biome.json`): the discovery run writes
   them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
+- `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
+  The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
+  plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
-- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets (`pnpm exec wrangler secret put`), not in
-  `app.env` or the built config; Stripe code throws when one is unset. Tests mock `fetch` and never call Stripe.
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex` item and each
+  deploy uploads the non-empty ones through `--secrets-file`; they never enter the built config. Stripe code throws
+  when one is unset. Tests mock `fetch` and never call Stripe.
 - `src/worker.ts` exports only its default handler: workerd treats every named export of the main module as an
   entrypoint and refuses to start on a plain constant. Vitest cannot catch this; `pnpm local:smoke` does.
