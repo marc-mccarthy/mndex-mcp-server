@@ -72,7 +72,7 @@ const PEOPLE: Person[] = [
     null,
     '2026-12-01T08:00:00Z',
   ],
-  [8, 'Jane Sample', 'JANE SAMPLE', 'unknown', 'facility', 'inspections', 1, null, 'st-cloud-permits', null, null],
+  [8, 'Jane Sample', 'JANE SAMPLE', 'unknown', 'facility', 'businesses', 1, null, 'st-cloud-permits', null, null],
   [9, 'JANE SAMPLE', 'JANE SAMPLE', 'person', 'permit_owner', 'permits', 99, null, 'minneapolis-permits', null, null],
 ];
 
@@ -168,7 +168,7 @@ describe('mndex_person_records', () => {
         entity_kind: 'unknown',
         role: 'facility',
         shared_key: null,
-        record_table: 'inspections',
+        record_table: 'businesses',
         record: null,
         source: source('st-cloud-permits', SOURCE_INFO['st-cloud-permits'].url, '2026-11-01T08:00:00Z'),
       },
@@ -220,6 +220,44 @@ describe('mndex_person_records', () => {
     });
     expect(roles(await call(db, { name: 'jane sample', role: 'license_holder' }))).toEqual(['license_holder']);
     expect(roles(await call(db, { name: 'jane sample', role: 'parcel_taxpayer' }))).toEqual([]);
+  });
+
+  it('summarizes a food inspection', async () => {
+    const db = await seeded();
+    await db
+      .prepare(
+        `INSERT INTO inspections (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+          facility_name, facility_license_ref, address, state_pin, inspection_type, inspected_on, score, violation_count)
+        VALUES (1, 'minneapolis-food-inspections', '1000001', ${PROVENANCE}, 'SAMPLE TACOS', 'LIC000002', '200 FICTION ST N',
+          '27053-002', 'Routine', '2026-10-26', 94, 2)`,
+      )
+      .run();
+    await db
+      .prepare(
+        `INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id, first_seen_at)
+        VALUES ('SAMPLE TACOS', 'SAMPLE TACOS', 'unknown', 'facility', 'inspections', 1, 'LIC000002', 'minneapolis-food-inspections',
+          '2026-11-01T08:00:00Z')`,
+      )
+      .run();
+    expect(body(await call(db, { name: 'Sample Tacos' })).matches).toEqual([
+      {
+        name: 'SAMPLE TACOS',
+        entity_kind: 'unknown',
+        role: 'facility',
+        shared_key: 'LIC000002',
+        record_table: 'inspections',
+        record: {
+          facility_license_ref: 'LIC000002',
+          address: '200 FICTION ST N',
+          state_pin: '27053-002',
+          inspection_type: 'Routine',
+          inspected_on: '2026-10-26',
+          score: 94,
+          violation_count: 2,
+        },
+        source: source('minneapolis-food-inspections', SOURCE_INFO['minneapolis-food-inspections'].url, '2026-11-01T08:00:00Z'),
+      },
+    ]);
   });
 
   it('pages with next_cursor in name order', async () => {

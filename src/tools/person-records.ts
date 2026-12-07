@@ -61,6 +61,9 @@ const DETAILS: Record<string, string> = {
   award_bidders: `SELECT b.id, a.agency_id, a.title, a.awardee_name, b.rank, b.bid_cents / 100.0 AS bid_dollars,
       COALESCE(a.awarded_on, a.bid_opened_on) AS awarded_on, NULL AS link
     FROM award_bidders b JOIN contract_awards a ON a.id = b.award_id WHERE b.id ${IDS}`,
+  inspections: `SELECT id, facility_license_ref, address, state_pin, inspection_type, inspected_on, score, violation_count,
+      NULL AS link
+    FROM inspections WHERE id ${IDS}`,
 };
 
 interface MatchRow {

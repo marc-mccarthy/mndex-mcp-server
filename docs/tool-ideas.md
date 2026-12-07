@@ -19,7 +19,7 @@ sections when their discovery finishes.
 | 6 | `new_permits` | Permits issued (or applied for) since a date, by city, county, type, valuation or contractor; leads for suppliers and subs | permits, permit_contacts |
 | 7 | `lookup_license` | A license by number, or license holders by name, type and status | licenses |
 | 8 | `contract_awards_for` | Awards and bid tabulations by agency, awardee or bidder name and date: who won, at what price, who else bid | contract_awards, award_bidders, opportunities |
-| 9 | `person_records` | Every Part 1 record where a name appears in its published role (parcel owner or taxpayer, license holder, permit party, awardee, bidder), as possible matches with the matching fields; joined only by a shared license number or PIN | people_index, then the record tables |
+| 9 | `person_records` | Every Part 1 record where a name appears in its published role (parcel owner or taxpayer, license holder, permit party, awardee, bidder, food facility), as possible matches with the matching fields; joined only by a shared license number or PIN | people_index, then the record tables |
 | 10 | `inspection_history` | Food inspections for a facility name or address: score, date and violations | inspections, inspection_violations |
 
 `mndex_status` already reports each source's freshness and last error from ingest_state.

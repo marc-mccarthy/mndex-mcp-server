@@ -37,7 +37,7 @@ finds a DLI license by number, or license holders by name, license type, status 
 marked as possible matches; `mndex_contract_awards_for` lists contract awards newest first, with every bid
 and the solicitation, filtered by agency, awardee or bidder name, title words and award dates;
 `mndex_person_records` lists every record where a name appears in its published role (parcel owner or
-taxpayer, license holder, permit party, awardee or bidder), as possible matches; `mndex_inspection_history`
+taxpayer, license holder, permit party, awardee, bidder or food facility), as possible matches; `mndex_inspection_history`
 lists Minneapolis food inspections newest first, with score and every violation, by facility name, food
 license number, address or parcel id. Each record comes with its source name, link and as-of date.
 

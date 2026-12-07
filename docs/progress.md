@@ -1147,3 +1147,9 @@ PART 1 DISCOVERY COMPLETE
   `dakota-county-bids`, `rochester-bids`, `brooklyn-park-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`,
   `eagan-bids`, `burnsville-bids`, `coon-rapids-bids`, `apple-valley-bids`, `minnetonka-bids`, `st-louis-park-bids`,
   `moorhead-bids`. Also: `person_records` gives a null summary for the new `facility` rows (inspections); add one.
+- 2026-12-07, Part 1 build: `person_records` inspection summary chunk. `src/tools/person-records.ts` now summarizes
+  `facility` matches on `inspections` (license ref, address, state_pin, type, date, score, violation count); the
+  tool description, README.md and docs/tool-ideas.md name the food facility role. The no-summary test row now
+  points at `businesses`. 11 tests pass (person-records, server); 100% coverage of person-records.ts; lint (the
+  known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier:
+  pre-test PASS; post-test PASS. Next: the verified Part 1 sources listed above, starting with `hennepin-septic`.
