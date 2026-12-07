@@ -47,6 +47,7 @@ describe('runIngest', () => {
       'moorhead-permits',
       'ramsey-county-opportunities',
       'dakota-county-bids',
+      'rochester-bids',
     ]);
   });
 

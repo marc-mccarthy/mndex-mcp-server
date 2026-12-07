@@ -60,6 +60,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'Ramsey County open and closed opportunities',
     url: 'https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county',
   },
+  'rochester-bids': {
+    name: 'City of Rochester bid and proposal requests',
+    url: 'https://www.rochestermn.gov/business-development/bid-proposal-requests/',
+  },
   'rochester-permits': {
     name: 'City of Rochester monthly building permit detail',
     url: 'https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER',

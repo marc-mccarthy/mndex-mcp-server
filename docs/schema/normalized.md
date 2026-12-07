@@ -243,7 +243,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id (people_index `shared_key` `connex:<id>`); Minnesota rows only |
 | `minneapolis-bids` | Event ID | title `Event Name`, category, posted `Start Date`, due `End Date`; tabulation bidders and totals to award_bidders by opportunity |
 | `saint-paul-bids` | event + company | title, `EventReference`, type, posted `OpenDate`, due `CloseDate`, description, buyer; awardee from `AwardedStatus=Yes`; tabulation to award_bidders |
-| `rochester-bids` | accordion title | title, posted and due from prose, PDF documents |
+| `rochester-bids` | accordion title | title (`Request for ...:` prefix removed; type from it), posted from "Opened:", due from the "... Due:" line (`due_at` with a time, else the day as `due_text`; closed once past, as items stay listed), PDF documents; the bidVAULT pointer item skipped |
 | `bloomington-bids` | project number | title, body, due (marked `Z`, read as Central), detail URL |
 | `brooklyn-park-bids` | name + packet URL | title, due `closing_date`, documents |
 | `maple-grove-bids` | `bidID` | CivicPlus Bids parser, bid number from the title; award sentence and bidder lines to contract_awards and award_bidders |

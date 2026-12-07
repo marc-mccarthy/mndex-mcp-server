@@ -1231,3 +1231,14 @@ PART 1 DISCOVERY COMPLETE
   one request export (stale "fetch details whose lastModified changed" doc line: fixed). Not taken: a yearless due day
   earlier than the last edit rolls to next year, so a page edited after its deadline would read as open; closed
   requests leave the listing, so this does not arise in practice. Next: `rochester-bids`.
+- 2026-12-07, Part 1 build: `rochester-bids` ingestion chunk. `src/ingest/rochester-bids.ts` checks daily: it reads
+  the Bid & Proposal Requests page, takes each GovStack accordion item (the "Electronic Bid Requests" bidVAULT
+  pointer skipped; an item with an empty title skipped), and upserts one row per title, marking the rest removed.
+  Title with its `Request for ...:` prefix removed (type from it), posted from "Opened:", due from the "... Due:" line
+  (`due_at` with a time, read as Minnesota time, else the day as `due_text`; closed once past, since items stay
+  listed), PDF links as documents. A page with no accordion at all throws rather than marking every row removed;
+  a page with only the pointer marks every request removed. Checked against the saved live page (the Link BRT RFQ,
+  due 2026-10-21 11:59 p.m.). 28 tests pass (rochester-bids, ingest-scheduler, new-bids); 100% coverage of the new
+  file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused.
+  Verifier: pre-test FAIL (unreachable `??` fallbacks and an untested minute-less time: fixed), PASS; post-test PASS.
+  Next: `brooklyn-park-bids`.
