@@ -248,7 +248,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `brooklyn-park-bids` | name + packet URL | title, closing date as `due_text` (closed the day after), PDF links as documents; source_as_of is the page's `modified` |
 | `maple-grove-bids` | `bidID` | CivicPlus Bids parser, bid number from the title; award sentence and bidder lines to contract_awards and award_bidders |
 | `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids` | `bidID` | CivicPlus Bids parser plus `Bid Number`; QuestCDN number from `Plan & Spec Available`, `Bid Number` or the description |
-| `eagan-bids` | contract number | title, due; award date, awardee, base bid from the award sentence |
+| `eagan-bids` | contract number | title, contract number, bids-received date as `due_text`, Ad for Bid PDF; `awarded` with an award sentence, else `closed`; award date, awardee (people_index `awardee`), base bid from the sentence to contract_awards; entries that drop off the page stay stored; source_as_of is the page's JSON-LD `dateModified` |
 | `burnsville-bids` | project number | title, number, Document Center link |
 | `coon-rapids-bids` | `news:<AID>`, `document:<id>`, else the link | title ("Solicitation for Proposals" as `rfp`, "Request for Quotations" as `rfq`), summary as description, link; a deadline with its year in the summary as `due_text` (closed the day after); no posted date in the widget |
 | `minnetonka-bids` | project number | title, numbers, due from prose, location, overview, engineer, QuestCDN number |

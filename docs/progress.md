@@ -1300,3 +1300,15 @@ PART 1 DISCOVERY COMPLETE
   taken: build the row once); post-test FAIL ("Request for Quotations" typed `other`: fixed, the test's expected
   value corrected to `rfq`), then PASS. Next: `eagan-bids`, `burnsville-bids`, `minnetonka-bids`,
   `st-louis-park-bids`, `moorhead-bids`.
+- 2026-12-07, Part 1 build: `eagan-bids` ingestion chunk. `src/ingest/eagan-bids.ts` reads the City of Eagan `/rfp`
+  page daily: each "Bids Previously Received" sentence becomes a bid keyed by City Contract number (`awarded` with
+  an award sentence, else `closed`; bids-received date as `due_text`; Ad for Bid PDF as a document, never fetched),
+  and each award becomes a `contract_awards` row (awardee, base bid, award date) with an `awardee` people_index row,
+  replaced when the award changes. Entries that drop off stay stored, as the source doc says; source_as_of is the
+  JSON-LD `dateModified`. Checked against the saved page (9 entries, 26-17's DBA awardee, 25-17 with no link).
+  53 tests pass (eagan-bids, ingest-scheduler, new-bids, search-bids, contract-awards-for, person-records); lint
+  (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused.
+  Verifier: pre-test FAIL (an untested empty-text branch; the test's expected rowsChanged was 4 where 3 rows
+  change: both fixed in the test), PASS; post-test PASS (nit taken: build the row once).
+  DECISION: the RFP section ("No current RFPs/SOQs.") is not read: free text with no example to parse yet.
+  Next: `burnsville-bids`, `minnetonka-bids`, `st-louis-park-bids`, `moorhead-bids`.

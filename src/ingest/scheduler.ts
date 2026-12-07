@@ -12,6 +12,7 @@ import { connex } from './connex.js';
 import { coonRapidsBids } from './coon-rapids-bids.js';
 import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
+import { eaganBids } from './eagan-bids.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { hennepinSeptic } from './hennepin-septic.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
@@ -82,6 +83,7 @@ export const SOURCES: IngestSource[] = [
   stCloudBids,
   appleValleyBids,
   coonRapidsBids,
+  eaganBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

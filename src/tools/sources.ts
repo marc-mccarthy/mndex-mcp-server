@@ -41,6 +41,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'Minnesota DLI license, registration and certificate export',
     url: 'https://www.dli.mn.gov/license-and-registration-lookup',
   },
+  'eagan-bids': { name: 'City of Eagan bids previously received and awarded', url: 'https://cityofeagan.com/rfp' },
   'hennepin-septic': {
     name: 'Hennepin County septic sites and permits (Natural Resources map)',
     url: 'https://gis.hennepin.us/naturalresources',

@@ -1,34 +1,3 @@
 {
-  "current_public_works": {
-    "questcdn_url": "https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&provider=7193&group=7193"
-  },
-  "bids_previously_received": [
-    {
-      "contract": "99-06",
-      "title": "2099 Example Pavement Rejuvenator (Area 2)",
-      "ad_for_bid_url": "/images/PublicWorks/Eng/99-06AdforBid.pdf",
-      "bids_received": "August 6, 2099",
-      "awarded_on": "October 6, 2099",
-      "awardee": "Example Asphalt Sealers, LLC",
-      "amount": "$116,841.37"
-    },
-    {
-      "contract": "99-17",
-      "title": "Example Sanitary Trunk Inspection",
-      "ad_for_bid_url": null,
-      "bids_received": "September 26, 2099",
-      "awarded_on": "October 7, 2099",
-      "awardee": "Example Pipe Services",
-      "amount": "$51,320.00"
-    }
-  ],
-  "requests_for_proposals": [],
-  "ad_for_bid": {
-    "contract": "99-06",
-    "title": "2099 Example Pavement Rejuvenator (Area 2)",
-    "questcdn_project": "99999999",
-    "bids_due": "10:30 A.M. on Thursday, August 6, 2099",
-    "items": [{ "item": "Example rejuvenating agent", "qty": "5,500", "unit": "GAL" }],
-    "published": ["Example Paper: July 9, 2099", "QuestCDN: July 8, 2099"]
-  }
+  "page_html": "<html><head><script type=\"application/ld+json\">{\"@type\":\"WebPage\",\"dateModified\":\"2099-11-18T00:00:00+00:00\"}</script></head><body><h2>Public Works Bids</h2><p><a href=\"https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=all&amp;provider=7193&amp;group=7193\">Current bids</a></p><details><summary>Bids Previously Received</summary>\n<ul>\n<li>Bids were received on August 6, 2099 for City Contract <a href=\"/images/PublicWorks/Eng/99-06AdforBid.pdf\">99-06</a>, 2099 Example Pavement Rejuvenator (Area 2). On October 6, 2099 the City Council awarded the contract to Example Asphalt Sealers, LLC for the base bid in the amount of $116,841.37.</li>\n<li>Bids were received on Sept. 10, 2099 for City Contract <a href=\"/images/PublicWorks/Eng/99-07AdforBid.pdf\" target=\"_blank\" rel=\"noopener\">99-07</a>, Example Pond JP-13 &amp; JP-13.1 Improvements.  On Sept. 15, 2099, the City Council awarded the contract to Example Waterproofing Company, Inc. DBA Example Specialty Contractors for the base bid in the amount of $347,670.85.</li>\n<li>Bids were received on September 26, 2099 for City Contract 99-17, Example Sanitary Trunk Inspection - Area 2.  On October 7, 2099, the City Council awarded the contract to Example Pipe Services for the base bid in the amount of $51,320.00.</li>\n<li>Bids were received on November 12, 2099 for City Contract 99-20, Example Well House Roof.</li>\n</ul>\n</details><h2 class=\"ada\">Requests for Proposals/ Statement of Qualifications</h2><p>No current RFPs/SOQs.</p></body></html>"
 }

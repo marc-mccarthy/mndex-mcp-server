@@ -1,6 +1,6 @@
 # City of Eagan Bids and RFPs
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Eagan's "Ads for Bid, Public Notices & Requests for Proposal" page (Joomla) has three parts: a link
 to the city's QuestCDN plan room for current Public Works bids (provider 7193, listed in
@@ -37,3 +37,5 @@ Bid URL. No IDs beyond the contract number. RFPs, when listed, are free text.
 
 9 awards listed on 2026-12-06; old entries drop off. Updated when the council awards (a few a month in the
 season). Incremental: fetch the one page daily and key entries by contract number; keep dropped entries.
+Ingestion reads only this list, not the RFP section (free text, empty so far) or the Ad for Bid PDFs (under the
+disallowed `/images/`); an entry with no award sentence yet is stored as a closed bid.
