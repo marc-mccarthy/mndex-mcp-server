@@ -1436,3 +1436,26 @@ No bot clause, but commercial use of DNR data needs a signed DNR Data License Ag
 | GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `open` | docs | not built |
 
 Commercial use needs the same signed DNR Data License Agreement as `dnr-lakefinder`.
+
+### mndot-511
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://api-511x-mn.carsprogram.org/events/map-features` | `unclear` | sample, capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/cameras/map-features`, `https://api-511x-mn.carsprogram.org/custom/map-features` | `unclear` | capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/cms/messages/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/campaigns/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/floodgates/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/webAppOnlyFloodgates/status/ACTIVE` | `unclear` | capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/locations/popular-routes`, `https://api-511x-mn.carsprogram.org/locations/popular-areas`, `https://api-511x-mn.carsprogram.org/rest-areas`, `https://api-511x-mn.carsprogram.org/rwis`, `https://api-511x-mn.carsprogram.org/signs`, `https://api-511x-mn.carsprogram.org/avl`, `https://api-511x-mn.carsprogram.org/commercial` | `unclear` | capture, docs | not built |
+| GET    | `https://new.511mn.org/configs/main.json`, `https://511mn.org/data/popular-areas.json` | `unclear` | capture | not built |
+| GET    | `https://mn.carsprogram.org/hub/data/feu-t.xml`, `https://mn.carsprogram.org/hub/data/feu-g.xml`, `https://mn.carsprogram.org/hub/data/feu-m.xml`, `https://mn.carsprogram.org/hub/data/feu-w.xml`, `https://mn.carsprogram.org/hub/data/waze/cifs.xml` | `login` | docs | not built |
+
+511mn.org shows no terms; the official XML feeds need a login requested from Castle Rock
+([docs/sources/mndot-511.md](sources/mndot-511.md)).
+
+### mndot-wzdx
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://mn.carsprogram.org/carsapi_v1/api/wzdx` | `open` | sample | not built |
+| GET    | `https://mn.carsprogram.org/hub/index.jsf` | `open` | docs | not built |
+
+CC0 public domain, stated in the feed header.

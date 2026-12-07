@@ -130,3 +130,5 @@ Statewide:
 | ----------- | ------- |
 | Lakes and fishing | none yet: `dnr-lakefinder` (needs-human: every lake's size, depth, fish and invasive species, surveys, ice and water levels as free JSON, but DNR requires a signed Data License Agreement for commercial use) |
 | Parks, trails and water accesses | none yet: `dnr-commons` (needs-human: 3,025 public water accesses, 83 state park units, state trails and forest campgrounds as free FeatureServers, under the same DNR agreement) |
+| Road conditions and closures | `mndot-511` (live: every active 511 event statewide, 681 on 2026-12-07: winter driving conditions, closures, crashes, maintenance, weight and length limits) |
+| Road construction | `mndot-wzdx` (live, CC0: 123 MnDOT work zones with roads, direction, mileposts, dates and impact, updated every minute); construction events also in `mndot-511` |

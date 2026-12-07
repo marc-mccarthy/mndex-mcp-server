@@ -2146,3 +2146,11 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   `dnr-lakefinder` (one form can list both). DNR fishing regulations, seasons and stocking reports are DNR web
   pages under the same site terms, so they wait on the same agreement; not captured separately.
   Next: Part 3 discovery, MnDOT road conditions and construction (511).
+- 2026-12-07, Part 3 discovery: `mndot-511` and `mndot-wzdx` (MnDOT road conditions, closures and construction).
+  511mn.org is a CARS app whose `api-511x-mn.carsprogram.org/events/map-features` returns every active event
+  statewide (681 on 2026-12-07, 5.4 MB GeoJSON, max-age 30): verified, live, `automation_allowed: unclear` (no
+  terms, reuse or bot clause found; no robots.txt), `cost_model: free`; the official CARS XML feeds need a login
+  requested from Castle Rock (better_route, docs/access-options.md). The MnDOT feed hub also links a WZDx 4.0
+  work-zone feed with no login (`mn.carsprogram.org/carsapi_v1/api/wzdx`, 123 work zones, CC0 public domain in its
+  header): verified, live. Captured, sampled, fixtures written.
+  Next: Part 3 discovery, Metropolitan Council transit (GTFS and real time).

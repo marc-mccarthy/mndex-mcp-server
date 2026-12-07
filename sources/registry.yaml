@@ -2603,3 +2603,55 @@
   status: needs-human
   priority: 2
   notes: 'Layers - struc_water_access_sites (access_name, administrator, county_name, directions, launch_type, ramp_surface, ramps, docks, parking spaces, toilets, dow_lake_id, lake_name, water_body_acres, ...), bdry_dnr_lrs_prk (state parks, recreation areas and waysides), trans_state_trails_minnesota and trans_state_park_trails_roads (trail uses as 0/1 flags, surface, length), struc_state_forest_campgrounds, struc_dnr_wld_mgmt_areas_pub, bdry_dnr_leg_hunting_prk_pub. All under https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/<layer>/FeatureServer, maxRecordCount paging as mpca-wimn. Every DNR layer checked points to the DNR GIS Data License Agreement, and the commercial-use form covers Commons datasets, so one signed agreement listing these layers and the LakeFinder data would cover both entries.'
+- id: mndot-511
+  name: Minnesota 511 traveler information (road conditions, closures, crashes, construction, truck restrictions)
+  agency: Minnesota Department of Transportation (MnDOT), run on Castle Rock ITS CARS
+  part: 3
+  audience: drivers, truckers, residents, visitors, journalists, local government
+  level: state
+  record_type: transportation
+  access_method: page_json
+  url: https://api-511x-mn.carsprogram.org/events/map-features
+  auth: none
+  terms_summary: 'No terms of use, reuse or bot clause found: 511mn.org is a JavaScript app with no robots.txt (every path returns the app) and its help pages have no server text; the API host has no robots.txt either (returns {"healthy":true}). The official CARS XML feeds (mn.carsprogram.org/hub: "This service is provided by the Minnesota Department of Transportation.") need a login from the CARS XML Feed Request Form; no price is stated. The castlerockits.com website terms ban robots on castlerockits.com itself, not on 511mn.org or its API.'
+  terms_url: https://mn.carsprogram.org/hub/index.jsf
+  automation_allowed: unclear
+  better_route: the official CARS XML feeds (FEU-t, FEU-g, FEU-m, FEU-w at https://mn.carsprogram.org/hub/) after requesting a login through https://www.castlerockits.com/xml-data-feeds (no price stated)
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: real time (Cache-Control max-age=30; events carry an updated time in ms)
+  incremental_strategy: none needed (live); the whole statewide list is one 5.4 MB response with a weak ETag, cached by MNdex per query for a few minutes
+  est_records: 681 active events on 2026-12-07 (253 normal driving, 177 frost risk, 19 construction work, 18 maintenance, closures, crashes, weight and length limits)
+  join_keys: route (MN 244, I-94), point and bounds (eventReport.location fipsCode is the state's, 27), event id (MNSEG-, MNCARS-)
+  sample_path: samples/mndot-511/
+  fixture_path: fixtures/mndot-511.json
+  status: verified
+  priority: 1
+  notes: 'Other endpoints the app calls - cameras/map-features, custom/map-features, cms/messages|campaigns|floodgates/status/ACTIVE, locations/popular-routes, rest-areas, rwis, signs, avl (plows), commercial; config at new.511mn.org/configs/main.json. The road condition segments (MNSEG-) are winter driving reports; MNCARS- events are incidents, closures and work. Live per DATA DESIGN 1: the data changes faster than any schedule. Work zones also come from the public-domain WZDx feed (mndot-wzdx).'
+- id: mndot-wzdx
+  name: MnDOT Work Zone Data Exchange (WZDx) feed
+  agency: Minnesota Department of Transportation (MnDOT), published by Castle Rock ITS CARS
+  part: 3
+  audience: drivers, truckers, contractors, residents, journalists, local government
+  level: state
+  record_type: transportation
+  access_method: api
+  url: https://mn.carsprogram.org/carsapi_v1/api/wzdx
+  auth: none
+  terms_summary: 'Feed header road_event_feed_info.license: "https://creativecommons.org/publicdomain/zero/1.0/" (CC0, public domain); publisher "MnDOTCastleRock"; linked without login from the MnDOT feed hub (mn.carsprogram.org/hub: "This service is provided by the Minnesota Department of Transportation.")'
+  terms_url: https://mn.carsprogram.org/hub/index.jsf
+  automation_allowed: yes
+  better_route: none
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: every 60 seconds (feed update_frequency 60)
+  incremental_strategy: none needed (live); one 204 KB GeoJSON response, cached per query
+  est_records: 123 work zones on 2026-12-07
+  join_keys: road_names, direction, mileposts, start and end dates, point geometry
+  sample_path: samples/mndot-wzdx/
+  fixture_path: fixtures/mndot-wzdx.json
+  status: verified
+  priority: 1
+  notes: 'WZDx 4.0 (USDOT standard). Each feature - id, core_details (event_type work-zone, road_names, direction, description, update_date), beginning/ending_milepost and accuracy, start_date, end_date and accuracy, event_status (pending, active, planned, completed), vehicle_impact, location_method, types_of_work, MultiPoint geometry, bbox as [minLat, minLon, maxLat, maxLon]. No county or city: filter by point. The CARS API console is at https://mn.carsprogram.org/carsapi_v1/console/#/.'
