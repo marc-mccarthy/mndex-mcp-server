@@ -2364,3 +2364,18 @@ PART 3 DISCOVERY COMPLETE
   verifier measured 100% coverage of the new file.
   Next: Part 3 build, `air_quality` (waits on the owner's AirNow form; check docs/progress.md), else
   `impaired_waters` (`mpca-impaired-waters` live).
+- 2026-12-07, Part 3 build: `mndex_impaired_waters` (`src/tools/impaired-waters.ts`): live over MPCA's 2024
+  impaired waters FeatureServer (layer 13 lakes, layer 7 streams), by name, county, assessment unit id or impairment
+  words (at least one; text must hold a letter or digit, quotes doubled), both layers merged in name order, the
+  whole match list kept a day in live_cache and paged by offset. Each water carries its impairments, each
+  pollutant's first-listed year and affected use, new-in-2024 and TMDL lists, watershed, source and as-of date (EPA
+  approval, 2024-04-25); every answer carries MPCA's disclaimer, which its metadata requires to go with the data.
+  A layer that hits its transfer limit is an error asking to narrow the search. Tests in
+  tests/impaired-waters.test.ts.
+  DECISION: lakes and streams only; beaches, wetlands and waters partly within reservations have no sample of their
+  layer's fields yet. docs/tool-ideas.md updated.
+  The first pre-test verifier failed on Biome formatting and blank text inputs matching everything (both fixed, with a
+  test); the second passed (its note taken: the county normalised once for the where clause and the cache key); the
+  after-tests verifier passed. 18 tests (with tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
+  The air quality form is still not recorded as done, so `air_quality` still waits.
+  Next: Part 3 build: any Part 3 tool in docs/tool-ideas.md still unbuilt, then PART 3 COMPLETE checks.

@@ -7,6 +7,7 @@ import { businessProfile, businessProfileInput } from './tools/business-profile.
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { environmentalSites, environmentalSitesInput } from './tools/environmental-sites.js';
+import { impairedWaters, impairedWatersInput } from './tools/impaired-waters.js';
 import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-history.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
@@ -390,6 +391,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     (args) => metered(() => transitDepartures(env, args)),
+  );
+  server.registerTool(
+    'mndex_impaired_waters',
+    {
+      title: 'Impaired waters',
+      description:
+        "Whether a Minnesota lake or stream is on the MPCA's impaired waters list (2024, approved by EPA), fetched live and kept a day, in name order. Search by name, county, assessment unit id (a DNR lake id such as 27-0133-00) or impairment (mercury in fish is Hg-F; also nutrients, E. coli, chloride, PFOS). Each water carries its impairments, the year each was first listed and the use it harms (AQC aquatic consumption, AQR aquatic recreation, AQL aquatic life), which impairments are new in 2024 and which have an approved TMDL study, its watershed, the source name, link and as-of date, and MPCA's disclaimer, which must be passed on with the data.",
+      inputSchema: impairedWatersInput,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) => metered(() => impairedWaters(env, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

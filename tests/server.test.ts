@@ -59,6 +59,7 @@ describe('mndex_status', () => {
       'mndex_road_construction',
       'mndex_school_info',
       'mndex_transit_departures',
+      'mndex_impaired_waters',
       'mndex_watch_add',
       'mndex_watch_list',
       'mndex_watch_remove',

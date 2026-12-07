@@ -70,7 +70,9 @@ Department of Education's school locations (answers kept a day) by name, city, c
 and radius, with each public school's NCES enrollment by grade and race, teachers and lunch eligibility, and for a
 point the district and attendance-area schools that serve it; `mndex_transit_departures` gives the next departures
 and alerts at a Twin Cities transit stop from Metro Transit's NexTrip (answers kept 30 seconds), by stop number and
-optional route. Each record comes with its source name, link and as-of date.
+optional route; `mndex_impaired_waters` tells whether a lake or stream is on the MPCA's 2024 impaired waters list
+(asked live, answers kept a day), by name, county, lake id or impairment, with each pollutant, the year it was first
+listed and the use it harms, and MPCA's disclaimer. Each record comes with its source name, link and as-of date.
 
 ## Use
 

@@ -183,6 +183,10 @@ export const LIVE_SOURCE_INFO: Record<string, SourceInfo> = {
   },
   'nces-ccd': { name: 'NCES Common Core of Data, public school characteristics', url: 'https://nces.ed.gov/ccd/' },
   'metro-transit': { name: 'Metro Transit NexTrip real-time departures', url: 'https://svc.metrotransit.org/' },
+  'mpca-impaired-waters': {
+    name: 'MPCA impaired waters list, 2024, approved by EPA (Minnesota Geospatial Commons)',
+    url: 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer',
+  },
 };
 
 export interface SourceRef {
