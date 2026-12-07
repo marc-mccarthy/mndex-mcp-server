@@ -1,5 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
+import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
 import { dollars, errorMessage, errorResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
@@ -33,37 +34,8 @@ interface Provenance {
   fetched_at: string;
 }
 
-interface BusinessLicenseRow extends Provenance {
-  id: number;
+interface MatchedLicenseRow extends BusinessLicenseRow {
   matched_by: string;
-  license_number: string | null;
-  agency_id: string | null;
-  city_name: string | null;
-  category: string;
-  license_type: string | null;
-  license_subtype: string | null;
-  name: string | null;
-  dba_name: string | null;
-  entity_form: string | null;
-  status: string;
-  status_raw: string | null;
-  applied_on: string | null;
-  issued_on: string | null;
-  expires_on: string | null;
-  address: string | null;
-  zip: string | null;
-  state_pin: string | null;
-  business_ref: string | null;
-  units: number | null;
-  detail_url: string | null;
-}
-
-interface ContactRow {
-  business_license_id: number;
-  role: string;
-  role_raw: string | null;
-  name: string;
-  address: string | null;
 }
 
 interface ContractRow extends Provenance {
@@ -132,7 +104,7 @@ function businessLicenses(db: D1Database, words: string[], limit: number) {
   const name = startsWithWords('name_norm');
   const dba = startsWithWords('dba_name_norm');
   const contact = `id IN (SELECT business_license_id FROM license_contacts WHERE ${startsWithWords('name_norm')})`;
-  return rows<BusinessLicenseRow>(
+  return rows<MatchedLicenseRow>(
     db,
     `SELECT *, CASE WHEN ${name} THEN 'name' WHEN ${dba} THEN 'dba' ELSE 'contact' END AS matched_by
       FROM business_licenses WHERE removed_at IS NULL AND (${name} OR ${dba} OR ${contact})
@@ -140,47 +112,6 @@ function businessLicenses(db: D1Database, words: string[], limit: number) {
     [...words, ...words, ...words, ...words, ...words],
     limit,
   );
-}
-
-async function contactsOf(db: D1Database, licenses: BusinessLicenseRow[]): Promise<ContactRow[]> {
-  if (licenses.length === 0) return [];
-  const { results } = await db
-    .prepare(
-      `SELECT business_license_id, role, role_raw, name, address FROM license_contacts
-        WHERE business_license_id IN (SELECT value FROM json_each(?)) ORDER BY id`,
-    )
-    .bind(JSON.stringify(licenses.map((license) => license.id)))
-    .all<ContactRow>();
-  return results;
-}
-
-function toBusinessLicense(row: BusinessLicenseRow, contacts: ContactRow[]) {
-  return {
-    matched_by: row.matched_by,
-    license_number: row.license_number,
-    business_ref: row.business_ref,
-    agency_id: row.agency_id,
-    city_name: row.city_name,
-    category: row.category,
-    license_type: row.license_type,
-    license_subtype: row.license_subtype,
-    name: row.name,
-    dba_name: row.dba_name,
-    entity_form: row.entity_form,
-    status: row.status,
-    status_raw: row.status_raw,
-    applied_on: row.applied_on,
-    issued_on: row.issued_on,
-    expires_on: row.expires_on,
-    address: row.address,
-    zip: row.zip,
-    state_pin: row.state_pin,
-    units: row.units,
-    contacts: contacts
-      .filter((contact) => contact.business_license_id === row.id)
-      .map(({ role, role_raw, name, address }) => ({ role, role_raw, name, address })),
-    source: sourceRef(row.source_id, row.detail_url, asOf(row)),
-  };
 }
 
 function toContract(row: ContractRow) {
@@ -285,10 +216,13 @@ async function profile(db: D1Database, words: string[], limit: number) {
       limit,
     ),
   ]);
-  const contacts = await contactsOf(db, licenses.items);
+  const contacts = await businessLicenseContacts(db, licenses.items);
   return {
     notice: NOTICE,
-    business_licenses: { items: licenses.items.map((row) => toBusinessLicense(row, contacts)), more: licenses.more },
+    business_licenses: {
+      items: licenses.items.map((row) => ({ matched_by: row.matched_by, ...toBusinessLicense(row, contacts) })),
+      more: licenses.more,
+    },
     contracts: { items: contracts.items.map(toContract), more: contracts.more },
     payments: { items: payments.items.map(toPayment), more: payments.more },
     dli_licenses: { items: dli.items.map(toDliLicense), more: dli.more },

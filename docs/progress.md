@@ -2040,3 +2040,14 @@ PART 2 DISCOVERY COMPLETE
   DECISION: only `mmb-transparency` rows, since the other contract_awards sources are bid awards that
   `mndex_contract_awards_for` already serves.
   Next: Part 2 tools, `new_business_licenses`.
+- 2026-12-07, Part 2 build: `new_business_licenses` tool (`src/tools/new-business-licenses.ts`,
+  `mndex_new_business_licenses`). Business licenses dated on or after `since` by issue date (default), application
+  date, `first_seen` (new to MNdex) or `changed` (new or changed, the alert feed), filtered by city, county FIPS,
+  category, license type or subtype words and status, newest first, with each license's published contacts, its
+  first-seen and changed stamps, source name, link and as-of date; the cursor is tied to its date kind. The business
+  license row shape and contacts lookup moved from `business-profile.ts` to the shared `src/tools/business-licenses.ts`
+  (as `permits.ts`), with `business_profile` output unchanged. One pre-test verifier (PASS; a note that the city
+  description says "exact name" while the match ignores case, kept to match `new_permits`) and one post-test verifier
+  (PASS). `tests/new-business-licenses.test.ts`, `tests/business-profile.test.ts` and `tests/server.test.ts` 21
+  passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  Next: Part 2 tools, `search_business_licenses`.

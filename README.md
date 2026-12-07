@@ -44,7 +44,9 @@ license number, address or parcel id; `mndex_business_profile` shows one busines
 licenses with their published owners, officers and contacts, state contracts and bid awards, state payments by
 budget year, DLI licenses, MPCA environmental sites and permits pulled, all as possible matches;
 `mndex_state_contracts` lists state agency contracts by payee name (as possible matches), agency, contract type,
-amount and start or end dates, newest first or ending soonest to find contracts coming up for re-bid. Each record comes
+amount and start or end dates, newest first or ending soonest to find contracts coming up for re-bid;
+`mndex_new_business_licenses` lists city and state business licenses issued, applied for, new or changed since a
+date, filtered by city, county, category, type or status, with their published owners and contacts. Each record comes
 with its source name, link and as-of date.
 
 ## Use

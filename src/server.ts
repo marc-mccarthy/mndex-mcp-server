@@ -9,6 +9,7 @@ import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-hi
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
+import { newBusinessLicenses, newBusinessLicensesInput } from './tools/new-business-licenses.js';
 import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
@@ -258,6 +259,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => stateContracts(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_new_business_licenses',
+    {
+      title: 'New business licenses',
+      description:
+        'Minnesota city and state business licenses (liquor, rental, food, tobacco, trade cards, health facilities) dated since a date, newest first: by issue or application date, or by when MNdex first saw or last saw a change in them (the alert feed). Filter by city, county, category, license type words or status. Each license carries its holder, DBA, status, dates, address, published owners, officers and contacts, its source name, link and as-of date.',
+      inputSchema: newBusinessLicensesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => newBusinessLicenses(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
