@@ -1365,3 +1365,7 @@ PART 1 DISCOVERY COMPLETE
   `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS.
   Next: the Part 1 build list in docs/tool-ideas.md and the registry: find any verified, in-scope Part 1 source
   with no ingestion yet.
+- 2026-12-07, Part 1 build: session end. Verified Part 1 sources still without ingestion (from the registry):
+  `spps-bids`, `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`,
+  `roseville-permits` (`minneapolis-bids` is skipped behind Cloudflare and `saint-paul-bids` is BLOCKED, both
+  logged above). Next: `spps-bids`, then the others in that order.
