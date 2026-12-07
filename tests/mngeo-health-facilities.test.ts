@@ -288,10 +288,48 @@ describe('mngeo-health-facilities', () => {
     await expect(ingestMngeoHealthFacilities(context(createTestDb(), layers.fetch, NOW, null))).rejects.toThrow('read it in pages');
   });
 
-  it('fails when a facility is listed twice', async () => {
-    const layers = fakeLayers([hospital(0)], [hospital(0)]);
+  // Facility 733 as the nursing layer listed it on 2026-12-07, at objectids 299 and 300; the administrator is made up.
+  const villas = (objectid: number, overrides: Attributes = {}): Attributes => ({
+    objectid,
+    hfid: 733,
+    name: 'THE VILLAS AT OSSEO LLC',
+    address: '501 2ND STREET SE',
+    city: 'OSSEO',
+    zip: 55369,
+    adminstrator: 'JANE SAMPLE',
+    license_type: 'For-Profit Limited Liability Company',
+    provider_type: 'SKILLED NURSING FACILITY/NURSING FACILIT',
+    ...overrides,
+  });
+
+  it('stores a facility listed twice with the same details once, skipping nothing', async () => {
+    const db = createTestDb();
+    const ctx = context(db, fakeLayers([hospital(0)], [villas(299), villas(300)]).fetch, NOW, null);
+    expect(await ingestMngeoHealthFacilities(ctx)).toMatchObject({ done: true });
+    expect(await rows(db, `SELECT source_record_id FROM business_licenses ORDER BY source_record_id`)).toEqual([
+      { source_record_id: '733:SKILLED NURSING FACILITY/NURSING FACILIT' },
+      { source_record_id: '9001:HOSPITAL' },
+    ]);
+    expect(ctx.skips).toEqual({ checked: 3, skipped: 0, first: null });
+  });
+
+  it('skips and counts the second listing of a facility whose details differ', async () => {
+    const db = createTestDb();
+    const nursing = [villas(299), villas(300, { adminstrator: 'JOHN SAMPLE' }), hospital(1)];
+    const ctx = context(db, fakeLayers([hospital(0)], nursing).fetch, NOW, null);
+    expect(await ingestMngeoHealthFacilities(ctx)).toMatchObject({ done: true });
+    expect(await rows(db, `SELECT name FROM license_contacts`)).toEqual(expect.arrayContaining([{ name: 'JANE SAMPLE' }]));
+    expect(ctx.skips).toEqual({
+      checked: 4,
+      skipped: 1,
+      first: 'mngeo-health-facilities: facility 733:SKILLED NURSING FACILITY/NURSING FACILIT is listed twice with different details',
+    });
+  });
+
+  it('fails when most of a layer cannot be read', async () => {
+    const layers = fakeLayers([hospital(0)], [villas(299, { hfid: null }), villas(300, { provider_type: ' ' }), villas(301)]);
     await expect(ingestMngeoHealthFacilities(context(createTestDb(), layers.fetch, NOW, null))).rejects.toThrow(
-      'facility 9001:HOSPITAL is listed twice',
+      '2 of 3 records could not be read, more than half; the first: mngeo-health-facilities: objectid 299 has no whole-number hfid ("null")',
     );
   });
 });

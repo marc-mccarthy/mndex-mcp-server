@@ -96,7 +96,7 @@ async function fetchCsv(fetch: SourceFetch, url: string, what: string): Promise<
     const text = await response.text();
     if (text.includes('browser is not supported')) {
       throw new Error(
-        `${SOURCE_ID}: Oracle BI refused the user agent; SOURCE_USER_AGENT must look like a browser (start with Mozilla/5.0)`,
+        `${SOURCE_ID}: Oracle BI refused the user agent; it needs a browser product token in SOURCE_USER_AGENT, such as Firefox/<version> or Chrome/<version> ("Mozilla/5.0" alone is not enough)`,
       );
     }
     throw new Error(`${SOURCE_ID}: the ${what} export answered ${type || 'no content type'} instead of CSV`);

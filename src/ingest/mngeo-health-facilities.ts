@@ -1,4 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
+import { BadRecord, readEach } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 const SOURCE_ID = 'mngeo-health-facilities';
@@ -77,9 +78,9 @@ function text(value: string | number | null | undefined): string | null {
 export function toFacility(attributes: Attributes): Facility {
   const hfid = attributes.hfid;
   if (typeof hfid !== 'number' || !Number.isInteger(hfid))
-    throw new Error(`${SOURCE_ID}: objectid ${attributes.objectid} has no whole-number hfid ("${hfid}")`);
+    throw new BadRecord(`${SOURCE_ID}: objectid ${attributes.objectid} has no whole-number hfid ("${hfid}")`);
   const providerType = text(attributes.provider_type);
-  if (providerType === null) throw new Error(`${SOURCE_ID}: hfid ${hfid} has no provider_type`);
+  if (providerType === null) throw new BadRecord(`${SOURCE_ID}: hfid ${hfid} has no provider_type`);
   const name = text(attributes.name);
   const address = text(attributes.address);
   const city = text(attributes.city);
@@ -178,11 +179,14 @@ export async function ingestMngeoHealthFacilities(context: IngestContext): Promi
   const facilities = new Map<string, Facility>();
   for (const url of LAYER_URLS) {
     if (!hasBudget(context.budget)) return pause(0);
-    for (const attributes of await fetchLayer(context, url)) {
+    readEach(context, await fetchLayer(context, url), (attributes) => {
       const facility = toFacility(attributes);
-      if (facilities.has(facility.id)) throw new Error(`${SOURCE_ID}: facility ${facility.id} is listed twice`);
+      const listed = facilities.get(facility.id);
+      // The nursing layer lists some facilities twice, row for row the same but the objectid; that copy is dropped.
+      if (listed !== undefined && JSON.stringify(listed) !== JSON.stringify(facility))
+        throw new BadRecord(`${SOURCE_ID}: facility ${facility.id} is listed twice with different details`);
       facilities.set(facility.id, facility);
-    }
+    });
   }
   const all = [...facilities.values()];
   let rowsChanged = 0;

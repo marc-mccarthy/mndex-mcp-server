@@ -1,6 +1,7 @@
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, monthDateToIso, normalizeAddress, normalizeName } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
+import { BadRecord, readEach, readOneAsync, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'moorhead-permits';
@@ -12,6 +13,9 @@ const CHUNK_ROWS = 100;
 const PERMIT = /^PB\d{2}-\d+$/;
 const DATE = /^(\d{2})\/(\d{2})\/(\d{2})$/;
 const PARCEL = /^\d{2}\.\d{3}\.\d{4}$/;
+// A star marks a permit updated since the last report ("*82"), explained by a "*Updated" note under the table.
+const ROW_NUMBER = /^\*?\d+$/;
+const FOOTNOTE = /^\*\s*[A-Za-z]/;
 const MONEY = /^\$[\d,]+\.\d{2}$/;
 // An owner-builder: "SELF (ALMQUIST TYLER & BRITTANY)".
 const SELF = /^SELF\s*\((.*)\)$/i;
@@ -132,7 +136,7 @@ function isHeaderOrBlank(line: TextLine): boolean {
 function addressStart(line: TextLine, url: string): number {
   const at = (name: string) => {
     const cell = line.cells.find((candidate) => clean(candidate.text) === name);
-    if (cell === undefined) throw new Error(`${SOURCE_ID}: ${url} has no "${name}" column`);
+    if (cell === undefined) throw new BadRecord(`${SOURCE_ID}: ${url} has no "${name}" column`);
     return cell.x;
   };
   return (at('CONTRACTOR') + at('ADDRESS')) / 2;
@@ -146,7 +150,7 @@ function toRow(line: TextLine, split: number, current: string, url: string): Rep
   const middle = cells.slice(3, -1);
   const parcelAt = middle.findIndex((cell) => PARCEL.test(cell.text));
   if (parcelAt === -1 || !MONEY.test(valuation))
-    throw new Error(`${SOURCE_ID}: ${url} row "${cells.map((cell) => cell.text).join(' ')}" has no parcel number or valuation`);
+    throw new BadRecord(`${SOURCE_ID}: ${url} row "${cells.map((cell) => cell.text).join(' ')}" has no parcel number or valuation`);
   const join = (part: typeof cells) => part.map((cell) => cell.text).join(' ');
   return {
     section: current,
@@ -161,7 +165,7 @@ function toRow(line: TextLine, split: number, current: string, url: string): Rep
 }
 
 function isRow(line: TextLine): boolean {
-  return line.cells.length >= 3 && /^\d+$/.test(clean(line.cells[0].text)) && PERMIT.test(clean(line.cells[2].text));
+  return line.cells.length >= 3 && ROW_NUMBER.test(clean(line.cells[0].text)) && PERMIT.test(clean(line.cells[2].text));
 }
 
 // The memo text comes first; then each section heading, the header repeated on every page, and the rows.
@@ -177,18 +181,18 @@ export function parseReport(lines: TextLine[], url: string): Report {
     const heading = section(line);
     if (heading !== null) current = heading;
     else if (isRow(line)) {
-      if (split === null || current === null) throw new Error(`${SOURCE_ID}: ${url} has a permit row before the table header`);
+      if (split === null || current === null) throw new BadRecord(`${SOURCE_ID}: ${url} has a permit row before the table header`);
       rows.push(toRow(line, split, current, url));
-    } else if (current !== null && !isHeaderOrBlank(line))
-      throw new Error(`${SOURCE_ID}: ${url} has a line "${text}" outside every permit row`);
+    } else if (current !== null && !isHeaderOrBlank(line) && !FOOTNOTE.test(text))
+      throw new BadRecord(`${SOURCE_ID}: ${url} has a line "${text}" outside every permit row`);
   }
-  if (split === null) throw new Error(`${SOURCE_ID}: ${url} has no table header`);
+  if (split === null) throw new BadRecord(`${SOURCE_ID}: ${url} has no table header`);
   return { asOf, rows };
 }
 
 function issuedOn(row: ReportRow): string {
   const match = DATE.exec(row.date);
-  if (match === null) throw new Error(`${SOURCE_ID}: permit ${row.permit} has DATE "${row.date}", not a date`);
+  if (match === null) throw new BadRecord(`${SOURCE_ID}: permit ${row.permit} has DATE "${row.date}", not a date`);
   return `20${match[3]}-${match[1]}-${match[2]}`;
 }
 
@@ -245,12 +249,16 @@ export async function readPosts(fetch: SourceFetch): Promise<string[]> {
   return [...new Set(posts)].reverse();
 }
 
-export async function readPost(fetch: SourceFetch, postUrl: string): Promise<{ asOf: string | null; permits: Permit[] } | null> {
+export async function readPost(
+  fetch: SourceFetch,
+  postUrl: string,
+  holder: { skips?: Skips } = {},
+): Promise<{ asOf: string | null; permits: Permit[] } | null> {
   const pdf = newHomesLink(await (await get(fetch, postUrl)).text(), postUrl);
   if (pdf === null) return null;
   const bytes = new Uint8Array(await (await get(fetch, pdf)).arrayBuffer());
   const report = parseReport(textLines(await readPdfText(bytes)), pdf);
-  return { asOf: report.asOf, permits: report.rows.map(toPermit) };
+  return { asOf: report.asOf, permits: readEach(holder, report.rows, toPermit) };
 }
 
 async function permitStatements(context: IngestContext, permit: Permit, asOf: string): Promise<D1PreparedStatement[]> {
@@ -289,7 +297,8 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const posts = (await readPosts(context.fetch)).filter((post) => !cursor.loaded.includes(post));
   for (const post of posts) {
     if (!hasBudget(context.budget)) return pause();
-    const report = await readPost(context.fetch, post);
+    // A report it cannot read is skipped and counted; the next post's report repeats the year's permits anyway.
+    const report = (await readOneAsync(context, () => readPost(context.fetch, post, context))) ?? null;
     for (let start = 0; report !== null && start < report.permits.length; start += CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return pause();
       rowsChanged += await writeChunk(context, report.permits.slice(start, start + CHUNK_ROWS), report.asOf ?? context.now);

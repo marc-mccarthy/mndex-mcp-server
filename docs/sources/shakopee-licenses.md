@@ -29,6 +29,9 @@ Base: `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api`, with t
 | `POST {base}/energov/entity/contacts/search/search`  | License contacts: `{EntityId: CaseId, ModuleId: 8, ...}`    |
 | `POST {base}/energov/businessEntities/search/search` | The business behind a license                               |
 
+A license with no contacts answers the contacts call with `StatusCode` 204 (see
+[shakopee-permits](shakopee-permits.md)), stored as a license without contacts.
+
 Search body: `samples/shakopee-licenses/search-request.json` (the Saint Paul license body with `SearchModule: 1`,
 `Keyword: ""` and no date window). Checked live on 2026-12-07:
 

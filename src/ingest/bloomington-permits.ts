@@ -1,4 +1,5 @@
 import { contentHash, httpDateToIso, normalizeAddress, normalizeName } from './normalize.js';
+import { BadRecord, readEach, readOneAsync } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -78,7 +79,7 @@ function number(value: string, field: Field, permitNumber: string): number | nul
   const raw = text(value);
   if (raw === null) return null;
   const parsed = Number(raw);
-  if (!Number.isFinite(parsed)) throw new Error(`${SOURCE_ID}: ${permitNumber} has a non-numeric ${field} "${raw}"`);
+  if (!Number.isFinite(parsed)) throw new BadRecord(`${SOURCE_ID}: ${permitNumber} has a non-numeric ${field} "${raw}"`);
   return parsed;
 }
 
@@ -93,7 +94,7 @@ function addressNorm(address: string | null): string | null {
 
 export function toPermit(record: SheetRecord): Permit {
   const permitNumber = text(record.id);
-  if (permitNumber === null) throw new Error(`${SOURCE_ID}: a permit has no Permit Number`);
+  if (permitNumber === null) throw new BadRecord(`${SOURCE_ID}: a permit has no Permit Number`);
   const issued = number(record.issued, 'issued', permitNumber);
   const valuation = number(record.valuation, 'valuation', permitNumber);
   const address = text(record.location);
@@ -116,17 +117,22 @@ export function toPermit(record: SheetRecord): Permit {
   };
 }
 
+// The header is the first row in most files; some re-run reports start with an empty row.
 export function sheetRecords(rows: string[][], url: string): SheetRecord[] {
-  const header = (rows[0] ?? []).map((cell) => cell.trim());
+  const headerAt = Math.max(
+    0,
+    rows.findIndex((row) => row.some((cell) => cell.trim() === HEADERS.id)),
+  );
+  const header = (rows[headerAt] ?? []).map((cell) => cell.trim());
   const columns = Object.fromEntries(
     Object.entries(HEADERS).map(([field, name]) => {
       const index = header.indexOf(name);
-      if (index === -1) throw new Error(`${SOURCE_ID}: ${url} has no "${name}" column`);
+      if (index === -1) throw new BadRecord(`${SOURCE_ID}: ${url} has no "${name}" column`);
       return [field, index];
     }),
   ) as Record<Field, number>;
   return rows
-    .slice(1)
+    .slice(headerAt + 1)
     .map((row) => Object.fromEntries(Object.entries(columns).map(([field, index]) => [field, row[index] ?? ''])) as SheetRecord)
     .filter((record) => text(record.id) !== null);
 }
@@ -177,7 +183,7 @@ async function readReport(context: IngestContext, file: ReportFile): Promise<{ p
   const response = await context.fetch(file.url);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${file.url} answered HTTP ${response.status}`);
   const rows = await readFirstSheet(new Uint8Array(await response.arrayBuffer()));
-  return { permits: sheetRecords(rows, file.url).map(toPermit), asOf: httpDateToIso(response.headers.get('last-modified')) };
+  return { permits: readEach(context, sheetRecords(rows, file.url), toPermit), asOf: httpDateToIso(response.headers.get('last-modified')) };
 }
 
 // Oldest month first, so a permit listed again later keeps its newest row. Nothing is marked removed: each file
@@ -197,7 +203,8 @@ export async function ingestBloomingtonPermits(context: IngestContext): Promise<
   while (pending.queue.length > 0) {
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
-    const { permits, asOf } = await readReport(context, file);
+    // A file it cannot read is skipped and counted, and marked loaded like the others.
+    const { permits, asOf } = (await readOneAsync(context, () => readReport(context, file))) ?? { permits: [], asOf: null };
     for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return pause();
       rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS), asOf);

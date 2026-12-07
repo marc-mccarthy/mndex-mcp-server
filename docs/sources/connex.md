@@ -1,6 +1,6 @@
 # RTVision Connex
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Connex (<https://connex.rtvision.com/>) is the public contract board of RTVision's OneOffice, the construction
 management system many Minnesota county highway departments and cities use (United Cloud Computing Solutions,
@@ -93,7 +93,9 @@ then fetches the detail of each contract that is new, came back, is out for bid,
 bid opening or award date moved, plus recent awards (90 days) still without an awardee. Open bids go first,
 then upcoming, then awards newest first, at most 400 contracts a tick; the pass resumes on the next tick. Awarded
 contracts add two OneOffice calls for the awardee. A contract whose detail answers 404 is stored from its list
-row. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
+row. The awardee is read only from RTVision's hosted sites (`<code>.app.rtvision.com`); a contract on a consultant's
+own OneOffice (contract 14204 names `oneoffice.wsbeng.com`, WSB's, which resolves to WSB's network and timed out on
+2026-12-07) is stored with no awardee, and that host is never asked. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
 
 ## Quirks
 

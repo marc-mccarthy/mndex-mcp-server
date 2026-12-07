@@ -54,6 +54,7 @@ import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { shakopeeBids } from './shakopee-bids.js';
 import { shakopeeLicenses } from './shakopee-licenses.js';
 import { shakopeePermits } from './shakopee-permits.js';
+import { newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
 import { sppsBids } from './spps-bids.js';
 import { stCloudBids } from './st-cloud-bids.js';
@@ -142,17 +143,19 @@ function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now:
   return sources.filter((source) => dueAt(source) <= now).sort((a, b) => dueAt(a).localeCompare(dueAt(b)));
 }
 
-function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined) {
+function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined, skips: Skips) {
   const nowIso = isoSeconds(now);
   const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : (previous?.next_due_at ?? nowIso);
   const lastSuccess = result.done ? nowIso : (previous?.last_success_at ?? null);
   return db
     .prepare(
-      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed) VALUES (?, ?, ?, ?, NULL, ?)
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning)
+       VALUES (?, ?, ?, ?, NULL, ?, ?, ?)
        ON CONFLICT (source_id) DO UPDATE SET cursor = excluded.cursor, next_due_at = excluded.next_due_at,
-         last_success_at = excluded.last_success_at, last_error = NULL, rows_changed = excluded.rows_changed`,
+         last_success_at = excluded.last_success_at, last_error = NULL, rows_changed = excluded.rows_changed,
+         rows_skipped = excluded.rows_skipped, last_warning = excluded.last_warning`,
     )
-    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged)
+    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged, skips.skipped, skipWarning(skips))
     .run();
 }
 
@@ -181,6 +184,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   for (const source of dueSources(sources, states, nowIso)) {
     if (!hasBudget(budget)) break;
     const previous = states.get(source.id);
+    const skips = newSkips();
     try {
       const result = await source.run({
         db: env.DB,
@@ -189,8 +193,10 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
         cursor: previous?.cursor ?? null,
         firstLoad: previous?.last_success_at == null,
         budget,
+        skips,
       });
-      await saveResult(env.DB, source, result, now, previous);
+      if (tooManySkipped(skips)) throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
+      await saveResult(env.DB, source, result, now, previous, skips);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error(`[mndex] ingest ${source.id} failed: ${message}`);

@@ -156,4 +156,20 @@ describe('open-parcels', () => {
       { state_pin: '27137-000000002', removed_at: LATER },
     ]);
   });
+
+  it('skips and counts a parcel whose state PIN is only the county code, keeping the parcels around it', async () => {
+    // objectid 258 as the layer served it on 2026-12-07: Koochiching, state_pin "27071-", no county_pin or address.
+    const empty = Object.fromEntries(
+      ['anumber', 'st_name', 'st_pos_typ', 'ctu_name', 'zip', 'owner_name', 'tax_name'].map((f) => [f, null]),
+    );
+    const kooch = parcel(2, 0, { ...empty, state_pin: '27071-', county_pin: null, co_code: '27071', co_name: 'Koochiching' });
+    const db = createTestDb();
+    const ctx = context(db, fakeLayer([parcel(1), kooch, parcel(3)]).fetch, NOW, null);
+    expect(await ingestOpenParcels(ctx)).toMatchObject({ done: true });
+    expect(await rows(db, 'SELECT state_pin FROM parcels ORDER BY state_pin')).toEqual([
+      { state_pin: '27137-000000001' },
+      { state_pin: '27137-000000003' },
+    ]);
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: 'open-parcels: OBJECTID 2 has no STATE_PIN, COUNTY_PIN or CO_CODE' });
+  });
 });

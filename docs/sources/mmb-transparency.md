@@ -103,6 +103,10 @@ Sample: `samples/mmb-transparency/payments-by-payee-2027.csv` (5 rows). Fixture 
 - Payees go to people_index as `payment_payee` and `contract_payee`, with no `shared_key` (no vendor id is
   published); they join licenses and bids by `name_norm` only.
 
-Oracle BI refuses a user agent that does not look like a browser; the run then fails with an error naming
-`SOURCE_USER_AGENT`, which must start with a browser token (for example `Mozilla/5.0 (compatible; MNdex/1.0;
-+<contact>)`) and still name MNdex and its contact. Untested against the live site from the build session.
+Oracle BI refuses a user agent without a browser product token, and the run fails with an error naming
+`SOURCE_USER_AGENT`. Checked on the entry URL on 2026-12-07: the production value `Mozilla/5.0 (compatible;
+MNdex/1.0; +<contact>)`, the local live check's, `Mozilla/5.0 (MNdex/1.0; +<contact>)`, the same with
+`Gecko/20100101` and plain `MNdex/1.0 (+<contact>)` are all refused, while `MNdex/1.0 (+<contact>) Firefox/156.0`
+and `MNdex/1.0 (+<contact>) Chrome/140.0` sign in. So `Mozilla/5.0` does not count; a `Firefox/` or `Chrome/` token
+does. Whether to add one to `SOURCE_USER_AGENT` is the owner's call (it claims a browser); until then the source
+fails and retries every 6 hours.

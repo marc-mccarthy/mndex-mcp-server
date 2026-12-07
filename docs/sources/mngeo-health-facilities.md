@@ -62,7 +62,11 @@ read.
 comes back empty, fails the run), every facility upserted into business_licenses (`health_facility`) as
 docs/schema/normalized.md maps it, its administrator to license_contacts and people_index, and facilities missing from
 both layers marked removed. A run out of budget keeps its start in the cursor; the next run writes every facility
-again and then marks the rest removed. A facility listed twice under the same `hfid` and provider type fails the run.
+again and then marks the rest removed. The nursing layer lists some facilities twice under the same `hfid` and
+provider type, identical but for `objectid` (hfid 733 at objectids 299 and 300 on 2026-12-07); the copy is dropped.
+A second listing whose details differ, or a row with no whole-number `hfid` or no provider type, is skipped and
+counted in `rows_skipped` (7 on 2026-12-07: Boarding and Lodging registrations at objectids 341 and 354 to 359 with
+no `hfid`, six of them with no name either); more than half of a layer unreadable fails the run before anything is marked removed.
 
 ## Quirks
 

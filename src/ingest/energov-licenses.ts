@@ -241,7 +241,15 @@ export function toContacts(contacts: Contact[]): LicenseContact[] {
   return [...kept.values()];
 }
 
-async function postJson<T>(site: EnergovLicenseSite, context: IngestContext, path: string, body: unknown, what: string): Promise<T> {
+// `empty` is the answer for StatusCode 204, which EnerGov sends with Success false when a record has no contacts.
+async function postJson<T>(
+  site: EnergovLicenseSite,
+  context: IngestContext,
+  path: string,
+  body: unknown,
+  what: string,
+  empty?: T,
+): Promise<T> {
   const headers = { tenantid: '1', tenantname: site.tenant, 'tyler-tenanturl': site.tenant, 'content-type': 'application/json' };
   const response = await context.fetch(`${site.selfServiceUrl}/api/energov/${path}`, {
     method: 'POST',
@@ -249,7 +257,8 @@ async function postJson<T>(site: EnergovLicenseSite, context: IngestContext, pat
     body: JSON.stringify(body),
   });
   if (!response.ok) throw new Error(`${site.id}: ${what} answered HTTP ${response.status}`);
-  const answer = (await response.json()) as { Success?: boolean; ErrorMessage?: string; Result?: T | null };
+  const answer = (await response.json()) as { Success?: boolean; ErrorMessage?: string; Result?: T | null; StatusCode?: number };
+  if (empty !== undefined && answer.StatusCode === 204) return empty;
   if (answer.Success !== true || answer.Result === null || answer.Result === undefined)
     throw new Error(`${site.id}: ${what} failed${answer.ErrorMessage ? `: ${answer.ErrorMessage}` : ''}`);
   return answer.Result;
@@ -294,6 +303,7 @@ async function fetchContacts(site: EnergovLicenseSite, context: IngestContext, c
     'entity/contacts/search/search',
     { EntityId: caseId, ModuleId: BUSINESS_MODULE, PageNumber: 1, PageSize: 100, SortField: '', IsSortedInAscendingOrder: true },
     `contacts of ${caseId}`,
+    [],
   );
   if (!Array.isArray(contacts)) throw new Error(`${site.id}: contacts of ${caseId} is not a list`);
   return toContacts(contacts);

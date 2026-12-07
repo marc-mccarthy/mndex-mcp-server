@@ -48,12 +48,17 @@ interface SourceStatus {
   next_due_at: string | null;
   last_error: string | null;
   rows_changed: number;
+  rows_skipped: number;
+  last_warning: string | null;
 }
 
 async function databaseStatus(db: D1Database): Promise<{ database: string; sources: SourceStatus[] }> {
   try {
     const { results } = await db
-      .prepare('SELECT source_id, last_success_at, next_due_at, last_error, rows_changed FROM ingest_state ORDER BY source_id')
+      .prepare(
+        `SELECT source_id, last_success_at, next_due_at, last_error, rows_changed, rows_skipped, last_warning
+         FROM ingest_state ORDER BY source_id`,
+      )
       .all<SourceStatus>();
     return { database: 'ok', sources: results };
   } catch (error) {
@@ -151,7 +156,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'MNdex status',
       description:
-        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due and its last error.',
+        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due, its last error, and how many records its last run skipped with the first reason.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),

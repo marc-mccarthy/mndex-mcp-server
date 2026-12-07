@@ -15,8 +15,18 @@ const NOW = '2026-12-06T15:00:00Z';
 const SEARCH = FIXTURE.search.Result.EntityResults;
 const CASE_1 = '00000000-0000-4000-8000-000000000101';
 const API_URL = apiUrl(SITE);
+// What the contacts call answered for permit 31718E12-AF2E-4698-9C22-833E3DB576E7, which has none, on 2026-12-07.
+const NO_CONTACTS = {
+  Result: null,
+  Success: false,
+  ErrorMessage: '',
+  ValidationErrorMessage: '',
+  ConcurrencyErrorMessage: '',
+  StatusCode: 204,
+  BrokenRules: [],
+};
 
-function fakeEportal() {
+function fakeEportal(contacts: unknown = FIXTURE.contacts) {
   const calls = { searches: [] as string[], details: [] as string[] };
   const fetch: SourceFetch = async (url, init = {}) => {
     expect(new Headers(init.headers).get('tenantname')).toBe('ShakopeeMNProd');
@@ -37,7 +47,7 @@ function fakeEportal() {
       return Response.json(FIXTURE.permitdetail);
     }
     expect(url).toBe(`${API_URL}/entity/contacts/search/search`);
-    return Response.json(FIXTURE.contacts);
+    return Response.json(contacts);
   };
   return Object.assign(calls, { fetch });
 }
@@ -98,5 +108,22 @@ describe('shakopee-permits', () => {
       { name: 'EXAMPLE ELECTRIC LLC', role: 'permit_contractor', shared_key: 'shakopee-energov:00000000-0000-4000-8000-0000000001e2' },
       { name: 'SAMPLE HOLDINGS INC', role: 'permit_owner', shared_key: 'shakopee-energov:00000000-0000-4000-8000-0000000001e3' },
     ]);
+  });
+
+  it('stores a permit whose contacts call answers StatusCode 204 as a permit with no contacts', async () => {
+    const db = createTestDb();
+    const context = {
+      db,
+      fetch: fakeEportal(NO_CONTACTS).fetch,
+      now: NOW,
+      cursor: null,
+      firstLoad: true,
+      budget: { deadline: Date.now() + 60_000, queriesLeft: 900 },
+    };
+    expect(await shakopeePermits.run(context)).toMatchObject({ done: true, rowsChanged: 1 });
+    expect((await db.prepare('SELECT permit_number, contractor_name FROM permits').all()).results).toEqual([
+      { permit_number: 'ELEC-000101-2026', contractor_name: null },
+    ]);
+    expect((await db.prepare('SELECT COUNT(*) AS n FROM permit_contacts').all()).results).toEqual([{ n: 0 }]);
   });
 });

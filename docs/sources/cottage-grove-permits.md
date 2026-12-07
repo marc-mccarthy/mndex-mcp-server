@@ -36,6 +36,9 @@ Base: `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api`. Every ca
 | `POST {base}/energov/permits/permitdetail` | One permit: value, scope, dates, inspector |
 | `POST {base}/energov/entity/contacts/search/search` | One permit's contacts (contractor) |
 
+A permit with no contacts answers the contacts call with `StatusCode` 204 (see
+[shakopee-permits](shakopee-permits.md)), stored as a permit without contacts.
+
 Bodies are Saint Paul's. With `SearchModule: 1` the server ignored `PermitCriteria.IssueDateFrom` and returned
 every permit; with `SearchModule: 2` the date filters worked
 (`samples/cottage-grove-permits/search-request-by-number.json`, last sent with `ApplyDateFrom` 2023-01-01).

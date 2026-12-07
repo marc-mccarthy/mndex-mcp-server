@@ -35,7 +35,7 @@ TOWNHOMES, THREE AND FOUR FAMILY APARTMENTS, MULTI-PLEX APARTMENTS (empty in 202
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
-| # | integer | Row number within the section |
+| # | integer | Row number within the section; `*82` marks a permit updated since the last report, explained by a `*Updated` note under the table (December 2025) |
 | DATE | date | `MM/DD/YY` issue date |
 | PERMIT NUMBER | text | `PBYY-NNNN` (`PB26-0084`); the city's building permit number |
 | CONTRACTOR | text | Builder as entered, upper case; an owner-builder shows as `SELF (<LAST> <FIRST> & <FIRST>)` |
@@ -85,7 +85,10 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
   its own string; the headings are centered, so the contractor and address columns split halfway between
   the CONTRACTOR and ADDRESS headings, and the parcel number (found by its shape) splits the address from the
   legal description. `source_as_of` is the memo date. An owner-builder (`SELF (<names>)`) is stored as the
-  permit's owner, not its contractor.
+  permit's owner, not its contractor. A starred row number is read like any other, and a note line that starts
+  with `*` is left out. A report with any other line it cannot place is skipped, counted in `rows_skipped`, and its
+  post marked loaded (the next post's report repeats the year to date); a permit with an unreadable date is
+  skipped and counted.
 - BPV: optional; store month totals if a tool needs city-level trends.
 
 ## Join keys

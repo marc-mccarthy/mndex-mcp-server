@@ -2,6 +2,7 @@ import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
+import { BadRecord, readEach, readOneAsync, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'burnsville-permits';
@@ -96,10 +97,14 @@ export function reportLinks(html: string): MonthReport[] {
   return [...months.values()].sort((a, b) => a.month.localeCompare(b.month));
 }
 
+// June 2024 cuts a heading short ("Constructio"), so a heading of five or more letters matches the start of a name.
 function columnStarts(line: TextLine, url: string): number[] {
   return HEADER.map((name) => {
-    const cell = line.cells.find((candidate) => clean(candidate.text) === name);
-    if (cell === undefined) throw new Error(`${SOURCE_ID}: ${url} has no "${name}" column`);
+    const cell = line.cells.find((candidate) => {
+      const text = clean(candidate.text);
+      return text === name || (text.length >= 5 && name.startsWith(text));
+    });
+    if (cell === undefined) throw new BadRecord(`${SOURCE_ID}: ${url} has no "${name}" column`);
     return cell.x - SLACK;
   });
 }
@@ -112,25 +117,34 @@ function byColumn(starts: number[], cells: TextLine['cells']): string[] {
   return values.map(clean);
 }
 
-// The title and month come before the header; each later line is a permit, or a wrapped cell's next line (nothing
-// in the Record # column).
+// The title and month come before the header, and later pages repeat them. Cells are bottom-aligned, so a wrapped
+// cell's earlier lines (nothing in the Record # column) come above its permit's line.
 export function parseReport(lines: TextLine[], url: string): ReportRow[] {
   const rows: string[][] = [];
+  const headings = new Set<string>();
   let starts: number[] | null = null;
+  let wrapped: string[][] = [];
+  const outside = (values: string[]) =>
+    new BadRecord(`${SOURCE_ID}: ${url} has a line "${clean(values.join(' '))}" outside every permit row`);
   for (const line of lines) {
+    const text = clean(line.cells.map((cell) => cell.text).join(' '));
     if (clean(line.cells[0].text) === HEADER[0]) {
       starts = columnStarts(line, url);
       continue;
     }
-    if (starts === null) continue;
+    if (starts === null) headings.add(text);
+    if (starts === null || headings.has(text)) continue;
     const values = byColumn(starts, line.cells);
-    const current = rows[rows.length - 1];
-    if (RECORD.test(values[0])) rows.push(values);
-    else if (values[0] === '' && current !== undefined) {
-      for (const [n, value] of values.entries()) current[n] = clean(`${current[n]} ${value}`);
-    } else throw new Error(`${SOURCE_ID}: ${url} has a line "${clean(values.join(' '))}" outside every permit row`);
+    // The table's total: a valuation alone, under the last permit.
+    if (values.slice(0, -1).every((value) => value === '')) continue;
+    if (RECORD.test(values[0])) {
+      rows.push(values.map((value, n) => clean([...wrapped.map((above) => above[n]), value].join(' '))));
+      wrapped = [];
+    } else if (values[0] === '') wrapped.push(values);
+    else throw outside(values);
   }
-  if (starts === null) throw new Error(`${SOURCE_ID}: ${url} has no table header`);
+  if (starts === null) throw new BadRecord(`${SOURCE_ID}: ${url} has no table header`);
+  if (wrapped.length > 0) throw outside(wrapped[0]);
   return rows.map((values) => Object.fromEntries(FIELDS.map((field, n) => [field, values[n]])) as ReportRow);
 }
 
@@ -138,7 +152,7 @@ export function parseReport(lines: TextLine[], url: string): ReportRow[] {
 function cents(value: string, record: string): number | null {
   const amount = clean(value.replace(/^\$/, ''));
   if (amount === '' || amount === '-') return null;
-  if (!MONEY.test(amount)) throw new Error(`${SOURCE_ID}: permit ${record} has valuation "${value}", not an amount`);
+  if (!MONEY.test(amount)) throw new BadRecord(`${SOURCE_ID}: permit ${record} has valuation "${value}", not an amount`);
   return Math.round(Number(amount.replace(/,/g, '')) * 100);
 }
 
@@ -151,7 +165,7 @@ function addressNorm(address: string | null): string | null {
 
 export function toPermit(row: ReportRow): PermitRow {
   const issued = usDateToIso(row.issued);
-  if (issued === null) throw new Error(`${SOURCE_ID}: permit ${row.record} has Date Issued "${row.issued}", not a date`);
+  if (issued === null) throw new BadRecord(`${SOURCE_ID}: permit ${row.record} has Date Issued "${row.issued}", not a date`);
   const address = text(row.location);
   const contractor = NO_CONTRACTOR.test(row.contractor) ? null : text(row.contractor);
   return {
@@ -182,9 +196,9 @@ export async function readReportsPage(fetch: SourceFetch): Promise<MonthReport[]
   return reportLinks(await (await get(fetch, REPORTS_PAGE)).text());
 }
 
-export async function readMonth(fetch: SourceFetch, report: MonthReport): Promise<PermitRow[]> {
+export async function readMonth(fetch: SourceFetch, report: MonthReport, holder: { skips?: Skips } = {}): Promise<PermitRow[]> {
   const bytes = new Uint8Array(await (await get(fetch, report.url)).arrayBuffer());
-  return parseReport(textLines(await readPdfText(bytes)), report.url).map(toPermit);
+  return readEach(holder, parseReport(textLines(await readPdfText(bytes)), report.url), toPermit);
 }
 
 async function permitStatements(context: IngestContext, row: PermitRow): Promise<D1PreparedStatement[]> {
@@ -229,7 +243,8 @@ export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
     for (const report of months) {
       await sleep(crawlDelayMs);
       if (!hasBudget(context.budget)) return pause();
-      const rows = await readMonth(fetch, report);
+      // A month it cannot read is skipped and counted, and marked loaded like the others.
+      const rows = (await readOneAsync(context, () => readMonth(fetch, report, context))) ?? [];
       for (let start = 0; start < rows.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();
         rowsChanged += await writeChunk(context, rows.slice(start, start + CHUNK_ROWS));

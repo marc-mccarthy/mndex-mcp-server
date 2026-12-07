@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ingestAccelaLicenses, licenseRows } from '../src/ingest/accela-licenses.js';
-import { searchUrl } from '../src/ingest/accela-permits.js';
+import { MAX_WIDENINGS, searchUrl } from '../src/ingest/accela-permits.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import { readDetail, rochesterLicenses, SITE } from '../src/ingest/rochester-licenses.js';
 import type { IngestContext } from '../src/ingest/source.js';
@@ -15,6 +15,7 @@ const SAMPLES = join(import.meta.dirname, '..', 'samples', 'rochester-licenses')
 const SEARCH_URL = searchUrl(SITE);
 const DETAIL_URL = 'https://aca-prod.accela.com/ROCHESTER/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1=99R01';
 const START = 'ctl00$PlaceHolderMain$generalSearchForm$txtGSStartDate';
+const END = 'ctl00$PlaceHolderMain$generalSearchForm$txtGSEndDate';
 const NOW = '2099-01-05T15:00:00Z';
 // A site whose history starts in the fixture's week, so a first load is one window.
 const NEAR_SITE = { ...SITE, firstOpenedDate: '2099-01-01' };
@@ -54,6 +55,19 @@ const DETAILS = {
   parcel_number: '999999',
   subdivision: 'EXAMPLE CONDOS',
 };
+
+// Like fetchAccela, but each search answers by its date range: a range answered with the detail page is a search that
+// found one record, which Accela opens instead of showing a grid (the 2010-03-12 to 2010-03-18 search on 2026-12-07).
+function fetchByRange(searches: string[], answers: Record<string, string>, otherwise = FIXTURE.no_results): SourceFetch {
+  return async (url, init = {}) => {
+    if (url.startsWith(DETAIL_URL)) return new Response(FIXTURE.detail_page);
+    if ((init.method ?? 'GET') === 'GET') return new Response(FIXTURE.search_page);
+    const form = new URLSearchParams(init.body as string);
+    const range = `${form.get(START)}-${form.get(END)}`;
+    searches.push(range);
+    return new Response(answers[range] ?? otherwise);
+  };
+}
 
 describe('rochester-licenses', () => {
   it('runs daily on the Licenses module', () => {
@@ -271,5 +285,56 @@ describe('rochester-licenses', () => {
       Terminated: 'inactive',
       Denied: 'cancelled',
     });
+  });
+
+  it('searches a wider window when a search finds one record and Accela opens it instead of a grid', async () => {
+    const db = createTestDb();
+    const searches: string[] = [];
+    const site = { ...SITE, firstOpenedDate: '2098-12-25' };
+    const fetch = fetchByRange(searches, { '12/25/2098-12/31/2098': FIXTURE.detail_page, '12/25/2098-01/05/2099': FIXTURE.results[0] });
+    const run = context(db, fetch);
+    expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
+    expect(searches).toEqual(['12/25/2098-12/31/2098', '12/25/2098-01/05/2099']);
+    const { results } = await db.prepare('SELECT source_record_id FROM business_licenses ORDER BY 1').all();
+    expect(results).toEqual([{ source_record_id: 'R99-0001H' }, { source_record_id: 'R99-0002H' }]);
+    expect(run.skips).toBeUndefined();
+  });
+
+  it('widens back into earlier weeks at the end of a pass, and skips and counts a window that still finds one record', async () => {
+    const searches: string[] = [];
+    const site = { ...SITE, firstOpenedDate: '2098-12-25' };
+    const one = FIXTURE.detail_page;
+    const run = context(createTestDb(), fetchByRange(searches, { '01/01/2099-01/05/2099': one, '12/25/2098-01/05/2099': one }));
+    expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
+    expect(searches).toEqual(['12/25/2098-12/31/2098', '01/01/2099-01/05/2099', '12/25/2098-01/05/2099']);
+    expect(run.skips).toEqual({
+      checked: 1,
+      skipped: 1,
+      first: 'rochester-licenses: the 2098-12-25 to 2099-01-05 search finds one record and shows no grid row for it',
+    });
+  });
+
+  it(`stops widening a window after ${MAX_WIDENINGS} wider searches`, async () => {
+    const searches: string[] = [];
+    const site = { ...SITE, firstOpenedDate: '2098-10-01' };
+    const run = context(createTestDb(), fetchByRange(searches, {}, FIXTURE.detail_page));
+    expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
+    expect(searches).toHaveLength(2 * (MAX_WIDENINGS + 1));
+    expect(searches.slice(MAX_WIDENINGS, MAX_WIDENINGS + 2)).toEqual(['10/01/2098-12/02/2098', '12/03/2098-12/09/2098']);
+    expect(run.skips).toMatchObject({ checked: 2, skipped: 2 });
+  });
+
+  it('pauses before a wider search when the tick is out of time, keeping its window', async () => {
+    const searches: string[] = [];
+    const site = { ...SITE, firstOpenedDate: '2098-12-25' };
+    const fetch = fetchByRange(searches, {}, FIXTURE.detail_page);
+    const run = context(createTestDb(), async (url, init) => {
+      run.budget.deadline = 0;
+      return fetch(url, init);
+    });
+    const paused = await ingestAccelaLicenses(site, run);
+    expect(paused.done).toBe(false);
+    expect(JSON.parse(paused.cursor as string).pass).toMatchObject({ from: '2098-12-25' });
+    expect(searches).toEqual(['12/25/2098-12/31/2098']);
   });
 });

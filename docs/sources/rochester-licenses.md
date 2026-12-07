@@ -15,6 +15,10 @@ Same as `rochester-permits`: no terms of use, reuse or bot clause on the city si
 `cost_model: free`. Better route: a rental license export, or a written OK to republish, from the city; row in
 `docs/access-options.md`.
 
+On the afternoon of 2026-12-07 a record's `CapDetail.aspx` page answered HTTP 403 with a Cloudflare "Just a moment..."
+challenge (the search page still answered 200), after detail pages had loaded that morning; the run fails on it and
+retries in 6 hours. MNdex does not work around the challenge.
+
 ## Endpoints
 
 | Endpoint | Use |
@@ -56,6 +60,12 @@ change seen only on the detail page (a new manager) is picked up when the grid r
 business_licenses as in `docs/schema/normalized.md`. Parcel: `state_pin` by `address_norm` at write time, with the
 grid's leading quadrant (`220 S BROADWAY AVE`) moved last as parcels write it; the detail's 6-digit parcel number
 (the last 6 digits of the Olmsted county PIN) is kept in `details`.
+
+A search that finds exactly one record redirects to that record's `CapDetail.aspx` page instead of a grid
+(2010-03-12 to 2010-03-18 finds only `R10-0064H`, checked 2026-12-07). The pass then searches again a week wider,
+later weeks first and then earlier ones within the pass, up to 8 times (`MAX_WIDENINGS` in
+`src/ingest/accela-permits.ts`, so every Accela source does the same); records already stored are not fetched
+again. A window that still finds one record is skipped and counted in `rows_skipped`.
 
 ## Join keys
 

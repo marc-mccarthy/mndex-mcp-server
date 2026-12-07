@@ -240,7 +240,8 @@ export function toAward({ row }: Listed, detail: Detail | null, awardee: Awardee
 async function fetchAwardee(context: IngestContext, detail: Detail): Promise<Awardee | null> {
   const host = detail.appSite?.fqdn;
   if (!host || detail.appUid == null) return null;
-  if (!ONEOFFICE_HOST.test(host)) throw new Error(`${SOURCE_ID}: contract ${detail.id} names an unexpected OneOffice host "${host}"`);
+  // A consultant can run its own OneOffice (oneoffice.wsbeng.com), which does not answer from outside; MNdex only asks RTVision's.
+  if (!ONEOFFICE_HOST.test(host)) return null;
   const base = `https://${host}/api/table/`;
   const contract = await getData<{ contractor_id: number | null }>(
     context,

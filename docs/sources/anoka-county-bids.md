@@ -1,6 +1,6 @@
 # Anoka County Bids and Proposals
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Anoka County lists its formal bids and proposals, and the awards that followed, on its own CivicPlus site.
 Registry entry: `anoka-county-bids`.
@@ -47,7 +47,8 @@ Awarded Solicitations table: `Bid #`, `Description` (title), `Awarded To` (compa
 "No Award - Bids rejected"), `Award Amount (if available)` (text such as `$387,000.00`, often blank).
 
 Highway bids: one `<li class="InfoAdvanced">` per opening with the date and time, project number (`SP 002-607-029`),
-city, and a link titled with the location to the advertisement PDF.
+city, and a link titled with the location to the advertisement PDF. The page's other widgets (the department logo,
+name, address, phone and email; seen 2026-12-07) use the same `InfoAdvanced` list markup.
 
 `Bid#` is the key for county solicitations; the project number for highway bids.
 
@@ -76,4 +77,7 @@ for letters of interest, `SP <number>` for highway bids. A bid in both tables is
 description, due time and contact stored from its current row. Each `Awarded To` line is one contract_awards row
 (`<bid>:<n>`, the trailing `(branch)` note dropped from the name); amounts pair by line only when the counts
 match, and `award_text` keeps both cells. Due times come from the last "no later than 3:00 PM" in the prose on the
-`Opening Date`, else the date alone.
+`Opening Date`, else the date alone. A highway list item is a bid when it names a project number or starts with a
+letting day (`Tuesday, January 12, 2027`); other items are the page's widgets and are left out. A bid entry with no
+project number or no advertisement link is skipped and counted in `rows_skipped`; when that is more than half of
+the highway entries, the run fails.

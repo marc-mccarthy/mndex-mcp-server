@@ -236,6 +236,21 @@ describe('dli-licenses', () => {
     expect(await rows(db, "SELECT removed_at FROM people_index WHERE shared_key = 'BC4'")).toEqual([{ removed_at: null }]);
   });
 
+  it('never reports a license removed when its row is skipped as unreadable', async () => {
+    const db = createTestDb();
+    const files = { a: csv(license('BC1'), license('BC2'), license('BC3')) };
+    const source = fakeSource(files);
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-06T15:00:00Z', null, true), ['a']);
+    files.a = csv(license('BC1'), license('BC2', { status: 'Not A Real Status' }), license('BC3'));
+    source.version = 'v2';
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-07T15:00:00Z', null, false), ['a']);
+    expect(await rows(db, "SELECT event FROM license_events WHERE license_number = 'BC2'")).toEqual([]);
+    expect(await rows(db, "SELECT status, removed_at, fetched_at FROM licenses WHERE license_number = 'BC2'")).toEqual([
+      { status: 'issued', removed_at: null, fetched_at: '2026-12-07T15:00:00Z' },
+    ]);
+    expect(await rows(db, "SELECT removed_at FROM people_index WHERE shared_key = 'BC2'")).toEqual([{ removed_at: null }]);
+  });
+
   it('writes no removed events on the first load', async () => {
     const db = createTestDb();
     const files = { a: csv(license('BC1'), license('BC2')) };
@@ -329,16 +344,112 @@ describe('dli-licenses', () => {
   it.each([
     ['an empty file', HEADER, /a has no rows/],
     ['a missing column', 'Lic_Number,Status\n"BC1","Issued"\n', /a has no Bus_Pers column/],
-    ['an unknown status', csv(license('BC1', { status: 'Pending' })), /BC1 has unknown Status "Pending"/],
-    ['an unknown holder kind', csv(license('BC1', { kind: 'Other' })), /BC1 has unknown Bus_Pers "Other"/],
-    ['a bad date', csv(license('BC1', { exp: '2027-03-31' })), /BC1 has a Exp_Date that is not MM\/DD\/YYYY: "2027-03-31"/],
-    ['a bad flag', csv(license('BC1', { enf: 'Y' })), /BC1 has unknown Enforcement_Action "Y"/],
-    ['a row without a license number', csv(license('')), /a row has no Lic_Number/],
   ])('refuses %s', async (_, body, message) => {
     const source = fakeSource({ a: body });
     await expect(ingestDliLicenses(context(createTestDb(), source.fetch, '2026-12-06T15:00:00Z', null, true), ['a'])).rejects.toThrow(
       message,
     );
+  });
+
+  it.each([
+    ['an unknown status', license('BC1', { status: 'Pending' }), 'dli-licenses: BC1 has unknown Status "Pending"'],
+    ['an unknown holder kind', license('BC1', { kind: 'Other' }), 'dli-licenses: BC1 has unknown Bus_Pers "Other"'],
+    ['a bad date', license('BC1', { exp: '2027-03-31' }), 'dli-licenses: BC1 has a Exp_Date that is not MM/DD/YYYY: "2027-03-31"'],
+    ['a bad flag', license('BC1', { enf: 'Y' }), 'dli-licenses: BC1 has unknown Enforcement_Action "Y"'],
+    ['a row without a license number', license(''), 'dli-licenses: a row has no Lic_Number'],
+  ])('skips and counts %s, loading the rows around it', async (_, bad, reason) => {
+    const db = createTestDb();
+    const ctx = context(db, fakeSource({ a: csv(license('BC0'), bad, license('BC2')) }).fetch, '2026-12-06T15:00:00Z', null, true);
+    expect(await ingestDliLicenses(ctx, ['a'])).toMatchObject({ done: true, rowsChanged: 2 });
+    expect(await rows(db, 'SELECT license_number FROM licenses ORDER BY license_number')).toEqual([
+      { license_number: 'BC0' },
+      { license_number: 'BC2' },
+    ]);
+    expect(ctx.skips).toEqual({ checked: 3, skipped: 1, first: reason });
+  });
+
+  it('stores Withdrawn as terminated and Denied as revoked, keeping the published status', async () => {
+    // Rows as the 2026-12-07 exports published them (1B803283 broke the live run); people's names and addresses are made up.
+    const withdrawn = row([
+      'Personal',
+      'Boiler',
+      '1st Class B Engineer',
+      'Jane Q Sample',
+      '',
+      '1 Sample Trail',
+      '',
+      'Cushing',
+      'MN',
+      '56443',
+      '',
+      '',
+      '1B803283',
+      'Withdrawn',
+      '10/27/2023',
+      '10/31/2025',
+      '0',
+      '',
+    ]);
+    const denied = row([
+      'Business',
+      'Mechanical Contractor Bond',
+      'Mechanical Contractor Bond',
+      'FIRE PROTECTION EQUIPMENT INC',
+      '',
+      '2020 BROADWAY ST NE',
+      'STE 100',
+      'Minneapolis',
+      'MN',
+      '55413',
+      '',
+      '',
+      'MB100054',
+      'Denied',
+      '12/12/2023',
+      '12/12/2025',
+      '0',
+      '',
+    ]);
+    const duplicate = row([
+      'Personal',
+      'Contractor Registration',
+      'Sole Proprietor or Individual',
+      'John Sample',
+      '',
+      '1 Sample Dr',
+      '524',
+      'Eden Prairie',
+      'MN',
+      '55344',
+      '',
+      '',
+      'IR812376',
+      'Denied- Duplicate',
+      '03/07/2025',
+      '12/31/2025',
+      '0',
+      '',
+    ]);
+    const db = createTestDb();
+    const ctx = context(db, fakeSource({ a: csv(withdrawn, denied, duplicate) }).fetch, '2026-12-07T15:00:00Z', null, true);
+    expect(await ingestDliLicenses(ctx, ['a'])).toMatchObject({ done: true, rowsChanged: 3 });
+    expect(await rows(db, 'SELECT license_number, status, status_raw FROM licenses ORDER BY license_number')).toEqual([
+      { license_number: '1B803283', status: 'terminated', status_raw: 'Withdrawn' },
+      { license_number: 'IR812376', status: 'revoked', status_raw: 'Denied- Duplicate' },
+      { license_number: 'MB100054', status: 'revoked', status_raw: 'Denied' },
+    ]);
+    expect(ctx.skips).toEqual({ checked: 3, skipped: 0, first: null });
+  });
+
+  it('resumes after the last stored row when skipped rows sit in the chunk the budget cut short', async () => {
+    const db = createTestDb();
+    const good = (from: number, count: number) => Array.from({ length: count }, (_, i) => license(`BC${from + i}`));
+    const bad = Array.from({ length: 5 }, (_, i) => license(`BAD${i}`, { status: 'Pending' }));
+    const source = fakeSource({ a: csv(...good(0, 145), ...bad) });
+    const first = await ingestDliLicenses(context(db, source.fetch, '2026-12-06T15:00:00Z', null, true, 1), ['a']);
+    expect(JSON.parse(first.cursor as string)).toMatchObject({ offset: 100 });
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-06T16:00:00Z', first.cursor, true), ['a']);
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM licenses')).toEqual([{ n: 145 }]);
   });
 
   it('keeps blanks as null, reads a short row, and ends cleanly on a full chunk', async () => {

@@ -142,6 +142,36 @@ describe('parseReport', () => {
     ]);
   });
 
+  it('reads a starred row and leaves out the star note under the table', async () => {
+    // The December 2025 report's updated permit and its note, which failed the live run as "outside every permit row".
+    const starred = line([
+      '*82',
+      '09/03/25',
+      'PB25-0647',
+      'BROOKSTONE COMPANIES',
+      '3632 33 ST S',
+      '58.810.0390',
+      'VILLAGE GREEN 7TH ADDITION, BLOCK 2, LOT 17',
+      '$220,000.00',
+    ]);
+    const parsed = parseReport(
+      await lines([[...MEMO, ...HEADER, [[38, 'SINGLE FAMILY DETACHED:']], starred, [[38, '*Updated']]]]),
+      JANUARY_PDF,
+    );
+    expect(parsed.rows).toEqual([
+      {
+        section: 'SINGLE FAMILY DETACHED',
+        date: '09/03/25',
+        permit: 'PB25-0647',
+        contractor: 'BROOKSTONE COMPANIES',
+        address: '3632 33 ST S',
+        parcel: '58.810.0390',
+        legal: 'VILLAGE GREEN 7TH ADDITION, BLOCK 2, LOT 17',
+        valuation: '$220,000.00',
+      },
+    ]);
+  });
+
   it('has no as-of date when the memo gives none', async () => {
     expect(parseReport(await lines([[...HEADER, [[38, 'DUPLEX:']]]]), JANUARY_PDF)).toEqual({ asOf: null, rows: [] });
   });
@@ -359,6 +389,19 @@ describe('moorheadPermits', () => {
     ]);
     expect(await db.prepare("SELECT COUNT(*) AS n FROM people_index WHERE name = 'EXAMPLE CUSTOM HOMES'").first()).toEqual({ n: 0 });
     expect(await db.prepare("SELECT role FROM people_index WHERE name = 'ROE RICHARD'").first()).toEqual({ role: 'permit_owner' });
+  });
+
+  it('skips and counts a report it cannot read, keeps loading, and does not read that post again', async () => {
+    const pages = {
+      [NEWS_LIST]: listHtml([FEBRUARY_POST, JANUARY_POST]),
+      [JANUARY_POST]: postHtml(FIXTURE.post.links),
+      [FEBRUARY_POST]: postHtml([{ href: FEBRUARY_PDF, text: 'New Homes Report' }]),
+    };
+    const site = fakeSite(pages, { [JANUARY_PDF]: report(), [FEBRUARY_PDF]: [[...HEADER, [[38, 'DUPLEX:']], [[38, 'Total: 4']]]] });
+    const ctx = context(createTestDb(), site.fetch, NOW);
+    const result = await ingest(ctx);
+    expect(result).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST, FEBRUARY_POST] }), rowsChanged: 4 });
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: `${SOURCE_ID}: ${FEBRUARY_PDF} has a line "Total: 4" outside every permit row` });
   });
 
   it('uses the run time as of when the memo has no date', async () => {

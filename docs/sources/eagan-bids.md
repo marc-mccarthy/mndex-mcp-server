@@ -23,7 +23,11 @@ RFPs/SOQs." on 2026-12-06). Eagan also has 22 awards in `connex`. Registry entry
   the Data Practices Act and what the site logs; no terms of use, reuse or bot clause.
 - `robots.txt`: the Joomla default plus calendar paths; `/rfp` is allowed, but `Disallow: /images/` covers the
   Ad for Bid PDFs.
-- Plain HTTP gets 200; no bot check.
+- Plain HTTP gets 200 for most user agents. On 2026-12-07 the site dropped the connection (HTTP/2
+  `PROTOCOL_ERROR`, "Network connection lost." in a Worker) for `Mozilla/5.0 (compatible; MNdex/1.0; ...)`, both
+  the production and the local live check value, from curl and from workerd alike, but answered 200 for curl's
+  default agent and for `MNdex/1.0`. It is a filter on the agent, not a dropped connection a retry fixes, so the
+  source fails until the owner picks an agent it accepts; MNdex does not change its agent per site on its own.
 
 Result: `automation_allowed: unclear` (the PDFs sit under a disallowed path), `cost_model: free`,
 `status: verified`, priority 2.

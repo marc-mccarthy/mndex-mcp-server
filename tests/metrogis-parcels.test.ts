@@ -328,4 +328,37 @@ describe('metrogis-parcels', () => {
     expect(layer.requests.map((p) => p.get('where'))).toEqual(['1=1', 'OBJECTID > 0', `OBJECTID > ${PAGE_ROWS}`]);
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM parcels WHERE removed_at IS NULL')).toEqual([{ n: PAGE_ROWS + 1 }]);
   });
+
+  it('skips and counts a parcel with no PIN, reading on past it', async () => {
+    // OBJECTID 126343 as the layer served it on 2026-12-07: an Anoka address point with no PIN at all.
+    const noPin: Feature = {
+      attributes: {
+        ...BASE.attributes,
+        OBJECTID: 2,
+        PIN: null,
+        COUNTY_PIN: null,
+        STATE_PIN: null,
+        ANUMBER: 23753,
+        ST_NAME: 'Vintage',
+        ST_POS_TYP: 'Street',
+        ST_POS_DIR: 'Northwest',
+        CTU_NAME: 'Saint Francis',
+        CO_CODE: '27003',
+        CO_NAME: 'Anoka',
+        OWNER_NAME: null,
+        TAX_NAME: null,
+      },
+      geometry: BASE.geometry,
+    };
+    const db = createTestDb();
+    const layer = fakeLayer([parcel(1), noPin, parcel(3)]);
+    const ctx = context(db, layer.fetch, NOW, null);
+    expect(await ingestMetrogisParcels(ctx)).toMatchObject({ done: true });
+    expect(layer.requests.map((p) => p.get('where'))).toEqual(['1=1', 'OBJECTID > 0', 'OBJECTID > 2']);
+    expect(await rows(db, 'SELECT state_pin FROM parcels ORDER BY state_pin')).toEqual([
+      { state_pin: '27123-000000000001' },
+      { state_pin: '27123-000000000003' },
+    ]);
+    expect(ctx.skips).toEqual({ checked: 3, skipped: 1, first: 'metrogis-parcels: OBJECTID 2 has no STATE_PIN, COUNTY_PIN or CO_CODE' });
+  });
 });

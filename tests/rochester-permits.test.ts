@@ -220,6 +220,109 @@ describe('rochester-permits', () => {
     );
   });
 
+  it('reads the 2018.03 header, which spells the type column "Type of Permt"', () => {
+    // The first rows of the live 2018.03 file, which failed the live run; the contractor's contact person is made up.
+    const rows = [
+      ['City of Rochester, MN  March 2018 Monthly Detail List'],
+      [
+        'Type of Permt',
+        'Category',
+        'Alteration Description',
+        'Addition Description',
+        'Permit #',
+        'Issue Date',
+        'Parcel',
+        'Address',
+        'Quadrant',
+        'Const Type Code',
+        'Principal Bldg Use',
+        'Occupancy',
+        'Valuation',
+        'Work Description',
+        'Contractor',
+        'Owner',
+      ],
+      [
+        'Commercial Bldg',
+        'Alteration',
+        '',
+        '',
+        'R18-0013CB',
+        '43160',
+        '078602',
+        '200 SW 1 ST, ROCHESTER, MN 55902',
+        'SW',
+        '',
+        'Business',
+        '',
+        '15900',
+        'Alteration of existing space to create additional workstations 11th floor. (Mayo Clinic R7246)',
+        'ALVIN E BENIKE, INC\r\nPAT SAMPLE\r\n2960  W Hwy 14\r\nROCHESTER, MN 55901',
+        'MAYO Clinic\r\n200  1 ST SW\r\nROCHESTER, MN 55905',
+      ],
+    ];
+    const [record] = sheetRecords(rows, '2018.03 Detail Report Spreadsheet');
+    expect(toPermit(record).row).toMatchObject({
+      permit_number: 'R18-0013CB',
+      permit_type: 'Commercial Bldg',
+      issued_on: '2018-03-01',
+      valuation_cents: 1590000,
+      contractor_name: 'ALVIN E BENIKE, INC',
+    });
+  });
+
+  it('reads the 2021.01 header, whose names differ in every column, in any case', () => {
+    // The live 2021.01 file's header and first row (it starts in column B); the owner is made up.
+    const header = ['', 'Sub Type Level', 'CATEGORY LEVEL', 'Alteration Description', 'Addition Description', 'Alt ID', 'EP FILTER'];
+    const rest = ['Parcel All', 'Address Info', 'Street Direction', 'Const Type Code', 'Principal Bldg Use', 'Occupancy Desc'];
+    const tail = ['EP VAL CON', 'EP VAL CAL', 'Work Description', 'Lic Prof', 'Owner'];
+    const row = [
+      '',
+      'Commercial Bldg',
+      'Alteration',
+      '',
+      '',
+      'R20-0249CB',
+      '44201',
+      '085618',
+      '6101 NW ROME CIR, ROCHESTER, MN 55901',
+      'NW',
+      '999',
+      'Business',
+      '',
+      '40000',
+      '0',
+      'Adding interior walls, bathroom and utility room. (Q Realty Group)',
+      'OWNER',
+      'Pat Sample\r\n1 Sample Dr NE\r\nROCHESTER, MN 55906',
+    ];
+    const [record] = sheetRecords([[], [...header, ...rest, ...tail], row], '2021.01 Detail Report Spreadsheet');
+    expect(toPermit(record)).toMatchObject({
+      row: {
+        permit_number: 'R20-0249CB',
+        permit_type: 'Commercial Bldg',
+        sub_type: 'Alteration',
+        issued_on: '2021-01-05',
+        valuation_cents: 4000000,
+      },
+      contractor: null,
+      owner: { name: 'Pat Sample' },
+    });
+  });
+
+  it('skips and counts a spreadsheet it cannot read, loads the others and marks it loaded', async () => {
+    const site = await fakeWebLink();
+    site.files[JAN_2018] = await buildXlsx({ A1: 'Permit ID', B1: 'Issue Date', A2: 'R18-0001CB', B2: '43101' });
+    const ctx = context(createTestDb(), site.fetch, NOW, null);
+    const result = await ingestRochesterPermits(ctx);
+    expect(JSON.parse(result.cursor as string).loaded).toHaveProperty(String(JAN_2018));
+    expect(ctx.skips).toMatchObject({
+      skipped: 1,
+      first: 'rochester-permits: 2018.01 Detail Report Spreadsheet has no "Permit Type" column',
+    });
+    expect(await rows(ctx.db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 3 }]);
+  });
+
   it('loads each monthly spreadsheet from 2018, oldest first, with contacts and people_index rows', async () => {
     const db = createTestDb();
     const site = await fakeWebLink();

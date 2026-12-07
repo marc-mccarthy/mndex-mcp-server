@@ -322,4 +322,64 @@ describe('bloomington-permits', () => {
     );
     await expect(run((site) => delete site.files[DEC_2098])).rejects.toThrow(`bloomington-permits: ${DEC_2098} answered HTTP 404`);
   });
+
+  it('finds the header below an empty first row, as the re-run reports have it', async () => {
+    // The first rows of "October 1 run of January 2021 Building Permits Issued January 2021 (5).xlsx", which failed the live run.
+    const header = {
+      A: 'Permit Number',
+      B: 'Date Issued',
+      C: 'Tenant Name',
+      D: 'Location',
+      E: 'Description',
+      F: 'Applicant Valuation',
+      G: 'Total Valuation',
+    };
+    const first = {
+      A: 'PRBD201912727',
+      B: '44218',
+      C: 'Feldmann Imports',
+      D: '4901 AMERICAN BLVD W, BLOOMINGTON, MN 55437',
+      E: 'DEMOLISH THE EXISTING SHOWROOM AND OFFICE MEZZANINE AREAS.',
+      F: '3000000',
+      G: '3000000',
+    };
+    const site = await fakeSite();
+    site.files[DEC_2098] = await buildXlsx(cells([{}, header, first]));
+    const db = createTestDb();
+    const ctx = context(db, site.fetch, NOW, null);
+    expect(await ingestBloomingtonPermits(ctx)).toMatchObject({ done: true });
+    expect(await rows(db, "SELECT issued_on, valuation_cents FROM permits WHERE permit_number = 'PRBD201912727'")).toEqual([
+      { issued_on: '2021-01-22', valuation_cents: 300000000 },
+    ]);
+    expect(ctx.skips).toMatchObject({ skipped: 0 });
+  });
+
+  it('skips and counts a file it cannot read, loads the others and does not read it again', async () => {
+    const site = await fakeSite();
+    site.files[DEC_2098] = await buildXlsx(
+      cells([
+        { A: 'Permit Number', B: 'Issued On' },
+        { A: 'PRBD209800010', B: '72660' },
+      ]),
+    );
+    const db = createTestDb();
+    const ctx = context(db, site.fetch, NOW, null);
+    const result = await ingestBloomingtonPermits(ctx);
+    expect(result).toMatchObject({ done: true });
+    expect(JSON.parse(result.cursor as string).loaded).toContain(DEC_2098);
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: `bloomington-permits: ${DEC_2098} has no "Date Issued" column` });
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 4 }]);
+  });
+
+  it('skips and counts a row it cannot read, loading the rest of its file', async () => {
+    const site = await fakeSite();
+    site.files[DEC_2098] = await sheet([
+      { A: 'PRBD209800010', B: '72660', D: '10 SAMPLE CT, BLOOMINGTON, MN 55400' },
+      { A: 'PRBD209800011', B: '72661', G: '$5' },
+      { A: 'PRBD209800012', B: '72662' },
+    ]);
+    const ctx = context(createTestDb(), site.fetch, NOW, null);
+    await ingestBloomingtonPermits(ctx);
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: 'bloomington-permits: PRBD209800011 has a non-numeric valuation "$5"' });
+  });
 });

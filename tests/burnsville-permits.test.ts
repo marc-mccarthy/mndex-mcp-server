@@ -105,20 +105,94 @@ describe('reportLinks', () => {
 });
 
 describe('parseReport', () => {
-  it('reads every row below the header, joining a wrapped cell and following a table onto the next page', async () => {
+  it('reads every row below the header, joining a wrapped cell to the permit below it and following a table onto the next page', async () => {
     const wrapped: [number, string][] = [
-      [283, 'with a mezzanine'],
-      [550, 'Inc'],
+      [283, 'New'],
+      [550, 'The'],
     ];
-    const pages = [[...page(FIXTURE.report.rows), wrapped], page(permits(1), false)];
+    const [first, second, third] = FIXTURE.report.rows;
+    const pages = [[...page([first, second]), wrapped, line(third)], page(permits(1), false)];
     const rows = parseReport(await lines(pages), JANUARY.url);
     expect(rows.map((parsed) => [parsed.record, parsed.issued, parsed.description, parsed.contractor, parsed.valuation])).toEqual([
       ['BCOM-99-1', '1/4/2099', 'Sample Cafe buildout', 'Example Builders LLC', '$ 120,000.00'],
       ['BCOM-98-250', '1/12/2099', 'Sample Plaza re-roof', 'Test Roofing Inc', '$ 64,500.50'],
-      ['BCOM-99-3', '1/28/2099', 'Example warehouse with a mezzanine', 'Example Builders LLC Inc', '$ 2,400,000.00'],
+      ['BCOM-99-3', '1/28/2099', 'New Example warehouse', 'The Example Builders LLC', '$ 2,400,000.00'],
       ['BCOM-99-1000', '2/2/2099', 'Re-roof', 'Many Builders LLC', '$ 1,000.00'],
     ]);
     expect(rows[0]).toMatchObject({ location: '100 EXAMPLE AVE S, Unit 101', type: 'Tenant Improvement' });
+  });
+
+  it('reads the March 2024 report, whose wrapped cells sit above their permit, and skips the title its later pages repeat', async () => {
+    // Lines of https://burnsvillemn.gov/DocumentCenter/View/25927 as read on 2026-12-07, which failed the live run, with the
+    // July 2025 report's empty last page.
+    const at = (x: number, text: string): [number, string] => [x, text];
+    const march: ReportPage[] = [
+      [
+        [at(385, 'Commercial Building Permits')],
+        [at(423, 'March 2024')],
+        ['Record #', 'Date Issued', 'Location', 'Construction Type', 'Description of Work', 'Contractor', 'Valuation'].map((name, n) =>
+          at([23, 86, 139, 302, 406, 631, 797][n], name),
+        ),
+        [at(406, 'Addition of internal wall for separating the office ')],
+        [
+          at(23, 'BCOM-24-46'),
+          at(88, '3/30/2024'),
+          at(139, '12750 WEST FRONTAGE RD'),
+          at(302, 'Tenant Improvement'),
+          at(406, "area for new tenant Jimmy's Auto"),
+          at(631, 'Heavenly Homes Construction Inc'),
+          at(797, '$      '),
+          at(815, '  '),
+          at(815, '2,500.00'),
+        ],
+      ],
+      [[at(385, 'Commercial Building Permits')], [at(423, 'March 2024')]],
+    ];
+    expect(parseReport(await lines(march), JANUARY.url)).toEqual([
+      {
+        record: 'BCOM-24-46',
+        issued: '3/30/2024',
+        location: '12750 WEST FRONTAGE RD',
+        type: 'Tenant Improvement',
+        description: "Addition of internal wall for separating the office area for new tenant Jimmy's Auto",
+        contractor: 'Heavenly Homes Construction Inc',
+        valuation: '$ 2,500.00',
+      },
+    ]);
+  });
+
+  it('reads the June 2024 header, cut short to "Constructio", and leaves out the total under the last permit', async () => {
+    // June 2024's header and first permit, and the July 2025 report's total line.
+    const at = (x: number, text: string): [number, string] => [x, text];
+    const june: ReportPage[] = [
+      [
+        ['Record #', 'Date Issued', 'Location', 'Constructio  ', 'Description of Work', 'Contractor', 'Valuation'].map((name, n) =>
+          at([23, 86, 139, 316, 367, 615, 812][n], name),
+        ),
+        [
+          at(23, 'BCOM-24-80'),
+          at(88, '6/27/2024'),
+          at(139, '12761 GREENWOOD DR'),
+          at(316, 'Roof'),
+          at(367, 'Re-Roof 6 Stall Garage - Greenwood Condominiums'),
+          at(615, 'A.M. Burney Exteriors, Inc.'),
+          at(812, '$      '),
+          at(829, '9,800.00'),
+        ],
+        [at(812, '$ '), at(829, '5,216,009.00')],
+      ],
+    ];
+    expect(parseReport(await lines(june), JANUARY.url)).toEqual([
+      {
+        record: 'BCOM-24-80',
+        issued: '6/27/2024',
+        location: '12761 GREENWOOD DR',
+        type: 'Roof',
+        description: 'Re-Roof 6 Stall Garage - Greenwood Condominiums',
+        contractor: 'A.M. Burney Exteriors, Inc.',
+        valuation: '$ 9,800.00',
+      },
+    ]);
   });
 
   it('reads a report with a header and no permits', async () => {
@@ -321,6 +395,19 @@ describe('burnsvillePermits', () => {
     expect(second).toEqual({ done: true, cursor: JSON.stringify({ loaded: ['2098-12', '2099-01', '2099-02'] }), rowsChanged: 1 });
     expect(later.urls).toEqual([REPORTS_PAGE, FEBRUARY.url, FEBRUARY.url]);
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 5 });
+  });
+
+  it('skips and counts a month it cannot read and a permit row it cannot read, loading the rest', async () => {
+    const badDate = [...permits(1)[0].slice(0, 1), 'someday', ...permits(1)[0].slice(2)];
+    const files = { [DECEMBER.url]: [['Total', '', '', '', '', '', '$ 9.00']], [JANUARY.url]: [...FIXTURE.report.rows, badDate] };
+    const ctx = context(createTestDb(), fakeSite(PAGE_HTML, files).fetch, NOW);
+    const result = await ingest(ctx);
+    expect(result).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2098-12', '2099-01'] }), rowsChanged: 3 });
+    expect(ctx.skips).toEqual({
+      checked: 6,
+      skipped: 2,
+      first: `${SOURCE_ID}: ${DECEMBER.url} has a line "Total $ 9.00" outside every permit row`,
+    });
   });
 
   it('replaces a permit contact when a reread report changes it, and drops it for an owner', async () => {

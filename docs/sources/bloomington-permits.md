@@ -46,7 +46,12 @@ from the link text or name.
 Each xlsx is a zip with one sheet (`xl/worksheets/sheet1.xml`) and `xl/sharedStrings.xml`, entries deflated
 with method 8, which `DecompressionStream('deflate-raw')` inflates (checked in a browser on the 2021-02,
 2024-11 and 2026-11 files). Row 1 is the header; the layout is the same from 2021 to 2026, except that 2024
-on adds an empty column H.
+on adds an empty column H. A re-run report ("October 1 run of January 2021 Building Permits Issued January 2021
+(5).xlsx", checked 2026-12-07) starts with an empty row, its header in row 2, and has `Applicant Valuation` before
+`Total Valuation`; the loader takes the first row that holds `Permit Number` as the header. "Buidling Permits
+Issued November 2023.xlsx" has another layout (`Tenant Name`, `Location`, `Description`, `Applicant Valuation`,
+`Total Valuation`, `Permit Application Type`, `Building Use`, `Date Entered`, `Permit Number`): no issue date, so
+it is skipped and counted rather than storing the entry date as the issue date.
 
 | Column | Header | Type | Notes |
 | ------ | ------ | ---- | ----- |
@@ -69,7 +74,9 @@ plumbing, mechanical, electrical or demolition permits.
   loaded before (keyed by URL), loads them oldest report month first (month and year from the file name), and
   upserts by permit number with `content_hash`, 100 permits per batch, resuming mid-file from its cursor. The
   city may re-post a month under a new URL; the upsert absorbs duplicates. A file replaced at the same URL is
-  not read again (the page gives no modified date). Nothing is marked removed. The tenant goes to
+  not read again (the page gives no modified date). A file without the expected columns is skipped, counted in
+  `rows_skipped` and marked loaded; a row with no permit number or a non-numeric date or valuation is skipped and
+  counted. Nothing is marked removed. The tenant goes to
   `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
 - Join to parcels by normalized address to `metrogis-parcels` (Hennepin County). Not checked yet.
 - No contractor name, so these permits do not feed `contractor_profile`; they do feed `property_profile` and

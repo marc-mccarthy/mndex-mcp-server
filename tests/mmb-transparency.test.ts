@@ -321,7 +321,7 @@ describe('mmb-transparency', () => {
     expect(source.requests).toEqual([]);
   });
 
-  it('names SOURCE_USER_AGENT when Oracle BI refuses the user agent', async () => {
+  it('says what Oracle BI wants when it refuses the user agent', async () => {
     const source = fakeSource();
     source.responses.set(
       paymentsUrl(2026),
@@ -330,7 +330,7 @@ describe('mmb-transparency', () => {
       }),
     );
     await expect(ingestMmbTransparency(context(createTestDb(), source.fetch, NOW))).rejects.toThrow(
-      /SOURCE_USER_AGENT must look like a browser/,
+      'it needs a browser product token in SOURCE_USER_AGENT, such as Firefox/<version> or Chrome/<version> ("Mozilla/5.0" alone is not enough)',
     );
   });
 

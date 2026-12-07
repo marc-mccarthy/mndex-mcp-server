@@ -31,6 +31,11 @@ Base: `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api`. Every 
 | `POST {base}/energov/permits/permitdetail` | One permit: value, scope, dates, inspector |
 | `POST {base}/energov/entity/contacts/search/search` | One permit's contacts: applicant, contractor, owner |
 
+A record with no contacts answers the contacts call HTTP 200 with `{"Result": null, "Success": false,
+"ErrorMessage": "", "StatusCode": 204, ...}` (permit 31718E12-AF2E-4698-9C22-833E3DB576E7 here, a Cottage Grove
+permit and a Shakopee license, checked 2026-12-07); every EnerGov loader reads `StatusCode` 204 on that call as no
+contacts.
+
 The request bodies are the same as Saint Paul's (see [saint-paul-permits](saint-paul-permits.md)); the
 search body in `samples/shakopee-permits/search-request.json` was sent unchanged (page 1, 5 a page, sorted by
 `IssueDate` descending).

@@ -43,6 +43,15 @@ Rows are not sorted by date. The column positions shift from month to month (Jun
 page), so the ingester reads them from the header line. The Document Center answers a first request with a
 session cookie and a 302 to the same URL; a client that drops the cookie loops.
 
+Read from all 35 reports on 2026-12-07: cells are bottom-aligned, so a wrapped cell's earlier lines sit above its
+permit's line with nothing in the Record # column (March 2024's "Addition of internal wall for separating the
+office" above `BCOM-24-46`); the ingester joins them to the permit below. Some reports add blank pages that repeat
+only the title and month (July 2025 has 12 pages, April 2024 23,832), and a total under the last permit that has
+only a valuation (`$ 5,216,009.00`); both are left out. June 2024 cuts a heading short (`Constructio`), so a
+heading of five or more letters matches the start of the column name. A report with any other line it cannot
+place is skipped, counted in `rows_skipped` and marked loaded, as is a permit with an unreadable date or valuation.
+Months loaded before this change keep the title lines the old reader appended to their last permit until reread.
+
 ## Terms
 
 - `robots.txt`: `User-agent: *` disallows admin, search, calendar and RSS paths with `Crawl-delay: 10`;

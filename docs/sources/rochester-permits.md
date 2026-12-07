@@ -1,6 +1,6 @@
 # Rochester Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Building, trade, sign, grading and demolition permits issued by the City of Rochester (Community Development,
 Building Safety), with the Olmsted County parcel, valuation, scope, contractor and owner. Two routes, both
@@ -100,7 +100,9 @@ fetches each `Detail Report Spreadsheet` (xlsx) not yet loaded or whose modified
 month first (a permit listed again in a later month keeps the later row), and upserts by `Permit ID` with
 `content_hash`, resuming mid-file across ticks. `source_as_of` is the file's modified date. Permits are never
 marked removed, since each file holds one month's issued permits. The older `xls` files (BIFF) need a reader the
-Worker does not have and are skipped.
+Worker does not have and are skipped. A spreadsheet without the expected header is skipped, counted in
+`rows_skipped` and marked loaded until its modified date changes; a permit with no ID or a non-numeric date or
+valuation is skipped and counted.
 
 A Worker can read the xlsx with no library: it is a zip of XML parts (`xl/sharedStrings.xml`,
 `xl/worksheets/sheet1.xml`) deflated with method 8, which `DecompressionStream('deflate-raw')` inflates
@@ -114,6 +116,11 @@ WebForms postback client (viewstate round trip), so build it only after the spre
 
 Map columns by header text, not letter: the 2026 layout starts at column B with the header on row 5 and a
 title in D2; the 2018 layout starts at column A with the header on row 2 and different names (in brackets).
+Between them the city renames, misspells and re-cases headers from month to month (read from all 105 spreadsheets
+on 2026-12-07: `Type of Permt`, `Category Level`, `Permit`, `Permit#`, `Address Info`, `EP VAL CON` for the
+valuation, `Construction` for the contractor; 2021.01 starts in column B with `Sub Type Level`, `Alt ID`,
+`EP FILTER` for the issue date and `Lic Prof`). `HEADERS` in `src/ingest/rochester-permits.ts` lists every name,
+matched in any case.
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |

@@ -76,11 +76,11 @@ describe('mndex_status', () => {
     expect(result.content).toEqual(statusText('ok'));
   });
 
-  it("reports each source's freshness and last error", async () => {
+  it("reports each source's freshness, last error and skipped records", async () => {
     const DB = createTestDb();
     await DB.prepare(
-      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed)
-       VALUES ('dli-licenses', '{}', '2026-12-07T10:00:00Z', '2026-12-06T10:00:00Z', 'HTTP 503', 12)`,
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning)
+       VALUES ('dli-licenses', '{}', '2026-12-07T10:00:00Z', '2026-12-06T10:00:00Z', 'HTTP 503', 12, 2, '2 skipped; the first: x')`,
     ).run();
     const { result } = await callStatus({ DB } as Env);
     expect(result.isError).toBe(false);
@@ -92,6 +92,8 @@ describe('mndex_status', () => {
           next_due_at: '2026-12-07T10:00:00Z',
           last_error: 'HTTP 503',
           rows_changed: 12,
+          rows_skipped: 2,
+          last_warning: '2 skipped; the first: x',
         },
       ]),
     );

@@ -172,4 +172,46 @@ describe('createSourceFetch', () => {
       { url: 'https://a.example/3', agent: 'MNdex/0.1 (+owner)', at: 5000 },
     ]);
   });
+
+  it('tries a request once more after a dropped connection, waiting at least two seconds', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const calls: number[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        calls.push(Date.now());
+        if (calls.length === 1) throw new Error('Network connection lost.');
+        return new Response('ok');
+      }),
+    );
+    const sourceFetch = createSourceFetch(env('1000', 'MNdex'));
+    const answer = sourceFetch('https://a.example/1', { method: 'POST', body: 'x=1' });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(await (await answer).text()).toBe('ok');
+    expect(calls).toEqual([0, 2000]);
+    const next = sourceFetch('https://a.example/2');
+    await vi.advanceTimersByTimeAsync(1000);
+    await next;
+    expect(calls).toEqual([0, 2000, 3000]);
+  });
+
+  it('fails when the second try drops too, and never retries a timeout', async () => {
+    vi.useFakeTimers({ now: 0 });
+    let tries = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        tries += 1;
+        if (url.endsWith('/slow')) throw new DOMException('The operation timed out.', 'TimeoutError');
+        throw new Error('Network connection lost.');
+      }),
+    );
+    const sourceFetch = createSourceFetch(env('0', 'MNdex'));
+    await expect(sourceFetch('https://a.example/slow')).rejects.toThrow('The operation timed out.');
+    expect(tries).toBe(1);
+    const lost = expect(sourceFetch('https://a.example/gone')).rejects.toThrow('Network connection lost.');
+    await vi.advanceTimersByTimeAsync(2000);
+    await lost;
+    expect(tries).toBe(3);
+  });
 });

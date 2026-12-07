@@ -1,5 +1,6 @@
 import { parseCsv } from './csv.js';
 import { blankToNull, contentHash, httpDateToIso, normalizeName, usDateToIso } from './normalize.js';
+import { BadRecord, readOne } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'dli-licenses';
@@ -42,12 +43,16 @@ const HEADER = [
 ] as const;
 type Field = (typeof HEADER)[number];
 
+// Withdrawn ends at the holder's request like a voluntary termination; a denial is the state refusing the license.
 const STATUS: Record<string, string> = {
   issued: 'issued',
   licensed: 'issued',
   expired: 'expired',
   'voluntary termination': 'terminated',
+  withdrawn: 'terminated',
   revoked: 'revoked',
+  denied: 'revoked',
+  'denied- duplicate': 'revoked',
   suspended: 'suspended',
 };
 const HOLDER_KIND: Record<string, 'business' | 'person'> = { business: 'business', personal: 'person' };
@@ -116,7 +121,7 @@ interface FileResult {
 
 function lookup<T>(table: Record<string, T>, value: string, what: string, license: string): T {
   const found = table[value.trim().toLowerCase()];
-  if (found === undefined) throw new Error(`${SOURCE_ID}: ${license} has unknown ${what} "${value}"`);
+  if (found === undefined) throw new BadRecord(`${SOURCE_ID}: ${license} has unknown ${what} "${value}"`);
   return found;
 }
 
@@ -124,20 +129,20 @@ function flag(value: string, ones: string[], zeros: string[], what: string, lice
   const v = value.trim().toLowerCase();
   if (ones.includes(v)) return 1;
   if (zeros.includes(v)) return 0;
-  throw new Error(`${SOURCE_ID}: ${license} has unknown ${what} "${value}"`);
+  throw new BadRecord(`${SOURCE_ID}: ${license} has unknown ${what} "${value}"`);
 }
 
 function dateOf(value: string, what: string, license: string): string | null {
   const text = blankToNull(value);
   if (text === null) return null;
   const iso = usDateToIso(text);
-  if (iso === null) throw new Error(`${SOURCE_ID}: ${license} has a ${what} that is not MM/DD/YYYY: "${value}"`);
+  if (iso === null) throw new BadRecord(`${SOURCE_ID}: ${license} has a ${what} that is not MM/DD/YYYY: "${value}"`);
   return iso;
 }
 
 export function toLicenseRow(record: Record<Field, string>): LicenseRow {
   const license = blankToNull(record.Lic_Number);
-  if (license === null) throw new Error(`${SOURCE_ID}: a row has no Lic_Number`);
+  if (license === null) throw new BadRecord(`${SOURCE_ID}: a row has no Lic_Number`);
   const name = blankToNull(record.Name);
   const dbaName = blankToNull(record.DBA_Name);
   const address = [blankToNull(record.Addr1), blankToNull(record.Addr2)].filter((part) => part !== null).join(', ');
@@ -222,8 +227,17 @@ async function rowStatements(context: IngestContext, row: LicenseRow, asOf: stri
   return statements;
 }
 
-async function writeChunk(context: IngestContext, rows: LicenseRow[], asOf: string | null): Promise<number> {
-  const statements = (await Promise.all(rows.map((row) => rowStatements(context, row, asOf)))).flat();
+// A skipped row's license is still published, so it is marked seen; otherwise markRemoved would report it removed.
+function keepSeen(context: IngestContext, licenseNumbers: string[]): D1PreparedStatement[] {
+  return licenseNumbers.map((license) =>
+    context.db
+      .prepare(`UPDATE licenses SET fetched_at = ?1 WHERE source_id = '${SOURCE_ID}' AND license_number = ?2`)
+      .bind(context.now, license),
+  );
+}
+
+async function writeChunk(context: IngestContext, rows: LicenseRow[], asOf: string | null, skipped: string[] = []): Promise<number> {
+  const statements = [...(await Promise.all(rows.map((row) => rowStatements(context, row, asOf)))).flat(), ...keepSeen(context, skipped)];
   const results = await context.db.batch<{ changed_at: string }>(statements);
   context.budget.queriesLeft -= 1;
   return results.filter((result) => result.results[0]?.changed_at === context.now).length;
@@ -258,7 +272,10 @@ async function ingestFile(context: IngestContext, file: string, cursor: Cursor):
   const asOf = httpDateToIso(response.headers.get('Last-Modified'));
   let index: Map<Field, number> | undefined;
   let position = 0;
+  // Rows up to `written` are stored or skipped; a skipped row means a chunk spans more positions than it holds rows.
+  let written = start;
   let chunk: LicenseRow[] = [];
+  let skippedLicenses: string[] = [];
   let rowsChanged = 0;
   for await (const values of parseCsv(response.body)) {
     if (index === undefined) {
@@ -267,17 +284,22 @@ async function ingestFile(context: IngestContext, file: string, cursor: Cursor):
     }
     position += 1;
     if (position <= start) continue;
-    chunk.push(toLicenseRow(recordOf(values, index)));
+    const record = recordOf(values, index);
+    const row = readOne(context, () => toLicenseRow(record));
+    if (row !== undefined) chunk.push(row);
+    else if (record.Lic_Number.trim() !== '') skippedLicenses.push(record.Lic_Number.trim());
     if (chunk.length === CHUNK_ROWS) {
-      if (!hasBudget(context.budget)) return { complete: false, offset: position - CHUNK_ROWS, etag, skipped: false, rowsChanged };
-      rowsChanged += await writeChunk(context, chunk, asOf);
+      if (!hasBudget(context.budget)) return { complete: false, offset: written, etag, skipped: false, rowsChanged };
+      rowsChanged += await writeChunk(context, chunk, asOf, skippedLicenses);
       chunk = [];
+      skippedLicenses = [];
+      written = position;
     }
   }
   if (position === 0) throw new Error(`${SOURCE_ID}: ${file} has no rows; refusing to treat every license in it as removed`);
-  if (chunk.length > 0) {
-    if (!hasBudget(context.budget)) return { complete: false, offset: position - chunk.length, etag, skipped: false, rowsChanged };
-    rowsChanged += await writeChunk(context, chunk, asOf);
+  if (chunk.length > 0 || skippedLicenses.length > 0) {
+    if (!hasBudget(context.budget)) return { complete: false, offset: written, etag, skipped: false, rowsChanged };
+    rowsChanged += await writeChunk(context, chunk, asOf, skippedLicenses);
   }
   return { complete: true, offset: 0, etag, skipped: false, rowsChanged };
 }

@@ -293,6 +293,15 @@ describe('connex', () => {
     expect(await award(db, '90002')).toMatchObject({ awardee_name: 'Example Paving, Inc.' });
   });
 
+  it("stores an award on a consultant's own OneOffice without its awardee, and never asks that host", async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    (site.contracts['90002'] as { data: Detail }).data.appSite = { fqdn: 'oneoffice.wsbeng.com' };
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    expect(await award(db, '90002')).toMatchObject({ awardee_name: null });
+    expect(site.requests.filter((url) => !url.startsWith(API_URL))).toEqual([]);
+  });
+
   it('treats a missing OneOffice contract or contractor as no awardee', async () => {
     const db = createTestDb();
     const site = fakeConnex();
@@ -358,11 +367,6 @@ describe('connex', () => {
     await expect(failing((site) => site.statuses.set(ONEOFFICE_ORGANIZATION, 500))).rejects.toThrow(
       'connex: OneOffice organization 9001 on mn-ci-example.app.rtvision.com answered HTTP 500',
     );
-    await expect(
-      failing((site) => {
-        (site.contracts['90002'] as { data: Detail }).data.appSite = { fqdn: 'evil.example.com' };
-      }),
-    ).rejects.toThrow('connex: contract 90002 names an unexpected OneOffice host "evil.example.com"');
     await expect(
       failing((site) => {
         site.lists['out-for-bid'][0].name = ' ';

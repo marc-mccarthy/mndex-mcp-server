@@ -4,7 +4,7 @@ import { get } from 'node:http';
 import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
-import { callJson, freePort, localConfig, mcpClient, smokeEnv, sourceIds, waitUntilReady, wrangler } from './local-smoke.mjs';
+import { callJson, freePort, localConfig, mcpClient, NEVER_DUE, smokeEnv, sourceIds, waitUntilReady, wrangler } from './local-smoke.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LIVE_USER_AGENT = 'Mozilla/5.0 (compatible; MNdex/1.0; local live check)';
@@ -22,6 +22,23 @@ export function liveConfig(root = ROOT) {
   };
 }
 
+// `--only a,b` runs just those sources, in their own database, so the full run's database stays as it was.
+export function onlySources(args, ids) {
+  const at = args.indexOf('--only');
+  if (at === -1) return null;
+  const only = (args[at + 1] ?? '').split(',').filter((id) => id !== '');
+  if (only.length === 0) throw new Error('--only needs a comma-separated list of source ids');
+  const unknown = only.filter((id) => !ids.includes(id));
+  if (unknown.length > 0) throw new Error(`--only names unknown sources: ${unknown.join(', ')}`);
+  return ids.filter((id) => only.includes(id));
+}
+
+// Every other source is never due, so the ticks run only the chosen ones.
+export function onlySeedSql(ids, only) {
+  const others = ids.filter((id) => !only.includes(id));
+  return `INSERT INTO ingest_state (source_id, next_due_at) VALUES\n  ${others.map((id) => `('${id}', '${NEVER_DUE}')`).join(',\n  ')};\n`;
+}
+
 export function untriedSources(ids, states) {
   const tried = new Set(states.map((state) => state.source_id));
   return ids.filter((id) => !tried.has(id));
@@ -33,9 +50,10 @@ export function sourceResults(ids, states, rowCounts) {
   return ids.map((id) => {
     const state = byId.get(id);
     const rows = rowCounts.get(id) ?? 0;
-    if (state === undefined) return { id, result: 'not run', rows, error: null };
-    if (state.last_error) return { id, result: 'error', rows, error: state.last_error };
-    return { id, result: state.last_success_at ? 'ok' : 'partial', rows, error: null };
+    if (state === undefined) return { id, result: 'not run', rows, error: null, skipped: 0, warning: null };
+    const skips = { skipped: state.rows_skipped ?? 0, warning: state.last_warning ?? null };
+    if (state.last_error) return { id, result: 'error', rows, error: state.last_error, ...skips };
+    return { id, result: state.last_success_at ? 'ok' : 'partial', rows, error: null, ...skips };
   });
 }
 
@@ -116,6 +134,7 @@ function printReport(results, sizes, totalBytes) {
   console.log('\nsource results');
   for (const r of results) {
     console.log(`${r.result.padEnd(8)} ${r.id.padEnd(34)} ${String(r.rows).padStart(9)} rows${r.error ? `  ${shorten(r.error)}` : ''}`);
+    if (r.warning) console.log(`${''.padEnd(44)}${shorten(r.warning)}`);
   }
   const count = (result) => results.filter((r) => r.result === result).length;
   console.log(
@@ -131,17 +150,24 @@ function printReport(results, sizes, totalBytes) {
 }
 
 async function main() {
-  const persist = join(ROOT, '.wrangler/local-live');
+  const allIds = sourceIds(readFileSync(join(ROOT, 'src/tools/sources.ts'), 'utf8'));
+  const only = onlySources(process.argv.slice(2), allIds);
+  const ids = only ?? allIds;
+  const persist = join(ROOT, only === null ? '.wrangler/local-live' : '.wrangler/local-live-only');
   rmSync(persist, { recursive: true, force: true });
   mkdirSync(persist, { recursive: true });
   const configPath = join(ROOT, '.wrangler/local-live.wrangler.json');
   writeFileSync(configPath, JSON.stringify(liveConfig(), null, 2));
   const local = ['--local', '--persist-to', persist, '--config', configPath];
-  const ids = sourceIds(readFileSync(join(ROOT, 'src/tools/sources.ts'), 'utf8'));
   let dev = null;
   let states = [];
   try {
     wrangler(['d1', 'migrations', 'apply', 'DB', ...local]);
+    if (only !== null && only.length < allIds.length) {
+      const seedPath = join(persist, 'only.sql');
+      writeFileSync(seedPath, onlySeedSql(allIds, only));
+      wrangler(['d1', 'execute', 'DB', ...local, '--file', seedPath]);
+    }
     const port = await freePort();
     // Its own process group, so stopping it also stops the workerd process it starts.
     dev = spawn(

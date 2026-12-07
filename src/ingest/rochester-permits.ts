@@ -1,4 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
+import { BadRecord, readEach, readOneAsync } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -16,17 +17,19 @@ const SPREADSHEET_NAME = /^\d{4}\.\d{2} Detail Report Spreadsheet$/;
 // Seven statements per permit keeps a batch at 700; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 
+// Every header name the 2018 to 2026 spreadsheets use (read from all of them on 2026-12-07), matched in any case:
+// the city renames, misspells and re-cases them from month to month (2021.01 calls the issue date "EP FILTER").
 const HEADERS = {
-  type: ['Permit Type', 'Type of Permit'],
-  category: ['Category'],
+  type: ['Permit Type', 'Type of Permit', 'Type of Permt', 'Sub Type Level'],
+  category: ['Category', 'Category Level'],
   alteration: ['Alteration Description'],
   addition: ['Addition Description'],
-  id: ['Permit ID', 'Permit #'],
-  issued: ['Date of Issue', 'Issue Date'],
-  address: ['Address'],
-  valuation: ['Valuation'],
+  id: ['Permit ID', 'Permit #', 'Permit', 'Permit#', 'Alt ID'],
+  issued: ['Date of Issue', 'Issue Date', 'EP FILTER'],
+  address: ['Address', 'Address Info'],
+  valuation: ['Valuation', 'EP VAL CON'],
   description: ['Work Description'],
-  contractor: ['Contractor'],
+  contractor: ['Contractor', 'Construction', 'Lic Prof'],
   owner: ['Owner'],
 } as const;
 type Field = keyof typeof HEADERS;
@@ -125,7 +128,7 @@ function number(value: string, field: Field, permitNumber: string): number | nul
   const raw = text(value);
   if (raw === null) return null;
   const parsed = Number(raw);
-  if (!Number.isFinite(parsed)) throw new Error(`${SOURCE_ID}: ${permitNumber} has a non-numeric ${field} "${raw}"`);
+  if (!Number.isFinite(parsed)) throw new BadRecord(`${SOURCE_ID}: ${permitNumber} has a non-numeric ${field} "${raw}"`);
   return parsed;
 }
 
@@ -151,7 +154,7 @@ function addressNorm(address: string | null): string | null {
 
 export function toPermit(record: SheetRecord): Permit {
   const permitNumber = text(record.id);
-  if (permitNumber === null) throw new Error(`${SOURCE_ID}: a permit has no Permit ID`);
+  if (permitNumber === null) throw new BadRecord(`${SOURCE_ID}: a permit has no Permit ID`);
   const issued = number(record.issued, 'issued', permitNumber);
   const valuation = number(record.valuation, 'valuation', permitNumber);
   const address = text(record.address);
@@ -179,16 +182,17 @@ export function toPermit(record: SheetRecord): Permit {
   };
 }
 
-// By header text: the 2018 and 2026 layouts differ in start cell and some header names.
+// By header text, wherever the header row starts.
 export function sheetRecords(rows: string[][], fileName: string): SheetRecord[] {
-  const isHeader = (row: string[]) => row.some((cell) => HEADERS.id.some((name) => cell.trim() === name));
-  const headerAt = rows.findIndex(isHeader);
-  if (headerAt === -1) throw new Error(`${SOURCE_ID}: ${fileName} has no Permit ID header row`);
-  const header = rows[headerAt].map((cell) => cell.trim());
+  const key = (cell: string) => cell.trim().toLowerCase();
+  const matches = (names: readonly string[]) => (cell: string) => names.some((name) => key(name) === key(cell));
+  const headerAt = rows.findIndex((row) => row.some(matches(HEADERS.id)));
+  if (headerAt === -1) throw new BadRecord(`${SOURCE_ID}: ${fileName} has no Permit ID header row`);
+  const header = rows[headerAt];
   const columns = Object.fromEntries(
     Object.entries(HEADERS).map(([field, names]) => {
-      const index = header.findIndex((cell) => (names as readonly string[]).includes(cell));
-      if (index === -1) throw new Error(`${SOURCE_ID}: ${fileName} has no "${names[0]}" column`);
+      const index = header.findIndex(matches(names));
+      if (index === -1) throw new BadRecord(`${SOURCE_ID}: ${fileName} has no "${names[0]}" column`);
       return [field, index];
     }),
   ) as Record<Field, number>;
@@ -287,7 +291,7 @@ async function readSpreadsheet(context: IngestContext, file: SheetFile): Promise
   const response = await context.fetch(`${WEBLINK}/ElectronicFile.aspx?docid=${file.entryId}&dbid=0&repo=${REPO}`);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${file.name} answered HTTP ${response.status}`);
   const rows = await readFirstSheet(new Uint8Array(await response.arrayBuffer()));
-  return sheetRecords(rows, file.name).map(toPermit);
+  return readEach(context, sheetRecords(rows, file.name), toPermit);
 }
 
 // Oldest month first, so a permit listed again later keeps its newest row. Nothing is marked removed: each file
@@ -305,7 +309,8 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
   while (pending.queue.length > 0) {
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
-    const permits = await readSpreadsheet(context, file);
+    // A file it cannot read is skipped and counted, and marked loaded until it changes.
+    const permits = (await readOneAsync(context, () => readSpreadsheet(context, file))) ?? [];
     for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return pause();
       rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS), file.asOf);

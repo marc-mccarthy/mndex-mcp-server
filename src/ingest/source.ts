@@ -1,4 +1,5 @@
 import type { SourceFetch } from './fetch.js';
+import type { Skips } from './skips.js';
 
 export interface Budget {
   deadline: number;
@@ -12,6 +13,7 @@ export interface IngestContext {
   cursor: string | null;
   firstLoad: boolean;
   budget: Budget;
+  skips?: Skips;
 }
 
 export interface IngestResult {

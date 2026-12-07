@@ -42,6 +42,7 @@ function fakeSite(licenses: SearchResult[] = [result(RENTAL), result(LIQUOR), re
     contactCalls: [] as string[],
     fail: null as Response | null,
     onContact: null as (() => void) | null,
+    contactsAnswer: null as unknown,
   };
   const fetch: SourceFetch = async (url, init) => {
     if (state.fail !== null) return state.fail.clone();
@@ -51,7 +52,7 @@ function fakeSite(licenses: SearchResult[] = [result(RENTAL), result(LIQUOR), re
       expect(body).toMatchObject({ ModuleId: 8, PageNumber: 1 });
       state.contactCalls.push(body.EntityId);
       state.onContact?.();
-      return Response.json({ Success: true, Result: state.contacts });
+      return Response.json(state.contactsAnswer ?? { Success: true, Result: state.contacts });
     }
     expect(url).toBe(`${API}/search/search`);
     const search = body as Body;
@@ -475,6 +476,16 @@ describe('shakopee-licenses', () => {
     const noTotal = fakeSite();
     noTotal.fail = Response.json({ Success: true, Result: { EntityResults: [] } });
     await expect(run(noTotal)).rejects.toThrow('shakopee-licenses: search answer has no TotalFound');
+  });
+
+  it('stores a license whose contacts call answers StatusCode 204 as a license with no contacts', async () => {
+    // What the contacts call answered for license AFE13ADD-6290-44F7-9670-E98424A9A8C2, which has none, on 2026-12-07.
+    const db = createTestDb();
+    const site = fakeSite([result(RENTAL)]);
+    site.contactsAnswer = { Result: null, Success: false, ErrorMessage: '', StatusCode: 204, BrokenRules: [] };
+    expect(await shakopeeLicenses.run(context(db, site.fetch, NOW, null))).toMatchObject({ done: true });
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM business_licenses')).toEqual([{ n: 1 }]);
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM license_contacts')).toEqual([{ n: 0 }]);
   });
 
   it('refuses a contacts answer that is not a list', async () => {

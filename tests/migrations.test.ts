@@ -290,6 +290,15 @@ describe('migrations', () => {
     });
   });
 
+  it('give ingest_state a skipped-row count and a warning, zero and empty at first', async () => {
+    const db = createTestDb();
+    await db.exec("INSERT INTO ingest_state (source_id) VALUES ('x')");
+    expect(await db.prepare('SELECT rows_skipped, last_warning FROM ingest_state').first()).toEqual({
+      rows_skipped: 0,
+      last_warning: null,
+    });
+  });
+
   it('give contract_awards the state contract type and term', async () => {
     const db = createTestDb();
     expect(await columns(db, 'contract_awards')).toEqual(expect.arrayContaining(['contract_type', 'starts_on', 'ends_on']));

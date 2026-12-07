@@ -10,6 +10,7 @@ import {
   usDateTimeToIso,
   usDateToIso,
 } from './normalize.js';
+import { BadRecord, readEach, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'anoka-county-bids';
@@ -225,36 +226,45 @@ function highwayDueAt(date: string, time: string | undefined): string | null {
   return time === undefined ? day : (usDateTimeToIso(`${Number(month)}/${Number(dayOfMonth)}/${year} ${time}`) as string);
 }
 
-export function parseHighwayBids(html: string, today: string): Map<string, Opportunity> {
-  const bids = new Map<string, Opportunity>();
-  for (const item of html.split(/<li\b[^>]*\bclass="InfoAdvanced\b/i).slice(1)) {
-    const text = lines(item.split(/<\/li>/i)[0].replace(/^[^>]*>/, ''));
-    const link = /<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(item);
-    const project = stateProjectNumber(text.join('\n'));
-    if (project === null || link === null) throw new Error(`${SOURCE_ID}: highway bid has an unknown layout: ${text.join(' | ')}`);
-    const time = text.find((line) => /^\d{1,2}:\d{2}\s*[AP]M$/i.test(line));
-    const dueAt = highwayDueAt(text[0], time);
-    const location = text.find((line) => /\bCounty\b/.test(line));
-    const title = htmlToText(link[2]) ?? `SP ${project}`;
-    bids.set(`SP ${project}`, {
-      ...baseOpportunity(),
-      department: 'Highway Department',
-      title,
-      description: text.join('\n'),
-      solicitation_type: 'bid',
-      category: 'Highway construction',
-      agency_number: `SP ${project}`,
-      state_project_number: project,
-      status: statusByDate(dueAt, today),
-      status_raw: 'Advertisements for Bid',
-      due_at: dueAt,
-      city_name: /^City of (.+?),/i.exec(location ?? '')?.[1] ?? null,
-      contact: null,
-      detail_url: HIGHWAY_URL,
-      documents: JSON.stringify([{ title, url: new URL(link[1], HIGHWAY_URL).href }]),
-    });
-  }
-  return bids;
+// The page's other widgets (logo, address, phone) use the same list markup; a bid entry names a project or starts with
+// its letting day ("Tuesday, January 12, 2027").
+const LETTING_DAY = /^[A-Za-z]+day,\s+[A-Za-z]+\s+\d{1,2},\s+\d{4}$/;
+
+function highwayBid(text: string[], item: string, today: string): Opportunity {
+  const link = /<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(item);
+  const project = stateProjectNumber(text.join('\n'));
+  if (project === null || link === null) throw new BadRecord(`${SOURCE_ID}: highway bid has an unknown layout: ${text.join(' | ')}`);
+  const time = text.find((line) => /^\d{1,2}:\d{2}\s*[AP]M$/i.test(line));
+  const dueAt = highwayDueAt(text[0], time);
+  const location = text.find((line) => /\bCounty\b/.test(line));
+  const title = htmlToText(link[2]) ?? `SP ${project}`;
+  return {
+    ...baseOpportunity(),
+    department: 'Highway Department',
+    title,
+    description: text.join('\n'),
+    solicitation_type: 'bid',
+    category: 'Highway construction',
+    agency_number: `SP ${project}`,
+    state_project_number: project,
+    status: statusByDate(dueAt, today),
+    status_raw: 'Advertisements for Bid',
+    due_at: dueAt,
+    city_name: /^City of (.+?),/i.exec(location ?? '')?.[1] ?? null,
+    contact: null,
+    detail_url: HIGHWAY_URL,
+    documents: JSON.stringify([{ title, url: new URL(link[1], HIGHWAY_URL).href }]),
+  };
+}
+
+export function parseHighwayBids(html: string, today: string, holder: { skips?: Skips } = {}): Map<string, Opportunity> {
+  const entries = html
+    .split(/<li\b[^>]*\bclass="InfoAdvanced\b/i)
+    .slice(1)
+    .map((item) => ({ item, text: lines(item.split(/<\/li>/i)[0].replace(/^[^>]*>/, '')) }))
+    .filter((entry) => stateProjectNumber(entry.text.join('\n')) !== null || LETTING_DAY.test(entry.text[0] ?? ''));
+  const bids = readEach(holder, entries, (entry) => highwayBid(entry.text, entry.item, today));
+  return new Map(bids.map((bid) => [bid.agency_number as string, bid]));
 }
 
 // The purchasing page's current and awarded tables; a bid in both is taken as awarded.
@@ -334,7 +344,7 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
     const today = centralDate(new Date(context.now));
     const page = parsePurchasingPage(await getHtml(PURCHASING_URL, context), today);
     await sleep(crawlDelayMs);
-    const highway = parseHighwayBids(await getHtml(HIGHWAY_URL, context), today);
+    const highway = parseHighwayBids(await getHtml(HIGHWAY_URL, context), today, context);
     const opportunities = new Map([...page.opportunities, ...highway]);
     const statements = [...(await opportunityStatements(context, opportunities)), ...(await awardStatements(context, page.awards))];
     let rowsChanged = await markRemoved(context, [...opportunities.keys()]);

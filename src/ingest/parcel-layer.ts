@@ -1,4 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
+import { BadRecord, readEach } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const PAGE_ROWS = 1000;
@@ -64,6 +65,12 @@ type Attributes = Record<Field, string | number | null>;
 interface Point {
   x: number;
   y: number;
+}
+
+interface ParsedFeature {
+  objectId: number;
+  row: ParcelRow;
+  asOf: string | null;
 }
 
 export interface Feature {
@@ -193,7 +200,7 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
 
   function num(value: string | number | null, name: Field | 'date', pin: string): number | null {
     if (value === null || value === undefined) return null;
-    if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(`${id}: ${pin} has a non-numeric ${name} "${value}"`);
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw new BadRecord(`${id}: ${pin} has a non-numeric ${name} "${value}"`);
     if (value === 0 && layer.zeroIsUnknown.includes(name as Field)) return null;
     return value;
   }
@@ -214,7 +221,7 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
     const countyPin = text(a.COUNTY_PIN);
     const fips = text(a.CO_CODE);
     if (pin === null || countyPin === null || fips === null)
-      throw new Error(`${id}: OBJECTID ${a.OBJECTID} has no STATE_PIN, COUNTY_PIN or CO_CODE`);
+      throw new BadRecord(`${id}: OBJECTID ${a.OBJECTID} has no STATE_PIN, COUNTY_PIN or CO_CODE`);
     const street = joined(a, STREET_PARTS, ' ');
     const unit = joined(a, UNIT_PARTS, ' ');
     const city = text(a.CTU_NAME);
@@ -309,14 +316,13 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
     return statements;
   }
 
-  async function writeChunk(context: IngestContext, features: Feature[]): Promise<number> {
-    const today = context.now.slice(0, 10);
-    const statements = await Promise.all(
-      features.map((feature) => {
-        const row = toParcelRow(feature, today);
-        return rowStatements(context, row, epochDate(feature.attributes.EXP_DATE, row.state_pin));
-      }),
-    );
+  function parseFeature(feature: Feature, today: string): ParsedFeature {
+    const row = toParcelRow(feature, today);
+    return { objectId: Number(feature.attributes.OBJECTID), row, asOf: epochDate(feature.attributes.EXP_DATE, row.state_pin) };
+  }
+
+  async function writeChunk(context: IngestContext, parsed: ParsedFeature[]): Promise<number> {
+    const statements = await Promise.all(parsed.map(({ row, asOf }) => rowStatements(context, row, asOf)));
     const results = await context.db.batch<{ changed_at?: string }>(statements.flat());
     context.budget.queriesLeft -= 1;
     return results.filter((result) => result.results[0]?.changed_at === context.now).length;
@@ -397,12 +403,14 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
       if (!hasBudget(context.budget)) return pause();
       const page = await fetchPage(context, cursor.lastObjectId);
       const features = page.features as Feature[];
-      for (let start = 0; start < features.length; start += CHUNK_ROWS) {
+      const parsed = readEach(context, features, (feature) => parseFeature(feature, context.now.slice(0, 10)));
+      for (let start = 0; start < parsed.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();
-        const chunk = features.slice(start, start + CHUNK_ROWS);
+        const chunk = parsed.slice(start, start + CHUNK_ROWS);
         rowsChanged += await writeChunk(context, chunk);
-        cursor.lastObjectId = Number(chunk[chunk.length - 1].attributes.OBJECTID);
+        cursor.lastObjectId = chunk[chunk.length - 1].objectId;
       }
+      if (features.length > 0) cursor.lastObjectId = Number(features[features.length - 1].attributes.OBJECTID);
       // A full page without the flag reads one more page, so a missing flag never ends the pass early.
       if (features.length === 0 || (page.exceededTransferLimit !== true && features.length < PAGE_ROWS)) break;
     }

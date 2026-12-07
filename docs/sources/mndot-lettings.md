@@ -1,6 +1,6 @@
 # MnDOT Highway Construction Lettings
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The Minnesota Department of Transportation's bid letting site for trunk highway construction and maintenance
 contracts: advertisements before a letting, apparent bid results right after, and an abstract for each
@@ -96,6 +96,10 @@ Result: `automation_allowed: unclear` (no reuse grant), `cost_model: free`.
   opportunity, one award (the low bidder) and its bidders, with content_hash. The first load reads every year
   from 2016, at most 150 CSVs a tick, resuming at the year it stopped in; later runs read last year and on.
   Line items are not stored. A contract missing from a list is left as it is: abstracts are not withdrawn.
+- The server closes kept-alive connections after a number of requests, and a Worker's next request on such a
+  connection fails with "Network connection lost." (the 13th request of a run, then about every 25th, on
+  2026-12-07). `src/ingest/fetch.ts` sends a request that drops before any answer once more, at least 2 seconds
+  later, which got every CSV.
 
 ## Join keys
 

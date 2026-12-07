@@ -375,6 +375,34 @@ describe('anoka-county-bids', () => {
     expect(opportunities.get('2099-08')).toMatchObject({ title: '', agency_number: '2099-08', due_at: '2026-01-06' });
   });
 
+  it("reads the highway page's bid and leaves out its contact widgets, which share the bid list markup", () => {
+    // The list items of the live page on 2026-12-07, which failed as "highway bid has an unknown layout: ".
+    const html = `<ol class="pageStyles semanticList"><li class="InfoAdvanced widgetItem fr-view">
+	<p><strong data-pasted="true">Tuesday, January 12, 2027</strong><br><strong>10:00 AM</strong><br>SP 002-607-029&nbsp;<br>City of Andover, Anoka County<br><a href="/DocumentCenter/View/44527" target="_blank" rel="noopener">Intersection of CSAH 7 (7th Avenue NW) and CR 158 (165th Avenue NW)</a></p>
+</li></ol><ol class="pageStyles semanticList"><li class="InfoAdvanced widgetItem fr-view">
+	<p><a href="https://www.anokacounty.us/"><img src="/ImageRepository/Document?documentId=29726" class="fr-dib" alt="Anoka County Highway Department Homepage"></a></p>
+</li></ol><ol class="pageStyles semanticList"><li class="InfoAdvanced widgetItem fr-view"> <p>Highway Department</p> </li>
+<li class="InfoAdvanced widgetItem fr-view"> <p>1440 Bunker Lake Boulevard NW</p> </li>
+<li class="InfoAdvanced widgetItem fr-view"> <p>Andover, MN 55304</p> </li>
+<li class="InfoAdvanced widgetItem fr-view"> <p>Phone: <a href="tel: Phone: 763-324-3100">763-324-3100</a></p> </li>
+<li class="InfoAdvanced widgetItem fr-view"> <p><a href="mailto: RS-HwyDept-Support@anokacountymn.gov">Email the Highway Department</a></p> </li></ol>`;
+    const holder = {};
+    const bids = parseHighwayBids(html, TODAY, holder);
+    expect([...bids.keys()]).toEqual(['SP 002-607-029']);
+    expect(bids.get('SP 002-607-029')).toMatchObject({ city_name: 'Andover', due_at: '2027-01-12T16:00:00Z', status: 'open' });
+    expect(holder).toEqual({ skips: { checked: 1, skipped: 0, first: null } });
+  });
+
+  it('skips and counts a dated highway entry it cannot read when the other bids read', () => {
+    const broken = '<li class="InfoAdvanced widgetItem"><p>Tuesday, January 12, 2099<br>Example road</p></li>';
+    const holder = {};
+    const bids = parseHighwayBids(`${highwayHtml(FIXTURE.highway_bids)}${broken}`, TODAY, holder);
+    expect(bids.size).toBe(FIXTURE.highway_bids.length);
+    expect(holder).toMatchObject({
+      skips: { skipped: 1, first: `${SOURCE_ID}: highway bid has an unknown layout: Tuesday, January 12, 2099 | Example road` },
+    });
+  });
+
   it('reads highway bids with no time, no city or an empty link', () => {
     const bids = parseHighwayBids(
       highwayHtml([

@@ -1,6 +1,6 @@
 # Open Parcels in Minnesota
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Statewide parcel compilation by MnGeo from the counties that opt in (60 of 87 on 2026-12-06, all 7 metro
 counties among them), mapped to the
@@ -92,3 +92,6 @@ All strings unless noted. Dates are epoch milliseconds (UTC).
 - Geometry is UTM 15N (wkid 26915) by default; ask for `outSR=4326` and `returnCentroid=true` and keep polygons
   out of D1.
 - 27 counties are not in the dataset; their parcels need county sources.
+- 11,494 non-metro parcels (0.7%, 2026-12-07) have no `county_pin` and a `state_pin` that is only the county code
+  (objectid 258 in Koochiching: `27071-`, no address); there is no PIN to recover, so the loader skips each one and
+  counts it in `rows_skipped`, as `metrogis-parcels` does.

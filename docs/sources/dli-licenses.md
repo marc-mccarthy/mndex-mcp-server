@@ -1,6 +1,6 @@
 # DLI Licenses, Registrations and Certificates
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The Minnesota Department of Labor and Industry's nightly export of every license, registration and
 certificate it issues: residential contractors and remodelers, electrical, plumbing, boiler, elevator, high
@@ -57,7 +57,7 @@ Every file has the same header; all values are quoted strings.
 | `Addr1`, `Addr2`, `City`, `St`, `Zip` | Holder address as published                                             |
 | `Phone_No`, `Email_Address` | As published, often empty                                                         |
 | `Lic_Number`          | License number, prefix by subtype (`BC` building contractor, `QB` qualifying builder, `IR` registration, `AM`/`EA` electrical, `RE` registered electrician, ...) |
-| `Status`              | `Issued`/`ISSUED`/`LICENSED`, `Expired`/`EXPIRED`, `Voluntary Termination`, `REVOKED`/`Revoked`, `SUSPENDED` |
+| `Status`              | `Issued`/`ISSUED`/`LICENSED`, `Expired`/`EXPIRED`, `Voluntary Termination`, `REVOKED`/`Revoked`, `SUSPENDED`, `Withdrawn`, `Denied`, `Denied- Duplicate` |
 | `Orig_Date`, `Exp_Date` | `MM/DD/YYYY`                                                                          |
 | `Enforcement_Action`  | `0` or `1` (an enforcement action is on record)                                         |
 | `Renewal_in_Progress` | `Yes` or empty                                                                          |
@@ -68,7 +68,12 @@ contractor license.
 ## Quirks
 
 - Status casing varies by program; normalize to lowercase `issued`, `expired`, `terminated`, `revoked`,
-  `suspended` (`LICENSED` → `issued`).
+  `suspended` (`LICENSED` → `issued`). `Withdrawn` (64 rows on 2026-12-07, in six files) ends at the holder's
+  request, so it is `terminated`; `Denied` (44) and `Denied- Duplicate` (1) are the state refusing the license, so
+  they are `revoked`. `status_raw` keeps the published value. The `status` CHECK allows no `other`, so a status
+  not in this list, an unknown `Bus_Pers` or flag, a date that is not `MM/DD/YYYY` or a row without `Lic_Number`
+  skips that row and counts it in `rows_skipped`; a stored license whose row is skipped is marked removed at the
+  end of the pass.
 - `City` may carry trailing spaces; addresses mix cases.
 - A few fields contain doubled quotes (`""`, standard CSV escaping; 4 rows on 2026-12-05), so parse with a real
   CSV parser, not by splitting on `"`.

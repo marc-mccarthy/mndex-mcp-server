@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Env } from '../src/env.js';
 import { runIngest, SOURCES } from '../src/ingest/scheduler.js';
+import { BadRecord, readEach, readOneAsync } from '../src/ingest/skips.js';
 import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -103,6 +104,8 @@ describe('runIngest', () => {
         last_success_at: '2026-12-06T15:00:00Z',
         last_error: null,
         rows_changed: 7,
+        rows_skipped: 0,
+        last_warning: null,
       },
     ]);
     const { results } = await env.DB.prepare('SELECT key FROM live_cache').all();
@@ -143,6 +146,8 @@ describe('runIngest', () => {
       last_success_at: '2026-12-04T00:00:00Z',
       last_error: null,
       rows_changed: 3,
+      rows_skipped: 0,
+      last_warning: null,
     });
   });
 
@@ -185,6 +190,52 @@ describe('runIngest', () => {
     });
     expect(rows.find((row) => row.source_id === 'hourly')).toMatchObject({ next_due_at: '2026-12-06T16:00:00Z' });
     expect(good.run).toHaveBeenCalled();
+  });
+
+  it('saves how many records a run skipped with the first reason, and clears them on a clean run', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const reason = `x: ${'a long reason '.repeat(20)}`;
+    const skipping = source('skipping', async (context) => {
+      readEach(context, [1, 2, 3, 4, 5], (n) => {
+        if (n > 3) throw new BadRecord(n === 4 ? reason : 'x: second');
+        return n;
+      });
+      return { done: true, cursor: null, rowsChanged: 3 };
+    });
+    await runIngest(env, NOW, [skipping], noFetch);
+    const [saved] = await state(env);
+    expect(saved).toMatchObject({ last_error: null, rows_changed: 3, rows_skipped: 2 });
+    expect(saved.last_warning).toBe(`2 skipped; the first: ${reason.slice(0, 199)}…`);
+
+    const clean = source('skipping', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(env, new Date('2026-12-08T15:00:00Z'), [clean], noFetch);
+    expect(await state(env)).toMatchObject([{ rows_skipped: 0, last_warning: null }]);
+  });
+
+  it('fails a run that could not read more than half of the records it looked at, keeping the cursor', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('files', 'keep', '2026-12-06T00:00:00Z')",
+    ).run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const files = source('files', async (context) => {
+      await readOneAsync(context, async () => 'read');
+      for (const name of ['b', 'c']) {
+        await readOneAsync(context, async () => {
+          throw new BadRecord(`files: ${name} has an unknown layout`);
+        });
+      }
+      return { done: true, cursor: 'moved', rowsChanged: 1 };
+    });
+    await runIngest(env, NOW, [files], noFetch);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([
+      {
+        cursor: 'keep',
+        last_error: '2 of 3 records could not be read, more than half; the first: files: b has an unknown layout',
+        next_due_at: '2026-12-06T21:00:00Z',
+      },
+    ]);
   });
 
   it('deletes usage counts older than 2 days and counts the deletes in the budget', async () => {

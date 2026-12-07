@@ -1,6 +1,7 @@
 import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
+import { skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 // One Accela Citizen Access module (`Building`, `Licenses`) of an agency: its base URL
@@ -28,6 +29,8 @@ export const RECENT_DAYS = 30;
 export const REFRESH_DAYS = 365;
 export const REFRESH_EVERY_DAYS = 30;
 export const MAX_DETAILS_PER_RUN = 400;
+// A window whose search finds one record is searched again this many times, a week wider each time.
+export const MAX_WIDENINGS = 8;
 // At most nine statements per permit keeps a batch under 450; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -293,11 +296,13 @@ export function nextPage(html: string): string | null {
   return target === undefined ? null : decodeHtml(target);
 }
 
-// A refused postback redirects to Error.aspx, which has neither a grid nor the no-results message.
-function checkResults(site: AccelaSearchSite, html: string, what: string): 'rows' | 'none' {
+// A refused postback redirects to Error.aspx, which has neither a grid nor the no-results message. A search that finds
+// one record redirects to that record's page instead of a grid.
+function checkResults(site: AccelaSearchSite, html: string, what: string): 'rows' | 'none' | 'one' {
   if (/_noDataMessageForSearchResultList_lblMessage"[^>]*>\s*Your search returned no results/.test(html)) return 'none';
-  if (!html.includes('_gdvPermitList"')) throw new Error(`${site.id}: ${what} has no result grid`);
-  return 'rows';
+  if (html.includes('_gdvPermitList"')) return 'rows';
+  if (html.includes('_lblRecordStatus"')) return 'one';
+  throw new Error(`${site.id}: ${what} has no result grid`);
 }
 
 function labelled(html: string, label: string): string | null {
@@ -448,6 +453,8 @@ export interface WindowResult {
   complete: boolean;
   fetched: number;
   changed: number;
+  // The search found one record, so Accela showed its page and no grid row to read.
+  oneRecord?: true;
 }
 
 // Stores one result page's rows, adding to `result` and setting `complete` to false when it stopped early.
@@ -471,7 +478,9 @@ export async function searchWindow(
   form.set('__EVENTARGUMENT', '');
   let html = await readPage(site, await postForm(site, fetch, form), what);
   const result: WindowResult = { complete: true, fetched: 0, changed: 0 };
-  if (checkResults(site, html, what) === 'none') return result;
+  const found = checkResults(site, html, what);
+  if (found === 'none') return result;
+  if (found === 'one') return { ...result, oneRecord: true };
   for (;;) {
     await readRows(html, result, fetch);
     const next = nextPage(html);
@@ -503,6 +512,10 @@ function readWindow(site: AccelaSite, context: IngestContext, from: string, to: 
   });
 }
 
+// ISO dates compare as strings.
+const earlier = (a: string, b: string) => (a < b ? a : b);
+const later = (a: string, b: string) => (a > b ? a : b);
+
 function addDays(date: string, days: number): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 }
@@ -526,15 +539,25 @@ export async function runAccelaPasses(site: AccelaSearchSite, context: IngestCon
   const pass = cursor.pass;
   let rowsChanged = 0;
   let fetched = 0;
+  const pause = (): IngestResult => ({ done: false, cursor: JSON.stringify(cursor), rowsChanged });
   while (pass.from <= pass.to) {
-    if (!hasBudget(context.budget) || fetched >= MAX_DETAILS_PER_RUN) return { done: false, cursor: JSON.stringify(cursor), rowsChanged };
-    let end = addDays(pass.from, WINDOW_DAYS - 1);
-    if (end > pass.to) end = pass.to;
-    const window = await readDates(pass.from, end, MAX_DETAILS_PER_RUN - fetched);
+    if (!hasBudget(context.budget) || fetched >= MAX_DETAILS_PER_RUN) return pause();
+    let from = pass.from;
+    let end = earlier(addDays(pass.from, WINDOW_DAYS - 1), pass.to);
+    let window = await readDates(from, end, MAX_DETAILS_PER_RUN - fetched);
+    // Later weeks first, then earlier ones; the records already stored are not fetched again.
+    for (let widened = 0; window.oneRecord && widened < MAX_WIDENINGS; widened++) {
+      if (!hasBudget(context.budget)) return pause();
+      if (end < pass.to) end = earlier(addDays(end, WINDOW_DAYS), pass.to);
+      else if (from > site.firstOpenedDate) from = later(addDays(from, -WINDOW_DAYS), site.firstOpenedDate);
+      else break;
+      window = await readDates(from, end, MAX_DETAILS_PER_RUN - fetched);
+    }
+    if (window.oneRecord) skip(context, `${site.id}: the ${from} to ${end} search finds one record and shows no grid row for it`);
     fetched += window.fetched;
     rowsChanged += window.changed;
-    if (!window.complete) return { done: false, cursor: JSON.stringify(cursor), rowsChanged };
-    pass.from = addDays(pass.from, WINDOW_DAYS);
+    if (!window.complete) return pause();
+    pass.from = addDays(end, 1);
   }
   const done: Cursor = { lastRefreshAt: pass.refresh ? pass.startedAt : cursor.lastRefreshAt };
   return { done: true, cursor: JSON.stringify(done), rowsChanged };
