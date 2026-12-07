@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createApiKey, createCustomer, generateApiKey, hashApiKey } from '../src/billing/keys.js';
+import { createApiKey, createCustomer, createFirstApiKey, generateApiKey, hashApiKey } from '../src/billing/keys.js';
 import { PLANS, planFor } from '../src/billing/plans.js';
 import { createTestDb } from './d1.js';
 
@@ -59,6 +59,16 @@ describe('api keys', () => {
     await db.prepare("UPDATE customers SET plan = 'business' WHERE id = ?").bind(customerId).run();
     for (let index = 0; index < 4; index += 1) await createApiKey(db, customerId, NOW);
     await expect(createApiKey(db, customerId, NOW)).rejects.toThrow('the Business plan allows 5 API key(s)');
+  });
+
+  it('give a customer their first key only once, even after it is revoked', async () => {
+    const db = createTestDb();
+    const customerId = await createCustomer(db, 'a@example.com', NOW);
+    const first = await createFirstApiKey(db, customerId, NOW);
+    expect(first?.key).toMatch(/^mndex_/);
+    expect(await createFirstApiKey(db, customerId, NOW)).toBeNull();
+    await db.prepare('UPDATE api_keys SET revoked_at = ? WHERE customer_id = ?').bind(NOW, customerId).run();
+    expect(await createFirstApiKey(db, customerId, NOW)).toBeNull();
   });
 
   it('need an existing customer', async () => {

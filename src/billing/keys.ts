@@ -34,20 +34,34 @@ export async function createCustomer(db: D1Database, email: string, now: string)
   return id;
 }
 
+// countSql counts the customer's (?1) keys that the limit applies to; one statement, so concurrent requests cannot both pass it.
+async function insertKeyUnder(db: D1Database, customerId: number, now: string, countSql: string, limit: number): Promise<NewApiKey | null> {
+  const key = generateApiKey();
+  const id = await db
+    .prepare(
+      `INSERT INTO api_keys (customer_id, key_hash, key_prefix, created_at)
+       SELECT ?1, ?2, ?3, ?4 WHERE (${countSql}) < ?5 RETURNING id`,
+    )
+    .bind(customerId, await hashApiKey(key), key.slice(0, SHOWN_PREFIX_LENGTH), now, limit)
+    .first<number>('id');
+  return id === null ? null : { id, key };
+}
+
 export async function createApiKey(db: D1Database, customerId: number, now: string): Promise<NewApiKey> {
   const planId = await db.prepare('SELECT plan FROM customers WHERE id = ?').bind(customerId).first<string>('plan');
   if (planId === null) throw new Error(`no customer ${customerId}`);
   const plan = planFor(planId);
-  const key = generateApiKey();
-  // One statement, so two concurrent requests cannot both pass the key limit.
-  const id = await db
-    .prepare(
-      `INSERT INTO api_keys (customer_id, key_hash, key_prefix, created_at)
-       SELECT ?1, ?2, ?3, ?4 WHERE (SELECT count(*) FROM api_keys WHERE customer_id = ?1 AND revoked_at IS NULL) < ?5
-       RETURNING id`,
-    )
-    .bind(customerId, await hashApiKey(key), key.slice(0, SHOWN_PREFIX_LENGTH), now, plan.apiKeys)
-    .first<number>('id');
-  if (id === null) throw new Error(`the ${plan.name} plan allows ${plan.apiKeys} API key(s)`);
-  return { id, key };
+  const created = await insertKeyUnder(
+    db,
+    customerId,
+    now,
+    'SELECT count(*) FROM api_keys WHERE customer_id = ?1 AND revoked_at IS NULL',
+    plan.apiKeys,
+  );
+  if (created === null) throw new Error(`the ${plan.name} plan allows ${plan.apiKeys} API key(s)`);
+  return created;
 }
+
+// The customer's first key ever, or null once any key (even a revoked one) exists.
+export const createFirstApiKey = (db: D1Database, customerId: number, now: string) =>
+  insertKeyUnder(db, customerId, now, 'SELECT count(*) FROM api_keys WHERE customer_id = ?1', 1);

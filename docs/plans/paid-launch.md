@@ -48,8 +48,15 @@ after Part 1 (`docs/discovery-prompt.md`, PAID LAUNCH). These are the owner's de
 - `/stripe/webhook` verifies the `Stripe-Signature` header (HMAC-SHA256 over `t.payload`, 5-minute tolerance)
   and handles `checkout.session.completed`, `customer.subscription.updated` and
   `customer.subscription.deleted`: set the plan, or drop back to Free when a subscription ends or fails.
-- New paid customers without a key: the Payment Link's success URL is `/welcome?session_id=...`, which reads the
-  Checkout Session from Stripe, creates the key once, and shows it.
+  Each event re-reads the subscription from Stripe, since events can arrive out of order. The plan is the
+  subscription price's lookup key (`pro` or `business`); `active`, `trialing` and `past_due` keep it, any other
+  status is Free. Only a Free customer, or one with the same Stripe customer and subscription, changes: a
+  stranger's checkout never relinks a paying account, and a replayed old checkout never undoes a newer one.
+  Subscriptions are created only through the Payment Links: one made elsewhere (the billing portal) is ignored
+  until the customer checks out.
+- New paid customers without a key: the Payment Link's success URL is `/welcome?session_id={CHECKOUT_SESSION_ID}`,
+  which reads the Checkout Session from Stripe, creates the customer's first key once, and shows it. A checkout
+  with a `client_reference_id` upgrades that customer and never shows a key.
 - Secrets: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as Worker secrets from 1Password; the Payment Link
   URLs as plain vars in `app.env`.
 
@@ -93,8 +100,11 @@ The Worker serves plain HTML, no framework:
 
 ## Launch checklist (owner)
 
-1. Create the Stripe account, the Pro and Business products, and their Payment Links; put the secret key, webhook
-   secret and link URLs in 1Password and `app.env`.
+1. Create the Stripe account, the Pro and Business products (each monthly price with lookup key `pro` or
+   `business`), and their Payment Links (success URL `https://<host>/welcome?session_id={CHECKOUT_SESSION_ID}`);
+   put the secret key, webhook secret and link URLs in 1Password and `app.env`, and set the two secrets on the
+   Worker with `pnpm exec wrangler secret put STRIPE_SECRET_KEY --name <WORKER_NAME>` and the same for
+   `STRIPE_WEBHOOK_SECRET`.
 2. Fill `SOURCE_USER_AGENT` in 1Password.
 3. Apply `migrations/` to the remote D1 database, then `pnpm worker:deploy`.
 4. Add the Stripe webhook endpoint (`https://<host>/stripe/webhook`) in the Stripe dashboard.

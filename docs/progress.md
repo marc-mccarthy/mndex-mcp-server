@@ -1530,3 +1530,34 @@ PART 1 COMPLETE
   DECISION: IPs are hashed with plain SHA-256, a pseudonym rather than anonymous; the privacy page (chunk 5) must
   say daily call counts are kept per hashed IP for calls without a key.
   Next: PAID LAUNCH chunk 3, Stripe (`/stripe/webhook`, plan changes, `/welcome`).
+- 2026-12-07, PAID LAUNCH: chunk 3, Stripe. `src/billing/stripe.ts` verifies `Stripe-Signature` (HMAC-SHA256 over
+  `t.payload` through `crypto.subtle.verify`, 5-minute tolerance, any `v1`), reads Stripe with plain `fetch`
+  (`stripeGet`, 10-second timeout, Stripe's error message on failure) and handles `checkout.session.completed`,
+  `customer.subscription.updated` and `customer.subscription.deleted`; other events are acknowledged as ignored.
+  `src/billing/welcome.ts` serves `/welcome?session_id=...`: reads the Checkout Session, applies it, and shows a new
+  paid customer's first key once (`createFirstApiKey` in `keys.ts`, one conditional insert) with no-store and
+  no-referrer headers. `src/pages/html.ts` holds `htmlPage` and `escapeHtml`. README Use, CLAUDE.md and the plan's
+  Billing section and launch checklist updated. 54 tests pass (stripe, html, billing-keys, worker, metering); lint
+  (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean. `pnpm test:coverage` on
+  the chunk's files needed approval this session and was not run; the post-test verifier traced every branch by
+  hand. Verifier: pre-test FAIL (event order, an old checkout replayed over a newer subscription, a two-key race),
+  FAIL (test typing, format), PASS after fixes; post-test PASS.
+  DECISION: the plan comes from the subscription price's `lookup_key` (`pro`, `business`), not Payment Link
+  metadata, so one setting serves both checkout and subscription events. `active`, `trialing` and `past_due` keep
+  the paid plan (past_due while Stripe retries); every other status is Free.
+  DECISION: every plan-changing event re-reads the subscription from Stripe, since Stripe does not guarantee event
+  order.
+  DECISION: a checkout changes a customer only if it is on Free, or has the same (or no) Stripe customer and
+  subscription. A refused paid checkout throws, so the webhook answers 500 and shows in the Stripe dashboard; a
+  refused unpaid one (an old checkout replayed) changes nothing.
+  DECISION: `/welcome` never shows a key for a checkout with a `client_reference_id`, so paying for someone else's
+  customer id cannot reveal their key.
+  DECISION: a checkout without a reference whose subscription ended or is incomplete still gets a Free customer and
+  key on `/welcome`; that is no more than a Free signup.
+  NEEDS-HUMAN: in Stripe, give the Pro and Business monthly prices the lookup keys `pro` and `business`, and set each
+  Payment Link's success URL to `https://<host>/welcome?session_id={CHECKOUT_SESSION_ID}`.
+  NEEDS-HUMAN: set the Worker secrets: `pnpm exec wrangler secret put STRIPE_SECRET_KEY --name <WORKER_NAME>` and
+  `pnpm exec wrangler secret put STRIPE_WEBHOOK_SECRET --name <WORKER_NAME>` (values from 1Password, MNdex item).
+  NEEDS-HUMAN: in the Stripe dashboard (Developers → Webhooks), add `https://<host>/stripe/webhook` for
+  `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
+  Next: PAID LAUNCH chunk 4, watchlists and alerts.

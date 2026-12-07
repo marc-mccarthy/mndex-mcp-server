@@ -16,7 +16,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Layout
 
 - `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
-  handler with that caller's meter, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
+  handler with that caller's meter, `/stripe/webhook` and `/welcome` go to `src/billing/`, any other path is 404, and
+  the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, meter)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
@@ -32,8 +33,12 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit);
   `metering.ts` finds the caller (a `Bearer` key, a `/mcp/k/<key>` path key, or no key: Free per hashed IP; a bad key
   is a 401) and counts each tool call in `usage`, refusing it over the daily limit. `createMndexServer(env, meter)`
-  meters every tool but `mndex_status`.
-- `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
+  meters every tool but `mndex_status`. `stripe.ts` checks webhook signatures, reads Stripe with plain `fetch`
+  (`stripeGet`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`, `business`), always
+  re-reading the subscription because Stripe events can arrive out of order; `welcome.ts` serves `/welcome`, which
+  shows a new paid customer's first key once (`createFirstApiKey`).
+- `src/pages/html.ts`: `htmlPage` and `escapeHtml` for the Worker's plain HTML pages.
+- `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
@@ -105,3 +110,5 @@ pnpm worker:deploy                     # deploy through op run and app.env
   them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets (`pnpm exec wrangler secret put`), not in
+  `app.env` or the built config; Stripe code throws when one is unset. Tests mock `fetch` and never call Stripe.

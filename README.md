@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-06
+Created: 2026-11-29 · Last updated: 2026-12-07
 
 Minnesota public records as an MCP server for Claude and other MCP clients.
 
@@ -48,6 +48,10 @@ over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a da
 send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the connector URL, and the key's plan sets the
 daily limit (Free 25, Pro 2,000, Business 20,000). `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
+
+Pro and Business are paid through Stripe. After checkout, `/welcome` shows a new customer's API key once, with
+the connector URL; an existing customer who upgrades keeps their key. Stripe tells MNdex about plan changes
+through `/stripe/webhook`, and an ended or unpaid subscription drops back to Free.
 
 ## Develop
 

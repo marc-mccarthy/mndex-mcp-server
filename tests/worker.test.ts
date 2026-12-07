@@ -80,6 +80,19 @@ describe('worker', () => {
     expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
   });
 
+  it('routes /stripe/webhook to the signature check and /welcome to the checkout page', async () => {
+    ENV.STRIPE_WEBHOOK_SECRET = 'whsec_test';
+    const webhook = await worker.fetch(
+      new Request('https://mndex.example/stripe/webhook', { method: 'POST', body: '{}' }) as Parameters<typeof worker.fetch>[0],
+      ENV,
+    );
+    expect(await webhook.json()).toEqual({ error: 'bad or expired Stripe-Signature' });
+    const welcome = await fetchWorker('/welcome');
+    expect(welcome.status).toBe(400);
+    expect(await welcome.text()).toContain('no valid checkout session');
+    expect(handlers).toHaveLength(0);
+  });
+
   it('answers 404 for any other path', async () => {
     const response = await fetchWorker('/');
     expect(response.status).toBe(404);
