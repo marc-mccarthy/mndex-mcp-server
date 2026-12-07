@@ -180,8 +180,8 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
-  `COMPATIBILITY_FLAGS` in the `MNdex` item must be `nodejs_compat,global_fetch_strictly_public` (T-034 in TODO.md
-  until it is), and `localConfig` already matches; the
+  `COMPATIBILITY_FLAGS` in the `MNdex` item is `nodejs_compat,global_fetch_strictly_public`, and `localConfig`
+  matches; the
   second flag turns on Client ID Metadata Documents and makes every outbound `fetch` go to the public internet.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.

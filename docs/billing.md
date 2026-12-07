@@ -30,9 +30,9 @@ plan, and Stripe keeps only a fee per payment.
   token and resolves the plan like a key, so limits, watchlists and alerts are the same; once the customer has no
   active key, the call is refused and its grant revoked, so the client's next refresh fails and it signs in again.
   Access tokens last an hour. A refresh token lasts 30 days, and each refresh moves that 30 days out, but never past a
-  year after sign-in. Everything lives in the `OAUTH_KV` namespace. Client ID Metadata Documents work only when
-  `COMPATIBILITY_FLAGS` includes `global_fetch_strictly_public` (set locally; in production once T-034 in TODO.md is
-  done); without it, clients still sign in through `/oauth/register`.
+  year after sign-in. Everything lives in the `OAUTH_KV` namespace. Client ID Metadata Documents work because
+  `COMPATIBILITY_FLAGS` includes `global_fetch_strictly_public` (locally and in the `MNdex` item); clients can also
+  sign in through `/oauth/register`.
 - `/signup` takes an email and shows a Free key on the page, at most 3 signups per hashed IP per UTC day. No email
   is sent, so ownership of the email is not checked.
 
