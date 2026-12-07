@@ -1369,3 +1369,16 @@ PART 1 DISCOVERY COMPLETE
   `spps-bids`, `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`,
   `roseville-permits` (`minneapolis-bids` is skipped behind Cloudflare and `saint-paul-bids` is BLOCKED, both
   logged above). Next: `spps-bids`, then the others in that order.
+- 2026-12-07, Part 1 build: `spps-bids` ingestion chunk. `src/ingest/spps-bids.ts` reads the Saint Paul Public
+  Schools GetAll open-solicitations table daily: each row keyed by solicitation number (also `agency_number`), the
+  title from `Sol Name` after the number, `Type` as `status_raw` (ITB as `bid`, RFP as `rfp`), synopsis as
+  description, closing and pre-conference times as `due_at` and `prebid_at`, buyer as contact, the row's GetAll link
+  as detail URL; closed once past due, since expired rows stay listed (the 2023 bakery ITB). Unlisted rows marked
+  removed; a page with no table throws, an empty table removes every row. Fixture rewritten as a synthetic
+  `page_html`; checked against the saved page (3 rows). 37 tests pass (spps-bids, ingest-scheduler, new-bids,
+  search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` and
+  coverage still refused. Verifier: pre-test FAIL (Biome format of one long line: fixed), PASS; post-test PASS.
+  DECISION: GetAll labels every time "CST" all year; read as Central wall-clock time (CDT in summer), as the district
+  means local time.
+  DECISION: the live page never closes its table, so the parser reads rows to the end of the page.
+  Next: `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.

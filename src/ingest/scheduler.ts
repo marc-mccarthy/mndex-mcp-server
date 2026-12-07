@@ -35,6 +35,7 @@ import { rochesterPermits } from './rochester-permits.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
 import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
+import { sppsBids } from './spps-bids.js';
 import { stCloudBids } from './st-cloud-bids.js';
 import { stCloudPermits } from './st-cloud-permits.js';
 import { stLouisParkBids } from './st-louis-park-bids.js';
@@ -92,6 +93,7 @@ export const SOURCES: IngestSource[] = [
   minnetonkaBids,
   stLouisParkBids,
   moorheadBids,
+  sppsBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
