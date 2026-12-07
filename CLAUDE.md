@@ -60,9 +60,11 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   as `signup:<hash>` through `countUnderDailyLimit`). `oauth.ts` builds an `OAuthProvider` per request for that
   request's origin (resource `<origin>/oauth/mcp`; token `/oauth/token`, registration `/oauth/register`, scope
   `mndex`, CIMD only under `global_fetch_strictly_public`) and serves `/oauth/mcp` as the customer the token's props
-  name (`callerForCustomer`: refused once the customer has no active key); `authorize.ts` serves `/oauth/authorize`, the
+  name (`callerForCustomer`: once the customer has no active key, the call is refused and the grant revoked); a refresh
+  slides the grant 30 days out but never past a year after sign-in (`refreshLifetime`, from `props.signedInAt`);
+  `authorize.ts` serves `/oauth/authorize`, the
   consent page that takes a pasted API key (`customerForKey`) and completes the grant with `userId` and
-  `props.customerId` set to the customer id. OAuth tests share `tests/oauth-flow.ts` (register, consent, token) and
+  `props.customerId` set to the customer id and `props.signedInAt` to now. OAuth tests share `tests/oauth-flow.ts` (register, consent, token) and
   `tests/kv.ts` (an in-memory KV); `vitest.config.ts` aliases `cloudflare:workers` to `tests/cloudflare-workers.ts`.
 - `src/pages/html.ts`: `htmlPage` (which forbids framing on every page), `escapeHtml`, `formFields` and `formField` for the
   Worker's plain HTML pages and forms. `public.ts`: the home page (sources and their as-of dates from `ingest_state`,
@@ -173,6 +175,9 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
+  `COMPATIBILITY_FLAGS` in the `MNdex` item must be `nodejs_compat,global_fetch_strictly_public` (T-034 in TODO.md
+  until it is), and `localConfig` already matches; the
+  second flag turns on Client ID Metadata Documents and makes every outbound `fetch` go to the public internet.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex` item and each

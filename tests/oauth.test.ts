@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const handlers: { factory: () => unknown; request?: Request }[] = [];
 vi.mock('@modelcontextprotocol/server', async (importOriginal) => ({
@@ -19,7 +19,7 @@ const createMndexServerMock = vi.fn();
 vi.mock('../src/server.js', () => ({ createMndexServer: (...args: unknown[]) => createMndexServerMock(...args) }));
 
 import type { Access } from '../src/billing/metering.js';
-import { isOAuthPath } from '../src/billing/oauth.js';
+import { isOAuthPath, REFRESH_IDLE_SECONDS, refreshLifetime, SIGN_IN_MAX_SECONDS } from '../src/billing/oauth.js';
 import {
   call,
   customerWithKey,
@@ -28,12 +28,18 @@ import {
   openConsent,
   pkce,
   REDIRECT_URI,
+  refresh,
   register,
   signIn,
+  signInTokens,
   submit,
+  type Tokens,
 } from './oauth-flow.js';
 
 let world: OAuthWorld;
+
+const DAY_SECONDS = 86_400;
+const grantKeys = () => world.kv.keysStartingWith('grant:');
 
 beforeEach(() => {
   world = oauthWorld();
@@ -148,17 +154,36 @@ describe('/oauth/mcp with a token', () => {
     expect(await world.env.DB.prepare('SELECT subject, calls FROM usage').first()).toEqual({ subject: `customer:${customerId}`, calls: 1 });
   });
 
-  it('refuses the token once the customer has no active key, with a challenge to sign in again', async () => {
+  it('refuses the token once the customer has no active key, revokes its grant, and challenges to sign in again', async () => {
     const { key } = await customerWithKey(world);
-    const token = await signIn(world, key);
+    const tokens = await signInTokens(world, key);
     await world.env.DB.prepare("UPDATE api_keys SET revoked_at = '2026-12-07T01:00:00Z'").run();
-    const response = await mcpPost(token);
+    const response = await mcpPost(tokens.access_token);
     expect(response.status).toBe(401);
     expect(response.headers.get('WWW-Authenticate')).toBe(
       'Bearer realm="OAuth", resource_metadata="https://mndex.example/.well-known/oauth-protected-resource/oauth/mcp", error="invalid_token", scope="mndex"',
     );
     expect(await response.json()).toEqual({ error: 'invalid_token', error_description: 'The MNdex account has no active API key' });
     expect(handlers).toHaveLength(0);
+    expect(grantKeys()).toEqual([]);
+    expect(world.kv.keysStartingWith('token:')).toEqual([]);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const refreshed = await refresh(world, tokens.clientId, tokens.refresh_token);
+    expect(refreshed.status).toBe(400);
+    expect(await refreshed.json()).toMatchObject({ error: 'invalid_grant' });
+  });
+
+  it('still refuses when the token lapses between its check and the revocation', async () => {
+    const { key } = await customerWithKey(world);
+    const token = await signIn(world, key);
+    await world.env.DB.prepare("UPDATE api_keys SET revoked_at = '2026-12-07T01:00:00Z'").run();
+    const get = world.kv.get.bind(world.kv);
+    let tokenReads = 0;
+    vi.spyOn(world.kv, 'get').mockImplementation(async (name, type) =>
+      name.startsWith('token:') && ++tokenReads > 1 ? null : get(name, type),
+    );
+    expect((await mcpPost(token)).status).toBe(401);
+    expect(grantKeys()).toHaveLength(1);
   });
 
   it('refuses the token when the account is gone', async () => {
@@ -191,5 +216,40 @@ describe('/oauth/mcp with a token', () => {
     });
     expect(narrowed.status).toBe(400);
     expect(await narrowed.json()).toMatchObject({ error: 'invalid_scope' });
+  });
+});
+
+describe('sign-in lifetime', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('gives each refresh 30 days, but never past a year after sign-in', () => {
+    expect(refreshLifetime(0, 0)).toBe(REFRESH_IDLE_SECONDS);
+    expect(refreshLifetime(0, SIGN_IN_MAX_SECONDS - 10 * DAY_SECONDS)).toBe(10 * DAY_SECONDS);
+    expect(refreshLifetime(0, SIGN_IN_MAX_SECONDS - 60)).toBe(60);
+  });
+
+  it('stays signed in while used every 30 days, and ends a year after sign-in', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    const start = Date.parse('2027-01-01T00:00:00Z') / 1000;
+    vi.setSystemTime(start * 1000);
+    const { key } = await customerWithKey(world);
+    const tokens = await signInTokens(world, key);
+    const grantExpiry = () => JSON.parse(world.kv.entries.get(grantKeys()[0])?.value ?? 'null').expiresAt;
+    expect(grantExpiry()).toBe(start + REFRESH_IDLE_SECONDS);
+    let refreshToken = tokens.refresh_token;
+    for (let day = 29; day <= 348; day += 29) {
+      vi.setSystemTime((start + day * DAY_SECONDS) * 1000);
+      const response = await refresh(world, tokens.clientId, refreshToken);
+      expect(response.status).toBe(200);
+      refreshToken = ((await response.json()) as Tokens).refresh_token;
+      expect(grantExpiry()).toBe(start + Math.min(day * DAY_SECONDS + REFRESH_IDLE_SECONDS, SIGN_IN_MAX_SECONDS));
+    }
+    vi.setSystemTime((start + SIGN_IN_MAX_SECONDS - 30) * 1000);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const late = await refresh(world, tokens.clientId, refreshToken);
+    expect(late.status).toBe(400);
+    expect(await late.json()).toEqual({ error: 'invalid_grant', error_description: 'Refresh token has expired' });
   });
 });

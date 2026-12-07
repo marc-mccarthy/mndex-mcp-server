@@ -24,7 +24,9 @@ describe('home page', () => {
 
   it('shows how to connect with the URLs of this host', async () => {
     const html = await (await homePage(URL_, env)).text();
-    expect(html).toContain('with the URL <code>https://mndex.example/mcp/k/&lt;your key&gt;</code>');
+    expect(html).toContain('with the URL <code>https://mndex.example/oauth/mcp</code>,\nthen sign in with your MNdex API key.');
+    expect(html).toContain('A client that cannot sign in: the connector URL <code>https://mndex.example/mcp/k/&lt;your key&gt;</code>');
+    expect(html).toContain('<code>https://mndex.example/mcp</code> with <code>Authorization: Bearer &lt;your key&gt;</code>');
     expect(html).toContain(
       'claude mcp add --transport http mndex https://mndex.example/mcp --header "Authorization: Bearer &lt;your key&gt;"',
     );
@@ -79,6 +81,9 @@ describe('terms and privacy', () => {
       'Stripe customer and subscription ids',
       'SHA-256 hash of each API key',
       'watch items',
+      "a grant in Cloudflare KV: your account id, the app's id\nand the name it registered, the scope",
+      'hashes of its tokens (never the tokens themselves)',
+      'until it expires (after 30 days unused, or a year after sign-in) or is revoked',
       'daily tool call counts',
       'an unsalted one-way (SHA-256) hash of your IP address',
       'deleted after 2 days',

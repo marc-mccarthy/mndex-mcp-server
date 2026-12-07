@@ -1,4 +1,5 @@
 import { KEY_PATH_PREFIX } from '../billing/metering.js';
+import { OAUTH_MCP_PATH } from '../billing/oauth.js';
 import { PLANS, type Plan, type PlanId } from '../billing/plans.js';
 import type { Env } from '../env.js';
 import { SOURCE_INFO } from '../tools/sources.js';
@@ -59,16 +60,19 @@ async function sourcesList(db: D1Database): Promise<string> {
 
 function connectSection(url: URL): string {
   const mcp = new URL('/mcp', url).href;
+  const signIn = new URL(OAUTH_MCP_PATH, url).href;
   const keyed = `${new URL(KEY_PATH_PREFIX, url).href}<your key>`;
   const desktop = JSON.stringify({ mcpServers: { mndex: { command: 'npx', args: ['mcp-remote', keyed] } } }, null, 2);
   return `<h2>Connect</h2>
 <p>Without a key, <code>${escapeHtml(mcp)}</code> works on the Free limits.</p>
 <ul>
-<li>claude.ai and Claude Desktop: Settings → Connectors → Add custom connector, with the URL <code>${escapeHtml(keyed)}</code>.</li>
+<li>claude.ai and Claude Desktop: Settings → Connectors → Add custom connector, with the URL <code>${escapeHtml(signIn)}</code>,
+then sign in with your MNdex API key.</li>
 <li>Claude Code: <code>claude mcp add --transport http mndex ${escapeHtml(mcp)} --header "Authorization: Bearer &lt;your key&gt;"</code></li>
 <li>Claude Desktop config file (<code>claude_desktop_config.json</code>):
 <pre>${escapeHtml(desktop)}</pre></li>
-<li>Any other MCP client: Streamable HTTP at <code>${escapeHtml(mcp)}</code> with <code>Authorization: Bearer &lt;your key&gt;</code>.</li>
+<li>A client that cannot sign in: the connector URL <code>${escapeHtml(keyed)}</code>, or Streamable HTTP at
+<code>${escapeHtml(mcp)}</code> with <code>Authorization: Bearer &lt;your key&gt;</code>.</li>
 </ul>`;
 }
 
@@ -124,6 +128,9 @@ export function privacyPage(): Response {
 <li>your Stripe customer and subscription ids, if you pay (Stripe holds your payment details, never MNdex),</li>
 <li>a SHA-256 hash of each API key (never the key itself),</li>
 <li>your watch items and your alert webhook URL and its signing secret,</li>
+<li>if you sign in from an app through OAuth (such as claude.ai), a grant in Cloudflare KV: your account id, the app's id
+and the name it registered, the scope, when you signed in, and hashes of its tokens (never the tokens themselves). It
+is kept until it expires (after 30 days unused, or a year after sign-in) or is revoked,</li>
 <li>daily tool call counts per account; for calls without a key and for signups, daily counts under
 an unsalted one-way (SHA-256) hash of your IP address (of its /64 network for IPv6). Anyone holding the hash could
 find the address by trying every address, so treat it as the address itself. Counts are deleted after 2 days.</li>

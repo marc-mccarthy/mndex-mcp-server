@@ -1,1 +1,1 @@
-export function smokeUrls(mcpUrl: string | undefined): { home: URL; mcp: URL };
+export function smokeUrls(mcpUrl: string | undefined): { home: URL; mcp: URL; oauthMcp: URL; oauthMetadata: URL };

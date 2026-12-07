@@ -23,7 +23,8 @@ export function localConfig(root = ROOT) {
     name: 'mndex-local',
     main: join(root, 'src/worker.ts'),
     compatibility_date: '2026-11-01',
-    compatibility_flags: ['nodejs_compat'],
+    // As in production; global_fetch_strictly_public turns on Client ID Metadata Documents (src/billing/oauth.ts).
+    compatibility_flags: ['nodejs_compat', 'global_fetch_strictly_public'],
     d1_databases: [{ binding: 'DB', database_name: 'mndex-local', database_id: 'local', migrations_dir: join(root, 'migrations') }],
     kv_namespaces: [{ binding: 'OAUTH_KV', id: 'local' }],
     vars: {
@@ -157,6 +158,32 @@ async function oauthChecks(base) {
     '/oauth/register accepts a dynamic registration',
     registration.status === 201 && typeof client?.client_id === 'string',
     client ?? `status ${registration.status}`,
+  );
+  await cimdChecks(base);
+}
+
+// A .invalid host never resolves, so the metadata document fetch fails without depending on any outside server.
+async function cimdChecks(base) {
+  const discovery = await fetch(new URL('/.well-known/oauth-authorization-server', base));
+  const server = await discovery.json().catch(() => null);
+  check(
+    'the authorization server offers Client ID Metadata Documents',
+    server?.client_id_metadata_document_supported === true,
+    server ?? `status ${discovery.status}`,
+  );
+  const query = new URLSearchParams({
+    response_type: 'code',
+    client_id: 'https://client.invalid/oauth/metadata.json',
+    redirect_uri: 'https://client.invalid/callback',
+    code_challenge: 'x'.repeat(43),
+    code_challenge_method: 'S256',
+  });
+  const page = await fetch(new URL(`/oauth/authorize?${query}`, base));
+  const html = await page.text();
+  check(
+    'a metadata document that cannot be fetched is a local error page',
+    page.status === 400 && html.includes('This app could not be verified.'),
+    `status ${page.status}`,
   );
 }
 

@@ -113,16 +113,32 @@ export async function exchange(world: OAuthWorld, clientId: string, code: string
     }),
   });
   expect(response.status).toBe(200);
-  return (await response.json()) as { access_token: string; scope: string };
+  return (await response.json()) as Tokens;
 }
 
-// Registers a client, signs in with the key and trades the code for an access token.
-export async function signIn(world: OAuthWorld, key: string): Promise<string> {
+export interface Tokens {
+  access_token: string;
+  refresh_token: string;
+  scope: string;
+}
+
+export function refresh(world: OAuthWorld, clientId: string, refreshToken: string): Promise<Response> {
+  return call(world, '/oauth/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'refresh_token', client_id: clientId, refresh_token: refreshToken }),
+  });
+}
+
+// Registers a client, signs in with the key and trades the code for tokens.
+export async function signInTokens(world: OAuthWorld, key: string): Promise<Tokens & { clientId: string }> {
   const clientId = await register(world);
   const { verifier, challenge } = pkce();
   const form = await openConsent(world, clientId, challenge);
   const done = await submit(world, form, { key, decision: 'approve' });
   expect(done.status).toBe(302);
   const code = new URL(done.headers.get('Location') ?? '').searchParams.get('code') ?? '';
-  return (await exchange(world, clientId, code, verifier)).access_token;
+  return { clientId, ...(await exchange(world, clientId, code, verifier)) };
 }
+
+export const signIn = async (world: OAuthWorld, key: string): Promise<string> => (await signInTokens(world, key)).access_token;

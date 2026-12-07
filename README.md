@@ -89,10 +89,11 @@ for that key. `/terms` and `/privacy` hold the terms and what is stored.
 
 To connect from claude.ai, add the custom connector (Settings → Connectors)
 `https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp` and sign in on the MNdex page it opens by pasting
-your MNdex API key (no key yet: `/signup`). The connection then runs on that key's account and plan.
+your MNdex API key (no key yet: `/signup`). The connection then runs on that key's account and plan, and stays
+signed in while it is used at least once every 30 days, for a year at most.
 
-Any MCP client can also use the server's `/mcp` URL, over Streamable HTTP. Without a key it allows the Free plan's
-25 tool calls a day per IP. With an API key, send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the
+A client that cannot sign in uses the server's `/mcp` URL over Streamable HTTP. Without a key it allows the Free
+plan's 25 tool calls a day per IP. With an API key, send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the
 connector URL, and the key's plan sets the daily limit. `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
 
@@ -126,14 +127,16 @@ pnpm worker:dev
 
 `pnpm local:smoke` runs the whole Worker on your machine with no Cloudflare account and no 1Password: a local
 database in a temporary folder, a Pro and a Free test key, one ingest run that fetches nothing, and checks of the
-home page, a bad key, the `/oauth/mcp` metadata, its 401 challenge and a client registration, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
+home page, a bad key, the `/oauth/mcp` metadata, its 401 challenge, a client registration, Client ID Metadata
+Document support and an unreachable metadata document, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
 before every deploy.
 
 ### Deploy
 
 Pushing to `main` deploys through CI: after the build job passes, the deploy job applies any new D1 migrations to the
 production database, deploys the Worker with its Stripe secrets, waits a few seconds and runs `pnpm prod:smoke`
-against production (home page, a bad key is a 401, the tool list and an `mndex_status` call, with no API key). A
+against production (home page, a bad key is a 401, the `/oauth/mcp` metadata and its 401 challenge, the tool list
+and an `mndex_status` call, with no API key). A
 failed migration stops the deploy.
 
 CI needs:

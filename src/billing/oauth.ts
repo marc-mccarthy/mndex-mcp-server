@@ -1,4 +1,11 @@
-import { type OAuthHelpers, OAuthProvider, type OAuthResourceContext } from '@cloudflare/workers-oauth-provider';
+import {
+  GrantType,
+  type OAuthHelpers,
+  OAuthProvider,
+  type OAuthResourceAuth,
+  type OAuthResourceContext,
+  type TokenExchangeCallbackOptions,
+} from '@cloudflare/workers-oauth-provider';
 import type { Env } from '../env.js';
 import { AUTHORIZE_PATH, handleAuthorize, OAUTH_SCOPE, type OAuthProps } from './authorize.js';
 import { type Caller, callerForCustomer } from './metering.js';
@@ -16,10 +23,28 @@ const LOOPBACK = /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/;
 // would make every URL client id a 500 instead of an unknown client.
 const strictlyPublicFetch = () => typeof Cloudflare !== 'undefined' && Cloudflare.compatibilityFlags.global_fetch_strictly_public === true;
 
+const DAY_SECONDS = 86_400;
+// A sign-in stays good while used at least once every 30 days, and for a year at most.
+export const REFRESH_IDLE_SECONDS = 30 * DAY_SECONDS;
+export const SIGN_IN_MAX_SECONDS = 365 * DAY_SECONDS;
+// The library has no absolute refresh-token lifetime, so each refresh gets what is left of the year, up to the idle
+// lifetime. The grant then never outlives the year, and the library refuses a refresh in a grant's last 60 seconds, so
+// what is left is always at least the 60 seconds it requires of a lifetime.
+export const refreshLifetime = (signedInAt: number, now: number) => Math.min(REFRESH_IDLE_SECONDS, signedInAt + SIGN_IN_MAX_SECONDS - now);
+
+function capRefresh({ grantType, props }: TokenExchangeCallbackOptions<OAuthEnv>) {
+  if (grantType !== GrantType.REFRESH_TOKEN) return;
+  return { refreshTokenIdleTTL: refreshLifetime((props as OAuthProps).signedInAt, Math.floor(Date.now() / 1000)) };
+}
+
 export const isOAuthPath = (pathname: string) => pathname.startsWith('/oauth/') || pathname.startsWith('/.well-known/oauth-');
 
-// The customer's keys were all revoked or the account is gone: the same challenge as a bad token, so the client signs in again.
-function refused(url: URL): Response {
+// The customer's keys were all revoked or the account is gone. The grant is revoked too, so the client's refresh fails
+// and it goes straight to sign-in; the challenge is the same as for a bad token.
+async function refuse(request: Request, oauth: OAuthHelpers, auth: OAuthResourceAuth): Promise<Response> {
+  const token = await oauth.unwrapToken(auth.token);
+  if (token !== null) await oauth.revokeGrant(token.grantId, token.userId);
+  const url = new URL(request.url);
   const metadata = `${url.origin}/.well-known/oauth-protected-resource${OAUTH_MCP_PATH}`;
   return Response.json(
     { error: 'invalid_token', error_description: 'The MNdex account has no active API key' },
@@ -40,9 +65,9 @@ function oauthProvider(origin: string, serve: ServeMcp): OAuthProvider<OAuthEnv>
     apiHandler: {
       fetch: async (request, env, ctx) => {
         // Every grant is exactly [OAUTH_SCOPE], and the token endpoint refuses to narrow it to none, so props alone decide.
-        const { props } = ctx as OAuthResourceContext<OAuthProps>;
+        const { props, auth } = ctx as OAuthResourceContext<OAuthProps>;
         const caller = await callerForCustomer(env.DB, props.customerId);
-        return caller === null ? refused(new URL(request.url)) : serve(request, env, caller);
+        return caller === null ? refuse(request, env.OAUTH_PROVIDER, auth) : serve(request, env, caller);
       },
     },
     defaultHandler: {
@@ -54,6 +79,9 @@ function oauthProvider(origin: string, serve: ServeMcp): OAuthProvider<OAuthEnv>
     authorizeEndpoint: AUTHORIZE_PATH,
     tokenEndpoint: '/oauth/token',
     clientRegistrationEndpoint: '/oauth/register',
+    refreshTokenTTL: REFRESH_IDLE_SECONDS,
+    refreshTokenIdleTTL: REFRESH_IDLE_SECONDS,
+    tokenExchangeCallback: capRefresh,
     scopesSupported: [OAUTH_SCOPE],
     requiredScopes: [OAUTH_SCOPE],
     resourceMetadata: { resource: `${origin}${OAUTH_MCP_PATH}`, resource_name: 'MNdex' },

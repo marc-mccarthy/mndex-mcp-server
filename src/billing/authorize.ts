@@ -14,6 +14,8 @@ export const AUTHORIZE_PATH = '/oauth/authorize';
 
 export interface OAuthProps {
   customerId: number;
+  // Unix seconds; a sign-in's refreshes stop a year after it (src/billing/oauth.ts).
+  signedInAt: number;
 }
 
 // The page URL carries the client's state and PKCE challenge: keep it out of Referer headers and caches.
@@ -77,7 +79,7 @@ async function decide(request: Request, env: Env, oauth: OAuthHelpers): Promise<
   if (customer === null) {
     return consentPage(oauth, approved.request, 403, 'No active API key matches. Check the key and try again.', [approved.headers]);
   }
-  const props: OAuthProps = { customerId: customer.id };
+  const props: OAuthProps = { customerId: customer.id, signedInAt: Math.floor(Date.now() / 1000) };
   const { redirectTo } = await oauth.completeAuthorization({
     request: approved.request,
     userId: String(customer.id),

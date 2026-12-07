@@ -49,6 +49,7 @@ describe('localConfig', () => {
       { binding: 'DB', database_name: 'mndex-local', database_id: 'local', migrations_dir: '/repo/migrations' },
     ]);
     expect(config.kv_namespaces).toEqual([{ binding: 'OAUTH_KV', id: 'local' }]);
+    expect(config.compatibility_flags).toEqual(['nodejs_compat', 'global_fetch_strictly_public']);
   });
 
   it('points at the repo by default', () => {
