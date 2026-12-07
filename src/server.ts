@@ -156,7 +156,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'MNdex status',
       description:
-        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due, its last error, and how many records its last run skipped with the first reason.',
+        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due, its last error, and how many records its current or last pass skipped with the first reason.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),

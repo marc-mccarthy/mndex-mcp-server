@@ -105,9 +105,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       refused; fixed by a per-site agent in `src/ingest/fetch.ts`), and `eagan-bids` (agent refused, same fix) and
       `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
       are 403s (T-009). Fix: skip and count bad records, report them in `mndex_status`, re-run each live.
-- [ ] T-035 @ai `rows_skipped` and `last_warning` show only the last tick, so a pass that skips records on one
-      tick and finishes on another reports too few. Keep per-pass totals in `ingest_state` with an `in_pass` flag
-      (a cursor alone cannot tell a paused pass from a finished one), reset when a pass starts.
 - [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
       dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); and no
       Moorhead test covers a dated report over a permit with no date, or the reverse.
@@ -126,6 +123,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-035 (2026-12-07) `rows_skipped` and `last_warning` add up over every tick of a pass (`in_pass`, migration
+      `0017_ingest_pass.sql`).
 - [x] T-037 (2026-12-07) `moorhead-permits` leaves a skipped post unloaded, so the next pass retries it.
 - [x] T-036 (2026-12-07) The Accela search runner counts each window searched, so one one-record window no longer
       fails the whole source.

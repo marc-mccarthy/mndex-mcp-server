@@ -112,6 +112,7 @@ describe('runIngest', () => {
         rows_changed: 7,
         rows_skipped: 0,
         last_warning: null,
+        in_pass: 0,
       },
     ]);
     const { results } = await env.DB.prepare('SELECT key FROM live_cache').all();
@@ -154,6 +155,7 @@ describe('runIngest', () => {
       rows_changed: 3,
       rows_skipped: 0,
       last_warning: null,
+      in_pass: 1,
     });
   });
 
@@ -216,6 +218,44 @@ describe('runIngest', () => {
     const clean = source('skipping', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
     await runIngest(env, new Date('2026-12-08T15:00:00Z'), [clean], noFetch);
     expect(await state(env)).toMatchObject([{ rows_skipped: 0, last_warning: null }]);
+  });
+
+  it('adds up skips over the ticks of one pass, and keeps the finished pass totals until the next pass starts', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const ticks: [boolean | 'fail', string[]][] = [
+      [false, []],
+      [false, ['x: first']],
+      ['fail', []],
+      [true, ['x: second', 'x: third']],
+      [true, []],
+    ];
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const passing = source('passing', async (context) => {
+      const [done, reasons] = ticks.shift() as [boolean | 'fail', string[]];
+      if (done === 'fail') throw new Error('x: down');
+      readEach(context, [...reasons, 'a', 'b', 'c', 'd'], (record) => {
+        if (record.startsWith('x: ')) throw new BadRecord(record);
+        return record;
+      });
+      return { done, cursor: done ? null : 'more', rowsChanged: 0 };
+    });
+    const at = (iso: string) => runIngest(env, new Date(iso), [passing], noFetch);
+    const saved = async () => (await state(env))[0];
+
+    await at('2026-12-06T15:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 0, last_warning: null });
+    await at('2026-12-06T16:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 1, last_warning: '1 skipped; the first: x: first', in_pass: 1 });
+    await at('2026-12-06T17:00:00Z');
+    expect(await saved()).toMatchObject({ last_error: 'x: down', rows_skipped: 1, in_pass: 1 });
+    await at('2026-12-06T23:00:00Z');
+    expect(await saved()).toMatchObject({ cursor: null, rows_skipped: 3, last_warning: '3 skipped; the first: x: first', in_pass: 0 });
+    await at('2026-12-07T00:00:00Z');
+    expect(passing.run).toHaveBeenCalledTimes(4);
+    expect(await saved()).toMatchObject({ rows_skipped: 3, last_warning: '3 skipped; the first: x: first' });
+    await at('2026-12-07T23:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 0, last_warning: null, in_pass: 0 });
+    log.mockRestore();
   });
 
   it('fails a run that could not read more than half of the records it looked at, keeping the cursor', async () => {

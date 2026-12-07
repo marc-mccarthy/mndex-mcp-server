@@ -301,10 +301,13 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 ### ingest_state
 
 `source_id` (key), `cursor`, `next_due_at`, `last_success_at`, `last_error`, `rows_changed`, `rows_skipped`,
-`last_warning`. One row per source. `rows_skipped` counts the records, files or reports the last run that did not fail
-could not read and left out, and `last_warning` gives that count with the first reason (cut at 200 characters); both
-reset on each such run. A failed run sets only `last_error` and `next_due_at`. A run that could not read more than half
-of what it looked at fails (`src/ingest/skips.ts`).
+`last_warning`, `in_pass`. One row per source. `in_pass` is 1 while a pass spans ticks (the last run returned not
+done) and 0 once it finishes. `rows_skipped` counts the records, files or reports the current or last pass could not
+read and left out, added up over the pass's runs that did not fail, and `last_warning` gives that count with the
+pass's first reason (cut at 200 characters); a finished pass keeps both until the next pass starts. A failed run sets
+only `last_error` and `next_due_at`, plus `cursor` for a source marked `retriesSkippedReports` that failed for too
+many skips. A run that could not read more than half of what it looked at fails
+(`src/ingest/skips.ts`).
 
 ### live_cache
 

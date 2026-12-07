@@ -108,6 +108,14 @@ export async function readOrRetry<R>(
   return value;
 }
 
+const WARNING_PREFIX = /^\d+ skipped; the first: /;
+
+// The skips of earlier ticks in the same pass, from their saved count and warning, added to this tick's.
+export function addEarlierSkips(skips: Skips, skipped: number, warning: string | null): Skips {
+  const first = warning === null ? skips.first : warning.replace(WARNING_PREFIX, '');
+  return { checked: skips.checked, skipped: skipped + skips.skipped, first };
+}
+
 // A record the loader knows it cannot read without trying, counted like one that failed.
 export function skip(holder: { skips?: Skips }, reason: string): void {
   readOne(holder, () => {

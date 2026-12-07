@@ -54,7 +54,7 @@ import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
 import { shakopeeBids } from './shakopee-bids.js';
 import { shakopeeLicenses } from './shakopee-licenses.js';
 import { shakopeePermits } from './shakopee-permits.js';
-import { newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
+import { addEarlierSkips, newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
 import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
 import { sppsBids } from './spps-bids.js';
 import { stCloudBids } from './st-cloud-bids.js';
@@ -77,6 +77,9 @@ interface StateRow {
   cursor: string | null;
   next_due_at: string | null;
   last_success_at: string | null;
+  rows_skipped: number;
+  last_warning: string | null;
+  in_pass: number;
 }
 
 export const SOURCES: IngestSource[] = [
@@ -143,19 +146,28 @@ function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now:
   return sources.filter((source) => dueAt(source) <= now).sort((a, b) => dueAt(a).localeCompare(dueAt(b)));
 }
 
+// A pass is open from a tick that returns not done until the tick that finishes it; its skips add up over its ticks,
+// and a finished pass keeps its totals until the next pass starts. A cursor alone cannot tell, as many stay set
+// between passes.
+function passSkips(previous: StateRow | undefined, skips: Skips): Skips {
+  return previous?.in_pass ? addEarlierSkips(skips, previous.rows_skipped, previous.last_warning) : skips;
+}
+
 function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined, skips: Skips) {
   const nowIso = isoSeconds(now);
   const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : (previous?.next_due_at ?? nowIso);
   const lastSuccess = result.done ? nowIso : (previous?.last_success_at ?? null);
+  const pass = passSkips(previous, skips);
   return db
     .prepare(
-      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning)
-       VALUES (?, ?, ?, ?, NULL, ?, ?, ?)
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning,
+         in_pass)
+       VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?)
        ON CONFLICT (source_id) DO UPDATE SET cursor = excluded.cursor, next_due_at = excluded.next_due_at,
          last_success_at = excluded.last_success_at, last_error = NULL, rows_changed = excluded.rows_changed,
-         rows_skipped = excluded.rows_skipped, last_warning = excluded.last_warning`,
+         rows_skipped = excluded.rows_skipped, last_warning = excluded.last_warning, in_pass = excluded.in_pass`,
     )
-    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged, skips.skipped, skipWarning(skips))
+    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged, pass.skipped, skipWarning(pass), result.done ? 0 : 1)
     .run();
 }
 
@@ -186,7 +198,9 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await env.DB.prepare('DELETE FROM usage WHERE day < ?')
     .bind(new Date(now.getTime() - USAGE_KEEP_MS).toISOString().slice(0, 10))
     .run();
-  const { results } = await env.DB.prepare('SELECT source_id, cursor, next_due_at, last_success_at FROM ingest_state').all<StateRow>();
+  const { results } = await env.DB.prepare(
+    'SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state',
+  ).all<StateRow>();
   budget.queriesLeft -= 3;
   const states = new Map(results.map((row) => [row.source_id, row]));
   for (const source of dueSources(sources, states, nowIso)) {

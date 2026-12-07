@@ -299,6 +299,12 @@ describe('migrations', () => {
     });
   });
 
+  it('give ingest_state a pass flag, off at first', async () => {
+    const db = createTestDb();
+    await db.exec("INSERT INTO ingest_state (source_id) VALUES ('x')");
+    expect(await db.prepare('SELECT in_pass FROM ingest_state').first()).toEqual({ in_pass: 0 });
+  });
+
   it('give contract_awards the state contract type and term', async () => {
     const db = createTestDb();
     expect(await columns(db, 'contract_awards')).toEqual(expect.arrayContaining(['contract_type', 'starts_on', 'ends_on']));
