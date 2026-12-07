@@ -204,16 +204,18 @@ license_changes and lookup_license read that table by its unique DLI number.
 | `detail_url` | |
 
 Indexes: `name_norm`, `dba_name_norm`, `state_pin`, `address_norm`, `(category, issued_on)`, `(agency_id,
-category)`. About 62,000 rows (Minneapolis 24,143, Saint Paul 22,412, health facilities 501, and an estimated 15,000
-statewide liquor licenses from `age-liquor-licenses` once it is unblocked) at 700 B, about 45 MB.
+category)`. About 77,000 rows (Minneapolis 24,143, Saint Paul 22,412, Cottage Grove 9,007, Shakopee 5,807, health
+facilities 501, and an estimated 15,000 statewide liquor licenses from `age-liquor-licenses` once it is unblocked) at
+700 B, about 55 MB.
 
 ### license_contacts (Part 2)
 
 People and firms published on a business license: `business_license_id`, `role` (`owner`, `applicant`,
 `officer`, `holder`, `administrator`), `role_raw`, `name`, `name_norm`, `address` (mailing address where published;
 phone numbers and emails are never stored, DECISION 2026-12-07). Replaced with the parent when its hash changes.
-Index on `name_norm`. About 80,000 rows (Minneapolis rental owners and applicants 46,640, AGED owners and officers,
-Saint Paul card holders, health facility administrators) at 200 B, about 16 MB.
+Index on `name_norm`. About 110,000 rows (Minneapolis rental owners and applicants 46,640, Shakopee and Cottage Grove
+license contacts about 30,000, AGED owners and officers, Saint Paul card holders, health facility administrators) at
+200 B, about 22 MB.
 
 ### environmental_sites (Part 2)
 
@@ -388,6 +390,7 @@ county permits on the same parcels as city permits, not duplicates.
 | `minneapolis-licenses` liquor | `liquor:<licenseNumber>` | business_licenses `liquor`: `licenseType` and `liquorType` as type and sub type, `licenseStatus` (`Approved` active, `Pending`, `Inactive`), issue and expiration dates, `licenseName` (people_index `business_licensee`), address, `lastUpdateDate` as `source_changed_on`, endorsements and ward in `details`, lat/long dropped (the parcel has the centroid) | `apn` as `27053-<apn>` |
 | `minneapolis-licenses` rental | `rental:<licenseNumber>` | business_licenses `rental`: `category`, `tier`, `milestone` and `shortTermRental` in `details`, `status` (`Active` active, `In Process` pending, `Hold` other), issue and expiration dates (text, parsed), address, `licensedUnits` as `units`; owner and applicant with mailing addresses to license_contacts (`owner`, `applicant`; people_index `license_owner`, `license_applicant`) | `apn` as `27053-<apn>` |
 | `saint-paul-licenses` | `CaseId` | business_licenses: `CaseNumber`, `CaseType` and `CaseWorkclass` as type and sub type, category from the type (`Liquor` liquor, `Food` food, `Tobacco` tobacco, `Rental` rental, `Competency Card` trade_card, else other), `CaseStatus` (`Active`, `Issued` active; `Expired`; `Withdrawn` cancelled), apply, issue and expire dates (Central), `CompanyName` and `DBA` (people_index `business_licensee`, `business_dba`, `shared_key` `stp-business:<BusinessId>`), `CompanyTypeName` as `entity_form`, `TaxID`, `BusinessId` as `business_ref`; card holder from the card detail to license_contacts (`holder`; people_index `card_holder`) | `MainParcel` as `27123-<MainParcel>` |
+| `shakopee-licenses`, `cottage-grove-licenses` | `CaseId` | as `saint-paul-licenses`, business licenses only (Shakopee `ModuleName: 9` dog licenses skipped), category also from the number prefix (`RENT` rental, `LIQ` liquor, `FOOD` food, `CRR` and `CBD` other); public contacts to license_contacts (`Owner` owner, `Applicant` applicant, others `other` with `role_raw`; people_index `license_owner`, `license_applicant`) | `MainParcel` as `27139-` (Shakopee) or `27163-` (Cottage Grove); else address |
 | `mngeo-health-facilities` | `<hfid>:<provider_type>` | business_licenses `health_facility`: `provider_type` as type, `license_type` as `entity_form`, `name` (cut at 30 characters, people_index `facility`), address, city, zip, `hfid` as `business_ref`, status `active` (listed); `adminstrator` to license_contacts (`administrator`; people_index `facility_administrator`); telephone not stored | address |
 | `mpca-wimn` | `site_id` | environmental_sites as above (people_index `environmental_site`) | address |
 | `age-liquor-licenses` (needs-human) | `iden` | business_licenses `liquor`: `LicenseTypeCode` as type, `LicenseeName` and `DBA`, `LicenseStatus` (`Approved` active, `Canceled` cancelled), address with suite, `ExpiredDate`, `Lic_Start_Date` as issued, `modifiedDate` as `source_changed_on`, `IssuingAuthority` as `agency_id` and `County`; owners and officers to license_contacts (`officer`; people_index `license_officer`, `shared_key` `aged:<iden>`) | address |
@@ -412,7 +415,7 @@ The rates are estimates from small checks in discovery (one to a few records eac
 | opportunities across sources | `questcdn_id`, `state_project_number` | where both sources print the number |
 | inspections to parcels | `APN` | over 95% |
 | people_index across tables | `shared_key` only; names alone stay possible matches | n/a |
-| business_licenses to parcels | `state_pin` from the source PIN (Minneapolis, Saint Paul) | over 95% (3 of 3 checked for each) |
+| business_licenses to parcels | `state_pin` from the source PIN (Minneapolis, Saint Paul, Shakopee, Cottage Grove rentals) | over 95% (3 of 3 checked for Minneapolis and Saint Paul; the Shakopee and Cottage Grove PINs are the permit sources' field) |
 | business_licenses to parcels | `address_norm` (health facilities, AGED) | 75-90% |
 | environmental_sites to parcels | `address_norm` | 60-80%; many sites are rural, a project or an intersection |
 | business names across Part 2 and Part 1 | `name_norm` (and `dba_name_norm`) across business_licenses, licenses, contract_awards, payments, environmental_sites, permit contractors | 20-40% of business licenses match another table; possible matches only |

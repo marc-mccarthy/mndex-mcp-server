@@ -1808,3 +1808,12 @@ PAID LAUNCH COMPLETE
   Next: Part 2, the remaining metro counties and largest cities for business licenses (EnerGov license modules in
   Shakopee and Cottage Grove, Accela in Maplewood and Roseville, open data in Rochester, Duluth and Bloomington),
   then PART 2 DISCOVERY COMPLETE.
+- 2026-12-07, Part 2 discovery: `shakopee-licenses` and `cottage-grove-licenses` (EnerGov license modules on the
+  sites already used for permits; same API and body as `saint-paul-licenses`). Shakopee lists 5,807 licenses since
+  2014 (rental, liquor, food, hemp, towing, right-of-way; dog licenses in ModuleName 9 are skipped), Cottage Grove
+  9,007 (rental, liquor, CBD, massage, solicitors, peddlers). Both fit one full search pass under the 10,000-row
+  paging limit, both carry the county PIN, and unlike Saint Paul both publish license contacts (names only).
+  `automation_allowed: unclear` (same terms as their permit sources), `cost_model: free`, `status: verified`.
+  Samples, fixtures, captures, source docs, registry, catalog, coverage, access options and the schema mapping added.
+  Next: Part 2, business licenses in the remaining Accela and open-data cities (Maplewood, Roseville, Rochester,
+  Duluth, Bloomington), then PART 2 DISCOVERY COMPLETE.

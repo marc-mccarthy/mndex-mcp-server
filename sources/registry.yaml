@@ -2369,3 +2369,55 @@
   status: needs-human
   priority: 3
   notes: S3 bucket com-courtlistener-storage, keys bulk-data/<type>-<YYYY-MM-DD>.csv.bz2 (courts, dockets, opinion-clusters, opinions, citation-map, people-db, financial-disclosures); the bucket listing stops at early 2025 but newer keys answer HEAD. Columns verified from scripts/make_bulk_data.sh (dockets 54, clusters 37, courts 20). Workers' DecompressionStream has no bzip2 and the files cover every court, so the owner must approve a bzip2 library and a resumable reader, or run a quarterly off-Worker filter to Minnesota courts (expected ids mnd, mnb, minn, minnctapp, unchecked). Court results must carry the FCRA limit and "not an official record" notice.
+- id: shakopee-licenses
+  name: Shakopee Licenses (Tyler EnerGov Self Service - rental, liquor, food, hemp, towing and other city licenses)
+  agency: City of Shakopee
+  part: 2
+  audience: beverage, food and hemp distributors and B2B sales teams, landlord service firms, lenders and insurers vetting Shakopee businesses and rental owners
+  level: city
+  record_type: license
+  access_method: page_json
+  url: https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/search
+  auth: none
+  terms_summary: 'same site as shakopee-permits: robots.txt 404 on the ePortal and city hosts; no terms of use, disclaimer or reuse clause on the ePortal or the city home page'
+  terms_url: https://shakopeemn.gov/
+  automation_allowed: unclear
+  better_route: a license export or open-data feed from the City of Shakopee
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day)
+  incremental_strategy: daily full search pass (SearchModule 1, 5,807 rows, under the 10,000-row paging limit) sorted by LicenseNumber.keyword; upsert by CaseId with content_hash, removed_at for dropped rows; contacts only for new or changed licenses; ModuleName 9 (dog licenses) skipped
+  est_records: 5807 (2026-12-07; 108 applications in November 2026)
+  join_keys: MainParcel = 9-digit Scott PIN, state_pin '27139-' || MainParcel (same field as shakopee-permits); CompanyName and DBA (name_norm); BusinessId; contact names (people_index)
+  sample_path: samples/shakopee-licenses/
+  fixture_path: fixtures/shakopee-licenses.json
+  status: verified
+  priority: 2
+  notes: Same EnerGov API as shakopee-permits and saint-paul-licenses (FilterModule 10). Business licenses are ModuleName 8 (RENT, LIQUOR, FOOD, CRR hemp, TOW, RROW right-of-way and others); ModuleName 9 is dog licenses, not stored. License contacts are public (Applicant, Owner, Rental Manager; names only, no address, phone or email). For rentals CompanyName is the owner, often a person. Mapped in docs/schema/normalized.md as saint-paul-licenses.
+- id: cottage-grove-licenses
+  name: Cottage Grove Licenses (Tyler EnerGov Self Service - rental, liquor, CBD, massage, solicitor and peddler licenses)
+  agency: City of Cottage Grove
+  part: 2
+  audience: beverage and CBD distributors and B2B sales teams, landlord service firms, lenders and insurers vetting Cottage Grove businesses and rental owners
+  level: city
+  record_type: license
+  access_method: page_json
+  url: https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search
+  auth: none
+  terms_summary: 'same site as cottage-grove-permits: city copyright "All content © 2006-2026 Cottage Grove, MN and its representatives. All rights reserved." (no reuse or bot clause); eplcss.cottagegrovemn.gov/robots.txt "User-agent: * / Disallow: /"'
+  terms_url: https://www.cottagegrovemn.gov/copyright
+  automation_allowed: unclear
+  better_route: a recurring license export from the City of Cottage Grove
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day; a few new licenses a week)
+  incremental_strategy: weekly full search pass (SearchModule 1, 9,007 rows, under the 10,000-row paging limit) sorted by LicenseNumber.keyword; upsert by CaseId with content_hash, removed_at for dropped rows; contacts only for new or changed licenses
+  est_records: 9007 (2026-12-07)
+  join_keys: MainParcel = 13-digit Washington PIN on rentals, state_pin '27163-' || MainParcel (same field as cottage-grove-permits); address (address_norm) otherwise; CompanyName and DBA (name_norm); BusinessId; applicant names (people_index)
+  sample_path: samples/cottage-grove-licenses/
+  fixture_path: fixtures/cottage-grove-licenses.json
+  status: verified
+  priority: 3
+  notes: Same EnerGov API as cottage-grove-permits and saint-paul-licenses (FilterModule 10), all ModuleName 8. CaseNumber often ends in a bare dash (LIQ-003434-); keep as published, key on CaseId. 9,007 is near the 10,000-row paging limit; once it passes, split the pass by ApplicationDate windows (SearchModule 10 works, 3 in November 2026). pnpm capture of a license page recorded only the app shell. Mapped in docs/schema/normalized.md as saint-paul-licenses.

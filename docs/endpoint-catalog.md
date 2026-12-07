@@ -1329,6 +1329,27 @@ The search is the permit search with `FilterModule: 10`. License contacts answer
 calls the detail page makes (holds, inspections, fees, attachments, custom fields) are in
 `captures/saint-paul-licenses/endpoints.json`.
 
+### shakopee-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | capture | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/businessEntities/search/search` | `unclear` | capture | not built |
+
+The search is the Saint Paul license search body with this tenant's headers. License contacts are public here.
+
+### cottage-grove-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | docs | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+
+The capture of a license page recorded only the app shell; the calls above were made with curl.
+
 ### courtlistener
 
 | Method | Path | Class | Evidence | Tool |
