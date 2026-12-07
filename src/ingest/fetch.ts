@@ -9,18 +9,20 @@ const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 const ORACLE_BI_HOST = 'transparency.systems.state.mn.us';
 const EAGAN_HOST = /(^|\.)cityofeagan\.com$/;
-const COMPATIBLE_WRAPPER = /^Mozilla\/5\.0 \(compatible; ([^;)]+); ?([^)]*)\)/;
+const COMPATIBLE_WRAPPER = /^Mozilla\/5\.0 \(compatible; ([^;)]+)(?:; ?([^)]*))?\)/;
 
 // Two sites refuse the owner's agent, each checked live (docs/sources/mmb-transparency.md, eagan-bids.md): Oracle BI
 // wants a browser product token, and Eagan's site drops a connection whose agent starts "Mozilla/5.0 (compatible;".
 function agentFor(host: string, agent: string): string {
   if (host === ORACLE_BI_HOST) return `${agent} Firefox/156.0`;
-  if (EAGAN_HOST.test(host)) return agent.replace(COMPATIBLE_WRAPPER, '$1 ($2)');
+  if (EAGAN_HOST.test(host))
+    return agent.replace(COMPATIBLE_WRAPPER, (_all, name: string, note?: string) => (note ? `${name} (${note})` : name));
   return agent;
 }
 
-// Every source request goes through here: the owner's User-Agent (per site where one refuses it), a timeout, SOURCE_REQUEST_DELAY_MS between two
-// requests to one host, and one more try when the connection drops before any answer.
+// Every source request goes through here: the owner's User-Agent (per site where one refuses it), a timeout,
+// SOURCE_REQUEST_DELAY_MS between two requests to one host, and one more try when the connection drops before any
+// answer.
 export function createSourceFetch(env: Env): SourceFetch {
   const delayMs = Number(env.SOURCE_REQUEST_DELAY_MS);
   if (!(delayMs >= 0)) throw new Error(`SOURCE_REQUEST_DELAY_MS must be a number of milliseconds, got "${env.SOURCE_REQUEST_DELAY_MS}"`);

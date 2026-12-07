@@ -553,9 +553,10 @@ export async function runAccelaPasses(site: AccelaSearchSite, context: IngestCon
       else break;
       window = await readDates(from, end, MAX_DETAILS_PER_RUN - fetched);
     }
-    // Each window searched counts as one read, so a lone one-record window among them does not fail the whole source.
+    // A one-record window is an Accela quirk, not a changed layout (checkResults throws on that), so every window counts
+    // as read and its skip alone never fails the source.
+    countRead(context);
     if (window.oneRecord) skip(context, `${site.id}: the ${from} to ${end} search finds one record and shows no grid row for it`);
-    else countRead(context);
     fetched += window.fetched;
     rowsChanged += window.changed;
     if (!window.complete) return pause();

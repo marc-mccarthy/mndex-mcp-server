@@ -337,6 +337,7 @@ export async function ingestConnex(context: IngestContext): Promise<IngestResult
     if (start >= CONTRACTS_PER_RUN || !hasBudget(context.budget)) return pause(rowsChanged);
     const statements: D1PreparedStatement[] = [];
     for (const entry of pending.slice(start, start + CONTRACTS_PER_BATCH)) {
+      // Each contract is stored even when its awardee is skipped, so it counts as read and that skip never fails the run.
       countRead(context);
       statements.push(...(await contractStatements(context, entry)));
     }

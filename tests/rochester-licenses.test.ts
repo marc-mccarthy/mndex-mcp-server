@@ -5,6 +5,7 @@ import { ingestAccelaLicenses, licenseRows } from '../src/ingest/accela-licenses
 import { MAX_WIDENINGS, searchUrl } from '../src/ingest/accela-permits.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import { readDetail, rochesterLicenses, SITE } from '../src/ingest/rochester-licenses.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -308,7 +309,7 @@ describe('rochester-licenses', () => {
     expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
     expect(searches).toEqual(['12/25/2098-12/31/2098', '01/01/2099-01/05/2099', '12/25/2098-01/05/2099']);
     expect(run.skips).toEqual({
-      checked: 2,
+      checked: 3,
       skipped: 1,
       first: 'rochester-licenses: the 2098-12-25 to 2099-01-05 search finds one record and shows no grid row for it',
     });
@@ -321,7 +322,8 @@ describe('rochester-licenses', () => {
     expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
     expect(searches).toHaveLength(2 * (MAX_WIDENINGS + 1));
     expect(searches.slice(MAX_WIDENINGS, MAX_WIDENINGS + 2)).toEqual(['10/01/2098-12/02/2098', '12/03/2098-12/09/2098']);
-    expect(run.skips).toMatchObject({ checked: 2, skipped: 2 });
+    expect(run.skips).toMatchObject({ checked: 4, skipped: 2 });
+    expect(tooManySkipped(run.skips as Skips)).toBe(false);
   });
 
   it('pauses before a wider search when the tick is out of time, keeping its window', async () => {

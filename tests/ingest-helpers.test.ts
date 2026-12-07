@@ -189,12 +189,18 @@ describe('createSourceFetch', () => {
     await wrapped('https://a.example/1');
     const plain = createSourceFetch(env('0', 'MNdex/1.0 (+owner)'));
     await plain('https://cityofeagan.com/rfp');
+    await createSourceFetch(env('0', 'Mozilla/5.0 (compatible; MNdex/1.0)'))('https://cityofeagan.com/rfp');
+    await createSourceFetch(env('0', 'Mozilla/5.0 (compatible; MNdex/1.0; )'))('https://cityofeagan.com/rfp');
+    await createSourceFetch(env('0', 'Mozilla/5.0 (compatible; MNdex/1.0)'))('https://evilcityofeagan.com/rfp');
     expect(agents).toEqual([
       'Mozilla/5.0 (compatible; MNdex/1.0; +owner) Firefox/156.0',
       'MNdex/1.0 (+owner)',
       'MNdex/1.0 (+owner)',
       'Mozilla/5.0 (compatible; MNdex/1.0; +owner)',
       'MNdex/1.0 (+owner)',
+      'MNdex/1.0',
+      'MNdex/1.0',
+      'Mozilla/5.0 (compatible; MNdex/1.0)',
     ]);
   });
 
