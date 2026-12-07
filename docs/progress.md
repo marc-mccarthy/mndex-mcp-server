@@ -2227,3 +2227,16 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   notices). Same layout as the bid sections `src/ingest/state-register.ts` already parses, so it is a Part 3
   addition to that source, not a new one; documented in docs/sources/state-register.md and coverage.
   Next: Part 3 discovery, Secretary of State election results and polling places.
+- 2026-12-07, Part 3 discovery: `sos-election-results` (SOS election results and polling places). The results
+  media files (`electionresultsfiles.sos.mn.gov/20261103/*.txt`: U.S. Senate and House, Governor, legislature,
+  county, local, judicial, all races by precinct, precinct stats) download with no challenge;
+  `electionresults.sos.mn.gov`, `pollfinder.sos.mn.gov` and `sos.mn.gov` answer with a Radware challenge.
+  Samples saved, then the terms were checked: needs-human.
+  DECISION: the SOS site terms ("data scraping and data collection by Users, either with or without the use of
+  'bots' ... is strictly prohibited", quoted for `sos-business-data`) are taken to cover the results files on its
+  subdomain, so `automation_allowed: no`, `status: needs-human`, and nothing more is fetched. Samples fetched
+  before the check are kept, as with `sos-business-data`.
+  NEEDS-HUMAN: ask the SOS Elections Division (https://www.sos.mn.gov/elections-voting/) for the exemption its
+  terms name, so MNdex may download the election results media files and polling place data automatically.
+  Next: Part 3 discovery, check every registry entry for Part 3 has a final status, update docs/schema/normalized.md
+  and docs/tool-ideas.md for Part 3, then PART 3 DISCOVERY COMPLETE.

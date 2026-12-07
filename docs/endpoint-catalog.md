@@ -1580,3 +1580,23 @@ sites. `Search/` answered 404 with the parameters the page script builds. The la
 `/cal` with `type=all`, `type=week` or `type=single&mtgid=` uses the same path. The House and Senate schedule
 pages (linked from the calendar as `house.leg.state.mn.us` and `senate.mn`, which redirect) render their
 meetings by script, so the samples hold only the page shell; the combined calendar covers both chambers.
+
+### sos-election-results
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/ussenate.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/ushouse.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/Governor.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/stsenate.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/LegislativeByDistrict.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/cntyRaces.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/local.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/judicial.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/allracesbyprecinct.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/pctstats.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresults.sos.mn.gov/` | `blocked-terms` | sample | not built |
+| GET    | `https://pollfinder.sos.mn.gov/` | `blocked-terms` | sample | not built |
+
+The SOS site terms forbid data collection with or without bots; these were fetched once on 2026-12-07 before the
+terms were checked, and are not fetched again (docs/sources/sos-election-results.md).

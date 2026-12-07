@@ -1,0 +1,14 @@
+MN;;;7002;Associate Justice - Supreme Court 1;;9001;Sarah Hennesy;;;NP;4105;4105;1640269;98.94;1657919
+MN;;;7002;Associate Justice - Supreme Court 1;;9901;WRITE-IN;;;WI;4105;4105;17650;1.06;1657919
+MN;;;7005;Associate Justice - Supreme Court 4;;9001;Paul Thissen;;;NP;4105;4105;1621253;99.00;1637656
+MN;;;7005;Associate Justice - Supreme Court 4;;9901;WRITE-IN;;;WI;4105;4105;16403;1.00;1637656
+MN;;;7010;Judge - Court of Appeals 1;;9001;Elizabeth Bentley;;;NP;4105;4105;1600843;99.04;1616344
+MN;;;7010;Judge - Court of Appeals 1;;9901;WRITE-IN;;;WI;4105;4105;15501;0.96;1616344
+MN;;;7016;Judge - Court of Appeals 7;;9001;Rachel Bond;;;NP;4105;4105;1586302;99.04;1601611
+MN;;;7016;Judge - Court of Appeals 7;;9901;WRITE-IN;;;WI;4105;4105;15309;0.96;1601611
+MN;;;7022;Judge - Court of Appeals 13;;9001;Jeanne Cochran;;;NP;4105;4105;1580000;99.06;1595028
+MN;;;7022;Judge - Court of Appeals 13;;9901;WRITE-IN;;;WI;4105;4105;15028;0.94;1595028
+MN;;;7024;Judge - Court of Appeals 15;;9001;Kevin G. Ross;;;NP;4105;4105;1576536;99.08;1591156
+MN;;;7024;Judge - Court of Appeals 15;;9901;WRITE-IN;;;WI;4105;4105;14620;0.92;1591156
+MN;;;7027;Judge - Court of Appeals 18;;9001;JaPaul J. Harris;;;NP;4105;4105;1565604;99.02;1581089
+MN;;;7027;Judge - Court of Appeals 18;;9901;WRITE-IN;;;WI;4105;4105;15485;0.98;1581089

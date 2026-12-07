@@ -1,0 +1,22 @@
+{
+  "election": "20261103",
+  "files": {
+    "ussenate.txt": [
+      "MN;;;0102;U.S. Senator;;0401;Example Candidate A;;;DFL;4105;4105;150000;55.00;272700",
+      "MN;;;0102;U.S. Senator;;0302;Example Candidate B;;;R;4105;4105;122000;44.74;272700",
+      "MN;;;0102;U.S. Senator;;9901;WRITE-IN;;;WI;4105;4105;700;0.26;272700"
+    ],
+    "cntyRaces.txt": [
+      "MN;99;;0391;County Commissioner District 1;01;9001;Example Commissioner;;;NP;2;2;600;60.00;1000",
+      "MN;99;;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;2;2;400;40.00;1000"
+    ],
+    "local.txt": [
+      "MN;;;4010;Town Supervisor Seat A (Example Township);09999;9001;Example Supervisor;;;NP;1;1;300;97.40;308"
+    ],
+    "allracesbyprecinct.txt": [
+      "MN;99;0005;0102;U.S. Senator;;0401;Example Candidate A;;;DFL;1;1;400;55.17;725"
+    ],
+    "pctstats.txt": ["MN;99;0005;EXAMPLE CITY P-1;1;1000;20;300;400;0;0;700"]
+  },
+  "headers": { "Last-Modified": "Tue, 24 Nov 2026 18:48:22 GMT", "ETag": "\"0000000000000:0\"" }
+}

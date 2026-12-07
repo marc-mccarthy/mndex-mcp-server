@@ -2863,3 +2863,29 @@
   status: verified
   priority: 2
   notes: 'Day page lists div.cal_item cards (chamber, committee, time); cal_details returns location, chair, agenda text, bills with authors and titles, committee and media links. A d1-d2 range returned fewer meetings than one of its days, so read one day per request. Stored - no query API, and alerts can report hearings on a watched bill or committee.'
+- id: sos-election-results
+  name: Secretary of State election results media files and polling place finder
+  agency: Minnesota Secretary of State, Elections Division
+  part: 3
+  audience: residents, voters, journalists, campaigns
+  level: state
+  record_type: election
+  access_method: bulk_file
+  url: https://electionresultsfiles.sos.mn.gov/20261103/
+  auth: none
+  terms_summary: 'SOS Web Site Terms and Conditions of Use - "data scraping and data collection by Users, either with or without the use of bots ... is strictly prohibited"; automated browsers "will be blocked unless an exemption is arranged". electionresults.sos.mn.gov, pollfinder.sos.mn.gov and sos.mn.gov answer scripts with a Radware challenge; the files host has none, and no terms or robots.txt of its own.'
+  terms_url: https://www.sos.mn.gov/about-the-office/about-the-office/web-site-terms-and-conditions-of-use
+  automation_allowed: no
+  better_route: ask the SOS Elections Division for the exemption its terms name, for automated download of the results media files (and polling place data)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: per election (election night every few minutes, final after the canvass; 2026 general files last modified 2026-11-24)
+  incremental_strategy: per election folder, conditional GET by ETag and Last-Modified per file
+  est_records: 2026 general - 4,105 precincts; allracesbyprecinct.txt 28 MB, local.txt 0.8 MB
+  join_keys: county id, precinct id, office id, district, candidate order code, party
+  sample_path: samples/sos-election-results/
+  fixture_path: fixtures/sos-election-results.json
+  status: needs-human
+  priority: 2
+  notes: 'Semicolon-delimited, 16 fields per result row (state, county, precinct, office id and name, district, candidate code and name, party, precincts reporting and total, votes, percent, office total). Files - ussenate, ushouse, Governor, stsenate, LegislativeByDistrict, cntyRaces, local, judicial, allracesbyprecinct, pctstats. Samples fetched before the terms were checked; nothing more fetched. Pollfinder is an Angular app behind Radware; not read.'
