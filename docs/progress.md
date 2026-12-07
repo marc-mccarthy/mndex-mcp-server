@@ -1191,3 +1191,19 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `burnsville-permits` stores a Contractor of `Owner` or `N/A...` as no contractor, so those words never
   become a contractor in people_index; an owner's own name is kept as published, since the report does not say
   whose name it is.
+- 2026-12-07, Part 1 build: `moorhead-permits` ingestion chunk. `src/ingest/moorhead-permits.ts` checks daily: it
+  reads every page of the Building & Housing news list, opens each update post not loaded before, oldest first,
+  and loads its year-to-date New Homes PDF through `pdf.ts` (100 permits per batch, resuming by post). Type
+  `New Residential Building`, the section heading as sub type, the legal description as description, the memo
+  date as source_as_of; PARCEL NUMBER `58.623.0400` becomes county_pin `58-623-0400` and state_pin
+  `27027-58-623-0400`, which matched `open-parcels` for two real rows. The builder goes to `permit_contacts` and
+  people_index as `permit_contractor`. Checked against the real October 2026 report (61 permits). 33 tests pass
+  (moorhead-permits, ingest-scheduler, new-bids); 100% coverage of the new file; lint (the known `useMathMinMax`
+  hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test FAIL (`&`
+  normalizes to `AND` in a test; Biome format), FAIL (a tag-split link label; the real report's blank line
+  untested), PASS; post-test PASS. Not taken: counting page fetches against the query budget, as
+  `burnsville-permits` does not either and a run makes about 30 requests at most. Next: `ramsey-county-opportunities`.
+- DECISION: `moorhead-permits` stores an owner-builder (`SELF (<names>)`) as the permit's owner (`permit_contacts`
+  role `owner`, people_index `permit_owner`, entity_kind `person` unless the name looks like a business), not as a
+  contractor, since the report says the owners built the home themselves. Nothing is marked removed: each report
+  is year to date, and a later report never drops an earlier month on purpose.

@@ -44,6 +44,7 @@ describe('runIngest', () => {
       'hennepin-septic',
       'bloomington-permits',
       'burnsville-permits',
+      'moorhead-permits',
     ]);
   });
 

@@ -1,6 +1,6 @@
 # Moorhead Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 New-home permits and monthly permit totals from the City of Moorhead Building Codes Division, published as
 PDFs in a monthly "Building & Housing Update" news post. Registry entry: `moorhead-permits`, status
@@ -78,14 +78,20 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
 ## Volume and incremental fetch
 
 - New homes: 61 permits in 2026 to October; 105 new residential permits in 2025, 71 in 2024 (BPV page 2).
-- Monthly, early in the month: read the news list, open the newest update post, fetch the New Homes PDF,
-  inflate its streams with `DecompressionStream('deflate')`, parse rows by section and upsert by PERMIT
-  NUMBER with content_hash. Backfill from the January to September 2026 posts and the December 2025 report.
+- Ingestion (`src/ingest/moorhead-permits.ts`) checks daily: it reads every page of the news list (page 2
+  held only the December 2025 post on 2026-12-06), opens each update post not loaded before, oldest first,
+  and loads its New Homes PDF through `pdf.ts`, upserting by PERMIT NUMBER with content_hash. A post with no
+  New Homes link is marked done. Nothing is marked removed, since each report is year to date. Each cell is
+  its own string; the headings are centered, so the contractor and address columns split halfway between
+  the CONTRACTOR and ADDRESS headings, and the parcel number (found by its shape) splits the address from the
+  legal description. `source_as_of` is the memo date. An owner-builder (`SELF (<names>)`) is stored as the
+  permit's owner, not its contractor.
 - BPV: optional; store month totals if a tool needs city-level trends.
 
 ## Join keys
 
 - PERMIT NUMBER (city).
-- PARCEL NUMBER to `open-parcels` (Clay County is opted in); the PIN format match is not tested yet.
+- PARCEL NUMBER to `open-parcels` (Clay County is opted in): `58.623.0400` is state_pin `27027-58-623-0400`,
+  checked on 2026-12-07 against two October 2026 rows.
 - ADDRESS to parcels by normalized street address.
 - CONTRACTOR to `dli-licenses` by normalized name (no license number in the report).

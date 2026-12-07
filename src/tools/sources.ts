@@ -47,6 +47,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0',
   },
   'mndot-lettings': { name: 'MnDOT highway construction lettings', url: 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx' },
+  'moorhead-permits': {
+    name: 'City of Moorhead monthly New Homes reports',
+    url: 'https://www.moorheadmn.gov/news/building-and-housing/',
+  },
   'open-parcels': { name: 'Open Parcels in Minnesota', url: 'https://gis.data.mn.gov/datasets/open-parcels-in-minnesota' },
   'rochester-permits': {
     name: 'City of Rochester monthly building permit detail',

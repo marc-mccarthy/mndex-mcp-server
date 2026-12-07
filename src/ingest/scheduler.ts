@@ -16,6 +16,7 @@ import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { mndotLettings } from './mndot-lettings.js';
+import { moorheadPermits } from './moorhead-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { rochesterPermits } from './rochester-permits.js';
@@ -62,6 +63,7 @@ export const SOURCES: IngestSource[] = [
   hennepinSeptic,
   bloomingtonPermits,
   burnsvillePermits,
+  moorheadPermits,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
