@@ -330,7 +330,7 @@ describe('mmb-transparency', () => {
       }),
     );
     await expect(ingestMmbTransparency(context(createTestDb(), source.fetch, NOW))).rejects.toThrow(
-      'it needs a browser product token in SOURCE_USER_AGENT, such as Firefox/<version> or Chrome/<version> ("Mozilla/5.0" alone is not enough)',
+      'Oracle BI refused the user agent, even with the Firefox/<version> token src/ingest/fetch.ts adds for it',
     );
   });
 

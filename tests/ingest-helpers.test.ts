@@ -173,6 +173,31 @@ describe('createSourceFetch', () => {
     ]);
   });
 
+  it('adds a Firefox token for Oracle BI and drops the Mozilla/5.0 (compatible) wrapper for Eagan', async () => {
+    const agents: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit) => {
+        agents.push(new Headers(init.headers).get('User-Agent') as string);
+        return new Response('ok');
+      }),
+    );
+    const wrapped = createSourceFetch(env('0', 'Mozilla/5.0 (compatible; MNdex/1.0; +owner)'));
+    await wrapped('https://transparency.systems.state.mn.us/analytics/x');
+    await wrapped('https://cityofeagan.com/rfp');
+    await wrapped('https://www.cityofeagan.com/rfp');
+    await wrapped('https://a.example/1');
+    const plain = createSourceFetch(env('0', 'MNdex/1.0 (+owner)'));
+    await plain('https://cityofeagan.com/rfp');
+    expect(agents).toEqual([
+      'Mozilla/5.0 (compatible; MNdex/1.0; +owner) Firefox/156.0',
+      'MNdex/1.0 (+owner)',
+      'MNdex/1.0 (+owner)',
+      'Mozilla/5.0 (compatible; MNdex/1.0; +owner)',
+      'MNdex/1.0 (+owner)',
+    ]);
+  });
+
   it('tries a request once more after a dropped connection, waiting at least two seconds', async () => {
     vi.useFakeTimers({ now: 0 });
     const calls: number[] = [];

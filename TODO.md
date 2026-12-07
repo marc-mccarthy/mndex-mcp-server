@@ -102,7 +102,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       host), `anoka-county-bids` (a new layout), report files at `bloomington-permits`, `burnsville-permits`,
       `moorhead-permits`, `rochester-licenses` and `rochester-permits`, and EnerGov contacts at
       `cottage-grove-permits`, `shakopee-licenses` and `shakopee-permits`. Also `mmb-transparency` (user agent
-      refused), and `eagan-bids` and `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
+      refused; fixed by a per-site agent in `src/ingest/fetch.ts`), and `eagan-bids` (agent refused, same fix) and
+      `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
       are 403s (T-009). Fix: skip and count bad records, report them in `mndex_status`, re-run each live.
 
 ## Ideas

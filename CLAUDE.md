@@ -186,9 +186,9 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
   `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
   Worker vars; production ingestion paces and identifies itself with them, separate from discovery's delay.
-  Two sources fail on the current `SOURCE_USER_AGENT` in ways that pull opposite ways: Oracle BI wants a browser
-  product token (`docs/sources/mmb-transparency.md`), and Eagan's site drops `Mozilla/5.0 (compatible; ...)`
-  (`docs/sources/eagan-bids.md`).
+  `agentFor` in `src/ingest/fetch.ts` changes it for two hosts that refuse it: Oracle BI gets ` Firefox/156.0`
+  appended (`docs/sources/mmb-transparency.md`), and Eagan gets it without its `Mozilla/5.0 (compatible; ...)`
+  wrapper (`docs/sources/eagan-bids.md`).
   `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (plain, optional, `https://` only) are Worker vars too.
 - Email alerts are off until `EMAIL_FROM` (plain, optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.env`; it
   needs a domain onboarded in Cloudflare Email Service. Only then does `scripts/wrangler.mjs` add the `EMAIL`

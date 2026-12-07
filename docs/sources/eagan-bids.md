@@ -26,8 +26,9 @@ RFPs/SOQs." on 2026-12-06). Eagan also has 22 awards in `connex`. Registry entry
 - Plain HTTP gets 200 for most user agents. On 2026-12-07 the site dropped the connection (HTTP/2
   `PROTOCOL_ERROR`, "Network connection lost." in a Worker) for `Mozilla/5.0 (compatible; MNdex/1.0; ...)`, both
   the production and the local live check value, from curl and from workerd alike, but answered 200 for curl's
-  default agent and for `MNdex/1.0`. It is a filter on the agent, not a dropped connection a retry fixes, so the
-  source fails until the owner picks an agent it accepts; MNdex does not change its agent per site on its own.
+  default agent and for `MNdex/1.0`. It is a filter on the agent, not a dropped connection a retry fixes, so
+  `src/ingest/fetch.ts` sends this host the same agent without the wrapper: `Mozilla/5.0 (compatible; MNdex/1.0;
+  +<contact>)` becomes `MNdex/1.0 (+<contact>)`, which answered 200 on 2026-12-07.
 
 Result: `automation_allowed: unclear` (the PDFs sit under a disallowed path), `cost_model: free`,
 `status: verified`, priority 2.

@@ -108,5 +108,6 @@ Oracle BI refuses a user agent without a browser product token, and the run fail
 MNdex/1.0; +<contact>)`, the local live check's, `Mozilla/5.0 (MNdex/1.0; +<contact>)`, the same with
 `Gecko/20100101` and plain `MNdex/1.0 (+<contact>)` are all refused, while `MNdex/1.0 (+<contact>) Firefox/156.0`
 and `MNdex/1.0 (+<contact>) Chrome/140.0` sign in. So `Mozilla/5.0` does not count; a `Firefox/` or `Chrome/` token
-does. Whether to add one to `SOURCE_USER_AGENT` is the owner's call (it claims a browser); until then the source
-fails and retries every 6 hours.
+does. `src/ingest/fetch.ts` therefore appends ` Firefox/156.0` to `SOURCE_USER_AGENT` for this host only; on
+2026-12-07 `Mozilla/5.0 (compatible; MNdex/1.0; +<contact>) Firefox/156.0` signed in and set `ORA_BIPS_NQID`. If
+Oracle BI still refuses, the run fails with an error naming that token.
