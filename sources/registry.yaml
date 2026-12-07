@@ -2186,4 +2186,30 @@
   fixture_path: none
   status: needs-human
   priority: 2
-  notes: Discovery's pnpm capture of https://mn.gov/aelslagid/roster.html, https://mn.gov/boards/social-work/public/verifyalicense.jsp and https://mbn.hlb.state.mn.us/#/onlineEntitySearch on 2026-12-07 recorded only validate.perfdrive.com, cas.avalon.perfdrive.com and hcaptcha.com requests (captures/aelslagid-licenses, captures/bosw-licenses, captures/nursing-licenses, uncommitted). Discovery does not solve or bypass captchas, so no board data was read. Nursing also publishes monthly discipline PDFs (https://mn.gov/boards/nursing/public/discipline), behind the same challenge. Medical Practice's AIM DocFinder (docfinder.docboard.org) is a third-party host whose terms were not found. Department of Commerce licenses (real estate, insurance, appraisers) are a separate source, not yet evaluated.
+  notes: Discovery's pnpm capture of https://mn.gov/aelslagid/roster.html, https://mn.gov/boards/social-work/public/verifyalicense.jsp and https://mbn.hlb.state.mn.us/#/onlineEntitySearch on 2026-12-07 recorded only validate.perfdrive.com, cas.avalon.perfdrive.com and hcaptcha.com requests (captures/aelslagid-licenses, captures/bosw-licenses, captures/nursing-licenses, uncommitted). Discovery does not solve or bypass captchas, so no board data was read. Nursing also publishes monthly discipline PDFs (https://mn.gov/boards/nursing/public/discipline), behind the same challenge. Medical Practice's AIM DocFinder (docfinder.docboard.org) is a third-party host whose terms were not found. Department of Commerce licenses are the separate source commerce-licenses.
+- id: commerce-licenses
+  name: Department of Commerce license lookups (PULSE and the Sircon Minnesota License Inquiry Service)
+  agency: Minnesota Department of Commerce, Licensing Unit, through Vertafore (Sircon, PULSE)
+  part: 2
+  audience: home buyers and sellers, lenders, insurers, B2B sales teams, anyone vetting a real estate agent, appraiser, collector or insurance producer
+  level: state
+  record_type: license
+  access_method: none
+  url: https://www.sircon.com/ComplianceExpress/Inquiry/consumerInquiry.do?nonSscrb=Y
+  auth: none for the one-at-a-time inquiry
+  terms_summary: 'Vertafore Terms of Use (cover sircon.com, updated 2020-09-16): "The Terms permit you to use the Website for your personal, non-commercial use only."; "You must not use the Content to construct any kind of database without the prior express written permission of Vertafore."'
+  terms_url: https://www.vertafore.com/terms-of-use
+  automation_allowed: no
+  better_route: a licensee list or data request from the Commerce Licensing Unit (licensing.commerce@state.mn.us, 651-539-1599), or Vertafore's written permission
+  access_mode: stored
+  cost: lookups free for personal, non-commercial use; any list route unknown
+  cost_model: non-commercial-only
+  update_frequency: real time (lookups)
+  incremental_strategy: n/a
+  est_records: unknown
+  join_keys: Commerce license number, licensee and company names
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: The Sircon Minnesota Other Businesses page (https://www.sircon.com/landingPages/states/minnesota/otherBiz/content.jsp) says its License Inquiry Service verifies "the license of an abstracter, athlete agent, bullion dealer/representative, copper seller, or debt collector"; real estate and appraiser licensing moved there from PULSE (www.pulseportal.com, now a Vertafore page linking to Sircon); insurance producers are licensed through Sircon too. The terms bar building a database from the content, so the inquiry service was never fetched. pnpm capture loaded www.pulseportal.com once before the terms were read (captures/commerce-licenses). Commerce pages on mn.gov answer automated clients with the ShieldSquare challenge (see mn-licensing-boards).

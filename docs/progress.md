@@ -1711,3 +1711,14 @@ PAID LAUNCH COMPLETE
   Note: the parallel-search MCP and curl were not available to this session; only WebSearch and the web-fetch agent.
   Next: Part 2, Department of Commerce licenses (real estate, insurance, appraisers; PULSE and Sircon lookups),
   then MDH licensed facilities, MPCA facility permits and liquor licenses.
+- 2026-12-07, Part 2 discovery: `commerce-licenses` (Department of Commerce: real estate, appraisers, insurance,
+  collectors and other business licenses). The lookups run on Vertafore: the Sircon Minnesota License Inquiry
+  Service, and PULSE (www.pulseportal.com), now a page linking to Sircon. Vertafore's terms allow only "personal,
+  non-commercial use" and say "You must not use the Content to construct any kind of database without the prior
+  express written permission of Vertafore", so `cost_model: non-commercial-only`, `automation_allowed: no`,
+  `status: needs-human`; the inquiry service was never fetched. The PULSE home page was captured once before the
+  terms were read (`captures/commerce-licenses/`). Registry, source doc, catalog, access options and coverage updated.
+  NEEDS-HUMAN: ask the Commerce Licensing Unit (licensing.commerce@state.mn.us, 651-539-1599) whether it publishes
+  or sells real estate, appraiser and insurance licensee lists, and on what reuse terms.
+  Next: Part 2, MDH licensed facilities (health.state.mn.us directory), MPCA facility permits, liquor licenses
+  (Alcohol and Gambling Enforcement) and city business licenses.

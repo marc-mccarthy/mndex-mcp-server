@@ -1244,3 +1244,15 @@ the `saw.dll/.../*.xml` files are Oracle BI interface resources, not data.
 
 Every row answered `pnpm capture` with a ShieldSquare hCaptcha challenge (`validate.perfdrive.com`), so nothing was
 read; the licensee lists are paid orders.
+
+### commerce-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.sircon.com/ComplianceExpress/Inquiry/consumerInquiry.do` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sircon.com/landingPages/states/minnesota/otherBiz/content.jsp` | `blocked-terms` | docs | not built |
+| GET    | `https://www.pulseportal.com/` | `blocked-terms` | capture | not built |
+
+Vertafore's terms allow only personal, non-commercial use and forbid building a database from the content. The
+PULSE home page was captured once before the terms were read; its `errors/500.jsp` row comes from a wrong guessed
+inquiry path.
