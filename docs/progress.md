@@ -2379,3 +2379,11 @@ PART 3 DISCOVERY COMPLETE
   after-tests verifier passed. 18 tests (with tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
   The air quality form is still not recorded as done, so `air_quality` still waits.
   Next: Part 3 build: any Part 3 tool in docs/tool-ideas.md still unbuilt, then PART 3 COMPLETE checks.
+- 2026-12-07, Part 3 build check: every Part 3 table has its migration; the verified stored sources
+  (`leg-schedule`, `civicplus-agendas`, `state-register`) have ingestion; the live sources serve their tools; every
+  Part 3 tool in docs/tool-ideas.md is registered but `air_quality`.
+  BLOCKED: air_quality: `mpca-air` waits on the owner returning the signed AirNow Data Exchange Guidelines form and
+  telling the MPCA Data Desk (the NEEDS-HUMAN line of the `mpca-air` discovery entry above).
+  Next: the final pass: `pnpm test:coverage`, `pnpm local:smoke`, README.md, CLAUDE.md and docs/ against the code,
+  then ALL PARTS COMPLETE.
+PART 3 COMPLETE
