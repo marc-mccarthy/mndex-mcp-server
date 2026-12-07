@@ -1353,3 +1353,15 @@ PART 1 DISCOVERY COMPLETE
   record HTTP 403 as `last_error`; ask the City of St. Louis Park to allow MNdex's User-Agent (MNdex does not evade
   bot checks).
   Next: `moorhead-bids`.
+- 2026-12-07, Part 1 build: `moorhead-bids` ingestion chunk. `src/ingest/moorhead-bids.ts` reads the City of
+  Moorhead Bids and Procurement page daily: each post in its "Open RFPs" GovStack feed is fetched and stored keyed by
+  post path (h1 title, RFQ or request for quotes as `rfq`, else `rfp`; posted date; the `RFP - <department>` category
+  as department; body text as description; due from the timeline's closing line, else a line naming a due date, read
+  with Rochester's `dueDate`, closed once past; PDF links as documents). Posts that leave the feed are marked
+  removed; a page with no feed list, a failed post fetch or a post with no title throws before anything is written.
+  Saved real pages this session as samples (the bids page with its empty feed, a filled `/news/` feed, the Wayback
+  snow removal RFP post); fixture rewritten as a synthetic page and posts. 39 tests pass (moorhead-bids,
+  ingest-scheduler, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS.
+  Next: the Part 1 build list in docs/tool-ideas.md and the registry: find any verified, in-scope Part 1 source
+  with no ingestion yet.

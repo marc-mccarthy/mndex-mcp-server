@@ -25,6 +25,7 @@ import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { minnetonkaBids } from './minnetonka-bids.js';
 import { mndotLettings } from './mndot-lettings.js';
+import { moorheadBids } from './moorhead-bids.js';
 import { moorheadPermits } from './moorhead-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
@@ -90,6 +91,7 @@ export const SOURCES: IngestSource[] = [
   burnsvilleBids,
   minnetonkaBids,
   stLouisParkBids,
+  moorheadBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

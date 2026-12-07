@@ -68,6 +68,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
   },
   'minnetonka-bids': { name: 'City of Minnetonka bid postings', url: 'https://www.minnetonkamn.gov/services/projects/bid-postings' },
   'mndot-lettings': { name: 'MnDOT highway construction lettings', url: 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx' },
+  'moorhead-bids': {
+    name: 'City of Moorhead Bids and Procurement',
+    url: 'https://www.moorheadmn.gov/business-development/bids-and-procurement/',
+  },
   'moorhead-permits': {
     name: 'City of Moorhead monthly New Homes reports',
     url: 'https://www.moorheadmn.gov/news/building-and-housing/',

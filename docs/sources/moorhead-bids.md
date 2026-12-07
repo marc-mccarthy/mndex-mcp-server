@@ -1,6 +1,6 @@
 # Moorhead Bids and RFPs
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Requests for proposals and quotes from City of Moorhead departments, posted on the
 [Bids and Procurement](https://www.moorheadmn.gov/business-development/bids-and-procurement/) page.
@@ -31,7 +31,9 @@ QuestCDN is `questcdn` (terms forbid scraping, needs-human).
 
 ## RFP post fields
 
-From the 2026-08-09 Wayback copy of `/news/posts/rfp-snow-removal-services/`:
+From the 2026-08-09 Wayback copy of `/news/posts/rfp-snow-removal-services/`
+(`samples/moorhead-bids/rfp-snow-removal-wayback-20260809.html`; the bids page and a filled `/news/` feed are
+saved beside it as of 2026-12-07):
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
