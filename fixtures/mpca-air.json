@@ -1,0 +1,12 @@
+{
+  "reportingarea_dat_lines": [
+    "12/07/26|12/06/26||CST|-1|Y|Y|Testville Area|MN|45.0001|-93.0001|PM2.5|31|Good|No||Minnesota Pollution Control Agency",
+    "12/07/26|12/06/26||CST|-1|Y|N|Testville Area|MN|45.0001|-93.0001|OZONE|25|Good|No||Minnesota Pollution Control Agency",
+    "12/07/26|12/07/26|6:00|CST|0|O|Y|Testville Area|MN|45.0001|-93.0001|PM2.5|54|Moderate|No||Minnesota Pollution Control Agency",
+    "12/07/26|12/07/26|6:00|CST|0|O|N|Testville Area|MN|45.0001|-93.0001|OZONE|20|Good|No||Minnesota Pollution Control Agency",
+    "12/06/26|12/07/26||CST|0|F|Y|Testville Area|MN|45.0001|-93.0001|PM2.5||Moderate|No|Sample forecast discussion: light winds keep fine particles near the ground; cleaner air arrives Tuesday.|Minnesota Pollution Control Agency",
+    "12/06/26|12/08/26||CST|1|F|Y|Testville Area|MN|45.0001|-93.0001|OZONE||Good|No|Sample forecast discussion: light winds keep fine particles near the ground; cleaner air arrives Tuesday.|Minnesota Pollution Control Agency",
+    "12/07/26|12/07/26|6:00|CST|0|O|Y|Sampleton Region|MN|47.0002|-94.0002|PM2.5|12|Good|No||Minnesota Pollution Control Agency",
+    "12/07/26|12/07/26|6:00|CST|0|O|Y|Example City|WI|44.0003|-91.0003|PM2.5|40|Good|No||Wisconsin Department of Natural Resources"
+  ]
+}

@@ -1513,3 +1513,32 @@ Data Reports and Analytics host timed out, so nothing was read.
 
 NCES EDGE layers are U.S. Government works (data.gov open licenses). The Urban Institute API is ODC-By, but its
 robots.txt disallows `/api/`; not used.
+
+### mpca-air
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://files.airnowtech.org/airnow/today/reportingarea.dat` | `unclear` | sample, docs | not built |
+| GET    | `https://docs.airnowapi.org/docs/DataUseGuidelines.pdf` | `open` | sample | not built |
+| GET    | `https://www.pca.state.mn.us/air/current-air-quality` | `unclear` | capture | not built |
+| POST   | `https://www.pca.state.mn.us/c99a4269-161c-4242-a3f0-28d44fa6ce24` | `unclear` | capture | not built |
+| GET    | `https://www.pca.state.mn.us/api/embed/error-page/` | `unclear` | capture | not built |
+
+The MPCA page answered curl and headless Chrome with a Radware hCaptcha challenge; the POST and error-page rows are
+that challenge's own calls. AirNow's guidelines ask users to return a signed form (docs/access-options.md).
+
+### mpca-impaired-waters
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/13/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/7/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/8/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca` | `open` | sample | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/315/metadata.pdf` | `open` | sample | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/315/env_impaired_water_2024.zip` | `open` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `open` | sample | not built |
+
+Layers 0–16 share the `/query` shape; only the three read are listed. The 2026 draft and proposed lists and the
+other MPCA water layers sit in the same folder.

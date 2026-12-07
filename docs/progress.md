@@ -2176,3 +2176,17 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   `NCESSCH` joins `mde-schools` `fed_schnum`. Verified, live; samples and fixture written. The Urban Institute
   Education Data Portal has the same data under ODC-By, but its robots.txt disallows `/api/`; not used.
   Next: Part 3 discovery, MPCA air and water quality.
+- 2026-12-07, Part 3 discovery: `mpca-air` and `mpca-impaired-waters` (MPCA air and water quality).
+  pca.state.mn.us answered curl and headless Chrome with a Radware hCaptcha challenge (captures/mpca-air), so air
+  quality comes from EPA AirNow's public `reportingarea.dat` (no key, 960 KB, rewritten several times an hour):
+  MPCA's current and yesterday's AQI and its daily forecasts with discussion text for 17 Minnesota reporting areas.
+  Verified, live, `automation_allowed: unclear`, `cost_model: free`. Water quality: the EPA-approved 2024 impaired
+  waters list on the Geospatial Commons (1,745 lakes, 2,103 stream reaches, 9 beaches, wetlands; "Use Constraints:
+  None"); lake `auid` is the DNR lake id. Verified, live. Samples and fixtures written.
+  DECISION: `mpca-air` is verified, not needs-human: the files are public with no fee, key or bot clause, and the
+  AirNow guidelines are display rules (unaltered values, credit, "preliminary" label) plus a form to return, not a
+  license grant; the tool follows the display rules and the owner sends the form.
+  NEEDS-HUMAN: sign the AirNow Data Exchange Guidelines form (https://docs.airnowapi.org/docs/DataUseGuidelines.pdf)
+  and email it to dmc@airnowtech.org, and tell the MPCA Data Desk (datadesk.mpca@state.mn.us) that MNdex shows its
+  AQI and forecasts, before `mpca-air` goes live in a tool.
+  Next: Part 3 discovery, public meeting agendas and minutes (state, metro counties, largest cities).

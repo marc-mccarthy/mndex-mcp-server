@@ -2759,3 +2759,55 @@
   status: verified
   priority: 2
   notes: 'School layer FeatureServer/1 (where=LSTATE=''MN''): enrollment by grade, sex and race, MEMBER, TOTAL, teacher FTE, student/teacher ratio, free and reduced lunch, locale, address and lat/long; -2 means not applicable. District layer School_District_Characteristics_Current/FeatureServer/0: schools, students, teachers. Other EDGE layers on the host: public, private and postsecondary school locations, district offices, districts, locale, neighborhood poverty. Public schools only. Live per DATA DESIGN 1 (real ArcGIS /query, nothing joins on it in D1). Free route to enrollment while mde-report-card is behind a captcha; it has no test scores or graduation rates.'
+- id: mpca-air
+  name: MPCA air quality, AQI observations and forecasts for 17 Minnesota reporting areas (through EPA AirNow file products)
+  agency: Minnesota Pollution Control Agency (MPCA), distributed by U.S. EPA AirNow
+  part: 3
+  audience: residents, people with asthma or heart conditions, parents and schools, outdoor event planners, journalists
+  level: state
+  record_type: environment
+  access_method: bulk_file
+  url: https://files.airnowtech.org/airnow/today/reportingarea.dat
+  auth: none
+  terms_summary: 'AirNow Data Exchange Guidelines - observations "should be considered preliminary"; "Credit should first be given to the appropriate source"; values, forecasts and advisories "should not be altered in any way and should be disseminated as received"; products "must indicate that these data are preliminary"; products relying on the data "must be made known to the relevant ... air quality agencies and the EPA AirNow program"; "Please return this completed form via email to dmc@airnowtech.org". No fee, key, rate limit or bot clause. MPCA''s own pages answer scripts with a Radware hCaptcha challenge.'
+  terms_url: https://docs.airnowapi.org/docs/DataUseGuidelines.pdf
+  automation_allowed: unclear
+  better_route: the AirNow API with a free key (https://docs.airnowapi.org/account/request/) for per-monitor hourly observations and forecasts by zip or lat/long, after returning the signed guidelines form to dmc@airnowtech.org and telling MPCA (datadesk.mpca@state.mn.us); validated history from EPA AQS
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: several times an hour (observations hourly, MPCA forecasts daily)
+  incremental_strategy: none needed (live; conditional GET with ETag, about 15-minute cache)
+  est_records: about 154 Minnesota rows per copy (17 reporting areas, observed, yesterday and up to 4 forecast days for PM2.5 and ozone), 960 KB national file
+  join_keys: reporting area name, point (lat/long) to the nearest city or county by distance
+  sample_path: samples/mpca-air/
+  fixture_path: fixtures/mpca-air.json
+  status: verified
+  priority: 2
+  notes: 'Pipe-delimited, no header, 17 fields - issue date, valid date, valid time, time zone, record sequence (-1 yesterday, 0 today, 1-4 forecast), data type (Y yesterday, O observed, F forecast), primary flag, reporting area, state, lat, lon, parameter (PM2.5, OZONE), AQI value, AQI category, action day, forecast discussion, forecast source. Filter state = MN. A tool must show values and forecast text unchanged, credit MPCA and EPA AirNow, and label observations preliminary. pca.state.mn.us/air/current-air-quality returned the Radware challenge to curl and headless Chrome (captures/mpca-air). HourlyAQObs files were 404 at the paths tried.'
+- id: mpca-impaired-waters
+  name: MPCA impaired waters list (EPA-approved 303(d) list, 2024) - impaired lakes, streams, wetlands and beaches with pollutants
+  agency: Minnesota Pollution Control Agency (MPCA), published on the Minnesota Geospatial Commons
+  part: 3
+  audience: lake home buyers and owners, anglers and swimmers, lake associations, real estate agents, journalists
+  level: state
+  record_type: environment
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer
+  auth: none
+  terms_summary: 'Metadata - "Access Constraints: None"; "Use Constraints: None"; made available under the Minnesota Government Data Practices Act, provided as is; "If you transmit or provide the GIS Data (or any portion of it) to another user, the GIS Data must include a copy of this disclaimer."'
+  terms_url: https://operations.gis.data.mn.gov/api/publicdownload/download/315/metadata.pdf
+  automation_allowed: yes
+  better_route: none
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: every two years (2024 list approved by EPA 2024-04-25; 2026 draft and proposed lists published)
+  incremental_strategy: none needed (live)
+  est_records: 1,745 impaired lakes and 2,103 impaired stream reaches, 9 beaches, plus wetlands, delisted and corrected layers (counted 2026-12-07)
+  join_keys: auid (lakes - the DNR lake id, joins dnr-commons dow_lake_id and dnr-lakefinder), county name, huc_8 watershed, geometry (live)
+  sample_path: samples/mpca-impaired-waters/
+  fixture_path: fixtures/mpca-impaired-waters.json
+  status: verified
+  priority: 2
+  notes: 'Layers - 13 Impaired Lakes, 7 Impaired Streams, 8 Impaired Beaches, 11 Impaired Wetlands, points layers 0/2, reservation layers 1/6/12, delisted 3/9/14, corrected 4/5/10/15/16. Fields - auid, cat (4A TMDL approved, 5 TMDL required), cat_desc, name, reach_desc, use_class, area_acres or length_miles, affected_u, approved, needs_pln, imp_param, new_impair, huc_8, huc_8_name, basin, county, indian_reservation, plus a first-listed year and affected use per pollutant (hg_f, nutrients, e_coli, chloride, pfos_f ...); "None" strings for empty text. The same MPCA folder has assessed waters, surface water stations, fish tissue results, wastewater facilities and every cycle since 2010. Live per DATA DESIGN 1; a tool shows the MPCA disclaimer. Switch to env_impaired_water_2026 once EPA approves it.'
