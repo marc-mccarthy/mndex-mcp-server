@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import type { Env } from '../env.js';
 import { cachedAnswer, fetchLiveJson, routeKey } from './live.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 export interface TransitDeparturesArgs {
@@ -99,7 +99,7 @@ async function loadAnswer(env: Env, args: TransitDeparturesArgs): Promise<Answer
     alerts?: { stop_closed?: boolean; alert_text?: string | null }[] | null;
     departures?: unknown;
   } | null;
-  if (!Array.isArray(body?.departures)) throw new Error(`${name} sent no departures list`);
+  if (!Array.isArray(body?.departures)) throw new ToolError(`${name} sent no departures list`);
   const fetchedAt = new Date().toISOString();
   const [stop] = body.stops ?? [];
   return {
@@ -126,6 +126,6 @@ export async function transitDepartures(env: Env, args: TransitDeparturesArgs): 
   try {
     return jsonResult(await cachedAnswer(env.DB, key, CACHE_SECONDS, () => loadAnswer(env, args)));
   } catch (error) {
-    return errorResult(`transit_departures failed: ${errorMessage(error)}`);
+    return failureResult('transit_departures', error);
   }
 }

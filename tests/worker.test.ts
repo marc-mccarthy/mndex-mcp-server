@@ -97,6 +97,11 @@ describe('worker', () => {
     const welcome = await fetchWorker('/welcome');
     expect(welcome.status).toBe(400);
     expect(await welcome.text()).toContain('no valid checkout session');
+    const put = await worker.fetch(
+      new Request('https://mndex.example/welcome', { method: 'PUT' }) as Parameters<typeof worker.fetch>[0],
+      ENV,
+    );
+    expect(put.status).toBe(405);
     expect(handlers).toHaveLength(0);
   });
 
@@ -105,6 +110,7 @@ describe('worker', () => {
     expect(await (await fetchWorker('/terms')).text()).toContain('not a consumer reporting agency');
     expect(await (await fetchWorker('/privacy')).text()).toContain('SHA-256 hash');
     expect(await (await fetchWorker('/signup')).text()).toContain('<form method="post" action="/signup">');
+    expect(await (await fetchWorker('/billing')).text()).toContain('<form method="post" action="/billing">');
     expect(handlers).toHaveLength(0);
   });
 

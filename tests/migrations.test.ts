@@ -263,6 +263,22 @@ describe('migrations', () => {
     });
   });
 
+  it('give every existing customer its own random upgrade token when 0014 adds the column', () => {
+    const db = new DatabaseSync(':memory:');
+    const files = migrationFiles();
+    const added = files.indexOf('0014_upgrade_tokens.sql');
+    for (const file of files.slice(0, added)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    db.exec(`INSERT INTO customers (email, created_at, updated_at) VALUES ('a@example.com', 'x', 'x'), ('b@example.com', 'x', 'x')`);
+    for (const file of files.slice(added)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    const tokens = db
+      .prepare('SELECT upgrade_token FROM customers ORDER BY id')
+      .all()
+      .map((row) => row.upgrade_token);
+    expect(tokens).toEqual([expect.stringMatching(/^[0-9a-f]{64}$/), expect.stringMatching(/^[0-9a-f]{64}$/)]);
+    expect(tokens[0]).not.toBe(tokens[1]);
+    expect(() => db.exec(`UPDATE customers SET upgrade_token = '${tokens[0]}' WHERE id = 2`)).toThrow(/UNIQUE constraint failed/);
+  });
+
   it('give contract_awards the state contract type and term', async () => {
     const db = createTestDb();
     expect(await columns(db, 'contract_awards')).toEqual(expect.arrayContaining(['contract_type', 'starts_on', 'ends_on']));

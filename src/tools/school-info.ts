@@ -10,7 +10,7 @@ import {
   type NearArgs,
   wordsKey,
 } from './live.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 const TYPES = ['public', 'nonpublic'] as const;
@@ -137,8 +137,8 @@ async function queryLayer(env: Env, sourceId: string, url: string, params: Recor
     features?: unknown;
     error?: { message?: string };
   } | null;
-  if (body?.error) throw new Error(`${name} refused the query: ${body.error.message ?? 'no message'}`);
-  if (!Array.isArray(body?.features)) throw new Error(`${name} sent no features list`);
+  if (body?.error) throw new ToolError(`${name} refused the query: ${body.error.message ?? 'no message'}`);
+  if (!Array.isArray(body?.features)) throw new ToolError(`${name} sent no features list`);
   return body.features as Feature[];
 }
 
@@ -322,6 +322,6 @@ export async function schoolInfo(env: Env, args: SchoolInfoArgs): Promise<CallTo
   try {
     return jsonResult(await cachedAnswer(env.DB, key, CACHE_SECONDS, () => loadAnswer(env, args)));
   } catch (error) {
-    return errorResult(`school_info failed: ${errorMessage(error)}`);
+    return failureResult('school_info', error);
   }
 }

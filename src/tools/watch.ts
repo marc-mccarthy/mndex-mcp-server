@@ -2,7 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { describeItem, WATCH_KINDS, type WatchItem, type WatchKind } from '../billing/alerts.js';
 import type { Access } from '../billing/metering.js';
 import { isoSeconds, normalizeName } from '../ingest/normalize.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult } from './result.js';
 
 export interface WatchAddArgs {
   kind: WatchKind;
@@ -123,7 +123,7 @@ export async function watchAdd(db: D1Database, access: Access, args: WatchAddArg
     if (existing !== null) return jsonResult({ already_watched: describeItem({ id: existing, ...item }) });
     return errorResult(`The ${plan.name} plan allows ${plan.watchItems} watch items; remove one or upgrade: ${access.upgradeUrl}`);
   } catch (error) {
-    return errorResult(`watch_add failed: ${errorMessage(error)}`);
+    return failureResult('watch_add', error);
   }
 }
 
@@ -156,7 +156,7 @@ export async function watchList(db: D1Database, access: Access, args: WatchListA
       next_cursor: results.length > LIST_PAGE ? String(page[page.length - 1].id) : null,
     });
   } catch (error) {
-    return errorResult(`watch_list failed: ${errorMessage(error)}`);
+    return failureResult('watch_list', error);
   }
 }
 
@@ -170,7 +170,7 @@ export async function watchRemove(db: D1Database, access: Access, args: WatchRem
       .first<number>('id');
     return id === null ? errorResult(`no watch item ${args.id} on this account`) : jsonResult({ removed: id });
   } catch (error) {
-    return errorResult(`watch_remove failed: ${errorMessage(error)}`);
+    return failureResult('watch_remove', error);
   }
 }
 
@@ -211,6 +211,6 @@ export async function alertWebhook(db: D1Database, access: Access, args: AlertWe
         'The signing secret is shown only now. Each POST carries MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>" with the secret>.',
     });
   } catch (error) {
-    return errorResult(`alert_webhook failed: ${errorMessage(error)}`);
+    return failureResult('alert_webhook', error);
   }
 }

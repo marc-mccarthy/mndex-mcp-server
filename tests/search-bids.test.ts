@@ -81,11 +81,11 @@ describe('mndex_search_bids', () => {
   it('reports a database error as a tool error', async () => {
     const result = await search(failingDb(new Error('D1 unavailable')), {});
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([{ type: 'text', text: 'search_bids failed: D1 unavailable' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 
   it('reports a non-Error rejection as text', async () => {
     const result = await search(failingDb('down'), {});
-    expect(result.content).toEqual([{ type: 'text', text: 'search_bids failed: down' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 });

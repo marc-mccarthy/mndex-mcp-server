@@ -16,7 +16,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Layout
 
 - `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
-  handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome` and `/signup` go to
+  handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
@@ -29,7 +29,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `business-licenses.ts`
   holds the business license row shape and its contacts lookup; `meetings.ts` holds the meeting row shape, its bills
   lookup and the `(meeting_date, id)` paging both meeting tools share; `result.ts`
-  builds results and errors and holds the `Query` filter builder, `dollars` and the whole-words name match
+  builds results and errors (`failureResult` logs a failure and shows the caller only a `ToolError`'s message, else a
+  generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars` and the whole-words name match
   (`wordPrefix`, `startsWithWords`); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
   must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `live.ts` holds the live
   tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
@@ -37,26 +38,32 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   and offset paging (`livePage`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call
   with optional extra env, a failing database); live tool tests share `tests/live.ts` (a mocked `fetch`).
 - `src/billing/`: paid plans. `plans.ts` holds each plan's price and limits (`PLANS`, `planFor`); `keys.ts` creates
-  customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit);
+  customers, each with a random `upgrade_token`, and API keys (`mndex_` plus 32 random bytes, stored only as a
+  SHA-256 hash, within the plan's key limit);
   `metering.ts` finds the caller (a `Bearer` key, a `/mcp/k/<key>` path key, or no key: Free per hashed IP; a bad key
   is a 401) and counts each tool call in `usage`, refusing it over the daily limit. `createMndexServer(env, access)`
   meters every tool but `mndex_status`. `alerts.ts` holds the watch kinds and one SQL query per kind for a watch
   item's changes in a window that ends at `ingest_ticks.finished_tick_at` (the start of the last finished tick,
   since ingestion stamps rows with its tick's start but commits over minutes); `alert-webhook.ts` (`pushAlerts`,
   run after each tick) POSTs paid customers' new alerts to their webhook, signed like Stripe (`MNdex-Signature`).
-  Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook. `stripe.ts` checks webhook signatures, reads Stripe with plain `fetch`
-  (`stripeGet`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`, `business`), always
-  re-reading the subscription because Stripe events can arrive out of order; `welcome.ts` serves `/welcome`, which
-  shows a new paid customer's first key once (`createFirstApiKey`, `keyPage`); `signup.ts` serves `/signup`, which
+  Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook. `stripe.ts` checks webhook signatures, calls Stripe with plain `fetch`
+  (`stripeGet`, `stripePost`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`,
+  `business`), always re-reading the subscription because Stripe events can arrive out of order; a checkout that
+  cannot apply throws `BillingConflict`, which the webhook acknowledges and logs; `welcome.ts` serves `/welcome`,
+  which on POST only shows a new paid customer's first key once (`createFirstApiKey`, `keyPage`); `portal.ts` serves
+  `/billing`, which takes a pasted key and sends a paying customer to the Stripe billing portal or shows a Free one
+  Subscribe links; `signup.ts` serves `/signup`, which
   creates a Free customer and shows its key once, at most `SIGNUPS_PER_IP_PER_DAY` per hashed IP (counted in `usage`
   as `signup:<hash>` through `countUnderDailyLimit`).
-- `src/pages/html.ts`: `htmlPage` and `escapeHtml` for the Worker's plain HTML pages. `public.ts`: the home page
-  (sources and their as-of dates from `ingest_state`, how to connect), `/terms`, `/privacy`, and `plansTable`, whose
-  Subscribe links are the Payment Links (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK`) with the customer's
-  `client_reference_id` when known.
+- `src/pages/html.ts`: `htmlPage` (which forbids framing on every page), `escapeHtml` and `formField` for the
+  Worker's plain HTML pages and forms. `public.ts`: the home page (sources and their as-of dates from `ingest_state`,
+  how to connect, the `/billing` form `BILLING_FORM`), `/terms`, `/privacy`, and `plansTable`, whose Subscribe links
+  are the Payment Links (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK`) with a Free customer's `upgrade_token` as
+  `client_reference_id` when known; it is never shown to a paying customer.
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
-  first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`, then marks the tick finished and
+  first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
+  saves its cursor in `ingest_state`, then marks the tick finished and
   runs `pushAlerts` in the remaining query budget; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;

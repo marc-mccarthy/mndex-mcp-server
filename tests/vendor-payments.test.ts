@@ -132,6 +132,6 @@ describe('mndex_vendor_payments', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), {});
     expect(result.isError).toBe(true);
-    expect(errorText(result)).toBe('vendor_payments failed: D1 unavailable');
+    expect(errorText(result)).toBe('The database could not answer; try again shortly.');
   });
 });

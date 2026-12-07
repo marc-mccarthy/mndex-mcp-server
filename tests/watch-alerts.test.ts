@@ -8,6 +8,7 @@ import { PLANS, type PlanId } from '../src/billing/plans.js';
 import { ANONYMOUS, callTool, failingDb, type ToolResult } from './bid-rows.js';
 import { createTestDb } from './d1.js';
 
+const DATABASE_FAILED = 'The database could not answer; try again shortly.';
 const CREATED = '2026-12-07T10:00:00Z';
 const TICK = '2026-12-07T11:00:00Z';
 const BEFORE = '2026-12-07T09:00:00Z';
@@ -114,8 +115,12 @@ describe('mndex_watch_add', () => {
 
   it('reports a database failure as a tool error', async () => {
     const pro = await customer();
-    const result = await callTool(failingDb(new Error('D1 down')), 'mndex_watch_add', { kind: 'parcel_pin', value: 'P' }, undefined, pro);
-    expect(errorText(result)).toMatch(/^watch_add failed: /);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const broken = { prepare: () => ({ bind: () => ({ first: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
+    const result = await callTool(broken, 'mndex_watch_add', { kind: 'parcel_pin', value: 'P' }, undefined, pro);
+    expect(errorText(result)).toBe(DATABASE_FAILED);
+    expect(log).toHaveBeenCalledWith('[mndex] watch_add failed: D1 down');
+    log.mockRestore();
   });
 });
 
@@ -158,10 +163,13 @@ describe('mndex_watch_list and mndex_watch_remove', () => {
 
   it('reports database failures as tool errors', async () => {
     const pro = await customer();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const broken = failingDb(new Error('D1 down'));
-    expect(errorText(await callTool(broken, 'mndex_watch_list', {}, undefined, pro))).toMatch(/^watch_list failed: /);
+    expect(errorText(await callTool(broken, 'mndex_watch_list', {}, undefined, pro))).toBe(DATABASE_FAILED);
     const remove = { prepare: () => ({ bind: () => ({ first: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
-    expect(errorText(await callTool(remove, 'mndex_watch_remove', { id: 1 }, undefined, pro))).toBe('watch_remove failed: D1 down');
+    expect(errorText(await callTool(remove, 'mndex_watch_remove', { id: 1 }, undefined, pro))).toBe(DATABASE_FAILED);
+    expect(log.mock.calls).toEqual([['[mndex] watch_list failed: D1 down'], ['[mndex] watch_remove failed: D1 down']]);
+    log.mockRestore();
   });
 });
 
@@ -215,7 +223,10 @@ describe('mndex_alert_webhook', () => {
   it('reports a database failure as a tool error', async () => {
     const pro = await customer();
     const broken = { prepare: () => ({ bind: () => ({ run: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
-    expect(errorText(await callTool(broken, 'mndex_alert_webhook', {}, undefined, pro))).toBe('alert_webhook failed: D1 down');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(errorText(await callTool(broken, 'mndex_alert_webhook', {}, undefined, pro))).toBe(DATABASE_FAILED);
+    expect(log).toHaveBeenCalledWith('[mndex] alert_webhook failed: D1 down');
+    log.mockRestore();
   });
 });
 
@@ -418,7 +429,10 @@ describe('mndex_alerts', () => {
   it('reports a database failure as a tool error', async () => {
     const pro = await customer();
     const broken = { prepare: () => ({ first: () => Promise.reject(new Error('D1 down')) }) } as unknown as D1Database;
-    expect(errorText(await callTool(broken, 'mndex_alerts', {}, undefined, pro))).toBe('alerts failed: D1 down');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(errorText(await callTool(broken, 'mndex_alerts', {}, undefined, pro))).toBe(DATABASE_FAILED);
+    expect(log).toHaveBeenCalledWith('[mndex] alerts failed: D1 down');
+    log.mockRestore();
   });
 });
 

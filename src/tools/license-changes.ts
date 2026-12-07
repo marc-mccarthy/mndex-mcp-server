@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE_OR_TIME } from './bids.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 type LicenseEvent = 'added' | 'status_changed' | 'expiry_changed' | 'enforcement_flagged' | 'removed';
@@ -147,6 +147,6 @@ export async function licenseChanges(db: D1Database, args: LicenseChangesArgs): 
     const nextCursor = results.length > limit ? `${last.observed_at}|${last.event_id}` : null;
     return jsonResult({ changes: page.map(toChange), next_cursor: nextCursor });
   } catch (error) {
-    return errorResult(`license_changes failed: ${errorMessage(error)}`);
+    return failureResult('license_changes', error);
   }
 }

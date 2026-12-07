@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import type { Env } from '../env.js';
 import { cachedAnswer, fetchLiveJson, type LivePage, livePage, PAGE_PROPERTIES, wordsKey } from './live.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 const TYPES = ['lake', 'stream'] as const;
@@ -184,9 +184,9 @@ async function queryLayer(env: Env, type: WaterType, whereClause: string): Promi
     exceededTransferLimit?: boolean;
     error?: { message?: string };
   } | null;
-  if (body?.error) throw new Error(`${name} refused the query: ${body.error.message ?? 'no message'}`);
-  if (!Array.isArray(body?.features)) throw new Error(`${name} sent no features list`);
-  if (body.exceededTransferLimit) throw new Error('too many waters match; narrow the search by name, county or impairment');
+  if (body?.error) throw new ToolError(`${name} refused the query: ${body.error.message ?? 'no message'}`);
+  if (!Array.isArray(body?.features)) throw new ToolError(`${name} sent no features list`);
+  if (body.exceededTransferLimit) throw new ToolError('too many waters match; narrow the search by name, county or impairment');
   return (body.features as { attributes?: Attributes | null }[]).map((feature) => toWater(type, feature.attributes ?? {}));
 }
 
@@ -219,6 +219,6 @@ export async function impairedWaters(env: Env, args: ImpairedWatersArgs): Promis
     const answer: Answer = { ...livePage(matches.waters, args.cursor, args.limit), disclaimer: DISCLAIMER, fetched_at: matches.fetched_at };
     return jsonResult(answer);
   } catch (error) {
-    return errorResult(`impaired_waters failed: ${errorMessage(error)}`);
+    return failureResult('impaired_waters', error);
   }
 }

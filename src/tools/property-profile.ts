@@ -3,7 +3,7 @@ import { normalizeAddress } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { type SiteRow, toSite } from './environmental-sites.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
-import { dollars, errorMessage, errorResult, jsonResult } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface PropertyProfileArgs {
@@ -260,6 +260,6 @@ export async function propertyProfile(db: D1Database, args: PropertyProfileArgs)
   try {
     return jsonResult(await profile(db, args, addressNorm, args.limit ?? 10));
   } catch (error) {
-    return errorResult(`property_profile failed: ${errorMessage(error)}`);
+    return failureResult('property_profile', error);
   }
 }

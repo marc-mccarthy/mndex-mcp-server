@@ -256,6 +256,6 @@ describe('mndex_inspection_history', () => {
     expect(await refusal({ license_ref: 'LIC1', cursor: 'page-2' })).toBe('cursor is not a next_cursor from this tool');
     const failed = await call(failingDb(new Error('D1 unavailable')), { license_ref: 'LIC1' });
     expect(failed.isError).toBe(true);
-    expect(errorText(failed)).toBe('inspection_history failed: D1 unavailable');
+    expect(errorText(failed)).toBe('The database could not answer; try again shortly.');
   });
 });

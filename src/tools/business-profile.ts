@@ -2,7 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
-import { dollars, errorMessage, errorResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface BusinessProfileArgs {
@@ -237,6 +237,6 @@ export async function businessProfile(db: D1Database, args: BusinessProfileArgs)
   try {
     return jsonResult(await profile(db, wordPrefix(norm), args.limit ?? 10));
   } catch (error) {
-    return errorResult(`business_profile failed: ${errorMessage(error)}`);
+    return failureResult('business_profile', error);
   }
 }

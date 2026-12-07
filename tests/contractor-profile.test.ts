@@ -290,6 +290,6 @@ describe('mndex_contractor_profile', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { license_number: 'BC001' });
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([{ type: 'text', text: 'contractor_profile failed: D1 unavailable' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 });

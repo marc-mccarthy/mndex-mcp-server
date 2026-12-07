@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { agencyId, normalizeName } from '../ingest/normalize.js';
-import { dollars, errorMessage, errorResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface ContractAwardsForArgs {
@@ -155,6 +155,6 @@ export async function contractAwardsFor(db: D1Database, args: ContractAwardsForA
       next_cursor: results.length > limit ? `${last.award_date}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`contract_awards_for failed: ${errorMessage(error)}`);
+    return failureResult('contract_awards_for', error);
   }
 }

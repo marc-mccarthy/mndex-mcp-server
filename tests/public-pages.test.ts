@@ -32,6 +32,12 @@ describe('home page', () => {
     expect(html).toContain('<a href="/terms">Terms</a>');
   });
 
+  it('lets a customer open billing by pasting their key into a POST form, never a GET query', async () => {
+    const html = await (await homePage(URL_, env)).text();
+    expect(html).toContain('<form method="post" action="/billing">');
+    expect(html).toContain('<input type="password" name="key" required autocomplete="off">');
+  });
+
   it('shows the plans and says checkout is not open while the Payment Links are empty', async () => {
     const html = await (await homePage(URL_, env)).text();
     expect(html).toContain('<tr><td>Free</td><td>$0</td><td>25</td><td>0</td><td>1</td><td><a href="/signup">Get a free key</a></td></tr>');
@@ -42,13 +48,13 @@ describe('home page', () => {
 });
 
 describe('plansTable', () => {
-  it('links each paid plan to its Payment Link, with the customer id when there is one', () => {
+  it("links each paid plan to its Payment Link, with the customer's upgrade token when there is one", () => {
     env.PRO_PAYMENT_LINK = 'https://buy.stripe.com/pro?prefilled_promo_code=X';
     env.BUSINESS_PAYMENT_LINK = 'https://buy.stripe.com/biz';
     expect(plansTable(env, null)).toContain('<a href="https://buy.stripe.com/biz">Subscribe</a>');
-    const table = plansTable(env, 42);
-    expect(table).toContain('<a href="https://buy.stripe.com/pro?prefilled_promo_code=X&amp;client_reference_id=42">Subscribe</a>');
-    expect(table).toContain('<a href="https://buy.stripe.com/biz?client_reference_id=42">Subscribe</a>');
+    const table = plansTable(env, 'Tok_en-1');
+    expect(table).toContain('<a href="https://buy.stripe.com/pro?prefilled_promo_code=X&amp;client_reference_id=Tok_en-1">Subscribe</a>');
+    expect(table).toContain('<a href="https://buy.stripe.com/biz?client_reference_id=Tok_en-1">Subscribe</a>');
   });
 });
 
@@ -74,6 +80,8 @@ describe('terms and privacy', () => {
       'SHA-256 hash of each API key',
       'watch items',
       'daily tool call counts',
+      'an unsalted one-way (SHA-256) hash of your IP address',
+      'deleted after 2 days',
       'conversations with your AI assistant never reach MNdex',
     ]) {
       expect(html).toContain(text);

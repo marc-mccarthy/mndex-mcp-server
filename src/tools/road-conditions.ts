@@ -16,7 +16,7 @@ import {
   routeKey,
   wordsKey,
 } from './live.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 export interface RoadConditionsArgs extends NearArgs {
@@ -138,7 +138,7 @@ const byPriority = (a: RoadEvent, b: RoadEvent) =>
 
 async function loadAnswer(env: Env, args: RoadConditionsArgs): Promise<Answer> {
   const body = (await fetchLiveJson(env, LIVE_SOURCE_INFO[SOURCE_ID].name, EVENTS_URL)) as { features?: unknown };
-  if (!Array.isArray(body?.features)) throw new Error(`${LIVE_SOURCE_INFO[SOURCE_ID].name} sent no features list`);
+  if (!Array.isArray(body?.features)) throw new ToolError(`${LIVE_SOURCE_INFO[SOURCE_ID].name} sent no features list`);
   const fetchedAt = new Date().toISOString();
   const events: RoadEvent[] = [];
   for (const feature of body.features as Feature[]) {
@@ -168,6 +168,6 @@ export async function roadConditions(env: Env, args: RoadConditionsArgs): Promis
   try {
     return jsonResult(await cachedAnswer(env.DB, key, CACHE_SECONDS, () => loadAnswer(env, args)));
   } catch (error) {
-    return errorResult(`road_conditions failed: ${errorMessage(error)}`);
+    return failureResult('road_conditions', error);
   }
 }

@@ -1,11 +1,11 @@
 import type { Env } from '../env.js';
-import { errorMessage } from './result.js';
+import { errorMessage, ToolError } from './result.js';
 
 const LIVE_TIMEOUT_MS = 20_000;
 
 export async function fetchLiveJson(env: Env, sourceName: string, url: string): Promise<unknown> {
   const userAgent = env.SOURCE_USER_AGENT?.trim();
-  if (!userAgent) throw new Error('SOURCE_USER_AGENT is empty; set it in the MNdex 1Password item');
+  if (!userAgent) throw new ToolError('SOURCE_USER_AGENT is empty; set it in the MNdex 1Password item');
   let response: Response;
   try {
     response = await fetch(url, {
@@ -13,13 +13,13 @@ export async function fetchLiveJson(env: Env, sourceName: string, url: string): 
       signal: AbortSignal.timeout(LIVE_TIMEOUT_MS),
     });
   } catch (error) {
-    throw new Error(`${sourceName} did not answer: ${errorMessage(error)}`);
+    throw new ToolError(`${sourceName} did not answer: ${errorMessage(error)}`);
   }
-  if (!response.ok) throw new Error(`${sourceName} answered HTTP ${response.status}`);
+  if (!response.ok) throw new ToolError(`${sourceName} answered HTTP ${response.status}`);
   try {
     return await response.json();
   } catch {
-    throw new Error(`${sourceName} sent a response that is not JSON`);
+    throw new ToolError(`${sourceName} sent a response that is not JSON`);
   }
 }
 

@@ -181,6 +181,28 @@ describe('runIngest', () => {
     expect(good.run).toHaveBeenCalled();
   });
 
+  it('deletes usage counts older than 2 days and counts the deletes in the budget', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO usage (subject, day, calls) VALUES ('ip:a', '2026-12-03', 1), ('ip:a', '2026-12-04', 2), ('ip:a', '2026-12-05', 3), ('ip:a', '2026-12-06', 4)",
+    ).run();
+    let queriesLeft = 0;
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('only', async (context) => {
+          queriesLeft = context.budget.queriesLeft;
+          return { done: true, cursor: null, rowsChanged: 0 };
+        }),
+      ],
+      noFetch,
+    );
+    const { results } = await env.DB.prepare('SELECT day FROM usage ORDER BY day').all();
+    expect(results).toEqual([{ day: '2026-12-04' }, { day: '2026-12-05' }, { day: '2026-12-06' }]);
+    expect(queriesLeft).toBe(900 - 3);
+  });
+
   it('stops starting sources once the tick budget is spent', async () => {
     const env = { DB: createTestDb() } as Env;
     const second = source('second', async () => ({ done: true, cursor: null, rowsChanged: 0 }));

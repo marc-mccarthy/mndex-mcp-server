@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { dollars, errorMessage, errorResult, jsonResult, Query } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, Query } from './result.js';
 import { nameSearch, type Search } from './search-business-licenses.js';
 import { sourceRef } from './sources.js';
 
@@ -161,6 +161,6 @@ export async function rentalLicenses(db: D1Database, args: RentalLicensesArgs): 
       next_cursor: results.length > limit ? `${last.units ?? ''}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`rental_licenses failed: ${errorMessage(error)}`);
+    return failureResult('rental_licenses', error);
   }
 }

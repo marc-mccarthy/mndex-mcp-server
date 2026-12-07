@@ -232,6 +232,6 @@ describe('mndex_contract_awards_for', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), {});
     expect(result.isError).toBe(true);
-    expect(errorText(result)).toBe('contract_awards_for failed: D1 unavailable');
+    expect(errorText(result)).toBe('The database could not answer; try again shortly.');
   });
 });

@@ -96,19 +96,25 @@ describe('mndex_status', () => {
     );
   });
 
-  it('reports a database error as a tool error', async () => {
+  it('reports a database error as a tool error, without its text', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { result } = await callStatus(
       envWith(async () => {
         throw new Error('D1 unavailable');
       }),
     );
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual(statusText('error: D1 unavailable'));
+    expect(result.content).toEqual(statusText('error'));
+    expect(log).toHaveBeenCalledWith('[mndex] mndex_status failed: D1 unavailable');
+    log.mockRestore();
   });
 
-  it('reports a non-Error rejection as text', async () => {
+  it('logs a non-Error rejection as text', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { result } = await callStatus(envWith(() => Promise.reject('down')));
-    expect(result.content).toEqual(statusText('error: down'));
+    expect(result.content).toEqual(statusText('error'));
+    expect(log).toHaveBeenCalledWith('[mndex] mndex_status failed: down');
+    log.mockRestore();
   });
 
   it('is never metered', async () => {
@@ -131,6 +137,15 @@ describe('metering', () => {
     const result = await callTool(noQueries, 'mndex_new_bids', { since: '2026-12-01' }, meter);
     expect(result).toMatchObject({ isError: true, content: [{ type: 'text', text: 'Daily limit reached' }] });
     expect(meter).toHaveBeenCalledOnce();
+  });
+
+  it('answers a generic error when the meter cannot reach the database', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const meter = vi.fn(() => Promise.reject(new Error('D1_ERROR: no such table: usage')));
+    const result = await callTool(noQueries, 'mndex_new_bids', { since: '2026-12-01' }, meter);
+    expect(result).toMatchObject({ isError: true, content: [{ type: 'text', text: 'The database could not answer; try again shortly.' }] });
+    expect(log).toHaveBeenCalledWith('[mndex] metering failed: D1_ERROR: no such table: usage');
+    log.mockRestore();
   });
 
   it('runs the tool when the meter allows it', async () => {

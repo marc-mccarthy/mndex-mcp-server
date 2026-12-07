@@ -77,7 +77,9 @@ listed and the use it harms, and MPCA's disclaimer. Each record comes with its s
 
 The Worker's home page (`/`) lists the plans, every data source with its as-of date, and how to connect from
 claude.ai, Claude Code and Claude Desktop. `/signup` takes an email and shows a Free API key once (3 signups a day
-per IP), with Subscribe links that upgrade that key. `/terms` and `/privacy` hold the terms and what is stored.
+per IP), with Subscribe links that upgrade that key. `/billing` (also a form on the home page) takes a pasted API key:
+a paying customer goes to Stripe's billing portal to change or cancel the plan, and a Free one gets Subscribe links
+for that key. `/terms` and `/privacy` hold the terms and what is stored.
 
 | Plan     | Price       | Tool calls per day | Watch items | API keys |
 | -------- | ----------- | ------------------ | ----------- | -------- |
@@ -92,9 +94,10 @@ daily limit. `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
 
 Pro and Business are paid through Stripe Payment Links (`PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in
-`app.env`; while empty, the pages say checkout opens soon). After checkout, `/welcome` shows a new customer's API key once, with
-the connector URL; an existing customer who upgrades keeps their key. Stripe tells MNdex about plan changes
-through `/stripe/webhook`, and an ended or unpaid subscription drops back to Free.
+`app.env`; while empty, the pages say checkout opens soon). After checkout, `/welcome` shows a new customer's API key once,
+with the connector URL, after they press "Show my API key"; an existing customer who upgrades keeps their key. Stripe
+tells MNdex about plan changes, including those made in the billing portal, through `/stripe/webhook`, and an ended
+or unpaid subscription drops back to Free.
 
 Pro (250 items) and Business (2,500 items) can watch records with `mndex_watch_add`: a DLI license number, a
 contractor name, a parcel by statewide PIN, or a saved search for new bids or new permits by words, county or city.

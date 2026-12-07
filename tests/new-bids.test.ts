@@ -122,12 +122,12 @@ describe('mndex_new_bids', () => {
   it('reports a database error as a tool error', async () => {
     const result = await callNewBids(failingDb(new Error('D1 unavailable')), { since: '2026-12-01' });
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([{ type: 'text', text: 'new_bids failed: D1 unavailable' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 
   it('reports a non-Error rejection as text', async () => {
     const result = await callNewBids(failingDb('down'), { since: '2026-12-01' });
-    expect(result.content).toEqual([{ type: 'text', text: 'new_bids failed: down' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 });
 

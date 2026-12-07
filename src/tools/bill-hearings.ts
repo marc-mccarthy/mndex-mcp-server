@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE, meetingPage, meetingQuery } from './meetings.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult } from './result.js';
 
 export interface BillHearingsArgs {
   bill: string;
@@ -50,6 +50,6 @@ export async function billHearings(db: D1Database, args: BillHearingsArgs): Prom
   try {
     return jsonResult(await meetingPage(db, query, args.limit ?? 25));
   } catch (error) {
-    return errorResult(`bill_hearings failed: ${errorMessage(error)}`);
+    return failureResult('bill_hearings', error);
   }
 }

@@ -3,6 +3,7 @@ import { planFor } from './plans.js';
 const KEY_PREFIX = 'mndex_';
 const KEY_BYTES = 32;
 const SHOWN_PREFIX_LENGTH = 12;
+const UPGRADE_TOKEN_BYTES = 32;
 
 export interface NewApiKey {
   id: number;
@@ -20,15 +21,20 @@ export function generateApiKey(): string {
   return KEY_PREFIX + base64Url(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 }
 
+// Names the customer in a Payment Link's client_reference_id; random, so nobody can upgrade or relink another account.
+export function generateUpgradeToken(): string {
+  return base64Url(crypto.getRandomValues(new Uint8Array(UPGRADE_TOKEN_BYTES)));
+}
+
 export async function hashApiKey(key: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export async function createCustomer(db: D1Database, email: string, now: string): Promise<number> {
+export async function createCustomer(db: D1Database, email: string, now: string, upgradeToken = generateUpgradeToken()): Promise<number> {
   const id = await db
-    .prepare("INSERT INTO customers (email, plan, created_at, updated_at) VALUES (?, 'free', ?, ?) RETURNING id")
-    .bind(email, now, now)
+    .prepare("INSERT INTO customers (email, plan, upgrade_token, created_at, updated_at) VALUES (?, 'free', ?, ?, ?) RETURNING id")
+    .bind(email, upgradeToken, now, now)
     .first<number>('id');
   if (id === null) throw new Error('customer insert returned no id');
   return id;

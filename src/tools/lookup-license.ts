@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
-import { errorMessage, errorResult, jsonResult, wordPrefix } from './result.js';
+import { errorResult, failureResult, jsonResult, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface LookupLicenseArgs {
@@ -125,6 +125,6 @@ export async function lookupLicense(db: D1Database, args: LookupLicenseArgs): Pr
       next_cursor: nextCursor,
     });
   } catch (error) {
-    return errorResult(`lookup_license failed: ${errorMessage(error)}`);
+    return failureResult('lookup_license', error);
   }
 }

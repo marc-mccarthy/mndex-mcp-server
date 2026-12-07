@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
-import { errorMessage, errorResult, jsonResult, likePattern, Query } from './result.js';
+import { errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
 
 type PermitStatus = 'applied' | 'issued' | 'finaled' | 'expired' | 'cancelled' | 'other';
 
@@ -98,6 +98,6 @@ export async function newPermits(db: D1Database, args: NewPermitsArgs): Promise<
     const notice = args.contractor === undefined ? {} : { notice: NAME_NOTICE };
     return jsonResult({ ...notice, permits: page.map((row) => toPermit(row, contacts)), next_cursor: nextCursor });
   } catch (error) {
-    return errorResult(`new_permits failed: ${errorMessage(error)}`);
+    return failureResult('new_permits', error);
   }
 }

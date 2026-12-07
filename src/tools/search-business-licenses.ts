@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { errorMessage, errorResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -169,6 +169,6 @@ export async function searchBusinessLicenses(db: D1Database, args: SearchBusines
       next_cursor: results.length > limit ? `${last.inactive}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`search_business_licenses failed: ${errorMessage(error)}`);
+    return failureResult('search_business_licenses', error);
   }
 }

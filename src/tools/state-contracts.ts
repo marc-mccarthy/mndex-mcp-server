@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { agencyId, normalizeName } from '../ingest/normalize.js';
-import { dollars, errorMessage, errorResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface StateContractsArgs {
@@ -153,6 +153,6 @@ export async function stateContracts(db: D1Database, args: StateContractsArgs): 
       next_cursor: results.length > limit ? `${order.code}|${last.sort_key}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`state_contracts failed: ${errorMessage(error)}`);
+    return failureResult('state_contracts', error);
   }
 }

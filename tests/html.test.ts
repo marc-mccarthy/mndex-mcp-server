@@ -19,4 +19,11 @@ describe('html', () => {
   it('adds no extra headers by default', () => {
     expect(htmlPage(200, 'Hi', '').headers.get('Cache-Control')).toBeNull();
   });
+
+  it('forbids framing on every page, whatever headers the caller adds', () => {
+    for (const response of [htmlPage(200, 'Hi', ''), htmlPage(200, 'Hi', '', { 'X-Frame-Options': 'SAMEORIGIN' })]) {
+      expect(response.headers.get('Content-Security-Policy')).toBe("frame-ancestors 'none'");
+      expect(response.headers.get('X-Frame-Options')).toBe('DENY');
+    }
+  });
 });

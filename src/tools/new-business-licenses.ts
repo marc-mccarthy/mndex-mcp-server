@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { errorMessage, errorResult, jsonResult, likePattern, Query } from './result.js';
+import { errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -105,6 +105,6 @@ export async function newBusinessLicenses(db: D1Database, args: NewBusinessLicen
       next_cursor: results.length > limit ? `${kind}|${last.sort_date}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`new_business_licenses failed: ${errorMessage(error)}`);
+    return failureResult('new_business_licenses', error);
   }
 }

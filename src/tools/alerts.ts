@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { alertsWatermark, CHANGES_PER_ITEM, collectAlerts, type WatchItem } from '../billing/alerts.js';
 import type { Access } from '../billing/metering.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult } from './result.js';
 import { needsPaidPlan } from './watch.js';
 
 export interface AlertsArgs {
@@ -53,6 +53,6 @@ export async function alerts(db: D1Database, access: Access, args: AlertsArgs): 
       items_pending: pending.results[0].pending,
     });
   } catch (error) {
-    return errorResult(`alerts failed: ${errorMessage(error)}`);
+    return failureResult('alerts', error);
   }
 }

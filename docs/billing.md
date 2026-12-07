@@ -30,18 +30,35 @@ plan, and Stripe keeps only a fee per payment.
 
 - No SDK: plain `fetch` to the Stripe API and Web Crypto for webhook signatures (`src/billing/stripe.ts`).
 - Checkout uses Stripe Payment Links, one per paid plan (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK` in
-  `app.env`). The page that shows a Free key adds its customer id as `client_reference_id`, so that customer
-  upgrades without a new key; the links on `/` start a new account. While the vars are empty, the pages say
-  "Checkout opens soon".
+  `app.env`). The pages that show a Free customer's links (the signup key page and `/billing`) add the customer's
+  `upgrade_token` as `client_reference_id`, so that customer upgrades without a new key; the links on `/` start a new
+  account. While the vars are empty, the pages say "Checkout opens soon". Subscribe links are shown only to anonymous
+  visitors and Free customers: a paying customer who checked out again would start a second subscription.
+- `upgrade_token` is 32 random bytes in base64url, unique, made with the customer (migration `0014` gave customers
+  that already existed the same 32 random bytes as hex). It is not the customer id, so nobody can guess another
+  account's reference.
+- `/billing` (a form on `/` too) takes a pasted API key in a POST body, never a URL. A paying customer is sent (303) to
+  a Stripe Customer Portal session (`POST /v1/billing_portal/sessions` with the Stripe customer and the site root as
+  `return_url`), where they switch between Pro and Business or cancel; a Free customer gets the Subscribe links for
+  their key. An unknown or revoked key is a 403.
 - `/stripe/webhook` verifies `Stripe-Signature` (HMAC-SHA256 over `t.payload`, 5-minute tolerance) and handles
   `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`. Each event
   re-reads the subscription from Stripe, since events can arrive out of order. The plan is the subscription
   price's lookup key (`pro` or `business`); `active`, `trialing` and `past_due` keep it, any other status is Free.
   Only a Free customer, or one with the same Stripe customer and subscription, changes: a stranger's checkout
-  never relinks a paying account, and a replayed old checkout never undoes a newer one. Subscriptions made outside
-  the Payment Links (the billing portal) are ignored until the customer checks out.
-- The Payment Link success URL is `/welcome?session_id={CHECKOUT_SESSION_ID}`. It reads the Checkout Session,
-  creates a new customer's first key once and shows it. A checkout with a `client_reference_id` never shows a key.
+  never relinks a paying account, and a replayed old checkout never undoes a newer one. A plan switch in the portal
+  keeps the subscription, so `customer.subscription.updated` moves the plan.
+- A business-rule conflict never answers 5xx, since Stripe would retry it for days: a checkout for a customer who
+  already pays through another subscription, a `client_reference_id` that matches no customer, or a subscription
+  event no customer matches answers 200 with `{"received":true,"ignored":"<reason>"}` and logs one `console.error`
+  line with the event id and the reason. The conflicting checkout may have charged the customer twice: the owner
+  finds it by the event id and refunds or cancels it in Stripe. A bad signature stays a 400, and a Stripe API failure
+  stays a 5xx, so Stripe retries.
+- The Payment Link success URL is `/welcome?session_id={CHECKOUT_SESSION_ID}`. It reads the Checkout Session. For a
+  new account, GET and HEAD only show a "Show my API key" button that POSTs the same URL; the POST creates the
+  customer's first key once and shows it, so link previews create nothing. A checkout with a `client_reference_id`
+  never shows a key, and one that conflicts shows a page saying the account already has a plan and pointing to
+  `/billing`.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets. Tests use recorded payloads signed by a test
   secret and never call Stripe.
 
@@ -49,7 +66,8 @@ plan, and Stripe keeps only a fee per payment.
 
 - `usage` holds one row per subject and UTC day: `customer:<id>` (a customer's keys share one limit), a hashed IP
   for calls without a key, or `signup:<hash>` for signups. The IP is `CF-Connecting-IP`, which Cloudflare sets; an
-  IPv6 address counts by its /64, since one subscriber holds the whole /64. Each tool call counts in one statement
+  IPv6 address counts by its /64, since one subscriber holds the whole /64. The hash is an unsalted SHA-256, so it
+  can be reversed by trying every address; each ingest tick deletes rows older than 2 days. Each tool call counts in one statement
   that only rises while under the limit, so concurrent calls cannot overshoot it.
 - Over the limit, the call is refused before any query runs, with an error naming the limit, the reset time
   (midnight UTC) and the upgrade link. `mndex_status` is never counted.
@@ -74,15 +92,18 @@ plan, and Stripe keeps only a fee per payment.
 
 ## Public pages
 
-Plain HTML from the Worker (`src/pages/public.ts`, `src/billing/signup.ts`, `src/billing/welcome.ts`):
+Plain HTML from the Worker (`src/pages/public.ts`, `src/billing/signup.ts`, `src/billing/welcome.ts`,
+`src/billing/portal.ts`):
 
 - `/`: what MNdex is, the plans, every source with its as-of date, and how to connect from claude.ai, Claude
   Code and Claude Desktop.
 - `/terms`: data comes as-is from public sources and is not an official record; MNdex is not a consumer reporting
   agency, and customers may not use it to decide eligibility for employment, housing, credit or insurance (FCRA);
   name matches are possible matches only; each source's license and attribution apply.
-- `/privacy`: what is stored (email, Stripe customer id, key hash, watch items, daily call counts), and that
-  conversations with the customer's AI assistant never reach MNdex.
+- `/privacy`: what is stored (email, Stripe customer id, key hash, watch items, daily call counts under an unsalted
+  hash of the IP, deleted after 2 days), and that conversations with the customer's AI assistant never reach MNdex.
+- `/billing`: see Stripe above.
+- Every HTML page sends `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`.
 
 ## Local testing
 
@@ -105,7 +126,9 @@ Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp
    URLs in `app.env`; each deploy uploads the two secrets.
 2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
    worker:deploy` does the same from your Mac.)
-3. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+3. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
+   save the default configuration (`/billing` fails until one exists).
+4. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
    (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
    `customer.subscription.deleted`.
-4. Send the connector link to the first prospects.
+5. Send the connector link to the first prospects.

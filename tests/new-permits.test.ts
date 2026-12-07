@@ -167,6 +167,6 @@ describe('mndex_new_permits', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { since: '2026-01-01' });
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([{ type: 'text', text: 'new_permits failed: D1 unavailable' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 });

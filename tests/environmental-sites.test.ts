@@ -191,6 +191,6 @@ describe('mndex_environmental_sites', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), {});
     expect(result.isError).toBe(true);
-    expect(errorText(result)).toBe('environmental_sites failed: D1 unavailable');
+    expect(errorText(result)).toBe('The database could not answer; try again shortly.');
   });
 });

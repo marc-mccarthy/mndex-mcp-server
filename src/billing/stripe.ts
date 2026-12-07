@@ -1,4 +1,5 @@
 import type { Env } from '../env.js';
+import { generateUpgradeToken } from './keys.js';
 import type { PlanId } from './plans.js';
 
 const STRIPE_API = 'https://api.stripe.com/v1';
@@ -25,6 +26,7 @@ export interface Subscription {
 }
 
 interface StripeEvent {
+  id: string;
   type: string;
   data: { object: unknown };
 }
@@ -36,6 +38,21 @@ export class StripeApiError extends Error {
   ) {
     super(message);
   }
+}
+
+// A checkout that cannot apply to MNdex's accounts. Stripe retrying it would never help, so the webhook acknowledges it.
+export class BillingConflict extends Error {
+  constructor(
+    readonly hasPlan: boolean,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export interface CheckoutCustomer {
+  id: number;
+  plan: string;
 }
 
 function hexBytes(hex: string): Uint8Array<ArrayBuffer> {
@@ -57,16 +74,27 @@ export async function verifyStripeSignature(payload: string, header: string | nu
   return false;
 }
 
-export async function stripeGet<T>(env: Env, path: string): Promise<T> {
+async function stripeRequest<T>(env: Env, method: 'GET' | 'POST', path: string, form?: Record<string, string>): Promise<T> {
   if (!env.STRIPE_SECRET_KEY) throw new Error('STRIPE_SECRET_KEY is not set');
+  const headers: Record<string, string> = { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` };
+  if (form !== undefined) headers['Content-Type'] = 'application/x-www-form-urlencoded';
   const response = await fetch(`${STRIPE_API}${path}`, {
-    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    method,
+    headers,
+    body: form === undefined ? undefined : new URLSearchParams(form),
     signal: AbortSignal.timeout(STRIPE_TIMEOUT_MS),
   });
   if (response.ok) return (await response.json()) as T;
   const body = (await response.json().catch(() => null)) as { error?: { message?: string } } | null;
-  throw new StripeApiError(response.status, `Stripe GET ${path} answered ${response.status}: ${body?.error?.message ?? 'no message'}`);
+  throw new StripeApiError(
+    response.status,
+    `Stripe ${method} ${path} answered ${response.status}: ${body?.error?.message ?? 'no message'}`,
+  );
 }
+
+export const stripeGet = <T>(env: Env, path: string) => stripeRequest<T>(env, 'GET', path);
+
+export const stripePost = <T>(env: Env, path: string, form: Record<string, string>) => stripeRequest<T>(env, 'POST', path, form);
 
 export const getSubscription = (env: Env, id: string) => stripeGet<Subscription>(env, `/subscriptions/${encodeURIComponent(id)}`);
 
@@ -79,48 +107,52 @@ export function planOfSubscription(subscription: Subscription): PlanId {
   return lookupKey as PlanId;
 }
 
-function customerIdOf(reference: string): number {
-  if (!/^\d+$/.test(reference)) throw new Error(`client_reference_id "${reference}" is not a customer id`);
-  return Number(reference);
+// client_reference_id is the customer's random upgrade token, never their id, so nobody can name another account.
+async function referencedCustomer(db: D1Database, reference: string): Promise<CheckoutCustomer> {
+  const customer = await db.prepare('SELECT id, plan FROM customers WHERE upgrade_token = ?').bind(reference).first<CheckoutCustomer>();
+  if (customer === null) throw new BillingConflict(false, 'no customer has this client_reference_id');
+  return customer;
 }
 
-async function checkoutCustomer(db: D1Database, session: CheckoutSession, stripeCustomer: string, now: string): Promise<number> {
-  if (session.client_reference_id !== null) return customerIdOf(session.client_reference_id);
+async function checkoutCustomer(db: D1Database, session: CheckoutSession, stripeCustomer: string, now: string): Promise<CheckoutCustomer> {
+  if (session.client_reference_id !== null) return referencedCustomer(db, session.client_reference_id);
   const email = session.customer_details?.email;
   if (!email) throw new Error(`checkout session ${session.id} has no customer email`);
-  const id = await db
+  const customer = await db
     .prepare(
-      `INSERT INTO customers (email, plan, stripe_customer_id, created_at, updated_at) VALUES (?1, 'free', ?2, ?3, ?3)
-       ON CONFLICT (stripe_customer_id) DO UPDATE SET stripe_customer_id = excluded.stripe_customer_id RETURNING id`,
+      `INSERT INTO customers (email, plan, stripe_customer_id, upgrade_token, created_at, updated_at) VALUES (?1, 'free', ?2, ?3, ?4, ?4)
+       ON CONFLICT (stripe_customer_id) DO UPDATE SET stripe_customer_id = excluded.stripe_customer_id RETURNING id, plan`,
     )
-    .bind(email, stripeCustomer, now)
-    .first<number>('id');
-  if (id === null) throw new Error(`customer upsert for checkout session ${session.id} returned no id`);
-  return id;
+    .bind(email, stripeCustomer, generateUpgradeToken(), now)
+    .first<CheckoutCustomer>();
+  if (customer === null) throw new Error(`customer upsert for checkout session ${session.id} returned no id`);
+  return customer;
 }
 
 // Idempotent: the webhook and /welcome may both apply the same session, in either order, and replay it later.
+// Returns the customer and the plan they are on after it.
 export async function applyCheckoutSession(
   db: D1Database,
   session: CheckoutSession,
   subscription: Subscription,
   now: string,
-): Promise<number> {
+): Promise<CheckoutCustomer> {
   if (session.customer === null) throw new Error(`checkout session ${session.id} has no Stripe customer`);
   const plan = planOfSubscription(subscription);
-  const id = await checkoutCustomer(db, session, session.customer, now);
+  const customer = await checkoutCustomer(db, session, session.customer, now);
   // Only a Free customer or the same subscription changes: a stranger's checkout never relinks a paying account,
   // and an old session replayed never undoes a newer subscription.
   const updated = await db
     .prepare(
       `UPDATE customers SET plan = ?1, stripe_customer_id = ?2, stripe_subscription_id = ?3, updated_at = ?4
        WHERE id = ?5 AND (plan = 'free' OR ((stripe_customer_id IS NULL OR stripe_customer_id = ?2)
-         AND (stripe_subscription_id IS NULL OR stripe_subscription_id = ?3))) RETURNING id`,
+         AND (stripe_subscription_id IS NULL OR stripe_subscription_id = ?3))) RETURNING plan`,
     )
-    .bind(plan, session.customer, subscription.id, now, id)
-    .first<number>('id');
-  if (updated !== null || plan === 'free') return id;
-  throw new Error(`customer ${id} does not exist or pays through another subscription`);
+    .bind(plan, session.customer, subscription.id, now, customer.id)
+    .first<string>('plan');
+  if (updated !== null) return { id: customer.id, plan: updated };
+  if (plan === 'free') return customer;
+  throw new BillingConflict(true, `customer ${customer.id} already pays through another subscription`);
 }
 
 async function applySubscription(db: D1Database, subscription: Subscription, now: string): Promise<boolean> {
@@ -138,6 +170,12 @@ async function applySubscription(db: D1Database, subscription: Subscription, now
 
 const received = (ignored?: string) => Response.json(ignored === undefined ? { received: true } : { received: true, ignored });
 
+// Logged, since a conflicting checkout may have charged the customer twice; the event id finds it in Stripe.
+function conflict(event: StripeEvent, reason: string): Response {
+  console.error(`[mndex] stripe event ${event.id} ignored: ${reason}`);
+  return received(reason);
+}
+
 async function handleEvent(event: StripeEvent, env: Env, now: string): Promise<Response> {
   switch (event.type) {
     case 'checkout.session.completed': {
@@ -151,9 +189,7 @@ async function handleEvent(event: StripeEvent, env: Env, now: string): Promise<R
       // Stripe may deliver events out of order, so act on the subscription as it is now, not as the event says.
       const subscription = await getSubscription(env, (event.data.object as Subscription).id);
       const changed = await applySubscription(env.DB, subscription, now);
-      if (changed) return received();
-      console.warn(`[mndex] stripe: no customer has subscription ${subscription.id} (Stripe customer ${subscription.customer})`);
-      return received('no customer has this subscription');
+      return changed ? received() : conflict(event, 'no customer has this subscription');
     }
     default:
       return received(`event type ${event.type}`);
@@ -167,5 +203,11 @@ export async function handleStripeWebhook(request: Request, env: Env, now: Date)
   if (!(await verifyStripeSignature(payload, request.headers.get('Stripe-Signature'), env.STRIPE_WEBHOOK_SECRET, nowSeconds))) {
     return Response.json({ error: 'bad or expired Stripe-Signature' }, { status: 400 });
   }
-  return handleEvent(JSON.parse(payload) as StripeEvent, env, now.toISOString());
+  const event = JSON.parse(payload) as StripeEvent;
+  try {
+    return await handleEvent(event, env, now.toISOString());
+  } catch (error) {
+    if (error instanceof BillingConflict) return conflict(event, error.message);
+    throw error;
+  }
 }

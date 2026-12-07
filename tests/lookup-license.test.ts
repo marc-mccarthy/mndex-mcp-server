@@ -187,6 +187,6 @@ describe('mndex_lookup_license', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { license_number: 'BC000001' });
     expect(result.isError).toBe(true);
-    expect(errorText(result)).toBe('lookup_license failed: D1 unavailable');
+    expect(errorText(result)).toBe('The database could not answer; try again shortly.');
   });
 });

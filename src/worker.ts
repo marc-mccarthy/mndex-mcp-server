@@ -1,5 +1,6 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { type Access, KEY_PATH_PREFIX, MCP_PATH, meterCall, resolveCaller } from './billing/metering.js';
+import { handleBilling } from './billing/portal.js';
 import { handleSignup } from './billing/signup.js';
 import { handleStripeWebhook } from './billing/stripe.js';
 import { handleWelcome } from './billing/welcome.js';
@@ -34,7 +35,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === MCP_PATH || url.pathname.startsWith(KEY_PATH_PREFIX)) return handleMcpCaller(request, env, url);
     if (url.pathname === '/stripe/webhook') return handleStripeWebhook(request, env, new Date());
-    if (url.pathname === '/welcome') return handleWelcome(url, env, new Date());
+    if (url.pathname === '/welcome') return handleWelcome(request, url, env, new Date());
+    if (url.pathname === '/billing') return handleBilling(request, env, url);
     if (url.pathname === '/signup') return handleSignup(request, env, url, new Date());
     const page = PAGES[url.pathname];
     if (page === undefined) return new Response('Not found', { status: 404 });

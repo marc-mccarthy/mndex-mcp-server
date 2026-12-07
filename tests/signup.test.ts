@@ -32,9 +32,14 @@ describe('signup', () => {
     const html = await response.text();
     const key = /<pre>(mndex_[\w-]+)<\/pre>/.exec(html)?.[1] ?? '';
     expect(html).toContain(`https://mndex.example/mcp/k/${key}`);
-    const customer = await env.DB.prepare('SELECT id, email, plan FROM customers').first<{ id: number; email: string; plan: string }>();
-    expect(customer).toMatchObject({ email: 'ann@example.com', plan: 'free' });
-    expect(html).toContain(`<a href="https://buy.stripe.com/pro?client_reference_id=${customer?.id}">Subscribe</a>`);
+    const customer = await env.DB.prepare('SELECT id, email, plan, upgrade_token FROM customers').first<{
+      id: number;
+      email: string;
+      plan: string;
+      upgrade_token: string;
+    }>();
+    expect(customer).toMatchObject({ email: 'ann@example.com', plan: 'free', upgrade_token: expect.stringMatching(/^[\w-]{43}$/) });
+    expect(html).toContain(`<a href="https://buy.stripe.com/pro?client_reference_id=${customer?.upgrade_token}">Subscribe</a>`);
     const caller = await resolveCaller(env.DB, new Request('https://mndex.example/mcp'), new URL(`https://mndex.example/mcp/k/${key}`));
     expect(caller).toMatchObject({ customerId: customer?.id, plan: { id: 'free' } });
   });

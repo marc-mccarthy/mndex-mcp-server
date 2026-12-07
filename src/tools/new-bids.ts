@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult } from './result.js';
 
 export interface NewBidsArgs extends BidFilterArgs {
   since: string;
@@ -41,6 +41,6 @@ export async function newBids(db: D1Database, args: NewBidsArgs): Promise<CallTo
     const nextCursor = results.length > limit ? `${last.first_seen_at}|${last.id}` : null;
     return jsonResult({ bids: page.map(toBid), next_cursor: nextCursor });
   } catch (error) {
-    return errorResult(`new_bids failed: ${errorMessage(error)}`);
+    return failureResult('new_bids', error);
   }
 }

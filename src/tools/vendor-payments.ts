@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
-import { dollars, errorMessage, errorResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 type Sort = 'largest' | 'newest';
@@ -111,6 +111,6 @@ export async function vendorPayments(db: D1Database, args: VendorPaymentsArgs): 
       next_cursor: results.length > limit ? nextCursor(sort, page[page.length - 1]) : null,
     });
   } catch (error) {
-    return errorResult(`vendor_payments failed: ${errorMessage(error)}`);
+    return failureResult('vendor_payments', error);
   }
 }

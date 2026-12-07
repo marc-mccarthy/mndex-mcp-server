@@ -1,7 +1,7 @@
 import type { Env } from '../env.js';
-import { htmlPage } from '../pages/html.js';
+import { formField, htmlPage } from '../pages/html.js';
 import { plansTable } from '../pages/public.js';
-import { createApiKey, createCustomer, hashApiKey } from './keys.js';
+import { createApiKey, createCustomer, generateUpgradeToken, hashApiKey } from './keys.js';
 import { clientAddress, countUnderDailyLimit } from './metering.js';
 import { PLANS } from './plans.js';
 import { keyPage } from './welcome.js';
@@ -20,12 +20,8 @@ accept the <a href="/terms">terms</a>; see <a href="/privacy">what is stored</a>
 const formPage = (status: number, notice = '') => htmlPage(status, 'Sign up', `${notice}${FORM}`, { 'Cache-Control': 'no-store' });
 
 async function readEmail(request: Request): Promise<string | null> {
-  const type = request.headers.get('Content-Type') ?? '';
-  if (!type.startsWith('application/x-www-form-urlencoded') && !type.startsWith('multipart/form-data')) return null;
-  // A malformed body is the sender's error: answer with the form and a 400, not a 500.
-  const form = await request.formData().catch(() => null);
-  const email = form?.get('email');
-  if (typeof email !== 'string') return null;
+  const email = await formField(request, 'email');
+  if (email === null) return null;
   const trimmed = email.trim();
   return trimmed.length <= MAX_EMAIL_LENGTH && EMAIL.test(trimmed) ? trimmed : null;
 }
@@ -36,9 +32,10 @@ async function createFreeAccount(request: Request, env: Env, url: URL, now: Date
   if (!(await countUnderDailyLimit(env.DB, `signup:${await hashApiKey(clientAddress(request))}`, now, SIGNUPS_PER_IP_PER_DAY))) {
     return formPage(429, `<p>Only ${SIGNUPS_PER_IP_PER_DAY} signups a day are allowed from one address. Try again tomorrow.</p>`);
   }
-  const customerId = await createCustomer(env.DB, email, now.toISOString());
+  const upgradeToken = generateUpgradeToken();
+  const customerId = await createCustomer(env.DB, email, now.toISOString(), upgradeToken);
   const { key } = await createApiKey(env.DB, customerId, now.toISOString());
-  return keyPage(key, url, `<h2>Upgrade this key</h2>\n${plansTable(env, customerId)}`);
+  return keyPage(key, url, `<h2>Upgrade this key</h2>\n${plansTable(env, upgradeToken)}`);
 }
 
 export function handleSignup(request: Request, env: Env, url: URL, now: Date): Promise<Response> | Response {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createApiKey, createCustomer, createFirstApiKey, generateApiKey, hashApiKey } from '../src/billing/keys.js';
+import { createApiKey, createCustomer, createFirstApiKey, generateApiKey, generateUpgradeToken, hashApiKey } from '../src/billing/keys.js';
 import { PLANS, planFor } from '../src/billing/plans.js';
 import { createTestDb } from './d1.js';
 
@@ -27,6 +27,20 @@ describe('api keys', () => {
     const key = generateApiKey();
     expect(key).toMatch(/^mndex_[A-Za-z0-9_-]{43}$/);
     expect(generateApiKey()).not.toBe(key);
+  });
+
+  it('give each customer its own upgrade token of 32 random bytes in base64url', async () => {
+    const db = createTestDb();
+    await createCustomer(db, 'a@example.com', NOW);
+    await createCustomer(db, 'b@example.com', NOW);
+    await createCustomer(db, 'c@example.com', NOW, 'chosen-token');
+    const { results } = await db.prepare('SELECT upgrade_token FROM customers ORDER BY id').all<{ upgrade_token: string }>();
+    const [first, second, chosen] = results.map((row) => row.upgrade_token);
+    expect(first).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(second).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(second).not.toBe(first);
+    expect(chosen).toBe('chosen-token');
+    expect(generateUpgradeToken()).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });
 
   it('hash to the SHA-256 hex digest', async () => {

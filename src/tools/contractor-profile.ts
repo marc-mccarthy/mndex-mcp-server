@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
-import { dollars, errorMessage, errorResult, jsonResult } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface ContractorProfileArgs {
@@ -236,6 +236,6 @@ export async function contractorProfile(db: D1Database, args: ContractorProfileA
   try {
     return jsonResult(await profile(db, args, norm, args.limit ?? 10));
   } catch (error) {
-    return errorResult(`contractor_profile failed: ${errorMessage(error)}`);
+    return failureResult('contractor_profile', error);
   }
 }

@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
-import { errorMessage, errorResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
+import { errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 const ROLES = [
@@ -178,6 +178,6 @@ export async function personRecords(db: D1Database, args: PersonRecordsArgs): Pr
       next_cursor: results.length > limit ? `${last.name_norm}|${last.id}` : null,
     });
   } catch (error) {
-    return errorResult(`person_records failed: ${errorMessage(error)}`);
+    return failureResult('person_records', error);
   }
 }

@@ -16,7 +16,7 @@ import {
   wordsKey,
 } from './live.js';
 import { DATE } from './meetings.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 const STATUSES = ['planned', 'pending', 'active', 'completed', 'cancelled'] as const;
@@ -150,7 +150,7 @@ async function loadAnswer(env: Env, args: RoadConstructionArgs): Promise<Answer>
     features?: unknown;
     road_event_feed_info?: { update_date?: string | null } | null;
   };
-  if (!Array.isArray(body?.features)) throw new Error(`${LIVE_SOURCE_INFO[SOURCE_ID].name} sent no features list`);
+  if (!Array.isArray(body?.features)) throw new ToolError(`${LIVE_SOURCE_INFO[SOURCE_ID].name} sent no features list`);
   const fetchedAt = new Date().toISOString();
   const feedUpdatedAt = body.road_event_feed_info?.update_date ?? null;
   const zones: WorkZone[] = [];
@@ -189,6 +189,6 @@ export async function roadConstruction(env: Env, args: RoadConstructionArgs): Pr
   try {
     return jsonResult(await cachedAnswer(env.DB, key, CACHE_SECONDS, () => loadAnswer(env, args)));
   } catch (error) {
-    return errorResult(`road_construction failed: ${errorMessage(error)}`);
+    return failureResult('road_construction', error);
   }
 }

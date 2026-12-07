@@ -315,7 +315,8 @@ Customer tables, not public records, so no provenance columns (`migrations/0008_
 in `src/billing/plans.ts`, design in `docs/billing.md`).
 
 - `customers`: `id`, `email`, `plan` (`free` | `pro` | `business`), `stripe_customer_id` (unique),
-  `stripe_subscription_id`, `webhook_url`, `webhook_secret`, `created_at`, `updated_at`.
+  `stripe_subscription_id`, `webhook_url`, `webhook_secret`, `created_at`, `updated_at`, `upgrade_token` (unique; the
+  Payment Link `client_reference_id`, see `docs/billing.md`).
 - `api_keys`: `id`, `customer_id` (cascade), `key_hash` (SHA-256 hex, unique), `key_prefix` (first 12 characters,
   for display), `created_at`, `revoked_at`. The key itself is never stored.
 - `usage`: `subject`, `day` (UTC date), `calls`; key `(subject, day)`. The subject is `customer:<id>`, or a hashed

@@ -17,6 +17,7 @@ import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js';
+import { errorMessage, failureResult } from './tools/result.js';
 import { roadConditions, roadConditionsInput } from './tools/road-conditions.js';
 import { roadConstruction, roadConstructionInput } from './tools/road-construction.js';
 import { schoolInfo, schoolInfoInput } from './tools/school-info.js';
@@ -53,7 +54,8 @@ async function databaseStatus(db: D1Database): Promise<{ database: string; sourc
       .all<SourceStatus>();
     return { database: 'ok', sources: results };
   } catch (error) {
-    return { database: `error: ${error instanceof Error ? error.message : String(error)}`, sources: [] };
+    console.error(`[mndex] mndex_status failed: ${errorMessage(error)}`);
+    return { database: 'error', sources: [] };
   }
 }
 
@@ -128,7 +130,8 @@ function registerWatchTools(
 
 export function createMndexServer(env: Env, access: Access): McpServer {
   const server = new McpServer({ name: SERVER_NAME, version: VERSION });
-  const metered = async (run: () => Promise<CallToolResult>) => (await access.meter()) ?? run();
+  const metered = async (run: () => Promise<CallToolResult>) =>
+    (await access.meter().catch((error: unknown) => failureResult('metering', error))) ?? run();
   server.registerTool(
     'mndex_status',
     {

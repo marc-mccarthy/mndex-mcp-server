@@ -12,6 +12,17 @@ export function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+// A failure whose message is safe and useful to show the caller: an outside source that did not answer, or input
+// the caller can change. Any other error may carry D1 or SQL text, so callers only see DATABASE_FAILED.
+export class ToolError extends Error {}
+
+export const DATABASE_FAILED = 'The database could not answer; try again shortly.';
+
+export function failureResult(tool: string, error: unknown): CallToolResult {
+  console.error(`[mndex] ${tool} failed: ${errorMessage(error)}`);
+  return errorResult(error instanceof ToolError ? `${tool} failed: ${error.message}` : DATABASE_FAILED);
+}
+
 export const dollars = (cents: number | null) => (cents === null ? null : cents / 100);
 
 export class Query {

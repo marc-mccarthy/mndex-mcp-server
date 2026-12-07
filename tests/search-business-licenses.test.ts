@@ -230,6 +230,6 @@ describe('mndex_search_business_licenses', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { city: 'Saint Paul' });
     expect(result.isError).toBe(true);
-    expect(errorText(result)).toBe('search_business_licenses failed: D1 unavailable');
+    expect(errorText(result)).toBe('The database could not answer; try again shortly.');
   });
 });

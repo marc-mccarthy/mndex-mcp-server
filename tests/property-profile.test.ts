@@ -378,6 +378,6 @@ describe('mndex_property_profile', () => {
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { state_pin: PIN_A });
     expect(result.isError).toBe(true);
-    expect(result.content).toEqual([{ type: 'text', text: 'property_profile failed: D1 unavailable' }]);
+    expect(result.content).toEqual([{ type: 'text', text: 'The database could not answer; try again shortly.' }]);
   });
 });

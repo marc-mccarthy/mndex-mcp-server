@@ -65,6 +65,8 @@ import { washingtonCountyBids } from './washington-county-bids.js';
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 900;
 const HOUR_MS = 60 * 60 * 1000;
+// Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
+const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
 
 interface StateRow {
   source_id: string;
@@ -161,14 +163,17 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
     .run();
 }
 
-// One hourly tick: drop expired live_cache rows, run each due source, oldest first, until the budget is spent, then
-// mark the tick finished and push alerts to customer webhooks.
+// One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
+// budget is spent, then mark the tick finished and push alerts to customer webhooks.
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
   const nowIso = isoSeconds(now);
   await env.DB.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
+  await env.DB.prepare('DELETE FROM usage WHERE day < ?')
+    .bind(new Date(now.getTime() - USAGE_KEEP_MS).toISOString().slice(0, 10))
+    .run();
   const { results } = await env.DB.prepare('SELECT source_id, cursor, next_due_at, last_success_at FROM ingest_state').all<StateRow>();
-  budget.queriesLeft -= 2;
+  budget.queriesLeft -= 3;
   const states = new Map(results.map((row) => [row.source_id, row]));
   for (const source of dueSources(sources, states, nowIso)) {
     if (!hasBudget(budget)) break;
