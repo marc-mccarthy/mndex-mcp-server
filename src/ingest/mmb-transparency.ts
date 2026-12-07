@@ -2,6 +2,7 @@ import { withCookieJar } from './cookie-jar.js';
 import { parseCsv } from './csv.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, blankToNull, centralDate, contentHash, isBusinessName, normalizeName } from './normalize.js';
+import { countRead, type Skips, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'mmb-transparency';
@@ -124,15 +125,21 @@ export function toPaymentRows(records: string[][], budgetYear: number): Map<stri
   return rows;
 }
 
-export function toContractRows(records: string[][]): Map<string, ContractRow> {
+// A row whose short Contract Id is blank is skipped: Oracle BI's SUBSTRING gives nothing for a short raw id (73853 and
+// 00000 on 2026-12-07), and contracts are never marked removed, so leaving it out loses only that row.
+export function toContractRows(records: string[][], holder: { skips?: Skips } = {}): Map<string, ContractRow> {
   const names = ['Contract Id', 'Start Date', 'End Date', 'Contract Type', 'Payee', 'Total Contract Amount', 'Agency'];
   const [id, start, end, type, payee, total, agency] = columnIndex(records[0], names, 'contracts');
   const rows = new Map<string, ContractRow>();
   for (const values of records.slice(1)) {
     const number = blankToNull(values[id]);
-    if (number === null) throw new Error(`${SOURCE_ID}: a contract row has no Contract Id`);
-    const agencyName = blankToNull(values[agency]);
     const awardee = blankToNull(values[payee]);
+    if (number === null) {
+      skip(holder, `${SOURCE_ID}: a contract row for ${awardee ?? 'no payee'} has no Contract Id`);
+      continue;
+    }
+    countRead(holder);
+    const agencyName = blankToNull(values[agency]);
     const contractType = blankToNull(values[type]);
     const row: ContractRow = {
       contract_number: number,
@@ -268,7 +275,7 @@ async function markPaymentsRemoved(context: IngestContext, budgetYear: number, p
 
 async function runStep(context: IngestContext, fetch: SourceFetch, cursor: Cursor, step: Step) {
   if (step.kind === 'contracts') {
-    const rows = toContractRows(await fetchCsv(fetch, contractsUrl(), 'contracts'));
+    const rows = toContractRows(await fetchCsv(fetch, contractsUrl(), 'contracts'), context);
     return writeRows(
       context,
       cursor,

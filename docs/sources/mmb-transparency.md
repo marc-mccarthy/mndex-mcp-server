@@ -99,7 +99,9 @@ Sample: `samples/mmb-transparency/payments-by-payee-2027.csv` (5 rows). Fixture 
 - Contracts from the unfiltered report into `contract_awards`, keyed by the 10-digit `Contract Id`; each agency is
   seeded into `agencies` as `state-<slug>`. The export stops at about 35,620 rows of all years, so contracts it
   leaves out (part of FY2027's 43,584) are missed and never marked removed. A `Contract Id` listed twice with
-  different values fails the run.
+  different values fails the run. A row with a blank `Contract Id` is skipped and counted in `rows_skipped`: the
+  formula's `SUBSTRING` gives nothing for a short raw id (2 of 35,620 rows on 2026-12-07, raw ids `73853` and
+  `00000`).
 - Payees go to people_index as `payment_payee` and `contract_payee`, with no `shared_key` (no vendor id is
   published); they join licenses and bids by `name_norm` only.
 

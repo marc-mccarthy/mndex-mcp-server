@@ -274,6 +274,21 @@ describe('mmb-transparency', () => {
     expect(await rows(db, 'SELECT source_record_id FROM contract_awards')).toEqual([{ source_record_id: '0000900001' }]);
   });
 
+  it('skips and counts a contract row with no Contract Id, as Oracle BI gives for a short raw id, and stores the rest', async () => {
+    const db = createTestDb();
+    const source = fakeSource();
+    const [header, firstRow] = FIXTURE.contractsCsv.split('\n');
+    source.contracts = `${header}\n${firstRow}\n,2014-01-03 00:00:00,2014-12-31 00:00:00,GRK - Grant Agreement,SAINT ELIZABETHS MEDICAL CENTER,15000,Payments,73853,Health Department\n,,,,,,Payments,00000,\n`;
+    const run = context(db, source.fetch, NOW);
+    await ingestMmbTransparency(run);
+    expect(await rows(db, 'SELECT source_record_id FROM contract_awards')).toEqual([{ source_record_id: '0000900001' }]);
+    expect(run.skips).toMatchObject({
+      checked: 3,
+      skipped: 2,
+      first: 'mmb-transparency: a contract row for SAINT ELIZABETHS MEDICAL CENTER has no Contract Id',
+    });
+  });
+
   it('stores a contract with blank or missing fields as nulls, with no agency or people row', async () => {
     const db = createTestDb();
     const source = fakeSource();
@@ -360,12 +375,6 @@ describe('mmb-transparency', () => {
       contractsUrl(),
       () => new Response(FIXTURE.contractsCsv.replace('2026-07-01 00:00:00', '07/01/2026'), { headers: CSV }),
       /Start Date is not YYYY-MM-DD HH:MM:SS: "07\/01\/2026"/,
-    ],
-    [
-      'a contract with no id',
-      contractsUrl(),
-      () => new Response(FIXTURE.contractsCsv.replace('0000900001,', ','), { headers: CSV }),
-      /a contract row has no Contract Id/,
     ],
     [
       'a contract listed twice with different values',
