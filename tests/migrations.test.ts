@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
-import { createTestDb, migrationFiles } from './d1.js';
+import { createTestDb, MIGRATIONS_DIR, migrationFiles } from './d1.js';
 
 const PROVENANCE = [
   'source_id',
@@ -12,7 +15,17 @@ const PROVENANCE = [
   'removed_at',
 ];
 
-const STORED_TABLES = ['parcels', 'licenses', 'opportunities', 'contract_awards', 'permits', 'inspections'];
+const STORED_TABLES = [
+  'parcels',
+  'licenses',
+  'opportunities',
+  'contract_awards',
+  'permits',
+  'inspections',
+  'business_licenses',
+  'environmental_sites',
+  'payments',
+];
 
 const ALL_TABLES = [
   ...STORED_TABLES,
@@ -24,6 +37,7 @@ const ALL_TABLES = [
   'award_bidders',
   'permit_contacts',
   'inspection_violations',
+  'license_contacts',
   'people_index',
   'customers',
   'api_keys',
@@ -158,6 +172,78 @@ describe('migrations', () => {
       .run();
     await db.prepare('DELETE FROM permits WHERE id = ?').bind(meta.last_row_id).run();
     expect(await db.prepare('SELECT count(*) AS n FROM permit_contacts').first('n')).toBe(0);
+  });
+
+  const BUSINESS_LICENSE = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash,
+    first_seen_at, changed_at, category, status) VALUES ('minneapolis-licenses', ?, ${PROVENANCE_VALUES}, ?, ?)`;
+
+  it.each([
+    ['business_licenses.category', BUSINESS_LICENSE, ['L1', 'bar', 'active']],
+    ['business_licenses.status', BUSINESS_LICENSE, ['L1', 'liquor', 'LICENSED']],
+    [
+      'environmental_sites.active',
+      `INSERT INTO environmental_sites (source_id, source_record_id, fetched_at, source_as_of,
+      content_hash, first_seen_at, changed_at, site_id, active) VALUES ('mpca-wimn', '1', ${PROVENANCE_VALUES}, '1', ?)`,
+      [2],
+    ],
+  ])('reject a value outside the %s enum', async (_, sql, values) => {
+    await expect(
+      createTestDb()
+        .prepare(sql)
+        .bind(...values)
+        .run(),
+    ).rejects.toThrow(/CHECK constraint failed/);
+  });
+
+  it('delete a business license with its contacts and check the contact role', async () => {
+    const db = createTestDb();
+    const { meta } = await db.prepare(BUSINESS_LICENSE).bind('L2', 'rental', 'active').run();
+    const contact =
+      "INSERT INTO license_contacts (source_id, business_license_id, role, name) VALUES ('minneapolis-licenses', ?, ?, 'Jane Doe')";
+    await db.prepare(contact).bind(meta.last_row_id, 'owner').run();
+    await expect(db.prepare(contact).bind(meta.last_row_id, 'tenant').run()).rejects.toThrow(/CHECK constraint failed/);
+    await db.prepare('DELETE FROM business_licenses WHERE id = ?').bind(meta.last_row_id).run();
+    expect(await db.prepare('SELECT count(*) AS n FROM license_contacts').first('n')).toBe(0);
+  });
+
+  it('give contract_awards the state contract type and term', async () => {
+    const db = createTestDb();
+    expect(await columns(db, 'contract_awards')).toEqual(expect.arrayContaining(['contract_type', 'starts_on', 'ends_on']));
+    expect(await indexedColumns(db, 'contract_awards')).toContainEqual(['ends_on']);
+  });
+
+  it('accept the Part 2 people_index roles and keep the indexes', async () => {
+    const db = createTestDb();
+    for (const role of ['business_licensee', 'license_officer', 'contract_payee', 'payment_payee', 'case_party']) {
+      await db.prepare(`${PERSON}, 'unknown', ?, 'payments', 1, 'mmb-transparency', 'x')`).bind(role).run();
+    }
+    const indexes = await indexedColumns(db, 'people_index');
+    expect(indexes).toEqual(expect.arrayContaining([['name_norm'], ['shared_key'], ['record_table', 'record_id']]));
+  });
+
+  it('keep existing people_index rows when 0010 rebuilds the table', () => {
+    const db = new DatabaseSync(':memory:');
+    const files = migrationFiles();
+    const rebuild = files.indexOf('0010_business.sql');
+    for (const file of files.slice(0, rebuild)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    db.exec(`INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id,
+      source_as_of, first_seen_at, removed_at) VALUES ('Acme Inc', 'ACME', 'business', 'awardee', 'contract_awards', 7, 'V1',
+      'connex', '2026-12-01', '2026-12-06T00:00:00Z', NULL)`);
+    for (const file of files.slice(rebuild)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    expect({ ...db.prepare('SELECT * FROM people_index').get() }).toEqual({
+      id: 1,
+      name: 'Acme Inc',
+      name_norm: 'ACME',
+      entity_kind: 'business',
+      role: 'awardee',
+      record_table: 'contract_awards',
+      record_id: 7,
+      shared_key: 'V1',
+      source_id: 'connex',
+      source_as_of: '2026-12-01',
+      first_seen_at: '2026-12-06T00:00:00Z',
+      removed_at: null,
+    });
   });
 
   it('tie each bidder row to exactly one award or opportunity', async () => {

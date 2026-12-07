@@ -1848,3 +1848,10 @@ PAID LAUNCH COMPLETE
   Next: Part 2 build, starting with the business_licenses, license_contacts, environmental_sites and payments
   migration chunk.
 PART 2 DISCOVERY COMPLETE
+- 2026-12-07, Part 2 build: migration chunk. `migrations/0010_business.sql` creates business_licenses,
+  license_contacts, environmental_sites and payments, adds `contract_type`, `starts_on` and `ends_on` (indexed) to
+  contract_awards, and rebuilds people_index (SQLite cannot change a CHECK in place) so its role check accepts the
+  Part 2 roles, keeping every row and index. court_cases waits for `courtlistener`. Both verifiers passed;
+  `tests/migrations.test.ts` 35 passed. `pnpm lint` fails only on README.md and `src/ingest/energov-permits.ts`,
+  both untouched by this chunk and committed earlier; fixed next as a separate chore.
+  Next: Part 2 ingestion, starting with `mmb-transparency` (state contracts and payments).

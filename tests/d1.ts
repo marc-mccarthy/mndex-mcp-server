@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 
-const MIGRATIONS_DIR = join(import.meta.dirname, '..', 'migrations');
+export const MIGRATIONS_DIR = join(import.meta.dirname, '..', 'migrations');
 
 export function migrationFiles(): string[] {
   return readdirSync(MIGRATIONS_DIR)
