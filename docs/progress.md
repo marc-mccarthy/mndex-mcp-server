@@ -2263,3 +2263,12 @@ PART 3 DISCOVERY COMPLETE
   tests/migrations.test.ts. Both verifiers passed. Before it, commit 4bc347d fixed a YAML parse error and fixture
   formatting from Part 3 discovery that failed `pnpm lint`.
   Next: Part 3 build, `leg-schedule` ingestion.
+- BLOCKED: Part 3 build, `leg-schedule` ingestion: committed as e41cf05 `wip(blocked)` and reverted in f9956b8 after
+  the first review and three fix rounds. Fixed along the way: Biome format, bills replaced in the upsert's batch
+  (a split batch could leave stale bills), a non-calendar page (no `id="calendar_anchor"`) now throws instead of
+  marking the day removed, the resume test's budget, and branch coverage in `parseBills`. Tests passed
+  (21, `tests/leg-schedule.test.ts` and `tests/ingest-scheduler.test.ts`), lint and typecheck clean. Open finding
+  from the last verifier: `oneLine`'s `?? null` in `src/ingest/leg-schedule.ts` is likely never reached by the tests
+  (no empty author, title, `h3` or time divider), which would fail `pnpm test:coverage`'s 100% branches.
+  Next: retry `leg-schedule` ingestion as a new chunk from e41cf05 with a test for empty cells, then
+  `civicplus-agendas` and the `state-register` Official Notices into meetings, then the Part 3 tools.
