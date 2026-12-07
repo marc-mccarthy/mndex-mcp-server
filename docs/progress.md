@@ -1255,3 +1255,10 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `brooklyn-park-bids` reprocesses the page on every run instead of skipping an unchanged `modified`: it
   is one request, and a row's status must turn closed as days pass with no page edit.
   Next: `lakeville-bids`.
+- 2026-12-07, Part 1 build: `lakeville-bids` ingestion chunk. `src/ingest/lakeville-bids.ts` reads the City of
+  Lakeville CivicPlus Bids module through the shared `civicplus-bids.ts`, daily, with the 10-second crawl delay and no
+  award parser. The shared parser now takes `agency_number` from a detail page's `Bid Number` row when there is one
+  (Lakeville, Blaine, St. Cloud, Apple Valley), else the site's `bidNumber` hook; checked against the saved live
+  detail page (bidID 2, `26-11`). 50 tests pass (lakeville-bids, ingest-scheduler, washington-county-bids,
+  maple-grove-bids, new-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` and a coverage run still refused. Verifier: pre-test PASS; post-test PASS. Next: `blaine-bids`.

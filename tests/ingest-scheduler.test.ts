@@ -49,6 +49,7 @@ describe('runIngest', () => {
       'dakota-county-bids',
       'rochester-bids',
       'brooklyn-park-bids',
+      'lakeville-bids',
     ]);
   });
 

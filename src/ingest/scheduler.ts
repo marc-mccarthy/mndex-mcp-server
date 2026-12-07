@@ -12,6 +12,7 @@ import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { hennepinSeptic } from './hennepin-septic.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
+import { lakevilleBids } from './lakeville-bids.js';
 import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
@@ -72,6 +73,7 @@ export const SOURCES: IngestSource[] = [
   dakotaCountyBids,
   rochesterBids,
   brooklynParkBids,
+  lakevilleBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

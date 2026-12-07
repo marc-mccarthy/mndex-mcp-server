@@ -43,6 +43,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'Hennepin County Supplier Portal',
     url: 'https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL',
   },
+  'lakeville-bids': { name: 'City of Lakeville bid postings', url: 'https://www.lakevillemn.gov/bids.aspx' },
   'logis-epermits': { name: 'LOGIS ePermits public permit search', url: 'https://epermits.logis.org/default.aspx' },
   'maple-grove-bids': { name: 'City of Maple Grove bids', url: 'https://www.maplegrovemn.gov/bids.aspx' },
   'metrogis-parcels': { name: 'MetroGIS Regional Parcel Dataset', url: 'https://metrogis.org/how-do-i-get/parcel-data' },

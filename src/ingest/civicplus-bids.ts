@@ -10,6 +10,7 @@ export interface CivicPlusSite {
   skip: (bid: ListedBid) => boolean;
   // Small sites reread every bid each pass, since an award can edit the description and leave the list row alone.
   readEveryBid?: boolean;
+  // For sites with no `Bid Number` detail row.
   bidNumber?: (title: string) => string | null;
   // Reads the award from the detail description, as text.
   award?: (description: string) => ParsedAward | null;
@@ -220,7 +221,7 @@ export function toOpportunity(site: CivicPlusSite, bid: ListedBid, detail: Map<s
     description: text('Description') ?? bid.summary,
     solicitation_type: solicitationType(`${title} ${category}`),
     category,
-    agency_number: site.bidNumber?.(title) ?? null,
+    agency_number: text('Bid Number') ?? site.bidNumber?.(title) ?? null,
     status: STATUS[statusRaw.toLowerCase()] ?? 'unknown',
     status_raw: statusRaw,
     posted_at: published === null ? null : usDateTimeToIso(published),

@@ -1,6 +1,6 @@
 # Washington County Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Washington County posts its bids and requests for proposals (Public Works construction, facilities services,
 equipment auction notices) in the CivicPlus Bids module on its own site:
@@ -56,7 +56,8 @@ the all-bids list, marks bids gone from it removed, then reads the detail page o
 back, is open, or whose list title, status or closing changed. Open bids go first, then the highest `bidID`s.
 It waits 10 seconds between requests and reads at most 40 details a tick, so the first load of about 800
 bids takes about 20 hourly ticks. Dates are Central wall-clock times stored as UTC; a closing that is not a
-date (`Upon Contract`) goes to `due_text`. A bid whose detail page answers 404 is stored from its list row.
+date (`Upon Contract`) goes to `due_text`. A bid whose detail page answers 404 is stored from its list row. On
+sites whose detail has a `Bid Number` row (Lakeville), it goes to `agency_number`.
 
 ## Quirks
 

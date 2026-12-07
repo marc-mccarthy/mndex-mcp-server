@@ -1,6 +1,6 @@
 # City of Lakeville Bid Postings
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Lakeville has a CivicPlus Bids module ("Bid Postings") on its own site, but uses it rarely: 2 bids
 in all on 2026-12-06, both Public Works and closed. Its road and utility contracts and awardees (67) are in
@@ -33,3 +33,10 @@ Detail has a `Bid Number` row (`26-11`) that Maple Grove's lacks, then `Bid Titl
 
 0 open, 2 in all (bidIDs 1 and 2, 2026). Incremental: the all-bids list daily (one small page); detail for new
 `bidID`s.
+
+## Ingestion
+
+`src/ingest/lakeville-bids.ts`, through the shared `src/ingest/civicplus-bids.ts` (see
+`docs/sources/washington-county-bids.md`), runs daily with the 10-second crawl delay: it reads the all-bids list,
+marks bids gone from it removed, and reads the detail page of every bid that is new, came back, is open, or whose
+list row changed. The `Bid Number` row goes to `agency_number`. No awards are read.
