@@ -47,6 +47,7 @@ describe('mndex_status', () => {
       'mndex_person_records',
       'mndex_inspection_history',
       'mndex_business_profile',
+      'mndex_state_contracts',
       'mndex_watch_add',
       'mndex_watch_list',
       'mndex_watch_remove',

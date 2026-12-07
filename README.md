@@ -42,7 +42,9 @@ taxpayer, license holder, permit party, awardee, bidder or food facility), as po
 lists Minneapolis food inspections newest first, with score and every violation, by facility name, food
 license number, address or parcel id; `mndex_business_profile` shows one business by name: city and state business
 licenses with their published owners, officers and contacts, state contracts and bid awards, state payments by
-budget year, DLI licenses, MPCA environmental sites and permits pulled, all as possible matches. Each record comes
+budget year, DLI licenses, MPCA environmental sites and permits pulled, all as possible matches;
+`mndex_state_contracts` lists state agency contracts by payee name (as possible matches), agency, contract type,
+amount and start or end dates, newest first or ending soonest to find contracts coming up for re-bid. Each record comes
 with its source name, link and as-of date.
 
 ## Use

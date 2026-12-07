@@ -2029,3 +2029,14 @@ PART 2 DISCOVERY COMPLETE
   `site_id`) so a caller can group them, and the notice says only those ids join rows. It reads the record tables
   directly rather than people_index, as each section needs its own row fields.
   Next: Part 2 tools, `state_contracts`.
+- 2026-12-07, Part 2 build: `state_contracts` tool (`src/tools/state-contracts.ts`, `mndex_state_contracts`). State
+  agency contracts (`mmb-transparency` rows in contract_awards) by payee name (whole name or first words, as possible
+  matches), agency (exact name or words in its name), contract type words, amount range and start or end windows,
+  sorted `newest` (start date) or `ending_soonest` (end date, the re-bid leads), undated contracts last, paged with a
+  cursor tied to its sort; each with its agency name, source name, link and as-of date. One pre-test verifier (PASS)
+  and two post-test verifiers (round 1 FAIL: CLAUDE.md and README.md did not name the tool, fixed; round 2 PASS).
+  `tests/state-contracts.test.ts` and `tests/server.test.ts` 16 passed, `pnpm lint`, both typechecks and
+  `pnpm local:smoke` pass.
+  DECISION: only `mmb-transparency` rows, since the other contract_awards sources are bid awards that
+  `mndex_contract_awards_for` already serves.
+  Next: Part 2 tools, `new_business_licenses`.

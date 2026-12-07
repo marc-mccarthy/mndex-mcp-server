@@ -13,6 +13,7 @@ import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
+import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
 import {
   alertWebhook,
   alertWebhookInput,
@@ -246,6 +247,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => businessProfile(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_state_contracts',
+    {
+      title: 'State contracts',
+      description:
+        'Minnesota state agency contracts from MN Open Checkbook: contract number, agency, contract type, payee, total amount, start and end dates. Filter by payee name (whole name or first words, as possible matches), agency, contract type, amount range and start or end date windows; sort newest first or ending soonest, which finds contracts coming up for re-bid. Each contract carries its source name, link and as-of date.',
+      inputSchema: stateContractsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => stateContracts(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
