@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-039
+Next ID: T-040
 
 ## Launch (owner)
 
@@ -96,18 +96,11 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
-- [ ] T-032 @ai (in progress) The full `pnpm local:live` run (2026-12-07): 22 sources ok, 15 still resuming, 19
-      failed. Most fail the whole source on one record: `dli-licenses` (status "Withdrawn"), `metrogis-parcels`
-      and `open-parcels` (a parcel with no PIN), `mngeo-health-facilities` (a duplicate), `connex` (an unexpected
-      host), `anoka-county-bids` (a new layout), report files at `bloomington-permits`, `burnsville-permits`,
-      `moorhead-permits`, `rochester-licenses` and `rochester-permits`, and EnerGov contacts at
-      `cottage-grove-permits`, `shakopee-licenses` and `shakopee-permits`. Also `mmb-transparency` (user agent
-      refused; fixed by a per-site agent in `src/ingest/fetch.ts`), and `eagan-bids` (agent refused, same fix) and
-      `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
-      are 403s (T-009). Fix: skip and count bad records, report them in `mndex_status`, re-run each live.
 - [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
       dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); and no
       Moorhead test covers a dated report over a permit with no date, or the reverse.
+- [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
+      it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 
 ## Ideas
 
@@ -123,6 +116,12 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-032 (2026-12-07) Live re-run of the 19 sources that failed: 14 now load (6 finished a pass; `connex`,
+      `cottage-grove-permits`, `dli-licenses`, `metrogis-parcels`, `mndot-lettings`, `open-parcels`,
+      `rochester-permits` and `shakopee-permits` are mid-pass with no error). Still failing: `minnetonka-bids` and
+      `st-louis-park-bids` (403, T-009), `rochester-licenses` (Cloudflare challenge on detail pages; never worked
+      around), `shakopee-licenses` (one contacts call answered 401 once; the same call answered 200 minutes later,
+      so it retries in 6 hours) and `mmb-transparency` (2 contract rows with no id; fixed, now skipped and counted).
 - [x] T-035 (2026-12-07) `rows_skipped` and `last_warning` add up over every tick of a pass (`in_pass`, migration
       `0017_ingest_pass.sql`).
 - [x] T-037 (2026-12-07) `moorhead-permits` leaves a skipped post unloaded, so the next pass retries it.
