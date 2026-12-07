@@ -3,6 +3,7 @@ import type { Env } from './env.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
+import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
@@ -100,6 +101,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => propertyProfile(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_new_permits',
+    {
+      title: 'New permits',
+      description:
+        'Minnesota building permits issued, or applied for, since a date, newest first. Filter by city, county, permit type, keyword, status, minimum valuation, contractor name or DLI license number. Each permit carries its contacts, source name, link and as-of date.',
+      inputSchema: newPermitsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => newPermits(env.DB, args),
   );
   return server;
 }

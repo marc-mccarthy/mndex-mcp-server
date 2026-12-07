@@ -158,7 +158,7 @@ Every bid read at an opening: `award_id` (or `opportunity_id` for a tabulation w
 | `detail_url` | |
 
 Indexes: `state_pin`, `address_norm`, `contractor_name_norm`, `contractor_license_number`, `issued_on`,
-`(agency_id, issued_on)`. About 1,300,000 rows (measured sources plus one year of LOGIS), about 200,000 to
+`applied_on`, `(agency_id, issued_on)`. About 1,300,000 rows (measured sources plus one year of LOGIS), about 200,000 to
 240,000 new a year, at 650 B, about 850 MB.
 
 ### permit_contacts

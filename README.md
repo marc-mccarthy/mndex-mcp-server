@@ -22,7 +22,7 @@ license export. `pnpm discover` runs discovery and then the build for each part 
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server has six tools so far: `mndex_status` reports the version, whether the database answers, and how
+server has seven tools so far: `mndex_status` reports the version, whether the database answers, and how
 fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
 county, city, category, type or keyword; `mndex_search_bids` searches open and past bids by those filters
 plus status, due-date window and bid number; `mndex_license_changes` lists DLI licenses added, changed,
@@ -31,7 +31,8 @@ status, license type, subtype, city or ZIP; `mndex_contractor_profile` shows one
 or name: license status and history, permits pulled, awards won and bids placed, with name matches marked as
 possible matches; `mndex_property_profile` shows one property, by parcel id or street address and city: owner
 and taxpayer, value and tax, building, sale history, permits and inspections, with address matches marked as
-possible matches. Each record comes with its source name, link and as-of date.
+possible matches; `mndex_new_permits` lists building permits issued or applied for since a date, filtered by
+city, county, type, keyword, status, valuation, contractor name or license number. Each record comes with its source name, link and as-of date.
 
 ## Use
 

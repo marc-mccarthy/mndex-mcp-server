@@ -76,6 +76,12 @@ describe('migrations', () => {
     expect(indexes).toContainEqual(['first_seen_at']);
   });
 
+  it('index the permit dates new_permits lists by', async () => {
+    const indexes = await indexedColumns(createTestDb(), 'permits');
+    expect(indexes).toContainEqual(['issued_on']);
+    expect(indexes).toContainEqual(['applied_on']);
+  });
+
   it('let an upsert on the source key change nothing when the hash is the same', async () => {
     const db = createTestDb();
     await insertPermit(db, 'MG1');

@@ -1,5 +1,5 @@
 import { agencyId } from '../ingest/normalize.js';
-import { likePattern } from './result.js';
+import { likePattern, Query } from './result.js';
 import { sourceRef } from './sources.js';
 
 type SolicitationType = 'bid' | 'rfp' | 'rfq' | 'rfi' | 'loi' | 'other';
@@ -57,16 +57,6 @@ export interface BidRow {
   contact: string | null;
   detail_url: string | null;
   documents: string | null;
-}
-
-class Query {
-  readonly where: string[] = ['removed_at IS NULL'];
-  readonly values: unknown[] = [];
-
-  add(clause: string, ...params: unknown[]): void {
-    this.where.push(clause);
-    this.values.push(...params);
-  }
 }
 
 export function bidFilters(args: BidFilterArgs): Query {

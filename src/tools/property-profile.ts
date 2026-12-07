@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress } from '../ingest/normalize.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { type PermitRow, permitContacts, toPermit } from './permits.js';
+import { dollars, errorMessage, errorResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface PropertyProfileArgs {
@@ -84,35 +85,8 @@ interface SaleRow {
   source_as_of: string | null;
 }
 
-interface PermitRow extends Provenance {
-  id: number;
+interface MatchedPermitRow extends PermitRow {
   by_pin: number;
-  permit_number: string;
-  agency_id: string | null;
-  city_name: string | null;
-  permit_type: string | null;
-  sub_type: string | null;
-  work_type: string | null;
-  description: string | null;
-  status: string;
-  status_raw: string | null;
-  applied_on: string | null;
-  issued_on: string | null;
-  finaled_on: string | null;
-  address: string | null;
-  state_pin: string | null;
-  valuation_cents: number | null;
-  contractor_name: string | null;
-  contractor_license_number: string | null;
-  detail_url: string | null;
-}
-
-interface ContactRow {
-  permit_id: number;
-  role: string;
-  name: string;
-  license_number: string | null;
-  address: string | null;
 }
 
 interface InspectionRow extends Provenance {
@@ -127,7 +101,6 @@ interface InspectionRow extends Provenance {
   violation_count: number;
 }
 
-const dollars = (cents: number | null) => (cents === null ? null : cents / 100);
 const asOf = (row: Provenance) => row.source_as_of ?? row.fetched_at;
 const inList = (column: string) => `${column} IN (SELECT value FROM json_each(?))`;
 const matchedBy = (row: { by_pin: number }, pinMatch: string) => (row.by_pin === 1 ? pinMatch : 'address');
@@ -191,33 +164,6 @@ function toParcel(row: ParcelRow, matched: string, sales: SaleRow[]) {
   };
 }
 
-function toPermit(row: PermitRow, pinMatch: string, contacts: ContactRow[]) {
-  return {
-    matched_by: matchedBy(row, pinMatch),
-    permit_number: row.permit_number,
-    agency_id: row.agency_id,
-    city_name: row.city_name,
-    permit_type: row.permit_type,
-    sub_type: row.sub_type,
-    work_type: row.work_type,
-    description: row.description,
-    status: row.status,
-    status_raw: row.status_raw,
-    applied_on: row.applied_on,
-    issued_on: row.issued_on,
-    finaled_on: row.finaled_on,
-    address: row.address,
-    state_pin: row.state_pin,
-    valuation_dollars: dollars(row.valuation_cents),
-    contractor_name: row.contractor_name,
-    contractor_license_number: row.contractor_license_number,
-    contacts: contacts
-      .filter((contact) => contact.permit_id === row.id)
-      .map(({ role, name, license_number, address }) => ({ role, name, license_number, address })),
-    source: sourceRef(row.source_id, row.detail_url, asOf(row)),
-  };
-}
-
 function toInspection(row: InspectionRow, pinMatch: string) {
   return {
     matched_by: matchedBy(row, pinMatch),
@@ -246,7 +192,7 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
       .prepare(`SELECT * FROM parcel_sales WHERE ${inList('state_pin')} ORDER BY sale_date DESC`)
       .bind(pins)
       .all<SaleRow>(),
-    rows<PermitRow>(
+    rows<MatchedPermitRow>(
       db,
       `SELECT *, ${inList('state_pin')} AS by_pin FROM permits WHERE ${where}
         ORDER BY COALESCE(issued_on, applied_on) DESC, id DESC`,
@@ -260,15 +206,15 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
       limit,
     ),
   ]);
-  const { results: contacts } = await db
-    .prepare(`SELECT * FROM permit_contacts WHERE ${inList('permit_id')} ORDER BY id`)
-    .bind(JSON.stringify(permits.items.map((permit) => permit.id)))
-    .all<ContactRow>();
+  const contacts = await permitContacts(db, permits.items);
   const pinMatch = byPin ? 'state_pin' : 'state_pin_of_possible_match';
   return {
     notice: NOTICE,
     parcels: { items: parcels.items.map((row) => toParcel(row, byPin ? 'state_pin' : 'address', sales.results)), more: parcels.more },
-    permits: { items: permits.items.map((row) => toPermit(row, pinMatch, contacts)), more: permits.more },
+    permits: {
+      items: permits.items.map((row) => ({ matched_by: matchedBy(row, pinMatch), ...toPermit(row, contacts) })),
+      more: permits.more,
+    },
     inspections: { items: inspections.items.map((row) => toInspection(row, pinMatch)), more: inspections.more },
   };
 }

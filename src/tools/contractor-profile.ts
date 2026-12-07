@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { dollars, errorMessage, errorResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface ContractorProfileArgs {
@@ -101,7 +101,6 @@ interface BidRow extends Provenance {
   detail_url: string | null;
 }
 
-const dollars = (cents: number | null) => (cents === null ? null : cents / 100);
 const asOf = (row: Provenance) => row.source_as_of ?? row.fetched_at;
 const inList = (column: string) => `${column} IN (SELECT value FROM json_each(?))`;
 

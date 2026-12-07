@@ -1064,3 +1064,19 @@ PART 1 DISCOVERY COMPLETE
   it is bounded by at most 25 parcels and a few sales each. Next: `new_permits`.
 - DECISION: `property_profile` does not list inspection violations; `inspection_history` will. No inspections
   source is ingested yet, so that section stays empty until one is.
+- 2026-12-06, Part 1 build: `new_permits` tool chunk. `src/tools/new-permits.ts` registers `mndex_new_permits`:
+  permits issued (default) or applied for on or after a date, newest first by that date, removed rows left out,
+  filtered by city (exact, case-insensitive), county FIPS, words in the permit type, subtype or work type, words in
+  the description (LIKE escaped), status, minimum valuation in dollars, contractor name (through `normalizeName`
+  to `contractor_name_norm`, with a possible-match notice) or DLI license number (on the permit or a contact), 1 to
+  100 per page with a `next_cursor` keyset on (date, id). Each permit carries its contacts and source. The permit
+  row shape and contacts lookup moved to `src/tools/permits.ts` (property_profile uses it too; permits now also
+  show `county_fips`), and `Query` and one `dollars` helper moved to `src/tools/result.ts`. `migrations/0007_permits_applied_on.sql`
+  indexes `applied_on`, so the applied-date filter over about 1.3 million permits stays indexed like `issued_on`.
+  73 tests pass (new-permits, property-profile, contractor-profile, migrations, server, new-bids, search-bids); 100%
+  coverage of every changed tool file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome format; docs to update:
+  both fixed; optional shared `dollars` taken), PASS; post-test PASS. Not taken: tying a cursor to its date mode,
+  since a cursor reused across modes is caller misuse and only reorders paging. Next: `lookup_license`.
+- NEEDS-HUMAN: apply `migrations/0007_permits_applied_on.sql` (a new index only) to the remote D1 database with
+  the other migrations before deploying `mndex_new_permits`.
