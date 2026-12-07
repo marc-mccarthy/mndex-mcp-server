@@ -1022,3 +1022,12 @@ PART 1 DISCOVERY COMPLETE
   `license_changes`.
 - DECISION: `search_bids` pages by offset, not a keyset, because its sort key (`due_at`) can be null and changes
   direction with the status filter; the table is small (about 15,000 rows), so offsets stay cheap.
+- 2026-12-06, Part 1 build: `license_changes` tool chunk. `src/tools/license-changes.ts` registers
+  `mndex_license_changes`: license_events seen since a date or UTC time, newest first, joined to the license (removed
+  licenses included, so `removed` events show), filtered by kind of change, new status (status changes only, so
+  `expired` lists lapsed licenses), license type, subtype or city (exact, case-insensitive) or five-digit ZIP (ZIP+4
+  matches), 1 to 100 per page with a `next_cursor` keyset on (observed_at, event id). Each change carries old and new
+  value, the license and its source (DLI export link, as-of the export's Last-Modified, else fetched_at). 13 tests
+  pass (license-changes, server); 100% coverage of the new file; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome
+  format: fixed), PASS; post-test PASS. Next: `contractor_profile`.

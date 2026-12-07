@@ -30,7 +30,7 @@ const statusText = (database: string, sources: unknown[] = []) => [
 describe('mndex_status', () => {
   it('is listed with the other tools, all read-only', async () => {
     const { tools } = await callStatus(envWith(NO_SOURCES));
-    expect(tools.tools.map((tool) => tool.name)).toEqual(['mndex_status', 'mndex_new_bids', 'mndex_search_bids']);
+    expect(tools.tools.map((tool) => tool.name)).toEqual(['mndex_status', 'mndex_new_bids', 'mndex_search_bids', 'mndex_license_changes']);
     for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
   });
 

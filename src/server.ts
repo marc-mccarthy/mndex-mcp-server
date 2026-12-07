@@ -1,5 +1,6 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
+import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
@@ -64,6 +65,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => searchBids(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_license_changes',
+    {
+      title: 'License changes',
+      description:
+        'Minnesota DLI contractor and trade licenses added, changed, lapsed, revoked, suspended, flagged for enforcement or dropped since a date, newest first. Filter by kind of change, new status, license type, subtype, city or ZIP. Each change carries the license, its source name, link and as-of date.',
+      inputSchema: licenseChangesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => licenseChanges(env.DB, args),
   );
   return server;
 }
