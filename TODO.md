@@ -104,9 +104,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `dli-licenses` (unknown status "Withdrawn"), `open-parcels` (a parcel with no PIN), `connex` (an unexpected
       OneOffice host); `metrogis-parcels` lost its connection. Make every loader skip and count bad records instead
       of failing the source, and report the count in `mndex_status`. Full list when the run finishes.
-- [ ] T-033 @ai A source that keeps failing is retried every hourly tick with no back-off (`saveError` in
-      src/ingest/scheduler.ts keeps `next_due_at`). Back off after repeated failures so a blocked site is not asked
-      24 times a day.
 
 ## Ideas
 
@@ -118,6 +115,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-033 A failing source now waits 6 hours, or its own interval if shorter, before the next try, instead of
+      being retried every hourly tick (2026-12-07).
 - [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
       naming MNdex's home page instead of a personal contact (2026-12-07).
 - [x] Deploy setup (2026-12-07): D1 `mndex-mcp-server`, KV `mndex-mcp-server-oauth`, Cloudflare token

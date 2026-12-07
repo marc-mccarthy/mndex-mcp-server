@@ -67,6 +67,8 @@ const TICK_QUERIES = 900;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
+// A failing source waits this long, or its own interval if shorter, so a blocked site is not asked every hour.
+const ERROR_RETRY_HOURS = 6;
 
 interface StateRow {
   source_id: string;
@@ -157,9 +159,9 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
   return db
     .prepare(
       `INSERT INTO ingest_state (source_id, next_due_at, last_error) VALUES (?, ?, ?)
-       ON CONFLICT (source_id) DO UPDATE SET last_error = excluded.last_error`,
+       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error`,
     )
-    .bind(source.id, isoSeconds(now), message)
+    .bind(source.id, isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS)), message)
     .run();
 }
 

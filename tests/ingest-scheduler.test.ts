@@ -152,7 +152,7 @@ describe('runIngest', () => {
     expect(await state(env)).toMatchObject([{ source_id: 'big', cursor: 'c', next_due_at: '2026-12-06T15:00:00Z', last_success_at: null }]);
   });
 
-  it('records a failure, keeps the cursor and goes on to the next source', async () => {
+  it('records a failure, keeps the cursor, waits before retrying and goes on to the next source', async () => {
     const env = { DB: createTestDb() } as Env;
     await env.DB.prepare("INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('bad', 'keep', '2026-12-06T00:00:00Z')").run();
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -165,6 +165,7 @@ describe('runIngest', () => {
           throw new Error('HTTP 503');
         }),
         source('worse', () => Promise.reject('down')),
+        source('hourly', () => Promise.reject('down'), 1),
         good,
       ],
       noFetch,
@@ -172,12 +173,17 @@ describe('runIngest', () => {
     expect(log).toHaveBeenCalledWith('[mndex] ingest bad failed: HTTP 503');
     log.mockRestore();
     const rows = await state(env);
-    expect(rows.find((row) => row.source_id === 'bad')).toMatchObject({ cursor: 'keep', last_error: 'HTTP 503' });
+    expect(rows.find((row) => row.source_id === 'bad')).toMatchObject({
+      cursor: 'keep',
+      last_error: 'HTTP 503',
+      next_due_at: '2026-12-06T21:00:00Z',
+    });
     expect(rows.find((row) => row.source_id === 'worse')).toMatchObject({
       cursor: null,
       last_error: 'down',
-      next_due_at: '2026-12-06T15:00:00Z',
+      next_due_at: '2026-12-06T21:00:00Z',
     });
+    expect(rows.find((row) => row.source_id === 'hourly')).toMatchObject({ next_due_at: '2026-12-06T16:00:00Z' });
     expect(good.run).toHaveBeenCalled();
   });
 

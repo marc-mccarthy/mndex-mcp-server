@@ -63,7 +63,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
-  saves its cursor in `ingest_state`, then marks the tick finished and
+  saves its cursor in `ingest_state` (a failing source waits 6 hours, or its own interval if shorter, before the
+  next try), then marks the tick finished and
   runs `pushAlerts` in the remaining query budget; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
