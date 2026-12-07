@@ -6,6 +6,8 @@ import { hasBudget, type IngestContext, type IngestResult, type IngestSource } f
 export const SOURCE_ID = 'state-register';
 export const INDEX_URL = 'https://www.revisor.mn.gov/state_register/';
 const BID_SECTIONS = new Set(['State Contracts', 'Non-State Public Bids, Contracts & Grants']);
+export const MEETING_SECTION = 'Official Notices';
+const READ_SECTIONS = new Set([...BID_SECTIONS, MEETING_SECTION]);
 // mn.gov/robots.txt: `Visit-time: 0000-1200` (UTC); the issue PDFs live on mn.gov.
 const VISIT_END_HOUR_UTC = 12;
 // Font sizes of the Register's layout: section 24, agency 16, division 14, notice title 12.5, body 10, footer 12.
@@ -78,6 +80,17 @@ const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
     content_hash = excluded.content_hash, ${COLUMNS.map((column) =>
       column === 'posted_at' ? 'posted_at = opportunities.posted_at' : `${column} = excluded.${column}`,
     ).join(', ')}
+  RETURNING changed_at`;
+const MEETING_COLUMNS = ['agency_id', 'body', 'meeting_date', 'meeting_time_text', 'title', 'agenda_text', 'detail_url'] as const;
+export type Meeting = Record<(typeof MEETING_COLUMNS)[number], string | null>;
+const MEETING_UPSERT = `INSERT INTO meetings (${provenance}, ${MEETING_COLUMNS.join(', ')})
+  VALUES (${Array(7 + MEETING_COLUMNS.length)
+    .fill('?')
+    .join(', ')})
+  ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at,
+    source_as_of = excluded.source_as_of, removed_at = NULL,
+    changed_at = CASE WHEN meetings.content_hash = excluded.content_hash THEN meetings.changed_at ELSE excluded.changed_at END,
+    content_hash = excluded.content_hash, ${MEETING_COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
   RETURNING changed_at`;
 const CLOSE_PAST_DUE = `UPDATE opportunities SET status = 'closed' WHERE source_id = ? AND status = 'open' AND due_at < ?`;
 
@@ -158,8 +171,9 @@ interface Draft {
   body: string[];
 }
 
-// Notices of the two bid sections: an agency heading, an optional division, then one or more titles, each with its
-// body. A notice runs on across pages until the next heading, a change of section or an advertisement.
+// Notices of the two bid sections and Official Notices: an agency heading, an optional division, then one or more
+// titles, each with its body. A notice runs on across pages until the next heading, a change of section or an
+// advertisement. Layout errors throw only in the bid sections, so an odd Official Notice never stops the bids.
 export function parseIssue(items: TextItem[], issue: Issue): Notice[] {
   const where = `${SOURCE_ID}: issue ${issue.volume}:${issue.number}`;
   const drafts: Draft[] = [];
@@ -188,18 +202,20 @@ export function parseIssue(items: TextItem[], issue: Issue): Notice[] {
       }
       continue;
     }
-    if (!BID_SECTIONS.has(section)) continue;
+    if (!READ_SECTIONS.has(section)) continue;
+    const strict = BID_SECTIONS.has(section);
     const kind = kindOf(line.size);
     if (kind === 'agency') {
       if (previous === 'agency') agency = `${agency} ${line.text}`;
       else [agency, division, open] = [line.text, null, false];
     } else if (kind === 'body') {
       if (open) drafts[drafts.length - 1].body.push(line.text);
-      else if (previous === 'agency' || previous === 'division') {
+      else if (strict && (previous === 'agency' || previous === 'division')) {
         throw new Error(`${where} page ${line.page}: "${agency}" has text before any notice title`);
       }
     } else if (agency === null) {
-      throw new Error(`${where} page ${line.page}: heading "${line.text}" has no agency above it`);
+      if (strict) throw new Error(`${where} page ${line.page}: heading "${line.text}" has no agency above it`);
+      continue;
     } else if (kind === 'division') {
       division = previous === 'division' ? `${division} ${line.text}` : line.text;
       open = false;
@@ -211,7 +227,8 @@ export function parseIssue(items: TextItem[], issue: Issue): Notice[] {
     previous = kind;
   }
   // A bid section with no notice means the layout changed under the parser.
-  if (bidSections > 0 && drafts.length === 0) throw new Error(`${where}: its bid sections hold no notice the parser can read`);
+  if (bidSections > 0 && !drafts.some((draft) => BID_SECTIONS.has(draft.section)))
+    throw new Error(`${where}: its bid sections hold no notice the parser can read`);
   return drafts.map((draft) => ({ ...draft, title: joinLines(draft.title), body: joinLines(draft.body) }));
 }
 
@@ -324,6 +341,38 @@ export function toOpportunity(notice: Notice, issue: Issue, pdfUrl: string, now:
   };
 }
 
+const MEETING_TITLE = /\b(?:meetings?|hearings?)\b/i;
+const MEETING_WORDS = /\b(?:meets?|meeting|hearing|held|convene)\b/i;
+const NEAR_MEETING_WORD = 80;
+
+// The first date printed after a meeting word, with the time printed nearest it.
+export function meetingDate(body: string, issueDate: string): { date: string; time: string | null } | null {
+  for (const date of body.matchAll(DATE)) {
+    if (!MEETING_WORDS.test(body.slice(Math.max(0, date.index - NEAR_MEETING_WORD), date.index))) continue;
+    return { date: dayOf(date, issueDate), time: nearestTime(body, date.index, date.index + date[0].length) };
+  }
+  return null;
+}
+
+// An Official Notice is a meeting when its title names a meeting or hearing and its body gives the date.
+export function toMeeting(notice: Notice, issue: Issue, pdfUrl: string): { id: string; meeting: Meeting } | null {
+  if (notice.section !== MEETING_SECTION || !MEETING_TITLE.test(notice.title)) return null;
+  const when = meetingDate(notice.body, issue.date);
+  if (when === null) return null;
+  return {
+    id: `${recordId(notice)}:${when.date}`,
+    meeting: {
+      agency_id: agencyId(notice.agency),
+      body: notice.agency,
+      meeting_date: when.date,
+      meeting_time_text: when.time,
+      title: notice.title,
+      agenda_text: notice.body,
+      detail_url: `${pdfUrl}#page=${notice.page - issue.firstPage + 1}`,
+    },
+  };
+}
+
 async function get(fetch: SourceFetch, url: string): Promise<Response> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${url} answered HTTP ${response.status}`);
@@ -347,16 +396,24 @@ export async function readIssue(fetch: SourceFetch, issue: Issue): Promise<{ pdf
 }
 
 async function writeIssue(context: IngestContext, issue: Issue, pdfUrl: string, notices: Notice[]): Promise<number> {
-  const rows = new Map(notices.map((notice) => [recordId(notice), toOpportunity(notice, issue, pdfUrl, context.now)]));
-  if (rows.size === 0) return 0;
-  const { db, now } = context;
-  const statements = await Promise.all(
-    [...rows].map(async ([id, row]) => {
-      const values = COLUMNS.map((column) => row[column]);
-      const hash = await contentHash(COLUMNS.filter((column) => !UNHASHED.has(column)).map((column) => row[column]));
-      return db.prepare(UPSERT).bind(SOURCE_ID, id, now, issue.date, hash, now, now, ...values);
+  const bids = notices.filter((notice) => notice.section !== MEETING_SECTION);
+  const rows = new Map(bids.map((notice) => [recordId(notice), toOpportunity(notice, issue, pdfUrl, context.now)]));
+  const meetings = new Map(
+    notices.flatMap((notice) => {
+      const found = toMeeting(notice, issue, pdfUrl);
+      return found === null ? [] : [[found.id, found.meeting] as const];
     }),
   );
+  if (rows.size === 0 && meetings.size === 0) return 0;
+  const { db, now } = context;
+  const bind = async <C extends string>(sql: string, columns: readonly C[], id: string, row: Record<C, string | null>) => {
+    const hash = await contentHash(columns.filter((column) => !UNHASHED.has(column)).map((column) => row[column]));
+    return db.prepare(sql).bind(SOURCE_ID, id, now, issue.date, hash, now, now, ...columns.map((column) => row[column]));
+  };
+  const statements = await Promise.all([
+    ...[...rows].map(([id, row]) => bind(UPSERT, COLUMNS, id, row)),
+    ...[...meetings].map(([id, meeting]) => bind(MEETING_UPSERT, MEETING_COLUMNS, id, meeting)),
+  ]);
   const results = await db.batch<{ changed_at: string }>(statements);
   context.budget.queriesLeft -= 1;
   return results.filter((result) => result.results[0]?.changed_at === now).length;

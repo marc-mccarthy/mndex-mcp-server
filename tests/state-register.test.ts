@@ -8,12 +8,15 @@ import {
   dueDate,
   INDEX_URL,
   type Issue,
+  MEETING_SECTION,
+  meetingDate,
   newestVolume,
   parseIssue,
   readIssue,
   SOURCE_ID,
   solicitationType,
   stateRegister,
+  toMeeting,
   toOpportunity,
   volumeIssues,
 } from '../src/ingest/state-register.js';
@@ -135,8 +138,11 @@ describe('newestVolume and volumeIssues', () => {
 });
 
 describe('parseIssue and toOpportunity', () => {
-  it('cuts the two bid sections into notices and maps each to an opportunity', async () => {
-    const notices = parseIssue(await readPdfText(await issuePdf(FIXTURE.issue.pages, 17)), ISSUE);
+  it('cuts the bid sections and Official Notices into notices and maps each bid to an opportunity', async () => {
+    const all = parseIssue(await readPdfText(await issuePdf(FIXTURE.issue.pages, 17)), ISSUE);
+    expect(all[0]).toMatchObject({ section: MEETING_SECTION, title: 'Notice of Hearing on Sample Rules' });
+    expect(toMeeting(all[0], ISSUE, PDF_URL)).toBeNull();
+    const notices = all.slice(1);
     expect(notices.map(({ section, page, agency, division }) => [section, page, agency, division])).toEqual([
       ['State Contracts', 17, 'Department of Examples', 'Sample Services Division'],
       ['State Contracts', 18, 'Department of Samples', null],
@@ -251,7 +257,7 @@ describe('readIssue', () => {
     const site = fakeSite({ 99: [SECOND] });
     const issue = { ...ISSUE, url: `${INDEX_URL}99/2/` };
     const { pdfUrl: url, notices } = await readIssue(site.fetch, issue);
-    expect([url, notices.length]).toEqual([pdfUrl(99, 2), 5]);
+    expect([url, notices.length]).toEqual([pdfUrl(99, 2), 6]);
     const moved: SourceFetch = async () => new Response('gone', { status: 200 });
     await expect(readIssue(moved, issue)).rejects.toThrow(
       'state-register: https://www.revisor.mn.gov/state_register/99/2/ answered HTTP 200 without a redirect to the issue PDF',
@@ -357,5 +363,78 @@ describe('stateRegister.run', () => {
     expect(await stateRegister.run(context(db, fakeSite({ 99: [quiet] }).fetch, NOW))).toMatchObject({ done: true, rowsChanged: 0 });
     const down = fakeSite({ 99: [FIRST] }, { [INDEX_URL]: 500 });
     await expect(stateRegister.run(context(db, down.fetch, NOW))).rejects.toThrow(`state-register: ${INDEX_URL} answered HTTP 500`);
+  });
+});
+
+const NOTICES_PAGE: PrintedLine[] = [
+  [24, 'Official Notices'],
+  [10, 'Boilerplate before any agency.'],
+  [12.5, 'Stray Title Before Any Agency'],
+  [16, 'Sample Board of Examples'],
+  [10, 'Text before any notice title.'],
+  [12.5, 'Official Meeting Notice'],
+  [10, 'The Sample Board of Examples will meet on Thursday, January 21, 2099, at 12:00 p.m. in Room 10.'],
+  [12.5, 'Notice of Public Hearing on a Sample Grant'],
+  [10, 'Written comments close January 15. A public hearing will be'],
+  [10, 'held January 28 at 6:30 p.m. at Example Hall.'],
+  [12.5, 'Notice of Sample Rates'],
+  [10, 'The rates change on February 1, 2099.'],
+];
+
+async function meetingRows(db: D1Database) {
+  const result = await db
+    .prepare(`SELECT * FROM meetings WHERE source_id = ? ORDER BY meeting_date`)
+    .bind(SOURCE_ID)
+    .all<Record<string, unknown>>();
+  return result.results;
+}
+
+describe('Official Notices', () => {
+  it('reads the meeting date and nearest time after a meeting word', () => {
+    expect(meetingDate('Comments close March 1, 2099. The board meets March 3, 2099 at 9 a.m.', '2099-01-01')).toEqual({
+      date: '2099-03-03',
+      time: '9:00 AM',
+    });
+    expect(meetingDate('The hearing is on March 3.', '2099-01-01')).toEqual({ date: '2099-03-03', time: null });
+    expect(meetingDate('No date here.', '2099-01-01')).toBeNull();
+  });
+
+  it('stores only meeting and hearing notices with a date, skipping odd layout instead of failing', async () => {
+    const db = createTestDb();
+    const issue: SiteIssue = { ...FIRST, pages: [NOTICES_PAGE] };
+    const first = await stateRegister.run(context(db, fakeSite({ 99: [issue] }).fetch, '2099-01-05T06:00:00Z'));
+    expect(first).toMatchObject({ done: true, rowsChanged: 2 });
+    expect(await rows(db)).toEqual([]);
+    const stored = await meetingRows(db);
+    expect(stored).toEqual([
+      expect.objectContaining({
+        source_record_id: expect.stringMatching(/:official meeting notice:2099-01-21$/),
+        agency_id: expect.any(String),
+        body: 'Sample Board of Examples',
+        meeting_date: '2099-01-21',
+        meeting_time_text: '12:00 PM',
+        title: 'Official Meeting Notice',
+        agenda_text: NOTICES_PAGE[6][1],
+        detail_url: `${pdfUrl(99, 1)}#page=1`,
+        source_as_of: '2099-01-04',
+      }),
+      expect.objectContaining({
+        source_record_id: expect.stringMatching(/:notice of public hearing on a sample grant:2099-01-28$/),
+        meeting_date: '2099-01-28',
+        meeting_time_text: '6:30 PM',
+        agenda_text: `${NOTICES_PAGE[8][1]} ${NOTICES_PAGE[9][1]}`,
+      }),
+    ]);
+
+    const republished: SiteIssue = { ...SECOND, pages: [NOTICES_PAGE] };
+    const site = fakeSite({ 99: [issue, republished] });
+    const second = await stateRegister.run(context(db, site.fetch, NOW, { cursor: first.cursor }));
+    expect(second.rowsChanged).toBe(0);
+    expect((await meetingRows(db))[0]).toMatchObject({
+      changed_at: '2099-01-05T06:00:00Z',
+      fetched_at: NOW,
+      source_as_of: '2099-01-11',
+      detail_url: `${pdfUrl(99, 2)}#page=1`,
+    });
   });
 });

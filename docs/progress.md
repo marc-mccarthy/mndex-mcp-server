@@ -2292,3 +2292,14 @@ PART 3 DISCOVERY COMPLETE
   (now throws) and removed an untested duplicate-row skip. The after-tests verifier passed; 16 tests, lint,
   typechecks and `pnpm local:smoke` pass.
   Next: Part 3 build, `state-register` Official Notices into meetings, then the Part 3 tools.
+- 2026-12-07, Part 3 build: `state-register` Official Notices into meetings (`src/ingest/state-register.ts`):
+  `parseIssue` also reads the Official Notices section; a notice whose title names a meeting or hearing and whose
+  body prints a date after a meeting word becomes a meetings row (keyed like a bid notice plus the meeting date,
+  time nearest the date, agency as `body`, the body as `agenda_text`, the page link as `detail_url`), written in
+  the same batch as the issue's bids. Tests in tests/state-register.test.ts.
+  DECISION: layout errors (a heading with no agency, text before any title) skip the line in Official Notices and
+  stay errors in the bid sections, so an odd notice never stops bid ingestion. The section's layout was not checked
+  against a live issue: mn.gov's robots.txt visit time (00:00 to 12:00 UTC) had passed; the first weekly run
+  checks it, and `mndex_status` shows any error.
+  Both verifiers passed; 17 tests, lint, typechecks and `pnpm local:smoke` pass.
+  Next: Part 3 build, the Part 3 tools (docs/tool-ideas.md), starting with upcoming_meetings.

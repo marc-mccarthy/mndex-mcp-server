@@ -4,7 +4,7 @@ Created: 2026-12-06 · Last updated: 2026-12-07
 
 The official weekly publication of the Executive Branch (Minn. Stat. ch. 14, Minn. R. ch. 1400), published
 every Monday by the Department of Administration's Communications Division. Registry entry:
-`state-register`. MNdex reads two of its sections:
+`state-register`. MNdex reads three of its sections:
 
 - **State Contracts**: state agency professional/technical solicitations. Formal ones (estimated value over
   $50,000) "must be published in the State Register"; informal ones ($5,000 to $50,000) may be published here
@@ -12,8 +12,7 @@ every Monday by the Department of Administration's Communications Division. Regi
   notices (Minnesota State, MnDOT P/T contracting).
 - **Non-State Public Bids, Contracts & Grants**: bids, RFPs and RFQs from any tax-supported body (watershed
   districts, the Metropolitan Airports Commission, school districts) and their construction managers.
-
-- **Official Notices** (Part 3, not yet read): state boards' and agencies' meeting notices and public hearings.
+- **Official Notices** (Part 3, into meetings): state boards' and agencies' meeting notices and public hearings.
   Issue 51:22 (SR pages 707 to 709) held five: an "Official Meeting Notice" of the Executive Council, State Board
   of Investment and Land Exchange Board ("will meet on Thursday, December 10, 2026, at 12:00 p.m."), a DEED
   notice of public hearing on a Minnesota Forward Fund award (place, time, project, amount), a DHS Medical
@@ -128,6 +127,15 @@ and an index).
   deadline matching the printed text. One Lake Superior College notice in 51:5 prints "August 7, 2025" for a
   2026 deadline and is stored as printed.
 - The PDF is up to about 20 MB, under the Worker's 128 MB memory.
+- Official Notices go to meetings, read in the same pass as the bids. A notice is a meeting when its title names a
+  meeting or hearing and its body prints a date within 80 characters after a meeting word ("meet", "meeting",
+  "hearing", "held", "convene"); the first such date is `meeting_date` and the time printed nearest it is
+  `meeting_time_text` (`12:00 PM`). Others (rate notices, application notices) are skipped. Keyed like a bid
+  notice plus the meeting date, since a board reuses its title every meeting. The agency heading is `body`, the
+  whole body `agenda_text`, the page link `detail_url` (unhashed, follows the latest issue). A heading with no
+  agency or text before any title in this section is skipped instead of failing the run, so an odd notice never
+  stops the bids; the layout checks stay strict in the bid sections. The section's layout was not checked against
+  a live issue when this was built (mn.gov's visit time had passed).
 
 ## Join keys
 
