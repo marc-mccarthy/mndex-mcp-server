@@ -1722,3 +1722,16 @@ PAID LAUNCH COMPLETE
   or sells real estate, appraiser and insurance licensee lists, and on what reuse terms.
   Next: Part 2, MDH licensed facilities (health.state.mn.us directory), MPCA facility permits, liquor licenses
   (Alcohol and Gambling Enforcement) and city business licenses.
+- 2026-12-07, Part 2 discovery: `mngeo-health-facilities` (MDH licensed health facilities). The MDH Health Care
+  Provider Directory (every facility type, daily CSV) answers `pnpm capture` and WebFetch with 403. MnGeo publishes
+  two layers built from it on the Geospatial Commons: Minnesota Hospitals (142 rows) and Licensed Nursing and
+  Boarding Care Homes (359 rows), ArcGIS FeatureServers with facility name, address, phone, administrator, legal
+  form and provider type, rebuilt annually. Terms: "Access Constraints: None" and an as-is disclaimer; the nursing
+  layer cites a DHS disclaimer not yet read. `cost_model: free`, `automation_allowed: unclear`, `status: verified`,
+  priority 3, stored (administrator names go to people_index). Samples, fixture, capture, source doc, registry,
+  catalog, coverage and access options added.
+  DECISION: Part 2 sources are mapped in docs/schema/normalized.md in one schema step at the end of Part 2
+  discovery, as earlier Part 2 sources were.
+  NEEDS-HUMAN: delete the uncommitted `captures/mdh-facilities/` (a 403 and ArcGIS Hub page assets, not data).
+  Next: Part 2, MPCA facility permits (What's in My Neighborhood / environmental data), liquor licenses (Alcohol and
+  Gambling Enforcement), city business licenses.

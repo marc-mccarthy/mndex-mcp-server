@@ -2213,3 +2213,29 @@
   status: needs-human
   priority: 2
   notes: The Sircon Minnesota Other Businesses page (https://www.sircon.com/landingPages/states/minnesota/otherBiz/content.jsp) says its License Inquiry Service verifies "the license of an abstracter, athlete agent, bullion dealer/representative, copper seller, or debt collector"; real estate and appraiser licensing moved there from PULSE (www.pulseportal.com, now a Vertafore page linking to Sircon); insurance producers are licensed through Sircon too. The terms bar building a database from the content, so the inquiry service was never fetched. pnpm capture loaded www.pulseportal.com once before the terms were read (captures/commerce-licenses). Commerce pages on mn.gov answer automated clients with the ShieldSquare challenge (see mn-licensing-boards).
+- id: mngeo-health-facilities
+  name: Minnesota Hospitals and Licensed Nursing and Boarding Care Homes (Geospatial Commons layers from the MDH provider directory)
+  agency: Minnesota Geospatial Information Office (MnGeo), from the Minnesota Department of Health (MDH) Directory of Licensed and Certified Health Care Providers
+  part: 2
+  audience: B2B sales teams selling to health care facilities, insurers, lenders, families vetting a care home
+  level: state
+  record_type: license
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer/0
+  auth: none
+  terms_summary: 'Metadata: "Access Constraints: None"; "Use Constraints: The use of this data is conditioned on acceptance of the MDH terms and conditions in the Distribution Liability section", which is a warranty disclaimer only ("Data is provided \"as-is\" ... MDH shall not be liable for any activity involving the data"); the nursing layer instead cites the DHS disclaimer at https://licensinglookup.dhs.state.mn.us/Disclaimer.aspx (not read)'
+  terms_url: https://operations.gis.data.mn.gov/api/publicdownload/download/494/metadata.pdf
+  automation_allowed: unclear
+  better_route: the full MDH Health Care Provider Directory CSV (every facility type, updated daily) at https://www.health.state.mn.us/facilities/regulation/directory/providersearch.html, which answers automated clients with 403
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: annually (hospitals metadata "Maintenance and Update Frequency - Annually"; both layers rebuilt 2026-09-17/18)
+  incremental_strategy: full refresh of both layers (142 + 359 rows, two queries with resultRecordCount up to 2000) monthly, content_hash per row, removed_at for dropped rows
+  est_records: 142 hospital rows, 359 nursing and boarding care home rows
+  join_keys: hfid (MDH directory id; repeats per provider type, so key on hfid plus provider_type), facility name and address (name_norm, address_norm), administrator name (person)
+  sample_path: samples/mngeo-health-facilities/
+  fixture_path: fixtures/mngeo-health-facilities.json
+  status: verified
+  priority: 3
+  notes: Both layers share the fields objectid, hfid, name, address, city, state, zip (integer), telephone (integer), adminstrator (sic), license_type (the owner's legal form, e.g. NONPROFIT CORPORATION), provider_type. Text values are cut at 30 (name) and 40 (provider_type) characters, e.g. "ALLINA HEALTH RESTORATIVE SUIT", "SKILLED NURSING FACILITY/NURSING FACILIT". No license number, status, dates or capacity. objectid is not stable across rebuilds. The nursing layer's "provider type" separates nursing homes from boarding care homes. Only hospitals and nursing homes; home care, assisted living and other MDH facility types are only in the MDH directory, which returns 403 to automated clients (pnpm capture and WebFetch, 2026-12-07; captures/mdh-facilities left uncommitted). Administrator names go to people_index. Schema mapping waits for the Part 2 schema chunk.

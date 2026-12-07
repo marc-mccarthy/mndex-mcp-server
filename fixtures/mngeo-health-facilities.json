@@ -1,0 +1,78 @@
+{
+  "hospitals": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPoint",
+    "spatialReference": { "wkid": 26915 },
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "hfid": 9001,
+          "name": "EXAMPLE GENERAL HOSPITAL",
+          "address": "100 EXAMPLE STREET",
+          "city": "SAMPLETON",
+          "state": "MN",
+          "zip": 55100,
+          "telephone": 6125550100,
+          "adminstrator": "PAT EXAMPLE",
+          "license_type": "NONPROFIT CORPORATION",
+          "provider_type": "HOSPITAL"
+        }
+      },
+      {
+        "attributes": {
+          "objectid": 2,
+          "hfid": 9001,
+          "name": "EXAMPLE GENERAL HOSPITAL",
+          "address": "100 EXAMPLE STREET",
+          "city": "SAMPLETON",
+          "state": "MN",
+          "zip": 55100,
+          "telephone": 6125550100,
+          "adminstrator": "LEE SAMPLE",
+          "license_type": "NONPROFIT CORPORATION",
+          "provider_type": "ORGAN PROCUREMENT"
+        }
+      }
+    ]
+  },
+  "nursingBoarding": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPoint",
+    "spatialReference": { "wkid": 26915 },
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "hfid": 9002,
+          "name": "SAMPLE LAKES CARE CENTER",
+          "address": "200 SAMPLE AVENUE NW",
+          "city": "TESTVILLE",
+          "state": "MN",
+          "zip": 56400,
+          "telephone": 2185550199,
+          "adminstrator": "JORDAN TEST",
+          "license_type": "CORPORATION",
+          "provider_type": "SKILLED NURSING FACILITY/NURSING FACILIT"
+        }
+      },
+      {
+        "attributes": {
+          "objectid": 2,
+          "hfid": 9003,
+          "name": "EXAMPLE BOARDING CARE HOME",
+          "address": "300 EXAMPLE ROAD",
+          "city": "SAMPLETON",
+          "state": "MN",
+          "zip": 55100,
+          "telephone": 6125550111,
+          "adminstrator": "CASEY DEMO",
+          "license_type": "LIMITED LIABILITY COMPANY",
+          "provider_type": "BOARDING CARE HOME"
+        }
+      }
+    ]
+  }
+}

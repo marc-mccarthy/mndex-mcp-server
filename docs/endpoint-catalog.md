@@ -1256,3 +1256,17 @@ read; the licensee lists are paid orders.
 Vertafore's terms allow only personal, non-commercial use and forbid building a database from the content. The
 PULSE home page was captured once before the terms were read; its `errors/500.jsp` row comes from a wrong guessed
 inquiry path.
+
+### mngeo-health-facilities
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer/0/query` | `unclear` | sample, capture | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0/query` | `unclear` | sample, capture | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/494/metadata.pdf`, `https://operations.gis.data.mn.gov/api/publicdownload/download/495/metadata.pdf` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/494/health_facility_hospitals.zip`, `https://operations.gis.data.mn.gov/api/publicdownload/download/495/health_facility_nursing_boarding.zip` | `unclear` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `unclear` | docs | not built |
+| GET    | `https://www.health.state.mn.us/facilities/regulation/directory/providersearch.html` | `unclear` | docs | not built |
+
+The last row is the full MDH directory, which answered automated clients with 403.
