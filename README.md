@@ -68,8 +68,9 @@ feed live (answers kept 15 minutes), soonest start first, by road, words, status
 direction, mileposts and lane impact; `mndex_school_info` finds public and nonpublic schools live from the
 Department of Education's school locations (answers kept a day) by name, city, county, district, type or a point
 and radius, with each public school's NCES enrollment by grade and race, teachers and lunch eligibility, and for a
-point the district and attendance-area schools that serve it. Each record comes with its source name, link and
-as-of date.
+point the district and attendance-area schools that serve it; `mndex_transit_departures` gives the next departures
+and alerts at a Twin Cities transit stop from Metro Transit's NexTrip (answers kept 30 seconds), by stop number and
+optional route. Each record comes with its source name, link and as-of date.
 
 ## Use
 

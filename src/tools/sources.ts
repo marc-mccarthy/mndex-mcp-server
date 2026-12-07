@@ -182,6 +182,7 @@ export const LIVE_SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde',
   },
   'nces-ccd': { name: 'NCES Common Core of Data, public school characteristics', url: 'https://nces.ed.gov/ccd/' },
+  'metro-transit': { name: 'Metro Transit NexTrip real-time departures', url: 'https://svc.metrotransit.org/' },
 };
 
 export interface SourceRef {

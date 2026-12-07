@@ -2353,3 +2353,14 @@ PART 3 DISCOVERY COMPLETE
   tests (with tests/server.test.ts and the two road tool tests), lint, typechecks and `pnpm local:smoke` pass.
   Per-file coverage needs a permission this run lacks; `pnpm test:coverage` runs at the end.
   Next: Part 3 build, `transit_departures` (`metro-transit` live).
+- 2026-12-07, Part 3 build: `mndex_transit_departures` (`src/tools/transit-departures.ts`): live over Metro
+  Transit NexTrip `/nextrip/{stop_id}`: the stop, its alerts and its departures (route, direction, destination,
+  time, real-time flag, gate, terminal, agency, trip) in NexTrip's order, optionally one route by number or name,
+  each answer kept 30 seconds in live_cache. Tests in tests/transit-departures.test.ts.
+  DECISION: departures by stop number only. Stops by street (`/nextrip/stopid/{street}`) was never sampled and the
+  spec gives only a string map, so its shape is unknown; it waits on a sample. docs/tool-ideas.md updated.
+  Both verifiers passed (their wording notes taken: no "soonest first" claim, since the code keeps NexTrip's
+  order); 13 tests (with tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass; the after-tests
+  verifier measured 100% coverage of the new file.
+  Next: Part 3 build, `air_quality` (waits on the owner's AirNow form; check docs/progress.md), else
+  `impaired_waters` (`mpca-impaired-waters` live).

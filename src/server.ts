@@ -22,6 +22,7 @@ import { schoolInfo, schoolInfoInput } from './tools/school-info.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
+import { transitDepartures, transitDeparturesInput } from './tools/transit-departures.js';
 import { upcomingMeetings, upcomingMeetingsInput } from './tools/upcoming-meetings.js';
 import { vendorPayments, vendorPaymentsInput } from './tools/vendor-payments.js';
 import {
@@ -378,6 +379,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     (args) => metered(() => schoolInfo(env, args)),
+  );
+  server.registerTool(
+    'mndex_transit_departures',
+    {
+      title: 'Transit departures',
+      description:
+        "Next departures at a Twin Cities transit stop from Metro Transit's NexTrip, fetched live and kept 30 seconds, in NexTrip's order, for Metro Transit and the other agencies NexTrip carries (Minnesota Valley, Maple Grove, Plymouth, SouthWest Transit, the airport, the University of Minnesota). Give the stop number from the stop sign, and optionally a route. Each departure carries its route, direction, destination, time, whether the time is real time or scheduled, and the stop's alerts, with the source name, link and as-of time.",
+      inputSchema: transitDeparturesInput,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) => metered(() => transitDepartures(env, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
