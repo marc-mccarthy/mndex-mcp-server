@@ -6,6 +6,7 @@ import { bloomingtonPermits } from './bloomington-permits.js';
 import { brooklynParkPermits } from './brooklyn-park-permits.js';
 import { burnsvillePermits } from './burnsville-permits.js';
 import { connex } from './connex.js';
+import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { hennepinSeptic } from './hennepin-septic.js';
@@ -66,6 +67,7 @@ export const SOURCES: IngestSource[] = [
   burnsvillePermits,
   moorheadPermits,
   ramseyCountyOpportunities,
+  dakotaCountyBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

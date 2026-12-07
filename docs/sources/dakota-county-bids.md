@@ -1,6 +1,6 @@
 # Dakota County Bids, Proposals and Solicitations
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Dakota County lists its open requests for proposals and quotes (services, parks restoration, IT, facilities
 hardware) on its own site: <https://dakotacountymn.gov/businesses/bid-proposals-information>. Requests for bids
@@ -55,11 +55,15 @@ Detail: `title` (often prefixed `RFP - `), `description`, `lastModifiedDate` (ep
 ## Size and freshness
 
 11 open requests on 2026-12-06 (plus a "Newspaper legal notices" page); edits several times a week. Closed
-requests drop off the listing and the sitemap, so there is no archive and no awardees. Incremental: fetch the
-listing JSON daily, fetch details whose `lastModified` changed, mark `removed_at` when an item leaves the list.
+requests drop off the listing and the sitemap, so there is no archive and no awardees. Ingestion fetches the
+listing JSON and every listed request's JSON daily (about a dozen requests), and marks `removed_at` when an item
+leaves the list.
 
 ## Quirks
 
 - Due dates have no year (`Dec. 15`); infer it from `lastModified`.
 - Descriptions and body text carry zero-width spaces (inside "Dakota"); strip them.
 - Contact names and emails are county staff, stored as published.
+- Components nest under `:items` at varying depths, so `src/ingest/dakota-county-bids.ts` finds them anywhere in
+  the export by `:type`. The link list also holds a "Newspaper legal notices" page, which is not a request and is
+  skipped.

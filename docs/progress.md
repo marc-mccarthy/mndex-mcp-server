@@ -1219,3 +1219,15 @@ PART 1 DISCOVERY COMPLETE
   FAIL (a `[^]` regex and Biome format in the test; two untested fallbacks: fixed), PASS; post-test PASS. Not taken:
   marking removed inside the upsert batch, as `bloomington-bids` does the same and a rerun repairs it. Next:
   `dakota-county-bids`.
+- 2026-12-07, Part 1 build: `dakota-county-bids` ingestion chunk. `src/ingest/dakota-county-bids.ts` checks daily:
+  it reads the listing's AEM `.model.json`, takes the link list's requests (the "Newspaper legal notices" page
+  skipped), reads each request's `.model.json` (components found by `:type` at any depth), and upserts one row per
+  content path, marking the rest removed. Title with its `RFP - `/`RFQ - `/`RFI - ` prefix removed (type from it),
+  description, "Proposals due:" or "Quotes due:" with the year from `lastModifiedDate` (`due_at` with a time, else the
+  day as `due_text`; closed once past), the email paragraph as contact, `/content/dam/` files as documents,
+  `lastModifiedDate` as source_as_of; zero-width spaces stripped. 28 tests pass (dakota-county-bids, ingest-scheduler,
+  new-bids); 100% coverage of the new file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS, checked against the real listing and
+  one request export (stale "fetch details whose lastModified changed" doc line: fixed). Not taken: a yearless due day
+  earlier than the last edit rolls to next year, so a page edited after its deadline would read as open; closed
+  requests leave the listing, so this does not arise in practice. Next: `rochester-bids`.

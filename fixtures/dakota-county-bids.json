@@ -23,8 +23,35 @@
           "description": "Dakota County is seeking quotes for tree care at an example park.",
           "lastModified": 1795100000000,
           ":type": "mndakotacountywebsite/components/page"
+        },
+        {
+          "id": "linklist-0000000001-item-0000000003",
+          "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/example_legal_notices",
+          "link": { "valid": true, "url": "/businesses/bid-proposals-information/example_legal_notices" },
+          "title": " Newspaper legal notices",
+          "description": "Example legal notices.",
+          "lastModified": 1795200000000,
+          ":type": "mndakotacountywebsite/components/page"
         }
       ]
+    }
+  },
+  "tree_care_detail": {
+    "title": "RFQ - Example Tree Care",
+    "description": "Da​kota County is seeking quotes for tree care at an example park.",
+    "lastModifiedDate": 1795100000000,
+    ":type": "mndakotacountywebsite/components/page",
+    ":items": {
+      "root": {
+        ":type": "mndakotacountywebsite/components/container",
+        ":items": {
+          "title": { ":type": "mndakotacountywebsite/components/title", "text": "Example Tree Care" },
+          "richtext": {
+            ":type": "mndakotacountywebsite/components/richtext",
+            "text": "<p>Da​kota County is seeking quotes for tree care at an example park.</p>\r\n<p><b>Quotes due: </b>Jan. 5, 2027, 2:30 p.m.</p>\r\n<p><b>Send quotes to:</b><br>\r\nLee Example<br>\r\nEmail: <a href=\"mailto:lee.example@example.gov\">lee.example@example.gov</a></p>\r\n"
+          }
+        }
+      }
     }
   },
   "detail": {

@@ -23,6 +23,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://www.burnsvillemn.gov/1549/Permit-Reports',
   },
   connex: { name: 'RTVision Connex contract board', url: 'https://connex.rtvision.com/contracts/out-for-bid' },
+  'dakota-county-bids': {
+    name: 'Dakota County bids, proposals and solicitations',
+    url: 'https://dakotacountymn.gov/businesses/bid-proposals-information',
+  },
   'dli-licenses': {
     name: 'Minnesota DLI license, registration and certificate export',
     url: 'https://www.dli.mn.gov/license-and-registration-lookup',

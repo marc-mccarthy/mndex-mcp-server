@@ -46,6 +46,7 @@ describe('runIngest', () => {
       'burnsville-permits',
       'moorhead-permits',
       'ramsey-county-opportunities',
+      'dakota-county-bids',
     ]);
   });
 
