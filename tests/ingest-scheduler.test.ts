@@ -42,6 +42,7 @@ describe('runIngest', () => {
       'state-register',
       'minneapolis-food-inspections',
       'hennepin-septic',
+      'bloomington-permits',
     ]);
   });
 

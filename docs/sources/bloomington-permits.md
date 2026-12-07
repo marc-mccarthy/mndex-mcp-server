@@ -1,6 +1,6 @@
 # Bloomington Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Building permits issued by the City of Bloomington (Building and Inspections), one xlsx per month, linked from
 [Permit Status, Inspection Results and Monthly Building Reports](https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports).
@@ -65,8 +65,12 @@ plumbing, mechanical, electrical or demolition permits.
 
 ## Ingestion notes
 
-- Monthly. Fetch the reports page, collect `.xlsx` links not seen before (keyed by URL), fetch each, and
-  upsert by permit number with `content_hash`. The city may re-post a month; the upsert absorbs duplicates.
+- `src/ingest/bloomington-permits.ts` checks daily: it fetches the reports page, collects `.xlsx` links not
+  loaded before (keyed by URL), loads them oldest report month first (month and year from the file name), and
+  upserts by permit number with `content_hash`, 100 permits per batch, resuming mid-file from its cursor. The
+  city may re-post a month under a new URL; the upsert absorbs duplicates. A file replaced at the same URL is
+  not read again (the page gives no modified date). Nothing is marked removed. The tenant goes to
+  `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
 - Join to parcels by normalized address to `metrogis-parcels` (Hennepin County). Not checked yet.
 - No contractor name, so these permits do not feed `contractor_profile`; they do feed `property_profile` and
   new-construction alerts by value.

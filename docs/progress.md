@@ -1166,3 +1166,14 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `hennepin-septic` sets `source_as_of` to the pass's start time: the MapServer layer has no edit date
   (`editingInfo` absent from the layer info) and is read live. Its permits carry no dates, so `mndex_new_permits`
   (filtered by issued or applied date) skips them; `mndex_property_profile` finds them by `state_pin`.
+- 2026-12-07, Part 1 build: `bloomington-permits` ingestion chunk. `src/ingest/bloomington-permits.ts` checks
+  daily: it reads the reports page, takes `.xlsx` links not loaded before (by URL), loads them oldest report month
+  first (month from the file name), and upserts 100 permits per batch, resuming mid-file from its cursor. Type
+  `Building`, status `issued`, `Total Valuation` as `valuation_kind` `city`, address_norm from the street and the
+  city, source_as_of from the file's `Last-Modified`; the tenant goes to `permit_contacts` as `tenant`. 29 tests
+  pass (bloomington-permits, ingest-scheduler, new-bids); 100% coverage of the new file; lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test
+  FAIL (an untested sort tie-break, an untested `&amp;` decode, Biome format, the same-URL re-post limit undocumented:
+  all fixed), PASS; post-test PASS. Next: `burnsville-permits`.
+- DECISION: `bloomington-permits` tenants stay out of people_index: the people_index roles have no tenant role, and
+  the tenant is a business or project name with no shared key, so no person or contractor tool needs it.

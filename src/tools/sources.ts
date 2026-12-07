@@ -10,6 +10,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Bloomington bids and requests for proposals',
     url: 'https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement',
   },
+  'bloomington-permits': {
+    name: 'City of Bloomington monthly building permits issued',
+    url: 'https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports',
+  },
   'brooklyn-park-permits': {
     name: 'City of Brooklyn Park building permit reports',
     url: 'https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/',

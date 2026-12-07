@@ -267,7 +267,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `saint-paul-permits` | `CaseId` | `CaseNumber`, type, work class, status, applied, issued, final, expire, address, detail description and value; contacts with roles | `MainParcel` |
 | `saint-paul-permits-open-data` | `PERMITNUMBER` | folder type, sub type, work type, status, issued, final and expiry dates, description, `EST_VALUE_OF_WORK` (`valuation_kind` `estimated`) else `STATE_VALUATION` (`state`); `CONTRACTORNAME` contact (contractor, also `contractor_name`) | `PIN` |
 | `rochester-permits` | `Permit ID` | type, category, issued, valuation, work description; contractor and owner (first line) | none stored (only a 6-digit suffix); `address_norm` with the quadrant moved last |
-| `bloomington-permits` | `Permit Number` | issued, location, description, total valuation; tenant contact | address |
+| `bloomington-permits` | `Permit Number` | type `Building`, issued, location, description, `Total Valuation` (`valuation_kind` `city`); `Tenant Name` contact (tenant, not in people_index); source_as_of is the file's `Last-Modified` | address |
 | `brooklyn-park-permits` | `Permit Number` | type, status, created, event date, fees, value, comments; `Issued To` (applicant) | address |
 | `logis-epermits` | city code + `Permit #` | type, sub type, work type, description, dates; contractor | address |
 | `blaine-permits` | `RecordNumber` | type, sub type, `Milestone` status, description; applicant | address |
