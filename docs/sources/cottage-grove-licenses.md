@@ -57,11 +57,15 @@ County PIN on rentals and empty on most business licenses; `IssueDate` is often 
 - 9,007 licenses; 40 applied for from 2025-11-26 to 2026-12-03 in the newest page, so a few a week. Rows change the
   same day.
 
-## Ingestion plan
+## Ingestion
 
-Stored, weekly: one full search pass (`SearchModule: 1`, sorted by `LicenseNumber.keyword`, about 181 pages of 50),
-upsert by `CaseId` with `content_hash`, `removed_at` for rows that leave the search; contacts only for new or changed
-licenses. Mapping as `saint-paul-licenses` (`docs/schema/normalized.md`); `Applicant` contacts to `license_contacts`.
+`src/ingest/cottage-grove-licenses.ts` over `src/ingest/energov-licenses.ts`, the reader
+[shakopee-licenses](shakopee-licenses.md#ingestion) describes. Stored, weekly: one full search pass (`SearchModule:
+1`, sorted by `LicenseNumber.keyword`, about 91 pages of 100), upsert by `CaseId` with `content_hash`, `removed_at`
+for rows that leave the search; contacts only for new or changed licenses. Mapping as `saint-paul-licenses`
+(`docs/schema/normalized.md`); `Applicant` contacts to `license_contacts` and people_index `license_applicant`, keyed
+`cottage-grove-energov:<GlobalEntityId>` like `cottage-grove-permits` contacts. Once the search lists more than
+10,000 licenses the run fails with that count; then split the pass by `ApplicationDate` windows.
 
 ## Join keys
 

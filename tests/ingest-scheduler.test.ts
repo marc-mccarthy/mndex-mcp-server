@@ -70,6 +70,7 @@ describe('runIngest', () => {
       'saint-paul-licenses',
       'mpca-wimn',
       'shakopee-licenses',
+      'cottage-grove-licenses',
     ]);
   });
 

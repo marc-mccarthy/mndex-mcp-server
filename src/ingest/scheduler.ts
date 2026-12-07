@@ -13,6 +13,7 @@ import { burnsvilleBids } from './burnsville-bids.js';
 import { burnsvillePermits } from './burnsville-permits.js';
 import { connex } from './connex.js';
 import { coonRapidsBids } from './coon-rapids-bids.js';
+import { cottageGroveLicenses } from './cottage-grove-licenses.js';
 import { cottageGrovePermits } from './cottage-grove-permits.js';
 import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
@@ -116,6 +117,7 @@ export const SOURCES: IngestSource[] = [
   saintPaulLicenses,
   mpcaWimn,
   shakopeeLicenses,
+  cottageGroveLicenses,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

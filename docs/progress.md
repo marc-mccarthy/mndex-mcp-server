@@ -1939,3 +1939,10 @@ PART 2 DISCOVERY COMPLETE
   DECISION: a placeholder `2999-01-01` expiry on pending licenses is stored as no expiry.
   Next: Part 2 ingestion, `maplewood-licenses` (priority 2), then `cottage-grove-licenses` (a thin site file over
   `energov-licenses.ts`, weekly) and the priority 3 sources.
+- 2026-12-07, Part 2 build: `cottage-grove-licenses` ingestion (`src/ingest/cottage-grove-licenses.ts`, weekly), a
+  site file over `src/ingest/energov-licenses.ts` with the Cottage Grove permit site's host, tenant, Washington PIN
+  and `cottage-grove-energov` contact key. Both verifiers passed; `tests/cottage-grove-licenses.test.ts`,
+  `tests/shakopee-licenses.test.ts` and `tests/ingest-scheduler.test.ts` 31 passed, the new file at 100% coverage,
+  `pnpm lint`, both typechecks and `pnpm local:smoke` pass. At 9,007 licenses the search is near its 10,000-row
+  limit; past it the run fails with the count, and the pass must then be split by `ApplicationDate` windows.
+  Next: Part 2 ingestion, `maplewood-licenses` (priority 2), then the priority 3 sources.

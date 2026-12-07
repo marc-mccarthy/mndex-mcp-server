@@ -68,7 +68,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `accela-permits.ts` reads an Accela Citizen Access Building search (WebForms postbacks, one week at a time, with
   each record's detail page) from a per-site base URL and county (`maplewood-permits`, `roseville-permits`);
   `energov-licenses.ts` reads a whole EnerGov license search with public contacts each run, page by page, and
-  starts the pass over when it saw fewer licenses than the search lists (`shakopee-licenses`). One `<source_id>.ts` per stored source.
+  starts the pass over when it saw fewer licenses than the search lists (`shakopee-licenses`, `cottage-grove-licenses`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
