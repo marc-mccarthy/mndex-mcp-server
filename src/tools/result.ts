@@ -15,8 +15,12 @@ export function errorMessage(error: unknown): string {
 export const dollars = (cents: number | null) => (cents === null ? null : cents / 100);
 
 export class Query {
-  readonly where: string[] = ['removed_at IS NULL'];
+  readonly where: string[];
   readonly values: unknown[] = [];
+
+  constructor(table = '') {
+    this.where = [`${table === '' ? '' : `${table}.`}removed_at IS NULL`];
+  }
 
   add(clause: string, ...params: unknown[]): void {
     this.where.push(clause);
@@ -27,3 +31,10 @@ export class Query {
 export function likePattern(text: string): string {
   return `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
 }
+
+// A normalized name equal to norm, or in [norm + ' ', norm + '!'), starts with norm's whole words; the range keeps the index.
+export function wordPrefix(norm: string): string[] {
+  return [norm, `${norm} `, `${norm}!`];
+}
+
+export const startsWithWords = (column: string) => `(${column} = ? OR (${column} >= ? AND ${column} < ?))`;

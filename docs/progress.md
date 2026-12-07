@@ -1092,3 +1092,18 @@ PART 1 DISCOVERY COMPLETE
   and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test PASS
   (note: contractor_profile does not uppercase a license number; left as is, since it matches exactly as given);
   post-test PASS (nit taken: CLAUDE.md line rewrapped). Next: `contract_awards_for`.
+- 2026-12-06, Part 1 build: `contract_awards_for` tool chunk. `src/tools/contract-awards-for.ts` registers
+  `mndex_contract_awards_for`: contract awards newest first by `awarded_on`, else `bid_opened_on` (undated last),
+  removed awards left out, filtered by agency (through `agencyId`), awardee or bidder name (through `normalizeName`,
+  whole name or first whole words, with a possible-match notice), words in the title or award text (LIKE escaped)
+  and a since/until award date window; 1 to 100 per page with a `next_cursor` keyset on (award date, id). Each award
+  carries its bidders in rank order (unranked last), its solicitation where the same source lists it, and its
+  source (link to the solicitation page, else the source's). The whole-words range moved to `wordPrefix` and
+  `startsWithWords` in `src/tools/result.ts` (lookup_license uses `wordPrefix`), and `Query` takes a table alias.
+  49 tests pass (contract-awards-for, lookup-license, new-bids, search-bids, new-permits, server); 100% coverage of
+  the three changed tool files; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test PASS (nit taken: tool description
+  names the award text); post-test PASS. Not taken: hiding a removed solicitation, since the award still happened
+  and the link still identifies it. Next: `person_records`.
+- DECISION: `contract_awards_for` lists awards only, not bid tabulations without an award: no ingester writes
+  award_bidders rows tied to an opportunity (every row has `award_id`), so there are none to list yet.

@@ -1,5 +1,6 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
+import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
@@ -124,6 +125,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => lookupLicense(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_contract_awards_for',
+    {
+      title: 'Contract awards',
+      description:
+        'Minnesota public contract awards and bid tabulations, newest first: who won, at what price and who else bid. Filter by agency, awardee or bidder name (whole name or first words, as possible matches), words in the title or award text and an award date window. Each award carries its bidders, its solicitation where the source lists it, its source name, link and as-of date.',
+      inputSchema: contractAwardsForInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => contractAwardsFor(env.DB, args),
   );
   return server;
 }

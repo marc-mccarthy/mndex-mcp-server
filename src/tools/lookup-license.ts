@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
-import { errorMessage, errorResult, jsonResult } from './result.js';
+import { errorMessage, errorResult, jsonResult, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface LookupLicenseArgs {
@@ -61,7 +61,7 @@ function nameSearch(norm: string): Search {
   const words = (column: string) => `(${column} = ?1 OR (${column} >= ?2 AND ${column} < ?3))`;
   return {
     where: [`(${words('name_norm')} OR ${words('dba_name_norm')})`],
-    values: [norm, `${norm} `, `${norm}!`],
+    values: wordPrefix(norm),
     matchedBy: `CASE WHEN ${words('name_norm')} THEN 'name' ELSE 'dba_name' END`,
   };
 }
