@@ -1,6 +1,6 @@
 # Cottage Grove Permits (Tyler EnerGov Self Service, history only)
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Cottage Grove takes every permit online through Tyler EnerGov Self Service:
 <https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/home>, linked from the city's
@@ -47,14 +47,20 @@ every permit; with `SearchModule: 2` the date filters worked
 - By `ApplyDateFrom`: 55 since 2023-01-01 (the latest applied 2023-09-27), 1 since 2024-01-01 (a 2026 water
   meter permit, `WM-2026-040760`, in review), 0 issued since 2026-11-01. The city still takes permits online,
   so the public view stopped updating in 2023.
+- Issue dates go back to 1994-01-31 (checked 2026-12-07, sorted by `IssueDate` ascending).
 - Numbers: EnerGov permits `2022-020010` (year, counter); legacy imports `CG-2019-02026` and `DEN-2019-00113`
   with type `Legacy - Permit`, a text address and no parcel.
 
-## Incremental fetch
+## Ingestion
 
-One full load: page the search by `IssueDate` (100 a page) and call detail and contacts for each EnerGov permit
-(legacy rows have no detail worth fetching). Then a monthly search with `ApplyDateFrom` set to the last load; if
-new permits appear, switch to the daily pattern in `shakopee-permits`.
+`src/ingest/cottage-grove-permits.ts` holds the site's settings over the shared EnerGov reader in
+`src/ingest/energov-permits.ts`, which works as described in [saint-paul-permits](saint-paul-permits.md#ingestion):
+daily, permits issued or finaled in the last 14 days (a few cheap empty searches while the public view stays
+frozen, and new permits are picked up if the city publishes them again), and every 30 days, and on the first load,
+every permit issued since 1994-01-01 (the oldest issue date in the search is 1994-01-31, `CG-1994-00031`, a legacy
+import). Every permit, legacy ones included, gets its detail and contacts, so the first load of about 72,000
+permits takes about a week of hourly ticks at 400 a run. A legacy row whose address lines are empty is read from
+`FullAddress`, which on legacy rows holds the street only (`9637 85TH ST S`).
 
 ## Fields
 

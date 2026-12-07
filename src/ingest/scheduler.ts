@@ -11,6 +11,7 @@ import { burnsvilleBids } from './burnsville-bids.js';
 import { burnsvillePermits } from './burnsville-permits.js';
 import { connex } from './connex.js';
 import { coonRapidsBids } from './coon-rapids-bids.js';
+import { cottageGrovePermits } from './cottage-grove-permits.js';
 import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
 import { eaganBids } from './eagan-bids.js';
@@ -98,6 +99,7 @@ export const SOURCES: IngestSource[] = [
   sppsBids,
   shakopeeBids,
   shakopeePermits,
+  cottageGrovePermits,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

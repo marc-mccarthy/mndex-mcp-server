@@ -35,6 +35,7 @@ interface SearchAddress {
   StreetTypeName?: string | null;
   PostDirection?: string | null;
   UnitOrSuite?: string | null;
+  FullAddress?: string | null;
 }
 
 export interface SearchResult {
@@ -179,12 +180,14 @@ function localDate(site: EnergovSite, value: string | null, field: string, permi
 function street(address: SearchAddress | null): { full: string | null; withoutUnit: string | null } {
   if (address === null) return { full: null, withoutUnit: null };
   const parts = [address.AddressLine1, address.PreDirection, address.AddressLine2, address.StreetTypeName, address.PostDirection];
-  const withoutUnit = text(
-    parts
-      .map(text)
-      .filter((part) => part !== null)
-      .join(' '),
-  );
+  // Some imported legacy permits keep their street only in FullAddress.
+  const withoutUnit =
+    text(
+      parts
+        .map(text)
+        .filter((part) => part !== null)
+        .join(' '),
+    ) ?? text(address.FullAddress);
   const unit = text(address.UnitOrSuite);
   return { full: withoutUnit === null || unit === null ? withoutUnit : `${withoutUnit} ${unit}`, withoutUnit };
 }

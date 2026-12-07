@@ -2023,8 +2023,8 @@
   cost: free
   cost_model: free
   update_frequency: none observed since 2023 (1 permit applied for since 2024-01-01 is public)
-  incremental_strategy: one full load of the history (search sorted by IssueDate, 100 a page, then detail and contacts per permit), then a monthly search by ApplyDateFrom to notice if the city publishes new permits again
-  est_records: 71,976 permits (2026-12-06), including legacy CG- and DEN- records from 2017 to 2019 and EnerGov permits to 2023-09; 55 applied for since 2023-01-01
+  incremental_strategy: as saint-paul-permits (shared src/ingest/energov-permits.ts); daily week-by-week search of permits issued or finaled in the last 14 days (catches new permits if the city publishes them again), every 30 days every permit issued since 1994-01-01; detail and contacts only for new or changed search rows
+  est_records: 71,976 permits (2026-12-06), including legacy CG- and DEN- records issued from 1994-01-31 and EnerGov permits to 2023-09; 55 applied for since 2023-01-01
   join_keys: MainParcel = 13-digit Washington County PIN, state_pin '27163-' || PIN (1 of 1 checked matched metrogis-parcels at the same address; legacy records have no parcel); full address; contractor GlobalEntityName and GlobalEntityId; CaseNumber
   sample_path: samples/cottage-grove-permits/
   fixture_path: fixtures/cottage-grove-permits.json

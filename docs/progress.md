@@ -1427,3 +1427,16 @@ PART 1 DISCOVERY COMPLETE
   stays, as Shakopee issues about 70 permits a week.
   Next: `maplewood-permits`, `cottage-grove-permits` (EnerGov: a new site config over `energov-permits.ts`),
   `roseville-permits`.
+- 2026-12-07, Part 1 build: `cottage-grove-permits` ingestion chunk (taken before `maplewood-permits`, as it is one
+  site config). `src/ingest/cottage-grove-permits.ts` over the shared `energov-permits.ts`: tenant
+  `CottageGroveMNProd`, Washington County 27163 with 13-digit PINs, shared key `cottage-grove-energov:<id>`, permits
+  issued since 1994-01-01. The shared reader now reads a row's street from `FullAddress` when every address line is
+  empty (legacy imports). Live probe this session: the oldest issue date is 1994-01-31 (`CG-1994-00031`, legacy),
+  not 2017 as the registry said; registry, source doc and coverage corrected. 39 tests pass (cottage-grove-permits,
+  saint-paul-permits, shakopee-permits, ingest-scheduler, new-permits, property-profile); lint (the known
+  `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier: pre-test PASS; post-test
+  PASS.
+  DECISION: Cottage Grove runs on the shared daily schedule instead of the source doc's one load plus a monthly
+  check: while the public view stays frozen the daily run is a few empty searches, and new permits are picked up the
+  day the city publishes them again.
+  Next: `maplewood-permits` (Accela Citizen Access), then `roseville-permits`.

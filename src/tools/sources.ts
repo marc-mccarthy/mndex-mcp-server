@@ -37,6 +37,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Coon Rapids requests for proposals and quotations',
     url: 'https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations',
   },
+  'cottage-grove-permits': {
+    name: 'City of Cottage Grove permit history (EnerGov)',
+    url: 'https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search',
+  },
   'dakota-county-bids': {
     name: 'Dakota County bids, proposals and solicitations',
     url: 'https://dakotacountymn.gov/businesses/bid-proposals-information',
