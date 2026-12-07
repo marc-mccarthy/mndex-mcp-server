@@ -22,7 +22,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
-  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
+  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions` and `mndex_road_construction` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
   (`src/tools/watch.ts`, `src/tools/alerts.ts`).
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
@@ -32,9 +32,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   builds results and errors and holds the `Query` filter builder, `dollars` and the whole-words name match
   (`wordPrefix`, `startsWithWords`); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
   must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `live.ts` holds the live
-  tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails) and their
-  `live_cache` answers (`cachedAnswer`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client
-  call with optional extra env, a failing database).
+  tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
+  `live_cache` answers (`cachedAnswer`), the point-and-radius and paging inputs, distance, route and words matching
+  and offset paging (`livePage`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call
+  with optional extra env, a failing database); live tool tests share `tests/live.ts` (a mocked `fetch`).
 - `src/billing/`: paid plans. `plans.ts` holds each plan's price and limits (`PLANS`, `planFor`); `keys.ts` creates
   customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit);
   `metering.ts` finds the caller (a `Bearer` key, a `/mcp/k/<key>` path key, or no key: Free per hashed IP; a bad key

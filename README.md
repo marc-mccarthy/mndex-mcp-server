@@ -63,8 +63,9 @@ meetings and hearings from the State Register, by board or committee name, title
 county or city; `mndex_bill_hearings` shows when and where a bill (HF or SF number) is on a committee agenda,
 earliest first, by session year or from a date; `mndex_road_conditions` asks Minnesota 511 live (answers kept a
 minute) for closures, crashes, winter driving conditions, construction and weight or length limits, most severe
-first, by road, words such as a city name, or a point and radius. Each record comes with its source name, link and
-as-of date.
+first, by road, words such as a city name, or a point and radius; `mndex_road_construction` reads MnDOT's work zone
+feed live (answers kept 15 minutes), soonest start first, by road, words, status, dates or a point and radius, with
+direction, mileposts and lane impact. Each record comes with its source name, link and as-of date.
 
 ## Use
 

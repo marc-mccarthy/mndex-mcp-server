@@ -176,6 +176,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
 // Live sources (DATA DESIGN 1): queried at call time, never ingested, so not in SOURCE_INFO or ingest_state.
 export const LIVE_SOURCE_INFO: Record<string, SourceInfo> = {
   'mndot-511': { name: 'Minnesota 511 traveler information (MnDOT)', url: 'https://511mn.org/' },
+  'mndot-wzdx': { name: 'MnDOT Work Zone Data Exchange feed', url: 'https://mn.carsprogram.org/hub/index.jsf' },
 };
 
 export interface SourceRef {

@@ -2330,3 +2330,14 @@ PART 3 DISCOVERY COMPLETE
   Both verifiers passed; 19 tests (with tests/server.test.ts and tests/bill-hearings.test.ts), lint, typechecks and
   `pnpm local:smoke` pass. Per-file coverage needs a permission this run lacks; `pnpm test:coverage` runs at the end.
   Next: Part 3 build, `road_construction` (`mndot-wzdx` live plus 511 construction events).
+- 2026-12-07, Part 3 build: `mndex_road_construction` (`src/tools/road-construction.ts`): live over MnDOT's WZDx
+  feed, filtered by route, words, status, a Minnesota-time date window or a point and radius, soonest start first,
+  offset paging, each answer page kept 15 minutes in live_cache. The shared live pieces (point math, route and
+  words matching, paging, input properties) moved from `road-conditions.ts` into `src/tools/live.ts`, and the test
+  fetch mock into tests/live.ts. Tests in tests/road-construction.test.ts.
+  DECISION: WZDx only; 511's construction events are the same CARS events and already show in `road_conditions`.
+  No county filter: the feed has no county field; a point covers it. docs/tool-ideas.md updated.
+  The first pre-test verifier failed on Biome formatting and an untested `types_of_work` fallback (both fixed, plus
+  tests for a null body and the default radius); the second and the after-tests verifier passed. 20 tests (with
+  tests/road-conditions.test.ts and tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
+  Next: Part 3 build, `school_info` (`mde-schools` and `nces-ccd` live), then `transit_departures`.

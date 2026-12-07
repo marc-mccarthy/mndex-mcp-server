@@ -305,7 +305,7 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 ### live_cache
 
 `key` (normalized query), `body`, `expires_at`. Filled by Part 3's live tools; keys are the tool name plus its
-normalized input and page (`road_conditions|I94|crash|...`); each key holds one page of the tool's answer. About an hour per entry (a minute for 511 and NexTrip, whose
+normalized input and page (`road_conditions|I94|crash|...`); each key holds one page of the tool's answer. About an hour per entry (15 minutes for the WZDx work zones; a minute for 511 and NexTrip, whose
 data changes by the minute); the ingest cron deletes expired rows. Size is bounded by call volume: a few thousand
 rows at up to 50 KB, under 200 MB.
 

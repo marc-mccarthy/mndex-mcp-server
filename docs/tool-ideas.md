@@ -54,7 +54,7 @@ chairs and candidates are public officials, not indexed).
 | Rank | Tool | What it answers | Reads |
 | ---- | ---- | --------------- | ----- |
 | 1 | `road_conditions` | Active 511 events (closures, crashes, winter driving conditions, weight limits) by road, words such as a city name, or near a point (511 events carry only the state's FIPS, so no county filter) | `mndot-511` live, live_cache |
-| 2 | `road_construction` | MnDOT work zones by road, county or date window, with direction, mileposts, dates and lane impact | `mndot-wzdx` live, `mndot-511` construction events, live_cache |
+| 2 | `road_construction` | MnDOT work zones by road, words, status, date window or near a point (no county field in the feed), with direction, mileposts, dates and lane impact | `mndot-wzdx` live, live_cache (511's construction events are the same CARS events and show in `road_conditions`) |
 | 3 | `upcoming_meetings` | Public meetings by body, government, county, keyword or date window: legislative committee hearings with agenda and bills, and county and city board agendas and minutes | meetings |
 | 4 | `school_info` | Schools and districts by name, city, county, district or near an address: grades, address, enrollment by grade and race, teachers, lunch eligibility, attendance area | `mde-schools` and `nces-ccd` live (joined on NCES id), live_cache |
 | 5 | `transit_departures` | Next departures at a stop, or routes and stops near a street, for Metro Transit and the other metro providers | `metro-transit` live, live_cache |

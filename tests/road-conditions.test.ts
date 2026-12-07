@@ -4,6 +4,7 @@ import { EVENTS_URL } from '../src/tools/road-conditions.js';
 import { LIVE_SOURCE_INFO } from '../src/tools/sources.js';
 import { ANONYMOUS, callTool, type ToolResult } from './bid-rows.js';
 import { createTestDb } from './d1.js';
+import { json, LIVE_ENV, mockFetch } from './live.js';
 
 const FIXTURE = JSON.parse(readFileSync(new URL('../fixtures/mndot-511.json', import.meta.url), 'utf8')) as {
   features: unknown[];
@@ -12,15 +13,7 @@ const BARE = { type: 'Feature', properties: { id: 'MNCARS-3' }, geometry: null }
 const NO_ID = { type: 'Feature', properties: null, geometry: null };
 const FEATURES = { features: [...FIXTURE.features, BARE, NO_ID] };
 
-const ENV = { SOURCE_USER_AGENT: 'MNdex test (owner@example.test)' };
-
-function mockFetch(answer: () => Response | Promise<Response>) {
-  const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => answer());
-  vi.stubGlobal('fetch', fetchMock);
-  return fetchMock;
-}
-
-const json = (body: unknown) => () => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
+const ENV = LIVE_ENV;
 
 const call = (db: D1Database, args: Record<string, unknown>, env: Record<string, string> = ENV) =>
   callTool(db, 'mndex_road_conditions', args, async () => null, ANONYMOUS, env);
@@ -148,7 +141,9 @@ describe('mndex_road_conditions', () => {
       `road_conditions failed: ${LIVE_SOURCE_INFO['mndot-511'].name} sent a response that is not JSON`,
     );
     mockFetch(json({ type: 'FeatureCollection' }));
-    expect(errorText(await call(db, {}))).toBe('road_conditions failed: Minnesota 511 sent no features list');
+    expect(errorText(await call(db, {}))).toBe(`road_conditions failed: ${LIVE_SOURCE_INFO['mndot-511'].name} sent no features list`);
+    mockFetch(json(null));
+    expect(errorText(await call(db, {}))).toBe(`road_conditions failed: ${LIVE_SOURCE_INFO['mndot-511'].name} sent no features list`);
     const { results } = await db.prepare('SELECT key FROM live_cache').all();
     expect(results).toEqual([]);
   });

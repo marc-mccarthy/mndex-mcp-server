@@ -17,6 +17,7 @@ import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js';
 import { roadConditions, roadConditionsInput } from './tools/road-conditions.js';
+import { roadConstruction, roadConstructionInput } from './tools/road-construction.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
@@ -354,6 +355,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     (args) => metered(() => roadConditions(env, args)),
+  );
+  server.registerTool(
+    'mndex_road_construction',
+    {
+      title: 'Road construction',
+      description:
+        'MnDOT work zones from its public Work Zone Data Exchange feed, fetched live and kept 15 minutes, soonest start first. Filter by road (I-94, US 10, MN 36), words in the description or type of work, status (planned, pending, active, completed, cancelled), a date window or a point and radius. Each work zone carries its roads, direction, mileposts, start and end dates with their accuracy, lane impact, a point, its source name, link and as-of time.',
+      inputSchema: roadConstructionInput,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) => metered(() => roadConstruction(env, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
