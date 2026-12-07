@@ -962,3 +962,16 @@ PART 1 DISCOVERY COMPLETE
   description), "####" cells as lost values (three July 2026 permits; two have no issue date), "$ -" as zero, and
   detail tables that list fewer permits than the summary counts (April 2026 543 of 544; April has no Commercial
   Building table). A month is read once, so later corrections to a posted report are not seen.
+- 2026-12-06, Part 1 build: PDF reader advance, simple-font and size chunk. The State Register issue PDFs
+  (InDesign) draw each word with its own Tj and no Td between them, and their simple fonts carry ToUnicode maps
+  with a two-byte codespace. `src/ingest/pdf.ts` now advances the text position after each string by its width
+  (PDF 9.4.4; fonts without widths still do not move), decodes simple fonts one byte per code whatever their
+  ToUnicode codespace says (the Register's text came out as CJK before), and gives each item its `size` on the page
+  so a parser can tell headings from body text. Live check (2026-12-06, cached under the gitignored `.cache/`):
+  issues 51:20 to 51:22 read as clean text, with section headings at 24 pt, agencies at 16, divisions at 14,
+  notice titles at 12.5 and body at 10; St. Cloud's 2026 reports still give 5,527 permits and Brooklyn Park's
+  November reports 181 permits and 181 issue events. 47 tests pass (PDF, St. Cloud, Brooklyn Park); 100% coverage
+  of pdf.ts; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused (NEEDS-HUMAN above). The tests ran once before the pre-test review, out of order; the reviews then ran
+  as written. Verifier: pre-test FAIL (CLAUDE.md pdf.ts entry stale: fixed), FAIL (St. Cloud test items lacked
+  the new `size`: fixed), PASS (two stale comments fixed); post-test PASS. Next: `state-register` ingestion.

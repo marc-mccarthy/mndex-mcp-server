@@ -19,6 +19,8 @@ export interface TextItem {
   x: number;
   y: number;
   text: string;
+  // Font size on the page; tells headings from body text.
+  size: number;
   // Page-space advance of the text, set when the font gives glyph widths; centered table cells need it.
   width?: number;
 }
@@ -251,7 +253,7 @@ interface Font {
   codeBytes: number;
   map: Map<number, string>;
   simple: boolean;
-  // Glyph widths in thousandths of an em; read only when a TJ gap splits a string into cells.
+  // Glyph widths in thousandths of an em; they place split cells and advance the text position.
   widths: Map<number, number>;
   defaultWidth: number | undefined;
 }
@@ -363,7 +365,7 @@ function fontWidths(pdf: PdfFile, dict: Map<string, PdfValue>): Pick<Font, 'widt
   return { widths, defaultWidth: (pdf.resolve(missing) as number | undefined) ?? 0 };
 }
 
-// How far a string moves the text position, in unscaled text space.
+// How far a string moves the text position, in text space (before the text matrix).
 function textWidth(font: Font, bytes: string, state: TextState): number {
   let width = 0;
   for (let i = 0; i + font.codeBytes <= bytes.length; i += font.codeBytes) {
@@ -414,7 +416,7 @@ class PageReader {
     if (toUnicode === undefined && !simple) throw new Error(`pdf: font ${name} has no ToUnicode map`);
     const cmap = toUnicode === undefined ? undefined : parseToUnicode(bytesToString(await this.pdf.streamData(toUnicode)));
     const font: Font = {
-      codeBytes: cmap?.codeBytes ?? (simple ? 1 : 2),
+      codeBytes: simple ? 1 : (cmap?.codeBytes ?? 2),
       map: cmap?.map ?? new Map(),
       simple,
       ...fontWidths(this.pdf, dict),
@@ -450,7 +452,7 @@ class PageReader {
       const pageX = (tx: number) => multiply(multiply([1, 0, 0, 1, tx, 0], tm), ctm);
       const push = () => {
         const at = pageX(start);
-        const item: TextItem = { page: this.page, x: at[4], y: at[5], text };
+        const item: TextItem = { page: this.page, x: at[4], y: at[5], text, size: state.size * Math.hypot(at[2], at[3]) };
         if (measured) item.width = pageX(end)[4] - at[4];
         this.items.push(item);
       };
@@ -471,6 +473,7 @@ class PageReader {
         } else if (gap < WORD_GAP) text += ' ';
       }
       push();
+      if (measured) tm = multiply([1, 0, 0, 1, offset, 0], tm);
     };
     for (let item = readItem(lx); item !== undefined; item = readItem(lx)) {
       if (!(item instanceof Op)) {

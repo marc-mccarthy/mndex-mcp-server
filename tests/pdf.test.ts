@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readPdfText, type TextItem, textLines } from '../src/ingest/pdf.js';
 import { buildPdf, latin1, objectStream, onePage } from './pdf-file.js';
 
-const at = (page: number, x: number, y: number, text: string): TextItem => ({ page, x, y, text });
+const at = (page: number, x: number, y: number, text: string, size = 9): TextItem => ({ page, x, y, text, size });
 
 const CMAP = [
   '/CIDInit /ProcSet findresource begin 12 dict begin begincmap',
@@ -56,10 +56,10 @@ describe('readPdfText', () => {
       at(1, 50, 564, 'dq'),
       at(1, 55, 554, 'td'),
       at(1, 55, 544, 'after'),
-      at(1, 8, 10, 'form'),
-      at(1, 0, 0, 'plain form'),
+      at(1, 8, 10, 'form', 20),
+      at(1, 0, 0, 'plain form', 18),
       at(1, 0, 0, 'img'),
-      { ...at(2, 10, 10, 'AéabcX��'), width: 64 },
+      { ...at(2, 10, 10, 'AéabcX��', 8), width: 64 },
     ]);
   });
 
@@ -81,7 +81,16 @@ describe('readPdfText', () => {
     expect(items.map((item) => item.text)).toEqual(['ZB', 'Q', 'Z', 'a\nb\rc\td\be\ff\\gqhijk(l)m', 'A@']);
   });
 
-  it('splits a TJ at gaps wider than an em into cells placed and measured by glyph widths and text state', async () => {
+  it('reads a simple font one byte per code even when its ToUnicode map declares two-byte codes', async () => {
+    const extra = {
+      10: '<< /Subtype /TrueType /ToUnicode 11 0 R >>',
+      11: { data: '1 begincodespacerange <0000> <FFFF> endcodespacerange 1 beginbfchar <0041> <005A> endbfchar' },
+    };
+    const items = await readPdfText(await onePage('BT /F4 9 Tf (AB) Tj ET', extra, '/Font << /F4 10 0 R >>'));
+    expect(items.map((item) => item.text)).toEqual(['ZB']);
+  });
+
+  it('splits a TJ at gaps wider than an em into cells placed and measured by glyph widths and text state; each string advances the next', async () => {
     const content = [
       'BT /F6 10 Tf 1 0 0 1 100 200 Tm [(AB) -300 (A) -2000 (B A)] TJ',
       '1 0 0 1 0 100 Tm 2 Tw 1 Tc 50 Tz [(A B) -2000 (A)] TJ',
@@ -107,15 +116,15 @@ describe('readPdfText', () => {
       [0, 100, 'A B', 10],
       [20, 100, 'A', 3],
       [0, 50, 'A', 6],
-      [0, 50, ' ', 8],
-      [28, 50, 'B', 7],
+      [6, 50, ' ', 8],
+      [34, 50, 'B', 7],
       [0, 0, 'A', 0],
       [20, 0, 'A', 0],
-      [0, 0, 'AB', 11],
-      [26, 0, 'C', 7],
-      [48, 0, 'I', 3],
-      [0, 0, 'A', 10],
-      [25, 0, 'A', 10],
+      [20, 0, 'AB', 11],
+      [46, 0, 'C', 7],
+      [68, 0, 'I', 3],
+      [71, 0, 'A', 10],
+      [96, 0, 'A', 10],
     ]);
   });
 
@@ -146,10 +155,10 @@ describe('readPdfText', () => {
       13: show('1 0 0 1'),
     });
     expect(await readPdfText(pdf)).toEqual([
-      { ...at(1, 50, 500, 'AB'), width: 11 },
-      { ...at(2, 500, 750, 'AB'), width: 11 },
-      { ...at(3, 270, 90, 'AB'), width: 11 },
-      { ...at(4, 90, 30, 'AB'), width: 11 },
+      { ...at(1, 50, 500, 'AB', 10), width: 11 },
+      { ...at(2, 500, 750, 'AB', 10), width: 11 },
+      { ...at(3, 270, 90, 'AB', 10), width: 11 },
+      { ...at(4, 90, 30, 'AB', 10), width: 11 },
     ]);
     const tilted = await buildPdf({
       1: '<< /Type /Catalog /Pages 2 0 R >>',

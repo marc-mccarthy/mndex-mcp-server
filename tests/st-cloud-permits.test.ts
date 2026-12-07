@@ -90,7 +90,7 @@ function layout(report: Report, options: { rowsPerPage?: number; step?: number }
 
 // What the PDF reader returns for placed text, without drawing a PDF.
 function textItems(pages: PlacedText[][]): TextItem[] {
-  return pages.flatMap((page, n) => page.map(([x, y, text]) => ({ page: n + 1, x, y, text, width: text.length * GLYPH_WIDTH })));
+  return pages.flatMap((page, n) => page.map(([x, y, text]) => ({ page: n + 1, x, y, text, size: 8, width: text.length * GLYPH_WIDTH })));
 }
 
 function report(tables: Table[], qty = 99): Report {
