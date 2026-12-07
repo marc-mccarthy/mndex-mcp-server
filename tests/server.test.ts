@@ -28,10 +28,10 @@ const statusText = (database: string, sources: unknown[] = []) => [
 ];
 
 describe('mndex_status', () => {
-  it('is the only tool and is read-only', async () => {
+  it('is listed with the other tools, all read-only', async () => {
     const { tools } = await callStatus(envWith(NO_SOURCES));
-    expect(tools.tools.map((tool) => tool.name)).toEqual(['mndex_status']);
-    expect(tools.tools[0].annotations?.readOnlyHint).toBe(true);
+    expect(tools.tools.map((tool) => tool.name)).toEqual(['mndex_status', 'mndex_new_bids']);
+    for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
   });
 
   it('reports the version and a database that answers', async () => {

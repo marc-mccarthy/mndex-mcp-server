@@ -997,3 +997,17 @@ PART 1 DISCOVERY COMPLETE
   the first issue's date. Two different notices with the same agency and title (a yearly printing bid) share a row,
   and the later one shows as changed. A run that starts inside mn.gov's Visit-time may finish a few minutes past
   12:00 UTC (the tick is capped at 10 minutes). The first load backfills the current volume only.
+- 2026-12-06, Part 1 build: `new_bids` tool chunk. Every Part 1 priority-1 source now has ingestion or a `BLOCKED:`
+  line (`minneapolis-bids` behind Cloudflare, `saint-paul-bids` blocked), so the build moves to the tools in
+  docs/tool-ideas.md order. `src/tools/new-bids.ts` registers `mndex_new_bids`: opportunities first seen since a
+  date or UTC time, newest first, removed rows left out, filtered by agency name (through `agencyId`), county FIPS,
+  city, category, type or keyword (LIKE with `%` and `_` escaped), 1 to 100 per page with a `next_cursor` keyset on
+  (first_seen_at, id). Input is JSON Schema through the SDK's `fromJsonSchema` (no new package; Workers get the
+  SDK's cfWorker validator). `src/tools/sources.ts` names every ingested source with a link (a test checks it
+  against `SOURCES`), so each bid carries source id, name, link (detail_url, else the source page) and as-of
+  (source_as_of, else fetched_at). `src/tools/result.ts` holds shared result helpers. 16 tests pass (new-bids and
+  server); 100% coverage of the new files and server.ts; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome
+  format in sources.ts: fixed), PASS; post-test PASS. Next: `search_bids`.
+- DECISION: `new_bids` filters by county FIPS code, not county name, since no county-name table exists yet, and
+  does not join `agencies`, which no ingester fills; it returns `agency_id`. Add both when a tool needs names.

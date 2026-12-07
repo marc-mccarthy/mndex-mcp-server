@@ -1,0 +1,66 @@
+export interface SourceInfo {
+  name: string;
+  url: string;
+}
+
+export const SOURCE_INFO: Record<string, SourceInfo> = {
+  'anoka-county-bids': { name: 'Anoka County bids and proposals', url: 'https://www.anokacountymn.gov/288/Current-Bids-and-Proposals' },
+  'blaine-permits': { name: 'City of Blaine permit search', url: 'https://blaine.ims16.com/ims/Find3?cat=Permits' },
+  'bloomington-bids': {
+    name: 'City of Bloomington bids and requests for proposals',
+    url: 'https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement',
+  },
+  'brooklyn-park-permits': {
+    name: 'City of Brooklyn Park building permit reports',
+    url: 'https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/',
+  },
+  connex: { name: 'RTVision Connex contract board', url: 'https://connex.rtvision.com/contracts/out-for-bid' },
+  'dli-licenses': {
+    name: 'Minnesota DLI license, registration and certificate export',
+    url: 'https://www.dli.mn.gov/license-and-registration-lookup',
+  },
+  'hennepin-supplier-portal': {
+    name: 'Hennepin County Supplier Portal',
+    url: 'https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL',
+  },
+  'logis-epermits': { name: 'LOGIS ePermits public permit search', url: 'https://epermits.logis.org/default.aspx' },
+  'maple-grove-bids': { name: 'City of Maple Grove bids', url: 'https://www.maplegrovemn.gov/bids.aspx' },
+  'metrogis-parcels': { name: 'MetroGIS Regional Parcel Dataset', url: 'https://metrogis.org/how-do-i-get/parcel-data' },
+  'minneapolis-permits': {
+    name: 'City of Minneapolis CCS permits (Open Data)',
+    url: 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0',
+  },
+  'mndot-lettings': { name: 'MnDOT highway construction lettings', url: 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx' },
+  'open-parcels': { name: 'Open Parcels in Minnesota', url: 'https://gis.data.mn.gov/datasets/open-parcels-in-minnesota' },
+  'rochester-permits': {
+    name: 'City of Rochester monthly building permit detail',
+    url: 'https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER',
+  },
+  'saint-paul-permits': {
+    name: 'City of Saint Paul PAULIE permits',
+    url: 'https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search',
+  },
+  'saint-paul-permits-open-data': {
+    name: 'City of Saint Paul approved building permits (Open Information)',
+    url: 'https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0',
+  },
+  'st-cloud-permits': {
+    name: 'City of St. Cloud building permit reports',
+    url: 'https://www.ci.stcloud.mn.us/812/Building-Permit-Reports',
+  },
+  'state-register': { name: 'Minnesota State Register', url: 'https://www.revisor.mn.gov/state_register/' },
+  'washington-county-bids': { name: 'Washington County bids', url: 'https://washingtoncountymn.gov/bids.aspx' },
+};
+
+export interface SourceRef {
+  id: string;
+  name: string;
+  link: string;
+  as_of: string;
+}
+
+export function sourceRef(sourceId: string, link: string | null, asOf: string): SourceRef {
+  const info = SOURCE_INFO[sourceId];
+  if (info === undefined) throw new Error(`no name for source ${sourceId}`);
+  return { id: sourceId, name: info.name, link: link ?? info.url, as_of: asOf };
+}

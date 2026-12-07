@@ -22,8 +22,9 @@ license export. `pnpm discover` runs discovery and then the build for each part 
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server runs, but its only tool is `mndex_status`, which reports the version, whether the database
-answers, and how fresh each source is.
+server has two tools so far: `mndex_status` reports the version, whether the database answers, and how
+fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
+county, city, category, type or keyword, each with its source name, link and as-of date.
 
 ## Use
 

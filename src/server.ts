@@ -1,5 +1,6 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
+import { newBids, newBidsInput } from './tools/new-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
 
 interface SourceStatus {
@@ -40,6 +41,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),
+  );
+  server.registerTool(
+    'mndex_new_bids',
+    {
+      title: 'New bids',
+      description:
+        'Bids, RFPs and other solicitations from Minnesota state, county and city sources that MNdex first saw since a date, newest first. Filter by agency, county, city, category, type or keyword. Each bid carries its source name, link and as-of date.',
+      inputSchema: newBidsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => newBids(env.DB, args),
   );
   return server;
 }
