@@ -2473,3 +2473,29 @@
   status: verified
   priority: 3
   notes: Same Accela site and reader as roseville-permits, module Licenses. Types - City Contractor License, Rental License, Rental Registration, Short-Term Rental License (each with application or renewal records) and Historic Licenses (converted, not checked). No liquor or other business license types in the list. Mapped in docs/schema/normalized.md.
+- id: duluth-licenses
+  name: Duluth Licenses (ePlace, Tyler EnerGov Self Service - rental and other city licenses)
+  agency: City of Duluth
+  part: 2
+  audience: landlord service firms, lenders and investors researching Duluth rentals; B2B sales teams vetting Duluth businesses
+  level: city
+  record_type: license
+  access_method: page_json
+  url: https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/search
+  auth: none
+  terms_summary: 'same as duluth-permits: Disclaimers "Commercial use of the materials is prohibited without the written permission of the City of Duluth"; no redistribution or mirroring without permission; no bot clause; robots.txt 404'
+  terms_url: https://duluthmn.gov/disclaimers/
+  automation_allowed: unclear
+  better_route: written permission from the City of Duluth for commercial reuse of ePlace license data
+  access_mode: stored
+  cost: free to read; commercial use needs written permission
+  cost_model: non-commercial-only
+  update_frequency: live (rows change the same day)
+  incremental_strategy: as shakopee-licenses (one full search pass under the 10,000-row paging limit), once permission exists
+  est_records: 7864 (2026-12-07)
+  join_keys: MainParcel (St. Louis County PIN), CompanyName and DBA (name_norm), BusinessId
+  sample_path: samples/duluth-licenses/
+  fixture_path: none
+  status: needs-human
+  priority: 3
+  notes: Same EnerGov API and license search body as shakopee-licenses. The newest 40 rows were all rental licenses. Out of scope for the free version (commercial use prohibited without written permission), like duluth-permits and duluth-bids.

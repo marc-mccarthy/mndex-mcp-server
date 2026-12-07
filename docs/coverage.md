@@ -115,6 +115,7 @@ Cities:
 | Minneapolis | `minneapolis-licenses` (641 on-sale and 182 off-sale liquor licenses, monthly; 23,320 active rental licenses with owner, applicant and units, weekly; Hennepin PID). No general business-license layer; the trade license layers are stale (2023) |
 | Saint Paul | `saint-paul-licenses` (PAULIE: 22,412 business licenses and trade competency cards, daily, with Ramsey PIN, company, DBA and card holder; license contacts are not public). The open data liquor layer (306 rows) stopped at 2025-07-01 |
 | Shakopee | `shakopee-licenses` (EnerGov: 5,807 rental, liquor, food, hemp, towing and other licenses since 2014, daily, with Scott PIN and public owner and applicant contacts) |
+| Duluth | none: `duluth-licenses` (needs-human: 7,864 ePlace licenses, mostly rental, but the city's terms bar commercial use without written permission) |
 | Maplewood | `maplewood-licenses` (Accela: liquor, food, tobacco, cannabis and hemp, lodging, massage, motor vehicle, pawn and secondhand, waste haulers, rental, building and public works contractors; no PIN, address only) |
 | Roseville | `roseville-licenses` (Accela: city contractor licenses and rental licenses and registrations; no liquor or other business license types) |
 | Cottage Grove | `cottage-grove-licenses` (EnerGov: 9,007 rental, liquor, CBD, massage, solicitor and peddler licenses, with Washington PIN on rentals and public applicant contacts) |

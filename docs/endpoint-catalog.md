@@ -1368,6 +1368,14 @@ The capture of a license page recorded only the app shell; the calls above were 
 
 Both are the permit sites' Accela WebForms search with `module=Licenses`.
 
+### duluth-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+
+Out of scope until the city allows commercial use (see `duluth-permits`).
+
 ### courtlistener
 
 | Method | Path | Class | Evidence | Tool |

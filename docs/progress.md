@@ -1826,3 +1826,11 @@ PAID LAUNCH COMPLETE
   results page and a detail page read in Playwright), fixtures built from the permit fixture's markup, captures,
   source docs, registry, catalog, coverage, access options and schema mapping added.
   Next: Part 2, business licenses in open data for Rochester, Duluth and Bloomington, then PART 2 DISCOVERY COMPLETE.
+- 2026-12-07, Part 2 discovery: `duluth-licenses` (ePlace EnerGov license module, same API as `shakopee-licenses`):
+  7,864 licenses, the newest all rental. Same terms as `duluth-permits` ("Commercial use of the materials is
+  prohibited without the written permission of the City of Duluth"): `cost_model: non-commercial-only`,
+  `status: needs-human`, no fixture. Sample, source doc, registry, catalog, coverage and access options added.
+  Web search was not permitted in this session, so Rochester and Bloomington were not checked for business-license
+  data yet (their permit sources are Laserfiche and report pages with no license module).
+  Next: Part 2, Rochester and Bloomington business licenses (city license pages, open data), then
+  PART 2 DISCOVERY COMPLETE.
