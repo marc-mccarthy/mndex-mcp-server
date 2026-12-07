@@ -106,7 +106,8 @@ Worker does not have and are skipped. A spreadsheet without the expected header 
 `rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a permit with no ID or
 a non-numeric date or valuation is skipped and counted. The cursor lists such a file under `skipped`. When it fails
 again on a later pass, it also counts as read, so it alone never fails the run. A file that fails for the first time
-counts in full, so a changed layout still fails the run. That failed run still saves the cursor, so the next run counts the report as a repeat.
+counts in full, so a changed layout still fails the run. That failed run still saves the cursor, so the next pass
+counts the report as a repeat.
 
 A Worker can read the xlsx with no library: it is a zip of XML parts (`xl/sharedStrings.xml`,
 `xl/worksheets/sheet1.xml`) deflated with method 8, which `DecompressionStream('deflate-raw')` inflates

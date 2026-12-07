@@ -78,7 +78,8 @@ plumbing, mechanical, electrical or demolition permits.
   in `rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a row with no
   permit number or a non-numeric date or valuation is skipped and counted. The cursor lists such a file under
   `skipped`. When it fails again on a later pass, it also counts as read, so it alone never fails the run. A file
-  that fails for the first time counts in full, so a changed layout still fails the run. That failed run still saves the cursor, so the next run counts the report as a repeat. `source_as_of` is the
+  that fails for the first time counts in full, so a changed layout still fails the run. That failed run still saves
+  the cursor, so the next pass counts the report as a repeat. `source_as_of` is the
   file's `Last-Modified`. A file read late never replaces a permit or its tenant written from a file with a later
   `Last-Modified`; when either file has no `Last-Modified`, the later load wins. Nothing is marked removed. The
   tenant goes to `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
