@@ -1,0 +1,49 @@
+{
+  "site": { "host": "https://www.example-county-mn.gov", "agency": "Example County", "county": "Example" },
+  "categories": [
+    {
+      "catID": "3",
+      "name": "Board of Commissioners",
+      "years": [2026, 2025],
+      "rows": [
+        {
+          "file_id": "_12012026-9901",
+          "meeting_date": "Dec 1, 2026",
+          "title": "Agenda",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_12012026-9901",
+          "minutes_href": null,
+          "previous_versions_href": "/AgendaCenter/PreviousVersions/9901"
+        },
+        {
+          "file_id": "_11172026-9900",
+          "meeting_date": "Nov 17, 2026",
+          "title": "Full Meeting Packet",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_11172026-9900",
+          "minutes_href": "/AgendaCenter/ViewFile/Minutes/_11172026-9900",
+          "previous_versions_href": null
+        }
+      ]
+    },
+    {
+      "catID": "7",
+      "name": "Library Board",
+      "years": [2026],
+      "rows": [
+        {
+          "file_id": "_11232026-9899",
+          "meeting_date": "Nov 23, 2026",
+          "title": "Library Board Regular Meeting",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_11232026-9899",
+          "minutes_href": null,
+          "previous_versions_href": null
+        }
+      ]
+    }
+  ],
+  "rss_item": {
+    "title": "Agenda",
+    "link": "https://www.example-county-mn.gov/AgendaCenter/PreviousVersions/9901",
+    "pubDate": "Wed, 25 Nov 2026 10:23:51 -0600",
+    "guid": "https://www.example-county-mn.gov/AgendaCenter/PreviousVersions/9901/639311990310000000"
+  }
+}

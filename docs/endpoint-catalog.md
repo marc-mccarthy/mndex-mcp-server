@@ -1542,3 +1542,24 @@ that challenge's own calls. AirNow's guidelines ask users to return a signed for
 
 Layers 0–16 share the `/query` shape; only the three read are listed. The 2026 draft and proposed lists and the
 other MPCA water layers sit in the same folder.
+
+### civicplus-agendas
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter` | `open` | sample, capture | not built |
+| POST   | `https://www.washingtoncountymn.gov/AgendaCenter/UpdateCategoryList` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/ViewFile/Agenda/{_MMDDYYYY-id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/ViewFile/Minutes/{_MMDDYYYY-id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/PreviousVersions/{id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/Search/` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/RSSFeed.aspx` | `open` | sample | not built |
+| GET    | `https://www.anokacountymn.gov/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.maplegrovemn.gov/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.ci.stcloud.mn.us/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/api/v1/SplashModal/Get` | `open` | capture | not built |
+| GET    | `https://residentagent.civicplus.com/api/v1/public/agents/2697C5C0-3712-4215-8A36-657C8D1B5526/configuration` | `open` | capture | not built |
+
+Every CivicPlus site serves the same Agenda Center paths; only the landing pages read are listed for the other
+sites. `Search/` answered 404 with the parameters the page script builds. The last two rows are site chrome
+(splash modal, chat agent config) with no meeting data.

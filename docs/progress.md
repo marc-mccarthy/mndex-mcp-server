@@ -2201,3 +2201,17 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   (`/cdn-cgi/challenge-platform/...`). Nothing kept; retry later or look for the city's open-data meeting feed.
   Next: Part 3 discovery, metro county agenda portals and state meeting calendars, then Secretary of State
   elections.
+- 2026-12-07, Part 3 discovery: `civicplus-agendas` (CivicPlus Agenda Center, county and city meetings).
+  Legistar (Hennepin, Ramsey) still answers 403. Of the metro counties and largest cities, four CivicPlus sites
+  have a populated `/AgendaCenter`: Washington County (6 bodies, 98 rows this year), Anoka County (12 bodies, 119),
+  Maple Grove (11 bodies, 107) and St. Cloud (1 board, 4). Each row has the body, meeting date, title, agenda PDF
+  and minutes PDF; earlier years come one category at a time from `POST /AgendaCenter/UpdateCategoryList`.
+  robots.txt allows `/AgendaCenter` (Crawl-delay 10); "All rights reserved" with no reuse grant, so
+  `automation_allowed: unclear`, `cost_model: free`. Verified, stored. Captured, sampled, fixture written.
+  DECISION: one registry entry for every CivicPlus Agenda Center site, since the HTML is identical and the reader
+  needs only host, agency and county per site; a new site is a config line, not a new source.
+  Not covered: Apple Valley, Blaine, Burnsville and Lakeville (empty Agenda Centers), Minnetonka, Plymouth,
+  Eden Prairie and Carver County (Cloudflare challenge), Dakota and Scott counties and the other large cities
+  (no Agenda Center).
+  Next: Part 3 discovery, the state's public meetings (Legislature schedules, state boards' meeting notices), then
+  Secretary of State elections.

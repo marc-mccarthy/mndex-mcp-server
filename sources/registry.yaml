@@ -2811,3 +2811,29 @@
   status: verified
   priority: 2
   notes: 'Layers - 13 Impaired Lakes, 7 Impaired Streams, 8 Impaired Beaches, 11 Impaired Wetlands, points layers 0/2, reservation layers 1/6/12, delisted 3/9/14, corrected 4/5/10/15/16. Fields - auid, cat (4A TMDL approved, 5 TMDL required), cat_desc, name, reach_desc, use_class, area_acres or length_miles, affected_u, approved, needs_pln, imp_param, new_impair, huc_8, huc_8_name, basin, county, indian_reservation, plus a first-listed year and affected use per pollutant (hg_f, nutrients, e_coli, chloride, pfos_f ...); "None" strings for empty text. The same MPCA folder has assessed waters, surface water stations, fish tissue results, wastewater facilities and every cycle since 2010. Live per DATA DESIGN 1; a tool shows the MPCA disclaimer. Switch to env_impaired_water_2026 once EPA approves it.'
+- id: civicplus-agendas
+  name: CivicPlus Agenda Center - county and city meeting agendas and minutes (Washington County, Anoka County, Maple Grove, St. Cloud)
+  agency: Washington County, Anoka County, City of Maple Grove, City of St. Cloud (each site's own Agenda Center)
+  part: 3
+  audience: residents, journalists, local government watchers, developers and contractors tracking planning items
+  level: county
+  record_type: meeting
+  access_method: page_html
+  url: https://www.washingtoncountymn.gov/AgendaCenter
+  auth: none
+  terms_summary: 'No terms on the Agenda Center pages; Washington County copyright page - "All content © 2006-2026 Washington County, MN and its representatives. All rights reserved." CivicPlus default robots.txt on every site - Crawl-delay 10, no group disallows /AgendaCenter (named AI crawlers are barred from /RSSFeed.aspx). No bot or reuse clause. Agendas and minutes are public under the Open Meeting Law, Minn. Stat. 13D.01 subd. 6.'
+  terms_url: https://washingtoncountymn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: ask each county or city for written OK to republish its meeting listings
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (agendas posted days before each meeting; minutes weeks later on the same row)
+  incremental_strategy: daily GET /AgendaCenter per site (current year, every body); one-time backfill of earlier years by POST /AgendaCenter/UpdateCategoryList (year, catID); upsert by site and numeric id, content_hash catches minutes being added
+  est_records: about 330 rows a year across the four sites (98 Washington, 119 Anoka, 107 Maple Grove, 4 St. Cloud on 2026-12-07); years back to about 2012
+  join_keys: site host plus numeric agenda id, category (public body), meeting date, county
+  sample_path: samples/civicplus-agendas/
+  fixture_path: fixtures/civicplus-agendas.json
+  status: verified
+  priority: 2
+  notes: 'One reader for every CivicPlus Agenda Center; per-site config is host, agency and county. Row fields - file_id _MMDDYYYY-id, meeting date, title, agenda PDF, minutes PDF (empty until approved), body. Agenda text only in the PDF (packets up to 12 MB), so store the row and link. Apple Valley, Blaine, Burnsville and Lakeville have empty Agenda Centers; Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth have none; Minnetonka, Plymouth, Eden Prairie and Carver County answer a Cloudflare challenge. Stored, not live - no query API, and alerts can diff new agendas by body. Honor Crawl-delay 10.'
