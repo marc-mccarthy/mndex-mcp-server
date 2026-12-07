@@ -56,6 +56,14 @@ and conditions outlined at https://licensinglookup.dhs.state.mn.us/Disclaimer.as
 clause, no reuse limit found, so `cost_model: free` and `automation_allowed: unclear` until the DHS disclaimer is
 read.
 
+## Ingestion
+
+`src/ingest/mngeo-health-facilities.ts`, monthly: one query per layer (a layer that outgrows one 2000-row page, or
+comes back empty, fails the run), every facility upserted into business_licenses (`health_facility`) as
+docs/schema/normalized.md maps it, its administrator to license_contacts and people_index, and facilities missing from
+both layers marked removed. A run out of budget keeps its start in the cursor; the next run writes every facility
+again and then marks the rest removed. A facility listed twice under the same `hfid` and provider type fails the run.
+
 ## Quirks
 
 - Only hospitals and nursing homes. The MDH directory itself (every facility type, updated daily, with a CSV

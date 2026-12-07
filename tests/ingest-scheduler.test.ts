@@ -74,6 +74,7 @@ describe('runIngest', () => {
       'maplewood-licenses',
       'roseville-licenses',
       'rochester-licenses',
+      'mngeo-health-facilities',
     ]);
   });
 

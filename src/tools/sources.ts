@@ -92,6 +92,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://mn.gov/mmb/transparency-mn/contracts-grants.jsp',
   },
   'mndot-lettings': { name: 'MnDOT highway construction lettings', url: 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx' },
+  'mngeo-health-facilities': {
+    name: 'MDH hospitals and nursing and boarding care homes (Minnesota Geospatial Commons)',
+    url: 'https://operations.gis.data.mn.gov/api/publicdownload/download/494/metadata.pdf',
+  },
   'moorhead-bids': {
     name: 'City of Moorhead Bids and Procurement',
     url: 'https://www.moorheadmn.gov/business-development/bids-and-procurement/',

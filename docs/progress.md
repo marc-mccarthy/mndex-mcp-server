@@ -2001,3 +2001,16 @@ PART 2 DISCOVERY COMPLETE
   waits for the next grid change.
   DECISION: the first load starts at 2010-01-01, unchecked (the form defaults to 1994).
   Next: Part 2 ingestion, `mngeo-health-facilities` (priority 3).
+- 2026-12-07, Part 2 build: `mngeo-health-facilities` ingestion (`src/ingest/mngeo-health-facilities.ts`, monthly).
+  Reads both MnGeo layers (hospitals; nursing and boarding care homes) whole, one query each, into business_licenses
+  (`health_facility`, keyed `<hfid>:<provider_type>`, provider type as type, legal form as `entity_form`, status
+  `active`), the administrator to license_contacts (`administrator`) and people_index (`facility_administrator`), the
+  name to people_index (`facility`); contacts and people rows are replaced only when the facility changes or returns.
+  Facilities missing from both layers are marked removed; an empty layer, a layer past one 2000-row page or a
+  facility listed twice fails the run. One pre-test verifier (FAIL: Biome formatting in the test file, fixed with
+  `biome check --write`) and one post-test verifier (PASS). `tests/mngeo-health-facilities.test.ts` and
+  `tests/ingest-scheduler.test.ts` 28 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass. The coverage
+  command needed approval and was not run.
+  DECISION: `agency_id` and `county_fips` stay null, as the schema maps neither for this source.
+  DECISION: a run out of budget keeps its start in the cursor and rewrites every facility next run (about 15 queries),
+  rather than tracking a position, since both layers fit in one query each.
