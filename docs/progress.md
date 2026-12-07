@@ -1,6 +1,6 @@
 # Progress
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Append-only log of discovery work (`docs/discovery-prompt.md`): timestamp, part, what was done, what's next.
 
@@ -1676,3 +1676,15 @@ PAID LAUNCH COMPLETE
   (6 MB) and `contracts-go-head.xml` (10 MB) full exports, and `index.html` (a captcha page); and
   `.playwright-cli/Contracts-2-0---Main-Report.csv` (the 7.4 MB FY2027 browser export, gitignored).
   Next: Part 2, explore the Payments dashboard's payee report path, then professional licensing boards.
+- 2026-12-07, Part 2 discovery: `mmb-transparency` payments. `Payments 5.2 - by Payee` gives each payee's total
+  paid in a budget year (no agency, id, address or date). Its Go URL filters with
+  `Action=Navigate&P0=1&P1=eq&P2="Budget Calendar"."Budget Period"&P3="2027"`: 34,009 payees, 1.06 MB, matching the
+  dashboard; without `Action=Navigate`, or with no `P` values, it returns all years summed. Go URL `P` values only
+  feed an analysis' prompted filter column. The contracts report instead filters on the page variable
+  `Fiscal_Year`, which a Go URL cannot set, and `P` values on `"Contracts"."Contract Begin Year"` returned the same
+  unfiltered 6.1 MB (two tries). Sample, fixture key `paymentsByPayeeCsv`, source doc, registry, catalog, coverage
+  and capture updated.
+  DECISION: payments ingest one Go URL per budget year (current and prior), full refresh daily; contracts can only use
+  the unfiltered export capped at 35,620 rows, which the build chunk must log as partial or blocked.
+  Note: payment and contract payees include people (`LAST FIRST`), so they go into people_index.
+  Next: Part 2, professional licensing boards (health boards, accountancy, real estate, engineering, cosmetology).

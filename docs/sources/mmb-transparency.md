@@ -28,6 +28,7 @@ All on `https://transparency.systems.state.mn.us/analytics/`.
 | -------- | ------------ |
 | `GET TransPortalPublicEntry?Dashboard&PortalPath=/shared/Citizens Portal/_portal/<Contracts\|Grants\|Purchase Orders\|Payments>` | Signs in as the guest user `MNIT_TRANSGUEST` and sets the session cookie (`ORA_BIPS_NQID`), then a script opens `saw.dll?Dashboard` |
 | `GET saw.dll?Go&Path=<analysis path>&Format=csv` (or `xml`) | Runs a saved analysis and returns its result; needs the session cookie and a browser-like user agent |
+| `GET saw.dll?Go&Path=<analysis path>&Action=Navigate&Format=csv&P0=1&P1=eq&P2=<column>&P3="<value>"` | Same, with a value for the analysis' "is prompted" filter column; filters only that kind of column |
 | `POST saw.dll?ReloadDashboard`, `saw.dll?DownloadStatus` | Browser-only dashboard refresh and export polling |
 
 A user agent that does not look like a browser gets "Your browser is not supported by Oracle BI Presentation
@@ -55,23 +56,42 @@ The dashboard's required prompt is "Contracts Active in Fiscal Year". Its browse
 2026-12-07) has 43,584 rows (7.4 MB). The Go URL with no prompt returns all years sorted by agency and stopped at
 35,620 rows (6.1 MB) in under 30 seconds, so it is capped or cut short. Adding `P0=1&P1=gt&P2="Contracts"."Contract
 Id"&P3=<id>` (also with the subject area, and with `Action=Navigate`) did not filter: the same 35,620 rows came back.
+The reason: the dashboard prompt (on `"Contracts"."Contract Begin Year"`) sets the page variable
+`dashboard.currentPage.variables['Fiscal_Year']`, and the report filters on that variable, not on a prompted column.
+A Go URL cannot set a page variable, and `P` values on `"Contracts"."Contract Begin Year"` (quoted and unquoted, with
+`Action=Navigate`) also returned the same 6.1 MB.
 
 Sample: `samples/mmb-transparency/contracts-go.csv` (5 rows). Fixture: `fixtures/mmb-transparency.json`.
 
-## Payments, grants and purchase orders
+## Payments 5.2 - by Payee
 
-- Payments dashboard: `Payments 5.0 - by Agency` (agency totals for a budget year) and views by payee, expense
-  type, fund and program (`Payments 5.2` is the payee view, which needs a payee chosen first). Statute 16A.056
-  excludes aid to local governments, payments to state employees and payments to individuals under assistance
+Path `/shared/Citizens Portal/Payments/Payments 5.2 - by Payee` (subject area `CP Citizens Portal Expenditures`), the
+dashboard's Payee View tab. Two columns: `Payee` (text, the supplier name as entered, sometimes with a leading space;
+people appear as `LAST FIRST`, e.g. `MCLEAN JOHN`) and `Payment Amount` (number, dollars paid in the budget year).
+No payee id, address, agency or date. Payee cells do not drill; the Payee prompt on the page narrows the table only.
+
+The report filters on the prompted column `"Budget Calendar"."Budget Period"` (default: the session variable
+`NQ_SESSION.DFLT_BDGT_PERIOD`, the current budget year). With no `P` values the Go URL returns every year summed
+(1.9 MB; `THE GARDENS AT FOLEY LLC` at $25,359,955). With
+`Action=Navigate&P0=1&P1=eq&P2="Budget Calendar"."Budget Period"&P3="2027"` it returns budget year 2027 only: 34,009
+payees, 1.06 MB, in 14 seconds, matching the dashboard ($1,924,520 for that payee). Without `Action=Navigate` the
+filter is ignored. Taken 2026-12-07.
+
+Sample: `samples/mmb-transparency/payments-by-payee-2027.csv` (5 rows). Fixture key `paymentsByPayeeCsv`.
+
+## Other payment views, grants and purchase orders
+
+- `Payments 5.0 - by Agency` (agency totals for a budget year) and views by expense type, fund and program. Statute
+  16A.056 excludes aid to local governments, payments to state employees and payments to individuals under assistance
   programs; some payee names are masked as not public.
 - Grants and Purchase Orders are their own dashboards with the same entry URL pattern. Not yet explored.
 
 ## Build notes
 
-- Ingestion needs a way to fetch one fiscal year (or new contracts only). Until the Go URL filter works, the only
-  proven filter is the browser prompt. A build chunk should first try the OBIEE prompt values through a Go URL
-  (for example `saw.dll?Dashboard&PortalPath=...&Action=Navigate&col1=...&val1=...`) or the analysis' `Options`
-  and log a `BLOCKED:` if none filters.
+- Payments: one Go URL per budget year (current and prior, about 1 MB each), full refresh daily; diff each payee's
+  amount by `content_hash`. `source_record_id` is the budget year plus `name_norm` of the payee.
+- Contracts: no Go URL filter works (see above), so the only plain-HTTP route is the unfiltered report, cut at 35,620
+  rows of all years. A build chunk should take that full export and log what it misses, or log a `BLOCKED:`.
 - Production pacing applies (`SOURCE_REQUEST_DELAY_MS`); the user agent must look like a browser and still name
   MNdex and its contact (`SOURCE_USER_AGENT`).
 - Payee names join to licenses and bids by name only (`name_norm`); there is no vendor id or SOS file number in

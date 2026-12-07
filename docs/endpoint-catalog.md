@@ -1226,5 +1226,7 @@ sos.mn.gov answered with a Radware bot challenge (`validate.perfdrive.com`).
 
 `TransPortalPublicEntry` (with `Dashboard&PortalPath=/shared/Citizens Portal/_portal/<Contracts|Grants|Purchase
 Orders|Payments>`) signs in the guest user; `saw.dll?Go&Path=<analysis>&Format=csv` returns an analysis as CSV over
-plain HTTP with a browser-like user agent. The POST to the GUID path is the ShieldSquare bot script's beacon, and
+plain HTTP with a browser-like user agent. `Action=Navigate&P0=1&P1=eq&P2=<column>&P3="<value>"` filters an
+analysis on its prompted column: `Payments 5.2 - by Payee` by `"Budget Calendar"."Budget Period"` (one budget year).
+The contracts report filters on a page variable instead, which a Go URL cannot set. The POST to the GUID path is the ShieldSquare bot script's beacon, and
 the `saw.dll/.../*.xml` files are Oracle BI interface resources, not data.

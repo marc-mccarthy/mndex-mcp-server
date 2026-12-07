@@ -1,6 +1,6 @@
 {
   "source": "mmb-transparency",
-  "updatedAt": "2026-12-07T09:11:40.913Z",
+  "updatedAt": "2026-12-07T09:16:05.731Z",
   "endpoints": [
     {
       "method": "GET",
@@ -12,10 +12,11 @@
         "network"
       ],
       "pages": [
-        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts"
+        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts",
+        "https://transparency.systems.state.mn.us/analytics/saw.dll?Dashboard&PortalPath=%2fshared%2fCitizens%20Portal%2f_portal%2fPayments&Page=Payments%205.2&Done=Dashboard%26PortalPath%3d%252fshared%252fCitizens%2520Portal%252f_portal%252fPayments%26Page%3dPayments%26ViewState%3di4vrsicnfkurl2pqj6ttcrlq6u"
       ],
       "status": 200,
-      "count": 1
+      "count": 3
     },
     {
       "method": "GET",
@@ -63,21 +64,38 @@
       "count": 1
     },
     {
-      "method": "POST",
-      "url": "https://transparency.systems.state.mn.us/analytics/saw.dll",
+      "method": "GET",
+      "url": "https://transparency.systems.state.mn.us/analytics/saw.dll/views/obips.interactionproperties.xml",
       "query": [
-        "DownloadStatus",
-        "ReloadDashboard",
-        "getDeploymentProfile"
+        "fmapId"
       ],
       "foundIn": [
         "network"
       ],
       "pages": [
-        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts"
+        "https://transparency.systems.state.mn.us/analytics/saw.dll?Dashboard&PortalPath=%2fshared%2fCitizens%20Portal%2f_portal%2fPayments&Page=Payments%205.2&Done=Dashboard%26PortalPath%3d%252fshared%252fCitizens%2520Portal%252f_portal%252fPayments%26Page%3dPayments%26ViewState%3di4vrsicnfkurl2pqj6ttcrlq6u"
       ],
       "status": 200,
-      "count": 49
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://transparency.systems.state.mn.us/analytics/saw.dll",
+      "query": [
+        "DownloadStatus",
+        "ReloadDashboard",
+        "getDeploymentProfile",
+        "getReportXmlFromSearchID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts",
+        "https://transparency.systems.state.mn.us/analytics/saw.dll?Dashboard&PortalPath=%2fshared%2fCitizens%20Portal%2f_portal%2fPayments&Page=Payments%205.2&Done=Dashboard%26PortalPath%3d%252fshared%252fCitizens%2520Portal%252f_portal%252fPayments%26Page%3dPayments%26ViewState%3di4vrsicnfkurl2pqj6ttcrlq6u"
+      ],
+      "status": 200,
+      "count": 53
     },
     {
       "method": "POST",
@@ -87,10 +105,11 @@
         "network"
       ],
       "pages": [
-        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts"
+        "https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts",
+        "https://transparency.systems.state.mn.us/analytics/saw.dll?Dashboard&PortalPath=%2fshared%2fCitizens%20Portal%2f_portal%2fPayments&Page=Payments%205.2&Done=Dashboard%26PortalPath%3d%252fshared%252fCitizens%2520Portal%252f_portal%252fPayments%26Page%3dPayments%26ViewState%3di4vrsicnfkurl2pqj6ttcrlq6u"
       ],
       "status": 200,
-      "count": 10
+      "count": 20
     }
   ]
 }

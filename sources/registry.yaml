@@ -2153,11 +2153,11 @@
   cost: free
   cost_model: free
   update_frequency: daily (nightly from SWIFT, "activity and transactions from the previous day")
-  incremental_strategy: not settled; the Oracle BI Go URL returns CSV over plain HTTP but ignored its P0-P3 filter parameters in three tries and stops at 35,620 rows (all years, sorted by agency); the dashboard's fiscal-year prompt does filter (FY2027 export 43,584 rows, 7.4 MB) but only through a browser session POST. Key by Contract Id with content_hash.
-  est_records: 43584 contracts active in FY2027; about 20,000 contracts and 200,000 purchase orders created a year
-  join_keys: Contract Id (SWIFT, also in osp-solicitations events), Payee name (free text, no SOS file number or vendor id in the main report), Agency name
+  incremental_strategy: payments - one Go URL per budget year with Action=Navigate and P0-P3 on the prompted column "Budget Calendar"."Budget Period" (2027 - 34,009 payees, 1.06 MB, 14 s), full refresh daily with content_hash; contracts - no Go URL filter works (the fiscal-year prompt sets a page variable), so only the unfiltered export, which stops at 35,620 rows of all years (the FY2027 browser export has 43,584). Key contracts by Contract Id with content_hash.
+  est_records: 43584 contracts active in FY2027; 34009 payees paid in budget year 2027; about 20,000 contracts and 200,000 purchase orders created a year
+  join_keys: Contract Id (SWIFT, also in osp-solicitations events), Payee name (free text in contracts and payments, no SOS file number or vendor id; people as LAST FIRST), Agency name (contracts only)
   sample_path: samples/mmb-transparency/
   fixture_path: fixtures/mmb-transparency.json
   status: verified
   priority: 1
-  notes: Contracts 2.0 - Main Report (/shared/Citizens Portal/Contracts/Contracts 2.0 - Main Report) columns are Contract Id, Start Date, End Date, Contract Type, Payee, Total Contract Amount (often a not-to-exceed amount), Agency. Plain HTTP needs a browser-like user agent (Oracle BI answers others with "Your browser is not supported") and the cookies from the entry URL. Payments (Payments 5.0 by agency, 5.2 by payee) need a payee or agency chosen; their report paths are not yet found. Grants and purchase orders are separate dashboards. When several agencies share one contract it shows under one agency only.
+  notes: Contracts 2.0 - Main Report (/shared/Citizens Portal/Contracts/Contracts 2.0 - Main Report) columns are Contract Id, Start Date, End Date, Contract Type, Payee, Total Contract Amount (often a not-to-exceed amount), Agency. Plain HTTP needs a browser-like user agent (Oracle BI answers others with "Your browser is not supported") and the cookies from the entry URL. Payments 5.2 - by Payee (/shared/Citizens Portal/Payments/Payments 5.2 - by Payee) gives Payee and Payment Amount for one budget year, with no agency, id, address or date. Grants and purchase orders are separate dashboards. When several agencies share one contract it shows under one agency only.
