@@ -2,6 +2,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
+import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
 import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
@@ -112,6 +113,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => newPermits(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_lookup_license',
+    {
+      title: 'Look up license',
+      description:
+        'Minnesota DLI contractor and trade licenses by license number, or license holders by name (whole name or first words, as possible matches), license type, status or city, in license number order. Each license carries its holder, status, dates, source name, link and as-of date.',
+      inputSchema: lookupLicenseInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => lookupLicense(env.DB, args),
   );
   return server;
 }

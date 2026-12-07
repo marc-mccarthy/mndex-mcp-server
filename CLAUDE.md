@@ -19,11 +19,11 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
-  `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile` and `mndex_new_permits`.
+  `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits` and `mndex_lookup_license`.
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
-  permit row shape and its contacts lookup; `result.ts` builds results and errors and holds the `Query` filter
-  builder and `dollars`; `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
+  permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `result.ts`
+  builds results and errors and holds the `Query` filter builder and `dollars`; `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
   must have an entry. Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call, a failing
   database).
 - `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.

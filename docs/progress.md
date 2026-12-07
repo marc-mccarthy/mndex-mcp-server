@@ -1080,3 +1080,15 @@ PART 1 DISCOVERY COMPLETE
   since a cursor reused across modes is caller misuse and only reorders paging. Next: `lookup_license`.
 - NEEDS-HUMAN: apply `migrations/0007_permits_applied_on.sql` (a new index only) to the remote D1 database with
   the other migrations before deploying `mndex_new_permits`.
+- 2026-12-06, Part 1 build: `lookup_license` tool chunk. `src/tools/lookup-license.ts` registers
+  `mndex_lookup_license`: a DLI license by number (trimmed and uppercased; removed licenses included), or license
+  holders by name, license type (exact, case-insensitive), status or city (at least one; not number and name
+  together). A name goes through `normalizeName` and matches `name_norm` or `dba_name_norm` whole or by its first
+  whole words (an indexed range from `norm + ' '` to `norm + '!'`), each row saying `name` or `dba_name`, with a
+  possible-match notice (HARD RULE 6). Removed licenses are left out unless `include_removed`. 1 to 100 per page in
+  license number order, `next_cursor` the last license number. The license row shape and fields moved to
+  `src/tools/licenses.ts`, which contractor_profile now uses too. 20 tests pass (lookup-license,
+  contractor-profile, server); 100% coverage of the three tool files; lint (the known `useMathMinMax` hint only)
+  and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test PASS
+  (note: contractor_profile does not uppercase a license number; left as is, since it matches exactly as given);
+  post-test PASS (nit taken: CLAUDE.md line rewrapped). Next: `contract_awards_for`.
