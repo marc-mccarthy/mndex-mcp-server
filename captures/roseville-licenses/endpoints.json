@@ -1,0 +1,35 @@
+{
+  "source": "roseville-licenses",
+  "updatedAt": "2026-12-07T09:57:57.727Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROSEVILLE_MN/WebService/AnnouncementService.asmx/GetAnnouncementOfSession",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx",
+      "query": [
+        "TabName",
+        "module"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

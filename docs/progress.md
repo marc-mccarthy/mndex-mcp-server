@@ -1817,3 +1817,12 @@ PAID LAUNCH COMPLETE
   Samples, fixtures, captures, source docs, registry, catalog, coverage, access options and the schema mapping added.
   Next: Part 2, business licenses in the remaining Accela and open-data cities (Maplewood, Roseville, Rochester,
   Duluth, Bloomington), then PART 2 DISCOVERY COMPLETE.
+- 2026-12-07, Part 2 discovery: `maplewood-licenses` and `roseville-licenses` (Accela Licenses modules on the sites
+  already used for permits). Both searches are public and use the permit grid's markup, so the Accela permit reader
+  can read them one week at a time. Maplewood lists liquor, food, tobacco, cannabis and hemp, lodging, massage, motor
+  vehicle, pawn, waste hauler, rental and contractor licenses (DBA and address, no PIN); Roseville has city contractor
+  licenses and rental licenses and registrations. Counts not measured (the grid caps at 200+). Same terms as their
+  permit sources: `automation_allowed: unclear`, `cost_model: free`, `status: verified`. Samples (search form,
+  results page and a detail page read in Playwright), fixtures built from the permit fixture's markup, captures,
+  source docs, registry, catalog, coverage, access options and schema mapping added.
+  Next: Part 2, business licenses in open data for Rochester, Duluth and Bloomington, then PART 2 DISCOVERY COMPLETE.

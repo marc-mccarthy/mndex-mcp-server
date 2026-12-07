@@ -2421,3 +2421,55 @@
   status: verified
   priority: 3
   notes: Same EnerGov API as cottage-grove-permits and saint-paul-licenses (FilterModule 10), all ModuleName 8. CaseNumber often ends in a bare dash (LIQ-003434-); keep as published, key on CaseId. 9,007 is near the 10,000-row paging limit; once it passes, split the pass by ApplicationDate windows (SearchModule 10 works, 3 in November 2026). pnpm capture of a license page recorded only the app shell. Mapped in docs/schema/normalized.md as saint-paul-licenses.
+- id: maplewood-licenses
+  name: Maplewood Licenses (Accela Citizen Access - liquor, food, tobacco, cannabis, lodging, rental, contractor and other city licenses)
+  agency: City of Maplewood
+  part: 2
+  audience: beverage, food, tobacco and cannabis distributors and B2B sales teams, landlord service firms, lenders and insurers vetting Maplewood businesses
+  level: city
+  record_type: license
+  access_method: page_html
+  url: https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses
+  auth: none
+  terms_summary: 'same site as maplewood-permits: aca-prod.accela.com/robots.txt 404; city copyright "content © 2006-2026 City of Maplewood and its representatives. All rights reserved." (no reuse or bot clause); Accela pages show no terms'
+  terms_url: https://maplewoodmn.gov/site/copyright
+  automation_allowed: unclear
+  better_route: a license export, or a written OK to republish, from the City of Maplewood
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day)
+  incremental_strategy: as maplewood-permits - Accela general search one week of dates at a time (the grid caps at 200+ rows), detail page for new or changed records; upsert by record number with content_hash
+  est_records: not measured (the grid caps at 200+; tens of records a week)
+  join_keys: address (address_norm, to parcels); DBA name (name_norm, to age-liquor-licenses and other licenses); contractor names (to dli-licenses, possible matches)
+  sample_path: samples/maplewood-licenses/
+  fixture_path: fixtures/maplewood-licenses.json
+  status: verified
+  priority: 2
+  notes: Same Accela site and reader as maplewood-permits (src/ingest/accela-permits.ts), module Licenses. Grid columns Date, Record Number, Record Type, Record Subtype, DBA Name (lblProjectName), Address, Expiration Date, Status. Application, License and Renewal are separate records per type; Animal types (dogs, poultry) and Plan Review records are not stored. Massage therapist records name a person. Typing a start date into the masked date box in Playwright caused an Accela "String was not recognized as a valid DateTime" error; the ingest posts the date field like the permit reader does. Mapped in docs/schema/normalized.md.
+- id: roseville-licenses
+  name: Roseville Licenses (Accela Citizen Access - city contractor licenses and rental licenses and registrations)
+  agency: City of Roseville
+  part: 2
+  audience: contractors, suppliers and B2B sales teams checking city contractor licenses; landlord service firms, lenders and investors researching Roseville rentals
+  level: city
+  record_type: license
+  access_method: page_html
+  url: https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses
+  auth: none
+  terms_summary: 'same site as roseville-permits: aca-prod.accela.com/robots.txt 404; city copyright "All content © 2006-2026 Roseville and its representatives. All rights reserved." (no reuse or bot clause); Accela pages show no terms'
+  terms_url: https://www.cityofroseville.com/site/copyright
+  automation_allowed: unclear
+  better_route: a license export, or a written OK to republish, from the City of Roseville
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day; contractor licenses renew in December)
+  incremental_strategy: as roseville-permits - Accela general search one week of dates at a time (the grid caps at 200+ rows), detail page for new or changed records; upsert by record number with content_hash
+  est_records: not measured (the grid caps at 200+)
+  join_keys: contractor business name (name_norm, to dli-licenses and roseville-permits contractors, possible matches); rental address (address_norm, to parcels)
+  sample_path: samples/roseville-licenses/
+  fixture_path: fixtures/roseville-licenses.json
+  status: verified
+  priority: 3
+  notes: Same Accela site and reader as roseville-permits, module Licenses. Types - City Contractor License, Rental License, Rental Registration, Short-Term Rental License (each with application or renewal records) and Historic Licenses (converted, not checked). No liquor or other business license types in the list. Mapped in docs/schema/normalized.md.

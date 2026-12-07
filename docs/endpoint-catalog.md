@@ -1350,6 +1350,24 @@ The search is the Saint Paul license search body with this tenant's headers. Lic
 
 The capture of a license page recorded only the app shell; the calls above were made with curl.
 
+### maplewood-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=MAPLEWOOD` | `unclear` | sample | not built |
+
+### roseville-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=ROSEVILLE_MN` | `unclear` | docs | not built |
+
+Both are the permit sites' Accela WebForms search with `module=Licenses`.
+
 ### courtlistener
 
 | Method | Path | Class | Evidence | Tool |

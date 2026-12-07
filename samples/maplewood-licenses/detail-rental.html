@@ -1,0 +1,2854 @@
+<html ng-app="appAca" xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US" xmlns:og="http://ogp.me/ns#" xmlns:fb="http://www.facebook.com/2008/fbml" dir="ltr"><head id="ctl00_Head1"><link href="../App_Themes/Default/form.css" type="text/css" rel="stylesheet"><link href="../App_Themes/Default/style.css" type="text/css" rel="stylesheet"><title>
+	
+        Accela Citizen Access
+    
+</title><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="../Accela-Favicon.svg"><link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <style type="text/css">
+        body, html {
+        overflow-y: visible!important;
+        }
+        .page-overlay-blocker {
+          position: fixed;
+          z-index: 999;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          height: 100%;
+          background-color: #ffffff;
+          opacity: 0.1;
+          display:none;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="../css/main.css"><link rel="stylesheet" type="text/css" href="../css/acaresponsive.min.css"><script src="https://connect.facebook.net/en_US/all.js?hash=80acbd060cfc65fd628ada51deb13113" async="" crossorigin="anonymous"></script><script id="facebook-jssdk" src="//connect.facebook.net/en_US/all.js#xfbml=1&amp;appId="></script><script async="" src="https://www.datadoghq-browser-agent.com/datadog-rum-v4.js"></script><script type="text/javascript" async="" src="https://cdn.walkme.com/users/01c65c34a5d141bbac172b11d8b9fcbf/walkme_01c65c34a5d141bbac172b11d8b9fcbf_https.js"></script><script src="/MAPLEWOOD/bundles/aca-gis?v=qZBQzLf2g-HLVKRpUwySmf0HSY9NU1VUc_xUbESbAAs1"></script>
+<link href="../App_Themes/en-US/style.css" type="text/css" rel="stylesheet"><link id="ctl00_CustomerCssStyle" style="text/css" rel="stylesheet" href="/MAPLEWOOD/Handlers/CustomizedCssStyle.ashx?agencyCode=MAPLEWOOD"><link id="ctl00_PageCustomizeCssStyle_GlobalCustomScriptBefore" style="text/css" rel="stylesheet" href="/MAPLEWOOD/Customization/MAPLEWOOD/globalcustomscriptbefore.css"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><script type="text/javascript">
+    var firstErrorMsgId;
+
+    function isSafari(){
+        var ua = window.navigator.userAgent;
+        return ua.indexOf("Safari")>-1;
+    }
+
+    var original=0;
+    function iframeAutoFit()
+    {
+        try
+        {
+            if(window!=parent)
+            {
+                var ifrm = getParentDocument().getElementById("ACAFrame");
+                if(ifrm != null && ifrm.contentWindow==window)
+                {
+                    var h1 = 0, h2 = 0;
+
+                    if(document.documentElement&&document.documentElement.scrollHeight)
+                    {
+                        h1=ifrm.contentWindow.document.documentElement.scrollHeight;
+                    }
+                    if (isSafari()) {
+                        h1=ifrm.contentWindow.document.body.scrollHeight;
+                    }
+                
+                    var h=$(ifrm.contentWindow.document.body).innerHeight();
+                
+                    var temp = h1-60 - h;
+                    var chk = true;
+                    if (temp> 0 && temp<200) {
+                        chk = false;
+                    }
+
+                    var popupHeight = 0;
+                    var popupDialog = $("#dvACADialogLayer");
+                    if ($.exists(popupDialog)) {
+                        popupHeight = popupDialog[0].clientHeight;
+                        if (h < popupHeight) {
+                            h = popupHeight;
+                        }
+                    }
+
+                    if(original != h || !chk){ 
+                        if(isFireFox() == false)
+                        {
+                            if (chk) {
+                                h1 = parseInt(h)+60;
+                            }
+                        
+                            ifrm.style.height = ifrm.parentNode.style.height = h1 +"px";
+                        }
+                        else
+                        {
+                            if (chk) {
+                                if ($.exists(popupDialog)) {
+                                    h1 = parseInt(h) + 60;
+                                } else {
+                                    h1 = ifrm.contentDocument.body.scrollHeight;
+                                    h1 = parseInt(h1) + 60;
+                                }
+                            }
+                            
+                            ifrm.height = h1;
+                        }
+
+                        original = h;
+                    } 
+                }
+            }
+        }
+        catch (ex){}
+    }
+
+</script><script id="mt_script_5139604526" async="true" class="walkme-to-remove" src="https://cdn.walkme.com/users/01c65c34a5d141bbac172b11d8b9fcbf/settings.txt"></script><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"><style type="text/css" data-fbcssmodules="css:fb.css.base css:fb.css.dialog css:fb.css.iframewidget">.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_hidden{position:absolute;top:-10000px;z-index:10001}.fb_reposition{overflow:hidden;position:relative}.fb_invisible{display:none}.fb_reset{background:none;border:0px;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:lucida grande,tahoma,verdana,arial,sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:400;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}.fb_reset>div{overflow:hidden}@keyframes fb_transform{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.fb_animate{animation:fb_transform .3s forwards}
+
+.fb_dialog{background:#525252b3;position:absolute;top:-10000px;z-index:10001}.fb_dialog_advanced{border-radius:8px;padding:10px}.fb_dialog_content{background:#fff;color:#373737}.fb_dialog_close_icon{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px}.fb_dialog_mobile .fb_dialog_close_icon{left:5px;right:auto;top:5px}.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}.fb_dialog_close_icon:hover{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent}.fb_dialog_close_icon:active{background:url(https://connect.facebook.net/rsrc.php/v4/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent}.fb_dialog_iframe{line-height:0}.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #365899;color:#fff;font-size:14px;font-weight:700;margin:0}.fb_dialog_content .dialog_title>span{background:url(https://connect.facebook.net/rsrc.php/v4/yd/r/Cou7n-nqK52.gif) no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}body.fb_hidden{height:100%;left:0;margin:0;overflow:visible;position:absolute;top:-10000px;transform:none;width:100%}.fb_dialog.fb_dialog_mobile.loading{background:url(https://connect.facebook.net/rsrc.php/v4/ya/r/3rhSv5V8j3o.gif) #fff no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}.fb_dialog.fb_dialog_mobile.loading.centered{background:none;height:auto;min-height:initial;min-width:initial;width:auto}.fb_dialog.fb_dialog_mobile.loading.centered #fb_dialog_loader_spinner{width:100%}.fb_dialog.fb_dialog_mobile.loading.centered .fb_dialog_content{background:none}.loading.centered #fb_dialog_loader_close{clear:both;color:#fff;display:block;font-size:18px;padding-top:20px}#fb-root #fb_dialog_ipad_overlay{background:#0006;inset:0;min-height:100%;position:absolute;width:100%;z-index:10000}#fb-root #fb_dialog_ipad_overlay.hidden{display:none}.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}.fb_dialog_mobile .fb_dialog_iframe{position:sticky;top:0}.fb_dialog_content .dialog_header{background:linear-gradient(from(#738aba),to(#2c4987));border-bottom:1px solid;border-color:#043b87;box-shadow:#fff 0 1px 1px -1px inset;color:#fff;font:700 14px Helvetica,sans-serif;text-overflow:ellipsis;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px;vertical-align:middle;white-space:nowrap}.fb_dialog_content .dialog_header table{height:43px;width:100%}.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px}.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px}.fb_dialog_content .touchable_button{background:linear-gradient(from(#4267B2),to(#2a4887));background-clip:padding-box;border:1px solid #29487d;border-radius:3px;display:inline-block;line-height:18px;margin-top:3px;max-width:85px;padding:4px 12px;position:relative}.fb_dialog_content .dialog_header .touchable_button input{background:none;border:none;color:#fff;font:700 12px Helvetica,sans-serif;margin:2px -12px;padding:2px 6px 3px;text-shadow:rgba(0,30,84,.296875) 0px -1px 0px}.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:700;line-height:18px;text-align:center;vertical-align:middle}.fb_dialog_content .dialog_content{background:url(https://connect.facebook.net/rsrc.php/v4/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #4A4A4A;border-bottom:0;border-top:0;height:150px}.fb_dialog_content .dialog_footer{background:#f5f6f7;border:1px solid #4A4A4A;border-top-color:#ccc;height:40px}#fb_dialog_loader_close{float:left}.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}#fb_dialog_loader_spinner{animation:rotateSpinner 1.2s linear infinite;background-color:transparent;background-image:url(https://connect.facebook.net/rsrc.php/v4/y2/r/onuUJj0tCqE.png);background-position:50% 50%;background-repeat:no-repeat;height:24px;width:24px}@keyframes rotateSpinner{0%{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.fb_iframe_widget{display:inline-block;position:relative}.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}.fb_iframe_widget iframe{position:absolute}.fb_iframe_widget_fluid_desktop,.fb_iframe_widget_fluid_desktop span,.fb_iframe_widget_fluid_desktop iframe{max-width:100%}.fb_iframe_widget_fluid_desktop iframe{min-width:220px;position:relative}.fb_iframe_widget_lift{z-index:1}.fb_iframe_widget_fluid{display:inline}.fb_iframe_widget_fluid span{width:100%}
+</style></head>
+    
+
+
+<body>
+    <div id="iframeBlocker" class="page-overlay-blocker"></div>
+    <script type="text/javascript" src="/MAPLEWOOD/Scripts/GlobalConst.aspx"></script>  
+    <script src="/MAPLEWOOD/bundles/common?v=3frcyczFCCAemuR09W71PpqoQkdwvQy6MShBSNrJdrc1"></script>
+
+    <script src="/MAPLEWOOD/bundles/accela-common?v=BXje1z6NawBGOiQIEn0vAnHNsFfvdLkUx4SQxpy-akk1"></script>
+
+
+    <script type="text/javascript">
+        try {
+            var isEmbedded = (window.top !== window.self);
+            if (isEmbedded && !window.__ACA_DDRUM_LOADED) {
+                (function (h, o, u, n, d) {
+                    h = h[d] = h[d] || { q: [], onReady: function (c) { h.q.push(c) } }
+                    d = o.createElement(u); d.async = 1; d.src = n
+                    n = o.getElementsByTagName(u)[0]; n.parentNode.insertBefore(d, n)
+                })(window, document, 'script', 'https://www.datadoghq-browser-agent.com/datadog-rum-v4.js', 'DD_RUM');
+
+                DD_RUM.onReady(function () {
+                    var ddrumClientToken = 'pub4c296e8a953a31a53abb3617c2f840e4';
+                    if (!ddrumClientToken || ddrumClientToken.trim() === '') {
+                        console.error("DD_RUM Client Token is not configured or empty!");
+                        ddrumClientToken = "";
+                    }
+                    var ddrumApplicationId = 'e34bafed-755d-4362-89e6-2ea4af60cd0f';
+                    if (!ddrumApplicationId || ddrumApplicationId.trim() === '') {
+                        console.error("DD_RUM Application ID is not configured or empty!");
+                        ddrumApplicationId = "";
+                    }
+                    function initRUM() {
+                        DD_RUM.init({
+                            clientToken: ddrumClientToken.trim(),
+                            applicationId: ddrumApplicationId.trim(),
+                            site: 'datadoghq.com',
+                            env: 'aca-prod',
+                            sessionSampleRate: 50, // REDUCED for PROD usage
+                            sessionReplaySampleRate: 5,
+                            trackInteractions: true,
+                            // Safe fallback settings for restricted environments
+                            storeContextsAcrossPages: true,
+                            useSecureSessionCookie: true,
+                            useCrossSiteSessionCookie: true,
+                            trackSessionAcrossSubdomains: false,
+                            trackViewsManually: true
+                        });
+                        // EXPLICITLY START A VIEW
+                        DD_RUM.startView({
+                            name: 'ACAProdDefault-AllPages',
+                            service: 'aca-prod',
+                            version: '25.5.0'
+                        });
+                        console.log("DD_RUM view started.");
+                        window.__ACA_DDRUM_LOADED = true;
+                    }
+                    // If inside iframe and browser supports requestStorageAccess
+                    if (document.requestStorageAccess) {
+                        console.log("Requesting storage access is present.");
+                        document.requestStorageAccess()
+                            .then(() => {
+                                console.log("Storage access granted");
+                            })
+                            .catch(() => {
+                                console.warn("Storage access denied, proceeding with fallback");
+                            });
+                    } else {
+                        console.log("Requesting storage access is not supported by the browser.");
+                    }
+                    initRUM();
+                });
+            }
+        } catch (e) {
+            console.error("Error initializing DD_RUM", e);
+        }
+        try {
+            var isEmbedded = (window.top !== window.self);
+            if (isEmbedded) {
+                console.log("Embedding Detected. Referrer (document.referrer): " + document.referrer);
+                if (window.DD_RUM && typeof DD_RUM.onReady === 'function') {
+                    DD_RUM.onReady(function () {
+                        console.log("DD_RUM is ready - logging action.");
+                        DD_RUM.addAction("EmbeddingDetected", {
+                            referrer: document.referrer || "not present",
+                            env: 'aca-prod',
+                            appId: 'e34bafed-755d-4362-89e6-2ea4af60cd0f',
+                            identityClientId: '5f88dc68-6856-49a8-af5e-d0e237d13b9e' || "not present",
+                            superAgencyCode: 'MAPLEWOOD' || "not present",
+                            agencyCode: 'MAPLEWOOD' || "not present"
+                    });
+                    console.log("DD_RUM action 'EmbeddingDetected' successfully queued.");
+                });
+                } else {
+                    console.warn("DD_RUM not available or not ready");
+                }
+                console.log("DD_RUM didn't throw any error");
+            } else {
+                console.log("Not embedded (top === self). Referrer: " + document.referrer);
+            }
+        } catch (e) {
+            console.error("Error checking embedding: ", e);
+        }
+    </script>
+    
+    <script type="text/javascript" src="/MAPLEWOOD/Scripts/SessionTimeout.js"></script>
+
+    <script type="text/javascript">
+        $.global.isRTL = IsTrue('False');
+
+        //fix the issue that the confirm/alert box should also follows the current culture.
+        if ($.global.isRTL) {
+            document.dir = "rtl";
+        } else {
+            document.dir = "ltr";
+        }
+
+        $.global.isAdmin = IsTrue('False');
+        var isClassTemplate = IsTrue('True');
+        var isWelcomePage = IsTrue('False');
+        var isLoginPage = IsTrue('False');
+        var isAnonymous = IsTrue('True');
+        var isCapApplyDisclaimerPage = IsTrue('False');
+        var isCapEditPage = IsTrue('False');
+
+        if (!isAnonymous && !$.global.isAdmin) {
+            var opts = {
+                Culture: 'en-US',
+                TimeoutTime: 30,
+                WarningTime: 5,
+                WarnTitle: 'Warning',
+                ExpiredTitle: 'Session Expired',
+                MsgWarn: 'Your session will time out in {0} minute(s). Would you like to continue?',
+                MsgExpired: 'Your session has been timed out due to inactivity. Please click on Login to access your account.',
+                MsgHelp: 'Please press the Tab key to move the focus to the OK or Cancel button.',
+                BtnOK: 'OK',
+                BtnCancel: 'Cancel',
+                BtnLogin: 'Login',
+                UrlWelcome: '/MAPLEWOOD/Welcome.aspx',
+                UrlLogin: '/MAPLEWOOD/Login.aspx',
+                UrlLogic: '/MAPLEWOOD/Handlers/SessionTimeOutHandler.ashx',
+                UrlCloseImg: '/MAPLEWOOD/app_themes/Default/assets/closepopup.png',
+                UrlUserStatus: '/MAPLEWOOD/api/PublicUser/AccountStatus',
+                ApplicationRoot: '/MAPLEWOOD/'
+            };
+
+            if (isClassTemplate) {
+                $("body").SessionTimeoutTimer(opts);
+            }
+        }
+    </script>
+
+    
+<script type="text/javascript">
+    var walkMeOptions = '{"userID":"31BCA02094EB78126A517B206A88C73CFA9EC6F704C7030D18212CACE820F025F00BF0EA68DBF3F3A5436CA63B53BF7BF80AD8D5DE7D8359D0B7FED9DBC3AB99","module":"Licenses","userGroup":"Anonymous","walkMeJsUrl":"https://cdn.walkme.com/users/01c65c34a5d141bbac172b11d8b9fcbf/walkme_01c65c34a5d141bbac172b11d8b9fcbf_https.js"}';
+
+    if (walkMeOptions != undefined && walkMeOptions != null && walkMeOptions.length != 0) {
+        var walkMeData = JSON.parse(walkMeOptions);
+        if (walkMeData.walkMeJsUrl != undefined && walkMeData.walkMeJsUrl != null && walkMeData.walkMeJsUrl.length != 0) {
+            var accelaVariables = new Object()
+            accelaVariables.userId = walkMeData.userID;
+            accelaVariables.userGroup = walkMeData.userGroup;
+            accelaVariables.product = walkMeData.product;
+            accelaVariables.version = walkMeData.version;
+            accelaVariables.environment = walkMeData.environment;
+            accelaVariables.module = walkMeData.module;
+            accelaVariables.agency = walkMeData.agency;
+            window.accelaVariables = accelaVariables;
+
+            //How to Pass Agency Name?
+            (function () {
+                var walkme = document.createElement('script');
+                walkme.type = 'text/javascript';
+                walkme.async = true;
+                walkme.src = walkMeData.walkMeJsUrl;
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(walkme, s);
+                window._walkmeConfig = { smartLoad: true };
+            })();
+        }
+    }
+</script>
+
+    
+<script>
+  (function(h,o,u,n,d) {
+     h=h[d]=h[d]||{q:[],onReady:function(c){h.q.push(c)}}
+     d=o.createElement(u);d.async=1;d.src=n
+     n=o.getElementsByTagName(u)[0];n.parentNode.insertBefore(d,n)
+  })(window,document,'script','https://www.datadoghq-browser-agent.com/datadog-rum-v4.js','DD_RUM')
+  DD_RUM.onReady(function() {
+    DD_RUM.init({
+      clientToken: 'pub4c296e8a953a31a53abb3617c2f840e4',
+      applicationId: 'e34bafed-755d-4362-89e6-2ea4af60cd0f',
+      site: 'datadoghq.com',
+      env: 'civp_prod_azure',
+      service: 'aca',
+      version: '26.4.0.261110',
+      sampleRate: 10,
+      sessionReplaySampleRate: 5,
+      premiumSampleRate: 5,
+      trackInteractions: true
+    })
+  })
+</script>
+
+    
+    <div style="WIDTH: 0px; HEIGHT: 0px;" id="divctl00_hlSkipToolBar" class=""><a id="ctl00_hlSkipToolBar" accesskey="1" href="#FirstAnchorInACAMainContent" tabindex="-1" onclick="skipToMainContent();" title="Skip Module Navigation" class="NotShowLoading"><img alt="Skip Module Navigation" src="/MAPLEWOOD/WebResource.axd?d=_srwWNS1MSJOYH4C35b1oFn7VEYtvNa8YGGRg1sqtrF_faY_-fd0egWACbQyGWVnyPpONGyWOQylydrXXpHjvXdl4T0G4TrJ5TZlCzCCz424pMVoF3uq-ZWyjKkSQo7UFVPfshRXWd-tDgOs0est9E0Mlus1&amp;t=639292341140000000" width="0px" height="0px" style="border-width:0px;"></a></div>
+    <form name="aspnetForm" method="post" action="./CapDetail.aspx?Module=Licenses&amp;TabName=Licenses&amp;capID1=REC26&amp;capID2=00000&amp;capID3=005H8&amp;agencyCode=MAPLEWOOD&amp;IsToShowInspection=" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm">
+<div>
+<input type="hidden" name="ACA_CS_FIELD" id="ACA_CS_FIELD" value="032a6156b04e49d2adf0f49891ee549b">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/MAPLEWOOD/WebResource.axd?d=UK81IePOXTVsZN--6ZX3g4RlFAr7RgxiI7uqyim-g-VIvVHR4zblhbi9p-YGgBbvi5g5sUcNtYyJSdSIpy9_SFG--4U1&amp;t=639256217503738887" type="text/javascript"></script>
+
+
+<script src="/MAPLEWOOD/Scripts/dialog.js" type="text/javascript"></script>
+<script src="/MAPLEWOOD/Customization/MAPLEWOOD/globalcustomscriptbefore.js" type="text/javascript"></script>
+<script src="/MAPLEWOOD/Scripts/ACCELAGRIDVIEW_JS.js" type="text/javascript"></script>
+<script src="/MAPLEWOOD/Scripts/Validation.js" type="text/javascript"></script>
+<script src="/MAPLEWOOD/WebResource.axd?d=oOLzn4x6UCkzDk73gJEjyKKHBYQK3oAV4jz8ILoDiFUB0rh9ozcZSe3imzCBf_Duyl__EapJej0Deb0PtYtWa9dMpVwaTG5XH6Vejmft0MGi01ZJrKNq7rONVdj54k9Tl3ee4fq5gvzN596JQCMDgQ1muWo1&amp;t=639292341140000000" type="text/javascript"></script>
+<script src="/MAPLEWOOD/WebResource.axd?d=l2dj_uwwJYhrJ3qNqC4b0L7FEp3BC8DcOMrfmLxAJahv1j9cpcp_oGRddWyTFQp38ONn3xqPWoSatadkXluZjeh2RbgrYWdnTjhrvteAv1b4BIpoOpgYSPBbRcHVAebV7h8JSEv9R4D771xyeVa1uHtTYPY1&amp;t=639292341140000000" type="text/javascript"></script>
+<script src="/MAPLEWOOD/WebResource.axd?d=-7h3I5JBId5Q_Xci-Y7iPoEJkfh296P15DDDyNjehZ_vw5UGZpCBR0bPNEDAHVz2DpVT-1-fzbsti_kFR6qEe2nDTva9fH9BL-bMLW4dzLTfoM_ghrOYRqtOiPvv4S8AZ00r3g2&amp;t=639292341140000000" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=OcV1U1y3l60Dg6nZY9pswmiI6xtTFc0Zmo0r9NSM7vwr9Fx5ueiX2Aaoxqv60IbVyX-GwnXaHXbpNVr1bCZVRLRH7bSzibtexy5fFFcim4pkGQFKDbq906R_Q3sflRXXb7sr5Q8g6aLw0MRl4O4suvES-dY1&amp;t=2ddfb07d" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=BuJKyuMlQ9ihDHkKRspv5-_M9_7RuSRHVkgkhfGbmJu2rtTtHDfNysfQHNQ_nnJJbmLH8R_ActQjxmw2InzKeIXmKhnezDeaW1LhYxtTwLLTvJoriHX9JQHnf8_EKPHAlVhdwpGPUOSmXUe4QcTUqXNH6J81&amp;t=ffffffffa1bf0f7b" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=dw-rli8fVv9LQT7sT_P_ykkYemDq5tURAhS13SdOcVmy6E7hYiOLbpG1GbTdxR7JPnldq_rjiy3OuTVLEk_D32KC2QqiyFsRMzqbnhXYUVFtYS6oIU08w0K38iwj8uRxWCTs2qe9GTFvEEiFeR_bb6gYSfc_6KSGg_IKPSB1wT5wLwW40&amp;t=ffffffffa1bf0f7b" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=bSg4AcnZvnlZXtUyFbdSfutakh9Efi_y0U9udXpw1xf-J5CbrIfFjoGrOBesCI7KZyDNSJFqdd3nQerM5WWN4pBdJTOqwTna1IQQy1dVaR_uxDO3dp6SND6cMt6yUcNJ6sGSU2RFIO701oKb2_LjZ9rq8f81&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=leqhdTDm3KvvgwTvLsWy3eAX_GV2b4lmQYE2nW4VI7dittBoKclSSTMnfIuuvptRpD9a4xwm4oQGHW5rid72HRwvPa9ZKN9Lw8oFNDoUQ6ksC2xb9vYRscIZiynEbnd2J_kld4IktnAjtSiTU5ynG17FSd41&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=XrTxqTg2YVG8ULuP95ebAwKGzP6Y7mAjPbkgOAZkrHmhidOKcy3mRIM--qCXIdBDqZ74UiVUCcSUsQYkv-sWcvlMcCD9NkQgtfLJCQtAVhl9ON74vkDH4EX-eO5ROxmCkB2Q_FGpEhqO0gE2MHrlKxr0qQ01&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=3kGmvhuaAP9dGtHTIF50VOEl9G0gy28pAivS6cMq1JYRCkt0Af-8yf-YVZRBy9xarMqWHpx2NIIuEvCqZz3mpHeBhd0ercSU3gqB7zPQ4GFZN0FLXrTQ2EW682CEALnwpwjqgw5Kw5aMhpZEup-VkUAlX681&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=iP_NdaKPnOQzjvlk4Iv2iyJNJvZwI0ndBDoutEtGDVjIFKIzjFxaL_8L3YaU5Fxi9ZM0siZcbmiwFxO3qY0M-tCJAwWKpDeJ35hdoafYOuxT-QGvVnhfoeNOxF_3x0tzAQpoX3p2ExkgR8tQvrtNhI-2Rus1&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=e18LL80YhD5pjf5C_u9s8prWQxo_o5m6ZsuwAfy35aYZxq9tWawa9gZw7qUG_NgWbQlxeThIfTnXxtQEALQkEIm49kZWjA53N7846T9QVcoszcqCByZ58zk9LIG3YCd8neCC_MZiOQL_8djG46wemzcS66A1&amp;t=ffffffffe525b3b7" type="text/javascript"></script>
+<script src="/MAPLEWOOD/ScriptResource.axd?d=C_lWjIzLlyqJruOmK99zYEK7Z_jNA9cbbn2hecYxPQoz6s12VKbP4ef9fP4WlBeCFfwOvooSirDz9JOHrxutJoLPTMvexujBsp_EUaM3r2uQXPTG1rCo3nm7fZx2e1VzEj3kW2kr8sBtSj4b8KnWEOPdsdKTy9uBTMF7MQThsZLRaZtPV0345csvvKq71If4mLZF3g2&amp;t=ffffffff81c2edc8" type="text/javascript"></script>
+<script src="/MAPLEWOOD/WebService/AnnouncementService.asmx/js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+var PageMethods = function() {
+PageMethods.initializeBase(this);
+this._timeout = 0;
+this._userContext = null;
+this._succeeded = null;
+this._failed = null;
+}
+PageMethods.prototype = {
+_get_path:function() {
+ var p = this.get_path();
+ if (p) return p;
+ else return PageMethods._staticInstance.get_path();},
+GetContactAddressUsedInDailyAsPrimary:function(contactAddressID,agencyCode,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetContactAddressUsedInDailyAsPrimary',false,{contactAddressID:contactAddressID,agencyCode:agencyCode},succeededCallback,failedCallback,userContext); },
+ClearUIData:function(serializedUIDataTypes,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ClearUIData',false,{serializedUIDataTypes:serializedUIDataTypes},succeededCallback,failedCallback,userContext); },
+DisplayFeeNoPaid:function(pageNum,moduleName,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DisplayFeeNoPaid',false,{pageNum:pageNum,moduleName:moduleName},succeededCallback,failedCallback,userContext); },
+DisplayFeePaid:function(pageNum,moduleName,reportName,receiptNbr,reportID,displayReceiptReport,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DisplayFeePaid',false,{pageNum:pageNum,moduleName:moduleName,reportName:reportName,receiptNbr:receiptNbr,reportID:reportID,displayReceiptReport:displayReceiptReport},succeededCallback,failedCallback,userContext); },
+GetBuildCapTree:function(moduleName,isShowAll,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetBuildCapTree',false,{moduleName:moduleName,isShowAll:isShowAll},succeededCallback,failedCallback,userContext); },
+GetProcessingData:function(agencyCode,moduleName,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetProcessingData',false,{agencyCode:agencyCode,moduleName:moduleName},succeededCallback,failedCallback,userContext); },
+GetSSOLink:function(agencyCode,providerNbr,userExamId,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetSSOLink',false,{agencyCode:agencyCode,providerNbr:providerNbr,userExamId:userExamId},succeededCallback,failedCallback,userContext); },
+HasWrokflowRestricted:function(examNumber,moduleName,status,action,pageUrl,objectTargetID,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'HasWrokflowRestricted',false,{examNumber:examNumber,moduleName:moduleName,status:status,action:action,pageUrl:pageUrl,objectTargetID:objectTargetID},succeededCallback,failedCallback,userContext); },
+DeleteExamination:function(agencyCode,capId1,capId2,capId3,examNbr,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'DeleteExamination',false,{agencyCode:agencyCode,capId1:capId1,capId2:capId2,capId3:capId3,examNbr:examNbr},succeededCallback,failedCallback,userContext); },
+Post2SocialMedia:function(moduleName,actionSource,actionType,entityType,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'Post2SocialMedia',false,{moduleName:moduleName,actionSource:actionSource,actionType:actionType,entityType:entityType},succeededCallback,failedCallback,userContext); },
+ResetReady2ScheduleExamiation:function(dailyExamNumber,moduleName,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'ResetReady2ScheduleExamiation',false,{dailyExamNumber:dailyExamNumber,moduleName:moduleName},succeededCallback,failedCallback,userContext); },
+AddToShoppingCart:function(moduleName,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'AddToShoppingCart',false,{moduleName:moduleName},succeededCallback,failedCallback,userContext); },
+LoadDocStatuses:function(clientId,moduleName,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'LoadDocStatuses',false,{clientId:clientId,moduleName:moduleName},succeededCallback,failedCallback,userContext); },
+GetReviewURLFromThirdParty:function(agencyCode,documentNo,email,succeededCallback, failedCallback, userContext) {
+return this._invoke(this._get_path(), 'GetReviewURLFromThirdParty',false,{agencyCode:agencyCode,documentNo:documentNo,email:email},succeededCallback,failedCallback,userContext); }}
+PageMethods.registerClass('PageMethods',Sys.Net.WebServiceProxy);
+PageMethods._staticInstance = new PageMethods();
+PageMethods.set_path = function(value) { PageMethods._staticInstance.set_path(value); }
+PageMethods.get_path = function() { return PageMethods._staticInstance.get_path(); }
+PageMethods.set_timeout = function(value) { PageMethods._staticInstance.set_timeout(value); }
+PageMethods.get_timeout = function() { return PageMethods._staticInstance.get_timeout(); }
+PageMethods.set_defaultUserContext = function(value) { PageMethods._staticInstance.set_defaultUserContext(value); }
+PageMethods.get_defaultUserContext = function() { return PageMethods._staticInstance.get_defaultUserContext(); }
+PageMethods.set_defaultSucceededCallback = function(value) { PageMethods._staticInstance.set_defaultSucceededCallback(value); }
+PageMethods.get_defaultSucceededCallback = function() { return PageMethods._staticInstance.get_defaultSucceededCallback(); }
+PageMethods.set_defaultFailedCallback = function(value) { PageMethods._staticInstance.set_defaultFailedCallback(value); }
+PageMethods.get_defaultFailedCallback = function() { return PageMethods._staticInstance.get_defaultFailedCallback(); }
+PageMethods.set_enableJsonp = function(value) { PageMethods._staticInstance.set_enableJsonp(value); }
+PageMethods.get_enableJsonp = function() { return PageMethods._staticInstance.get_enableJsonp(); }
+PageMethods.set_jsonpCallbackParameter = function(value) { PageMethods._staticInstance.set_jsonpCallbackParameter(value); }
+PageMethods.get_jsonpCallbackParameter = function() { return PageMethods._staticInstance.get_jsonpCallbackParameter(); }
+PageMethods.set_path("CapDetail.aspx");
+PageMethods.GetContactAddressUsedInDailyAsPrimary= function(contactAddressID,agencyCode,onSuccess,onFailed,userContext) {PageMethods._staticInstance.GetContactAddressUsedInDailyAsPrimary(contactAddressID,agencyCode,onSuccess,onFailed,userContext); }
+PageMethods.ClearUIData= function(serializedUIDataTypes,onSuccess,onFailed,userContext) {PageMethods._staticInstance.ClearUIData(serializedUIDataTypes,onSuccess,onFailed,userContext); }
+PageMethods.DisplayFeeNoPaid= function(pageNum,moduleName,onSuccess,onFailed,userContext) {PageMethods._staticInstance.DisplayFeeNoPaid(pageNum,moduleName,onSuccess,onFailed,userContext); }
+PageMethods.DisplayFeePaid= function(pageNum,moduleName,reportName,receiptNbr,reportID,displayReceiptReport,onSuccess,onFailed,userContext) {PageMethods._staticInstance.DisplayFeePaid(pageNum,moduleName,reportName,receiptNbr,reportID,displayReceiptReport,onSuccess,onFailed,userContext); }
+PageMethods.GetBuildCapTree= function(moduleName,isShowAll,onSuccess,onFailed,userContext) {PageMethods._staticInstance.GetBuildCapTree(moduleName,isShowAll,onSuccess,onFailed,userContext); }
+PageMethods.GetProcessingData= function(agencyCode,moduleName,onSuccess,onFailed,userContext) {PageMethods._staticInstance.GetProcessingData(agencyCode,moduleName,onSuccess,onFailed,userContext); }
+PageMethods.GetSSOLink= function(agencyCode,providerNbr,userExamId,onSuccess,onFailed,userContext) {PageMethods._staticInstance.GetSSOLink(agencyCode,providerNbr,userExamId,onSuccess,onFailed,userContext); }
+PageMethods.HasWrokflowRestricted= function(examNumber,moduleName,status,action,pageUrl,objectTargetID,onSuccess,onFailed,userContext) {PageMethods._staticInstance.HasWrokflowRestricted(examNumber,moduleName,status,action,pageUrl,objectTargetID,onSuccess,onFailed,userContext); }
+PageMethods.DeleteExamination= function(agencyCode,capId1,capId2,capId3,examNbr,onSuccess,onFailed,userContext) {PageMethods._staticInstance.DeleteExamination(agencyCode,capId1,capId2,capId3,examNbr,onSuccess,onFailed,userContext); }
+PageMethods.Post2SocialMedia= function(moduleName,actionSource,actionType,entityType,onSuccess,onFailed,userContext) {PageMethods._staticInstance.Post2SocialMedia(moduleName,actionSource,actionType,entityType,onSuccess,onFailed,userContext); }
+PageMethods.ResetReady2ScheduleExamiation= function(dailyExamNumber,moduleName,onSuccess,onFailed,userContext) {PageMethods._staticInstance.ResetReady2ScheduleExamiation(dailyExamNumber,moduleName,onSuccess,onFailed,userContext); }
+PageMethods.AddToShoppingCart= function(moduleName,onSuccess,onFailed,userContext) {PageMethods._staticInstance.AddToShoppingCart(moduleName,onSuccess,onFailed,userContext); }
+PageMethods.LoadDocStatuses= function(clientId,moduleName,onSuccess,onFailed,userContext) {PageMethods._staticInstance.LoadDocStatuses(clientId,moduleName,onSuccess,onFailed,userContext); }
+PageMethods.GetReviewURLFromThirdParty= function(agencyCode,documentNo,email,onSuccess,onFailed,userContext) {PageMethods._staticInstance.GetReviewURLFromThirdParty(agencyCode,documentNo,email,onSuccess,onFailed,userContext); }
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="A94B2DDB">
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="">
+</div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'aspnetForm', ['tctl00$HeaderNavigation$panButton','','tctl00$PlaceHolderMain$addForDetailPage$updatePanelAdd','','tctl00$PlaceHolderMain$workLocation$updatePanel','','tctl00$PlaceHolderMain$PermitDetailList1$updatePanel','','tctl00$UpdatePanel4Expression',''], [], [], 1800, 'ctl00');
+//]]>
+</script>
+
+        <div class="header"><link rel="stylesheet" href="/MAPLEWOOD/Customization/MAPLEWOOD/globalcustomscriptbefore.css">
+<div class="header_container">
+  <div class="logo_image">
+    <a href="https://www.maplewoodmn.gov"><img src="/MAPLEWOOD/Customization/MAPLEWOOD/images/maplewoodLogo2.jpg" alt="Maplewood Logo" id="logo"></a>
+  </div>
+  <div class="name_text"><span>Citizen Access</span></div>
+</div>
+</div><div class="aca_wrapper">
+            <div style="width: 80em; margin: 0 auto;">
+                
+
+<script src="/MAPLEWOOD/Scripts/Announcement.js" type="text/javascript"></script>
+<script language="javascript" type="text/javascript">
+
+    function RedirectTo(url) {
+        location.href = '/MAPLEWOOD/' + url;
+        return false;
+    }
+
+    function showTabPropertyPanel(navBar) {
+        parent.LoadTabInfo(navBar);
+        parent.LoadEastPanelTitle(2);
+    }
+
+    function updateCartNumber(cartNumber) {
+        $get("ctl00_HeaderNavigation_lblShoppingCart").innerHTML = cartNumber;
+    }
+
+    // hide report link and report arrow if no reports available.
+    function hideReportLink(hasLogin) {
+        var reportLinkId = hasLogin ? 'reportLink2' : 'reportLink';
+
+        $get(reportLinkId).style.display = 'none';
+    }
+
+    var menu;
+    var reportMenuTimeOutId;
+    var menuId;
+    var isRTL = false;   // in Arabic, it's true
+
+    // bind reports menu
+    function bindReports(reports, hasLogin, reportLabel) {
+        if ($.global.isAdmin || typeof (reports) == "undefined" || reports == null) {
+            return;
+        }
+
+        var targetId;
+        //var isRTL = false;   // in Arabic, it's true
+
+        if (!hasLogin) {
+            menuId = 'reportList';
+            targetId = 'reportLink';
+            $get('ctl00_HeaderNavigation_lblReports').innerHTML = reportLabel;
+        }
+        else {
+            menuId = 'reportList2';
+            targetId = 'reportLink2';
+            $get('ctl00_HeaderNavigation_lblReports2').innerHTML = reportLabel;
+        }
+
+        if ('False' == 'True') {
+            isRTL = true;
+        }
+
+        var prop = [['isRTL', isRTL], ['align', 'right'], ['menuId', menuId], ['targetId', targetId], ['sign', 'report_menu']];
+        var items = reports;
+        var events = [[['eventType', 'click'], ['func', openReport]]];
+
+        menu = new Menu(items, prop, events);
+    }
+
+    // when clicking report link, show report list and set time out 
+    function showReports() {
+        CheckAndSetNoAsk();
+        if (menu == undefined) return;
+        $get(menuId).style.display = 'block';
+        menu.showMenu();
+
+        hideReportByTimer();
+
+        //when click report link or a report, don't need pop up the query window.
+        SetNotAskWhenClick();
+    }
+
+    if ($.global.isAdmin == false && 'False'.toLowerCase() == 'true') {
+        if ('5' != null && '5' != '') {
+            setInterval("ShowAnnouncementByTimer()", '5' * 60000);
+        }
+        else {
+            setInterval("ShowAnnouncementByTimer()", 5 * 60000);
+        }
+    }
+
+    function hideReportByTimer() {
+        clearTimeout(reportMenuTimeOutId);
+        reportMenuTimeOutId = null;
+        reportMenuTimeOutId = setTimeout(hideReport, 3000);
+    }
+
+
+    function SetFocusIn() {
+        clearTimeout(reportMenuTimeOutId);
+        reportMenuTimeOutId = null;
+    }
+
+    function SetBlurOut() {
+        hideReportByTimer();
+    }
+
+    function SetNotAskWhenClick() {
+        if (typeof (SetNotAsk) != 'undefined') {
+            SetNotAsk();
+        }
+    }
+
+    function onMouseOver() {
+        if (menu) {
+            menu.showMenu();
+            clearTimeout(reportMenuTimeOutId);
+            reportMenuTimeOutId = null;
+        }
+    }
+
+    function onMouseOut() {
+        var e = getEvent();
+        var el = $get(menuId);
+        var target = e.target || e.srcElement;
+        var relatedTarget = e.relatedTarget || e.toElement;
+
+        if (relatedTarget == undefined) {
+            return;
+        }
+        //closeMenu();
+        clearTimeout(reportMenuTimeOutId);
+        reportMenuTimeOutId = null;
+        reportMenuTimeOutId = setTimeout(hideReport, 700);
+    }
+
+    var isMultiWindow = false;
+    var url;
+
+    function openReport(e) {
+        var obj = e.srcElement ? e.srcElement : e.target;
+        if (obj.nodeName != "A")  // if click img or space, don't open parameter window
+        {
+            return;
+        }
+        isMultiWindow = this.isMultiWindow;
+        url = this.url;
+        // do post back for getting the latest cap ids.
+        __doPostBack('ctl00_HeaderNavigation_btnPostForReport');
+    }
+
+    function openParamWin(altIDs) {
+        var IDs = altIDs;
+        var idStr = '';
+        // the requried number of parameter windows. 
+        // If single window or no alt ids, open a window. 1 means one window
+        var openNumbers = (IDs.length > 0 && isMultiWindow) ? IDs.length : 1;
+
+        // if single window, concat the cap alt ids with ",".
+        if (IDs.length > 0 && openNumbers == 1) {
+            for (var i = 0; i < IDs.length; i++) {
+                idStr += IDs[i] + ",";
+            }
+            idStr = idStr.substring(0, idStr.length - 1);  // remove the last ","         
+        }
+
+        var paramWindows = new Array(); // use the array to store the opened windows.
+
+        for (var i = 0; i < openNumbers; i++) {
+            var newUrl = url;
+            if (IDs.length > 0) {
+                var id = openNumbers > 1 ? IDs[i] : idStr;  // if multiple window, pass each id to each window.
+                //newUrl = url + "&ID=" + id;
+                var appendUrl = String.format("&{0}={1}", 'ID', id)
+                newUrl = url + appendUrl;
+            }
+
+            var iLeft = 200;
+            if (i > 0) {
+                // resize the window. Set it padding 50px to the previous window. 
+                // if the open window is more than 5(i>3), set it overlapped the previous window(i=3).
+                var m = i > 3 ? 3 : i - 1;
+                var preWinLeft = paramWindows[m].screenLeft == undefined ?
+                    paramWindows[m].screenX : paramWindows[m].screenLeft;  //FF use screeX
+
+                iLeft = isRTL ? preWinLeft - 50 : preWinLeft + 50;  //if in Arabic, set the next window padding right the previous one.
+            }
+
+            var parameters =
+            String.format("top=200,left={0},height=600,width=800,status=yes,toolbar=no,menubar=no,location=no,resizable=yes,scrollbars=yes", iLeft);
+
+            paramWindows[i] = window.open(newUrl, "_blank", parameters);
+        }
+
+        hideReport();
+
+        SetNotAskWhenClick();
+    }
+
+    function hideReport() {
+        $GetObject(menuId).style.display = 'none';
+    }
+
+    async function validateSSOLogin(ele) {
+        let isPPEnabled = 'False';
+        let isACASSOEnabled = 'False';
+
+        if (IsTrue(isPPEnabled) && ele.id?.endsWith('btnLogin')) {
+            ele.href = "#";
+            let ppLoginUrl = '/auth/login';
+            navigateToPortalpage(ppLoginUrl);
+            return false;
+        }
+        else if (IsTrue(isACASSOEnabled)) {
+            ele.href = "#";
+
+            let superAgencyCode = 'MAPLEWOOD';
+            let cloudApiUrl = 'https://api-prod.accela.com';
+            let tenantName = 'MAPLEWOOD-PROD';
+            loadSSOLogin(superAgencyCode, cloudApiUrl, tenantName);
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function navigateToPortalpage(url) {
+        if (window !== window.parent) {
+            window.parent.location.href = url;
+        }
+        else {
+            window.location.href = url;
+        }
+        return false;
+    }
+</script>
+
+<div id="overlayAnnouncement" class="ACA_Announcement_Window_Detail_Overlayer"></div>
+<div id="winAnnouncement" class="ACA_Hide PopUpDlg ACA_Announcement_Window">
+  
+     
+    <div id="announcementWindowHeader" class="ACA_Announcement_Window_Header">
+        <span id="close">
+            <span class="ACA_AlignRightOrLeft CloseImage ACA_FRight">        
+                <input id="closeWinAnn" onclick="return false;" type="image" src="/MAPLEWOOD/app_themes/Default/assets/closepopup.png" class="ACA_ActionIMG" alt="Close" title="Close">
+            </span>
+        </span>
+    </div>
+    <div class="ACA_Announcement_Window_Detail">
+        <div id="winAnnouncementContentTitle" class="ACA_Popup_Title ACA_Announcement_Title_Center"></div> 
+        <div class="ACA_TabRow ACA_Line_Content"></div>
+        <div id="winAnnouncementContentAll" class="ACA_Announcement_Content"></div> 
+    </div>
+    
+</div>
+
+<!-- Start HeadNavigation Block -->
+<div id="ctl00_HeaderNavigation_hsLine" style="height:2px;clear:both;width:100%;">&nbsp;</div>
+
+<div id="ctl00_HeaderNavigation_divNavigation" ng-non-bindable="true">
+    <div class="ACA_NaviTitle">
+        <div class="menu"><i class="material-icons">settings</i></div><div id="ACARegisterLoginMenu" class="ACA_RegisterLogin ACA_RegisterLogin_FontSize">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" summary="">
+                <tbody><tr valign="bottom">
+                    <td>
+                        
+                        <div id="ctl00_HeaderNavigation_beforeLogin">
+                            <!--Login link-->
+                            <div class="ACA_FRight">
+                                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+                                    <tbody><tr>
+                                        <td>
+                                            <a href="/MAPLEWOOD/Login.aspx" id="ctl00_HeaderNavigation_btnLogin" onclick="validateSSOLogin(this);">
+                                                <span id="ctl00_HeaderNavigation_lblLogin" class="ACA_Body_Text ACA_Body_Text_FontSize">Login</span>
+                                            </a>
+                                        </td>
+                                        <td class="ACA_TabRow_Line">
+                                            &nbsp;&nbsp;
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                            <!--Login link-->
+                            
+                            <!--Report-->
+                            <div class="ACA_FRight">
+                                <div>
+                                    <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+                                        <tbody><tr id="reportLink" style="display: none;">
+                                            <td class="ACA_TabRow_Line">
+                                                <a href="javascript:void(0);" onclick="showReports();" class="nav_more_arro ACA_Report_Arrow NotShowLoading" title="Report List">
+                                                    <span id="ctl00_HeaderNavigation_lblReports"></span>
+                                                    <span id="ctl00_HeaderNavigation_lblAdminReports" class="ACA_Body_Text ACA_Body_Text_FontSize" style="display:none;"></span>
+                                                    <img alt="Report List" src="/MAPLEWOOD/app_themes/Default/assets/caret_expanded.gif" style="border-width: 0px;">
+                                                </a>
+                                            </td>
+                                            <td class="ACA_TabRow_Line">
+                                                
+                                            </td>
+                                        </tr>
+                                    </tbody></table>
+                                </div>
+                                <div style="display: none; position: absolute; z-index: 10;">
+                                    <div id="reportList" class="ACA_Report_Menu ActionMenu_Link" onmouseover="onMouseOver();" onmouseout="onMouseOut();">
+                                    </div>
+                                </div>
+                            </div>
+                            <!--Report-->
+                            <!--Register link-->
+                            <div class="ACA_FRight">
+                                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+                                    <tbody><tr>
+                                        <td class="ACA_TabRow_Line">
+                                            <a href="/MAPLEWOOD/CommunityView/account/new" id="ctl00_HeaderNavigation_btnRegister" onclick="validateSSOLogin(this);">
+                                                <span id="ctl00_HeaderNavigation_lblRegister" class="ACA_Body_Text ACA_Body_Text_FontSize">Register for an Account</span>
+                                            </a>
+                                        </td>
+                                        <td class="ACA_TabRow_Line">
+                                            <span id="ctl00_HeaderNavigation_lblSplit2">&nbsp; | &nbsp;</span>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                            <!--Register link-->
+                            <!--Announcement-->
+                            </div>
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+
+        <div class="ACA_BannerAndSearch">
+            <div class="ACA_NavBanner">
+                <span id="ctl00_HeaderNavigation_lblNavBanner"></span>
+            </div>
+            
+<div id="gsContainer" class="gs_container">
+    <table role="presentation" class="gs_top_table" border="0" cellspacing="0" cellpadding="0">
+        <tbody><tr>
+            <td id="tdSpace">
+                &nbsp;
+            </td>
+            <td class="gs_border" style="width:16.5em">
+                <p>
+                    <input class="gs_search_box watermark" type="text" autocomplete="off" id="txtSearchCondition" title="Please enter a key word with more than 2 characters." aria-label="Search..." maxlength="200">
+                    
+                </p>
+            </td>
+            <td style="width:2px">
+            <span>&nbsp;</span>
+            </td>
+            <td class="gs_border gs_nowidth" style="width:18px;text-align:center;vertical-align:middle;">
+                <a id="btnSearch" class="gs_go NotShowLoading ButtonDisabled" title="Search" href_disabled="#" disabled="disabled">
+                    <img class="gs_go_img" alt="Search" src="/MAPLEWOOD/app_themes/Default/assets/gsearch_disabled.png" style="cursor: default; background: url(&quot;/MAPLEWOOD/app_themes/Default/assets/gsearch_disabled.png&quot;) no-repeat;">
+                </a>
+            </td>
+            <td class="gs_border_right gs_nowidth" style="width: 24px;height: 24px; text-align:center;vertical-align:middle;" id="tdSearchHistory">
+                <a id="btnSearchHistory" class="gs_history NotShowLoading" title="Search History" href="#">
+                    <img class="gs_history_img" alt="Search History" src="/MAPLEWOOD/app_themes/Default/assets/Caret_down_sml.gif">
+                </a>
+            </td>
+        </tr>
+    </tbody></table>
+</div>
+<div id="divHistoryList" class="gs_border gs_history_list" style="display: none; position: absolute; z-index: 9999;"><div class="Header_h4" style="width:100%">Recent Searches:</div><div><p><i><a onfocus="SetFocusInForSearchHistory();" class="NotShowLoading" style="text-decoration:none;cursor:default;color:#666666;font-weight:normal;" onblur="SetBlurOutForSearchHistory();" href="javascript:void(0);">No recent searches available</a></i></p></div></div>
+<script type="text/javascript">
+    var searchText = 'Search...';
+    var minLimitMessage = 'Please enter a key word with more than 2 characters.';
+    var historyNoResult = 'No recent searches available';
+    var searchResult = 'Recent Searches:';
+    var historyHint = 'Reload the latest search results';
+    var loading = 'Loading...';
+    rootURL = '/MAPLEWOOD/';
+    searchImg = '/MAPLEWOOD/app_themes/Default/assets/gsearch.png';
+    searchDisabledImg = '/MAPLEWOOD/app_themes/Default/assets/gsearch_disabled.png';
+    
+    // preload image
+    var img = new Image();
+    img.src = searchImg;
+    
+    var globalHistory = null;
+    var globalSearch = null;
+
+    if (IsTrue('False')) {
+        var txtSearchCondition = $get("txtSearchCondition");
+        txtSearchCondition.style.display = "none";
+        document.getElementById("btnSearch").disabled = true;
+    }else{
+        globalSearch = new GlobalSearch("txtSearchCondition","btnSearch",searchText,minLimitMessage);
+        $("#btnSearchHistory").popUp({ oTarget: 'divHistoryList', onShowEvent: 'mouseover', onHideEvent: 'mouseout', onFocusEvent: 'focus', align: 'right', offsetTop: 6});
+        globalHistory = new GlobalSearchHistory("divHistoryList",historyNoResult,searchResult);
+    }
+    
+    var timerForSearchHistory = null;
+    
+    function SetFocusInForSearchHistory()
+    {        
+        clearTimeout(timerForSearchHistory);
+        timerForSearchHistory = null;
+    }
+    
+    function SetBlurOutForSearchHistory()
+    {
+        clearTimeout(timerForSearchHistory);
+        timerForSearchHistory = null;
+        timerForSearchHistory = setTimeout(hideHistoryList, 1000);
+    }
+    
+    function hideHistoryList()
+    {
+        $("#divHistoryList").hide();
+    }
+
+</script>
+
+
+        </div>
+
+    </div>
+    
+    <div class="nav_bar_container">
+        <div id="ctl00_HeaderNavigation_divMenu">
+            <div id="divNaviMenu">
+                <div id="divMoreTabTemplate" style="display:none;">
+	
+</div><table role="presentation" style="visibility:hidden"><tbody><tr><td id="tdTabContainer"></td></tr></tbody></table><div id="nav_parent_container" class="ACA_NaviMenu"><span id="tab_item_place_holder" style=""><span style="display:inline-block;" id="span_tab_0">                        <table role="presentation" tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Tab Item">            	            <tbody><tr>            		            <td class="ACA_ItemLeft ACA_LeftOff"></td>            		                <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOff">                                        <div>                                            <a title="Home" href="javascript:void(0);" module="">Home</a>                                        </div>            		                </td>            		                <td class="ACA_ItemRight ACA_RightOff"></td>            	            </tr>                        </tbody></table>                    </span><span style="display:inline-block;" id="span_tab_1">                        <table role="presentation" tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Tab Item">            	            <tbody><tr>            		            <td class="ACA_ItemLeft ACA_LeftOff"></td>            		                <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOff">                                        <div>                                            <a title="Building" href="javascript:void(0);" module="Building"><font style="text-align: left;">Building</font></a>                                        </div>            		                </td>            		                <td class="ACA_ItemRight ACA_RightOff"></td>            	            </tr>                        </tbody></table>                    </span><span style="display:inline-block;" id="span_tab_2">                        <table role="presentation" tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Selected Tab Item">            	            <tbody><tr>            		            <td class="ACA_ItemLeft ACA_LeftOn"></td>            		            <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOn">                                    <div>                                        <a title="Licenses" href="javascript:void(0);" module="Licenses">Licenses</a>                                    </div>            		            </td>            		            <td class="ACA_ItemRight ACA_RightOn"></td>            	            </tr>                        </tbody></table>                    </span><span style="display:inline-block;" id="span_tab_3">                        <table role="presentation" tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Tab Item">            	            <tbody><tr>            		            <td class="ACA_ItemLeft ACA_LeftOff"></td>            		                <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOff">                                        <div>                                            <a title="Planning" href="javascript:void(0);" module="Planning">Planning</a>                                        </div>            		                </td>            		                <td class="ACA_ItemRight ACA_RightOff"></td>            	            </tr>                        </tbody></table>                    </span><span style="display:inline-block;" id="span_tab_4">                        <table role="presentation" tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Tab Item">            	            <tbody><tr>            		            <td class="ACA_ItemLeft ACA_LeftOff"></td>            		                <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOff">                                        <div>                                            <a title="Fire" href="javascript:void(0);" module="Fire">Fire</a>                                        </div>            		                </td>            		                <td class="ACA_ItemRight ACA_RightOff"></td>            	            </tr>                        </tbody></table>                    </span></span><span id="more_tab_place_holder" style="display: none;"></span><div id="divNavMenu" style="display:none;position:absolute;"></div></div><div id="nav_link_place_holder" class="ACA_SubMenuList" align="center"><b><span id="nav_link_content"><span id="nav_span_links" class="font11px"><span id="span_link_0" class="search-sub-menu">                        <span style="display: inline-block;">                            <a href="javascript:void(0);">Search Existing Records</a>                        </span>                    </span></span></span><div id="divLinkMenu" class="font11px" style="display:none;"></div></b></div><script type="text/javascript">
+//<![CDATA[
+window.__TabInit = function() {
+if(!window.NavBar_Loaded || !window.TabBar_Utils_Loaded)
+	{window.setTimeout('window.__TabInit()', 50); return; }
+
+window.__Tab = new TabBar();
+__Tab.TabItems= [['Tabs',[[['Links',[[['Links',[[['Links',[[['Active','False'],['Label','<font style="text-align: left;">Building</font>'],['Key','Home_Search_Records'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Home'],['Module',],['Order',0]],[['Active','False'],['Label','Licenses'],['Key','Home_Search_Records'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Home'],['Module',],['Order',1]],[['Active','False'],['Label','Planning'],['Key','Home_Search_Records'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Planning&TabName=Home'],['Module',],['Order',2]],[['Active','False'],['Label','Fire'],['Key','Home_Search_Records'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Fire&TabName=Home'],['Module',],['Order',3]]]],['Active','False'],['Label','Search Records/Applications'],['Key','Home_Search'],['Title','Search Records/Applications menu, press tab to expand'],['URL','/MAPLEWOOD/Welcome.aspx?TabName=Home'],['Module',],['Order',0]]]],['Active','False'],['Label','Advanced Search'],['Key','Home'],['Title','Advanced Search menu, press tab to expand'],['URL','/MAPLEWOOD/Welcome.aspx?TabName=Home'],['Module',],['Order',0]]]],['Active','False'],['Label','Home'],['Key','Home'],['Title','Home'],['URL','/MAPLEWOOD/Welcome.aspx?TabName=Home'],['Module',],['Order',0]],[['Links',[[['Active','False'],['Label','Search Applications'],['Key','Building'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building'],['Module',],['Order',0]]]],['Active','False'],['Label','<font style="text-align: left;">Building</font>'],['Key','Building'],['Title','Building'],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building'],['Module','Building'],['Order',1]],[['Links',[[['Active','False'],['Label','Search Existing Records'],['Key','Licenses'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses'],['Module',],['Order',0]]]],['Active','False'],['Label','Licenses'],['Key','Licenses'],['Title','Licenses'],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses'],['Module','Licenses'],['Order',2]],[['Links',[[['Active','False'],['Label','Search Cases'],['Key','Planning'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Planning&TabName=Planning'],['Module',],['Order',0]]]],['Active','False'],['Label','Planning'],['Key','Planning'],['Title','Planning'],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Planning&TabName=Planning'],['Module','Planning'],['Order',3]],[['Links',[[['Active','False'],['Label','Search Applications'],['Key','Fire'],['Title',],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Fire&TabName=Fire'],['Module',],['Order',0]]]],['Active','False'],['Label','Fire'],['Key','Fire'],['Title','Fire'],['URL','/MAPLEWOOD/Cap/CapHome.aspx?module=Fire&TabName=Fire'],['Module','Fire'],['Order',4]]]]];
+__Tab.ItemTemplate='                        <table role=\'presentation\' tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Tab Item">            	            <tr>            		            <td class="ACA_ItemLeft ACA_LeftOff"></td>            		                <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOff">                                        <div>                                            <a  title="## getItem(\'Title\') ##" href="javascript:void(0);" module="## getItem(\'Module\') ##">## getItem(\'Label\') ##</a>                                        </div>            		                </td>            		                <td class="ACA_ItemRight ACA_RightOff"></td>            	            </tr>                        </table>                    ';
+__Tab.SelectedItemTemplate='                        <table role=\'presentation\' tag="navbar" border="0" cellspacing="0" cellpadding="0" class="tab_bar_table ACA_Nowrap" summary="Selected Tab Item">            	            <tr>            		            <td class="ACA_ItemLeft ACA_LeftOn"></td>            		            <td class="ACA_ItemCenter ACA_ItemCenter_FontSize ACA_CenterOn">                                    <div>                                        <a title="## getItem(\'Title\') ##" href="javascript:void(0);" module="## getItem(\'Module\') ##">## getItem(\'Label\') ##</a>                                    </div>            		            </td>            		            <td class="ACA_ItemRight ACA_RightOn"></td>            	            </tr>                        </table>                    ';
+__Tab.DropDownMenuTemplate='                        <div class="ACA_MenuItem ACA_MenuItem_FontSize">                            <a title=\'## getItem(\'Title\') ##\' onfocus="SetFocusInForMore();" onblur="SetBlurOutForMore();"  href="javascript:void(0);"  module="## getItem(\'Module\') ##">## getItem(\'Label\') ##</a>                        </div>                    ';
+__Tab.LinkItemTemplate='                        <span style="display: inline-block;">                            <a title=\'## getItem(\'Title\') ##\'  href="javascript:void(0);">## getItem(\'Label\') ##</a>                        </span>                    ';
+var tab_properties = [['IsFirstLoad',1],['LinkAlign','center'],['CurrentTabName','licenses'],['DefaultTabName','home'],['CurrentTabIndex',0]];
+__Tab.PPHomeUrl='';
+window.setProperties(__Tab, tab_properties);
+__Tab.preRender();
+}
+
+__TabInit();
+
+//]]>
+</script>
+
+            </div>
+        </div>
+    </div>
+    </div>
+<input type="hidden" name="ctl00$HeaderNavigation$hdnShoppingCartItemNumber" id="ctl00_HeaderNavigation_hdnShoppingCartItemNumber">
+<input type="hidden" name="ctl00$HeaderNavigation$hdnShowReportLink" id="ctl00_HeaderNavigation_hdnShowReportLink" value="N">
+<div id="ctl00_HeaderNavigation_panButton">
+	
+        <a id="ctl00_HeaderNavigation_btnPostForReport" tabindex="-1" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$HeaderNavigation$btnPostForReport&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, true));var p = new ProcessLoading();p.showLoading(true);;if (typeof(myValidationErrorPanel)!='undefined') myValidationErrorPanel.printErrors();" style="display: none"></a>
+    
+</div>
+<!-- End HeadNavigation Block -->
+
+<script language="javascript" type="text/javascript">
+
+    var objTimeout = null;
+
+    function hideMenu() {
+        clearTimeout(objTimeout);
+        objTimeout = null;
+        objTimeout = setTimeout(DelayShowMenu, 3000);
+    }
+
+    function SetFocusInForCollection() {
+        clearTimeout(objTimeout);
+        objTimeout = null;
+    }
+
+    function SetBlurOutForCollection() {
+        hideMenu();
+    }
+
+    function displayMenu() {
+        clearTimeout(objTimeout);
+        objTimeout = null;
+    }
+
+    function DelayShowMenu() {
+        collection_menu.hideMenu();
+    }
+
+    function showMenu(target) {
+        CheckAndSetNoAsk();
+        if (collection_menu == undefined) return;
+        collection_menu.showMenu();
+        hideMenu();
+    }
+
+    var objTimerForMore = null;
+    function onfocusMore(obj) {
+        window.popUp(window.__Tab.dropDownMenu.element, $get('span_more_tab'), $.global.isRTL);
+        //$("#divNavMenu").find('a').get(0).focus();
+        $("#moreArrowLink").attr("tabindex", "-1");
+        clearTimeout(objTimerForMore);
+        objTimerForMore = null;
+    }
+
+    function onfocusMoreLink() {
+        window.popUp($get('divLinkMenu'), $get('nav_span_more_link'), $.global.isRTL);
+    }
+
+    function SetFocusInForMore() {
+        clearTimeout(objTimerForMore);
+        objTimerForMore = null;
+    }
+
+    function SetBlurOutForMore() {
+        clearTimeout(objTimerForMore);
+        objTimerForMore = null;
+        objTimerForMore = setTimeout(onblurMore, 700);
+    }
+
+    function onblurMore() {
+        window.__Tab.moreTab.closeMenu(window.__Tab.dropDownMenu);
+    }
+
+    //The method defined in Bage page.
+    function SupportAccessibility(obj) {
+        if (obj) {
+            PageMethods.SetAccessibilityCookie(obj.checked, RefreshPage);
+        }
+    }
+
+    // When check/uncheck Accessibility Support, refresh the whole page.
+    function RefreshPage() {
+        window.parent.location.reload(true);
+    }
+
+    var OnAnnouncementList = 'False';
+
+    $(document).ready(function () {
+        if ($.global.isAdmin == false && 'False'.toLowerCase() == 'true') {
+            ShowAnnouncementInit();
+        }
+    });
+
+    //Header responsive
+    if (window.matchMedia("(max-width: 480px)").matches) {
+        var showRegisterPopup = true;
+        setRegisterListMenuItems();
+    }
+    
+    function showRegisterListMenu(obj) {
+        if (showRegisterPopup) {
+            document.getElementById("ACARegisterLoginMenu").style.display = "block";
+            obj.src = '/MAPLEWOOD/app_themes/Default/assets/closepopup.png';
+            showRegisterPopup = false;
+        } else {
+            document.getElementById("ACARegisterLoginMenu").style.display = "none";
+            obj.src = '/MAPLEWOOD/app_themes/Default/assets/u15_normal.png';
+            showRegisterPopup = true;
+        }
+    }
+    function setRegisterListMenuItems() {
+         var beforeLoginNode = document.getElementById("ctl00_HeaderNavigation_beforeLogin");
+        var afterLoginNode = document.getElementById("ctl00_HeaderNavigation_afterLogin");
+        var actualReturnTo = document.getElementById("divRtaTitle");
+        var returnToNode = document.createElement("DIV");
+        returnToNode.className = "ACA_FRight";
+        returnToNode.style.paddingTop = "0.2em";
+        while (actualReturnTo.childNodes.length) { returnToNode.appendChild(actualReturnTo.firstChild); }
+        
+        if(beforeLoginNode) beforeLoginNode.insertBefore(returnToNode, beforeLoginNode.childNodes[0]);
+        if(afterLoginNode) afterLoginNode.insertBefore(returnToNode, afterLoginNode.childNodes[0]);
+    }
+</script>
+
+                <span id="goTOMessage" href="#messageSpan" tabindex="-1"></span>
+                <div class="ACA_Content ACA_Hide">
+                    <!-- The h1 element is only for WCAG2.0 rule 1.1.1 H42 -->
+                    <h1 class="ACA_Hide">Message Bar</h1>
+                    <span id="messageSpan" name="messageSpan"></span>
+                </div>
+                <script type="text/javascript" language="javascript">
+                    //Init validation error panel for form validation.
+                    if (typeof (InitValidationErrorPanel) == "function") {
+                        $(document).ready(InitValidationErrorPanel);
+                    }
+                </script>
+                <div>
+                    <a class="skip-link" href="#mainContent" aria-label="Skip to main content"></a>
+                    <span id="ErrorList1"></span>
+                    <main id="mainContent" tabindex="-1">
+                        
+    
+    <!-- Facebook js reg, & position div-->
+    <div id="fb-root" class=" fb_reset"><div style="position: absolute; top: -10000px; width: 0px; height: 0px;"><div></div></div></div>
+    <script type="text/javascript">
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
+    
+    <div class="ACA_Area_CapDetail">
+        
+        <script type="text/javascript" src="../Scripts/pagination.js"></script>
+        <script type="text/javascript" src="../Scripts/textCollapse.js"></script>
+        <script type="text/javascript" src="../Scripts/MyCollectionMethods.js"></script>
+        <script type="text/javascript" src="../Scripts/RelatedRecordsTree.js"></script>
+        <script type="text/javascript" src="../Scripts/ShoppingCartMethods.js"></script>
+        <script type="text/javascript" src="/MAPLEWOOD/Scripts/FileUpload.js"></script>
+        <script type="text/javascript">
+
+            //document.forms["aspnetForm"].method="post";
+            //document.forms["aspnetForm"].enctype="multipart/form-data";
+            var CTreeTop = '/MAPLEWOOD/app_themes/Default/assets/caret_collapsed.gif';
+            var ETreeTop = '/MAPLEWOOD/app_themes/Default/assets/caret_expanded.gif';
+            var CTreeMiddle = '/MAPLEWOOD/app_themes/Default/assets/minus_collapse.gif';
+            var ETreeMiddle = '/MAPLEWOOD/app_themes/Default/assets/plus_expand.gif';
+            var imgCollapsed = '/MAPLEWOOD/app_themes/Default/assets/caret_collapsed.gif';
+            var imgExpanded = '/MAPLEWOOD/app_themes/Default/assets/caret_expanded.gif';
+            var altCollapsed = 'Collapse';
+            var altExpanded = 'Expand';
+            var norecords = 'No records found.';
+            var IsFirstLoadProcessInfo = true;
+            var IsFirstLoadFeeListInfo = true;
+            var IsFirstLoadNav = true;
+            var IsFirstLoadRelatedCap = true;
+            var IsShowAllRelatedRecord = false;
+
+            function ReviewDocument(agencyCode, documentNo, email) {
+                ShowLoading();
+                PageMethods.GetReviewURLFromThirdParty(agencyCode, documentNo, email,
+                    function onSuccess(url) {
+                        if (url == '') {
+                            var errorMessage = 'We are experiencing technical difficulties. Please try again later or contact the Agency for assistance.';
+                            showNormalMessage(errorMessage, 'Error');
+                        } else {
+                            $('#redirectForm').remove();
+                            $(document.body).append("<form id='redirectForm' action='" + url + "' target='_blank' method='post'>");
+                            $('#redirectForm').submit();
+                        }
+
+                        HideLoading();
+                    },
+                    function onError() { HideLoading(); });
+            }
+
+            function print_onclick(url) {
+                hideMessage();
+                window.open(url, "_blank", "top=200,left=200,height=600,width=800,status=yes,toolbar=1,menubar=no,location=no,resizable=yes,scrollbars=yes");
+            }
+
+            function expandAttachment() {
+                var div = document.getElementById("divNewAttachment");
+                var lnk = document.getElementById("lnkUploadNewAttachment");
+
+                div.style.display = "block";
+                lnk.className = "ACA_Content_Expand";
+            }
+
+            var timeoutExpandAttachment;
+
+            function ExpandAttachmentSection() {
+                timeoutExpandAttachment = setTimeout(ExpandAttachmentSectionDelay, 100);
+            }
+
+            function ExpandAttachmentSectionDelay() {
+                var iframe = $("[id$=iframeAttachmentList]")[0];
+
+                if (typeof (iframe) == "undefined" || iframe == null || iframe.contentWindow.document.body == null) {
+                    return;
+                }
+
+                // set the attachmentlist iframe's width to its container.
+                iframe.width = $('#ctl00_PlaceHolderMain_divAttachmentContainer').width();
+                    var collapse = 'collapse';
+                    var readMore = 'read more';
+
+                if (typeof (iframe.contentWindow.RebuildEllipsis) != "undefined") {
+                    iframe.contentWindow.RebuildEllipsis({ readMore: readMore, collapse: collapse, containerId: iframe.id });
+                }
+
+                var height = iframe.contentWindow.document.body.scrollHeight;
+
+                iframe.height = height;
+                clearTimeout(timeoutExpandAttachment);
+            }
+
+            // expand the workflow section
+            function ExpandWorkflowSection() {
+                if (IsFirstLoadProcessInfo) {
+                    $('#divProcessLoading').show();
+                    var moduleName = "Licenses";
+                        var agencyCode = "MAPLEWOOD";
+                    PageMethods.GetProcessingData(agencyCode, moduleName, callbackProcessingInfo, onGetProcessingDataError);
+                }
+            }
+
+            function callbackProcessingInfo(result) {
+                IsFirstLoadProcessInfo = false;
+                $('#divProcessLoading').hide();
+
+                var divProcess = document.getElementById("divProcessingTable");
+                if (result == "") {
+                    divProcess.innerHTML = "<span class=\"ACA_CapDetail_NoRecord font12px\">" + norecords + "</span>";
+                } else {
+                    divProcess.innerHTML = result;
+                }
+            }
+
+            function onGetProcessingDataError(err) {
+                // Show a generic message inside the section: the underlying error can expose
+                // internal details, and the global message bar stays visible when the user
+                // switches to another record section.
+                var processingDataError = 'We are experiencing technical difficulties. Please try again later or contact the Agency for assistance.';
+                $('#divProcessLoading').hide();
+
+                var divProcess = document.getElementById("divProcessingTable");
+                divProcess.innerHTML = "<span class=\"ACA_CapDetail_NoRecord font12px\">" + HTMLEncode(processingDataError) + "</span>";
+
+                var p = new ProcessLoading();
+                p.hideLoading();
+            }
+
+            function adjustMargin() {
+                var container = document.getElementById("buttonsContainer");
+
+                var lis = container.getElementsByTagName("Li");
+
+                for (var i = 0; i < lis.length; i++) {
+                    if (lis[i].childNodes[0].innerHTML == "")
+                        lis[i].style.margin = "0px";
+                }
+            }
+
+            function feesSection_report_onclick(url) {
+                hideMessage();
+                var a = window.open(url, "_blank", "top=200,left=200,height=600,width=800,status=yes,toolbar=1,menubar=no,location=no,resizable=yes,scrollbars=yes");
+            }
+
+            function setObjShowOrHide(obj, isShow) {
+                if (obj && typeof (obj) == "string") {
+                    obj = document.getElementById(obj);
+                }
+
+                if (obj && obj.innerHTML) {
+                    if (isShow) {
+                        obj.className = obj.className.replace("ACA_Hide", "ACA_Section_Instruction ACA_Section_Instruction_FontSize");
+                    }
+                    else {
+                        obj.className = obj.className.replace("ACA_Section_Instruction ACA_Section_Instruction_FontSize", "ACA_Hide");
+                    }
+                }
+            }
+
+            var hasFee = false;
+            function ExpandFeeSection() {
+                // show the loading message first
+                $("#divFeeListPaid").show();
+
+                if (IsFirstLoadFeeListInfo) {
+                    PageMethods.DisplayFeeNoPaid("1", "Licenses", callbackFeeNoPaidDetailInfo);
+                        PageMethods.DisplayFeePaid("1", "Licenses", "", "0", "0", "False", callbackFeePaidDetailInfo);
+                }
+
+                if (!IsFirstLoadFeeListInfo && !hasFee) {
+                    $("#divFeeList").hide();
+                    $("#divFeeListPaid").hide();
+                    $("#divNoRecord").show();
+                }
+            }
+
+            function callbackFeeNoPaidDetailInfo(result) {
+                IsFirstLoadFeeListInfo = false;
+                var divFee = document.getElementById("divFeeList");
+                var divNoRecord = document.getElementById("divNoRecord");
+                divFee.innerHTML = result;
+
+                if (result == "") {
+                    divFee.style.height = "0px";
+                    divFee.style.display = "none";
+                    hasFee = false;
+                }
+                else {
+                    divFee.style.display = "";
+                    hasFee = true;
+                }
+
+                divNoRecord.style.display = "none";
+                HideLoading();
+            }
+
+            function callbackFeePaidDetailInfo(result) {
+                IsFirstLoadFeeListInfo = false;
+                var divFeePaid = document.getElementById("divFeeListPaid");
+                var divFee = document.getElementById("divFeeList");
+                var divNoRecord = document.getElementById("divNoRecord");
+                divFeePaid.className = "";
+                divFeePaid.innerHTML = result;
+                if (result == "") {
+                    if (hasFee) {
+                        divFeePaid.style.display = "none";
+                    }
+                    else {
+                        divFeePaid.innerHTML = "<span class=\"ACA_CapDetail_NoRecord font12px\">" + norecords + "</span>";
+                    }
+                }
+                else {
+                    divFeePaid.style.display = "";
+                    hasFee = true;
+                    divNoRecord.style.display = "none";
+                }
+
+                if (!hasFee) {
+                    divNoRecord.innerHTML = "<span class=\"ACA_CapDetail_NoRecord font12px\">" + norecords + "</span>";
+                    divNoRecord.style.display = "";
+                    divFee.style.display = "none";
+                    divFeePaid.style.display = "none";
+                }
+                HideLoading();
+            }
+
+            function changePage(pageNum, isPaid) {
+                if (isPaid == "false") {
+                    PageMethods.DisplayFeeNoPaid(pageNum, "Licenses", callbackFeeNoPaidDetailInfo);
+                }
+                else {
+                    PageMethods.DisplayFeePaid(pageNum, "Licenses", "", "0", "0", "False", callbackFeePaidDetailInfo);
+                }
+            }
+
+            function ExpandRelatedPermitSection(isReload) {
+                if (IsFirstLoadRelatedCap || isReload) {
+                    var moduleName = "Licenses";
+
+                    if (!isReload) {
+                        $("#divRelatedCapLoading").show();
+                        $("#divRelatePermitButton").show();
+                    }
+
+                    PageMethods.GetBuildCapTree(moduleName, encodeURIComponent(IsShowAllRelatedRecord), callbackCapInfo, onGererateCapTreeError);
+
+                    if (isReload) {
+                        if (encodeURIComponent(IsShowAllRelatedRecord) == "true") {
+                            $("#" + "ctl00_PlaceHolderMain_btnSwitchTreeView").html('<span>' + '&laquo; Back to Directly Related Records' + '</span>');
+                        }
+                        else {
+                            $("#" + "ctl00_PlaceHolderMain_btnSwitchTreeView").html('<span>' + 'View Entire Tree &raquo;' + '</span>');
+                        }
+                    }
+
+                    IsShowAllRelatedRecord = !(encodeURIComponent(IsShowAllRelatedRecord) == "true");
+                }
+                else {
+                    $("#divRelatedCapLoading").hide();
+                }
+            }
+
+            //Return the HTML Sql for build Cap list tree 
+            function callbackCapInfo(result) {
+                IsFirstLoadRelatedCap = false;
+                $('#divRelatedCapLoading').hide();
+
+                if (result == "") {
+                    document.getElementById("divRelatedCapTree").innerHTML = "<span class=\"ACA_CapDetail_NoRecord font12px\">" + norecords + "</span>";
+                }
+                else {
+                    document.getElementById("divRelatedCapTree").innerHTML = result;
+                }
+
+                var p = new ProcessLoading(); p.hideLoading();
+            }
+
+            function onGererateCapTreeError(err) {
+                $("#divRelatedCapTree").html('');
+                showNormalMessage(HTMLEncode(err.get_message()), 'Error');
+                $('#divRelatedCapLoading').hide();
+                var p = new ProcessLoading();
+                p.hideLoading();
+            }
+
+
+            function addOnlyOneCAP2Collection(obj) {
+                // This param is define in MyCollectionMethods.js, it's use for focus current link after pop up window closed.
+                addCollectionClickElement = obj;
+                var isRightOrLeft = 'False';
+                var divForAddCap2Collection = window.document.getElementById("divForAddCap2Collection");
+
+                if (divForAddCap2Collection == null) {
+                    return;
+                }
+
+                divForAddCap2Collection.style.display = "block";
+
+                if (isRightOrLeft == "True") {
+                    divForAddCap2Collection.style.left = 15 + "px";
+                }
+                else {
+                    //divForAddCap2Collection.style.left = ((getElementLeft(obj) - divForAddCap2Collection.offsetWidth) + obj.offsetWidth) + "px";
+                    divForAddCap2Collection.style.right = 0;
+                }
+
+
+
+                //divForAddCap2Collection.style.top = (getElementTop(obj) + obj.offsetHeight) + "px";
+                divForAddCap2Collection.style.top = ($(".add2collectionlink").position().top + 20) + "px";
+                divForAddCap2Collection.style.zIndex = "9";
+
+                setAddedMessageForDetail(obj, isRightOrLeft);
+                var rdoButton = document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_rdoExistCollection');
+                if (rdoButton == null) {
+                    rdoButton = document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_rdoNewCollection');
+                }
+
+                if (rdoButton != null) {
+                    rdoButton.focus();
+                }
+            }
+
+            function ShowClonePage() {
+                if ($.global.isAdmin == false) {
+                    var url = "/MAPLEWOOD/Cap/CapClone.aspx?Module=Licenses&capId1=REC26&capId2=00000&capId3=005H8&agencyCode=MAPLEWOOD";
+                var objectTargetID = "ctl00_PlaceHolderMain_lnkCloneRecord";
+                    window.ACADialog.popup({ url: url, width: 745, height: 380, objectTarget: objectTargetID });
+                }
+
+                return false;
+            }
+
+            function hideDialogLoading() {
+                var processLoading = new ProcessLoading();
+                processLoading.hideLoading();
+            }
+
+            function popUpDetailDialog(pageUrl, objectTargetID) {
+                var popupDialogWidth = 745;
+                var popupDialogHeight = 600;
+                ACADialog.popup({ url: pageUrl, width: popupDialogWidth, height: popupDialogHeight, objectTarget: objectTargetID });
+            }
+
+            function ControlDisplay(obj, imgObj, isLeefNode, lnkObj, lblValue) {
+                if (obj.style.display == 'block' || obj.style.display == "" || obj.style.display == "table-row") {
+                    if (!isLeefNode) {
+                        Collapsed(imgObj, CTreeTop, altExpanded);
+                        AddTitle(lnkObj, altExpanded, lblValue);
+                    }
+                    else {
+                        Collapsed(imgObj, ETreeMiddle, altExpanded);
+                        AddTitle(lnkObj, altExpanded, lblValue);
+                    }
+
+                    obj.style.display = 'none';
+                }
+                else {
+                    if (!isLeefNode) {
+                        Expanded(imgObj, ETreeTop, altCollapsed);
+                        AddTitle(lnkObj, altCollapsed, lblValue);
+                    }
+                    else {
+                        Expanded(imgObj, CTreeMiddle, altCollapsed);
+                        AddTitle(lnkObj, altCollapsed, lblValue);
+                    }
+
+                    obj.style.display = 'table-row';
+                }
+            }
+
+            function AddToShoppingCart(obj) {
+                var moduleName = "Licenses";
+            var isRightOrLeft = 'False';
+                setAddedMessageForDetail(obj, isRightOrLeft);
+                PageMethods.AddToShoppingCart(moduleName, CallBackAdd2ShoppingCart);
+            }
+
+            function CallBackAdd2ShoppingCart(result) {
+                eval(result);
+            }
+
+
+
+            $(document).click(function (event) {
+                if (event && !$(event.target).closest('.nav-bar').length) {
+                    if ($('.dropdown-menu').is(":visible")) {
+                        $(".nav-bar li").removeClass("show");
+                    }
+                }
+            });
+
+
+            function handleTabNavigation(element, event) {
+                var recordTab = $(element).attr("data-control");
+
+                if (recordTab != undefined &&
+                    recordTab != null &&
+                    recordTab.length != 0) {
+                    $(".nav-bar li").removeClass("show").removeClass("selected");
+                    $('.nav-bar > li > a[data-control="' + recordTab + '"]').parent().addClass("selected");
+                    $(".record-tab-content").removeClass("show");
+                    $("#" + recordTab).addClass("show");
+
+                    //Hide the Button on Condition Message    
+                    if (recordTab == "tab-conditions")
+                    $(".btn-view-condition").hide();
+                else
+                    $(".btn-view-condition").show();
+
+                }                
+                else if (screen.width < 481) {
+                    var parentMenu = $(element).parent();
+                    if (parentMenu[0].className.includes("show")) {
+                        $(".nav-bar li").removeClass("show");
+                    }
+                    else {
+                        $(".nav-bar li").removeClass("show");
+                        $(parentMenu).addClass("show");
+                    }
+                }
+                else {
+                    var parentMenu = $(element).parent();
+                    $(".nav-bar li").removeClass("show");
+                    $(parentMenu).addClass("show");
+                }
+                return false;
+            }
+
+            $(document).on("click", ".par-menu", function (event) {
+                event.preventDefault();                
+                return handleTabNavigation(this, event);
+            });
+
+            function handlePortletNavigation(element) {
+                var recordTab = $(element).attr("data-control");
+                $(".record-tab-content").removeClass("show");
+                $(".nav-bar li").removeClass("show").removeClass("selected");
+
+                $("#" + recordTab).addClass("show");
+                $('.dropdown-menu > li > a[data-control="' + recordTab + '"]').parent().parent().parent().addClass("selected");
+
+                //Hide the Button on Condition Message    
+                if (recordTab == "tab-conditions")
+                    $(".btn-view-condition").hide();
+                else if (recordTab == "tab-attachments") {
+                    var iframe = $("[id$=iframeAttachmentList]")[0];
+                    if ($(iframe).attr('src') == '' || $(iframe).attr('src') == null || $(iframe).attr('src') == undefined) {
+                        $(iframe).attr('src', attachmentUrl);
+                    }
+                }
+                else
+                    $(".btn-view-condition").show();
+
+                return false;
+            }
+
+        $(document).on("click", ".dropdown-menu > li > a", function (event) {
+            event.preventDefault();
+            return handlePortletNavigation(this);
+        });
+
+        $(document).on("click", ".btn-view-condition", function (event) {
+            event.preventDefault();
+            $('.dropdown-menu > li > a[data-control="tab-conditions"]').click();
+            return false;
+        });
+
+            var attachmentUrl = '';
+
+
+            $(document).ready(function () {
+                RearrangeMenu();
+                AutoSelectMenu();
+                //AutoSetMenuPosition();
+
+                var iframe = $("[id$=iframeAttachmentList]")[0];
+
+                if (iframe != null) {
+                    attachmentUrl = $(iframe).attr('src');
+                    $(iframe).attr('src', function () { return ''; });
+                }
+
+                function LoadConditionMessage() {
+                    var msg = $(".record-condition-msg").html().trim();
+                    if (msg.length != 0) {
+                        $(".record-condition-msg-section-alt").html(msg);
+                        $(".record-condition-msg").html("");
+                    }
+                };
+
+                function LoadConditionMessageCount(isCountZero) {
+                    var count = "";
+                    if (isCountZero || isEmpty($('.total-condition-count')))
+                        count = 0;
+                    else
+                        count = $(".total-condition-count").html().trim();
+
+                    if (count.length != 0) {
+                        var atag = $('.dropdown-menu > li > a[data-control="tab-conditions"]').parent().parent().parent().find(".par-menu");
+                        $(atag).append("<span class='con-count'>" + count + "</span>");
+                    }
+                }
+
+                function isEmpty(el) {
+                    return !$.trim(el.html())
+                }
+
+                function AutoSelectMenu() {
+                    $('.dropdown-menu > li > a[data-control="tab-record_detail"]').parent().parent().parent().addClass("selected");
+                    var param = new URLSearchParams(window.location?.search);
+                    //if portlet parameter is present, open that portlet. Else, open default portlet.
+                    if (!param.has('portlet')) {
+                        
+                        $('.dropdown-menu > li > a[data-control="tab-record_detail"]').click();
+                        
+                    } else {
+                        var elem = document.querySelector('[data-control="' + param.get('portlet') + '"]');
+                        handlePortletNavigation(elem);
+                    }
+                }
+
+                function RearrangeMenu() {
+
+                    //Hide Condition Menu
+                    var msg = $(".record-condition-msg").html().trim(); //msg is present
+
+                    if ((msg == null || msg.length == 0) && ($.global.isAdmin == false)) {
+                        $('.nav-bar > li > a[data-control="tab-conditions"]').parent().remove();
+                    } else if (msg.length != 0) {
+                        LoadConditionMessage();
+                        LoadConditionMessageCount(false);
+                    } else if (generalInfo) {
+                        LoadConditionMessageCount(true);
+                    }
+
+                    var menuCopy = $('.record-nav').clone();
+                    var parentMenuLength = $(menuCopy).find('.nav-bar > li').length;
+
+
+                    var menuOrginal = $('.nav-bar > li');
+                    var menuCopyLastChild = $($(menuCopy).find('.nav-bar > li')[parentMenuLength - 1]).find(".dropdown-menu > li");
+
+                    function PushMenu(itemCount) {
+                        for (var iCount = 0; iCount < itemCount; iCount++) {
+                            $($(menuCopyLastChild)[iCount]).find('a').addClass("par-menu");
+                            $('.nav-bar').append("<li>" + $($(menuCopyLastChild)[iCount]).html() + "</li>");
+                        }
+                    }
+
+                    function RemoveMenu(itemCount) {
+                        $('.nav-bar').append("<li>" + $($(menuCopy).find('.nav-bar > li')[parentMenuLength - 1]).html() + "</li>");
+                        for (var iCount = 0; iCount < itemCount; iCount++) {
+                            //Loop time and Remove always 0 element
+                            $($($('.nav-bar > li')[4]).find(".dropdown-menu > li")[0]).remove();
+                        }
+                    }
+
+
+                    //If Last menu is 'More...'
+                    if ($($(menuCopy).find('.nav-bar > li > a')[parentMenuLength - 1]).attr("data-label") == "aca_CB1_recorddetail_section_label_more") {
+
+                        //Delete 'More...' from main menu
+                        $($(menuOrginal)[parentMenuLength - 1]).remove();
+                        var occupiedMenuCount = $('.nav-bar > li').length;
+
+                        if (occupiedMenuCount == 4) {
+
+                            //Find Child element count and push
+                            if ($(menuCopyLastChild).length == 1) {
+                                PushMenu(1);
+                            } else {
+                                $('.nav-bar').append("<li>" + $($(menuCopy).find('.nav-bar > li')[parentMenuLength - 1]).html() + "</li>");
+                            }
+
+                        } else if (occupiedMenuCount == 3) {
+
+                            //Find Child element count and push
+                            if ($(menuCopyLastChild).length == 1) {
+                                PushMenu(1);
+                            } else if ($(menuCopyLastChild).length == 2) {
+                                PushMenu(2);
+                            } else if ($(menuCopyLastChild).length >= 3) {
+                                PushMenu(1);
+                                RemoveMenu(1);
+                            }
+
+
+                        } else if (occupiedMenuCount == 2) {
+
+                            //Find Child element count and push
+                            if ($(menuCopyLastChild).length == 1) {
+                                PushMenu(1);
+                            } else if ($(menuCopyLastChild).length == 2) {
+                                PushMenu(2);
+                            } else if ($(menuCopyLastChild).length == 3) {
+                                PushMenu(3);
+                            } else if ($(menuCopyLastChild).length >= 4) {
+                                PushMenu(2);
+                                RemoveMenu(2);
+                            }
+
+                        } else if (occupiedMenuCount == 1) {
+
+                            //Find Child element count and push
+                            if ($(menuCopyLastChild).length == 1) {
+                                PushMenu(1);
+                            } else if ($(menuCopyLastChild).length == 2) {
+                                PushMenu(2);
+                            } else if ($(menuCopyLastChild).length == 3) {
+                                PushMenu(3);
+                            } else if ($(menuCopyLastChild).length == 4) {
+                                PushMenu(4);
+                            } else if ($(menuCopyLastChild).length >= 5) {
+                                PushMenu(3);
+                                RemoveMenu(3);
+                            }
+                        }
+                    }
+                    //End                   
+                }
+
+                //We check to see if the URL contains the 'portlet' parameter. If it is present, we navigate to that portlet
+                var param = new URLSearchParams(window.location?.search);
+                if (param.has('portlet')) {
+                    var portlet = param.get('portlet');
+                    // Validate that the portlet value matches the expected pattern (e.g., "tab-..." with alphanumeric and hyphens only)
+                    if (/^tab-[a-zA-Z0-9-]+$/.test(portlet)) {
+                        var elem = document.querySelector('[data-control="' + portlet + '"]');
+                        if (elem) {
+                            handlePortletNavigation(elem);
+                        }
+                    }
+                }
+        });
+
+        </script>
+        
+
+        <!--New ui Design Start-->
+        <div id="ctl00_PlaceHolderMain_dvContent" class="ACA_RightItem record-detail">
+
+        
+
+	<div class="record-summary">
+		<div class="rec-left">
+			<h1>
+				<span id="ctl00_PlaceHolderMain_per_permitDetail_label_permit"><font style="text-align: left;">License</font></span>&nbsp;<span id="ctl00_PlaceHolderMain_lblPermitNumber" dir="ltr">RENTR-26-00492</span>:&nbsp;</h1>
+			<h1>
+				<span id="ctl00_PlaceHolderMain_lblPermitType" class="span-permittype">Rental Property Renewal</span></h1>
+
+			<div id="ctl00_PlaceHolderMain_divRecordStatus" class="dv-recordstatus">
+				<h1>
+					<span id="ctl00_PlaceHolderMain_lblRecordStatusTitle">Record Status:</span>&nbsp;<span id="ctl00_PlaceHolderMain_lblRecordStatus">Submitted</span></h1>
+			</div>
+			
+		</div>
+		<div class="rec-right">
+			<div class="action-link">
+				
+			</div>
+			<div class="action-link">
+				<a href="#" id="ctl00_PlaceHolderMain_divAddToShoppingCart" onclick="AddToShoppingCart(this)" style="cursor: pointer;" class="add2collectionlink NotShowLoading">
+					</a>
+			</div>
+			<div class="action-link">
+				<a href="#" onclick="addOnlyOneCAP2Collection(this)" style="cursor: pointer;" class="add2collectionlink NotShowLoading">
+					</a>
+			</div>
+			
+		</div>
+		<div id="divForAddCap2Collection" class="ACA_Add2CollectionForm">
+			
+<script type="text/javascript" language="javascript">
+    function AdjustCollectionNameStyle_ctl00_PlaceHolderMain_addForDetailPage()
+    {
+        if(isFireFox())
+        {
+            return;
+        }
+        
+        var tdEmpty = $get("ctl00_PlaceHolderMain_addForDetailPage_tdEmpty");
+        var txtName = $get("ctl00_PlaceHolderMain_addForDetailPage_txtName");
+        var txtNameError = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtName_err_indicator");
+        
+        if(tdEmpty == null)
+        {
+            return;
+        }
+        
+        if(txtName == null || txtNameError == null)
+        {
+            tdEmpty.style.display = 'block';
+        }
+        else if(txtNameError.style.display == '' && GetValue(txtName) == "" ) {
+            tdEmpty.style.display = 'none';
+        }
+        else
+        {
+            tdEmpty.style.display = 'block';
+        }
+    }
+    
+   
+    function EscapePopupWindowBykey_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(e)
+    {
+       if (e.keyCode == 27 && addCollectionClickElement != null) 
+       {
+         addCollectionClickElement.focus();
+         addCollectionClickElement = null;
+         ExitAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_btnCancel'));
+       }
+    }
+
+</script> 
+<div id="ctl00_PlaceHolderMain_addForDetailPage_updatePanelAdd">
+	
+<table role="presentation" onkeydown="javascript:EscapePopupWindowBykey_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(event);">
+    <tbody><tr>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td style="padding-bottom:6px;"></td><td style="padding-bottom:6px;"></td></tr>
+    <tr>
+        <td><input value="rdoNewCollection" name="ctl00$PlaceHolderMain$addForDetailPage$collection" type="radio" id="ctl00_PlaceHolderMain_addForDetailPage_rdoNewCollection" class="ACA_Collection_RdoButton ACA_Collection_RdoButton_FontSize" checked="checked" onclick="rdoCollectionClick_ctl00_PlaceHolderMain_addForDetailPage_rdoNewCollection(this);" title="Create a New Collection"></td>
+        <td><label for="ctl00_PlaceHolderMain_addForDetailPage_rdoNewCollection" id="ctl00_PlaceHolderMain_addForDetailPage_lblNewCollection" class="ACA_Collection_RdoButton font13px">Create a New Collection</label></td> 
+    </tr>
+    <tr>
+        <td id="ctl00_PlaceHolderMain_addForDetailPage_tdEmpty">&nbsp;</td>
+	
+        <td colspan="2"><table role="presentation" parentcontrol="true" cellpadding="0" cellspacing="0" id="ctl00_PlaceHolderMain_addForDetailPage_txtName_table" class="ACA_TDAlignLeftOrRightTop"><tbody><tr><td><div class="ACA_Form ASI_Vertical_Field" id="ctl00_PlaceHolderMain_addForDetailPage_txtName_element_group"><div class="ACA_Label font12px ACA_LabelHeight"><table role="presentation" cellpadding="0" cellspacing="0" border="0" class="subTable"><tbody><tr><td><div id="ctl00_PlaceHolderMain_addForDetailPage_txtName_err_indicator" class="ACA_Error_Indicator" style="display:none;"><img src="/MAPLEWOOD/WebResource.axd?d=pRQzGliJj2XjSZL7SVaGneE50U3kaDPSIIVbLcOiuHa5P4HpdQ2-2U3TpXn-cFCuMoJcRNoS-Nn1ymETXmf_03kHxRs6K5C83XP6HcFbYbBxLtgsDR8S0hzjv7izkRqtMI3wls4UFdNVRXxP6PmNBsKzjaA1&amp;t=639292341140000000" alt="An error has occurred."></div><span id="ctl00_PlaceHolderMain_addForDetailPage_txtName_label_0"><div class="ACA_Required_Indicator">*</div></span><label id="ctl00_PlaceHolderMain_addForDetailPage_txtName_label_1" for="ctl00_PlaceHolderMain_addForDetailPage_txtName">Name:</label><span id="ctl00_PlaceHolderMain_addForDetailPage_txtName_label_2" class="ACA_ErrorMessageLabel"></span><span id="ctl00_PlaceHolderMain_addForDetailPage_txtName_label_exp" class="ACA_VerticalExpressionMessageLabel"></span></td></tr></tbody></table></div><div style="margin-bottom: 2px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" class="subTable"><tbody><tr><td id="ctl00_PlaceHolderMain_addForDetailPage_txtName_td" style="width:100%; "><input name="ctl00$PlaceHolderMain$addForDetailPage$txtName" type="text" maxlength="50" id="ctl00_PlaceHolderMain_addForDetailPage_txtName" title="Required" onpropertychange="collectionNameChanged_ctl00_PlaceHolderMain_addForDetailPage_txtName();" oninput="collectionNameChanged_ctl00_PlaceHolderMain_addForDetailPage_txtName();" onblur="AdjustCollectionNameStyle_ctl00_PlaceHolderMain_addForDetailPage();" aria-required="true" style="width:16em;"><span id="ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq" style="color:Red;display:none;"></span></td><td style="white-space: nowrap; padding-top: 5px;">&nbsp;</td></tr></tbody></table></div></div></td></tr></tbody></table></td>
+    </tr>
+    <tr>
+        <td>&nbsp;&nbsp;&nbsp;</td><td style="padding-bottom:6px;"><table role="presentation" parentcontrol="true" cellpadding="0" cellspacing="0" id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_table" class="ACA_TDAlignLeftOrRightTop"><tbody><tr><td><div class="ACA_Form ASI_Vertical_Field" id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_element_group"><div class="ACA_Label font12px ACA_LabelHeight"><table role="presentation" cellpadding="0" cellspacing="0" border="0" class="subTable"><tbody><tr><td><div id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_err_indicator" class="ACA_Error_Indicator" style="display:none;"><img src="/MAPLEWOOD/WebResource.axd?d=pRQzGliJj2XjSZL7SVaGneE50U3kaDPSIIVbLcOiuHa5P4HpdQ2-2U3TpXn-cFCuMoJcRNoS-Nn1ymETXmf_03kHxRs6K5C83XP6HcFbYbBxLtgsDR8S0hzjv7izkRqtMI3wls4UFdNVRXxP6PmNBsKzjaA1&amp;t=639292341140000000" alt="An error has occurred."></div><span id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_label_0"></span><label id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_label_1" for="ctl00_PlaceHolderMain_addForDetailPage_txtDesc">Description:</label><span id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_label_2" class="ACA_ErrorMessageLabel"></span><span id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_label_exp" class="ACA_VerticalExpressionMessageLabel"></span></td></tr></tbody></table></div><div style="margin-bottom: 2px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" class="subTable"><tbody><tr><td id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_td" style="width:100%; "><textarea name="ctl00$PlaceHolderMain$addForDetailPage$txtDesc" rows="2" cols="20" id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc" style="height:7em;width:16em;"></textarea><span id="ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad" style="color:Red;display:none;"></span></td><td style="white-space: nowrap; padding-top: 5px;">&nbsp;</td></tr></tbody></table></div><a href="#" style="cursor:pointer" class="font11px NotShowLoading" onclick="if (typeof(SetNotAskForSPEAR)!='undefined') SetNotAskForSPEAR();DoSpellCheck('https://aca-prod.accela.com:443/MAPLEWOOD', 'ctl00_PlaceHolderMain_addForDetailPage_txtDesc', event);return false;">spell check</a></div></td></tr></tbody></table></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td>
+            <table role="presentation">
+                <tbody><tr>
+                    <td>
+                        <div class="ACA_LgButtonDisable ACA_LgButtonDisable_FontSize">
+                            <a onclick="return false;" id="ctl00_PlaceHolderMain_addForDetailPage_btnAdd" title="Add" href="javascript:void(0);" href_disabled="javascript:__doPostBack('ctl00$PlaceHolderMain$addForDetailPage$btnAdd','')" onclick_disabled="return CloseAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnAdd(this);" disabled="disabled" class="ButtonDisabled"><span>Add</span></a>
+                        </div>
+                    </td>
+                    <td>&nbsp;</td>
+                    <td>
+                        <div class="ACA_LgButton ACA_LgButton_FontSize">
+                            <a onclick="ExitAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(this);return false;" id="ctl00_PlaceHolderMain_addForDetailPage_btnCancel" onkeydown="focusCurrentObj(event)" title="Cancel" href="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$addForDetailPage$btnCancel&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, true));var p = new ProcessLoading();p.showLoading(true);;if (typeof(myValidationErrorPanel)!='undefined') myValidationErrorPanel.printErrors();"><span>Cancel</span></a>
+                        </div>
+                   </td>
+                </tr>
+            </tbody></table>
+         </td>
+    </tr>
+</tbody></table>
+
+</div>
+
+
+<script language="javascript" type="text/javascript"> 
+
+    function rdoCollectionClick_ctl00_PlaceHolderMain_addForDetailPage_rdoExistCollection(obj)
+    { 
+        document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtName").disabled = true;
+        document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtDesc").disabled = true;
+        document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection").disabled = false; 
+        ddlMyCollectionChanged_ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection(); 
+     }
+     
+     function rdoCollectionClick_ctl00_PlaceHolderMain_addForDetailPage_rdoNewCollection(obj)
+     {
+        document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtName").disabled = false;
+        document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtDesc").disabled = false;
+        
+        if (document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection") != null)
+        {
+            document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection").disabled = true; 
+        }
+        
+        collectionNameChanged_ctl00_PlaceHolderMain_addForDetailPage_txtName();
+     }
+     
+     //Existing collection changed.
+    function ddlMyCollectionChanged_ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection()
+    {
+        var value = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection").value;
+
+        var btnAdd = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_btnAdd");
+        
+        if(value == '')
+        {
+            DisableButton(btnAdd.id, true);
+            
+            btnAdd.parentNode.className = "ACA_LgButtonDisable ACA_LgButtonDisable_FontSize";
+        }
+        else
+        {
+            DisableButton(btnAdd.id, false);
+            
+            btnAdd.parentNode.className = "ACA_LgButton ACA_LgButton_FontSize";
+        }
+    }
+
+    //Collection name changed event.
+    function collectionNameChanged_ctl00_PlaceHolderMain_addForDetailPage_txtName()
+    {
+        var value = GetValueById("ctl00_PlaceHolderMain_addForDetailPage_txtName").replace(/(^\s*)|(\s*$)/g, "");
+
+        var btnAdd = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_btnAdd");
+
+        if(value == '')
+        {
+            DisableButton(btnAdd.id, true);
+            
+            btnAdd.parentNode.className = "ACA_LgButtonDisable ACA_LgButtonDisable_FontSize";
+        }
+        else
+        {
+            DisableButton(btnAdd.id, false);
+            
+            btnAdd.parentNode.className = "ACA_LgButton ACA_LgButton_FontSize";
+        }
+    }
+    
+    ///When current record is last record after enter tab key then focus current obj
+    function focusCurrentObj(e) 
+    {
+      if (!e.shiftKey && e.keyCode == 9) 
+      {
+        if (window.event) 
+        {
+            window.event.returnValue = false;
+        }
+        else 
+        {
+            e.preventDefault();  //for firefox
+        }
+        
+        ExitAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_btnCancel'))
+      }
+    }
+    
+    function CloseAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnAdd(obj)
+    { 
+        var nameValue = GetValueById("ctl00_PlaceHolderMain_addForDetailPage_txtName").replace(/(^\s*)|(\s*$)/g, ""); 
+        var desValue = GetValueById("ctl00_PlaceHolderMain_addForDetailPage_txtDesc").replace(/(^\s*)|(\s*$)/g, "");
+        
+        if(document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_rdoExistCollection")!=null)
+        {
+            var collectionValue = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_ddlMyCollection").value;
+            var idRdoExistCollectionChecked = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_rdoExistCollection").checked;
+            if(idRdoExistCollectionChecked)
+            {
+                if(collectionValue == "")
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                if(nameValue =="" || nameValue.length > 50 || desValue.length > 255)
+                {
+                    return false;
+                }
+            }
+        }
+        else
+        {
+            if(nameValue =="" || nameValue.length > 50 || desValue.length > 255)
+            {
+                return false;
+            }
+        } 
+
+        var divCollection = obj.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+        document.getElementById(divCollection.id).style.display='none';
+        return true;
+    }
+    
+    function ExitAddForm_ctl00_PlaceHolderMain_addForDetailPage_btnCancel(obj)
+    {
+        var divCollection = obj.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode.parentNode;
+        document.getElementById(divCollection.id).style.display='none';
+        // This param is define in MyCollectionMethods.js, it's use for focus current link after pop up window closed.
+        if (addCollectionClickElement != null)
+        {
+            try{
+                addCollectionClickElement.focus();
+            }
+            catch(e){
+            }
+
+            addCollectionClickElement = null;
+        }
+    }
+   
+  
+    function clearNameDefaultValue()
+    {
+        var nameValue = GetValueById("ctl00_PlaceHolderMain_addForDetailPage_txtName").replace(/(^\s*)|(\s*$)/g, "");
+        if(nameValue=="name")
+        {
+            SetValueById("ctl00_PlaceHolderMain_addForDetailPage_txtName","");
+        } 
+    }
+    
+    
+    //Set add button disabled when first open this form.
+    function SetAddButtonDiabled_ctl00_PlaceHolderMain_addForDetailPage_btnAdd()
+    {
+        var btnAdd = document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_btnAdd");
+
+        DisableButton(btnAdd.id, true);
+
+        btnAdd.parentNode.className = "ACA_LgButtonDisable ACA_LgButtonDisable_FontSize";
+    }
+    
+     
+           SetAddButtonDiabled_ctl00_PlaceHolderMain_addForDetailPage_btnAdd();
+       
+</script>
+
+		</div>
+	</div>
+
+
+           <div class="record-nav">
+               <ul class="nav-bar">
+                   
+                   <li class="selected">
+                       <a href="#" onclick="return false;" class="par-menu NotShowLoading" title="Record Info menu, press tab to expand" data-label="aca_CB1_recorddetail_section_label_recordinfo" data-control="">Record Info <span class="rec-downarrow "></span></a>
+                       <ul class="dropdown-menu">
+                           
+                           <li><a href="#tab-record_detail" onclick="return false;" title="&lt;font style=&quot;text-align: left;&quot;&gt;License Details&lt;/font&gt;" class="NotShowLoading" data-control="tab-record_detail"><font style="text-align: left;">License Details</font></a></li>
+                           
+                       </ul>
+                   </li>
+                   
+                   <li>
+                       <a href="#" onclick="return false;" class="par-menu NotShowLoading" title="Payments menu, press tab to expand" data-label="aca_CB1_recorddetail_section_label_payments" data-control="">Payments <span class="rec-downarrow "></span></a>
+                       <ul class="dropdown-menu">
+                           
+                           <li><a href="#tab-fee" onclick="return false;" title="Fees" class="NotShowLoading" data-control="tab-fee">Fees</a></li>
+                           
+                       </ul>
+                   </li>
+                   
+                   
+                   
+               </ul>
+            </div>
+
+            <div class="record-main-section">
+
+                <div class="record-condition-msg-section-alt"></div>
+
+                <!--Need to fix-->
+                <span id="ctl00_PlaceHolderMain_lblPageInstruction"></span>
+
+
+                <!--Document Status-->
+                <div id="tab-DocumentStatus" class="record-tab-content">
+                    <div id="ctl00_PlaceHolderMain_divDocumentlist">
+                        
+<div id="divDocumentStatusList">
+</div>
+<script type="text/javascript">
+    function UploadAuditedDocumentList() {
+        if (!$.global.isAdmin) {
+            PageMethods.LoadDocStatuses('ctl00_PlaceHolderMain_documentStatusList', 'Licenses', function (result) {
+                var docStatusList = $("#divDocumentStatusList");
+                
+                if (result != undefined) {
+                    docStatusList.html(result);
+                } else {
+                    docStatusList.html("");
+                }
+            });
+        }
+    }
+
+    function ExpandDocumentStatusComment(rowIndex) {
+        var rowIndexId = rowIndex.toString() + "ctl00_PlaceHolderMain_documentStatusList";
+        var commentDivId = "divDocumentStatusComment" + rowIndexId;
+        var linkID = "lnkDocumentStatusExpandComment" + rowIndexId;
+        var imgID = "lnkDocumentStatusToggledivComment" + rowIndexId;
+        expandComment(commentDivId, imgID, linkID);
+    }
+</script>
+                    </div>
+                </div>
+
+
+                <!--Conditions-->
+                <div id="tab-conditions" class="record-tab-content">
+                    
+
+<div>
+    <!--condition bar start-->
+    <div class="record-condition-msg">
+        
+        
+        
+        
+        
+    </div>
+    <!--condition bar end-->
+
+    <!--general condition section start-->         
+    
+    <!--general condition section end-->
+
+    <!--condition of approval section start-->    
+    
+    <!--condition of approval section end-->
+</div>
+<script type="text/javascript">
+    function ViewConditionDetail(obj, agencyCode, capId1, capId2, capId3, conditionNbr, moduleName) {
+        SetNotAskForSPEAR();
+        var targetUrl = '/MAPLEWOOD/Cap/ConditionOfApprovalDetail.aspx';
+        var params = "?agencyCode=" + agencyCode + "&capId1=" + capId1 + "&capId2=" + capId2 + "&capId3=" + capId3 + "&conditionNbr=" + conditionNbr + "&Module=" + moduleName;
+        ACADialog.popup({ url: targetUrl + params, width: 750, height: 600, objectTarget: obj });
+        return false;
+    }
+
+    function ViewConditionAdditionalInfoDetail(obj, agencyCode, conditionNbr) {
+        SetNotAskForSPEAR();
+        var targetUrl = '/MAPLEWOOD/Cap/ConditionAdditionalInfoDetail.aspx';
+        var params = "?agencyCode=" + agencyCode + "&conditionNbr=" + conditionNbr;
+        ACADialog.popup({ url: targetUrl + params, width: 500, height: 600, objectTarget: obj });
+        return false;
+    }
+</script>
+                </div>
+
+
+                <!--Assets-->
+                <div id="tab-assets" class="record-tab-content">
+                    
+                </div>
+
+
+                <!--Record Details-->
+                <div id="tab-record_detail" class="record-tab-content show">
+                    <!--Work Location-->
+                    <div id="ctl00_PlaceHolderMain_divWorkLocation">
+                        <div id="ctl00_PlaceHolderMain_shWorkLocation_hsHeight" style="height:0px;clear:both;width:100%;">&nbsp;</div>
+<span id="ctl00_PlaceHolderMain_shWorkLocation"></span>
+<div id="ctl00_PlaceHolderMain_shWorkLocation_divSectionHeader" class="ACA_SectionHeaderTemp">
+    
+        <div class="ACA_Title_Bar">
+            <h1>
+                <span class="ACA_FLeft"><span id="ctl00_PlaceHolderMain_shWorkLocation_lblSectionTitle" enableexpand="Y">Licensed Address</span>
+                </span>
+            </h1>
+            
+            <span class="ACA_FRight">
+                
+            </span>
+            </div>
+        <span id="ctl00_PlaceHolderMain_shWorkLocation_lblSectionTitle_sub_label" class="ACA_Hide" hiddencssclass="ACA_Hide" showncssclass="ACA_Section_Instruction ACA_Section_Instruction_FontSize"></span>
+    
+    <input type="submit" name="ctl00$PlaceHolderMain$shWorkLocation$btnSearch" value="" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$shWorkLocation$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ctl00_PlaceHolderMain_shWorkLocation_btnSearch" class="ACA_Hide">
+</div>
+<script type="text/javascript">
+    var searchWaterMark = 'Search...';
+
+    function ctl00_PlaceHolderMain_shWorkLocation_Keydown(event){
+        var e = event || window.event || arguments.callee.caller.arguments[0];
+        if(e && e.keyCode == 13){
+            __doPostBack('ctl00$PlaceHolderMain$shWorkLocation$btnSearch', '');
+        }
+    }   
+
+    function ctl00_PlaceHolderMain_shWorkLocation_CleanText(obj){
+        if(obj.value == searchWaterMark){
+            obj.value = "";
+        }
+         obj.className = "gs_search_box INPUT";
+    }
+    
+    function ctl00_PlaceHolderMain_shWorkLocation_SearchBlur(obj){
+        if(obj.value.trim() == "" && event.keyCode != 13)
+        {
+            obj.value = searchWaterMark;
+            obj.className = "gs_search_box watermark INPUT";
+        }
+    }
+</script>
+
+                        <div id="divWorkLocationInfo">
+                            <div id="divWorkLocationDetail">
+                                <div id="ctl00_PlaceHolderMain_workLocation_updatePanel">
+	
+<div class="div_parent_detail ACA_Break_Wrod">
+    <table id="ctl00_PlaceHolderMain_workLocation_TBPermitDetailTest" role="presentation" style="table-layout:fixed;border-collapse:collapse;" width="404px">
+		<tbody><tr class="ACA_FLeft" style="margin-bottom:5px">
+			<td><div>
+				<h1 style="font-size:1.4em;"><span id="ctl00_PlaceHolderMain_workLocation_per_permitDetail_label_address639322127110554767"></span></h1><span class="ACA_SmLabel ACA_SmLabel_FontSize"><table ng-non-bindable="true" role="presentation" id="tbl_worklocation" style="TEMPLATE_STYLE" class="table_child"><tbody><tr><td class="td_child_left font12px"></td><td class="NotBreakWord"><span class="fontbold"> 2120 No Mississippi Street</span><br> Maplewood MN 55117 <span style="color:blue" ;="">*</span><br>                </td></tr></tbody></table></span>
+			</div></td>
+		</tr>
+	</tbody></table>
+	
+</div>
+
+</div>
+                            </div>
+                            <div id="divWorkLocationMapDetail">
+                                
+                                <script type="text/javascript" src="/MAPLEWOOD/Scripts/GIS/controllers/capDetailController.js"></script>
+                            </div>
+                            <div id="ctl00_PlaceHolderMain_sepLineForWorkLocation" style="height:10px;clear:both;width:100%;">&nbsp;</div>
+                        </div>
+                    </div>
+
+                    <div id="ctl00_PlaceHolderMain_divPermitDetail">
+                        <div id="ctl00_PlaceHolderMain_shPermitDetail_hsHeight" style="height:0px;clear:both;width:100%;">&nbsp;</div>
+<span id="ctl00_PlaceHolderMain_shPermitDetail"></span>
+<div id="ctl00_PlaceHolderMain_shPermitDetail_divSectionHeader" class="ACA_SectionHeaderTemp">
+    
+        <div class="ACA_Title_Bar">
+            <h1>
+                <span class="ACA_FLeft"><span id="ctl00_PlaceHolderMain_shPermitDetail_lblSectionTitle" enableexpand="Y"><font style="text-align: left;">License Details</font></span>
+                </span>
+            </h1>
+            
+            <span class="ACA_FRight">
+                
+            </span>
+            </div>
+        <span id="ctl00_PlaceHolderMain_shPermitDetail_lblSectionTitle_sub_label" class="ACA_Hide" hiddencssclass="ACA_Hide" showncssclass="ACA_Section_Instruction ACA_Section_Instruction_FontSize"></span>
+    
+    <input type="submit" name="ctl00$PlaceHolderMain$shPermitDetail$btnSearch" value="" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$shPermitDetail$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ctl00_PlaceHolderMain_shPermitDetail_btnSearch" class="ACA_Hide">
+</div>
+<script type="text/javascript">
+    var searchWaterMark = 'Search...';
+
+    function ctl00_PlaceHolderMain_shPermitDetail_Keydown(event){
+        var e = event || window.event || arguments.callee.caller.arguments[0];
+        if(e && e.keyCode == 13){
+            __doPostBack('ctl00$PlaceHolderMain$shPermitDetail$btnSearch', '');
+        }
+    }   
+
+    function ctl00_PlaceHolderMain_shPermitDetail_CleanText(obj){
+        if(obj.value == searchWaterMark){
+            obj.value = "";
+        }
+         obj.className = "gs_search_box INPUT";
+    }
+    
+    function ctl00_PlaceHolderMain_shPermitDetail_SearchBlur(obj){
+        if(obj.value.trim() == "" && event.keyCode != 13)
+        {
+            obj.value = searchWaterMark;
+            obj.className = "gs_search_box watermark INPUT";
+        }
+    }
+</script>
+
+                        <div id="divPermitDetailInfo" ng-non-bindable="true">
+                            <div id="ctl00_PlaceHolderMain_PermitDetailList1_updatePanel">
+	
+<div class="div_parent_detail">
+    <table id="ctl00_PlaceHolderMain_PermitDetailList1_TBPermitDetailTest" role="presentation" class="table_parent_detail" style="table-layout:fixed;border-collapse:collapse;" width="714px">
+		<tbody><tr class="ACA_FLeft" style="margin-bottom:5px">
+			<td class="td_parent_left"><div>
+				<h1 style="font-size:1.4em;"><span id="ctl00_PlaceHolderMain_PermitDetailList1_per_permitDetail_label_projectl639322127119538408">DBA / Trade Name</span></h1><span class="ACA_SmLabel ACA_SmLabel_FontSize"><table role="presentation" style="TEMPLATE_STYLE" class="table_child"><tbody><tr><td class="td_child_left font12px"></td><td>2120 Mississippi St N<br>                </td></tr></tbody></table></span>
+			</div></td>
+		</tr>
+	</tbody></table>
+	
+</div>
+
+
+
+</div>
+
+<script language="javascript" type="text/javascript">
+    var oldALHeight = "16px";
+    var oldALPHeight = "16px";
+    function DisplayAdditionInfo(name, obj, tblID) {
+        var table = document.getElementById(tblID);
+        var title = obj.innerHTML;
+        var hideAL = '&lt;&lt;Hide Additional Locations';
+        var showAL = 'View Additional Locations&gt;&gt;';
+        var hideALP = '&lt;&lt;Hide Additional Licensed Professionals';
+        var showALP = 'View Additional Licensed Professionals&gt;&gt;';
+
+        var marginHeight = table.style.marginBottom;
+        if (title == showAL) {
+            if (marginHeight != oldALHeight && marginHeight == "16px") {
+                oldALHeight = marginHeight;
+            }
+            table.style.marginBottom = "16px";
+            obj.innerHTML = hideAL;
+            SetTrStyle(name, "block");
+        } else if (title == hideAL) {
+            table.style.marginBottom = oldALHeight;
+            obj.innerHTML = showAL;
+            SetTrStyle(name, "none");
+        } else if (title == showALP) {
+            if (marginHeight != oldALPHeight && marginHeight == "16px") {
+                oldALPHeight = marginHeight;
+            }
+            table.style.marginBottom = "16px";
+            obj.innerHTML = hideALP;
+            SetTrStyle(name, "block");
+        } else if (title == hideALP) {
+            table.style.marginBottom = oldALPHeight;
+            obj.innerHTML = showALP;
+            SetTrStyle(name, "none");
+        }
+
+    }
+    function SetTrStyle(name, css) {
+        var trs = document.getElementsByTagName("tr");
+        for (var i = 0; i < trs.length; i++) {
+            var title = trs[i].getAttribute("tips");
+            if (title == name) {
+                trs[i].style.display = css == "block" ? "table-row" : "none";
+            }
+        }
+    }
+
+
+    function hideControls(controlIDs) {
+        if (controlIDs && controlIDs.length > 0) {
+            var prefix = 'ctl00_PlaceHolderMain_PermitDetailList1_TBPermitDetailTest'.replace('TBPermitDetailTest', '');
+
+            for (var i = 0; i < controlIDs.length; i++) {
+                var clientID = prefix + controlIDs[i];
+                document.getElementById(clientID).style.display = "none";
+            }
+
+            var displayMoreDetail = "none";
+            var moreDetails = ['tbRCList', 'tbADIList', 'tbASIList', 'tbASITList', 'tbParcelList'];
+
+            //Display "More Details" section if one or more items show.
+            for (var i = 0; i < moreDetails.length; i++) {
+                if (document.getElementById(prefix + moreDetails[i]).style.display != "none") {
+                    displayMoreDetail = "block";
+                    break;
+                }
+            }
+
+            document.getElementById('ctl00_PlaceHolderMain_PermitDetailList1_tbMoreDetail').style.display = displayMoreDetail;
+        }
+    }
+
+    // Expand More Details in Admin
+    if ($.global.isAdmin) {
+        ControlDisplay($get("TRMoreDetail"), $get("imgMoreDetail"), false, $get("lnkMoreDetail"), $get("ctl00_PlaceHolderMain_PermitDetailList1_lblMoreDetail"));
+        $('#trRCAddressPattern').show();
+        $('#trRCContactDetailsPattern').show();
+    }
+
+</script>
+
+
+                            <div class="ACA_TabRow ACA_LiLeft action_buttons" id="buttonsContainer">
+                                <div id="ctl00_PlaceHolderMain_sepForPermitDetail" style="height:5px;clear:both;width:100%;">&nbsp;</div>
+                                <ul>
+                                    <li>
+                                        <div class="ACA_SmButton ACA_SmButton_FontSize">
+                                            
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="ACA_SmButton ACA_SmButton_FontSize">
+                                            
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="ACA_SmButton ACA_SmButton_FontSize">
+                                            
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="ACA_SmButton ACA_SmButton_FontSize">
+                                            
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="ACA_TabRow ACA_LiLeft action_buttons">
+                                <ul>
+                                    
+                                    
+                                    
+                                </ul>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <!--   End Permit Detail Section-->
+                <!--Begin Legislative Management Section-->
+                <div id="tab-legislative_management" class="record-tab-content">
+                    
+                </div>
+
+                <!--Fees-->
+                <div id="tab-fee" class="record-tab-content">
+                    <div id="ctl00_PlaceHolderMain_divFee">
+                        <div id="ctl00_PlaceHolderMain_shFee_hsHeight" style="height:0px;clear:both;width:100%;">&nbsp;</div>
+<span id="ctl00_PlaceHolderMain_shFee"></span>
+<div id="ctl00_PlaceHolderMain_shFee_divSectionHeader" class="ACA_SectionHeaderTemp">
+    
+        <div class="ACA_Title_Bar">
+            <h1>
+                <span class="ACA_FLeft"><span id="ctl00_PlaceHolderMain_shFee_lblSectionTitle" enableexpand="Y">Fees</span>
+                </span>
+            </h1>
+            
+            <span class="ACA_FRight">
+                
+            </span>
+            </div>
+        <span id="ctl00_PlaceHolderMain_shFee_lblSectionTitle_sub_label" class="ACA_Hide" hiddencssclass="ACA_Hide" showncssclass="ACA_Section_Instruction ACA_Section_Instruction_FontSize"></span>
+    
+    <input type="submit" name="ctl00$PlaceHolderMain$shFee$btnSearch" value="" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$shFee$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ctl00_PlaceHolderMain_shFee_btnSearch" class="ACA_Hide">
+</div>
+<script type="text/javascript">
+    var searchWaterMark = 'Search...';
+
+    function ctl00_PlaceHolderMain_shFee_Keydown(event){
+        var e = event || window.event || arguments.callee.caller.arguments[0];
+        if(e && e.keyCode == 13){
+            __doPostBack('ctl00$PlaceHolderMain$shFee$btnSearch', '');
+        }
+    }   
+
+    function ctl00_PlaceHolderMain_shFee_CleanText(obj){
+        if(obj.value == searchWaterMark){
+            obj.value = "";
+        }
+         obj.className = "gs_search_box INPUT";
+    }
+    
+    function ctl00_PlaceHolderMain_shFee_SearchBlur(obj){
+        if(obj.value.trim() == "" && event.keyCode != 13)
+        {
+            obj.value = searchWaterMark;
+            obj.className = "gs_search_box watermark INPUT";
+        }
+    }
+</script>
+
+                        <div id="divFeeListContent">
+                            <div id="divFeeList" style="display: none">
+                            </div>
+                            <div id="divFeeListPaid" style="display: none;" class=""><span class="ACA_CapDetail_NoRecord font12px">No records found.</span></div>
+                            <div id="divNoRecord" style="" class="ACA_SmLabel ACA_SmLabel_FontSize"><span class="ACA_CapDetail_NoRecord font12px">No records found.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--Inspection-->
+                <div id="tab-inspections" class="record-tab-content">
+                    
+                </div>
+
+                <!--Attachment-->
+                <div id="tab-attachments" class="record-tab-content">
+                    
+                </div>
+
+                <!--Education-->
+                <div id="tab-education" class="record-tab-content">
+                    
+                </div>
+
+                <!--Continuing Education-->
+                <div id="tab-continuing_education" class="record-tab-content">
+                    
+                </div>
+
+                <!--Examination-->
+                <div id="tab-examination" class="record-tab-content">
+                    
+                </div>
+
+                <!--Custom Component-->
+                <div id="tab-custom_component" class="record-tab-content">
+                    <div id="ctl00_PlaceHolderMain_divSectionCustomComponent">
+                        <div id="ctl00_PlaceHolderMain_shCustomComponent_hsHeight" style="height:0px;clear:both;width:100%;">&nbsp;</div>
+<span id="ctl00_PlaceHolderMain_shCustomComponent"></span>
+<div id="ctl00_PlaceHolderMain_shCustomComponent_divSectionHeader" class="ACA_SectionHeaderTemp">
+    
+        <div class="ACA_Title_Bar">
+            <h1>
+                <span class="ACA_FLeft"><span id="ctl00_PlaceHolderMain_shCustomComponent_lblSectionTitle" enableexpand="Y">Custom Component</span>
+                </span>
+            </h1>
+            
+            <span class="ACA_FRight">
+                
+            </span>
+            </div>
+        <span id="ctl00_PlaceHolderMain_shCustomComponent_lblSectionTitle_sub_label" class="ACA_Hide" hiddencssclass="ACA_Hide" showncssclass="ACA_Section_Instruction ACA_Section_Instruction_FontSize"></span>
+    
+    <input type="submit" name="ctl00$PlaceHolderMain$shCustomComponent$btnSearch" value="" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$shCustomComponent$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ctl00_PlaceHolderMain_shCustomComponent_btnSearch" class="ACA_Hide">
+</div>
+<script type="text/javascript">
+    var searchWaterMark = 'Search...';
+
+    function ctl00_PlaceHolderMain_shCustomComponent_Keydown(event){
+        var e = event || window.event || arguments.callee.caller.arguments[0];
+        if(e && e.keyCode == 13){
+            __doPostBack('ctl00$PlaceHolderMain$shCustomComponent$btnSearch', '');
+        }
+    }   
+
+    function ctl00_PlaceHolderMain_shCustomComponent_CleanText(obj){
+        if(obj.value == searchWaterMark){
+            obj.value = "";
+        }
+         obj.className = "gs_search_box INPUT";
+    }
+    
+    function ctl00_PlaceHolderMain_shCustomComponent_SearchBlur(obj){
+        if(obj.value.trim() == "" && event.keyCode != 13)
+        {
+            obj.value = searchWaterMark;
+            obj.className = "gs_search_box watermark INPUT";
+        }
+    }
+</script>
+
+
+                        <div id="divCustomComponent">
+                            <div id="ctl00_PlaceHolderMain_divPHCustomComponent">
+                                
+
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Processing Status-->
+                <div id="tab-processing_status" class="record-tab-content">
+                    
+                </div>
+
+
+                <!--Related Permits -->
+                <div id="tab-related_records" class="record-tab-content">
+                    
+                </div>
+
+                <!--Valuations -->
+                <div id="tab-valuation_calculator" class="record-tab-content">
+                    
+                </div>
+
+                <!--Trust Accounts -->
+                <div id="tab-trust_account" class="record-tab-content">
+                    
+                </div>
+
+                <!--Right Of Way Management (ROWM) -->
+                <div id="tab-right_of_way_management" class="record-tab-content">
+                    <div id="ctl00_PlaceHolderMain_div1">
+                        <div id="ctl00_PlaceHolderMain_SectionHeader1_hsHeight" style="height:0px;clear:both;width:100%;">&nbsp;</div>
+<span id="ctl00_PlaceHolderMain_SectionHeader1"></span>
+<div id="ctl00_PlaceHolderMain_SectionHeader1_divSectionHeader" class="ACA_SectionHeaderTemp">
+    
+        <div class="ACA_Title_Bar">
+            <h1>
+                <span class="ACA_FLeft"><span id="ctl00_PlaceHolderMain_SectionHeader1_lblSectionTitle" enableexpand="Y">Right Of Way Management</span>
+                </span>
+            </h1>
+            
+            <span class="ACA_FRight">
+                
+            </span>
+            </div>
+        <span id="ctl00_PlaceHolderMain_SectionHeader1_lblSectionTitle_sub_label" class="ACA_Hide" hiddencssclass="ACA_Hide" showncssclass="ACA_Section_Instruction ACA_Section_Instruction_FontSize"></span>
+    
+    <input type="submit" name="ctl00$PlaceHolderMain$SectionHeader1$btnSearch" value="" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$PlaceHolderMain$SectionHeader1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ctl00_PlaceHolderMain_SectionHeader1_btnSearch" class="ACA_Hide">
+</div>
+<script type="text/javascript">
+    var searchWaterMark = 'Search...';
+
+    function ctl00_PlaceHolderMain_SectionHeader1_Keydown(event){
+        var e = event || window.event || arguments.callee.caller.arguments[0];
+        if(e && e.keyCode == 13){
+            __doPostBack('ctl00$PlaceHolderMain$SectionHeader1$btnSearch', '');
+        }
+    }   
+
+    function ctl00_PlaceHolderMain_SectionHeader1_CleanText(obj){
+        if(obj.value == searchWaterMark){
+            obj.value = "";
+        }
+         obj.className = "gs_search_box INPUT";
+    }
+    
+    function ctl00_PlaceHolderMain_SectionHeader1_SearchBlur(obj){
+        if(obj.value.trim() == "" && event.keyCode != 13)
+        {
+            obj.value = searchWaterMark;
+            obj.className = "gs_search_box watermark INPUT";
+        }
+    }
+</script>
+
+                        <div id="divROWM">
+                            
+<div id="ROMWMainDiv">
+    <div id="ctl00_PlaceHolderMain_ROWM_ROWMNoDataDiv">
+        <h3><span>No ROWM data available at this time.</span></h3>
+    </div>
+    <div id="ctl00_PlaceHolderMain_ROWM_ROMWDataDiv">
+        <h1></h1>
+        <h3></h3>
+        <br>
+        <table width="100%" role="presentation" class="ACA_FullWidthTable fontbold font12px" cellspacing="8" style="background-color: aliceblue">
+            <tbody><tr>
+                <td>
+                    <span>Type</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Owner</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Contact</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <span>Email</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Address</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>Start Date</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>End Date</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            
+            <tr>
+                <td>
+                    <span>Status</span>
+                </td>    
+                <td>
+                    
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span>ROWM Website</span>
+                </td>    
+                <td>
+                    <a href="#" onclick="window.open('');return false;" class="NotShowLoading">  </a>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!--Record Main section End-->
+
+        </div>
+
+        <div id="divAdded" class="ACA_Loading_Message ACA_SmLabel ACA_SmLabel_FontSize">
+        </div>
+    </div>
+    <script type="text/javascript">
+        if (typeof (ExportCSV) != 'undefined') {
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_endRequest(EndRequest);
+        }
+
+        function EndRequest(sender, args) {
+            //export file.
+            ExportCSV(sender, args);
+        }
+    </script>
+    <iframe width="0" height="0" id="iframeExport" class="ACA_Hide" title="Sorry, your browser does not support iframes; try a browser that supports W3 standards.">Sorry, your browser does not support iframes; try a browser that supports W3 standards.</iframe>
+    </main></div>
+
+                    
+                    <!--
+                In Chorme and Opera 15, need add the div,
+                because when content div set float property, not hodler height in container
+                -->
+                    <div style="clear: both;"></div>
+                </div>
+                <div id="divLoadingTemplate" class="ACA_Loading_Message" style="width: auto">
+                    <img alt="Please wait..." src="/MAPLEWOOD/app_themes/Default/assets/loading.gif">
+                    <span id="ctl00_lblLoading" class="ACA_SmLabel ACA_SmLabel_FontSize">Loading...</span>
+                </div>
+            </div><div class="footer"><div>
+  <p class="footer_copyright">
+    Maplewood, Minnesota | 651-249-2000
+    <br><a href="https://maplewoodmn.gov/">www.maplewoodmn.gov</a>
+  </p>
+</div>
+</div>
+        
+        <div id="ctl00_UpdatePanel4Expression">
+	
+                <input name="ctl00$HDExpressionParam" type="hidden" id="ctl00_HDExpressionParam" class="HDExpressionResultCss">
+            
+</div>
+        <script type="text/javascript">
+            setInterval("iframeAutoFit()", 300);
+
+            with (Sys.WebForms.PageRequestManager.getInstance()) {
+                add_beginRequest(onBeginRequest);
+                add_endRequest(onEndRequest);
+                add_pageLoaded(onPageLoaded);
+            }
+            
+            function onBeginRequest(sender, args) {
+                if ($.global.isAdmin) {
+                    //1. in admin, if async request, we need record the client id of last selected object.
+                    var obj = document.currentSelectedObj;
+
+                    if (obj && obj._element) {
+                        parent.document.currentSelectedID = obj._element.id;
+                    }
+
+                    $('*').css('cursor', 'wait');
+                }
+            }
+
+            var processLoading = new ProcessLoading();
+            function onPageLoaded(sender, args) {
+                if ($.global.isAdmin) {
+                    //2. in admin, if async request, use last selected object id to get the object and trigger it select.
+                    var selectedId = parent.document.currentSelectedID;
+
+                    if (selectedId) {
+                        invokeClick($get(selectedId));
+
+                        //3. when it select completed, clear this.
+                        parent.document.currentSelectedID = null;
+                    }
+
+                    $('*').css('cursor', '');
+                } else {
+                    firstErrorMsgId = '';
+                    processLoading.initControlLoading();
+
+                    addPrintErrors2SubmitButton();
+                }
+            }
+
+            function onEndRequest(sender, arg) {
+                if (!$.global.isAdmin) {
+                    var sourceElement = sender._postBackSettings.sourceElement;
+
+                    if (sourceElement == null || (sourceElement != null && $(sourceElement).hasClass('NotShowLoading') == false)) {
+                        processLoading.hideLoading();
+                    }
+
+                    if (delayShowLoadingTimer) {
+                        window.clearTimeout(delayShowLoadingTimer);
+                    }
+                }
+            }
+
+            function ShowLoading() {
+                var processLoading = new ProcessLoading();
+                processLoading.showLoading();
+            }
+
+            function HideLoading(needHide) {
+                var processLoading = new ProcessLoading();
+                processLoading.hideLoading(needHide);
+            }
+
+        </script>
+
+        
+
+        <input type="hidden" name="Submit" value="Submit" class="HiddenButton" onclick="return false;">
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_Validators =  new Array(document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq"), document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq = document.all ? document.all["ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq"] : document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq");
+ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq.controltovalidate = "ctl00_PlaceHolderMain_addForDetailPage_txtName";
+ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq.focusOnError = "t";
+ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq.display = "None";
+ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq.initialvalue = "";
+var ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad = document.all ? document.all["ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad"] : document.getElementById("ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad");
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.controltovalidate = "ctl00_PlaceHolderMain_addForDetailPage_txtDesc";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.focusOnError = "t";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.errormessage = "Must be less than 255 characters.";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.display = "None";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.evaluationfunction = "checkLength";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.maxLength = "255";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.minLength = "0";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.mask = "";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.displayEntered = "True";
+ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad.errorMessage = "Must be less than 255 characters.";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+ACADialog.close_image_url='/MAPLEWOOD/app_themes/Default/assets/closepopup.png';ACADialog.spacer_image_url='/MAPLEWOOD/app_themes/Default/assets/spacer.gif';ACADialog.begin_alt='It is at the beginning of the form.';ACADialog.end_alt='This is the end of the form. Press the Tab key to move the focus to the beginning.';ACADialog.close_alt='Close';ACADialog.iframe_title='Accela Citizen Access popup page.';ACADialog.agencyCode='MAPLEWOOD';var curWindow = this.window;
+                                  curWindow.scrollTo(0, 0);
+                                  while (curWindow.parent!= null && curWindow.parent != curWindow) { 
+                                        try{                                           
+                                            curWindow = curWindow.parent;
+                                            curWindow.scrollTo(0, 0);
+                                        }catch(ex){
+                                           
+                                        }
+                                  };ExpandFeeSection();if(globalHistory != null || globalHistory != undefined){globalHistory.setNoResult();}new SectionHeaderManager('ctl00_PlaceHolderMain_shFee').toggle();if(typeof (ctl00_PlaceHolderMain_attachmentEdit_InitButtons) != 'undefined'){ctl00_PlaceHolderMain_attachmentEdit_InitButtons(false);}new SectionHeaderManager('ctl00_PlaceHolderMain_shCustomComponent').toggle();hideReportLink(false);
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.ValidatorCallbackBehavior, {"callbackControlID":"ctl00_PlaceHolderMain_addForDetailPage_txtName","callbackFailFunction":"doErrorCallbackFun","highlightCssClass":"HighlightCssClass","id":"ctl00_PlaceHolderMain_addForDetailPage_ctl01","validationByHiddenTextBox":false,"validationIgnoreCase":false}, null, null, $get("ctl00_PlaceHolderMain_addForDetailPage_txtName_baseReq"));
+});
+
+document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.ValidatorCallbackBehavior, {"callbackControlID":"ctl00_PlaceHolderMain_addForDetailPage_txtDesc","callbackFailFunction":"doErrorCallbackFun","highlightCssClass":"HighlightCssClass","id":"ctl00_PlaceHolderMain_addForDetailPage_ctl02","validationByHiddenTextBox":false,"validationIgnoreCase":false}, null, null, $get("ctl00_PlaceHolderMain_addForDetailPage_txtDesc_length_vad"));
+});
+//]]>
+</script>
+</form>
+    <noscript>Your browser does not support JavaScript.</noscript>
+
+
+</body></html>
