@@ -236,7 +236,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | Source | Record id | Mapping |
 | ------ | --------- | ------- |
 | `hennepin-supplier-portal` | event id | title `AUC_NAME` (detail), description `DESCRLONG`, category, status `AUC_STATUS`, posted `STRT_DATE_CHAR`, due `END_DATE_CHAR`, contact `NAME1`; type from the id prefix |
-| `ramsey-county-opportunities` | node id | title, `summary` + body, department, due from prose (`due_text`); status from the open or closed list |
+| `ramsey-county-opportunities` | node id | title, `summary` as description, department, due from the "submit ... by" prose (`due_at` with a time, else `due_text`), estimate from the "award ... $" sentence, first email as contact, county file links as documents; status from the open or closed list, closed once past due |
 | `dakota-county-bids` | AEM path | title (prefix `RFP - ` removed), description, due from "Proposals due:" with the year from `lastModified`, documents |
 | `anoka-county-bids` | `Bid#` (path when `N/A`) | title, description, due `Opening Date`, SP number; award `Awarded To`, `Award Amount` (free text, `award_text` kept) |
 | `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped |

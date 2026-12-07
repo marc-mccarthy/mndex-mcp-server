@@ -1207,3 +1207,15 @@ PART 1 DISCOVERY COMPLETE
   role `owner`, people_index `permit_owner`, entity_kind `person` unless the name looks like a business), not as a
   contractor, since the report says the owners built the home themselves. Nothing is marked removed: each report
   is year to date, and a later report never drops an earlier month on purpose.
+- 2026-12-07, Part 1 build: `ramsey-county-opportunities` ingestion chunk. `src/ingest/ramsey-county-opportunities.ts`
+  checks daily: it reads the Doing Business page, takes the county's own links under "Open opportunities" and
+  "Closed opportunities" (DemandStar skipped; a page in both counts as open), reads each page's Drupal node from its
+  embedded `__NEXT_DATA__` (so no build id), and upserts one row per node id, marking the rest removed. Summary as
+  description, department, due from the "submit ... by" prose (`due_at` with a time, else `due_text`; CST or CDT read
+  as Minnesota time), closed once past due, estimate from the "award ... $" sentence, first email as contact, county
+  file links as documents. Checked against the live listing and two open pages (2026-12-07). 29 tests pass
+  (ramsey-county-opportunities, ingest-scheduler, new-bids); 100% coverage of the new file; lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test
+  FAIL (a `[^]` regex and Biome format in the test; two untested fallbacks: fixed), PASS; post-test PASS. Not taken:
+  marking removed inside the upsert batch, as `bloomington-bids` does the same and a rerun repairs it. Next:
+  `dakota-county-bids`.

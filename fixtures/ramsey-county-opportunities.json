@@ -41,7 +41,35 @@
             "__typename": "ParagraphRichText",
             "id": "9006",
             "body": {
-              "processed": "<h2>Schedule</h2>\n<table><thead><tr><th>Milestone</th><th>Date</th></tr></thead><tbody><tr><td>Request for applications posted.</td><td>Dec. 1, 2026</td></tr><tr><td>Applications must be received by.</td><td>Dec. 20, 2026<br/>3 p.m. CST</td></tr></tbody></table>\n<h2>Contact information</h2>\n<p>For any questions regarding this solicitation, contact pat.example@example.gov.</p>"
+              "processed": "<h2>Schedule</h2>\n<table><thead><tr><th>Milestone</th><th>Date</th></tr></thead><tbody><tr><td>Request for applications posted.</td><td>Dec. 1, 2026</td></tr><tr><td>Applications must be received by.</td><td>Dec. 20, 2026<br/>3 p.m. CST</td></tr></tbody></table>\n<ul><li><a href=\"https://assets.ramseycountymn.gov/files/2026-12/Example-Exhibits.pdf\" data-entity-type=\"media\">Solicitation exhibits&nbsp;</a></li></ul>\n<h2>Contact information</h2>\n<p>For any questions regarding this solicitation, contact <a href=\"mailto:pat.example@example.gov\">pat.example@example.gov</a>.</p>"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "closed_detail": {
+    "pageProps": {
+      "nodeResource": {
+        "__typename": "NodeBasicPage",
+        "id": "9007",
+        "siteSlug": "www",
+        "path": "/businesses/doing-business-ramsey-county/example-shelter-services",
+        "title": "Example Shelter Services",
+        "status": true,
+        "summary": null,
+        "requiredPageDepartment": null,
+        "content": [
+          {
+            "__typename": "ParagraphAccordions",
+            "id": "9008",
+            "textItems": [{ "id": "9009", "title": "Eligibility" }]
+          },
+          {
+            "__typename": "ParagraphRichText",
+            "id": "9010",
+            "body": {
+              "processed": "<p>Applications were due by Nov. 3, 2026.</p>"
             }
           }
         ]

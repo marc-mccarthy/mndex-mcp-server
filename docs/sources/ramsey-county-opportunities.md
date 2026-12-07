@@ -1,6 +1,6 @@
 # Ramsey County Open Opportunities
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Ramsey County lists a few solicitations (mostly social services and grants) under "Open opportunities" and
 "Closed opportunities" on its own site:
@@ -30,7 +30,9 @@ The site is Next.js over a Drupal backend (`content.ramseycountymn.gov`).
 | `GET https://content.ramseycountymn.gov/api/alerts/www`                               | Site alerts, not data                  |
 
 `<buildId>` changes on each deploy: read it from the HTML page's `/_next/static/<buildId>/_buildManifest.js`
-script tag, then fetch the JSON. No paging; the listing is one page.
+script tag, then fetch the JSON. No paging; the listing is one page. Each HTML page also embeds the same
+`pageProps` in its `<script id="__NEXT_DATA__">`, so `src/ingest/ramsey-county-opportunities.ts` reads the HTML
+pages and never needs the build id.
 
 ## Fields
 
@@ -50,6 +52,8 @@ details for new or changed links, mark `removed_at` when a link leaves both list
 
 ## Quirks
 
-- Due dates are prose (`Dec. 15, 2026`, `3 p.m. CST`) in the body or the Schedule table, so parsing is fuzzy.
+- Due dates are prose (`Dec. 15, 2026`, `3 p.m. CST`) in the body or the Schedule table, so parsing is fuzzy. The
+  two can disagree: on 2026-12-07 one page said `5 p.m. CDT on December 15, 2026` in the prose and `5 p.m. CST` in
+  the Schedule; ingestion reads the prose and treats either zone label as Minnesota time.
 - Emails are Cloudflare-obfuscated in the rendered HTML (`/cdn-cgi/l/email-protection`).
 - No awardees.

@@ -19,6 +19,7 @@ import { mndotLettings } from './mndot-lettings.js';
 import { moorheadPermits } from './moorhead-permits.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
+import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
 import { rochesterPermits } from './rochester-permits.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
 import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
@@ -64,6 +65,7 @@ export const SOURCES: IngestSource[] = [
   bloomingtonPermits,
   burnsvillePermits,
   moorheadPermits,
+  ramseyCountyOpportunities,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

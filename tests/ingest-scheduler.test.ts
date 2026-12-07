@@ -45,6 +45,7 @@ describe('runIngest', () => {
       'bloomington-permits',
       'burnsville-permits',
       'moorhead-permits',
+      'ramsey-county-opportunities',
     ]);
   });
 

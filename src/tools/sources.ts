@@ -52,6 +52,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://www.moorheadmn.gov/news/building-and-housing/',
   },
   'open-parcels': { name: 'Open Parcels in Minnesota', url: 'https://gis.data.mn.gov/datasets/open-parcels-in-minnesota' },
+  'ramsey-county-opportunities': {
+    name: 'Ramsey County open and closed opportunities',
+    url: 'https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county',
+  },
   'rochester-permits': {
     name: 'City of Rochester monthly building permit detail',
     url: 'https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER',
