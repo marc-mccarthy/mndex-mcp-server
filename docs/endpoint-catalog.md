@@ -1573,9 +1573,10 @@ sites. `Search/` answered 404 with the parameters the page script builds. The la
 | GET    | `https://www.leg.mn.gov/cal_details?id={item id}&type=day&d1={M/D/YYYY}` | `open` | sample | not built |
 | GET    | `https://www.leg.mn.gov/cal.aspx?type=week` | `open` | sample | not built |
 | GET    | `https://www.lrl.mn.gov/media/file?mtgid={n}` | `open` | sample | not built |
-| GET    | `https://www.house.leg.state.mn.us/Schedules/{MDYYYY}` | `open` | sample | not built |
-| GET    | `https://www.senate.mn/schedule/senate/upcoming-all` | `open` | sample | not built |
+| GET    | `https://www.house.mn.gov/Schedules/{MDYYYY}` | `open` | sample | not built |
+| GET    | `https://www.mnsenate.gov/schedule/senate/upcoming-all` | `open` | sample | not built |
 | GET    | `https://www.leg.state.mn.us/search` | `open` | capture | not built |
 
 `/cal` with `type=all`, `type=week` or `type=single&mtgid=` uses the same path. The House and Senate schedule
-pages were found as links on the calendar, not read; the combined calendar covers both.
+pages (linked from the calendar as `house.leg.state.mn.us` and `senate.mn`, which redirect) render their
+meetings by script, so the samples hold only the page shell; the combined calendar covers both chambers.
