@@ -49,7 +49,7 @@ async function fakeSite() {
       [JAN_2099]: await buildXlsx(cells(FIXTURE.sheet.rows)),
       [DEC_2098]: await sheet([{ A: 'PRBD209800010', B: '72660', C: 'Sample Bank', D: '10 SAMPLE CT, BLOOMINGTON, MN 55400', G: '90000' }]),
       [MAR_2098]: await sheet([{ A: 'PRBD209800001', B: '72380', D: '1 TEST LN, BLOOMINGTON, MN 55400' }]),
-    } as Record<string, Uint8Array>,
+    } as Record<string, Uint8Array<ArrayBuffer>>,
     modified: { [JAN_2099]: LAST_MODIFIED } as Record<string, string>,
     requests: [] as string[],
   };

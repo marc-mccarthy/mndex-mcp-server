@@ -1,11 +1,11 @@
 // Builds small xlsx (zip) files for tests: entries stored (method 0) or deflated (method 8), CRCs left zero.
 
-async function deflateRaw(data: Uint8Array): Promise<Uint8Array> {
+async function deflateRaw(data: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
   const stream = new Blob([data]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-function header(size: number, fields: [number, 2 | 4][]): Uint8Array {
+function header(size: number, fields: [number, 2 | 4][]): Uint8Array<ArrayBuffer> {
   const bytes = new Uint8Array(size);
   const view = new DataView(bytes.buffer);
   let offset = 0;
@@ -17,10 +17,10 @@ function header(size: number, fields: [number, 2 | 4][]): Uint8Array {
   return bytes;
 }
 
-export async function buildZip(files: Record<string, string>, method: 0 | 8 = 8): Promise<Uint8Array> {
+export async function buildZip(files: Record<string, string>, method: 0 | 8 = 8): Promise<Uint8Array<ArrayBuffer>> {
   const encoder = new TextEncoder();
-  const parts: Uint8Array[] = [];
-  const central: Uint8Array[] = [];
+  const parts: Uint8Array<ArrayBuffer>[] = [];
+  const central: Uint8Array<ArrayBuffer>[] = [];
   let offset = 0;
   for (const [name, content] of Object.entries(files)) {
     const nameBytes = encoder.encode(name);
@@ -89,7 +89,7 @@ export async function buildZip(files: Record<string, string>, method: 0 | 8 = 8)
 const escapeXml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Cells keyed "B5": numeric text becomes a number cell, anything else a shared string.
-export async function buildXlsx(cells: Record<string, string>, method: 0 | 8 = 8): Promise<Uint8Array> {
+export async function buildXlsx(cells: Record<string, string>, method: 0 | 8 = 8): Promise<Uint8Array<ArrayBuffer>> {
   const strings: string[] = [];
   const xmlCells = Object.entries(cells).map(([ref, value]) => {
     if (/^-?\d+(\.\d+)?$/.test(value)) return `<c r="${ref}"><v>${value}</v></c>`;

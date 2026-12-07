@@ -147,7 +147,7 @@ describe('maple-grove-bids', () => {
   it('registers a daily source that honors the 10-second crawl delay', () => {
     expect(mapleGroveBids).toMatchObject({ id: SOURCE_ID, intervalHours: 24 });
     expect(SITE.crawlDelayMs).toBe(10_000);
-    expect(SITE.skip(fakeSite().list[0])).toBe(false);
+    expect(SITE.skip({ bidId: '901', category: 'Public Works', title: 'Example', summary: null, status: 'Open', closes: '' })).toBe(false);
     expect(SITE.bidNumber?.('Snow removal')).toBeNull();
   });
 

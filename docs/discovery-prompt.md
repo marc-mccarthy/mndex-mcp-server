@@ -1,6 +1,6 @@
 # Discovery and Build Prompt
 
-Created: 2026-11-29 · Last updated: 2026-12-06
+Created: 2026-11-29 · Last updated: 2026-12-07
 
 `pnpm discover` runs this unattended, one headless session after another, until ALL PARTS COMPLETE. It can also be
 pasted into a new agent session.
@@ -137,8 +137,6 @@ A chunk is one logical change with its tests. Match the existing code and CLAUDE
 8. If either review still fails after 3 rounds, or the checks never pass: commit the chunk as "wip(blocked): <chunk>", then run `git revert --no-edit HEAD`, so the work stays in history but leaves the tree. Append `BLOCKED:` with both commit hashes and the open findings, then move on. Chunks that depend on a blocked chunk are blocked too.
 
 Never skip a review, and never let the same verifier review a chunk twice.
-
-`pnpm typecheck:tests` was refused by an allowlist bug until 2026-12-07, so about 22 test type errors built up (Uint8Array/ArrayBuffer typing in test fetch bodies and streams, and a `bidId` missing in tests/maple-grove-bids.test.ts). Before any other chunk, fix them as one chunk "fix(part1): test type errors", through VERIFICATION; fix the code or the test's types, never weaken a test's assertions.
 
 ## PAID LAUNCH (after PART 1 COMPLETE)
 

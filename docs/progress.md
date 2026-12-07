@@ -1382,3 +1382,10 @@ PART 1 DISCOVERY COMPLETE
   means local time.
   DECISION: the live page never closes its table, so the parser reads rows to the end of the page.
   Next: `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.
+- 2026-12-07, Part 1 build: `fix(part1): test type errors` chunk. Test byte helpers (`tests/xlsx-file.ts`), stream
+  helpers (ingest-helpers, mndot-lettings) and the permit tests' file maps now use `Uint8Array<ArrayBuffer>`, and the
+  maple-grove-bids `SITE.skip` test passes a real `ListedBid`; no assertion changed. `pnpm typecheck:tests` is clean;
+  94 tests pass (xlsx, ingest-helpers, mndot-lettings, maple-grove-bids, bloomington-permits, rochester-permits,
+  logis-epermits); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean. Verifier: pre-test PASS;
+  post-test PASS. Removed the fix-first paragraph from docs/discovery-prompt.md.
+  Next: `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.

@@ -31,8 +31,8 @@ const CSV_TYPE = FIXTURE.abstractCsv.content_type;
 
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function stream(text: string): ReadableStream<Uint8Array> {
-  return new Response(text).body as ReadableStream<Uint8Array>;
+function stream(text: string): ReadableStream<Uint8Array<ArrayBuffer>> {
+  return new Response(text).body as ReadableStream<Uint8Array<ArrayBuffer>>;
 }
 
 // Same markup as the live downlevel page: hidden WebForms state, the year select, then the grid when a search ran.

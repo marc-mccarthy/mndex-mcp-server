@@ -17,7 +17,7 @@ import {
   usDateToIso,
 } from '../src/ingest/normalize.js';
 
-function streamOf(chunks: string[]): ReadableStream<Uint8Array> {
+function streamOf(chunks: string[]): ReadableStream<Uint8Array<ArrayBuffer>> {
   const encoder = new TextEncoder();
   return new ReadableStream({
     start(controller) {
@@ -119,7 +119,7 @@ describe('parseCsv', () => {
 
   it('cancels the stream when the reader stops early', async () => {
     const cancel = vi.fn();
-    const body = new ReadableStream<Uint8Array>({
+    const body = new ReadableStream<Uint8Array<ArrayBuffer>>({
       pull(controller) {
         controller.enqueue(new TextEncoder().encode('x\n'));
       },

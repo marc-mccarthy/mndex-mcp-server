@@ -82,7 +82,7 @@ async function fakeWebLink() {
     files: {
       [SEPT_2026]: await buildXlsx(sheetCells(FIXTURE.detailSheet)),
       [JAN_2018]: await buildXlsx(sheetCells(FIXTURE.olderDetailSheet), 0),
-    } as Record<number, Uint8Array>,
+    } as Record<number, Uint8Array<ArrayBuffer>>,
     totals: {} as Record<number, number>,
     listing: undefined as ((folderId: number) => Response | undefined) | undefined,
     requests: [] as string[],
