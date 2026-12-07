@@ -1,6 +1,6 @@
 # City of Burnsville Bids and RFPs
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Burnsville's "Bids and RFPs" page (CivicPlus, a plain content page; the Bids module is off, so
 `/bids.aspx` is a 404) links its QuestCDN plan room for "Projects out for Bids" (provider 7093, listed in
@@ -34,3 +34,10 @@ PDF. No status, awardee or history: RFPs vanish when they close.
 
 6 open RFPs on 2026-12-06. Incremental: fetch the one page daily; key by project number, mark entries that
 disappear as removed.
+
+## Ingestion
+
+`src/ingest/burnsville-bids.ts` reads only the links under the "Requests for Proposal" heading, keyed by
+project number (else `document:<id>`), as open `rfp` rows with the PDF in `documents`. It never fetches the PDFs,
+so `due_text` stays empty. A page without the heading throws instead of marking every row removed.
+`fixtures/burnsville-bids.json` holds a synthetic copy of the section's markup as `page_html`.

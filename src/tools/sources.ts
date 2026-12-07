@@ -24,6 +24,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Brooklyn Park building permit reports',
     url: 'https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/',
   },
+  'burnsville-bids': {
+    name: 'City of Burnsville requests for proposals',
+    url: 'https://www.burnsvillemn.gov/501/Bids-and-RFPs',
+  },
   'burnsville-permits': {
     name: 'City of Burnsville monthly commercial building permit reports',
     url: 'https://www.burnsvillemn.gov/1549/Permit-Reports',

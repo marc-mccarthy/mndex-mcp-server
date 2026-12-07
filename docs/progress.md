@@ -1312,3 +1312,14 @@ PART 1 DISCOVERY COMPLETE
   change: both fixed in the test), PASS; post-test PASS (nit taken: build the row once).
   DECISION: the RFP section ("No current RFPs/SOQs.") is not read: free text with no example to parse yet.
   Next: `burnsville-bids`, `minnetonka-bids`, `st-louis-park-bids`, `moorhead-bids`.
+- 2026-12-07, Part 1 build: `burnsville-bids` ingestion chunk. `src/ingest/burnsville-bids.ts` reads the City of
+  Burnsville "Bids and RFPs" page daily: the Document Center links under the "Requests for Proposal" heading only,
+  keyed by city project number (`27-409`; else `document:<id>`, else the link), as open `rfp` rows with the project
+  number in `agency_number` and the PDF in `documents`; unlisted rows marked removed; a page without the heading
+  throws instead. Fixture rewritten as a synthetic `page_html` of the section; checked against the saved page (6
+  RFPs, 27-409 to 27-414). 37 tests pass (burnsville-bids, ingest-scheduler, new-bids, search-bids); lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test
+  PASS; post-test PASS.
+  DECISION: the RFP PDFs (1.4 MB each, 10-second crawl delay) are not fetched, so `due_text` stays empty; the city
+  takes an RFP down when it closes, so listed means open and removal marks the close.
+  Next: `minnetonka-bids`, `st-louis-park-bids`, `moorhead-bids`.

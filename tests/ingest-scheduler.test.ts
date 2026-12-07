@@ -55,6 +55,7 @@ describe('runIngest', () => {
       'apple-valley-bids',
       'coon-rapids-bids',
       'eagan-bids',
+      'burnsville-bids',
     ]);
   });
 
