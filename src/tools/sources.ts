@@ -98,6 +98,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of St. Cloud building permit reports',
     url: 'https://www.ci.stcloud.mn.us/812/Building-Permit-Reports',
   },
+  'st-louis-park-bids': { name: 'City of St. Louis Park legal notices', url: 'https://www.stlouisparkmn.gov/Government/Legal-Notices' },
   'state-register': { name: 'Minnesota State Register', url: 'https://www.revisor.mn.gov/state_register/' },
   'washington-county-bids': { name: 'Washington County bids', url: 'https://washingtoncountymn.gov/bids.aspx' },
 };

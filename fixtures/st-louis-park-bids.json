@@ -1,28 +1,3 @@
 {
-  "rows": [
-    {
-      "published": "Nov. 26, 2099",
-      "notice_type": "Advertisement for bids",
-      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991126-advertisement-for-bids-example.pdf",
-      "pdf_title": "Advertisement for bids for Example Building Roof Replacement project.",
-      "pdf_size": "(PDF, 120KB)",
-      "description": "2099 Example Building Roof Replacement"
-    },
-    {
-      "published": "Oct. 22 and 29, 2099",
-      "notice_type": "Request for proposals",
-      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991022_rfp-example-services.pdf",
-      "pdf_title": "Request for proposals for 2100 Example Services.",
-      "pdf_size": "(PDF, 90KB)",
-      "description": "Request for proposals for 2100 Example Services"
-    },
-    {
-      "published": "Oct. 15, 2099",
-      "notice_type": "Notice of public hearing",
-      "pdf_url": "/files/assets/main/v/1/administration/documents/legal-notices/991015-notice-of-public-hearing-example.pdf",
-      "pdf_title": "Notice of public hearing for an example zoning amendment.",
-      "pdf_size": "(PDF, 60KB)",
-      "description": "Example zoning amendment hearing"
-    }
-  ]
+  "page_html": "<h1>Legal notices</h1>\n<table class=\"tablesaw\">\n<thead>\n<tr>\n<th scope=\"col\">Date</th>\n<th scope=\"col\">Legal notice</th>\n<th scope=\"col\">Information</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td class=\"tablesaw-swipe-cellpersist\">Dec. 3, 2099&nbsp;</td>\n<td><a title=\"Notice of public hearing for an example zoning amendment.\" href=\"/files/assets/main/v/1/administration/documents/legal-notices/991203-notice-of-public-hearing-example.pdf\" target=\"_blank\" class=\"document ext-pdf\"><i aria-hidden=\"true\"></i>Notice of public hearing<span class=\"file-info\">(PDF,&nbsp;60KB)</span></a></td>\n<td>Example zoning amendment hearing</td>\n</tr>\n<tr>\n<td class=\"tablesaw-swipe-cellpersist\">Nov. 26, 2099&nbsp;</td>\n<td><a title=\"Advertisement for bids for Example Building Roof Replacement project.\" href=\"/files/assets/main/v/2/administration/documents/legal-notices/991126-advertisement-for-bids-example.pdf\" target=\"_self\" class=\"document ext-pdf\"><i aria-hidden=\"true\"></i>Advertisement for bids<span class=\"file-info\">(PDF,&nbsp;120KB)</span></a> &nbsp;</td>\n<td>2100 Example Building Roof &amp; Window Replacement</td>\n</tr>\n<tr>\n<td class=\"tablesaw-swipe-cellpersist\">Oct. 22 and 29, 2099&nbsp;</td>\n<td><a title=\"Request for proposals for 2100 Example Services.pdf\" href=\"/files/assets/main/v/1/administration/documents/legal-notices/991022_rfp-example-services.pdf\" target=\"_blank\" class=\"document ext-pdf opens-in-new-tab\"><i aria-hidden=\"true\"></i>Request for proposals<span class=\"file-info\">(PDF,&nbsp;90KB)</span></a> &nbsp;</td>\n<td>Request for proposals for 2100 Example Services&nbsp;</td>\n</tr>\n<tr>\n<td class=\"tablesaw-swipe-cellpersist\">Oct. 8, 2099</td>\n<td><a title=\"991008_example-aeration.pdf\" href=\"/files/assets/main/v/1/administration/documents/legal-notices/991008_example-aeration.pdf\" target=\"_self\" class=\"document ext-pdf\"><i aria-hidden=\"true\"></i>Public notice<span class=\"file-info\">(PDF,&nbsp;83KB)</span></a></td>\n<td>Commencement of aeration system in Example Lake</td>\n</tr>\n<tr>\n<td class=\"tablesaw-swipe-cellpersist\">Sept. 3, 2099</td>\n<td><a title=\"Example engineering qualifications request\" href=\"/files/assets/main/v/1/administration/documents/legal-notices/990903_rfq-example-engineering.pdf\" target=\"_blank\" class=\"document ext-pdf opens-in-new-tab\"><i aria-hidden=\"true\"></i>Request for qualifications<span class=\"file-info\">(PDF,&nbsp;70KB)</span></a></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
 }

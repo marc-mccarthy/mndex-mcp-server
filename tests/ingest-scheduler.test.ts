@@ -57,6 +57,7 @@ describe('runIngest', () => {
       'eagan-bids',
       'burnsville-bids',
       'minnetonka-bids',
+      'st-louis-park-bids',
     ]);
   });
 

@@ -1336,3 +1336,20 @@ PART 1 DISCOVERY COMPLETE
   NEEDS-HUMAN: minnetonka-bids: the city's Akamai returns 403 to plain HTTP, so the Worker's fetch will likely record
   HTTP 403 as `last_error`; ask the City of Minnetonka to allow MNdex's User-Agent (MNdex does not evade bot checks).
   Next: `st-louis-park-bids`, `moorhead-bids`.
+- 2026-12-07, Part 1 build: `st-louis-park-bids` ingestion chunk. `src/ingest/st-louis-park-bids.ts` reads the City
+  of St. Louis Park Legal Notices table daily and keeps only advertisements for bids (`bid`), requests for proposals
+  (`rfp`) and requests for qualifications or quotes (`rfq`): keyed by PDF path without its `/v/<n>/` upload version,
+  the Information column as title (else the link title), the link title as description, the notice type as
+  `status_raw`, the first published date as `posted_at`, the PDF as a document. Rows that age off are marked removed;
+  a page with no table rows throws. Fixture rewritten as a synthetic `page_html`; checked against the saved page
+  (42 notices, 7 bids and RFPs). 38 tests pass (st-louis-park-bids, ingest-scheduler, new-bids, search-bids); lint
+  (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` and coverage still
+  refused. Verifier: pre-test FAIL (import order and line length: fixed), FAIL (three untested `??` fallbacks in
+  `parseRow`: restructured and tested), PASS; post-test PASS.
+  DECISION: status is `unknown`, not `open`: the deadline is only in the PDF (not fetched) and rows stay listed about
+  six months, so listed does not mean open.
+  DECISION: the key drops the `/v/<n>/` upload version so a re-uploaded PDF updates its row instead of adding one.
+  NEEDS-HUMAN: st-louis-park-bids: the city's Akamai returns 403 to plain HTTP, so the Worker's fetch will likely
+  record HTTP 403 as `last_error`; ask the City of St. Louis Park to allow MNdex's User-Agent (MNdex does not evade
+  bot checks).
+  Next: `moorhead-bids`.
