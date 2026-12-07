@@ -15,15 +15,14 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Part 1 and the paid launch are built; the Part 2 build has started, with state contracts and vendor payments
-from MN Open Checkbook loading nightly. The database tables are in `migrations/`, described
-in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. An hourly Cron Trigger loads
-each source on its own schedule; the first is the Department of Labor and Industry's nightly contractor
-license export. `pnpm discover` runs discovery and then the build for each part unattended, from
+All three parts and the paid launch are built. Sources that wait on the owner (a free key, a form or
+permission) are listed in `docs/access-options.md`. The database tables are in `migrations/`, described
+in `docs/schema/normalized.md`, and the tools in `docs/tool-ideas.md`. An hourly Cron Trigger loads
+each stored source on its own schedule; live sources are asked at call time. `pnpm discover` runs discovery and then the build for each part unattended, from
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server has eighteen read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
+server has twenty-five read tools (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
 fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
 county, city, category, type or keyword; `mndex_search_bids` searches open and past bids by those filters
 plus status, due-date window and bid number; `mndex_license_changes` lists DLI licenses added, changed,

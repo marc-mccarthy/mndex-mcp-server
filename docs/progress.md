@@ -2395,3 +2395,10 @@ PART 3 COMPLETE
   Both verifiers passed. `pnpm test:coverage`: 1,111 tests, 100% statements, branches, functions and lines; lint,
   typechecks and `pnpm local:smoke` pass.
   Next: check README.md, CLAUDE.md and every docs/ page against the code, then ALL PARTS COMPLETE.
+- 2026-12-07, final pass, docs: README.md, CLAUDE.md and docs/ checked against the code. CLAUDE.md lists all 30
+  registered tools and every source, tool, billing and page file; every function it, README.md and docs/billing.md
+  name exists. README.md's Status still said the Part 2 build had started and counted eighteen read tools; it now
+  says all three parts and the paid launch are built, counts twenty-five read tools and points to
+  docs/access-options.md for the sources that wait on the owner. docs/tool-ideas.md matches the registered tools
+  (`air_quality` and `court_cases_for` blocked, as logged above).
+ALL PARTS COMPLETE
