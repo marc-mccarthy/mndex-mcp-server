@@ -50,6 +50,7 @@ describe('mndex_status', () => {
       'mndex_state_contracts',
       'mndex_new_business_licenses',
       'mndex_search_business_licenses',
+      'mndex_vendor_payments',
       'mndex_watch_add',
       'mndex_watch_list',
       'mndex_watch_remove',

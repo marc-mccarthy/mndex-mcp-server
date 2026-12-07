@@ -16,6 +16,7 @@ import { propertyProfile, propertyProfileInput } from './tools/property-profile.
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
+import { vendorPayments, vendorPaymentsInput } from './tools/vendor-payments.js';
 import {
   alertWebhook,
   alertWebhookInput,
@@ -282,6 +283,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => searchBusinessLicenses(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_vendor_payments',
+    {
+      title: 'Vendor payments',
+      description:
+        'What the State of Minnesota paid each payee in a budget year, from MN Open Checkbook: ranked by yearly total, or latest year first. Filter by payee name (whole name or first words, as possible matches), budget year and a minimum amount. Each row carries its source name, link and as-of date.',
+      inputSchema: vendorPaymentsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => vendorPayments(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

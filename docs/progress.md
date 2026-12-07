@@ -2062,3 +2062,12 @@ PART 2 DISCOVERY COMPLETE
   count was stale (twelve) and is now fifteen.
   DECISION: removed licenses stay out, as in `new_business_licenses`; the tool lists only current ones.
   Next: Part 2 tools, `vendor_payments`.
+- 2026-12-07, Part 2 build: `vendor_payments` tool (`src/tools/vendor-payments.ts`, `mndex_vendor_payments`). What
+  the state paid each payee in a budget year (`mmb-transparency` rows in payments), ranked by yearly total
+  (`largest`, default) or latest year first (`newest`), filtered by payee name (whole name or first words, as
+  possible matches), budget year and a minimum amount; unknown amounts sort last, refunds before them; paged with
+  a row-value cursor tied to its sort; each with its payer, source name, link and as-of date. One pre-test verifier
+  (PASS) and two post-test verifiers (round 1 FAIL: the as-of fallback was untested, fixed with a seeded row with no
+  source_as_of; round 2 PASS). `tests/vendor-payments.test.ts` and `tests/server.test.ts` 15 passed, `pnpm lint`,
+  both typechecks and `pnpm local:smoke` pass.
+  Next: Part 2 tools, `environmental_sites`.
