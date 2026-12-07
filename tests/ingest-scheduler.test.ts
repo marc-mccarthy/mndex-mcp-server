@@ -41,6 +41,7 @@ describe('runIngest', () => {
       'st-cloud-permits',
       'state-register',
       'minneapolis-food-inspections',
+      'hennepin-septic',
     ]);
   });
 

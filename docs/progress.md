@@ -1153,3 +1153,16 @@ PART 1 DISCOVERY COMPLETE
   points at `businesses`. 11 tests pass (person-records, server); 100% coverage of person-records.ts; lint (the
   known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier:
   pre-test PASS; post-test PASS. Next: the verified Part 1 sources listed above, starting with `hennepin-septic`.
+- 2026-12-07, Part 1 build: `hennepin-septic` ingestion chunk. `src/ingest/hennepin-septic.ts` runs a weekly full
+  pass: it reads the septic sites (layer 31, about 6,000, three pages, read again in each tick a pass spans), then
+  pages the permits (layer 33) by `PERMIT_ID` 2,000 at a time and upserts 500 per batch, each with its site's
+  address, city (as typed) and PID (`state_pin` '27053-' || PID), and then marks permits the pass did not see
+  removed. Type `Septic (SSTS)` with the undocumented `PERMIT_TYPE` code as sub type; status `other`, since the layer
+  publishes no status or dates; no contacts or people_index rows (no names published). 15 tests pass (plus
+  ingest-scheduler and new-bids, 29 in all); 100% coverage of the new file; lint (the known `useMathMinMax` hint
+  only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test FAIL (a test never
+  reached its SITE_ID error; Biome format), FAIL (the same for PERMIT_ID), PASS; post-test PASS. Next:
+  `bloomington-permits`.
+- DECISION: `hennepin-septic` sets `source_as_of` to the pass's start time: the MapServer layer has no edit date
+  (`editingInfo` absent from the layer info) and is read live. Its permits carry no dates, so `mndex_new_permits`
+  (filtered by issued or applied date) skips them; `mndex_property_profile` finds them by `state_pin`.

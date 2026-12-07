@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 tables are defined here;
 Parts 2 and 3 add theirs when their discovery finishes. Source details are in `docs/sources/<id>.md`, and each
@@ -274,7 +274,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `st-cloud-permits` | `Permit Number` | Permit Type, Project Type (`sub_type`), Project Scope (`work_type`), description (a moving permit's "Moved from" location), applied, issued, valuation; BUSINESS NAME or Contractor Name contact (contractor, also `contractor_name`) | address |
 | `burnsville-permits` | `Record #` | issued, construction type, description, valuation; contractor | address |
 | `moorhead-permits` | `PERMIT NUMBER` | issued, section heading as sub type, valuation; contractor | `PARCEL NUMBER` (Clay format, checked at build) |
-| `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`, type code; site address and city from layer 31 | `PID` |
+| `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`; type `Septic (SSTS)` with the `PERMIT_TYPE` code as sub type; status `other` (none published); site address and city (as typed) from layer 31; `source_as_of` is the pass start | `PID` |
 | `shakopee-permits`, `cottage-grove-permits` | `CaseId` | as `saint-paul-permits` | `MainParcel` |
 | `maplewood-permits`, `roseville-permits` | record number | grid type, status, opened, address, description, expiry; detail licensed professional (with DLI number), owner, applicant, job value | detail `Parcel` |
 | `minneapolis-food-inspections` | `InspectionIDNumber` (violations add `ViolationIDNumber`) | inspections from the header row (`ViolationIDNumber` -1), violations from the rest; license ref `HealthFacilityIDNumber` | `APN` |

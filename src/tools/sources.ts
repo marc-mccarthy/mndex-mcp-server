@@ -19,6 +19,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'Minnesota DLI license, registration and certificate export',
     url: 'https://www.dli.mn.gov/license-and-registration-lookup',
   },
+  'hennepin-septic': {
+    name: 'Hennepin County septic sites and permits (Natural Resources map)',
+    url: 'https://gis.hennepin.us/naturalresources',
+  },
   'hennepin-supplier-portal': {
     name: 'Hennepin County Supplier Portal',
     url: 'https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL',

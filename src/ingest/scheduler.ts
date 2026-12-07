@@ -6,6 +6,7 @@ import { brooklynParkPermits } from './brooklyn-park-permits.js';
 import { connex } from './connex.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
+import { hennepinSeptic } from './hennepin-septic.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
 import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
@@ -56,6 +57,7 @@ export const SOURCES: IngestSource[] = [
   stCloudPermits,
   stateRegister,
   minneapolisFoodInspections,
+  hennepinSeptic,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
