@@ -100,6 +100,8 @@ Statewide:
 | Record type | Sources |
 | ----------- | ------- |
 | Business filings | none: `sos-business-data` (needs-human: paid bulk file, $710 a month, and site terms forbid scraping) |
+| State contract awards | `mmb-transparency` (every state agency contract from SWIFT: payee, type, dates, amount; 43,584 active in FY2027; ingestion filter not settled) |
+| State vendor payments | `mmb-transparency` (payments by agency and payee; report paths not yet found) |
 
 ## Part 3: all things Minnesota
 

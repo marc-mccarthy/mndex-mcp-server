@@ -1662,3 +1662,17 @@ PAID LAUNCH COMPLETE
   session cannot delete files).
   Note: `captures/maple-grove-permits/` is untracked from an earlier session; left as is.
   Next: Part 2, state contract awards and vendor payments (Minnesota Management and Budget transparency data).
+- 2026-12-07, Part 2 discovery: `mmb-transparency` (MN Open Checkbook, Oracle BI). Contracts 2.0 - Main Report
+  gives every state agency contract from SWIFT (id, dates, type, payee, total amount, agency): 43,584 active in
+  FY2027, updated nightly. Its guest entry URL plus `saw.dll?Go&Path=...&Format=csv` returns CSV over plain HTTP with
+  a browser-like user agent, but ignored the P0-P3 filter (three tries) and stopped at 35,620 rows of all years; the
+  fiscal-year prompt filters only in a browser. Public domain, no bot clause, robots.txt 404, ShieldSquare script
+  present: `automation_allowed: unclear`, `cost_model: free`, `status: verified`. Payments by payee, grants and
+  purchase orders not yet explored. mn.gov MMB pages answered plain HTTP with a ShieldSquare captcha after one
+  request. Registry, docs/sources/mmb-transparency.md, fixture, capture, catalog, coverage and access options updated.
+  DECISION: stopped after three failed filter attempts; the build chunk must find a filter that works (prompt values
+  on a Go URL) or log `BLOCKED:`.
+  NEEDS-HUMAN: delete uncommitted discovery leftovers in `samples/mmb-transparency/`: `contracts-since-293600.csv`
+  (6 MB) and `contracts-go-head.xml` (10 MB) full exports, and `index.html` (a captcha page); and
+  `.playwright-cli/Contracts-2-0---Main-Report.csv` (the 7.4 MB FY2027 browser export, gitignored).
+  Next: Part 2, explore the Payments dashboard's payee report path, then professional licensing boards.

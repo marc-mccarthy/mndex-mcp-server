@@ -2135,3 +2135,29 @@
   status: needs-human
   priority: 1
   notes: The core Part 2 business registry, but paid for commercial use and its site terms forbid scraping, so the free version cannot use it (FREE VERSION, HARD RULE 2). The free no-charge tier is only for news media, researchers and non-commercial use; MNdex is sold, so it does not qualify. The license lets a licensee publish to its customers and charge them, but not resell or repackage a substantial part in bulk. Business names come instead from free sources (state vendor payments, licenses). sos.mn.gov answered later plain HTTP with a Radware bot challenge (validate.perfdrive.com); never fetch sos.mn.gov or mblsportal.sos.mn.gov again.
+- id: mmb-transparency
+  name: Transparency MN Open Checkbook (state contracts, grants, purchase orders and payments)
+  agency: Minnesota Management and Budget (MMB), from the SWIFT accounting and procurement system
+  part: 2
+  audience: B2B sales teams, contractors and consultants, lenders, journalists, anyone vetting a company's state business
+  level: state
+  record_type: contract_award
+  access_method: page_html
+  url: https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry?Dashboard&PortalPath=%2Fshared%2FCitizens%20Portal%2F_portal%2FContracts
+  auth: none (the entry URL signs in as the guest user MNIT_TRANSGUEST)
+  terms_summary: '"State agency authored documents are in the public domain. Copyright and access restrictions apply." (mn.gov); Minn. Stat. 16A.056 requires this public database; no terms, bot or reuse clause on the portal; robots.txt 404; a ShieldSquare (Radware) script is on every page but plain HTTP with a browser-like user agent passes'
+  terms_url: https://mn.gov/admin/about/about-this-site.jsp
+  automation_allowed: unclear
+  better_route: a scheduled contracts and payments extract from MMB (data request at https://mn.gov/mmb/mmbhome/data-request.jsp)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (nightly from SWIFT, "activity and transactions from the previous day")
+  incremental_strategy: not settled; the Oracle BI Go URL returns CSV over plain HTTP but ignored its P0-P3 filter parameters in three tries and stops at 35,620 rows (all years, sorted by agency); the dashboard's fiscal-year prompt does filter (FY2027 export 43,584 rows, 7.4 MB) but only through a browser session POST. Key by Contract Id with content_hash.
+  est_records: 43584 contracts active in FY2027; about 20,000 contracts and 200,000 purchase orders created a year
+  join_keys: Contract Id (SWIFT, also in osp-solicitations events), Payee name (free text, no SOS file number or vendor id in the main report), Agency name
+  sample_path: samples/mmb-transparency/
+  fixture_path: fixtures/mmb-transparency.json
+  status: verified
+  priority: 1
+  notes: Contracts 2.0 - Main Report (/shared/Citizens Portal/Contracts/Contracts 2.0 - Main Report) columns are Contract Id, Start Date, End Date, Contract Type, Payee, Total Contract Amount (often a not-to-exceed amount), Agency. Plain HTTP needs a browser-like user agent (Oracle BI answers others with "Your browser is not supported") and the cookies from the entry URL. Payments (Payments 5.0 by agency, 5.2 by payee) need a payee or agency chosen; their report paths are not yet found. Grants and purchase orders are separate dashboards. When several agencies share one contract it shows under one agency only.

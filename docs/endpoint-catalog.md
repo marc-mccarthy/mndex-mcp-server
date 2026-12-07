@@ -1211,3 +1211,20 @@ Kentico web analytics, Clarity, Google Analytics, page links mined from scripts)
 The site terms forbid scraping, so nothing here is fetched again. The bulk and active business files are paid
 orders delivered to an MBLS account. The first three rows were fetched once, before the terms were read; after that,
 sos.mn.gov answered with a Radware bot challenge (`validate.perfdrive.com`).
+
+### mmb-transparency
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry` | `unclear` | sample, capture | not built |
+| GET    | `https://transparency.systems.state.mn.us/analytics/saw.dll?Go` | `unclear` | sample | not built |
+| GET    | `https://transparency.systems.state.mn.us/analytics/saw.dll?loadViewMenuModel` | `unclear` | capture | not built |
+| POST   | `https://transparency.systems.state.mn.us/analytics/saw.dll?ReloadDashboard`, `https://transparency.systems.state.mn.us/analytics/saw.dll?DownloadStatus`, `https://transparency.systems.state.mn.us/analytics/saw.dll?getDeploymentProfile` | `unclear` | capture | not built |
+| POST   | `https://transparency.systems.state.mn.us/c99a4269-161c-4242-a3f0-28d44fa6ce24` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/mmb/transparency-mn/contracts-grants.jsp` | `unclear` | sample | not built |
+| GET    | `https://transparency.systems.state.mn.us/robots.txt` | `unclear` | sample | not built |
+
+`TransPortalPublicEntry` (with `Dashboard&PortalPath=/shared/Citizens Portal/_portal/<Contracts|Grants|Purchase
+Orders|Payments>`) signs in the guest user; `saw.dll?Go&Path=<analysis>&Format=csv` returns an analysis as CSV over
+plain HTTP with a browser-like user agent. The POST to the GUID path is the ShieldSquare bot script's beacon, and
+the `saw.dll/.../*.xml` files are Oracle BI interface resources, not data.
