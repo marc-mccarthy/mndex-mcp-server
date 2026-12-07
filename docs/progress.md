@@ -2387,3 +2387,11 @@ PART 3 DISCOVERY COMPLETE
   Next: the final pass: `pnpm test:coverage`, `pnpm local:smoke`, README.md, CLAUDE.md and docs/ against the code,
   then ALL PARTS COMPLETE.
 PART 3 COMPLETE
+- 2026-12-07, final pass: `pnpm test:coverage` passed all 1,095 tests but was under its 100% gate in 18 files.
+  Tests now cover the branches real data reaches (blank cells, missing names, ties in sort order, a budget or
+  deadline spent mid-run, a body-less signup POST), and three branches that could not run were removed:
+  `alert-webhook.ts` logs through `errorMessage`, `public.ts` `paymentLink` takes only pro or business (free
+  returns earlier), and `mmb-transparency.ts` `writeRows` lost an `extra` default both callers override.
+  Both verifiers passed. `pnpm test:coverage`: 1,111 tests, 100% statements, branches, functions and lines; lint,
+  typechecks and `pnpm local:smoke` pass.
+  Next: check README.md, CLAUDE.md and every docs/ page against the code, then ALL PARTS COMPLETE.

@@ -61,6 +61,13 @@ describe('signup', () => {
     expect(await env.DB.prepare('SELECT count(*) AS n FROM usage').first('n')).toBe(0);
   });
 
+  it('refuses a POST with no body or Content-Type', async () => {
+    const response = await handleSignup(new Request(URL_, { method: 'POST' }), env, URL_, NOW);
+    expect(response.status).toBe(400);
+    expect(await response.text()).toContain('Enter a valid email address.');
+    expect(await env.DB.prepare('SELECT count(*) AS n FROM customers').first('n')).toBe(0);
+  });
+
   it(`allows ${SIGNUPS_PER_IP_PER_DAY} signups a day per IP, counted under a hashed IP`, async () => {
     for (let i = 0; i < SIGNUPS_PER_IP_PER_DAY; i++) expect((await post(`email=u${i}%40example.com`)).status).toBe(200);
     const refused = await post('email=more%40example.com');

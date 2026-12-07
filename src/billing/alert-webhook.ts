@@ -1,3 +1,4 @@
+import { errorMessage } from '../tools/result.js';
 import { alertsWatermark, collectAlerts, type WatchItem } from './alerts.js';
 
 // Bounds per ingest tick: the sources use 900 of the Worker's 1,000 D1 queries, and each customer here costs 3.
@@ -64,7 +65,7 @@ export async function pushAlerts(db: D1Database, fetcher: typeof fetch = fetch):
     try {
       await pushCustomer(db, customer, to, fetcher);
     } catch (error) {
-      console.error(`[mndex] alert webhook for customer ${customer.id} failed: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`[mndex] alert webhook for customer ${customer.id} failed: ${errorMessage(error)}`);
     }
   }
 }

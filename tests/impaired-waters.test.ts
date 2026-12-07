@@ -153,13 +153,21 @@ describe('mndex_impaired_waters', () => {
           { attributes: { auid: '99-0009-00', name: 'Twin' } },
           { attributes: { auid: '99-0008-00', name: 'Twin', reach_desc: 'None', county: '' } },
           { attributes: null },
+          { attributes: { name: 'Twin' } },
+          { attributes: { auid: '99-0007-00', name: 'Twin' } },
         ],
       },
       stream: { features: [] },
     });
     const result = await call(createTestDb(), { name: 'twin' });
-    expect(body(result).results.map((water) => water.auid)).toEqual([null, '99-0008-00', '99-0009-00']);
-    expect(body(result).results[1]).toMatchObject({ location: null, county: null, area_acres: null, impairments: [], listings: [] });
+    expect(body(result).results.map((water) => [water.name, water.auid])).toEqual([
+      [null, null],
+      ['Twin', null],
+      ['Twin', '99-0007-00'],
+      ['Twin', '99-0008-00'],
+      ['Twin', '99-0009-00'],
+    ]);
+    expect(body(result).results[3]).toMatchObject({ location: null, county: null, area_acres: null, impairments: [], listings: [] });
   });
 
   it('needs at least one filter', async () => {

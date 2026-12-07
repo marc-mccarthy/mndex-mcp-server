@@ -82,6 +82,13 @@ describe('mndex_watch_add', () => {
     ]);
   });
 
+  it('adds a search of words alone with no county or city', async () => {
+    const pro = await customer();
+    expect(body(await call(pro, 'mndex_watch_add', { kind: 'permit_search', value: ' roof ' }))).toEqual({
+      added: { id: 1, kind: 'permit_search', value: 'roof', county_fips: null, city: null },
+    });
+  });
+
   it('refuses bad input', async () => {
     const pro = await customer();
     const refuse = async (args: Record<string, unknown>) => errorText(await call(pro, 'mndex_watch_add', args));

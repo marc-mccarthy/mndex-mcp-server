@@ -194,6 +194,22 @@ describe('mpca-wimn', () => {
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM environmental_sites WHERE removed_at IS NULL')).toEqual([{ n: 5 }]);
   });
 
+  it('pauses between chunks of one page and resumes after the last site written', async () => {
+    const db = createTestDb();
+    const layer = fakeLayer(Array.from({ length: 300 }, (_, index) => site(0, { objectid: index + 1, site_id: index + 1 })));
+    const first = await ingestMpcaWimn(context(db, layer.fetch, NOW, null, 1));
+    expect(first).toEqual({ done: false, cursor: JSON.stringify({ startedAt: NOW, afterId: 150 }), rowsChanged: 150 });
+    expect(await ingestMpcaWimn(context(db, layer.fetch, NEXT, first.cursor))).toEqual({ done: true, cursor: null, rowsChanged: 150 });
+    expect(layer.requests.map((url) => new URL(url).searchParams.get('where'))).toEqual(['objectid > 0', 'objectid > 150', '1=1']);
+  });
+
+  it('stores a site with no name without a people_index row', async () => {
+    const db = createTestDb();
+    await ingestMpcaWimn(context(db, fakeLayer([site(0, { name: ' ' })]).fetch, NOW, null));
+    expect(await rows(db, 'SELECT name FROM environmental_sites')).toEqual([{ name: null }]);
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM people_index')).toEqual([{ n: 0 }]);
+  });
+
   it('pauses before the count and before marking removals when the budget is spent', async () => {
     const db = createTestDb();
     const layer = fakeLayer();

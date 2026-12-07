@@ -179,6 +179,13 @@ describe('mndex_rental_licenses', () => {
     ]);
   });
 
+  it('dates a parcel with no source date by when it was fetched', async () => {
+    const db = await seeded();
+    await db.prepare("UPDATE parcels SET source_as_of = NULL WHERE state_pin = '27053-P1'").run();
+    const [license] = body(await call(db, { state_pin: '27053-P1' })).licenses;
+    expect(license.parcel).toMatchObject({ source: { id: 'metrogis-parcels', as_of: '2026-12-06T08:00:00Z' } });
+  });
+
   it('matches an owner by licensee or contact name as possible matches', async () => {
     const { notice, licenses } = body(await call(await seeded(), { owner: 'Doe Jane' }));
     expect(notice).toMatch(/possible matches/);

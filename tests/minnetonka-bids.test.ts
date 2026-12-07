@@ -171,6 +171,13 @@ describe('minnetonka-bids', () => {
     expect(toOpportunity(bids?.[0] as BidItem, NOW)).toMatchObject({ description: null, status: 'open', due_at: null, due_text: null });
   });
 
+  it('reads a heading with nothing after it as empty and skips an item with no title', () => {
+    const bids = parseBids(
+      `<div class="accordion_widget"><div class="accordion-item" id="NoTitle"><div class="inner-content"><p>City project number 99906</p></div></div><div class="accordion-item" id="Tail"><div class="title">Example Tail Bid</div><div class="inner-content"><p>City project number 99907</p><h3>Bid Deadline</h3></div></div></div>`,
+    );
+    expect(bids).toEqual([expect.objectContaining({ accordionId: 'Tail', project: '99907', deadline: null })]);
+  });
+
   it('closes a bid with a dated deadline and no time the day after', () => {
     const bid = parseBids(
       `<div class="accordion_widget"><div class="accordion-item" id="X"><div class="title">Example Bid</div><div class="inner-content"><p>City project number 99905</p><h3>Bid Deadline</h3><p>Thursday, March 12, 2099</p></div></div></div>`,

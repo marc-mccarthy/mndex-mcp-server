@@ -200,6 +200,17 @@ describe('mndex_state_contracts', () => {
     expect(body(rest).next_cursor).toBeNull();
   });
 
+  it('pages between two undated contracts with an empty cursor date', async () => {
+    const undated = CONTRACTS[3];
+    const db = await dbWith([undated, { ...undated, number: '0000900006' }]);
+    const first = await call(db, { limit: 1 });
+    expect(numbers(first)).toEqual(['0000900006']);
+    expect(body(first).next_cursor).toBe('n||2');
+    const second = await call(db, { limit: 1, cursor: body(first).next_cursor });
+    expect(numbers(second)).toEqual(['0000900004']);
+    expect(body(second).next_cursor).toBeNull();
+  });
+
   it('refuses a bad or other-sort cursor, an empty payee, a bad date, sort or limit', async () => {
     const db = await dbWith([]);
     const badCursor = 'cursor is not a next_cursor from this tool with this sort';

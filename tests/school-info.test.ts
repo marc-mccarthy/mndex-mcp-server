@@ -213,6 +213,12 @@ describe('mndex_school_info', () => {
     expect(body(await call(createTestDb(), {})).schools[0].enrollment).toMatchObject({ charter: null });
   });
 
+  it('keeps the NCES id but gives no enrollment when NCES has no row for it', async () => {
+    mockLayers({ nces: { features: [] } });
+    const [elementary] = body(await call(createTestDb(), {})).schools;
+    expect(elementary).toMatchObject({ name: 'Example Lake Elementary', nces_id: '279999000001', enrollment: null });
+  });
+
   it('pages with next_cursor', async () => {
     const fetchMock = mockLayers();
     const db = createTestDb();

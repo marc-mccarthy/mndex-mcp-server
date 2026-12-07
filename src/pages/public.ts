@@ -1,5 +1,5 @@
 import { KEY_PATH_PREFIX } from '../billing/metering.js';
-import { PLANS, type Plan } from '../billing/plans.js';
+import { PLANS, type Plan, type PlanId } from '../billing/plans.js';
 import type { Env } from '../env.js';
 import { SOURCE_INFO } from '../tools/sources.js';
 import { escapeHtml, htmlPage } from './html.js';
@@ -7,16 +7,14 @@ import { escapeHtml, htmlPage } from './html.js';
 const dollars = (cents: number) => (cents === 0 ? '$0' : `$${cents / 100} a month`);
 const count = (n: number) => n.toLocaleString('en-US');
 
-function paymentLink(env: Env, plan: Plan): string {
-  if (plan.id === 'pro') return env.PRO_PAYMENT_LINK;
-  if (plan.id === 'business') return env.BUSINESS_PAYMENT_LINK;
-  return '';
+function paymentLink(env: Env, planId: Exclude<PlanId, 'free'>): string {
+  return planId === 'pro' ? env.PRO_PAYMENT_LINK : env.BUSINESS_PAYMENT_LINK;
 }
 
 // customerId ties the checkout to an existing account, so its plan changes and its key stays.
 function checkoutCell(env: Env, plan: Plan, customerId: number | null): string {
   if (plan.id === 'free') return '<a href="/signup">Get a free key</a>';
-  const link = paymentLink(env, plan);
+  const link = paymentLink(env, plan.id);
   if (!link) return 'Checkout opens soon';
   const url = new URL(link);
   if (customerId !== null) url.searchParams.set('client_reference_id', String(customerId));

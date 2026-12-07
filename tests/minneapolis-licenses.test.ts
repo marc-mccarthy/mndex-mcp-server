@@ -385,6 +385,22 @@ describe('minneapolis-licenses', () => {
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM license_contacts WHERE business_license_id = 4')).toEqual([{ n: 2 }]);
   });
 
+  it('keeps a contact whose name has no letters or digits but leaves it out of people_index', async () => {
+    const db = createTestDb();
+    const layers = fakeLayers();
+    layers.features[2] = [rental(0, { applicantName: '-' })];
+    await ingestMinneapolisLicenses(context(db, layers.fetch, NOW, null));
+    const people = `SELECT p.role FROM people_index p JOIN business_licenses b ON b.id = p.record_id
+      WHERE b.source_record_id = 'rental:LIC900004' ORDER BY p.id`;
+    const contacts = `SELECT c.role, c.name, c.name_norm FROM license_contacts c JOIN business_licenses b
+      ON b.id = c.business_license_id WHERE b.source_record_id = 'rental:LIC900004' ORDER BY c.id`;
+    expect(await rows(db, contacts)).toEqual([
+      { role: 'owner', name: expect.any(String), name_norm: expect.any(String) },
+      { role: 'applicant', name: '-', name_norm: null },
+    ]);
+    expect(await rows(db, people)).toEqual([{ role: 'license_owner' }]);
+  });
+
   it('pages each layer while the answer says more rows follow', async () => {
     const db = createTestDb();
     const layers = fakeLayers();

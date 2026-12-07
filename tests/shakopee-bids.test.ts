@@ -192,6 +192,16 @@ describe('shakopee-bids', () => {
     });
   });
 
+  it('lists a PDF linked twice once, under its first link text', () => {
+    const [posting] =
+      parseList('<table class="rpfbids"><a name="rfpbid_rz8"></a><a href="/bid_detail_T5_R8.php">Example</a><br></td></table>') ?? [];
+    const body =
+      'Read the <a href="/Documents/ad.pdf">advertisement</a>, again: <a href="https://shakopeemn.gov/Documents/ad.pdf">here</a>.';
+    expect(toOpportunity(posting, body, NOW).documents).toBe(
+      JSON.stringify([{ title: 'advertisement', url: 'https://shakopeemn.gov/Documents/ad.pdf' }]),
+    );
+  });
+
   it('stops before fetching when the tick has no budget left', async () => {
     const db = createTestDb();
     const site = fakeSite();

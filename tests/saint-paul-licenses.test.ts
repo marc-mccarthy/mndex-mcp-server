@@ -245,6 +245,14 @@ describe('saint-paul-licenses', () => {
     ]);
   });
 
+  it('indexes only the DBA of a license with no company name', async () => {
+    const db = createTestDb();
+    const site = fakeSite([result(BISTRO, { CompanyName: null })]);
+    await ingestSaintPaulLicenses(context(db, site.fetch, NOW, null));
+    expect(await rows(db, 'SELECT name, dba_name FROM business_licenses')).toEqual([{ name: null, dba_name: 'Example Bistro' }]);
+    expect(await rows(db, 'SELECT name, role FROM people_index ORDER BY id')).toEqual([{ name: 'Example Bistro', role: 'business_dba' }]);
+  });
+
   it('reads the last 45 days daily, marks unchanged rows seen and refetches only changed cards', async () => {
     const db = createTestDb();
     const site = fakeSite();

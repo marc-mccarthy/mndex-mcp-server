@@ -239,6 +239,11 @@ describe('maplewood-licenses', () => {
     expect(site.windows.at(-1)).toBe('2099-01-01/2099-01-05');
     const idle = await ingestAccelaLicenses(NEAR_SITE, context(db, site.fetch, NOW, null, 0));
     expect(idle).toEqual({ done: false, cursor: expect.any(String), rowsChanged: 0 });
+    const searches = site.windows.length;
+    const source = await maplewoodLicenses.run(context(db, site.fetch, NOW, null, 0));
+    expect(source).toEqual({ done: false, cursor: expect.any(String), rowsChanged: 0 });
+    expect(JSON.parse(source.cursor as string).pass.from).toBe(SITE.firstOpenedDate);
+    expect(site.windows).toHaveLength(searches);
   });
 
   it('fails on a bad search page or a refused search', async () => {

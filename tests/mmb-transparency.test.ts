@@ -274,6 +274,36 @@ describe('mmb-transparency', () => {
     expect(await rows(db, 'SELECT source_record_id FROM contract_awards')).toEqual([{ source_record_id: '0000900001' }]);
   });
 
+  it('stores a contract with blank or missing fields as nulls, with no agency or people row', async () => {
+    const db = createTestDb();
+    const source = fakeSource();
+    const [header] = FIXTURE.contractsCsv.split('\n');
+    source.contracts = `${header}\n0000900500,,,,,,Payments,0000000000000000000900500,\n0000900501\n`;
+    await ingestMmbTransparency(context(db, source.fetch, NOW));
+    const empty = { agency_id: null, title: null, awardee_name: null, award_cents: null, starts_on: null, ends_on: null };
+    expect(
+      await rows(db, 'SELECT agency_id, title, awardee_name, award_cents, starts_on, ends_on FROM contract_awards ORDER BY id'),
+    ).toEqual([empty, empty]);
+    expect(await db.prepare("SELECT count(*) AS n FROM people_index WHERE role = 'contract_payee'").first('n')).toBe(0);
+    expect(
+      await db.prepare("SELECT count(*) AS n FROM agencies WHERE agency_id LIKE 'state-%' AND agency_id <> 'state-mn'").first('n'),
+    ).toBe(0);
+  });
+
+  it('pauses before the first export when the deadline passes during sign-in', async () => {
+    const source = fakeSource();
+    const run = context(createTestDb(), source.fetch, NOW);
+    run.fetch = async (url, init) => {
+      const response = await source.fetch(url, init);
+      run.budget.deadline = 0;
+      return response;
+    };
+    const result = await ingestMmbTransparency(run);
+    expect(result.done).toBe(false);
+    expect(JSON.parse(result.cursor as string)).toMatchObject({ step: 0, after: null });
+    expect(source.requests.map((request) => request.url)).toEqual([ENTRY_URL]);
+  });
+
   it('waits for the next tick before marking removals when a year finishes without budget left', async () => {
     const db = createTestDb();
     const source = fakeSource();
@@ -318,6 +348,7 @@ describe('mmb-transparency', () => {
     ['a bad amount', paymentsUrl(2026), () => new Response('Payee,Payment Amount\nX,abc\n', { headers: CSV }), /is not a number: "abc"/],
     ['a blank payee', paymentsUrl(2026), () => new Response('Payee,Payment Amount\n ,1\n', { headers: CSV }), /has no payee/],
     ['a blank amount', paymentsUrl(2026), () => new Response('Payee,Payment Amount\nX INC,\n', { headers: CSV }), /X INC has no amount/],
+    ['a row cut short', paymentsUrl(2026), () => new Response('Payee,Payment Amount\nX INC\n', { headers: CSV }), /X INC has no amount/],
     [
       'a body with no content type',
       paymentsUrl(2026),

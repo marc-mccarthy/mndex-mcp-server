@@ -105,6 +105,12 @@ describe('mndex_road_conditions', () => {
     ]);
   });
 
+  it('puts events with no priority last and breaks ties by id', async () => {
+    const event = (id: string, priority?: number) => ({ type: 'Feature', properties: { id, priority }, geometry: null });
+    mockFetch(json({ features: [event('MNCARS-5'), event('MNCARS-4'), event('MNCARS-6', 1)] }));
+    expect(ids(await call(createTestDb(), {}))).toEqual(['MNCARS-6', 'MNCARS-4', 'MNCARS-5']);
+  });
+
   it('pages with next_cursor', async () => {
     mockFetch(json(FEATURES));
     const db = createTestDb();

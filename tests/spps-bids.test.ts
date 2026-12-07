@@ -155,6 +155,14 @@ describe('spps-bids', () => {
     });
   });
 
+  it('reads blank closing and pre-conference cells as empty, leaving the bid open with no times', () => {
+    const rows = parseSolicitations(
+      '<table id="myTable1"><tr><td>X-3 - Blank</td><td>RFP</td><td></td><td></td><td> </td><td></td><td></td></tr></table>',
+    );
+    expect(rows).toEqual([expect.objectContaining({ number: 'X-3', closing: '', preConference: '' })]);
+    expect(toOpportunity((rows ?? [])[0], NOW)).toMatchObject({ status: 'open', due_at: null, prebid_at: null });
+  });
+
   it('refuses a page with no table and an HTTP error', async () => {
     const moved = fakeSite();
     moved.html = '<p>Page not found</p>';

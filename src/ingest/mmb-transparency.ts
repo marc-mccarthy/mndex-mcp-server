@@ -229,7 +229,7 @@ async function writeRows<T>(
   cursor: Cursor,
   rows: Map<string, T>,
   statementsFor: (id: string, row: T) => Promise<D1PreparedStatement[]>,
-  extra: (rows: T[]) => D1PreparedStatement[] = () => [],
+  extra: (rows: T[]) => D1PreparedStatement[],
 ): Promise<{ complete: boolean; rowsChanged: number }> {
   const keys = [...rows.keys()].filter((key) => cursor.after === null || key > cursor.after).sort();
   let rowsChanged = 0;
