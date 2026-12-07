@@ -41,8 +41,11 @@ Sample: `samples/mpca-wimn/sites-query.json` (three rows, attributes only). Fixt
 | `ic_flag` | `Y`/`N` | Institutional control on the site |
 | `latitude`, `longitude` | double | Method in `coord_collect_method_code`/`_name` (GPS, address match, zip centroid) |
 
-There is no owner, permit issue or expiry date, or status beyond `active_flag`. The separator inside the `*_list`
-fields was not seen (each sample row had one item); the fixture assumes `, `, and the build must check it.
+There is no owner, permit issue or expiry date, or status beyond `active_flag`. The `*_list` fields separate items
+with `; ` (checked live 2026-12-07: 27,204 sites list more than one activity, and then `activity` is `Multiple
+Activities`); an item can hold a comma (`Petroleum Remediation, Leak Site`). `site_id` is unique, whole and never
+null, and `active_flag` and `ic_flag` are always `Y` or `N` (live counts, 2026-12-07). The layer has no
+`editingInfo` edit date, and its objectids run 1 to the row count, so a republish renumbers them.
 
 ## Terms
 
@@ -58,6 +61,11 @@ a challenge.
 
 - Stored: site names join to contract_awards, payments and licenses by `name_norm`, and alerts report new sites.
 - About 96 pages a full refresh; at roughly 600 bytes a row, about 115 MB in D1.
+- `src/ingest/mpca-wimn.ts` reads the whole layer weekly by objectid across ticks (about 1,300 D1 batches, so two
+  ticks), stamping `source_as_of` with the pass's fetch time since the layer has no edit date. `state_pin` is set at
+  write time when exactly one live parcel has the site's `address_norm`. Sites a pass did not see are marked
+  removed only when the pass wrote at least as many sites as the layer's count; otherwise the next tick starts a
+  new pass, so a renumbering republish never withdraws sites.
 - Other MPCA Commons layers add permit detail when needed: MPCA Air Quality Permits
   (`download/274/aq_permits.csv`), Industrial Stormwater Permits (`download/322/isw_permits.csv`) and MPCA Agency
   Interests (`download/325`).

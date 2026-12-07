@@ -33,6 +33,7 @@ import { mmbTransparency } from './mmb-transparency.js';
 import { mndotLettings } from './mndot-lettings.js';
 import { moorheadBids } from './moorhead-bids.js';
 import { moorheadPermits } from './moorhead-permits.js';
+import { mpcaWimn } from './mpca-wimn.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
@@ -112,6 +113,7 @@ export const SOURCES: IngestSource[] = [
   mmbTransparency,
   minneapolisLicenses,
   saintPaulLicenses,
+  mpcaWimn,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

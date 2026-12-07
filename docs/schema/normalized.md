@@ -227,7 +227,7 @@ One row per MPCA site.
 | `address`, `address_norm`, `city_name`, `county_name`, `zip` | Street trimmed; city from `address_city` |
 | `activity`, `activities`, `mpca_ids`, `program_codes`, `programs` | `*_list` fields as JSON arrays |
 | `industry`, `institutional_control` (0/1) | NAICS title trimmed; `ic_flag` |
-| `state_pin` | By `address_norm` match to parcels |
+| `state_pin` | At write time, when exactly one live parcel has the site's `address_norm` |
 | `lat`, `lon`, `detail_url` | `site_url` |
 
 Indexes: `name_norm`, `address_norm`, `state_pin`, `(county_name, city_name)`. About 191,600 rows at 600 B, about

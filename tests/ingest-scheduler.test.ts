@@ -68,6 +68,7 @@ describe('runIngest', () => {
       'mmb-transparency',
       'minneapolis-licenses',
       'saint-paul-licenses',
+      'mpca-wimn',
     ]);
   });
 

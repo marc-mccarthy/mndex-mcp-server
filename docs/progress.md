@@ -1903,3 +1903,15 @@ PART 2 DISCOVERY COMPLETE
   DECISION: `detail_url` is set only for business licenses (`#/businessLicense/<CaseId>`, the route seen in the
   Cottage Grove capture); the card page route is unconfirmed.
   Next: Part 2 ingestion, the next verified source in the registry without ingestion.
+- 2026-12-07, Part 2 build: `mpca-wimn` ingestion (`src/ingest/mpca-wimn.ts`, weekly). Reads the MPCA What's In My
+  Neighborhood layer on the Geospatial Commons by objectid across ticks into environmental_sites, with people_index
+  `environmental_site` rows; `state_pin` is set at write time when exactly one live parcel has the site's
+  `address_norm`. A live check showed the `*_list` fields use `; ` (the fixture assumed `, `; fixed), `site_id` is
+  unique and whole, the flags are always `Y`/`N`, and the layer has no edit date, with objectids 1 to the row count.
+  Both verifiers passed; `tests/mpca-wimn.test.ts`, `tests/ingest-scheduler.test.ts` and `tests/local-smoke.test.ts`
+  28 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass. One test was wrong (a 3-row page standing
+  in for a full 2,000-row page) and now feeds 2,001 sites. The coverage command needed approval and was not run.
+  DECISION: `source_as_of` is the pass's fetch time, since the layer publishes no edit date.
+  DECISION: sites a pass did not see are marked removed only when the pass wrote at least as many sites as the
+  layer's count; otherwise the next tick starts a new pass, because a republish renumbers objectids mid-pass.
+  Next: Part 2 ingestion, `shakopee-licenses` and `maplewood-licenses` (priority 2), then the priority 3 sources.

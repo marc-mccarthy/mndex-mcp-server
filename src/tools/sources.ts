@@ -92,6 +92,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Moorhead monthly New Homes reports',
     url: 'https://www.moorheadmn.gov/news/building-and-housing/',
   },
+  'mpca-wimn': {
+    name: "MPCA What's In My Neighborhood sites (Minnesota Geospatial Commons)",
+    url: 'https://operations.gis.data.mn.gov/api/publicdownload/download/326/metadata.pdf',
+  },
   'open-parcels': { name: 'Open Parcels in Minnesota', url: 'https://gis.data.mn.gov/datasets/open-parcels-in-minnesota' },
   'ramsey-county-opportunities': {
     name: 'Ramsey County open and closed opportunities',
