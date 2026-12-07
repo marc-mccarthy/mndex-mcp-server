@@ -2196,3 +2196,8 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   Backing off per HARD RULE 5; retry Legistar in a later session. Nothing kept.
   Next: Part 3 discovery, public meetings on non-Legistar sites (Minneapolis LIMS, metro county agenda portals,
   the state's public meeting calendars), then Secretary of State elections.
+- BLOCKED: Part 3 public meetings, Minneapolis LIMS: headless Chrome on
+  `https://lims.minneapolismn.gov/Calendar/citycouncil/upcoming` got `403` and a Cloudflare challenge
+  (`/cdn-cgi/challenge-platform/...`). Nothing kept; retry later or look for the city's open-data meeting feed.
+  Next: Part 3 discovery, metro county agenda portals and state meeting calendars, then Secretary of State
+  elections.
