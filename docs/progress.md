@@ -1915,3 +1915,9 @@ PART 2 DISCOVERY COMPLETE
   DECISION: sites a pass did not see are marked removed only when the pass wrote at least as many sites as the
   layer's count; otherwise the next tick starts a new pass, because a republish renumbers objectids mid-pass.
   Next: Part 2 ingestion, `shakopee-licenses` and `maplewood-licenses` (priority 2), then the priority 3 sources.
+- 2026-12-07, Part 2 build: `migrations/0011_license_contacts_other.sql` rebuilds license_contacts with an `other`
+  role, which docs/schema/normalized.md already maps for Shakopee, Cottage Grove and Rochester contacts (rental
+  managers and others, kept with `role_raw`) but 0010's CHECK lacked. Both verifiers passed;
+  `tests/migrations.test.ts` 36 passed (a new test keeps a contact row through the rebuild), `pnpm lint`, both
+  typechecks and `pnpm local:smoke` pass.
+  Next: Part 2 ingestion, `shakopee-licenses`.

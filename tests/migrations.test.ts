@@ -201,9 +201,34 @@ describe('migrations', () => {
     const contact =
       "INSERT INTO license_contacts (source_id, business_license_id, role, name) VALUES ('minneapolis-licenses', ?, ?, 'Jane Doe')";
     await db.prepare(contact).bind(meta.last_row_id, 'owner').run();
+    await db.prepare(contact).bind(meta.last_row_id, 'other').run();
     await expect(db.prepare(contact).bind(meta.last_row_id, 'tenant').run()).rejects.toThrow(/CHECK constraint failed/);
     await db.prepare('DELETE FROM business_licenses WHERE id = ?').bind(meta.last_row_id).run();
     expect(await db.prepare('SELECT count(*) AS n FROM license_contacts').first('n')).toBe(0);
+    expect(await indexedColumns(db, 'license_contacts')).toEqual(expect.arrayContaining([['business_license_id'], ['name_norm']]));
+  });
+
+  it('keep existing license_contacts rows when 0011 rebuilds the table', () => {
+    const db = new DatabaseSync(':memory:');
+    db.exec('PRAGMA foreign_keys = ON');
+    const files = migrationFiles();
+    const rebuild = files.indexOf('0011_license_contacts_other.sql');
+    for (const file of files.slice(0, rebuild)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    db.exec(`INSERT INTO business_licenses (id, source_id, source_record_id, fetched_at, content_hash, first_seen_at,
+      changed_at, category, status) VALUES (5, 'minneapolis-licenses', 'L1', 'x', 'x', 'x', 'x', 'rental', 'active')`);
+    db.exec(`INSERT INTO license_contacts (source_id, business_license_id, role, role_raw, name, name_norm, address)
+      VALUES ('minneapolis-licenses', 5, 'owner', 'Owner', 'Jane Doe', 'JANE DOE', '1 Main St')`);
+    for (const file of files.slice(rebuild)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    expect({ ...db.prepare('SELECT * FROM license_contacts').get() }).toEqual({
+      id: 1,
+      source_id: 'minneapolis-licenses',
+      business_license_id: 5,
+      role: 'owner',
+      role_raw: 'Owner',
+      name: 'Jane Doe',
+      name_norm: 'JANE DOE',
+      address: '1 Main St',
+    });
   });
 
   it('give contract_awards the state contract type and term', async () => {

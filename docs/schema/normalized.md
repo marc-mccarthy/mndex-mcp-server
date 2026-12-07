@@ -211,7 +211,8 @@ facilities 501, Maplewood and Roseville not measured, and an estimated 15,000 st
 ### license_contacts (Part 2)
 
 People and firms published on a business license: `business_license_id`, `role` (`owner`, `applicant`,
-`officer`, `holder`, `administrator`), `role_raw`, `name`, `name_norm`, `address` (mailing address where published;
+`officer`, `holder`, `administrator`, `other`: a rental manager or other contact, named in `role_raw`; added by
+`migrations/0011_license_contacts_other.sql`), `role_raw`, `name`, `name_norm`, `address` (mailing address where published;
 phone numbers and emails are never stored, DECISION 2026-12-07). Replaced with the parent when its hash changes.
 Index on `name_norm`. About 110,000 rows (Minneapolis rental owners and applicants 46,640, Shakopee and Cottage Grove
 license contacts about 30,000, AGED owners and officers, Saint Paul card holders, health facility administrators) at
