@@ -1499,3 +1499,17 @@ MDE and MnGeo grant the right "to use it for any purpose".
 
 The Report Card and the MDE site answered with a Radware hCaptcha challenge (`validate.perfdrive.com`), and the
 Data Reports and Analytics host timed out, so nothing was read.
+
+### nces-ccd
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_Characteristics_Current/FeatureServer/1/query` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_Characteristics_Current/FeatureServer` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_District_Characteristics_Current/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services` | `open` | sample | not built |
+| GET    | `https://www.arcgis.com/sharing/rest/content/items/5cd68dad64f641f6b847367493e92657` | `open` | sample | not built |
+| GET    | `https://educationdata.urban.org/api/v1/schools/ccd/directory/{year}/` | `unclear` | sample, docs | not built |
+
+NCES EDGE layers are U.S. Government works (data.gov open licenses). The Urban Institute API is ODC-By, but its
+robots.txt disallows `/api/`; not used.

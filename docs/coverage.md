@@ -134,4 +134,5 @@ Statewide:
 | Road construction | `mndot-wzdx` (live, CC0: 123 MnDOT work zones with roads, direction, mileposts, dates and impact, updated every minute); construction events also in `mndot-511` |
 | Transit (Twin Cities metro) | `metro-transit` (live NexTrip: real-time departures, routes, stops and vehicles for Metro Transit and eight other metro providers; GTFS schedule) |
 | Schools and districts | `mde-schools` (live, any purpose: 5,904 public and nonpublic school program locations with grades, address and NCES id, 1,184 public school buildings, 329 district boundaries and 776 attendance areas, SY2025-26) |
-| School report cards and enrollment | none yet: `mde-report-card` (needs-human: the Report Card and MDE data pages answer scripts with a captcha) |
+| School enrollment | `nces-ccd` (live, public domain: 2,781 public schools and 329 districts, 2024-2025, with enrollment by grade and race, teachers and lunch eligibility) |
+| School report cards (tests, graduation) | none yet: `mde-report-card` (needs-human: the Report Card and MDE data pages answer scripts with a captcha) |

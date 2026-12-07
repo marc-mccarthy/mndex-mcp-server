@@ -26,7 +26,7 @@ Result: `status: needs-human`, `automation_allowed: unclear`, `cost_model: free`
   or asks MDE's Data Analytics staff for a stable file URL or an allowlisted
   route for automated download, and reads the terms those files carry.
 - Federal route with no captcha: the NCES Common Core of Data publishes Minnesota school enrollment by grade and
-  demographics each year, joined to MDE schools by `fed_schnum` in `mde-schools`. Evaluated as its own source.
+  demographics each year, joined to MDE schools by `fed_schnum` in `mde-schools`: [nces-ccd](nces-ccd.md).
 
 ## Join keys
 

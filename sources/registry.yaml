@@ -2732,4 +2732,30 @@
   fixture_path: none
   status: needs-human
   priority: 2
-  notes: 'pnpm capture recorded only the bot challenge (captures/mde-report-card/endpoints.json) and the script hint https://rc.education.mn.gov/api/embed/error-page/. Getting around a captcha is out of bounds. Same Radware challenge as mn-licensing-boards.'
+  notes: 'pnpm capture recorded only the bot challenge (captures/mde-report-card/endpoints.json) and the script hint https://rc.education.mn.gov/api/embed/error-page/. Getting around a captcha is out of bounds. Same Radware challenge as mn-licensing-boards. Enrollment comes free from nces-ccd meanwhile.'
+- id: nces-ccd
+  name: NCES Common Core of Data, EDGE public school and district characteristics (enrollment, teachers, lunch eligibility)
+  agency: U.S. Department of Education, National Center for Education Statistics (NCES), EDGE program
+  part: 3
+  audience: parents, home buyers, residents, real estate agents, journalists
+  level: state
+  record_type: education
+  access_method: api
+  url: https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_Characteristics_Current/FeatureServer/1
+  auth: none
+  terms_summary: 'Item licenseInfo - "Terms of use: https://resources.data.gov/open-licenses/" (U.S. Government work, public domain); accessInformation "NCES EDGE". No key, fee or rate limit. The Urban Institute Education Data Portal repackages the same data under ODC-By, but its robots.txt disallows /api/, so it is not used.'
+  terms_url: https://resources.data.gov/open-licenses/
+  automation_allowed: yes
+  better_route: none
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: yearly (2024-2025 school year; item modified 2026-07)
+  incremental_strategy: none needed (live)
+  est_records: 2,781 Minnesota public schools and 329 districts (2024-2025, counted 2026-12-07)
+  join_keys: NCESSCH (equals mde-schools fed_schnum), LEAID, ST_LEAID (MN- plus MDE district type and number), county FIPS, point (lat/long)
+  sample_path: samples/nces-ccd/
+  fixture_path: fixtures/nces-ccd.json
+  status: verified
+  priority: 2
+  notes: 'School layer FeatureServer/1 (where=LSTATE=''MN''): enrollment by grade, sex and race, MEMBER, TOTAL, teacher FTE, student/teacher ratio, free and reduced lunch, locale, address and lat/long; -2 means not applicable. District layer School_District_Characteristics_Current/FeatureServer/0: schools, students, teachers. Other EDGE layers on the host: public, private and postsecondary school locations, district offices, districts, locale, neighborhood poverty. Public schools only. Live per DATA DESIGN 1 (real ArcGIS /query, nothing joins on it in D1). Free route to enrollment while mde-report-card is behind a captcha; it has no test scores or graduation rates.'

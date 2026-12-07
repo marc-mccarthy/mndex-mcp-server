@@ -2170,3 +2170,9 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   written.
   Next: Part 3 discovery, NCES Common Core of Data (Minnesota school enrollment, the free route around the
   Report Card captcha).
+- 2026-12-07, Part 3 discovery: `nces-ccd` (NCES EDGE school and district characteristics on ArcGIS Online).
+  2,781 Minnesota public schools and 329 districts for 2024-2025, with enrollment by grade, sex and race, teacher
+  FTE, student/teacher ratio and lunch eligibility; public domain (item license: data.gov open licenses), no key.
+  `NCESSCH` joins `mde-schools` `fed_schnum`. Verified, live; samples and fixture written. The Urban Institute
+  Education Data Portal has the same data under ODC-By, but its robots.txt disallows `/api/`; not used.
+  Next: Part 3 discovery, MPCA air and water quality.
