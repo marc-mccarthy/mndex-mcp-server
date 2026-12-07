@@ -65,7 +65,11 @@ earliest first, by session year or from a date; `mndex_road_conditions` asks Min
 minute) for closures, crashes, winter driving conditions, construction and weight or length limits, most severe
 first, by road, words such as a city name, or a point and radius; `mndex_road_construction` reads MnDOT's work zone
 feed live (answers kept 15 minutes), soonest start first, by road, words, status, dates or a point and radius, with
-direction, mileposts and lane impact. Each record comes with its source name, link and as-of date.
+direction, mileposts and lane impact; `mndex_school_info` finds public and nonpublic schools live from the
+Department of Education's school locations (answers kept a day) by name, city, county, district, type or a point
+and radius, with each public school's NCES enrollment by grade and race, teachers and lunch eligibility, and for a
+point the district and attendance-area schools that serve it. Each record comes with its source name, link and
+as-of date.
 
 ## Use
 

@@ -18,6 +18,7 @@ import { propertyProfile, propertyProfileInput } from './tools/property-profile.
 import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js';
 import { roadConditions, roadConditionsInput } from './tools/road-conditions.js';
 import { roadConstruction, roadConstructionInput } from './tools/road-construction.js';
+import { schoolInfo, schoolInfoInput } from './tools/school-info.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
@@ -366,6 +367,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     (args) => metered(() => roadConstruction(env, args)),
+  );
+  server.registerTool(
+    'mndex_school_info',
+    {
+      title: 'School info',
+      description:
+        "Minnesota public and nonpublic schools from the Department of Education's school locations, fetched live and kept a day, by name, city, county, district, type or a point and radius, in name order. Each school carries its grades, address, district, county, website and point, and for public schools the latest NCES Common Core of Data: students by grade and race, teachers, student/teacher ratio and free or reduced lunch counts. With a point, the answer also names the district and the elementary, middle and high schools whose attendance areas cover it. Every part carries its source name, link and as-of date.",
+      inputSchema: schoolInfoInput,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) => metered(() => schoolInfo(env, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

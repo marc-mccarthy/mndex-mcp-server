@@ -177,6 +177,11 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
 export const LIVE_SOURCE_INFO: Record<string, SourceInfo> = {
   'mndot-511': { name: 'Minnesota 511 traveler information (MnDOT)', url: 'https://511mn.org/' },
   'mndot-wzdx': { name: 'MnDOT Work Zone Data Exchange feed', url: 'https://mn.carsprogram.org/hub/index.jsf' },
+  'mde-schools': {
+    name: 'MDE school locations, districts and attendance areas (Minnesota Geospatial Commons)',
+    url: 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde',
+  },
+  'nces-ccd': { name: 'NCES Common Core of Data, public school characteristics', url: 'https://nces.ed.gov/ccd/' },
 };
 
 export interface SourceRef {

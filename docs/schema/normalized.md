@@ -305,7 +305,7 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 ### live_cache
 
 `key` (normalized query), `body`, `expires_at`. Filled by Part 3's live tools; keys are the tool name plus its
-normalized input and page (`road_conditions|I94|crash|...`); each key holds one page of the tool's answer. About an hour per entry (15 minutes for the WZDx work zones; a minute for 511 and NexTrip, whose
+normalized input and page (`road_conditions|I94|crash|...`); each key holds one page of the tool's answer. About an hour per entry (a day for schools, whose layers change once a school year; 15 minutes for the WZDx work zones; a minute for 511 and NexTrip, whose
 data changes by the minute); the ingest cron deletes expired rows. Size is bounded by call volume: a few thousand
 rows at up to 50 KB, under 200 MB.
 
@@ -452,7 +452,7 @@ No table; each tool maps the response at call time.
 | `mndot-511` | `events/map-features` (whole state, filtered in the Worker) | event type, roads, direction, location, start and end, description, county |
 | `mndot-wzdx` | the WZDx feed (whole state, filtered in the Worker) | road, direction, mileposts, start and end dates, vehicle impact |
 | `metro-transit` | NexTrip `/nextrip/{stop_id}`, routes, stops | departures with route, time and real-time flag |
-| `mde-schools`, `nces-ccd` | ArcGIS `/query` by name, city, county or point | school, grades, address, district; enrollment and teachers joined on NCES id |
+| `mde-schools`, `nces-ccd` | program locations `/query` by name, city, county, district, type or point; NCES `/query` by the page's NCES ids; district and attendance-area `/query` at a point | school, grades, address, district; enrollment and teachers joined on NCES id; serving district and schools |
 | `mpca-air` | `reportingarea.dat` (filtered to Minnesota) | AQI, category, pollutant, forecast and discussion per reporting area |
 | `mpca-impaired-waters` | ArcGIS `/query` by name, county or `auid` | water body, pollutants, affected uses, listing year |
 

@@ -2341,3 +2341,15 @@ PART 3 DISCOVERY COMPLETE
   tests for a null body and the default radius); the second and the after-tests verifier passed. 20 tests (with
   tests/road-conditions.test.ts and tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
   Next: Part 3 build, `school_info` (`mde-schools` and `nces-ccd` live), then `transit_departures`.
+- 2026-12-07, Part 3 build: `mndex_school_info` (`src/tools/school-info.ts`): live over MDE's school program
+  locations (public and nonpublic), filtered in the ArcGIS where clause by name, city, county, district and type
+  (inputs limited to letters, digits, spaces and `.'-`; quotes doubled), or a point and radius; the page's public
+  schools get NCES enrollment, teachers and lunch counts joined on the 12-digit NCES id; with a point the answer
+  also names the district and attendance-area schools serving it. Each answer page is kept a day in live_cache.
+  `tests/live.ts`'s `mockFetch` now passes the URL to the answer. Tests in tests/school-info.test.ts.
+  DECISION: name order with each school's distance, not nearest first, so paging stays on the server
+  (`resultOffset`, limit plus one for `next_cursor`, no total); a smaller radius narrows a point search.
+  Both verifiers passed (their minor notes taken: a dead branch dropped, the radius keyed only with a point); 27
+  tests (with tests/server.test.ts and the two road tool tests), lint, typechecks and `pnpm local:smoke` pass.
+  Per-file coverage needs a permission this run lacks; `pnpm test:coverage` runs at the end.
+  Next: Part 3 build, `transit_departures` (`metro-transit` live).

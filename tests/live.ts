@@ -2,8 +2,8 @@ import { vi } from 'vitest';
 
 export const LIVE_ENV = { SOURCE_USER_AGENT: 'MNdex test (owner@example.test)' };
 
-export function mockFetch(answer: () => Response | Promise<Response>) {
-  const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => answer());
+export function mockFetch(answer: (url: string) => Response | Promise<Response>) {
+  const fetchMock = vi.fn(async (url: string, _init?: RequestInit) => answer(url));
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
