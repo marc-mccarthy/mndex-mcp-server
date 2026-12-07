@@ -93,6 +93,9 @@ The Worker serves plain HTML, no framework:
   insurance (FCRA); name matches are possible matches only; each source's license and attribution apply.
 - Privacy says what is stored (email, Stripe customer id, key hash, watch items, daily call counts) and that
   conversations with the customer's AI assistant never reach MNdex.
+- Built: `src/pages/public.ts` and `src/billing/signup.ts`. `/signup` allows 3 signups per hashed IP per day and
+  shows the new key with Subscribe links carrying its `client_reference_id`; the links on `/` start a new account,
+  whose key `/welcome` shows. Empty Payment Link vars show "Checkout opens soon".
 
 ## Local testing
 

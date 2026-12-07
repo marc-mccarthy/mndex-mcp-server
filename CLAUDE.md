@@ -16,8 +16,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 ## Layout
 
 - `src/worker.ts`: the Worker entry; `/mcp` and `/mcp/k/<key>` resolve the caller and go to a per-request MCP
-  handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook` and `/welcome` go to
-  `src/billing/`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
+  handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome` and `/signup` go to
+  `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
@@ -42,8 +42,13 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook. `stripe.ts` checks webhook signatures, reads Stripe with plain `fetch`
   (`stripeGet`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`, `business`), always
   re-reading the subscription because Stripe events can arrive out of order; `welcome.ts` serves `/welcome`, which
-  shows a new paid customer's first key once (`createFirstApiKey`).
-- `src/pages/html.ts`: `htmlPage` and `escapeHtml` for the Worker's plain HTML pages.
+  shows a new paid customer's first key once (`createFirstApiKey`, `keyPage`); `signup.ts` serves `/signup`, which
+  creates a Free customer and shows its key once, at most `SIGNUPS_PER_IP_PER_DAY` per hashed IP (counted in `usage`
+  as `signup:<hash>` through `countUnderDailyLimit`).
+- `src/pages/html.ts`: `htmlPage` and `escapeHtml` for the Worker's plain HTML pages. `public.ts`: the home page
+  (sources and their as-of dates from `ingest_state`, how to connect), `/terms`, `/privacy`, and `plansTable`, whose
+  Subscribe links are the Payment Links (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK`) with the customer's
+  `client_reference_id` when known.
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`, then marks the tick finished and
@@ -110,6 +115,7 @@ pnpm worker:deploy                     # deploy through op run and app.env
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
   `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
   Worker vars; production ingestion paces and identifies itself with them, separate from discovery's delay.
+  `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (plain, optional, `https://` only) are Worker vars too.
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.

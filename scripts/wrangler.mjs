@@ -42,6 +42,12 @@ function delay(env, key) {
   return value;
 }
 
+function link(env, key) {
+  const value = env[key]?.trim() ?? '';
+  if (value && !value.startsWith('https://')) throw new Error(`${key} must be empty or an https:// URL, got "${env[key]}"`);
+  return value;
+}
+
 function rate(env, key) {
   const n = Number(env[key]);
   if (!(n >= 0 && n <= 1)) throw new Error(`${key} must be a number from 0 to 1, got "${env[key]}"`);
@@ -64,7 +70,12 @@ export function buildConfig(env, root = ROOT) {
       .filter(Boolean),
     d1_databases: [{ binding: 'DB', database_name: env.D1_DATABASE_NAME, database_id: env.D1_DATABASE_ID }],
     triggers: { crons: [INGEST_CRON] },
-    vars: { SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'), SOURCE_USER_AGENT: env.SOURCE_USER_AGENT.trim() },
+    vars: {
+      SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'),
+      SOURCE_USER_AGENT: env.SOURCE_USER_AGENT.trim(),
+      PRO_PAYMENT_LINK: link(env, 'PRO_PAYMENT_LINK'),
+      BUSINESS_PAYMENT_LINK: link(env, 'BUSINESS_PAYMENT_LINK'),
+    },
     workers_dev: bool(env, 'WORKERS_DEV'),
     preview_urls: bool(env, 'PREVIEW_URLS'),
     observability: {

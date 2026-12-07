@@ -19,7 +19,8 @@ async function readSession(env: Env, id: string): Promise<CheckoutSession | null
   }
 }
 
-function keyPage(key: string, url: URL): Response {
+// extra is trusted HTML added below the key.
+export function keyPage(key: string, url: URL, extra = ''): Response {
   const connector = new URL(`${KEY_PATH_PREFIX}${key}`, url).href;
   return page(
     200,
@@ -29,7 +30,7 @@ function keyPage(key: string, url: URL): Response {
 <p>Connector URL for claude.ai (Settings → Connectors):</p>
 <pre>${escapeHtml(connector)}</pre>
 <p>Other MCP clients can call <code>${escapeHtml(new URL('/mcp', url).href)}</code> with the header
-<code>Authorization: Bearer &lt;key&gt;</code>.</p>`,
+<code>Authorization: Bearer &lt;key&gt;</code>.</p>${extra}`,
   );
 }
 

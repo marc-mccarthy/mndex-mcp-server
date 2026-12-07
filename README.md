@@ -43,13 +43,18 @@ license number, address or parcel id. Each record comes with its source name, li
 
 ## Use
 
+The Worker's home page (`/`) lists the plans, every data source with its as-of date, and how to connect from
+claude.ai, Claude Code and Claude Desktop. `/signup` takes an email and shows a Free API key once (3 signups a day
+per IP), with Subscribe links that upgrade that key. `/terms` and `/privacy` hold the terms and what is stored.
+
 Add the server's `/mcp` URL as a custom connector in Claude (Settings → Connectors). It speaks MCP
 over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a day per IP. With an API key,
 send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the connector URL, and the key's plan sets the
 daily limit (Free 25, Pro 2,000, Business 20,000). `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
 
-Pro and Business are paid through Stripe. After checkout, `/welcome` shows a new customer's API key once, with
+Pro and Business are paid through Stripe Payment Links (`PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in
+`app.env`; while empty, the pages say checkout opens soon). After checkout, `/welcome` shows a new customer's API key once, with
 the connector URL; an existing customer who upgrades keeps their key. Stripe tells MNdex about plan changes
 through `/stripe/webhook`, and an ended or unpaid subscription drops back to Free.
 

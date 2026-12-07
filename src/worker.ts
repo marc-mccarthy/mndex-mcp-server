@@ -1,12 +1,20 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
 import { type Access, KEY_PATH_PREFIX, meterCall, resolveCaller } from './billing/metering.js';
+import { handleSignup } from './billing/signup.js';
 import { handleStripeWebhook } from './billing/stripe.js';
 import { handleWelcome } from './billing/welcome.js';
 import type { Env } from './env.js';
 import { runIngest } from './ingest/scheduler.js';
+import { homePage, privacyPage, termsPage } from './pages/public.js';
 import { createMndexServer } from './server.js';
 
 export const MCP_PATH = '/mcp';
+
+const PAGES: Record<string, (url: URL, env: Env) => Response | Promise<Response>> = {
+  '/': homePage,
+  '/terms': termsPage,
+  '/privacy': privacyPage,
+};
 
 function handleMcp(request: Request, env: Env, access: Access): Promise<Response> {
   const handler = createMcpHandler(() => createMndexServer(env, access), {
@@ -28,7 +36,13 @@ export default {
     if (url.pathname === MCP_PATH || url.pathname.startsWith(KEY_PATH_PREFIX)) return handleMcpCaller(request, env, url);
     if (url.pathname === '/stripe/webhook') return handleStripeWebhook(request, env, new Date());
     if (url.pathname === '/welcome') return handleWelcome(url, env, new Date());
-    return new Response('Not found', { status: 404 });
+    if (url.pathname === '/signup') return handleSignup(request, env, url, new Date());
+    const page = PAGES[url.pathname];
+    if (page === undefined) return new Response('Not found', { status: 404 });
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+    return page(url, env);
   },
   scheduled: (controller, env, ctx) => {
     ctx.waitUntil(runIngest(env, new Date(controller.scheduledTime)));

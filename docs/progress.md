@@ -1593,3 +1593,23 @@ PART 1 COMPLETE
   clean up); adding items, alerts and setting a webhook need Pro or Business. Calls without a key get an error.
   DECISION: watch tools count toward the daily call limit like the read tools.
   Next: PAID LAUNCH chunk 5, public pages (`/`, `/signup`, `/terms`, `/privacy`).
+- 2026-12-07, PAID LAUNCH: chunk 5, public pages. `src/pages/public.ts` serves `/` (what MNdex is, the plans, every
+  source in `SOURCE_INFO` with its link and as-of date from `ingest_state`, and how to connect from claude.ai, Claude
+  Code, Claude Desktop and other MCP clients), `/terms` and `/privacy` with the plan's wording; other methods get 405.
+  `src/billing/signup.ts` serves `/signup`: a form, and on POST a Free customer and key shown once (no-store,
+  no-referrer) with Subscribe links carrying its `client_reference_id`. `countUnderDailyLimit` is the shared atomic
+  daily counter behind `meterCall` and the signup limit. `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` are plain,
+  optional vars in `app.env` passed through `scripts/wrangler.mjs` (empty or `https://`). README Use, CLAUDE.md and
+  the plan updated. 67 tests pass in the six touched test files (public-pages, signup, worker, wrangler-config,
+  metering, stripe); lint (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean.
+  Verifier: pre-test PASS (minor notes fixed: call count from `PLANS`, malformed body is a 400, wrap-proof test);
+  post-test PASS (Referrer-Policy assertion added).
+  DECISION: signups are limited to 3 per hashed IP per UTC day, counted in `usage` as `signup:<hash>`, and only after
+  the email is valid. One email may hold several Free accounts; no email is sent, so ownership cannot be checked.
+  DECISION: Payment Links are optional plain vars; while empty, the plans table says "Checkout opens soon", so the
+  Worker deploys before Stripe is set up.
+  DECISION: the Subscribe links on `/` carry no customer id and so start a new account (key shown on `/welcome`);
+  only the page that shows a Free key links an upgrade to that key. The over-limit error still points to `/`.
+  NEEDS-HUMAN: after creating the Payment Links, set `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in `app.env`
+  and run `pnpm worker:deploy`.
+  Next: PAID LAUNCH chunk 6, local end to end (`pnpm local:smoke`).

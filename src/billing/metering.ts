@@ -52,16 +52,21 @@ function nextMidnightUtc(now: Date): string {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
 }
 
-export async function meterCall(db: D1Database, caller: Caller, now: Date, upgradeUrl: string): Promise<CallToolResult | null> {
-  // The count only rises while under the limit, in one statement, so concurrent calls cannot overshoot it.
+// Counts one use of subject today if it is under limit; the count only rises while under it, in one statement,
+// so concurrent requests cannot overshoot it.
+export async function countUnderDailyLimit(db: D1Database, subject: string, now: Date, limit: number): Promise<boolean> {
   const calls = await db
     .prepare(
       `INSERT INTO usage (subject, day, calls) VALUES (?1, ?2, 1)
        ON CONFLICT (subject, day) DO UPDATE SET calls = calls + 1 WHERE calls < ?3 RETURNING calls`,
     )
-    .bind(caller.subject, now.toISOString().slice(0, 10), caller.plan.callsPerDay)
+    .bind(subject, now.toISOString().slice(0, 10), limit)
     .first<number>('calls');
-  if (calls !== null) return null;
+  return calls !== null;
+}
+
+export async function meterCall(db: D1Database, caller: Caller, now: Date, upgradeUrl: string): Promise<CallToolResult | null> {
+  if (await countUnderDailyLimit(db, caller.subject, now, caller.plan.callsPerDay)) return null;
   return errorResult(
     `Daily limit reached: the ${caller.plan.name} plan allows ${caller.plan.callsPerDay} tool calls a day. ` +
       `It resets at ${nextMidnightUtc(now)}. Upgrade for more: ${upgradeUrl}`,

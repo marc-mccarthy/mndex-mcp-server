@@ -29,7 +29,7 @@ describe('buildConfig', () => {
       compatibility_flags: ['nodejs_compat'],
       d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id' }],
       triggers: { crons: ['0 * * * *'] },
-      vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)' },
+      vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)', PRO_PAYMENT_LINK: '', BUSINESS_PAYMENT_LINK: '' },
       workers_dev: true,
       preview_urls: false,
       observability: {
@@ -63,6 +63,21 @@ describe('buildConfig', () => {
   it('refuses a request delay that is not whole milliseconds', () => {
     expect(() => buildConfig({ ...ENV, SOURCE_REQUEST_DELAY_MS: '1.5s' })).toThrow(
       'SOURCE_REQUEST_DELAY_MS must be a whole number of milliseconds, got "1.5s"',
+    );
+  });
+
+  it('passes the Payment Links as vars and refuses one that is not https', () => {
+    const config = buildConfig({
+      ...ENV,
+      PRO_PAYMENT_LINK: ' https://buy.stripe.com/pro ',
+      BUSINESS_PAYMENT_LINK: 'https://buy.stripe.com/biz',
+    });
+    expect(config.vars).toMatchObject({
+      PRO_PAYMENT_LINK: 'https://buy.stripe.com/pro',
+      BUSINESS_PAYMENT_LINK: 'https://buy.stripe.com/biz',
+    });
+    expect(() => buildConfig({ ...ENV, PRO_PAYMENT_LINK: 'http://buy.stripe.com/pro' })).toThrow(
+      'PRO_PAYMENT_LINK must be empty or an https:// URL, got "http://buy.stripe.com/pro"',
     );
   });
 

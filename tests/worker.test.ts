@@ -96,8 +96,25 @@ describe('worker', () => {
     expect(handlers).toHaveLength(0);
   });
 
+  it('serves the public pages and the signup form', async () => {
+    expect(await (await fetchWorker('/')).text()).toContain('<h2>Plans</h2>');
+    expect(await (await fetchWorker('/terms')).text()).toContain('not a consumer reporting agency');
+    expect(await (await fetchWorker('/privacy')).text()).toContain('SHA-256 hash');
+    expect(await (await fetchWorker('/signup')).text()).toContain('<form method="post" action="/signup">');
+    expect(handlers).toHaveLength(0);
+  });
+
+  it('answers 405 for a public page asked for with any method but GET or HEAD', async () => {
+    const response = await worker.fetch(
+      new Request('https://mndex.example/terms', { method: 'POST' }) as Parameters<typeof worker.fetch>[0],
+      ENV,
+    );
+    expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('GET, HEAD');
+  });
+
   it('answers 404 for any other path', async () => {
-    const response = await fetchWorker('/');
+    const response = await fetchWorker('/nope');
     expect(response.status).toBe(404);
     expect(handlers).toHaveLength(0);
   });
