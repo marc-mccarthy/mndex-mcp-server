@@ -1405,3 +1405,8 @@ PART 1 DISCOVERY COMPLETE
   DECISION: the source doc and registry said 2 postings were listed, but the saved list page has 19 (ids 14 to 39,
   one open); both now describe the saved page.
   Next: `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.
+- 2026-12-07, Part 1 build: session end. Next: `shakopee-permits`. Its registry notes say it uses the same Tyler
+  EnerGov API and bodies as `saint-paul-permits` on another host and tenant, so the chunk should move the shared
+  EnerGov code out of `src/ingest/saint-paul-permits.ts` into a shared module (as `civicplus-bids.ts` serves several
+  cities) with a per-site config, then add `src/ingest/shakopee-permits.ts`. After it: `maplewood-permits`,
+  `cottage-grove-permits`, `roseville-permits`.
