@@ -2312,3 +2312,11 @@ PART 3 DISCOVERY COMPLETE
   DECISION: the stored tools (`upcoming_meetings`, then `bill_hearings`) come before the live ones despite their
   rank, since they need no live_cache fetch code; the live tools follow in rank order.
   Next: Part 3 build, `bill_hearings`, then `road_conditions` (the first live tool, with the live_cache helper).
+- 2026-12-07, Part 3 build: `mndex_bill_hearings` (`src/tools/bill-hearings.ts`): every committee agenda a bill
+  (HF or SF number, normalized to the stored `HF1316` form) is on, earliest first, by session year or from a date.
+  The meeting row shape, bills lookup and `(meeting_date, id)` paging moved into `src/tools/meetings.ts`, shared with
+  `mndex_upcoming_meetings`. Tests in tests/bill-hearings.test.ts. The first pre-test verifier failed only on a
+  CLAUDE.md line Biome flagged (fixed); the second and the after-tests verifier passed; 19 tests (with
+  tests/upcoming-meetings.test.ts and tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
+  Next: Part 3 build, `road_conditions` (`mndot-511` live, the first live tool, with the live_cache helper), then the
+  other live tools in rank order.

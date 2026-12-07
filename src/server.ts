@@ -2,6 +2,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Access } from './billing/metering.js';
 import type { Env } from './env.js';
 import { alerts, alertsInput } from './tools/alerts.js';
+import { billHearings, billHearingsInput } from './tools/bill-hearings.js';
 import { businessProfile, businessProfileInput } from './tools/business-profile.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
@@ -330,6 +331,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => upcomingMeetings(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_bill_hearings',
+    {
+      title: 'Bill hearings',
+      description:
+        'When and where a Minnesota bill (House or Senate file number, e.g. HF1316) is on a legislative committee agenda, earliest first, optionally for one session year or from a date. Each hearing carries the committee, chamber, time, location, chair, agenda, every bill on the agenda with author, title and status link, and its source name, link and as-of date.',
+      inputSchema: billHearingsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => billHearings(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
