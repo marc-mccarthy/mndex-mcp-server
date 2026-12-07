@@ -1272,3 +1272,12 @@ PART 1 DISCOVERY COMPLETE
   maple-grove-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
   `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Not taken: keeping the list's
   `Bid No.` for a bid whose detail page is gone (rare; the detail's `Bid Number` is the same). Next: `st-cloud-bids`.
+- 2026-12-07, Part 1 build: `st-cloud-bids` ingestion chunk. `src/ingest/st-cloud-bids.ts` reads the City of St. Cloud
+  CivicPlus Bids module through the shared `civicplus-bids.ts`, daily, with the 10-second crawl delay and no award
+  parser. Shared parser changes: the all-bids list repeats a bid once per category (St. Cloud: 311 rows, 250 bids),
+  so each `bidID` is read once, from its first listing after the skip filter; `questcdn_id` also comes from
+  `QuestCDN project number NNNN` in the description (bid 275: 10263699); the type reads plural "Requests for
+  Proposals/Qualifications" (St. Cloud's category) as `rfp`. Registry and source doc counts corrected to 250 bids.
+  67 tests pass (st-cloud-bids, ingest-scheduler, washington-county-bids, maple-grove-bids, lakeville-bids,
+  blaine-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Next: `apple-valley-bids`.

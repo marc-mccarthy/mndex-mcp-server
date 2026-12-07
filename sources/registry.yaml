@@ -749,8 +749,8 @@
   cost: free
   cost_model: free
   update_frequency: weekly
-  incremental_strategy: flat all-bids list daily (one page); detail for new bidIDs
-  est_records: 0 open, 311 in all (2012 to Dec 2026) on 2026-12-06
+  incremental_strategy: all-bids list daily (one page); detail for new bidIDs
+  est_records: 0 open, 250 bids in 311 list rows (2012 to Dec 2026) on 2026-12-06
   join_keys: bidID, Bid No. (QuestCDN project number on 33 bids), agency (City of St. Cloud)
   sample_path: samples/st-cloud-bids/
   fixture_path: fixtures/st-cloud-bids.json

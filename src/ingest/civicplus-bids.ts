@@ -65,8 +65,8 @@ const ENTITIES: Record<string, string> = {
   mdash: '—',
   hellip: '…',
 };
-// `eBidDoc #10145762` (Blaine writes `eBiDoc`) or `Bid ID Number 10145762`.
-const QUESTCDN_ID = /\b(?:eBid?Doc\s*#|Bid ID(?: Number)?:?)\s*(\d{6,})\b/i;
+// `eBidDoc #10145762` (Blaine writes `eBiDoc`), `Bid ID Number 10145762` or `QuestCDN project number 10263699` (St. Cloud).
+const QUESTCDN_ID = /\b(?:eBid?Doc\s*#|Bid ID(?: Number)?:?|QuestCDN project (?:number|no\.|#):?)\s*(\d{6,})\b/i;
 
 const COLUMNS = [
   'agency_id',
@@ -224,9 +224,9 @@ function documentsOf(html: string | undefined, baseUrl: string): string | null {
 }
 
 function solicitationType(text: string): 'rfp' | 'rfq' | 'rfi' | 'bid' {
-  if (/\bRFP\b|request for proposals?/i.test(text)) return 'rfp';
-  if (/\bRFQ\b|request for qualifications?/i.test(text)) return 'rfq';
-  if (/\bRFI\b|request for information/i.test(text)) return 'rfi';
+  if (/\bRFP\b|requests? for proposals?/i.test(text)) return 'rfp';
+  if (/\bRFQ\b|requests? for qualifications?/i.test(text)) return 'rfq';
+  if (/\bRFI\b|requests? for information/i.test(text)) return 'rfi';
   return 'bid';
 }
 
@@ -302,7 +302,9 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     const html = await getHtml(`${site.baseUrl}${LIST_PATH}`, context);
     const bids = parseBidList(html ?? '');
     if (bids.length === 0) throw new Error(`${site.id}: the all-bids list has no bids; refusing to mark every bid removed`);
-    return bids.filter((bid) => !site.skip(bid));
+    // A bid filed under several categories is listed once per category (St. Cloud); the detail page names them all.
+    const seen = new Set<string>();
+    return bids.filter((bid) => !site.skip(bid) && !seen.has(bid.bidId) && seen.add(bid.bidId));
   }
 
   // The award and its bidders replace the stored ones when they change; a bid whose description no longer names one loses it.

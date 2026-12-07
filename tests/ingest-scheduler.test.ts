@@ -51,6 +51,7 @@ describe('runIngest', () => {
       'brooklyn-park-bids',
       'lakeville-bids',
       'blaine-bids',
+      'st-cloud-bids',
     ]);
   });
 

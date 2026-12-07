@@ -57,10 +57,12 @@ back, is open, or whose list title, status or closing changed. Open bids go firs
 It waits 10 seconds between requests and reads at most 40 details a tick, so the first load of about 800
 bids takes about 20 hourly ticks. Dates are Central wall-clock times stored as UTC; a closing that is not a
 date (`Upon Contract`) goes to `due_text`. A bid whose detail page answers 404 is stored from its list row. On
-sites whose detail has a `Bid Number` row (Lakeville, Blaine), it goes to `agency_number`. A QuestCDN id
-(`Bid ID Number` in `Plan & Spec Available`, else `eBidDoc #` in the description) goes to `questcdn_id`. A list
-row may carry a `Bid No.` line under its title (Blaine); the detail's `Bid Number` is used instead. Description
-text drops `<script>` and `<noscript>` blocks (CivicPlus hides emails behind `document.write`).
+sites whose detail has a `Bid Number` row (Lakeville, Blaine, St. Cloud), it goes to `agency_number`. A QuestCDN
+id (`Bid ID Number` in `Plan & Spec Available`, else `eBidDoc #` or `QuestCDN project number` in the description)
+goes to `questcdn_id`. A list row may carry a `Bid No.` line under its title (Blaine, St. Cloud); the detail's
+`Bid Number` is used instead. A bid listed under several categories (St. Cloud) is read once. Description text
+drops `<script>` and `<noscript>` blocks (CivicPlus hides emails behind `document.write`). The type is `rfp`,
+`rfq` or `rfi` when the title or category names one (`RFP`, `Request(s) for Proposals`), else `bid`.
 
 ## Quirks
 

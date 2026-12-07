@@ -82,6 +82,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Saint Paul approved building permits (Open Information)',
     url: 'https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0',
   },
+  'st-cloud-bids': { name: 'City of St. Cloud bid postings', url: 'https://www.ci.stcloud.mn.us/bids.aspx' },
   'st-cloud-permits': {
     name: 'City of St. Cloud building permit reports',
     url: 'https://www.ci.stcloud.mn.us/812/Building-Permit-Reports',
