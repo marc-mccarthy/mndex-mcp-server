@@ -40,7 +40,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
   with the site's crawl delay, its `Bid Number` row and QuestCDN id, plus an optional per-site bid number and award
-  parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`). One `<source_id>.ts` per stored source.
+  parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.

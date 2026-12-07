@@ -65,8 +65,9 @@ const ENTITIES: Record<string, string> = {
   mdash: '—',
   hellip: '…',
 };
-// `eBidDoc #10145762` (Blaine writes `eBiDoc`), `Bid ID Number 10145762` or `QuestCDN project number 10263699` (St. Cloud).
-const QUESTCDN_ID = /\b(?:eBid?Doc\s*#|Bid ID(?: Number)?:?|QuestCDN project (?:number|no\.|#):?)\s*(\d{6,})\b/i;
+// `eBidDoc #10145762` (Blaine writes `eBiDoc`), `Bid ID Number 10145762`, `QuestCDN project number 10263699` (St. Cloud)
+// or `Quest CDN project number is 10152832` (Apple Valley).
+const QUESTCDN_ID = /\b(?:eBid?Doc\s*#|Bid ID(?: Number)?:?|Quest ?CDN project (?:number|no\.|#)(?: is)?:?)\s*(\d{6,})\b/i;
 
 const COLUMNS = [
   'agency_id',

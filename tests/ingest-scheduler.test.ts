@@ -52,6 +52,7 @@ describe('runIngest', () => {
       'lakeville-bids',
       'blaine-bids',
       'st-cloud-bids',
+      'apple-valley-bids',
     ]);
   });
 

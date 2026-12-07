@@ -1281,3 +1281,11 @@ PART 1 DISCOVERY COMPLETE
   67 tests pass (st-cloud-bids, ingest-scheduler, washington-county-bids, maple-grove-bids, lakeville-bids,
   blaine-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
   `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Next: `apple-valley-bids`.
+- 2026-12-07, Part 1 build: `apple-valley-bids` ingestion chunk. `src/ingest/apple-valley-bids.ts` reads the City of
+  Apple Valley CivicPlus Bids module through the shared `civicplus-bids.ts`, daily, with the 10-second crawl delay
+  and no award parser; it skips the `Bid Postings in Official Newspaper` category (yearly website-designation
+  notices, not bids). The `Bid Number` row goes to `agency_number` as published (`City Project 2026-105`); the shared
+  QuestCDN match now also reads `Quest CDN project number is NNNN` (bid 160: 10152832). 69 tests pass
+  (apple-valley-bids, st-cloud-bids, ingest-scheduler, washington-county-bids, maple-grove-bids, lakeville-bids,
+  blaine-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Next: `coon-rapids-bids`.

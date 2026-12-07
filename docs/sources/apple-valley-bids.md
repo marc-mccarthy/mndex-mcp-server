@@ -1,6 +1,6 @@
 # City of Apple Valley Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Apple Valley posts its bids in the CivicPlus Bids module: street, utility and building
 construction, equipment and professional services. The city designates its website for soliciting
@@ -54,6 +54,14 @@ statuses seen are only `Open` and `Closed`.
 On 2026-12-06: 2 open (one is a standing notice) and 14 in all, the oldest live posting from 2022; closed bids
 from 2026 stay listed. About 10 a year. Incremental: fetch the all-bids list daily, the detail for new
 `bidID`s and for any whose status or summary changed.
+
+## Ingestion
+
+`src/ingest/apple-valley-bids.ts`, through the shared `src/ingest/civicplus-bids.ts` (see
+`docs/sources/washington-county-bids.md`), runs daily with the 10-second crawl delay and skips the `Bid Postings
+in Official Newspaper` category. The `Bid Number` row goes to `agency_number` as published (`City Project
+2026-105`); the `Quest CDN project number is ...` sentence in the description goes to `questcdn_id`. No awards are
+read.
 
 ## Join keys
 
