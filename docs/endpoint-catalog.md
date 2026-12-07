@@ -1312,4 +1312,19 @@ that bot manager's sensor, not data.
 All items are CC0. The three trade license layers are stale (every row expired by 2024-12-01) and are not ingested.
 Saint Paul's open data `Liquor_Licenses` view
 (`https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Liquor_Licenses/FeatureServer/0`, 306 rows) has
-not changed since 2025-07-01.
+not changed since 2025-07-01; current Saint Paul licenses are under `saint-paul-licenses`.
+
+### saint-paul-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/professional/{CaseId}` | `unclear` | sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/businessEntities/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/licensestatus`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessstatus`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessTypes`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/companyTypes`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/professional/status` | `unclear` | capture | not built |
+
+The search is the permit search with `FilterModule: 10`. License contacts answer 412 (not public); the other
+calls the detail page makes (holds, inspections, fees, attachments, custom fields) are in
+`captures/saint-paul-licenses/endpoints.json`.

@@ -2316,4 +2316,30 @@
   fixture_path: fixtures/minneapolis-licenses.json
   status: verified
   priority: 2
-  notes: Three layers - On_Sale_Liquor and Off_Sale_Liquor (licenseNumber, apn, licenseType, licenseStatus Approved/Pending/Inactive, liquorType, issueDate, expirationDate, licenseName, address, endorsements, ward, neighborhood, lat/long, lastUpdateDate) and Active_Rental_Licenses (licenseNumber, rentalID, apn, category, milestone, tier, status, issueDate and expirationDate as text, address, owner and applicant name and mailing address, licensedUnits, shortTermRental, ward, neighborhood, lat/long). Owner and applicant phone and email are published but not stored (DECISION 2026-12-07). The trade license layers Plumber_Gas_Specific, Mechanical_Heating and Residential_Specialty are stale (all rows expire 2023-12-01 to 2024-12-01) and are not ingested; dli-licenses covers those trades. No general business-license layer exists. Saint Paul's open data Liquor_Licenses view (services1.arcgis.com/9meaaHE3uiba0zr8, 306 rows, public domain) stopped at 2025-07-01 with AMANDA; current Saint Paul licenses are in the PAULIE license search (next source). Schema mapping waits for the Part 2 schema chunk.
+  notes: Three layers - On_Sale_Liquor and Off_Sale_Liquor (licenseNumber, apn, licenseType, licenseStatus Approved/Pending/Inactive, liquorType, issueDate, expirationDate, licenseName, address, endorsements, ward, neighborhood, lat/long, lastUpdateDate) and Active_Rental_Licenses (licenseNumber, rentalID, apn, category, milestone, tier, status, issueDate and expirationDate as text, address, owner and applicant name and mailing address, licensedUnits, shortTermRental, ward, neighborhood, lat/long). Owner and applicant phone and email are published but not stored (DECISION 2026-12-07). The trade license layers Plumber_Gas_Specific, Mechanical_Heating and Residential_Specialty are stale (all rows expire 2023-12-01 to 2024-12-01) and are not ingested; dli-licenses covers those trades. No general business-license layer exists. Saint Paul's open data Liquor_Licenses view (services1.arcgis.com/9meaaHE3uiba0zr8, 306 rows, public domain) stopped at 2025-07-01 with AMANDA; current Saint Paul licenses are in the PAULIE license search (saint-paul-licenses). Schema mapping waits for the Part 2 schema chunk.
+- id: saint-paul-licenses
+  name: Saint Paul PAULIE Licenses (Tyler EnerGov Self Service - business licenses and trade competency cards)
+  agency: City of Saint Paul, Department of Safety and Inspections
+  part: 2
+  audience: beverage and food distributors and B2B sales teams, lenders and insurers vetting Saint Paul businesses; contractors and suppliers checking trade competency cards
+  level: city
+  record_type: license
+  access_method: page_json
+  url: https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/search
+  auth: none
+  terms_summary: 'same site as saint-paul-permits: no terms of use or reuse clause on PAULIE; robots.txt 404; city Website Policies cover only privacy ("All information collected is subject to the Minnesota Government Data Practices Act.")'
+  terms_url: https://www.stpaul.gov/website-policies
+  automation_allowed: unclear
+  better_route: a license export or open-data feed from PAULIE (the open-data Liquor_Licenses view stopped at 2025-07-01)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day)
+  incremental_strategy: daily SearchModule 10 searches by one month of LicenseCriteria.ApplicationDate (moves on renewal; 3059 in November 2026, under the 10000-row paging limit) for the last 45 days, all months once a month with removed_at for dropped rows; upsert by CaseId with content_hash; competency card detail only for new or changed cards (holder name)
+  est_records: 22412 (2026-12-07)
+  join_keys: MainParcel = Ramsey PIN, state_pin '27123-' || MainParcel (3 of 3 checked matched metrogis-parcels); CompanyName and DBA (name_norm); TaxID (Minnesota tax ID, often empty); BusinessId; competency card holder name (people_index) and Company (to dli-licenses, possible matches)
+  sample_path: samples/saint-paul-licenses/
+  fixture_path: fixtures/saint-paul-licenses.json
+  status: verified
+  priority: 2
+  notes: Same EnerGov API as saint-paul-permits, FilterModule 10. ModuleName 8 business licenses (liquor, food, tobacco and other DSI licenses, number like DSIBLLIQ-000182-2025) and 9 trade competency cards (ventilation, steam/hot water and others, master and journeyworker). Details - GET licenses/business/{CaseId} and GET licenses/professional/{CaseId} (holder FirstName, LastName, Company). License contacts answer 412 (not public). Not yet checked that every license has an ApplicationDate; the ingest chunk must compare the monthly sums with the unfiltered total. Schema mapping waits for the Part 2 schema chunk.

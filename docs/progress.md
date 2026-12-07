@@ -1772,3 +1772,13 @@ PAID LAUNCH COMPLETE
   HARD RULE 6's limit on phone numbers and emails.
   Next: Part 2, Saint Paul licenses in the PAULIE (EnerGov) license search, then CourtListener bulk files and the
   Part 2 schema and tool ideas.
+- 2026-12-07, Part 2 discovery: `saint-paul-licenses` (PAULIE license search, same EnerGov API as
+  `saint-paul-permits`). `FilterModule: 10` lists 22,412 licenses: city business licenses (liquor, food, tobacco and
+  other DSI licenses, with company, DBA, Minnesota tax ID, Ramsey PIN, status and dates) and trade competency cards
+  (holder name from the card detail, company). `SearchModule: 10` with a `LicenseCriteria` application-date window
+  filters (3,059 in November 2026, under the 10,000-row paging limit). License contacts answer 412, so owners are not
+  public. 3 of 3 PINs matched metrogis-parcels. Same terms as the permits: `automation_allowed: unclear`,
+  `cost_model: free`, `status: verified`, priority 2, stored. Samples, fixture, capture, source doc, registry,
+  catalog, coverage and access options added.
+  Next: Part 2, CourtListener bulk files (federal District of Minnesota and Minnesota appellate), then the Part 2
+  schema and tool ideas.
