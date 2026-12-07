@@ -2051,3 +2051,14 @@ PART 2 DISCOVERY COMPLETE
   (PASS). `tests/new-business-licenses.test.ts`, `tests/business-profile.test.ts` and `tests/server.test.ts` 21
   passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
   Next: Part 2 tools, `search_business_licenses`.
+- 2026-12-07, Part 2 build: `search_business_licenses` tool (`src/tools/search-business-licenses.ts`,
+  `mndex_search_business_licenses`). Business licenses by licensee, DBA or published contact name (whole name or
+  first words, as possible matches, with `matched_by`), license number (case ignored), street address and city
+  (`address_norm`), parcel id, city, county FIPS, category, type or subtype words and status; at least one is needed.
+  Active licenses first, then in load order, paged with a cursor; each with its published contacts, source name,
+  link and as-of date. One pre-test verifier (PASS; notes on the cursor length and the word "exact" for the
+  license number, the second fixed) and one post-test verifier (PASS). `tests/search-business-licenses.test.ts` and
+  `tests/server.test.ts` 16 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass. README.md's read-tool
+  count was stale (twelve) and is now fifteen.
+  DECISION: removed licenses stay out, as in `new_business_licenses`; the tool lists only current ones.
+  Next: Part 2 tools, `vendor_payments`.

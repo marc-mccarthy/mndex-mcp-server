@@ -14,6 +14,7 @@ import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
+import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
 import {
   alertWebhook,
@@ -270,6 +271,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => newBusinessLicenses(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_search_business_licenses',
+    {
+      title: 'Search business licenses',
+      description:
+        'Minnesota city and state business licenses (liquor, rental, food, tobacco, trade cards, health facilities) by licensee, DBA or published contact name (whole name or first words, as possible matches), license number, street address and city, parcel id, city, county, category, license type words or status; active licenses first. Each license carries its holder, DBA, status, dates, address, published owners, officers, applicants and card holders, its source name, link and as-of date.',
+      inputSchema: searchBusinessLicensesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => searchBusinessLicenses(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;
