@@ -1230,3 +1230,17 @@ plain HTTP with a browser-like user agent. `Action=Navigate&P0=1&P1=eq&P2=<colum
 analysis on its prompted column: `Payments 5.2 - by Payee` by `"Budget Calendar"."Budget Period"` (one budget year).
 The contracts report filters on a page variable instead, which a Go URL cannot set. The POST to the GUID path is the ShieldSquare bot script's beacon, and
 the `saw.dll/.../*.xml` files are Oracle BI interface resources, not data.
+
+### mn-licensing-boards
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://mn.gov/aelslagid/roster.html`, `https://mn.gov/aelslagid/license-lookup/` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/social-work/public/verifyalicense.jsp` | `unclear` | docs | not built |
+| GET    | `https://mbn.hlb.state.mn.us/` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/nursing/public/discipline` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/medical-practice/consumers/data` | `paid` | docs | not built |
+| GET    | `https://mn.gov/boards/nursing/about-us/general-information/lists-data-requests.jsp` | `paid` | docs | not built |
+
+Every row answered `pnpm capture` with a ShieldSquare hCaptcha challenge (`validate.perfdrive.com`), so nothing was
+read; the licensee lists are paid orders.

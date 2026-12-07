@@ -1695,3 +1695,19 @@ PAID LAUNCH COMPLETE
   DocFinder, updated daily) and Nursing's monthly discipline PDFs (https://mn.gov/boards/nursing/public/discipline).
   Minn. Stat. 214.071 requires each health board to keep a licensee directory. Start with those, then
   https://mn.gov/elicense/agencies for the other boards.
+- 2026-12-07, Part 2 discovery: `mn-licensing-boards` (health licensing boards and AELSLAGID). Licensee lists are
+  sold (Medical Practice mailing list with a service fee, Nursing data requests by credit card, Dentistry $5 per
+  license type), so `cost_model: paid`. The free lookups are unreachable: `pnpm capture` of the AELSLAGID roster, the
+  Social Work lookup and Nursing's Online Services (`mbn.hlb.state.mn.us`) recorded only a ShieldSquare hCaptcha
+  challenge, and WebFetch got a 302 to it. No bot clause found, so `automation_allowed: unclear`,
+  `status: needs-human`. Registry, docs/sources/mn-licensing-boards.md, catalog, access options and coverage updated.
+  DECISION: discovery does not solve or bypass captchas; mn.gov and `*.hlb.state.mn.us` pages are treated as
+  unreachable for automation, and their content comes only from search engine excerpts.
+  NEEDS-HUMAN: order the board licensee lists that matter most (Dentistry $5 per license type; ask Medical Practice
+  and Nursing for fees and recurring orders), or ask MNIT or the boards to allowlist MNdex past the ShieldSquare
+  challenge.
+  NEEDS-HUMAN: delete the uncommitted captures `captures/aelslagid-licenses/`, `captures/bosw-licenses/` and
+  `captures/nursing-licenses/` (they hold only the challenge).
+  Note: the parallel-search MCP and curl were not available to this session; only WebSearch and the web-fetch agent.
+  Next: Part 2, Department of Commerce licenses (real estate, insurance, appraisers; PULSE and Sircon lookups),
+  then MDH licensed facilities, MPCA facility permits and liquor licenses.

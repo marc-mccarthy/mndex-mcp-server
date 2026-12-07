@@ -2161,3 +2161,29 @@
   status: verified
   priority: 1
   notes: Contracts 2.0 - Main Report (/shared/Citizens Portal/Contracts/Contracts 2.0 - Main Report) columns are Contract Id, Start Date, End Date, Contract Type, Payee, Total Contract Amount (often a not-to-exceed amount), Agency. Plain HTTP needs a browser-like user agent (Oracle BI answers others with "Your browser is not supported") and the cookies from the entry URL. Payments 5.2 - by Payee (/shared/Citizens Portal/Payments/Payments 5.2 - by Payee) gives Payee and Payment Amount for one budget year, with no agency, id, address or date. Grants and purchase orders are separate dashboards. When several agencies share one contract it shows under one agency only.
+- id: mn-licensing-boards
+  name: Minnesota health licensing boards and the AELSLAGID board (license lookups and licensee lists)
+  agency: Minnesota Health Licensing Boards (Nursing, Medical Practice, Dentistry, Social Work, Pharmacy and others) and the Board of Architecture, Engineering, Land Surveying, Landscape Architecture, Geoscience and Interior Design (AELSLAGID)
+  part: 2
+  audience: employers, staffing agencies, insurers, B2B sales teams, anyone vetting a licensed professional
+  level: state
+  record_type: license
+  access_method: data_request
+  url: https://mn.gov/boards/index.jsp
+  auth: none for the one-at-a-time lookups; an order, fee and (Nursing) an Online Services account for licensee lists
+  terms_summary: 'Licensee lists are sold: Medical Practice "provides the following public data on licensed individuals as a mailing list with a service fee"; Dentistry sells an Excel list of active licensees at $5 per license type; Nursing sells pre-built and ad hoc licensee files by credit card. No bot or reuse clause found for mn.gov boards (pages not readable), but every mn.gov board page, the AELSLAGID lookup and the Nursing Online Services host (mbn.hlb.state.mn.us) answer headless Chrome and plain HTTP with a ShieldSquare (Radware) hCaptcha challenge'
+  terms_url: https://mn.gov/boards/medical-practice/consumers/data
+  automation_allowed: unclear
+  better_route: each board's licensee list or data request (paid, mostly small fees), or ask MNIT/the boards for an allowlisted route past the ShieldSquare challenge; Minn. Stat. 214.071 requires each health board to keep a public licensee directory
+  access_mode: stored
+  cost: lookups free but captcha-gated; lists paid (Dentistry $5 per license type; Medical Practice and Nursing service fees, amounts not read)
+  cost_model: paid
+  update_frequency: lookups real time; lists on order
+  incremental_strategy: n/a until a list route exists; a repeated list order would be a full snapshot to diff by license number
+  est_records: about 30,518 physicians and surgeons (Medical Practice licensure statistics); nurses and other boards not measured
+  join_keys: board license number, licensee name, city/county; no SOS file number or address beyond public contact
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: Discovery's pnpm capture of https://mn.gov/aelslagid/roster.html, https://mn.gov/boards/social-work/public/verifyalicense.jsp and https://mbn.hlb.state.mn.us/#/onlineEntitySearch on 2026-12-07 recorded only validate.perfdrive.com, cas.avalon.perfdrive.com and hcaptcha.com requests (captures/aelslagid-licenses, captures/bosw-licenses, captures/nursing-licenses, uncommitted). Discovery does not solve or bypass captchas, so no board data was read. Nursing also publishes monthly discipline PDFs (https://mn.gov/boards/nursing/public/discipline), behind the same challenge. Medical Practice's AIM DocFinder (docfinder.docboard.org) is a third-party host whose terms were not found. Department of Commerce licenses (real estate, insurance, appraisers) are a separate source, not yet evaluated.
