@@ -1487,3 +1487,14 @@ PART 1 DISCOVERY COMPLETE
   Next: check the registry for any verified, in-scope Part 1 source still without ingestion and docs/tool-ideas.md
   for any Part 1 tool not registered; if none, append PART 1 COMPLETE and start PAID LAUNCH. The untracked
   `captures/maple-grove-permits/` is another writer's work and was left alone.
+- BLOCKED: `minneapolis-bids` ingestion: the eSupplier (PeopleSoft) event list answers plain HTTP and headless
+  Chrome with a Cloudflare managed challenge (HTTP 403), and the "Go to Event" postback got 403 too, so a Worker
+  cannot read it (2026-12-06 discovery and build entries above; docs/sources/minneapolis-bids.md). This line makes
+  the earlier "skipped for now" entry a formal block.
+- 2026-12-07, Part 1 build: completion check. Every verified Part 1 registry entry has `src/ingest/<id>.ts`
+  except `minneapolis-bids` and `saint-paul-bids`, which are BLOCKED above; every Part 1 tool in
+  docs/tool-ideas.md (`new_bids`, `search_bids`, `license_changes`, `contractor_profile`, `property_profile`,
+  `new_permits`, `lookup_license`, `contract_awards_for`, `person_records`, `inspection_history`) is registered
+  in src/server.ts; the Part 1 tables have migrations. Next: PAID LAUNCH chunk 1 (plans and keys) from
+  docs/plans/paid-launch.md.
+PART 1 COMPLETE
