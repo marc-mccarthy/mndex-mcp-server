@@ -69,6 +69,7 @@ describe('runIngest', () => {
       'minneapolis-licenses',
       'saint-paul-licenses',
       'mpca-wimn',
+      'shakopee-licenses',
     ]);
   });
 

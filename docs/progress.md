@@ -1921,3 +1921,21 @@ PART 2 DISCOVERY COMPLETE
   `tests/migrations.test.ts` 36 passed (a new test keeps a contact row through the rebuild), `pnpm lint`, both
   typechecks and `pnpm local:smoke` pass.
   Next: Part 2 ingestion, `shakopee-licenses`.
+- 2026-12-07, Part 2 build: `shakopee-licenses` ingestion (`src/ingest/shakopee-licenses.ts` over the new
+  per-site `src/ingest/energov-licenses.ts`, daily). Reads the whole EnerGov license search (SearchModule 1, 100 a
+  page, sorted by number) into business_licenses, resuming by page across ticks. It skips dog licenses
+  (ModuleName 9), fails on any other unknown module, and fetches public contacts only for new or changed licenses
+  (at most 400 calls a run). Owner and applicant go to license_contacts and people_index (`license_owner`,
+  `license_applicant`, `shakopee-energov:<GlobalEntityId>`, the same key as `shakopee-permits` contacts); rental
+  managers and others go to license_contacts as `other`; company and DBA go to `business_licensee` and `business_dba`
+  (`shakopee-energov-business:<BusinessId>`). Two pre-test verifiers (round 1: a wrong contact-call order in a test,
+  fixed) and three post-test verifiers (rounds 1 and 2: branch coverage of the new file, closed with new tests; round 3
+  PASS). `tests/shakopee-licenses.test.ts` and `tests/ingest-scheduler.test.ts` 28 passed, both new files at 100%
+  coverage, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  DECISION: a pass marks unseen licenses removed only when it saw as many stored plus skipped rows as `TotalFound`;
+  a license added mid-pass with a lower number shifts a row past the pass. A short pass starts over from page 1 at the
+  next tick (its start time then, so rows the short pass touched do not count). The third short pass in a row fails
+  the run with both counts.
+  DECISION: a placeholder `2999-01-01` expiry on pending licenses is stored as no expiry.
+  Next: Part 2 ingestion, `maplewood-licenses` (priority 2), then `cottage-grove-licenses` (a thin site file over
+  `energov-licenses.ts`, weekly) and the priority 3 sources.

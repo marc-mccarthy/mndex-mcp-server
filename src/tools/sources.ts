@@ -126,6 +126,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0',
   },
   'shakopee-bids': { name: 'City of Shakopee RFPs and bids', url: 'https://shakopeemn.gov/business_development/rfps_bids.php' },
+  'shakopee-licenses': {
+    name: 'City of Shakopee ePortal licenses',
+    url: 'https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search',
+  },
   'shakopee-permits': {
     name: 'City of Shakopee ePortal permits',
     url: 'https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/search',

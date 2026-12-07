@@ -55,11 +55,15 @@ Search rows have the same fields as `saint-paul-licenses`: `CaseId`, `CaseNumber
   day.
 - Most new rows are rental housing licenses; liquor, hemp, food and towing licenses come in bursts around renewals.
 
-## Ingestion plan
+## Ingestion
 
-Stored, daily: one full search pass (`SearchModule: 1`, sorted by `LicenseNumber.keyword`, about 117 pages of 50),
-upsert by `CaseId` with `content_hash`, `removed_at` for rows that leave the search. Skip `ModuleName: 9` (dog
-licenses: a household's pet, not a business). Fetch contacts only for new or changed licenses (one call each).
+`src/ingest/shakopee-licenses.ts` over `src/ingest/energov-licenses.ts`. Stored, daily: one full search pass
+(`SearchModule: 1`, sorted by `LicenseNumber.keyword`, about 59 pages of 100, resumed by page across ticks), upsert
+by `CaseId` with `content_hash`, `removed_at` for rows that leave the search. Skip `ModuleName: 9` (dog licenses: a
+household's pet, not a business); any other module fails the run. Fetch contacts only for new or changed licenses
+(one call each, at most 400 a run, so the first load takes about 15 ticks). A license added mid-pass with a lower
+number shifts a row past the pass, so a pass that saw fewer stored and skipped rows than `TotalFound` marks nothing
+removed and starts over; the third short pass in a row fails the run.
 Mapping as `saint-paul-licenses` (`docs/schema/normalized.md`), plus contacts to `license_contacts` (`Owner` as
 `owner`, `Applicant` as `applicant`, `Rental Manager` and others as `other` with `role_raw`).
 
