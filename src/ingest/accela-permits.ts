@@ -1,7 +1,7 @@
 import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
-import { skip } from './skips.js';
+import { countRead, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 // One Accela Citizen Access module (`Building`, `Licenses`) of an agency: its base URL
@@ -553,7 +553,9 @@ export async function runAccelaPasses(site: AccelaSearchSite, context: IngestCon
       else break;
       window = await readDates(from, end, MAX_DETAILS_PER_RUN - fetched);
     }
+    // Each window searched counts as one read, so a lone one-record window among them does not fail the whole source.
     if (window.oneRecord) skip(context, `${site.id}: the ${from} to ${end} search finds one record and shows no grid row for it`);
+    else countRead(context);
     fetched += window.fetched;
     rowsChanged += window.changed;
     if (!window.complete) return pause();

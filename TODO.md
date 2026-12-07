@@ -108,11 +108,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-035 @ai `rows_skipped` and `last_warning` show only the last tick, so a pass that skips records on one
       tick and finishes on another reports too few. Keep per-pass totals in `ingest_state` with an `in_pass` flag
       (a cursor alone cannot tell a paused pass from a finished one), reset when a pass starts.
-- [ ] T-036 @ai The Accela search runner (Maplewood and Roseville permits; Maplewood, Roseville and Rochester
-      licenses) calls `skip()` with nothing else counted as read, so a tick whose only record is skipped fails the
-      whole source. Count each record read (`countRead`), with a test.
-- [ ] T-037 @ai `moorhead-permits` marks a skipped post loaded. Safe mid-year (the next post repeats the year to
-      date), but a skipped last post of a year loses December. Leave a skipped post unloaded, like Burnsville.
 
 ## Ideas
 
@@ -128,6 +123,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-037 (2026-12-07) `moorhead-permits` leaves a skipped post unloaded, so the next pass retries it.
+- [x] T-036 (2026-12-07) The Accela search runner counts each window searched, so one one-record window no longer
+      fails the whole source.
 - [x] T-034 Production `COMPATIBILITY_FLAGS` in the `MNdex` item is `nodejs_compat,global_fetch_strictly_public`
       (2026-12-07).
 - [x] T-023 Email alert digests (`mndex_alert_email`, at most one a day, Cloudflare Email Service binding `EMAIL`),

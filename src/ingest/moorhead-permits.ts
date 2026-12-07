@@ -1,7 +1,7 @@
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, monthDateToIso, normalizeAddress, normalizeName } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
-import { BadRecord, readEach, readOneAsync, type Skips } from './skips.js';
+import { BadRecord, countRead, readEach, readOneAsync, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'moorhead-permits';
@@ -295,10 +295,14 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const pause = (): IngestResult => ({ done: false, cursor: JSON.stringify(cursor), rowsChanged });
   if (!hasBudget(context.budget)) return pause();
   const posts = (await readPosts(context.fetch)).filter((post) => !cursor.loaded.includes(post));
+  // The posts loaded before count as read, so a post skipped again is counted, not taken for a new layout.
+  countRead(context, cursor.loaded.length);
   for (const post of posts) {
     if (!hasBudget(context.budget)) return pause();
-    // A report it cannot read is skipped and counted; the next post's report repeats the year's permits anyway.
-    const report = (await readOneAsync(context, () => readPost(context.fetch, post, context))) ?? null;
+    // A report it cannot read is skipped and counted, and left unloaded so the next pass tries it again: the last post
+    // of a year has no later post that repeats its permits.
+    const report = await readOneAsync(context, () => readPost(context.fetch, post, context));
+    if (report === undefined) continue;
     for (let start = 0; report !== null && start < report.permits.length; start += CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return pause();
       rowsChanged += await writeChunk(context, report.permits.slice(start, start + CHUNK_ROWS), report.asOf ?? context.now);

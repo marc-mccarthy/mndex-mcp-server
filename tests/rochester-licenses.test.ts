@@ -297,10 +297,10 @@ describe('rochester-licenses', () => {
     expect(searches).toEqual(['12/25/2098-12/31/2098', '12/25/2098-01/05/2099']);
     const { results } = await db.prepare('SELECT source_record_id FROM business_licenses ORDER BY 1').all();
     expect(results).toEqual([{ source_record_id: 'R99-0001H' }, { source_record_id: 'R99-0002H' }]);
-    expect(run.skips).toBeUndefined();
+    expect(run.skips).toMatchObject({ skipped: 0 });
   });
 
-  it('widens back into earlier weeks at the end of a pass, and skips and counts a window that still finds one record', async () => {
+  it('widens back into earlier weeks at the end of a pass, and skips and counts a window that still finds one record among the windows read', async () => {
     const searches: string[] = [];
     const site = { ...SITE, firstOpenedDate: '2098-12-25' };
     const one = FIXTURE.detail_page;
@@ -308,7 +308,7 @@ describe('rochester-licenses', () => {
     expect(await ingestAccelaLicenses(site, run)).toMatchObject({ done: true });
     expect(searches).toEqual(['12/25/2098-12/31/2098', '01/01/2099-01/05/2099', '12/25/2098-01/05/2099']);
     expect(run.skips).toEqual({
-      checked: 1,
+      checked: 2,
       skipped: 1,
       first: 'rochester-licenses: the 2098-12-25 to 2099-01-05 search finds one record and shows no grid row for it',
     });

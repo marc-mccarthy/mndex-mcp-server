@@ -391,7 +391,7 @@ describe('moorheadPermits', () => {
     expect(await db.prepare("SELECT role FROM people_index WHERE name = 'ROE RICHARD'").first()).toEqual({ role: 'permit_owner' });
   });
 
-  it('skips and counts a report it cannot read, keeps loading, and does not read that post again', async () => {
+  it('skips and counts a report it cannot read, keeps loading, and tries that post again on the next pass', async () => {
     const pages = {
       [NEWS_LIST]: listHtml([FEBRUARY_POST, JANUARY_POST]),
       [JANUARY_POST]: postHtml(FIXTURE.post.links),
@@ -400,8 +400,11 @@ describe('moorheadPermits', () => {
     const site = fakeSite(pages, { [JANUARY_PDF]: report(), [FEBRUARY_PDF]: [[...HEADER, [[38, 'DUPLEX:']], [[38, 'Total: 4']]]] });
     const ctx = context(createTestDb(), site.fetch, NOW);
     const result = await ingest(ctx);
-    expect(result).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST, FEBRUARY_POST] }), rowsChanged: 4 });
+    expect(result).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST] }), rowsChanged: 4 });
     expect(ctx.skips).toMatchObject({ skipped: 1, first: `${SOURCE_ID}: ${FEBRUARY_PDF} has a line "Total: 4" outside every permit row` });
+    const next = context(createTestDb(), site.fetch, NOW, { cursor: result.cursor });
+    expect(await ingest(next)).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST] }), rowsChanged: 0 });
+    expect(next.skips).toMatchObject({ checked: 2, skipped: 1 });
   });
 
   it('uses the run time as of when the memo has no date', async () => {

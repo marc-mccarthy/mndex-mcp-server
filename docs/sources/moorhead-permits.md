@@ -86,9 +86,9 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
   the CONTRACTOR and ADDRESS headings, and the parcel number (found by its shape) splits the address from the
   legal description. `source_as_of` is the memo date. An owner-builder (`SELF (<names>)`) is stored as the
   permit's owner, not its contractor. A starred row number is read like any other, and a note line that starts
-  with `*` is left out. A report with any other line it cannot place is skipped, counted in `rows_skipped`, and its
-  post marked loaded (the next post's report repeats the year to date); a permit with an unreadable date is
-  skipped and counted.
+  with `*` is left out. A report with any other line it cannot place is skipped and counted in `rows_skipped`, and its
+  post is not marked loaded, so each later pass tries it again (the last post of a year has no later post that
+  repeats its permits); a permit with an unreadable date is skipped and counted.
 - BPV: optional; store month totals if a tool needs city-level trends.
 
 ## Join keys
