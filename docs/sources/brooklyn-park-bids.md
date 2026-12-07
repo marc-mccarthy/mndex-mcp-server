@@ -1,6 +1,6 @@
 # City of Brooklyn Park Bids and RFPs
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Brooklyn Park (WordPress) has one Bids and RFPs page: a button to its QuestCDN plan room for
 construction projects, and an "Other projects" table of service and goods solicitations with a closing date
@@ -52,8 +52,9 @@ No solicitation number, no awards, no bidders.
 ## Size and freshness
 
 3 rows on 2026-12-06, all closed (closing dates 11/4 to 11/20/2026), page `modified` 2026-11-10. So rows stay
-after they close until staff edit the page. Incremental: fetch the JSON daily, skip when `modified` is
-unchanged, else diff rows by name and packet URL; a row gone from the table gets `removed_at`.
+after they close until staff edit the page. Incremental: fetch the JSON daily and upsert every row by name and
+packet URL (one request, and rows must close as days pass, so an unchanged `modified` is not skipped); a row
+gone from the table gets `removed_at`.
 
 ## Quirks
 

@@ -593,7 +593,7 @@
   cost: free
   cost_model: free
   update_frequency: daily
-  incremental_strategy: fetch the WordPress page JSON daily; skip when modified is unchanged, else diff table rows by name and packet URL
+  incremental_strategy: fetch the WordPress page JSON daily and upsert every table row by name and packet URL (one request; status must close rows as days pass); removed_at when a row leaves the table
   est_records: 3 rows on 2026-12-06 (all past their closing date); a few service RFPs a year
   join_keys: agency (City of Brooklyn Park); no solicitation number
   sample_path: samples/brooklyn-park-bids/

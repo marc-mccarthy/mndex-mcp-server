@@ -245,7 +245,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `saint-paul-bids` | event + company | title, `EventReference`, type, posted `OpenDate`, due `CloseDate`, description, buyer; awardee from `AwardedStatus=Yes`; tabulation to award_bidders |
 | `rochester-bids` | accordion title | title (`Request for ...:` prefix removed; type from it), posted from "Opened:", due from the "... Due:" line (`due_at` with a time, else the day as `due_text`; closed once past, as items stay listed), PDF documents; the bidVAULT pointer item skipped |
 | `bloomington-bids` | project number | title, body, due (marked `Z`, read as Central), detail URL |
-| `brooklyn-park-bids` | name + packet URL | title, due `closing_date`, documents |
+| `brooklyn-park-bids` | name + packet URL | title, closing date as `due_text` (closed the day after), PDF links as documents; source_as_of is the page's `modified` |
 | `maple-grove-bids` | `bidID` | CivicPlus Bids parser, bid number from the title; award sentence and bidder lines to contract_awards and award_bidders |
 | `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids` | `bidID` | CivicPlus Bids parser plus `Bid Number`; QuestCDN number from `Plan & Spec Available`, `Bid Number` or the description |
 | `eagan-bids` | contract number | title, due; award date, awardee, base bid from the award sentence |

@@ -48,6 +48,7 @@ describe('runIngest', () => {
       'ramsey-county-opportunities',
       'dakota-county-bids',
       'rochester-bids',
+      'brooklyn-park-bids',
     ]);
   });
 

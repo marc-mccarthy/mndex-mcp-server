@@ -1242,3 +1242,16 @@ PART 1 DISCOVERY COMPLETE
   file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused.
   Verifier: pre-test FAIL (unreachable `??` fallbacks and an untested minute-less time: fixed), PASS; post-test PASS.
   Next: `brooklyn-park-bids`.
+- 2026-12-07, Part 1 build: `brooklyn-park-bids` ingestion chunk. `src/ingest/brooklyn-park-bids.ts` checks daily: it
+  reads the Bids and RFPs page through the WordPress REST API, takes each "Other projects" table row after the
+  header, and upserts one row per name + packet URL, marking the rest removed. Closing date as `due_text` (closed
+  the day after, since rows stay listed), PDF links as documents (trailing `>` dropped from the link text), the
+  page's `modified` (Minnesota local time) as source_as_of. A page with no table throws rather than marking every
+  row removed; a table with only its header marks every row removed. Checked against the saved live JSON (3 rows,
+  closing 2026-11-04 to 2026-11-20). 30 tests pass (brooklyn-park-bids, ingest-scheduler, new-bids); 100% coverage of
+  the new file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still
+  refused. Verifier: pre-test FAIL (an untested `cells[0]` fallback; source doc and registry still said "skip when
+  modified is unchanged": fixed), PASS (nit taken: row and cell tags may carry attributes); post-test PASS.
+- DECISION: `brooklyn-park-bids` reprocesses the page on every run instead of skipping an unchanged `modified`: it
+  is one request, and a row's status must turn closed as days pass with no page edit.
+  Next: `lakeville-bids`.
