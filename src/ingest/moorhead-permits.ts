@@ -317,4 +317,4 @@ async function run(context: IngestContext): Promise<IngestResult> {
   return { done: true, cursor: JSON.stringify(cursor), rowsChanged };
 }
 
-export const moorheadPermits: IngestSource = { id: SOURCE_ID, intervalHours: 24, run };
+export const moorheadPermits: IngestSource = { id: SOURCE_ID, intervalHours: 24, run, retriesSkippedReports: true };

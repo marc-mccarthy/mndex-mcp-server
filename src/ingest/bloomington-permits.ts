@@ -225,4 +225,9 @@ export async function ingestBloomingtonPermits(context: IngestContext): Promise<
   return { done: true, cursor: JSON.stringify({ loaded: cursor.loaded, skipped: cursor.skipped }), rowsChanged };
 }
 
-export const bloomingtonPermits: IngestSource = { id: SOURCE_ID, intervalHours: 24, run: ingestBloomingtonPermits };
+export const bloomingtonPermits: IngestSource = {
+  id: SOURCE_ID,
+  intervalHours: 24,
+  run: ingestBloomingtonPermits,
+  retriesSkippedReports: true,
+};

@@ -26,6 +26,8 @@ export interface IngestSource {
   id: string;
   intervalHours: number;
   run(context: IngestContext): Promise<IngestResult>;
+  // The source keeps unreadable reports on its cursor (readOrRetry), so a run failed for too many skips still saves it.
+  retriesSkippedReports?: true;
 }
 
 export function hasBudget(budget: Budget): boolean {

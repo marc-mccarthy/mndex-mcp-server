@@ -91,7 +91,7 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
   of a year has no later post that repeats its permits); a permit with an unreadable date is skipped and counted.
   The cursor lists such a post under `skipped`. When it fails again on a later pass, it also counts as read, so it
   alone never fails the run. A report that fails for the first time counts in full, so a changed layout still fails
-  the run. A report read late never replaces a permit, its contacts or its people_index rows written from a report
+  the run. That failed run still saves the cursor, so the next run counts the report as a repeat. A report read late never replaces a permit, its contacts or its people_index rows written from a report
   with a later memo date; when either memo has no date, the later load wins.
 - BPV: optional; store month totals if a tool needs city-level trends.
 

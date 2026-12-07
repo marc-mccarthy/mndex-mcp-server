@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-038
+Next ID: T-039
 
 ## Launch (owner)
 
@@ -108,6 +108,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-035 @ai `rows_skipped` and `last_warning` show only the last tick, so a pass that skips records on one
       tick and finishes on another reports too few. Keep per-pass totals in `ingest_state` with an `in_pass` flag
       (a cursor alone cannot tell a paused pass from a finished one), reset when a pass starts.
+- [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
+      dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); and no
+      Moorhead test covers a dated report over a permit with no date, or the reverse.
 
 ## Ideas
 

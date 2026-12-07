@@ -256,7 +256,7 @@ export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
     }
     return { done: true, cursor: JSON.stringify(cursor), rowsChanged };
   }
-  return { id: SOURCE_ID, intervalHours: 24, run };
+  return { id: SOURCE_ID, intervalHours: 24, run, retriesSkippedReports: true };
 }
 
 export const burnsvillePermits = burnsvillePermitsSource(CRAWL_DELAY_MS);

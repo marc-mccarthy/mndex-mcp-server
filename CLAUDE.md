@@ -81,7 +81,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   runs `pushAlerts` and `emailAlerts` in the remaining query budget; `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
-  and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `fetch.ts`
+  and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`
+  keeps an unreadable report's key on the loader's cursor (`skipped`) so the next pass retries it and a repeat failure
+  alone never fails a run, and a source marked `retriesSkippedReports` (the Bloomington, Burnsville, Moorhead and
+  Rochester permit loaders) saves that cursor even when its run fails for too many skips; `fetch.ts`
   adds the User-Agent, timeout, per-host delay and one more try, at least 2 seconds later, after a dropped connection; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the

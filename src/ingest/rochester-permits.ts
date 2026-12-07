@@ -332,4 +332,9 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
   return { done: true, cursor: JSON.stringify({ loaded: cursor.loaded, skipped: cursor.skipped }), rowsChanged };
 }
 
-export const rochesterPermits: IngestSource = { id: SOURCE_ID, intervalHours: 24, run: ingestRochesterPermits };
+export const rochesterPermits: IngestSource = {
+  id: SOURCE_ID,
+  intervalHours: 24,
+  run: ingestRochesterPermits,
+  retriesSkippedReports: true,
+};
