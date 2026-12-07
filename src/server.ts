@@ -6,6 +6,7 @@ import { licenseChanges, licenseChangesInput } from './tools/license-changes.js'
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
 import { newPermits, newPermitsInput } from './tools/new-permits.js';
+import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
@@ -136,6 +137,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => contractAwardsFor(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_person_records',
+    {
+      title: 'Person records',
+      description:
+        'Every Minnesota record in MNdex where a name appears in its published role: parcel owner or taxpayer, license holder or DBA, permit owner, applicant or contractor, contract awardee or bidder. Matches the whole name or its first words; results are possible matches, joined only by a shared license number, parcel PIN or vendor id. Each match carries a summary of its record, its source name, link and as-of date.',
+      inputSchema: personRecordsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => personRecords(env.DB, args),
   );
   return server;
 }

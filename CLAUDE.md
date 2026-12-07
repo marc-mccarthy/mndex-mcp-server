@@ -20,7 +20,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/server.ts`: `createMndexServer(env)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
-  `mndex_lookup_license` and `mndex_contract_awards_for`.
+  `mndex_lookup_license`, `mndex_contract_awards_for` and `mndex_person_records`.
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
   permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `result.ts`

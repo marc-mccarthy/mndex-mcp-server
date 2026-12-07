@@ -1107,3 +1107,14 @@ PART 1 DISCOVERY COMPLETE
   and the link still identifies it. Next: `person_records`.
 - DECISION: `contract_awards_for` lists awards only, not bid tabulations without an award: no ingester writes
   award_bidders rows tied to an opportunity (every row has `award_id`), so there are none to list yet.
+- 2026-12-06, Part 1 build: `person_records` tool chunk. `src/tools/person-records.ts` registers
+  `mndex_person_records`: a name search over people_index only (DATA DESIGN 9), the name through `normalizeName`
+  and matched whole or by its first whole words, removed rows left out, an optional role, 1 to 100 per page with a
+  `next_cursor` keyset on (name_norm, id). Each match gives the published name, entity kind, role, shared_key, the
+  record table, a short summary of the record (one `json_each` query per record table on the page: licenses,
+  parcels, permits, contract_awards, award_bidders; null for any other table or a missing row) and its source,
+  with a notice that these are possible matches and only a shared_key joins records (HARD RULE 6). 10 tests pass
+  (person-records, server); 100% coverage of the new file; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome
+  format: fixed), PASS; post-test PASS. Not taken: filtering removed records in the summaries, since people_index
+  rows are rewritten and removed with their record. Next: `inspection_history`.
