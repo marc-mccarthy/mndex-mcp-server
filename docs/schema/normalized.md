@@ -205,6 +205,21 @@ permit contacts 2.0M, licenses 0.3M, awards and bidders 40,000) at 170 B, about 
 
 `key` (normalized query), `body`, `expires_at`. Empty in Part 1.
 
+### Billing (paid launch)
+
+Customer tables, not public records, so no provenance columns (`migrations/0008_billing.sql`; plans and limits
+in `src/billing/plans.ts`, design in `docs/plans/paid-launch.md`).
+
+- `customers`: `id`, `email`, `plan` (`free` | `pro` | `business`), `stripe_customer_id` (unique),
+  `stripe_subscription_id`, `webhook_url`, `webhook_secret`, `created_at`, `updated_at`.
+- `api_keys`: `id`, `customer_id` (cascade), `key_hash` (SHA-256 hex, unique), `key_prefix` (first 12 characters,
+  for display), `created_at`, `revoked_at`. The key itself is never stored.
+- `usage`: `subject`, `day` (UTC date), `calls`; key `(subject, day)`. The subject is `customer:<id>`, or a hashed
+  IP for calls without a key.
+- `watch_items`: `id`, `customer_id` (cascade), `kind` (`license_number` | `contractor_name` | `parcel_pin` |
+  `bid_search` | `permit_search`), `value`, `county`, `city`, `created_at`, `checked_at`; one row per customer, kind,
+  value and place.
+
 ## Size
 
 | Group | Total |

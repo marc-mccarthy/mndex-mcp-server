@@ -25,6 +25,10 @@ const ALL_TABLES = [
   'permit_contacts',
   'inspection_violations',
   'people_index',
+  'customers',
+  'api_keys',
+  'usage',
+  'watch_items',
 ].sort();
 
 async function columns(db: D1Database, table: string): Promise<string[]> {

@@ -1498,3 +1498,18 @@ PART 1 DISCOVERY COMPLETE
   in src/server.ts; the Part 1 tables have migrations. Next: PAID LAUNCH chunk 1 (plans and keys) from
   docs/plans/paid-launch.md.
 PART 1 COMPLETE
+- 2026-12-07, PAID LAUNCH: chunk 1, plans and keys. `src/billing/plans.ts` holds the Free, Pro and Business prices
+  and limits from docs/plans/paid-launch.md (`PLANS`, `planFor`); `src/billing/keys.ts` creates a Free customer and
+  API keys (`mndex_` plus 32 random bytes in base64url, stored only as a SHA-256 hex hash and a 12-character prefix),
+  with the plan's key limit checked inside the insert so two requests cannot pass it at once. `migrations/0008_billing.sql`
+  adds `customers`, `api_keys`, `usage` and `watch_items`; docs/schema/normalized.md has a Billing section.
+  36 tests pass (billing-keys, migrations); lint (the known `useMathMinMax` hint only), `pnpm typecheck` and
+  `pnpm typecheck:tests` clean. Verifier: pre-test FAIL (lint format, plan wording, key-limit race), FAIL (plan
+  wording for `client_reference_id`), PASS; post-test PASS.
+  DECISION: `usage` is keyed by a `subject` (`customer:<id>`, or a hashed IP for calls without a key) instead of a key
+  id, so a Business customer's five keys share one daily limit and keyless Free calls are metered per IP without
+  storing the IP itself. The plan's Metering section now says so.
+  DECISION: Payment Links carry the customer id, not a key id, as `client_reference_id`; the plan now says so.
+  DECISION: customer email is not unique, so a signup with someone else's email never hands out a key to their
+  account.
+  Next: PAID LAUNCH chunk 2, auth and metering on `/mcp` and `/mcp/k/<key>`.

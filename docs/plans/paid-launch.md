@@ -43,7 +43,7 @@ after Part 1 (`docs/discovery-prompt.md`, PAID LAUNCH). These are the owner's de
 
 - Stripe, with no SDK (plain `fetch` to the Stripe API and Web Crypto for webhook signatures). A Stripe account
   is free; Stripe keeps a fee per payment only.
-- Checkout uses Stripe Payment Links, one per paid plan, carrying the customer's key id as
+- Checkout uses Stripe Payment Links, one per paid plan, carrying the customer id (`customers.id`) as
   `client_reference_id`, so a Free customer upgrades without a new key.
 - `/stripe/webhook` verifies the `Stripe-Signature` header (HMAC-SHA256 over `t.payload`, 5-minute tolerance)
   and handles `checkout.session.completed`, `customer.subscription.updated` and
@@ -55,8 +55,9 @@ after Part 1 (`docs/discovery-prompt.md`, PAID LAUNCH). These are the owner's de
 
 ## Metering
 
-- `usage` table: key id, UTC day, calls. Each tool call increments it in the same request; over the limit, the
-  call is refused before any query runs.
+- `usage` table: subject (`customer:<id>`, so a customer's keys share one limit, or a hashed IP for calls without a
+  key), UTC day, calls. Each tool call increments it in the same request; over the limit, the call is refused
+  before any query runs.
 - `mndex_status` stays free and unmetered.
 
 ## Alerts

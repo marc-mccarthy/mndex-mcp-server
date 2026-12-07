@@ -28,6 +28,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   (`wordPrefix`, `startsWithWords`); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
   must have an entry. Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call, a failing
   database).
+- `src/billing/`: paid plans. `plans.ts` holds each plan's price and limits (`PLANS`, `planFor`); `keys.ts` creates
+  customers and API keys (`mndex_` plus 32 random bytes, stored only as a SHA-256 hash, within the plan's key limit).
 - `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source
