@@ -1473,3 +1473,29 @@ CC0 public domain, stated in the feed header.
 | GET    | `https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0/query` | `open` | docs | not built |
 
 No license or terms are published for NexTrip or GTFS; the Met Council's Commons transit layers are public domain.
+
+### mde-schools
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_program_locs/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_program_locs/FeatureServer/0` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_buildings/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_district_boundaries/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_attendance_areas/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_pubschool_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_nonpubschool_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_schooldistrictctr_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_district_1990s/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/dataset/items` | `open` | sample | not built |
+
+MDE and MnGeo grant the right "to use it for any purpose".
+
+### mde-report-card
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://rc.education.mn.gov/` | `unclear` | capture | not built |
+| GET    | `https://rc.education.mn.gov/api/embed/error-page/` | `unclear` | capture | not built |
+| GET    | `https://education.mn.gov/MDE/Data/` | `unclear` | docs | not built |
+| GET    | `https://public.education.mn.gov/MDEAnalytics/DataTopic.jsp` | `unclear` | docs | not built |
+
+The Report Card and the MDE site answered with a Radware hCaptcha challenge (`validate.perfdrive.com`), and the
+Data Reports and Analytics host timed out, so nothing was read.

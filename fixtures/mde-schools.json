@@ -1,0 +1,116 @@
+{
+  "program_locations": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPoint",
+    "spatialReference": { "wkid": 4326, "latestWkid": 4326 },
+    "features": [
+      {
+        "attributes": {
+          "objectid": 101,
+          "orgid": 39999101000.0,
+          "orgtype": "03",
+          "orgnumber": "9999",
+          "schnumber": "101",
+          "formid": "9999-03-101",
+          "gisname": "Example Lake Elementary",
+          "mdename": "Example Lake Elementary",
+          "altname": null,
+          "gisaddr": "100 Sample St, Testville, MN 55000",
+          "mdeaddr": "100 Sample St, Testville, MN 55000-0001",
+          "pubpriv": "Public",
+          "loctype": "Member",
+          "graderange": "KG-5",
+          "class": "10",
+          "magnet": "NO",
+          "locdistid": 39999000000.0,
+          "locdistname": "Testville",
+          "countycode": "27999",
+          "countyname": "Sample",
+          "createdt": 1400000000000,
+          "updatedt": 1650000000000,
+          "fed_schnum": "279999000001",
+          "web_url": "https://example.org/elementary",
+          "year": "SY2025-26"
+        },
+        "geometry": { "x": -93.1, "y": 45.1 }
+      },
+      {
+        "attributes": {
+          "objectid": 102,
+          "orgid": 319999001000.0,
+          "orgtype": "31",
+          "orgnumber": "9999",
+          "schnumber": "001",
+          "formid": "9999-31-001",
+          "gisname": "Sample Academy",
+          "mdename": "Sample Academy",
+          "altname": null,
+          "gisaddr": "200 Fake Ave, Testville, MN 55000",
+          "mdeaddr": "200 Fake Ave, Testville, MN 55000",
+          "pubpriv": "Private or Nonpublic",
+          "loctype": "Member",
+          "graderange": "KG-8",
+          "class": "",
+          "magnet": "NO",
+          "locdistid": 39999000000.0,
+          "locdistname": "Testville",
+          "countycode": "27999",
+          "countyname": "Sample",
+          "createdt": 1200000000000,
+          "updatedt": 1660000000000,
+          "fed_schnum": "27",
+          "web_url": "NA",
+          "year": "SY2025-26"
+        },
+        "geometry": { "x": -93.2, "y": 45.2 }
+      }
+    ],
+    "exceededTransferLimit": false
+  },
+  "district_boundaries": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPolygon",
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "sdorgid": 39999000000,
+          "formid": "9999-03",
+          "sdtype": "03",
+          "sdnumber": "9999",
+          "prefname": "Testville Public School District",
+          "shortname": "Testville",
+          "web_url": "https://example.org/",
+          "sqmiles": 42.5,
+          "acres": 27200.0
+        }
+      }
+    ],
+    "exceededTransferLimit": false
+  },
+  "attendance_areas": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPolygon",
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "sdorgid": 39999000000.0,
+          "sdtype": "03",
+          "sdnumber": "9999",
+          "sdprefname": "Testville Public School District",
+          "elem_orgid": 39999101000.0,
+          "elem_name": "Example Lake Elementary",
+          "elem_multi": "N",
+          "midd_orgid": null,
+          "midd_name": null,
+          "midd_multi": null,
+          "high_orgid": 39999301000.0,
+          "high_name": "Testville High",
+          "high_multi": "N"
+        }
+      }
+    ],
+    "exceededTransferLimit": false
+  }
+}

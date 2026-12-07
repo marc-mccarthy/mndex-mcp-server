@@ -2160,3 +2160,13 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   limit published (automation_allowed unclear, cost_model free); the Met Council's Commons transit layers are
   public domain under Minn. Stat. ch. 13. Verified, live; samples (spec, one stop, routes) and fixture written.
   Next: Part 3 discovery, MDE school report cards and enrollment.
+- 2026-12-07, Part 3 discovery: `mde-schools` and `mde-report-card` (MDE). The Report Card (rc.education.mn.gov)
+  and education.mn.gov answer scripts with a Radware hCaptcha challenge, and public.education.mn.gov
+  (Data Reports and Analytics) timed out on connect, so `mde-report-card` is needs-human (no terms readable, no fee
+  seen; better route: the owner's download of MDE's yearly files or an allowlist; added to docs/access-options.md).
+  MDE's school layers on the Geospatial Commons are free FeatureServers whose license grants "the right to use it
+  for any purpose": 5,904 school program locations (grades, address, NCES id), 1,184 school buildings, 329 district
+  boundaries and 776 attendance areas naming the schools that serve each area. Verified, live; samples and fixture
+  written.
+  Next: Part 3 discovery, NCES Common Core of Data (Minnesota school enrollment, the free route around the
+  Report Card captcha).

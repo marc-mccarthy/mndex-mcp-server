@@ -2681,3 +2681,55 @@
   status: verified
   priority: 2
   notes: 'NexTrip v2 paths (OpenAPI at https://svc.metrotransit.org/swagger/docs/v2/nextrip) - /nextrip/{stop_id} (stops, alerts, departures with actual flag, departure_text, departure_time epoch, route and direction), /nextrip/{route_id}/{direction_id}/{place_code}, /nextrip/routes, /nextrip/directions/{route_id}, /nextrip/stops/{route_id}/{direction_id}, /nextrip/stopid/{street}, /nextrip/vehicles/{route_id}, /nextrip/shape/{route_id}, /nextrip/agencies. Other specs - /swagger/docs/v1/alerts, /swagger/docs/v1/tripplanner, /swagger/docs/v1/schedule. GTFS static https://svc.metrotransit.org/mtgtfs/gtfs.zip; GTFS-realtime feeds listed on https://svc.metrotransit.org/. Stops also on the Commons (public domain) - https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0. Covers Metro Transit and the agencies in its NexTrip (agency_id); /nextrip/agencies lists Metro Transit, Met Council, Minnesota Valley, Maple Grove, Plymouth, SouthWest Transit, Airport (MAC) and University of Minnesota. Live per DATA DESIGN 1 (real-time transit).'
+- id: mde-schools
+  name: MDE school program locations, school buildings, district boundaries and attendance areas (Minnesota Geospatial Commons)
+  agency: Minnesota Department of Education (MDE), published by MnGeo on the Minnesota Geospatial Commons
+  part: 3
+  audience: parents, home buyers, residents, real estate agents, journalists
+  level: state
+  record_type: education
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde
+  auth: none
+  terms_summary: 'School Program Locations licenseInfo - "In obtaining this data from MDE and MnGeo, it is understood that you and/or your organization have the right to use it for any purpose." Asks that changes be documented and that anyone passing the data on provide "appropriate content, limitation, warranty and liability information". No key, fee or rate limit; robots.txt 404.'
+  terms_url: https://gis.data.mn.gov/
+  automation_allowed: yes
+  better_route: none
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: once a school year (layers named SY2025-26; program locations modified 2026-09)
+  incremental_strategy: none needed (live); updatedt per program location if ever stored
+  est_records: 5,904 program locations, 1,184 public school buildings, 329 districts, 776 attendance areas (2026-12-07)
+  join_keys: orgid and formid (MDE district type, number and school number), fed_schnum (NCES school id), sdorgid, countycode (FIPS), point (lat/long) for point-in-polygon district and attendance-area lookups
+  sample_path: samples/mde-schools/
+  fixture_path: fixtures/mde-schools.json
+  status: verified
+  priority: 2
+  notes: 'ArcGIS FeatureServers (maxRecordCount 2000) - struc_school_program_locs, struc_school_buildings, bdry_school_district_boundaries, bdry_school_attendance_areas, plus historical layers (struc_pubschool_2000s, struc_nonpubschool_2000s, struc_schooldistrictctr_2000s, bdry_school_district_1990s). Attendance areas name the elementary, middle and high school serving each area, so a point query answers "which schools serve this address". Live per DATA DESIGN 1 (real ArcGIS /query, nothing joins on it); query with returnGeometry=false to keep polygons out of answers. Report Card data (enrollment, tests, graduation) is mde-report-card.'
+- id: mde-report-card
+  name: MDE Minnesota Report Card and Data Reports and Analytics (enrollment, assessments, graduation, attendance, staff)
+  agency: Minnesota Department of Education (MDE)
+  part: 3
+  audience: parents, home buyers, residents, journalists, school boards
+  level: state
+  record_type: education
+  access_method: none
+  url: https://rc.education.mn.gov/
+  auth: none (but a Radware hCaptcha bot challenge)
+  terms_summary: 'Not readable - rc.education.mn.gov and education.mn.gov answer automated clients with a "Radware Page" hCaptcha challenge (validate.perfdrive.com), and public.education.mn.gov (MDEAnalytics) timed out on connect (2026-12-07). No fee seen; MDE reports download free in a browser.'
+  terms_url: https://education.mn.gov/MDE/Data/
+  automation_allowed: unclear
+  better_route: MDE Data Reports and Analytics files (https://public.education.mn.gov/MDEAnalytics/DataTopic.jsp?TOPICID=2) downloaded by the owner, or a stable download URL or allowlist from MDE; NCES Common Core of Data for enrollment
+  access_mode: stored
+  cost: free in a browser; no automated route
+  cost_model: free
+  update_frequency: yearly (enrollment in the fall, assessments in late summer)
+  incremental_strategy: one file per school year
+  est_records: not measured (no access); one row per school or district per year, about 5,904 program locations in mde-schools
+  join_keys: district type and number, school number (mde-schools formid), NCES school id
+  sample_path: none
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: 'pnpm capture recorded only the bot challenge (captures/mde-report-card/endpoints.json) and the script hint https://rc.education.mn.gov/api/embed/error-page/. Getting around a captcha is out of bounds. Same Radware challenge as mn-licensing-boards.'
