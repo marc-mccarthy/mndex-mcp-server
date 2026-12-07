@@ -2,6 +2,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
+import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-history.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { lookupLicense, lookupLicenseInput } from './tools/lookup-license.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
@@ -148,6 +149,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => personRecords(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_inspection_history',
+    {
+      title: 'Inspection history',
+      description:
+        'Minnesota food inspections (Minneapolis today), newest first, by facility name (whole name or first words, as possible matches), city food license number, street address and city, or statewide parcel id, optionally since a date. Each inspection carries its type, date, score, every violation with its rule, priority, points and inspector comments, its source name, link and as-of date.',
+      inputSchema: inspectionHistoryInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => inspectionHistory(env.DB, args),
   );
   return server;
 }

@@ -1132,3 +1132,18 @@ PART 1 DISCOVERY COMPLETE
   dropped, Biome format); post-test PASS. Next: `inspection_history`.
 - DECISION: `minneapolis-food-inspections` checks daily (one layer-info request) rather than weekly, like
   `minneapolis-permits`, so a run never lands just before the Friday republish and waits a week.
+- 2026-12-07, Part 1 build: `inspection_history` tool chunk. `src/tools/inspection-history.ts` registers
+  `mndex_inspection_history`: food inspections newest first (undated last), removed rows left out, by facility name
+  (through `normalizeName`, whole name or first whole words), city food license number (case-insensitive), street
+  address and city (through `normalizeAddress`) or state_pin, all combinable, optionally since a date; 1 to 100 per
+  page with a `next_cursor` keyset on (inspected_on or '', id). Each inspection carries its violations in order and
+  its source; name and address lookups add a possible-match notice (HARD RULE 6). 10 tests pass
+  (inspection-history, server); 100% coverage of the new file; lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL
+  (unreachable `?? null` branch: fixed), PASS; post-test PASS. Not taken: indexes on `address_norm` and
+  `facility_license_ref`, since the table holds about 7,500 rows. Every Part 1 tool in docs/tool-ideas.md is now
+  registered. Next: the verified Part 1 sources with no ingester and no `BLOCKED:` line, before "PART 1 COMPLETE":
+  `hennepin-septic`, `bloomington-permits`, `burnsville-permits`, `moorhead-permits`, `ramsey-county-opportunities`,
+  `dakota-county-bids`, `rochester-bids`, `brooklyn-park-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`,
+  `eagan-bids`, `burnsville-bids`, `coon-rapids-bids`, `apple-valley-bids`, `minnetonka-bids`, `st-louis-park-bids`,
+  `moorhead-bids`. Also: `person_records` gives a null summary for the new `facility` rows (inspections); add one.

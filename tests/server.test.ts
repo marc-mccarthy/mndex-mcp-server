@@ -41,6 +41,7 @@ describe('mndex_status', () => {
       'mndex_lookup_license',
       'mndex_contract_awards_for',
       'mndex_person_records',
+      'mndex_inspection_history',
     ]);
     for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
   });
