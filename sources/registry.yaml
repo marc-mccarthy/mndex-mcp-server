@@ -1892,9 +1892,9 @@
   access_mode: stored
   cost: free
   cost_model: free
-  update_frequency: as posted (2 postings listed on 2026-12-06, both closed in 2026-02)
-  incremental_strategy: daily read of the one list page; detail page per new record id (bid_detail_T5_R<id>.php); removed_at when a posting leaves the list
-  est_records: 2 listed on 2026-12-06; record ids reach 25, and removed postings (id 23) stay reachable
+  update_frequency: as posted (19 postings in the saved list, record ids 14 to 39; one open, closing 2026-12-18)
+  incremental_strategy: daily read of the one list page and every listed posting's detail page (bid_detail_T5_R<id>.php); removed_at when a posting leaves the list
+  est_records: 19 listed in the saved list page; expired postings stay listed for months
   join_keys: city project number in the summary (PR-20-003), QuestCDN project number in the detail, agency (City of Shakopee)
   sample_path: samples/shakopee-bids/
   fixture_path: fixtures/shakopee-bids.json

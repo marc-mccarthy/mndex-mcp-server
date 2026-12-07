@@ -1,6 +1,6 @@
 # Shakopee RFPs and Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Shakopee posts its requests for proposals and bids on one page of its Revize CMS website:
 <https://shakopeemn.gov/business_development/rfps_bids.php>. "Non-transportation bids are also published in
@@ -35,15 +35,20 @@ to the bid PDF under `/Documents/Business And Development/RFPs Bids/`, the Quest
 
 ## Size and freshness (2026-12-06)
 
-- 2 postings listed: record 25, Valley Crest Park Improvement Project No. PR-20-003 (posted 2026-01-22, due
-  2026-02-05), and record 24, the SS4A Safety Action Plan RFP (posted 2026-01-08, due 2026-02-11).
-- Record ids reach 25. Record 23 (Schroeder House and Livery Rehabilitation) is off the list but its detail page
-  still loads; record 1 is a 404.
+- The saved list (`samples/shakopee-bids/rfps_bids.html`) has 19 postings, record ids 14 to 39, newest first:
+  record 39, City of Shakopee Facilities Study (opening 2026-11-18, closing 2026-12-18 4:30 PM), down to record
+  14 (closing 2025-09-03). Expired postings stay listed for months, among them record 25, Valley Crest Park
+  Improvement Project No. PR-20-003 (opening 2026-01-22, closing 2026-02-05), and record 24, the SS4A Safety
+  Action Plan RFP. The two columns are headed "Opening Date/Time" and "Closing Date/Time"; an opening cell can
+  have no time (`November 18, 2026 :`).
+- Record 1 is a 404.
 
 ## Ingestion notes
 
-Daily: read the list; fetch the detail page for each new record id; set `removed_at` when a posting leaves the
-list. The source has few postings, so priority 3.
+`src/ingest/shakopee-bids.ts`, daily: read the list, fetch every listed posting's detail page (a few dozen pages
+a day at most, so changed ad text and documents are caught), and set `removed_at` when a posting leaves the list.
+A posting is `open` until its closing time passes. The ad text names a city contact with an email; the email is
+dropped, the name and phone are kept as published. Priority 3.
 
 ## Join keys
 

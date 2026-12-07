@@ -1,28 +1,10 @@
 {
   "source": "https://shakopeemn.gov/business_development/rfps_bids.php",
-  "fetched_at": "2026-01-02T12:00:00Z",
-  "postings": [
-    {
-      "record_id": 901,
-      "title": "Advertisement for Bid",
-      "summary": "Example Park Improvement Project No. PR-99-001",
-      "posted": "January 05, 2027 8:00 AM",
-      "due": "January 26, 2027 10:00 AM",
-      "detail_url": "https://shakopeemn.gov/bid_detail_T5_R901.php",
-      "detail_text": "The City of Shakopee is soliciting bids for the construction of Example Park. Plans will be available January 5, 2027 at www.questcdn.com (Quest project #99999999).",
-      "document_urls": ["https://shakopeemn.gov/Documents/Business And Development/RFPs Bids/Advertisement For Bids-Example Park.pdf"],
-      "questcdn_project": "99999999"
-    },
-    {
-      "record_id": 902,
-      "title": "Request for Proposals-City of Shakopee Sample Planning Study",
-      "summary": "Addendum #1",
-      "posted": "January 08, 2027 8:00 AM",
-      "due": "February 11, 2027 2:00 PM",
-      "detail_url": "https://shakopeemn.gov/bid_detail_T5_R902.php",
-      "detail_text": "The City of Shakopee requests proposals for a sample planning study.",
-      "document_urls": [],
-      "questcdn_project": null
-    }
-  ]
+  "note": "Synthetic: the RFPs & Bids list page and each posting's detail page (keyed by record id), in the markup of the real pages in samples/shakopee-bids/.",
+  "page_html": "<html><head><title>RFPs &amp; Bids</title></head><body>\n<h1 id=\"page-title\">RFPs &amp; Bids</h1>\n<table width=\"100%\" style=\"font-size:14px;\" class=\"rpfbids\">\n<tbody>\n<tr bgcolor=\"#000\" id=\"rz-rpfbids-row\"><td width=\"50%\"><b>Description</b></td><td width=\"25%\"><b>Opening Date/Time</b></td><td width=\"25%\"><b>Closing Date/Time</b></td></tr>\n<tr><td colspan=\"3\">\n<table border=\"0\" width=\"100%\">\n<tbody>\n<tr>\n  <td width=\"50%\">\n    <a name=\"rfpbid_rz903\"></a>\n    <script language=\"JavaScript\" type=\"text/JavaScript\">\n    RZ.module = 'rfpbid'; RZ.template = '*none*'; RZ.recordid = '903';\n    if (typeof RZaction != 'undefined') RZaction('edititem');\n    </script>\n      \t<a href=\"https://shakopeemn.gov/bid_detail_T5_R903.php\">Example Facilities Study</a>\n    <br>\n\t\t  \n\n  </td>\n  <td width=\"25%\" align=\"center\">\n    January 10, 2099\n    :\n  </td>\n  <td width=\"25%\" align=\"center\">\n    January 30, 2099\n  </td>\n</tr>\n<tr><td colspan=\"3\"><hr width=\"100%\" color=\"000066\"></td></tr>\n</tbody>\n</table>\n<table border=\"0\" width=\"100%\">\n<tbody>\n<tr>\n  <td width=\"50%\">\n    <a name=\"rfpbid_rz902\"></a>\n    <script language=\"JavaScript\" type=\"text/JavaScript\">\n    RZ.module = 'rfpbid'; RZ.template = '*none*'; RZ.recordid = '902';\n    if (typeof RZaction != 'undefined') RZaction('edititem');\n    </script>\n      \t<a href=\"https://shakopeemn.gov/bid_detail_T5_R902.php\">Request for Proposals-City of Shakopee Sample Planning Study</a>\n    <br>\n\t\t  Addendum #1\n\n  </td>\n  <td width=\"25%\" align=\"center\">\n    January 08, 2099\n    8:00\n    AM\n  </td>\n  <td width=\"25%\" align=\"center\">\n    February 11, 2099\n    2:00\n    PM\n  </td>\n</tr>\n<tr><td colspan=\"3\"><hr width=\"100%\" color=\"000066\"></td></tr>\n</tbody>\n</table>\n<table border=\"0\" width=\"100%\">\n<tbody>\n<tr>\n  <td width=\"50%\">\n    <a name=\"rfpbid_rz901\"></a>\n    <script language=\"JavaScript\" type=\"text/JavaScript\">\n    RZ.module = 'rfpbid'; RZ.template = '*none*'; RZ.recordid = '901';\n    if (typeof RZaction != 'undefined') RZaction('edititem');\n    </script>\n      \t<a href=\"https://shakopeemn.gov/bid_detail_T5_R901.php\">Advertisement for Bid</a>\n    <br>\n\t\t  Example Park Improvement Project No. PR-99-001\n\n  </td>\n  <td width=\"25%\" align=\"center\">\n    January 05, 2099\n    8:00\n    AM\n  </td>\n  <td width=\"25%\" align=\"center\">\n    January 26, 2099\n    10:00\n    AM\n  </td>\n</tr>\n<tr><td colspan=\"3\"><hr width=\"100%\" color=\"000066\"></td></tr>\n</tbody>\n</table>\n</td></tr>\n</tbody>\n</table>\n</body></html>\n",
+  "posts": {
+    "901": "<html><head><title>Advertisement for Bid</title></head><body>\n<div id=\"entry\"><h1 id=\"page-title\">\n\nAdvertisement for Bid</h1>\n<main id=\"freeform-main\" class=\"has-edit-buttons\">\n<div id=\"post\" class=\"clearfix\">\n<div class=\"rz-btns-container\">\n\t<script language=\"JavaScript\" type=\"text/JavaScript\">\n\t\tRZ.module = 'rfpbid';\n\t\tif (typeof RZaction != 'undefined') RZaction('editform');\n\t</script>\n</div>\n\n\tThe City of Shakopee is soliciting <a href= \"https://shakopeemn.gov/Documents/Business And Development/RFPs Bids/Advertisement For Bids-Example Park.pdf?t=209901011200000\"  target=\"_blank\"  >bids</a> for the construction of Example Park. Plans will be available January 5, 2099 at <a href=\"http://www.questcdn.com\" target=\"_blank\">www.questcdn.com</a> (Quest project #99999999).<br /><br />Questions should be directed to Sam Example, Planner at 952-555-0100 or <a href=\"mailto:sexample@example.gov\" target=\"_blank\">sexample@Example.gov</a><a rel=\"noopener\" href=\"mailto:other@example.gov\" target=\"_blank\"></a>.\n\n\t\t\t\t\t\t</div><!-- /#post -->\n</main></div></body></html>\n",
+    "902": "<html><head><title>Request for Proposals-City of Shakopee Sample Planning Study</title></head><body>\n<div id=\"entry\"><h1 id=\"page-title\">Request for Proposals-City of Shakopee Sample Planning Study</h1>\n<main id=\"freeform-main\" class=\"has-edit-buttons\">\n<div id=\"post\" class=\"clearfix\">\n<div class=\"rz-btns-container\">\n</div>\n\n\tThe City of Shakopee requests proposals for a sample planning study. Send questions to planning@example.gov.\n\n\t\t\t\t\t\t</div><!-- /#post -->\n</main></div></body></html>\n",
+    "903": "<html><head><title>Example Facilities Study</title></head><body>\n<div id=\"entry\"><h1 id=\"page-title\">Example Facilities Study</h1>\n<main id=\"freeform-main\" class=\"has-edit-buttons\">\n<div id=\"post\" class=\"clearfix\">\n<div class=\"rz-btns-container\">\n</div>\n\n\tThe City of Shakopee is looking for a firm to study its example facilities.\n\n\t\t\t\t\t\t</div><!-- /#post -->\n</main></div></body></html>\n"
+  }
 }

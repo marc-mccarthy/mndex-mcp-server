@@ -1389,3 +1389,19 @@ PART 1 DISCOVERY COMPLETE
   logis-epermits); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean. Verifier: pre-test PASS;
   post-test PASS. Removed the fix-first paragraph from docs/discovery-prompt.md.
   Next: `shakopee-bids`, `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.
+- 2026-12-07, Part 1 build: `shakopee-bids` ingestion chunk. `src/ingest/shakopee-bids.ts` reads the City of
+  Shakopee RFPs & Bids table (Revize CMS) daily and every listed posting's detail page, keyed by Revize record id:
+  link text as title, `Project No.` in the summary as `agency_number`, opening date as `posted_at`, closing date and
+  time as `due_at` (`due_text` with no time; closed once past, as expired postings stay listed), summary and ad text
+  (contact emails dropped, per the source doc) as description, `Quest project #` as `questcdn_id`, PDF links as
+  documents, type from the title then the text (else null). Unlisted postings marked removed; a page with no table, a
+  failed detail fetch or a detail page with no posting text throws before anything is written. Fixture rewritten as
+  a synthetic list page and detail pages; checked against the saved pages (19 postings, record 25 parsed in full).
+  39 tests pass (shakopee-bids, ingest-scheduler, new-bids, search-bids); lint (the known `useMathMinMax` hint only),
+  `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier: pre-test FAIL (Biome format; untested branches for
+  missing date cells and an untitled PDF link: tested), PASS; post-test PASS.
+  DECISION: every listed posting's detail page is read daily, not only new ones, so changed ad text and documents
+  are caught; the list holds a few dozen postings at most.
+  DECISION: the source doc and registry said 2 postings were listed, but the saved list page has 19 (ids 14 to 39,
+  one open); both now describe the saved page.
+  Next: `shakopee-permits`, `maplewood-permits`, `cottage-grove-permits`, `roseville-permits`.
