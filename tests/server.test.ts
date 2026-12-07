@@ -36,6 +36,7 @@ describe('mndex_status', () => {
       'mndex_search_bids',
       'mndex_license_changes',
       'mndex_contractor_profile',
+      'mndex_property_profile',
     ]);
     for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(true);
   });

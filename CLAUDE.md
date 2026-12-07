@@ -19,7 +19,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env)` registers the tools: `mndex_status`, which also reports each
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
-  `mndex_license_changes` and `mndex_contractor_profile`.
+  `mndex_license_changes`, `mndex_contractor_profile` and `mndex_property_profile`.
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `result.ts` builds results
   and errors; `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`

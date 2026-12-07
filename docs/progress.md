@@ -1049,3 +1049,18 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: `contractor_profile` matches permits, awards and bids on each table's own normalized name column, not
   through people_index, since those columns are filled from the same `normalizeName` and are indexed; people_index
   stays for `person_records`.
+- 2026-12-06, Part 1 build: `property_profile` tool chunk. `src/tools/property-profile.ts` registers
+  `mndex_property_profile`: one property by `state_pin` or by street address and city (exactly one; the address goes
+  through `normalizeAddress`, as the parcel and permit ingesters do). It gives the parcel(s) (removed ones last) with
+  owner, taxpayer, values and tax in dollars, use, building, legal, centroid and sale history from parcel_sales;
+  permits (removed left out, with their permit_contacts) and inspections (removed left out) matched by the parcels'
+  `state_pin` or `address_norm`. Every row says how it matched (`state_pin`, `address`, or in address mode
+  `state_pin_of_possible_match`), and a notice says address matches are possible matches (HARD RULE 6). Each section
+  holds up to `limit` (1 to 25) rows, newest first, with a `more` flag; lists go to SQL as JSON through `json_each`.
+  13 tests pass (property-profile, server); 100% coverage of the new file; lint (the known `useMathMinMax` hint only)
+  and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL
+  (Biome format: fixed), PASS (note taken: rows found through an address-matched parcel's PIN were labelled as sure,
+  now `state_pin_of_possible_match`), PASS after that change; post-test PASS. Not taken: capping sale history, since
+  it is bounded by at most 25 parcels and a few sales each. Next: `new_permits`.
+- DECISION: `property_profile` does not list inspection violations; `inspection_history` will. No inspections
+  source is ingested yet, so that section stays empty until one is.

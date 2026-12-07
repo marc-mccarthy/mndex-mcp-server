@@ -3,6 +3,7 @@ import type { Env } from './env.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
+import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
 
@@ -88,6 +89,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => contractorProfile(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_property_profile',
+    {
+      title: 'Property profile',
+      description:
+        'One Minnesota property by statewide parcel id (state_pin) or street address and city: owner and taxpayer, market value and tax, use and building, sale history, permits and inspections, newest first. Rows matched by address are possible matches. Each row carries its source name, link and as-of date.',
+      inputSchema: propertyProfileInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => propertyProfile(env.DB, args),
   );
   return server;
 }
