@@ -1632,3 +1632,15 @@ PART 1 COMPLETE
   DECISION: the local config pins `compatibility_date` 2026-11-01 and `nodejs_compat`, the values the config tests
   use, since the real ones live in 1Password.
   Next: finish PAID LAUNCH (move the plan's lasting content to README.md and docs/, delete the plan).
+- 2026-12-07, PAID LAUNCH: wrap-up. Every chunk is done and `pnpm local:smoke` passes. The plans and prices moved to
+  README.md (Use); the billing, metering, alerts and public pages design, local testing and the owner's launch steps
+  moved to the new docs/billing.md; docs/plans/paid-launch.md is deleted. CLAUDE.md and docs/schema/normalized.md
+  now point to docs/billing.md. README Status now says Part 1 and the paid launch are built, with eleven read tools.
+  NEEDS-HUMAN: create the Stripe account, the Pro and Business products with monthly prices, and their Payment Links
+  (dashboard: Product catalog, then Payment Links); store the secret key and webhook secret in 1Password (MNdex item).
+  NEEDS-HUMAN: apply `migrations/0008_billing.sql` and `migrations/0009_alerts.sql` to the remote D1 database with
+  `pnpm exec wrangler d1 migrations apply <D1_DATABASE_NAME> --remote`, then run `pnpm local:smoke` and
+  `pnpm worker:deploy`. Deploy from 76a111e or later: before it, local workerd refused to start the Worker
+  because of the `MCP_PATH` export.
+  Next: Part 2 discovery, starting with the Secretary of State business data terms.
+PAID LAUNCH COMPLETE

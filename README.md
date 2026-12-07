@@ -15,14 +15,14 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Part 1 discovery is done and its build is under way: the database tables are in `migrations/`, described
+Part 1 and the paid launch are built; Part 2 is next. The database tables are in `migrations/`, described
 in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. An hourly Cron Trigger loads
 each source on its own schedule; the first is the Department of Labor and Industry's nightly contractor
 license export. `pnpm discover` runs discovery and then the build for each part unattended, from
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server has ten tools so far: `mndex_status` reports the version, whether the database answers, and how
+server has eleven read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
 fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
 county, city, category, type or keyword; `mndex_search_bids` searches open and past bids by those filters
 plus status, due-date window and bid number; `mndex_license_changes` lists DLI licenses added, changed,
@@ -47,10 +47,16 @@ The Worker's home page (`/`) lists the plans, every data source with its as-of d
 claude.ai, Claude Code and Claude Desktop. `/signup` takes an email and shows a Free API key once (3 signups a day
 per IP), with Subscribe links that upgrade that key. `/terms` and `/privacy` hold the terms and what is stored.
 
+| Plan | Price | Tool calls per day | Watch items | API keys |
+| --- | --- | --- | --- | --- |
+| Free | $0 | 25 | 0 | 1 |
+| Pro | $29 a month | 2,000 | 250 | 1 |
+| Business | $99 a month | 20,000 | 2,500 | 5 |
+
 Add the server's `/mcp` URL as a custom connector in Claude (Settings → Connectors). It speaks MCP
 over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a day per IP. With an API key,
 send `Authorization: Bearer <key>` or use `/mcp/k/<key>` as the connector URL, and the key's plan sets the
-daily limit (Free 25, Pro 2,000, Business 20,000). `mndex_status` is never counted. Over the limit, a tool
+daily limit. `mndex_status` is never counted. Over the limit, a tool
 answers with an error that names the limit and the reset time (midnight UTC).
 
 Pro and Business are paid through Stripe Payment Links (`PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in
@@ -65,6 +71,8 @@ parcel changes, contract awards, new matching bids and permits), up to the last 
 `mndex_watch_list` and `mndex_watch_remove` manage the list. `mndex_alert_webhook` sets an HTTPS URL that receives
 the same alerts as a POST after each ingest run, signed with a secret shown once: the `MNdex-Signature` header is
 `t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
+
+How billing, metering and alerts work, and the owner's launch steps, are in `docs/billing.md`.
 
 ## Develop
 

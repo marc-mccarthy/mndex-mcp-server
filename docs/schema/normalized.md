@@ -208,7 +208,7 @@ permit contacts 2.0M, licenses 0.3M, awards and bidders 40,000) at 170 B, about 
 ### Billing (paid launch)
 
 Customer tables, not public records, so no provenance columns (`migrations/0008_billing.sql`, `0009_alerts.sql`; plans and limits
-in `src/billing/plans.ts`, design in `docs/plans/paid-launch.md`).
+in `src/billing/plans.ts`, design in `docs/billing.md`).
 
 - `customers`: `id`, `email`, `plan` (`free` | `pro` | `business`), `stripe_customer_id` (unique),
   `stripe_subscription_id`, `webhook_url`, `webhook_secret`, `created_at`, `updated_at`.
