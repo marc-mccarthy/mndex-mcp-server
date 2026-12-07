@@ -88,8 +88,8 @@ plan, and Stripe keeps only a fee per payment.
   or permit search by words, county or city. `src/billing/alerts.ts` has one SQL query per kind.
 - Ingestion stamps every row with its tick's start but commits over up to 10 minutes, so alerts end at
   `ingest_ticks.finished_tick_at`, the start of the last finished tick.
-- Each item has two cursors: `checked_at` for `mndex_alerts` (pull) and `pushed_at` for the webhook (push), so one
-  never uses up the other's alerts. An item lists at most 100 changes per window, newest first; with `more: true`
+- Each item has three cursors: `checked_at` for `mndex_alerts` (pull), `pushed_at` for the webhook (push) and
+  `emailed_at` for email, so one never uses up another's alerts. An item lists at most 100 changes per window, newest first; with `more: true`
   its `since` points the caller to the read tools for the rest.
 - `mndex_alerts` checks 25 items a call (up to 50), least recently checked first, and reports `items_pending`.
 - `mndex_alert_webhook` sets or clears one HTTPS URL and returns a new `whsec_` secret once. The host must be a
@@ -98,7 +98,17 @@ plan, and Stripe keeps only a fee per payment.
   `pushAlerts` POSTs new alerts to at most 25 customers (picked at random, so failing webhooks cannot hold every
   slot), 100 items each, with `MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. A failed
   POST (non-2xx, redirect or 10-second timeout) is logged and retried next tick.
-- Email alerts are a later step, since sending email may cost money.
+- `mndex_alert_email` sets or clears one plain address (at most 254 characters) in `customers.alert_email`; setting
+  one needs a paid plan. Email is off unless the Worker has the `EMAIL` `send_email` binding and a non-empty
+  `EMAIL_FROM`, which `scripts/wrangler.mjs` adds only when `EMAIL_FROM` in `app.env` is set; while it is off the
+  tool still saves the address and says delivery is not switched on yet. After each tick, after `pushAlerts`,
+  `emailAlerts` (`src/billing/alert-email.ts`) emails at most 4 customers (picked at random) one digest each, 100
+  items each, through Cloudflare Email Service: subject `MNdex: <n> new alerts`, plain text and escaped HTML, each
+  change with its source name, link and as-of date, and a footer saying to call `mndex_alert_email` with no email to
+  stop. A customer gets at most one digest per 24 hours (`customers.alert_emailed_at`, the last send). Items with no
+  new alerts move their cursor without an email. The cursors move only after a successful send; a failed send is
+  logged without the address and retried next tick. 4 a tick keeps the tick inside its D1 query limit and the email
+  count at most 96 a day, inside the 3,000 a month included.
 
 ## Public pages
 
@@ -110,8 +120,9 @@ Plain HTML from the Worker (`src/pages/public.ts`, `src/billing/signup.ts`, `src
 - `/terms`: data comes as-is from public sources and is not an official record; MNdex is not a consumer reporting
   agency, and customers may not use it to decide eligibility for employment, housing, credit or insurance (FCRA);
   name matches are possible matches only; each source's license and attribution apply.
-- `/privacy`: what is stored (email, Stripe customer id, key hash, watch items, daily call counts under an unsalted
-  hash of the IP, deleted after 2 days), and that conversations with the customer's AI assistant never reach MNdex.
+- `/privacy`: what is stored (email, Stripe customer id, key hash, watch items, the alert email address only when
+  the customer sets one and used only for alert digests, daily call counts under an unsalted hash of the IP, deleted
+  after 2 days), and that conversations with the customer's AI assistant never reach MNdex.
 - `/billing`: see Stripe above.
 - Every HTML page sends `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`.
 
@@ -142,4 +153,6 @@ Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp
 4. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
    (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
    `customer.subscription.deleted`.
-5. Send the connector link to the first prospects.
+5. To switch on email alerts, onboard a domain in Cloudflare Email Service and set `EMAIL_FROM` in `app.env` (for
+   example `alerts@<domain>`), then deploy.
+6. Send the connector link to the first prospects.

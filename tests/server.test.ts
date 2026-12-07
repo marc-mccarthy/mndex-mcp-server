@@ -33,7 +33,7 @@ const statusText = (database: string, sources: unknown[] = []) => [
 describe('mndex_status', () => {
   it('is listed with the other tools, all read-only but the ones that change the watch list or webhook', async () => {
     const { tools } = await callStatus(envWith(NO_SOURCES));
-    const writers = ['mndex_watch_add', 'mndex_watch_remove', 'mndex_alerts', 'mndex_alert_webhook'];
+    const writers = ['mndex_watch_add', 'mndex_watch_remove', 'mndex_alerts', 'mndex_alert_webhook', 'mndex_alert_email'];
     expect(tools.tools.map((tool) => tool.name)).toEqual([
       'mndex_status',
       'mndex_new_bids',
@@ -65,6 +65,7 @@ describe('mndex_status', () => {
       'mndex_watch_remove',
       'mndex_alerts',
       'mndex_alert_webhook',
+      'mndex_alert_email',
     ]);
     for (const tool of tools.tools) expect(tool.annotations?.readOnlyHint, tool.name).toBe(!writers.includes(tool.name));
   });

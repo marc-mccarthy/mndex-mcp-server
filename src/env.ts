@@ -9,4 +9,7 @@ export interface Env {
   BUSINESS_PAYMENT_LINK: string;
   STRIPE_SECRET_KEY: string;
   STRIPE_WEBHOOK_SECRET: string;
+  // Email alerts stay off unless both are set: the send_email binding and the sender address.
+  EMAIL?: SendEmail;
+  EMAIL_FROM?: string;
 }

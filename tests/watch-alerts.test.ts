@@ -1,10 +1,12 @@
 import { createHmac } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { alertDigest, emailAlerts } from '../src/billing/alert-email.js';
 import { ITEMS_PER_CUSTOMER, pushAlerts, signWebhook } from '../src/billing/alert-webhook.js';
 import { CHANGES_PER_ITEM, recordFinishedTick } from '../src/billing/alerts.js';
 import { createCustomer } from '../src/billing/keys.js';
 import type { Caller } from '../src/billing/metering.js';
 import { PLANS, type PlanId } from '../src/billing/plans.js';
+import type { Env } from '../src/env.js';
 import { ANONYMOUS, callTool, failingDb, type ToolResult } from './bid-rows.js';
 import { createTestDb } from './d1.js';
 
@@ -227,6 +229,244 @@ describe('mndex_alert_webhook', () => {
     expect(errorText(await callTool(broken, 'mndex_alert_webhook', {}, undefined, pro))).toBe(DATABASE_FAILED);
     expect(log).toHaveBeenCalledWith('[mndex] alert_webhook failed: D1 down');
     log.mockRestore();
+  });
+});
+
+const fakeEmail = (send: SendEmail['send'] = async () => ({ messageId: 'm1' })) => ({ send: vi.fn(send) }) as unknown as SendEmail;
+const EMAIL_ENV = (email: SendEmail = fakeEmail()) => ({ EMAIL: email, EMAIL_FROM: ' alerts@mndex.example ' });
+
+describe('mndex_alert_email', () => {
+  const callEmail = (caller: Caller, args: Record<string, unknown> = {}, env: Partial<Env> = EMAIL_ENV()) =>
+    callTool(db, 'mndex_alert_email', args, undefined, caller, env);
+  const stored = (caller: Caller) =>
+    db.prepare('SELECT alert_email FROM customers WHERE id = ?').bind(caller.customerId).first('alert_email');
+
+  it('sets a plain address and clears it', async () => {
+    const pro = await customer();
+    expect(body(await callEmail(pro, { email: ' pat@mail.example.com ' }))).toEqual({
+      alert_email: 'pat@mail.example.com',
+      notice: 'New alerts go to this address as one digest at most once a day. Call mndex_alert_email with no email to stop.',
+    });
+    expect(await stored(pro)).toBe('pat@mail.example.com');
+    expect(body(await callEmail(pro))).toEqual({ alert_email: null });
+    expect(await stored(pro)).toBeNull();
+  });
+
+  it('saves the address but says delivery is off when the server has no EMAIL binding or sender', async () => {
+    const pro = await customer();
+    for (const env of [{}, { EMAIL: fakeEmail(), EMAIL_FROM: ' ' }, { EMAIL_FROM: 'alerts@mndex.example' }]) {
+      expect(body(await callEmail(pro, { email: 'pat@example.com' }, env)).notice).toMatch(
+        /^The address is saved, but email delivery is not switched on yet on this server/,
+      );
+    }
+    expect(await stored(pro)).toBe('pat@example.com');
+  });
+
+  it('refuses anything but one plain address, and an address over 254 characters', async () => {
+    const pro = await customer();
+    for (const email of [
+      '',
+      'pat',
+      'pat@',
+      '@example.com',
+      'pat@example',
+      'pat@example.com, eve@example.com',
+      'Pat <pat@example.com>',
+      'pat@exa mple.com',
+      'pat@[127.0.0.1]',
+    ]) {
+      expect(errorText(await callEmail(pro, { email }))).toBe('email must be one plain address, like name@example.com');
+    }
+    expect(errorText(await callEmail(pro, { email: `${'a'.repeat(243)}@example.com` }))).toMatch(/254/);
+    expect(await stored(pro)).toBeNull();
+  });
+
+  it('needs a key, and a paid plan to set an address', async () => {
+    expect(errorText(await callEmail(ANONYMOUS))).toMatch(/^Watchlists need an API key/);
+    const free = await customer('free');
+    expect(errorText(await callEmail(free, { email: 'pat@example.com' }))).toMatch(/need the Pro or Business plan/);
+    expect(await stored(free)).toBeNull();
+    expect(body(await callEmail(free))).toEqual({ alert_email: null });
+  });
+
+  it('reports a database failure as a tool error', async () => {
+    const pro = await customer();
+    const broken = { prepare: () => ({ bind: () => ({ run: () => Promise.reject(new Error('D1 down')) }) }) } as unknown as D1Database;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(errorText(await callTool(broken, 'mndex_alert_email', {}, undefined, pro))).toBe(DATABASE_FAILED);
+    expect(log).toHaveBeenCalledWith('[mndex] alert_email failed: D1 down');
+    log.mockRestore();
+  });
+});
+
+describe('alertDigest', () => {
+  const source = { id: 'mndot-lettings', name: 'MnDOT <Lettings>', link: 'https://x.example/?a=1&b=2', as_of: TICK };
+  const change = (fields: Record<string, unknown>) => ({ record: 'bid', change: 'new', at: TICK, source, ...fields });
+  const digest = alertDigest(
+    [
+      {
+        watch: { id: 1, kind: 'bid_search', value: '', county_fips: '27053', city: 'Edina' },
+        since: CREATED,
+        changes: [change({ title: 'Bridge <script>alert("x")</script> & deck' })],
+        more: true,
+      },
+      {
+        watch: { id: 2, kind: 'license_number', value: 'BC1', county_fips: null, city: null },
+        since: CREATED,
+        changes: [
+          change({
+            record: 'license',
+            change: 'status_changed',
+            license_number: 'BC1',
+            name: "O'Brien Co",
+            old_value: 'issued',
+            new_value: 'expired',
+          }),
+          change({ record: 'license', change: 'added', license_number: 'BC1', old_value: null, new_value: 'issued' }),
+          change({ record: 'license', change: 'removed', license_number: 'BC1', old_value: 'issued', new_value: null }),
+        ],
+        more: false,
+      },
+    ],
+    TICK,
+  );
+
+  it('counts every change in the subject', () => {
+    expect(digest.subject).toBe('MNdex: 4 new alerts');
+  });
+
+  it('lists each watch item and each change with its source name, link and as-of date, then how to stop', () => {
+    expect(digest.text).toBe(
+      `New MNdex alerts up to ${TICK}.
+
+bid search: (any) (county 27053, Edina)
+- bid new: Bridge <script>alert("x")</script> & deck
+  MnDOT <Lettings>, as of ${TICK}: https://x.example/?a=1&b=2
+More changes than fit here; call mndex_alerts or the read tools for the rest.
+
+license number: BC1
+- license status changed (issued to expired): O'Brien Co, BC1
+  MnDOT <Lettings>, as of ${TICK}: https://x.example/?a=1&b=2
+- license added (none to issued): BC1
+  MnDOT <Lettings>, as of ${TICK}: https://x.example/?a=1&b=2
+- license removed (issued to none): BC1
+  MnDOT <Lettings>, as of ${TICK}: https://x.example/?a=1&b=2
+
+To stop these emails, call mndex_alert_email with no email.
+`,
+    );
+  });
+
+  it('escapes every value in the HTML', () => {
+    expect(digest.html).toContain('<li>bid new: Bridge &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; deck<br>');
+    expect(digest.html).toContain(`<a href="https://x.example/?a=1&amp;b=2">MnDOT &lt;Lettings&gt;, as of ${TICK}</a>`);
+    expect(digest.html).toContain('O&#39;Brien Co');
+    expect(digest.html).toContain('<h2>bid search: (any) (county 27053, Edina)</h2>');
+    expect(digest.html).toContain('<p>To stop these emails, call mndex_alert_email with no email.</p>');
+    expect(digest.html).not.toContain('<script>');
+  });
+});
+
+describe('emailAlerts', () => {
+  async function optedIn(plan: PlanId = 'pro', email = 'pat@example.com') {
+    const caller = await customer(plan);
+    await db.prepare('UPDATE customers SET alert_email = ? WHERE id = ?').bind(email, caller.customerId).run();
+    return caller;
+  }
+  const marks = () => db.prepare('SELECT customer_id, emailed_at FROM watch_items ORDER BY id').raw();
+  const sentAt = (caller: Caller) =>
+    db.prepare('SELECT alert_emailed_at FROM customers WHERE id = ?').bind(caller.customerId).first('alert_emailed_at');
+
+  it('does nothing while email is off, not even a query', async () => {
+    const email = fakeEmail();
+    const broken = {
+      prepare: () => {
+        throw new Error('no query expected');
+      },
+    } as unknown as D1Database;
+    await emailAlerts({ DB: broken } as Env);
+    await emailAlerts({ DB: broken, EMAIL: email } as Env);
+    await emailAlerts({ DB: broken, EMAIL: email, EMAIL_FROM: ' ' } as Env);
+    await emailAlerts({ DB: broken, EMAIL_FROM: 'alerts@mndex.example' } as Env);
+    expect(email.send).not.toHaveBeenCalled();
+  });
+
+  it('does nothing before the first finished tick', async () => {
+    const email = fakeEmail();
+    await watch(await optedIn(), 'parcel_pin', '27053-P1');
+    await emailAlerts({ DB: db, ...EMAIL_ENV(email) } as Env);
+    expect(email.send).not.toHaveBeenCalled();
+  });
+
+  it('emails each opted-in paid customer one digest, then waits 24 hours before the next', async () => {
+    const pro = await optedIn();
+    const free = await optedIn('free', 'free@example.com');
+    const quiet = await optedIn('business', 'quiet@example.com');
+    const unset = await customer();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await watch(free, 'parcel_pin', '27053-P1');
+    await watch(quiet, 'parcel_pin', 'QUIET');
+    await watch(unset, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const email = fakeEmail();
+    const env = { DB: db, ...EMAIL_ENV(email) } as Env;
+    await emailAlerts(env);
+    expect(email.send).toHaveBeenCalledOnce();
+    const [message] = vi.mocked(email.send).mock.calls[0] as [EmailMessageBuilder];
+    expect(message).toMatchObject({ to: 'pat@example.com', from: 'alerts@mndex.example', subject: 'MNdex: 2 new alerts' });
+    expect(message.text).toContain('parcel changed: 27053-P1');
+    expect(await marks()).toEqual([
+      [pro.customerId, TICK],
+      [free.customerId, null],
+      [quiet.customerId, TICK],
+      [unset.customerId, null],
+    ]);
+    expect(await sentAt(pro)).toBe(CREATED);
+    expect(await sentAt(quiet)).toBeNull();
+
+    const later = '2026-12-07T12:00:00Z';
+    await insert('permits', {
+      source_id: 'logis-epermits',
+      ...PROVENANCE,
+      source_record_id: 'R9',
+      permit_number: 'R9',
+      first_seen_at: later,
+      changed_at: later,
+      status: 'issued',
+      state_pin: '27053-P1',
+    });
+    vi.setSystemTime(new Date(later));
+    await recordFinishedTick(db, later);
+    await emailAlerts(env);
+    expect(email.send).toHaveBeenCalledOnce();
+
+    vi.setSystemTime(new Date('2026-12-08T10:00:00Z'));
+    await emailAlerts(env);
+    expect(email.send).toHaveBeenCalledTimes(2);
+    const [next] = vi.mocked(email.send).mock.calls[1] as [EmailMessageBuilder];
+    expect(next.subject).toBe('MNdex: 1 new alert');
+    expect(await sentAt(pro)).toBe('2026-12-08T10:00:00Z');
+  });
+
+  it('logs a failed send without the address, keeps the cursor and retries next tick', async () => {
+    const pro = await optedIn();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const failing = fakeEmail(async () => {
+      throw new Error('recipient pat@example.com rejected');
+    });
+    await emailAlerts({ DB: db, ...EMAIL_ENV(failing) } as Env);
+    expect(log.mock.calls).toEqual([[`[mndex] alert email for customer ${pro.customerId} failed: recipient <address> rejected`]]);
+    log.mockRestore();
+    expect(await marks()).toEqual([[pro.customerId, null]]);
+    expect(await sentAt(pro)).toBeNull();
+    const email = fakeEmail();
+    await emailAlerts({ DB: db, ...EMAIL_ENV(email) } as Env);
+    expect(email.send).toHaveBeenCalledOnce();
+    expect(await marks()).toEqual([[pro.customerId, TICK]]);
   });
 });
 

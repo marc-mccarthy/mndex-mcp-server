@@ -227,6 +227,19 @@ describe('runIngest', () => {
     expect(second.run).not.toHaveBeenCalled();
   });
 
+  it('emails alert digests after the tick when email is on', async () => {
+    const send = vi.fn(async () => ({ messageId: 'm1' }));
+    const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
+    await env.DB.exec(
+      `INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
+       INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
+       INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
+         VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
+    );
+    await runIngest(env, NOW, [], noFetch);
+    expect(send).toHaveBeenCalledOnce();
+  });
+
   it('marks the tick finished at its start time, never moving the mark back', async () => {
     const env = { DB: createTestDb() } as Env;
     const mark = () => env.DB.prepare('SELECT finished_tick_at FROM ingest_ticks').first<string>('finished_tick_at');

@@ -66,6 +66,18 @@ export const alertWebhookInput = fromJsonSchema<AlertWebhookArgs>({
   additionalProperties: false,
 });
 
+export interface AlertEmailArgs {
+  email?: string;
+}
+
+export const alertEmailInput = fromJsonSchema<AlertEmailArgs>({
+  type: 'object',
+  properties: {
+    email: { type: 'string', maxLength: 254, description: 'Address for a daily digest of new alerts; leave out to stop.' },
+  },
+  additionalProperties: false,
+});
+
 const LIST_PAGE = 100;
 const WEBHOOK_SECRET_BYTES = 32;
 
@@ -212,5 +224,27 @@ export async function alertWebhook(db: D1Database, access: Access, args: AlertWe
     });
   } catch (error) {
     return failureResult('alert_webhook', error);
+  }
+}
+
+const EMAIL_ADDRESS = /^[^\s@<>"'(),;:[\]\\]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+const EMAIL_ON = 'New alerts go to this address as one digest at most once a day. Call mndex_alert_email with no email to stop.';
+const EMAIL_OFF =
+  'The address is saved, but email delivery is not switched on yet on this server, so no email is sent for now. mndex_alerts and mndex_alert_webhook work meanwhile.';
+
+export async function alertEmail(db: D1Database, access: Access, args: AlertEmailArgs, emailOn: boolean): Promise<CallToolResult> {
+  const refused = args.email === undefined ? needsKey(access) : needsPaidPlan(access);
+  if (refused !== null) return errorResult(refused);
+  const email = args.email?.trim() ?? null;
+  if (email !== null && !EMAIL_ADDRESS.test(email)) return errorResult('email must be one plain address, like name@example.com');
+  try {
+    await db
+      .prepare('UPDATE customers SET alert_email = ?, updated_at = ? WHERE id = ?')
+      .bind(email, isoSeconds(new Date()), access.caller.customerId)
+      .run();
+    if (email === null) return jsonResult({ alert_email: null });
+    return jsonResult({ alert_email: email, notice: emailOn ? EMAIL_ON : EMAIL_OFF });
+  } catch (error) {
+    return failureResult('alert_email', error);
   }
 }

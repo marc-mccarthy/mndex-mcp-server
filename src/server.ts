@@ -1,4 +1,5 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
+import { emailEnabled } from './billing/alert-email.js';
 import type { Access } from './billing/metering.js';
 import type { Env } from './env.js';
 import { alerts, alertsInput } from './tools/alerts.js';
@@ -28,6 +29,8 @@ import { transitDepartures, transitDeparturesInput } from './tools/transit-depar
 import { upcomingMeetings, upcomingMeetingsInput } from './tools/upcoming-meetings.js';
 import { vendorPayments, vendorPaymentsInput } from './tools/vendor-payments.js';
 import {
+  alertEmail,
+  alertEmailInput,
   alertWebhook,
   alertWebhookInput,
   watchAdd,
@@ -125,6 +128,17 @@ function registerWatchTools(
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     (args) => metered(() => alertWebhook(env.DB, access, args)),
+  );
+  server.registerTool(
+    'mndex_alert_email',
+    {
+      title: 'Alert email',
+      description:
+        'Pro and Business: set an email address that gets one digest of new alerts at most once a day, after the hourly ingest runs, or leave email out to stop.',
+      inputSchema: alertEmailInput,
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => alertEmail(env.DB, access, args, emailEnabled(env))),
   );
 }
 

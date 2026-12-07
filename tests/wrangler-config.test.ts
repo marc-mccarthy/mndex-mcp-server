@@ -91,6 +91,18 @@ describe('buildConfig', () => {
     );
   });
 
+  it('binds EMAIL and passes EMAIL_FROM only when EMAIL_FROM is set', () => {
+    for (const off of [{}, { EMAIL_FROM: '' }, { EMAIL_FROM: '  ' }]) {
+      const config = buildConfig({ ...ENV, ...off });
+      expect(config.send_email).toBeUndefined();
+      expect(config.vars).not.toHaveProperty('EMAIL_FROM');
+    }
+    const config = buildConfig({ ...ENV, EMAIL_FROM: ' alerts@mndex.example ' });
+    expect(config.send_email).toEqual([{ name: 'EMAIL' }]);
+    expect(config.vars).toMatchObject({ EMAIL_FROM: 'alerts@mndex.example' });
+    expect(CLOUDFLARE_SETTINGS).not.toContain('EMAIL_FROM');
+  });
+
   it('refuses a sampling rate outside 0 to 1', () => {
     expect(() => buildConfig({ ...ENV, OBSERVABILITY_HEAD_SAMPLING_RATE: '2' })).toThrow(
       'OBSERVABILITY_HEAD_SAMPLING_RATE must be a number from 0 to 1, got "2"',

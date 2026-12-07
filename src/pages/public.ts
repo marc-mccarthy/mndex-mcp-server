@@ -128,6 +128,7 @@ export function privacyPage(): Response {
 <li>your Stripe customer and subscription ids, if you pay (Stripe holds your payment details, never MNdex),</li>
 <li>a SHA-256 hash of each API key (never the key itself),</li>
 <li>your watch items and your alert webhook URL and its signing secret,</li>
+<li>your alert email address, only if you set one, used only to send you alert digests,</li>
 <li>if you sign in from an app through OAuth (such as claude.ai), a grant in Cloudflare KV: your account id, the app's id
 and the name it registered, the scope, when you signed in, and hashes of its tokens (never the tokens themselves). It
 is kept until it expires (after 30 days unused, or a year after sign-in) or is revoked,</li>

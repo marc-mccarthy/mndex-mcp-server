@@ -316,7 +316,8 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
 
 - `customers`: `id`, `email`, `plan` (`free` | `pro` | `business`), `stripe_customer_id` (unique),
   `stripe_subscription_id`, `webhook_url`, `webhook_secret`, `created_at`, `updated_at`, `upgrade_token` (unique; the
-  Payment Link `client_reference_id`, see `docs/billing.md`).
+  Payment Link `client_reference_id`, see `docs/billing.md`), `alert_email` (where alert digests go, set by the
+  customer), `alert_emailed_at` (when the last digest was sent; `migrations/0015_alert_email.sql` adds both).
 - `api_keys`: `id`, `customer_id` (cascade), `key_hash` (SHA-256 hex, unique), `key_prefix` (first 12 characters,
   for display), `created_at`, `revoked_at`. The key itself is never stored.
 - `usage`: `subject`, `day` (UTC date), `calls`; key `(subject, day)`. The subject is `customer:<id>`, or a hashed
@@ -324,7 +325,8 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
 - `watch_items`: `id`, `customer_id` (cascade), `kind` (`license_number` | `contractor_name` | `parcel_pin` |
   `bid_search` | `permit_search`), `value` (contractor names as `name_norm`; a search's words, or empty), `county`
   (FIPS), `city`, `created_at`, `checked_at` (where `mndex_alerts` last read to), `pushed_at` (where the alert webhook
-  last sent to); one row per customer, kind, value and place (`migrations/0009_alerts.sql` adds `pushed_at`).
+  last sent to), `emailed_at` (where the alert email last sent to); one row per customer, kind, value and place
+  (`migrations/0009_alerts.sql` adds `pushed_at`, `0015_alert_email.sql` adds `emailed_at`).
 - `ingest_ticks`: one row (`id` 1), `finished_tick_at`: the start time of the last finished ingest tick. Alert
   windows end there, because every row a tick writes carries that tick's start time.
 

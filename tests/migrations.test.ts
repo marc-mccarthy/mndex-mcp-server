@@ -279,6 +279,17 @@ describe('migrations', () => {
     expect(() => db.exec(`UPDATE customers SET upgrade_token = '${tokens[0]}' WHERE id = 2`)).toThrow(/UNIQUE constraint failed/);
   });
 
+  it('give customers an alert email and its last send time, and watch items an email cursor, all empty at first', async () => {
+    const db = createTestDb();
+    expect(await columns(db, 'customers')).toEqual(expect.arrayContaining(['alert_email', 'alert_emailed_at']));
+    expect(await columns(db, 'watch_items')).toEqual(expect.arrayContaining(['emailed_at']));
+    await db.exec("INSERT INTO customers (email, created_at, updated_at) VALUES ('a@example.com', 'x', 'x')");
+    expect(await db.prepare('SELECT alert_email, alert_emailed_at FROM customers').first()).toEqual({
+      alert_email: null,
+      alert_emailed_at: null,
+    });
+  });
+
   it('give contract_awards the state contract type and term', async () => {
     const db = createTestDb();
     expect(await columns(db, 'contract_awards')).toEqual(expect.arrayContaining(['contract_type', 'starts_on', 'ends_on']));

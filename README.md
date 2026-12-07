@@ -109,7 +109,8 @@ contractor name, a parcel by statewide PIN, or a saved search for new bids or ne
 parcel changes, contract awards, new matching bids and permits), up to the last finished hourly ingest run.
 `mndex_watch_list` and `mndex_watch_remove` manage the list. `mndex_alert_webhook` sets an HTTPS URL that receives
 the same alerts as a POST after each ingest run, signed with a secret shown once: the `MNdex-Signature` header is
-`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`.
+`t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. `mndex_alert_email` sets an address that gets the same
+alerts as one email digest at most once a day (once the server's email sending is switched on).
 
 How billing, metering and alerts work, and the owner's launch steps, are in `docs/billing.md`.
 

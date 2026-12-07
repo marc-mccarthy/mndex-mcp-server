@@ -99,6 +99,11 @@ export function buildConfig(env, root = ROOT) {
       traces: { enabled: bool(env, 'OBSERVABILITY_TRACES_ENABLED') },
     },
   };
+  const emailFrom = env.EMAIL_FROM?.trim();
+  if (emailFrom) {
+    config.send_email = [{ name: 'EMAIL' }];
+    config.vars.EMAIL_FROM = emailFrom;
+  }
   if (env.CUSTOM_DOMAIN?.trim()) config.routes = [{ pattern: env.CUSTOM_DOMAIN.trim(), custom_domain: true }];
   return config;
 }

@@ -1,3 +1,4 @@
+import { emailAlerts } from '../billing/alert-email.js';
 import { pushAlerts } from '../billing/alert-webhook.js';
 import { recordFinishedTick } from '../billing/alerts.js';
 import type { Env } from '../env.js';
@@ -166,7 +167,7 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
 }
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
-// budget is spent, then mark the tick finished and push alerts to customer webhooks.
+// budget is spent, then mark the tick finished, push alerts to customer webhooks and email alert digests.
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
   const nowIso = isoSeconds(now);
@@ -199,4 +200,5 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   }
   await recordFinishedTick(env.DB, nowIso);
   await pushAlerts(env.DB);
+  await emailAlerts(env);
 }

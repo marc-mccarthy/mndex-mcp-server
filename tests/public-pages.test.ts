@@ -81,6 +81,7 @@ describe('terms and privacy', () => {
       'Stripe customer and subscription ids',
       'SHA-256 hash of each API key',
       'watch items',
+      'your alert email address, only if you set one, used only to send you alert digests',
       "a grant in Cloudflare KV: your account id, the app's id\nand the name it registered, the scope",
       'hashes of its tokens (never the tokens themselves)',
       'until it expires (after 30 days unused, or a year after sign-in) or is revoked',

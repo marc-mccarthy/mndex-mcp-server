@@ -25,7 +25,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
-  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
+  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts`, `mndex_alert_webhook` and `mndex_alert_email`
   (`src/tools/watch.ts`, `src/tools/alerts.ts`).
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
@@ -48,8 +48,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   meters every tool but `mndex_status`. `alerts.ts` holds the watch kinds and one SQL query per kind for a watch
   item's changes in a window that ends at `ingest_ticks.finished_tick_at` (the start of the last finished tick,
   since ingestion stamps rows with its tick's start but commits over minutes); `alert-webhook.ts` (`pushAlerts`,
-  run after each tick) POSTs paid customers' new alerts to their webhook, signed like Stripe (`MNdex-Signature`).
-  Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook. `stripe.ts` checks webhook signatures, calls Stripe with plain `fetch`
+  run after each tick) POSTs paid customers' new alerts to their webhook, signed like Stripe (`MNdex-Signature`);
+  `alert-email.ts` (`emailAlerts`, run after `pushAlerts`) emails paid customers who set `alert_email` one digest
+  (`alertDigest`) at most once per 24 hours through the `EMAIL` binding.
+  Each watch item keeps its own cursors: `checked_at` for `mndex_alerts`, `pushed_at` for the webhook, `emailed_at` for email. `stripe.ts` checks webhook signatures, calls Stripe with plain `fetch`
   (`stripeGet`, `stripePost`) and sets a customer's plan from the subscription price's `lookup_key` (`pro`,
   `business`), always re-reading the subscription because Stripe events can arrive out of order; a checkout that
   cannot apply throws `BillingConflict`, which the webhook acknowledges and logs; `welcome.ts` serves `/welcome`,
@@ -76,7 +78,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor in `ingest_state` (a failing source waits 6 hours, or its own interval if shorter, before the
   next try), then marks the tick finished and
-  runs `pushAlerts` in the remaining query budget; `source.ts` is the source
+  runs `pushAlerts` and `emailAlerts` in the remaining query budget; `source.ts` is the source
   interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
@@ -167,6 +169,9 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
   Worker vars; production ingestion paces and identifies itself with them, separate from discovery's delay.
   `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (plain, optional, `https://` only) are Worker vars too.
+- Email alerts are off until `EMAIL_FROM` (plain, optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.env`; it
+  needs a domain onboarded in Cloudflare Email Service. Only then does `scripts/wrangler.mjs` add the `EMAIL`
+  `send_email` binding and the `EMAIL_FROM` var.
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
