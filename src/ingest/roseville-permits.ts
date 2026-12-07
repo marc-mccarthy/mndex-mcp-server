@@ -3,6 +3,7 @@ import { type AccelaSite, accelaPermitsSource } from './accela-permits.js';
 export const SITE: AccelaSite = {
   id: 'roseville-permits',
   acaUrl: 'https://aca-prod.accela.com/ROSEVILLE_MN',
+  module: 'Building',
   agencyId: 'city-roseville',
   city: 'Roseville',
   countyFips: '27123',

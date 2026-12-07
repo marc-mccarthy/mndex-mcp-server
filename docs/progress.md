@@ -1946,3 +1946,23 @@ PART 2 DISCOVERY COMPLETE
   `pnpm lint`, both typechecks and `pnpm local:smoke` pass. At 9,007 licenses the search is near its 10,000-row
   limit; past it the run fails with the count, and the pass must then be split by `ApplicationDate` windows.
   Next: Part 2 ingestion, `maplewood-licenses` (priority 2), then the priority 3 sources.
+- 2026-12-07, Part 2 build: `maplewood-licenses` ingestion (`src/ingest/maplewood-licenses.ts` over the new
+  `src/ingest/accela-licenses.ts`, daily). Reads the Accela Licenses module one week of opened dates at a time, grid
+  only, into business_licenses, writing only new or changed rows; `lblProjectName` as DBA (a `dba:` value split into
+  name and DBA, a rental's street dropped), a massage therapist as licensee and license_contacts `holder`; people_index
+  `business_licensee` and `business_dba`; `state_pin` at write time when one live parcel has the `address_norm`.
+  `src/ingest/accela-permits.ts` now shares its search (`searchWindow`), grid (`gridRecords`) and passes
+  (`runAccelaPasses`), with a per-site `module`; `addressNorm` reads the license grid's shortened directions (`No`,
+  `Ea`). One pre-test verifier (format and stale docs, fixed) and three post-test verifiers (rounds 1 and 2: untested
+  branches, closed with new tests; round 3 PASS). `tests/maplewood-licenses.test.ts`, `tests/maplewood-permits.test.ts`,
+  `tests/roseville-permits.test.ts` and `tests/ingest-scheduler.test.ts` 42 passed, `pnpm lint`, both typechecks and
+  `pnpm local:smoke` pass. The coverage command needed approval and was not run.
+  DECISION: Application, License and Renewal records are each stored as a row; the grid has no link from an
+  application's number to its license's, so "drop applications once a license exists" cannot be done reliably.
+  DECISION: grid only, no detail page: the schema maps only grid fields, and it saves one request per record.
+  DECISION: the first load starts at 2010-01-01, unchecked (live requests need approval this session); empty weeks
+  cost one search each.
+  DECISION: the `No`/`So`/`Ea`/`We` direction reading also applies to permit addresses; a Minnesota street whose
+  first word is one of them is unlikely, and the permit grid spells directions out.
+  Next: Part 2 ingestion, the priority 3 sources (`roseville-licenses` is a thin site file over
+  `accela-licenses.ts`, with `lblProjectName` as the contractor's name).

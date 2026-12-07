@@ -2439,14 +2439,14 @@
   cost: free
   cost_model: free
   update_frequency: live (rows change the same day)
-  incremental_strategy: as maplewood-permits - Accela general search one week of dates at a time (the grid caps at 200+ rows), detail page for new or changed records; upsert by record number with content_hash
+  incremental_strategy: as maplewood-permits - Accela general search one week of dates at a time (the grid caps at 200+ rows), grid only (no detail page); new or changed rows upserted by record number with content_hash
   est_records: not measured (the grid caps at 200+; tens of records a week)
   join_keys: address (address_norm, to parcels); DBA name (name_norm, to age-liquor-licenses and other licenses); contractor names (to dli-licenses, possible matches)
   sample_path: samples/maplewood-licenses/
   fixture_path: fixtures/maplewood-licenses.json
   status: verified
   priority: 2
-  notes: Same Accela site and reader as maplewood-permits (src/ingest/accela-permits.ts), module Licenses. Grid columns Date, Record Number, Record Type, Record Subtype, DBA Name (lblProjectName), Address, Expiration Date, Status. Application, License and Renewal are separate records per type; Animal types (dogs, poultry) and Plan Review records are not stored. Massage therapist records name a person. Typing a start date into the masked date box in Playwright caused an Accela "String was not recognized as a valid DateTime" error; the ingest posts the date field like the permit reader does. Mapped in docs/schema/normalized.md.
+  notes: Same Accela site as maplewood-permits; ingested by src/ingest/accela-licenses.ts over the shared Accela search (src/ingest/accela-permits.ts), module Licenses. Grid columns Date, Record Number, Record Type, Record Subtype, DBA Name (lblProjectName), Address, Expiration Date, Status. Application, License and Renewal are separate records per type and each is stored; Animal types (dogs, poultry) and Plan Review records are not stored. Massage therapist records name a person. Typing a start date into the masked date box in Playwright caused an Accela "String was not recognized as a valid DateTime" error; the ingest posts the date field like the permit reader does. Mapped in docs/schema/normalized.md.
 - id: roseville-licenses
   name: Roseville Licenses (Accela Citizen Access - city contractor licenses and rental licenses and registrations)
   agency: City of Roseville

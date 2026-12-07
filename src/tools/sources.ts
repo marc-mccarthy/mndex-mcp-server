@@ -65,6 +65,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
   'lakeville-bids': { name: 'City of Lakeville bid postings', url: 'https://www.lakevillemn.gov/bids.aspx' },
   'logis-epermits': { name: 'LOGIS ePermits public permit search', url: 'https://epermits.logis.org/default.aspx' },
   'maple-grove-bids': { name: 'City of Maple Grove bids', url: 'https://www.maplegrovemn.gov/bids.aspx' },
+  'maplewood-licenses': {
+    name: 'City of Maplewood licenses (Accela Citizen Access)',
+    url: 'https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses',
+  },
   'maplewood-permits': {
     name: 'City of Maplewood permits (Accela Citizen Access)',
     url: 'https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building',

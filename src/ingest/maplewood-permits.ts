@@ -3,6 +3,7 @@ import { type AccelaSite, accelaPermitsSource } from './accela-permits.js';
 export const SITE: AccelaSite = {
   id: 'maplewood-permits',
   acaUrl: 'https://aca-prod.accela.com/MAPLEWOOD',
+  module: 'Building',
   agencyId: 'city-maplewood',
   city: 'Maplewood',
   countyFips: '27123',

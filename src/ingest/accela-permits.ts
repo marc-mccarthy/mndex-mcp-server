@@ -3,16 +3,21 @@ import type { SourceFetch } from './fetch.js';
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
-// One Accela Citizen Access agency: its base URL (`https://aca-prod.accela.com/<AGENCY>`) and the city it covers.
-export interface AccelaSite {
+// One Accela Citizen Access module (`Building`, `Licenses`) of an agency: its base URL
+// (`https://aca-prod.accela.com/<AGENCY>`) and the city it covers.
+export interface AccelaSearchSite {
   id: string;
   acaUrl: string;
+  module: string;
   agencyId: string;
   city: string;
   countyFips: string;
+  firstOpenedDate: string;
+}
+
+export interface AccelaSite extends AccelaSearchSite {
   // A Parcel Number of exactly this many digits is the county PIN that state_pin is built from.
   pinDigits: number;
-  firstOpenedDate: string;
 }
 
 // The search's date fields filter by the date a record was opened; a week keeps each search to a few grid pages.
@@ -104,6 +109,20 @@ export interface Permit {
   owner: Party | null;
 }
 
+// The grid columns every Accela module shows; a site may leave some out.
+export interface GridRecord {
+  number: string;
+  href: string;
+  opened: string;
+  expires: string | null;
+  type: string | null;
+  subtype: string | null;
+  projectName: string | null;
+  address: string | null;
+  description: string | null;
+  statusRaw: string | null;
+}
+
 interface Pass {
   refresh: boolean;
   startedAt: string;
@@ -138,7 +157,7 @@ const PEOPLE_INSERT = `INSERT INTO people_index
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
-function decodeHtml(value: string): string {
+export function decodeHtml(value: string): string {
   return value.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos|nbsp);/g, (_, entity: string) => {
     if (entity.startsWith('#x')) return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
     if (entity.startsWith('#')) return String.fromCodePoint(Number(entity.slice(1)));
@@ -165,7 +184,7 @@ function lines(html: string): string[] {
 const attribute = (attributes: string, name: string) => new RegExp(`(?:^|\\s)${name}="([^"]*)"`, 'i').exec(attributes)?.[1];
 
 // Every field a browser would post: inputs except buttons, checked boxes and radios, and each select's chosen option.
-export function formFields(site: AccelaSite, html: string): URLSearchParams {
+export function formFields(site: AccelaSearchSite, html: string): URLSearchParams {
   const form = new URLSearchParams();
   for (const input of html.matchAll(/<input\b([^>]*)>/gi)) {
     const name = attribute(input[1], 'name');
@@ -185,8 +204,8 @@ export function formFields(site: AccelaSite, html: string): URLSearchParams {
   return form;
 }
 
-export function searchUrl(site: AccelaSite): string {
-  return `${site.acaUrl}/Cap/CapHome.aspx?module=Building&TabName=Building`;
+export function searchUrl(site: AccelaSearchSite): string {
+  return `${site.acaUrl}/Cap/CapHome.aspx?module=${site.module}&TabName=${site.module}`;
 }
 
 const usDate = (iso: string) => `${iso.slice(5, 7)}/${iso.slice(8, 10)}/${iso.slice(0, 4)}`;
@@ -196,43 +215,57 @@ function span(row: string, id: string): string | null {
 }
 
 // One grid row per record; a temporary online application (`26TMP-003317`) has no detail link and is not a record yet.
-export function gridRows(site: AccelaSite, html: string): SearchRow[] {
-  const rows: SearchRow[] = [];
+export function gridRecords(site: AccelaSearchSite, html: string): GridRecord[] {
+  const records: GridRecord[] = [];
   for (const [row] of html.matchAll(/<tr class="ACA_TabRow_(?:Odd|Even)[\s\S]*?(?=<tr class="ACA_TabRow_|<\/table>)/g)) {
     const href = /id="[^"]*_hlPermitNumber" href="([^"]+)"/.exec(row)?.[1];
     if (href === undefined) continue;
-    const permitNumber = span(row, 'lblPermitNumber1');
-    if (permitNumber === null) throw new Error(`${site.id}: a result row links ${href} but has no record number`);
-    const opened = span(row, 'lblUpdatedTime');
-    const appliedOn = usDateToIso(opened ?? '');
-    if (appliedOn === null) throw new Error(`${site.id}: ${permitNumber} has an unreadable date "${opened}"`);
+    const number = span(row, 'lblPermitNumber1');
+    if (number === null) throw new Error(`${site.id}: a result row links ${href} but has no record number`);
+    const date = span(row, 'lblUpdatedTime');
+    const opened = usDateToIso(date ?? '');
+    if (opened === null) throw new Error(`${site.id}: ${number} has an unreadable date "${date}"`);
     // Only some sites show the Expiration Date column, and a record may leave it empty.
     const expiration = span(row, 'lblExpirationDate');
-    const expiresOn = expiration === null ? null : usDateToIso(expiration);
-    if (expiresOn === null && expiration !== null)
-      throw new Error(`${site.id}: ${permitNumber} has an unreadable expiration date "${expiration}"`);
-    const statusRaw = span(row, 'lblStatus');
-    const address = span(row, 'lblAddress');
-    rows.push({
-      permit_number: permitNumber,
-      agency_id: site.agencyId,
-      city_name: site.city,
-      county_fips: site.countyFips,
-      permit_type: span(row, 'lblType'),
-      work_type: span(row, 'lblProjectName'),
+    const expires = expiration === null ? null : usDateToIso(expiration);
+    if (expires === null && expiration !== null) throw new Error(`${site.id}: ${number} has an unreadable expiration date "${expiration}"`);
+    records.push({
+      number,
+      href: new URL(decodeHtml(href), site.acaUrl).href,
+      opened,
+      expires,
+      type: span(row, 'lblType'),
+      subtype: span(row, 'lblShortNote'),
+      projectName: span(row, 'lblProjectName'),
+      address: span(row, 'lblAddress'),
       description: span(row, 'lblDescription'),
-      status: statusRaw === null ? 'other' : (STATUS[statusRaw] ?? 'other'),
-      status_raw: statusRaw,
-      applied_on: appliedOn,
-      expires_on: expiresOn,
-      address,
-      address_norm: addressNorm(address, site.city),
-      detail_url: new URL(decodeHtml(href), site.acaUrl).href,
+      statusRaw: span(row, 'lblStatus'),
     });
   }
-  return rows;
+  return records;
 }
 
+export function gridRows(site: AccelaSite, html: string): SearchRow[] {
+  return gridRecords(site, html).map((record) => ({
+    permit_number: record.number,
+    agency_id: site.agencyId,
+    city_name: site.city,
+    county_fips: site.countyFips,
+    permit_type: record.type,
+    work_type: record.projectName,
+    description: record.description,
+    status: record.statusRaw === null ? 'other' : (STATUS[record.statusRaw] ?? 'other'),
+    status_raw: record.statusRaw,
+    applied_on: record.opened,
+    expires_on: record.expires,
+    address: record.address,
+    address_norm: addressNorm(record.address, site.city),
+    detail_url: record.href,
+  }));
+}
+
+// Some modules shorten the leading direction ("2120 No Mississippi Street").
+const SHORT_DIRECTIONS: Record<string, string> = { NO: 'North', SO: 'South', EA: 'East', WE: 'West' };
 const DIRECTIONS = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/i;
 
 // "2515 North White Bear Avenue, Unit 14, Maplewood MN 55109": the street, then the city before the state and ZIP.
@@ -246,6 +279,7 @@ export function addressNorm(address: string | null, siteCity?: string): string |
   if (city === undefined || !/^\d/.test(parts[0])) return null;
   // Parcels keep the unit apart from the street.
   const words = parts[0].replace(/\s+(?:(?:Unit|Apt|Ste|Suite)\s+|#\s*)\S+$/i, '').split(/\s+/);
+  if (words.length > 3) words[1] = SHORT_DIRECTIONS[words[1].toUpperCase()] ?? words[1];
   if (words.length > 3 && DIRECTIONS.test(words[1])) words.push(...words.splice(1, 1));
   return normalizeAddress(words.join(' '), city);
 }
@@ -257,7 +291,7 @@ export function nextPage(html: string): string | null {
 }
 
 // A refused postback redirects to Error.aspx, which has neither a grid nor the no-results message.
-function checkResults(site: AccelaSite, html: string, what: string): 'rows' | 'none' {
+function checkResults(site: AccelaSearchSite, html: string, what: string): 'rows' | 'none' {
   if (/_noDataMessageForSearchResultList_lblMessage"[^>]*>\s*Your search returned no results/.test(html)) return 'none';
   if (!html.includes('_gdvPermitList"')) throw new Error(`${site.id}: ${what} has no result grid`);
   return 'rows';
@@ -342,12 +376,12 @@ export function toPermit(site: AccelaSite, searchRow: SearchRow, detail: Detail)
   };
 }
 
-async function readPage(site: AccelaSite, response: Response, what: string): Promise<string> {
+async function readPage(site: AccelaSearchSite, response: Response, what: string): Promise<string> {
   if (!response.ok) throw new Error(`${site.id}: ${what} answered HTTP ${response.status}`);
   return response.text();
 }
 
-function postForm(site: AccelaSite, fetch: SourceFetch, form: URLSearchParams): Promise<Response> {
+function postForm(site: AccelaSearchSite, fetch: SourceFetch, form: URLSearchParams): Promise<Response> {
   // Accela refuses a postback without Referer and Origin as possible request forgery.
   const headers = { 'content-type': 'application/x-www-form-urlencoded', referer: searchUrl(site), origin: new URL(site.acaUrl).origin };
   return fetch(searchUrl(site), { method: 'POST', headers, body: form.toString() });
@@ -407,15 +441,24 @@ async function writePermits(site: AccelaSite, context: IngestContext, permits: P
   return changed;
 }
 
-interface WindowResult {
+export interface WindowResult {
   complete: boolean;
   fetched: number;
   changed: number;
 }
 
-// Reads one date window, page by page, storing each page's new or changed permits with their detail. Out of time or
-// detail fetches it reports the window incomplete; the next run searches it again and skips the permits now stored.
-async function readWindow(site: AccelaSite, context: IngestContext, from: string, to: string, detailsLeft: number): Promise<WindowResult> {
+// Stores one result page's rows, adding to `result` and setting `complete` to false when it stopped early.
+export type PageReader = (html: string, result: WindowResult, fetch: SourceFetch) => Promise<void>;
+
+// Searches one date window and reads it page by page. Out of time, or when `readRows` stops early, it reports the
+// window incomplete; the next run searches it again.
+export async function searchWindow(
+  site: AccelaSearchSite,
+  context: IngestContext,
+  from: string,
+  to: string,
+  readRows: PageReader,
+): Promise<WindowResult> {
   const fetch = withCookieJar(context.fetch);
   const what = `the ${from} to ${to} search`;
   const form = formFields(site, await readPage(site, await fetch(searchUrl(site)), 'the search page'));
@@ -427,17 +470,7 @@ async function readWindow(site: AccelaSite, context: IngestContext, from: string
   const result: WindowResult = { complete: true, fetched: 0, changed: 0 };
   if (checkResults(site, html, what) === 'none') return result;
   for (;;) {
-    const permits: Permit[] = [];
-    for (const row of await changedRows(site, context, gridRows(site, html))) {
-      if (!hasBudget(context.budget) || result.fetched >= detailsLeft) {
-        result.complete = false;
-        break;
-      }
-      const url = row.detail_url as string;
-      permits.push(toPermit(site, row, parseDetail(site, await readPage(site, await fetch(url), url), url)));
-      result.fetched += 1;
-    }
-    result.changed += await writePermits(site, context, permits);
+    await readRows(html, result, fetch);
     const next = nextPage(html);
     if (!result.complete || next === null) return result;
     if (!hasBudget(context.budget)) return { ...result, complete: false };
@@ -449,11 +482,29 @@ async function readWindow(site: AccelaSite, context: IngestContext, from: string
   }
 }
 
+// Stores each page's new or changed permits with their detail, up to the run's detail limit; the next run skips the
+// permits now stored.
+function readWindow(site: AccelaSite, context: IngestContext, from: string, to: string, detailsLeft: number): Promise<WindowResult> {
+  return searchWindow(site, context, from, to, async (html, result, fetch) => {
+    const permits: Permit[] = [];
+    for (const row of await changedRows(site, context, gridRows(site, html))) {
+      if (!hasBudget(context.budget) || result.fetched >= detailsLeft) {
+        result.complete = false;
+        break;
+      }
+      const url = row.detail_url as string;
+      permits.push(toPermit(site, row, parseDetail(site, await readPage(site, await fetch(url), url), url)));
+      result.fetched += 1;
+    }
+    result.changed += await writePermits(site, context, permits);
+  });
+}
+
 function addDays(date: string, days: number): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
-function startPass(site: AccelaSite, cursor: Cursor, now: string): Pass {
+function startPass(site: AccelaSearchSite, cursor: Cursor, now: string): Pass {
   const today = centralDate(new Date(now));
   const ago = (days: number) => centralDate(new Date(Date.parse(now) - days * DAY_MS));
   const refresh = cursor.lastRefreshAt === null || Date.parse(now) - Date.parse(cursor.lastRefreshAt) >= REFRESH_EVERY_DAYS * DAY_MS;
@@ -462,10 +513,11 @@ function startPass(site: AccelaSite, cursor: Cursor, now: string): Pass {
   return { refresh, startedAt: now, from, to: today };
 }
 
+export type WindowReader = (from: string, to: string, detailsLeft: number) => Promise<WindowResult>;
+
 // First load: every record opened since the site's first date. Daily: records opened in the last 30 days; every 30
-// days: the last year, so later status changes are caught. Only records whose grid row is new or changed get their
-// detail page fetched.
-export async function ingestAccelaPermits(site: AccelaSite, context: IngestContext): Promise<IngestResult> {
+// days: the last year, so later status changes are caught.
+export async function runAccelaPasses(site: AccelaSearchSite, context: IngestContext, readDates: WindowReader): Promise<IngestResult> {
   const cursor: Cursor = context.cursor === null ? { lastRefreshAt: null } : JSON.parse(context.cursor);
   if (cursor.pass === undefined) cursor.pass = startPass(site, cursor, context.now);
   const pass = cursor.pass;
@@ -475,7 +527,7 @@ export async function ingestAccelaPermits(site: AccelaSite, context: IngestConte
     if (!hasBudget(context.budget) || fetched >= MAX_DETAILS_PER_RUN) return { done: false, cursor: JSON.stringify(cursor), rowsChanged };
     let end = addDays(pass.from, WINDOW_DAYS - 1);
     if (end > pass.to) end = pass.to;
-    const window = await readWindow(site, context, pass.from, end, MAX_DETAILS_PER_RUN - fetched);
+    const window = await readDates(pass.from, end, MAX_DETAILS_PER_RUN - fetched);
     fetched += window.fetched;
     rowsChanged += window.changed;
     if (!window.complete) return { done: false, cursor: JSON.stringify(cursor), rowsChanged };
@@ -483,6 +535,11 @@ export async function ingestAccelaPermits(site: AccelaSite, context: IngestConte
   }
   const done: Cursor = { lastRefreshAt: pass.refresh ? pass.startedAt : cursor.lastRefreshAt };
   return { done: true, cursor: JSON.stringify(done), rowsChanged };
+}
+
+// Only records whose grid row is new or changed get their detail page fetched.
+export function ingestAccelaPermits(site: AccelaSite, context: IngestContext): Promise<IngestResult> {
+  return runAccelaPasses(site, context, (from, to, detailsLeft) => readWindow(site, context, from, to, detailsLeft));
 }
 
 export function accelaPermitsSource(site: AccelaSite): IngestSource {

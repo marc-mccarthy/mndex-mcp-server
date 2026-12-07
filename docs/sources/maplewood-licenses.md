@@ -47,16 +47,22 @@ and an owner section (empty on the rental sampled).
 - Not measured: the grid caps at 200+. The newest 20 rows were applied for on 2026-12-05 and 2026-12-06, so tens of
   records a week, more at renewal season.
 
-## Ingestion plan
+## Ingestion
 
-Stored, daily, with the `maplewood-permits` Accela reader (`src/ingest/accela-permits.ts`) pointed at
-`module=Licenses`: one week of dates at a time, the grid rows, and the detail page for new or changed records.
-Keep `License` records (and `Renewal` records, which update the license's status and expiry); skip `Application`
-records of a type that also has a `License` record, `Plan Review` records and the `Animal` types (pets and poultry
-are a household's, not a business's). Map to business_licenses as in `docs/schema/normalized.md`: category from the
-type (liquor, food, tobacco, rental, `trade_card` for contractor licenses, else other), DBA from `lblProjectName`,
-address to `address_norm`, then `state_pin` by address. Massage therapist records name a person: holder to
-license_contacts (`holder`).
+Stored, daily, in `src/ingest/maplewood-licenses.ts` over `src/ingest/accela-licenses.ts`, which uses the
+`maplewood-permits` Accela search (`src/ingest/accela-permits.ts`) on `module=Licenses`: one week of dates at a time,
+grid rows only (the grid has every stored field, so no detail page is fetched), and only new or changed rows are
+written. The first load starts at 2010-01-01 (unchecked; the search form defaults to the last ten years); daily runs
+search the last 30 days and every 30 days the last year. Application, License and Renewal records are each stored
+as their own row: the grid gives no link between an application's number and its license's number. `Plan Review`
+records and the `Animal` types (dogs and poultry are a household's, not a business's) are skipped. Map to
+business_licenses as in `docs/schema/normalized.md`: category from the type (liquor, food, tobacco, rental,
+`trade_card` for contractor licenses, else other), `lblShortNote` as the subtype, `lblProjectName` as the DBA (a
+`<company> dba: <trade name>` value is split into name and DBA; a rental's street is not a name), address to
+`address_norm` (the grid shortens a leading direction to `No`, `So`, `Ea`, `We`), then `state_pin` at write time when
+exactly one live parcel has that `address_norm`; a license written before its parcel keeps a null `state_pin` until
+its row changes. Massage therapist records name a person: the licensee, and the holder in license_contacts
+(`holder`).
 
 ## Join keys
 

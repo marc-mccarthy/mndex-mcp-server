@@ -71,6 +71,7 @@ describe('runIngest', () => {
       'mpca-wimn',
       'shakopee-licenses',
       'cottage-grove-licenses',
+      'maplewood-licenses',
     ]);
   });
 
