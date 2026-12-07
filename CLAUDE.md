@@ -22,7 +22,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
-  source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
+  source's `ingest_state` (last success, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
   `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts`, `mndex_alert_webhook` and `mndex_alert_email`
@@ -76,10 +76,13 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
-  saves its cursor in `ingest_state` (a failing source waits 6 hours, or its own interval if shorter, before the
-  next try), then marks the tick finished and
+  saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
+  interval if shorter, before the next try), then marks the tick finished and
   runs `pushAlerts` and `emailAlerts` in the remaining query budget; `source.ts` is the source
-  interface and budget; `fetch.ts` adds the User-Agent, timeout and per-host delay; `cookie-jar.ts` wraps it to keep session
+  interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
+  throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
+  and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `fetch.ts`
+  adds the User-Agent, timeout, per-host delay and one more try, at least 2 seconds later, after a dropped connection; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
@@ -109,6 +112,13 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
   `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
   prints each source's result, rows stored and each table's size, and writes `.wrangler/local-live/result.json`.
+  `--only <id,id>` (`onlySources`) runs just those sources in `.wrangler/local-live-only/`, every other source seeded
+  never due (`onlySeedSql`), so the full run's database stays as it was.
+- `scripts/local-serve.mjs` (`pnpm local:serve`): brings the `.wrangler/local-live/` D1 up to the current migrations
+  and serves it with `wrangler dev --local` on `127.0.0.1:8787`; no account, no op, never fires the ingest.
+  `scripts/wrangler.mjs prod-data` (`pnpm local:prod`): the production config with the D1 binding `remote: true` and
+  email off, served on `127.0.0.1:8788` without `--test-scheduled`, so local code reads and writes production rows
+  but the ingest cannot run.
 - `scripts/local-smoke.mjs` (`pnpm local:smoke`): writes `.wrangler/local-smoke.wrangler.json` (no account, D1 id
   `local`), applies `migrations/` and a seed to a local D1 in a temp folder (`--persist-to`), runs `wrangler dev --local`,
   fires one tick through `/cdn-cgi/local/scheduled?time=<ms>`, and checks the Worker over HTTP and MCP. The seed makes
@@ -151,8 +161,12 @@ pnpm capture <id> --playwright <name>  # record what a playwright-cli session ha
 pnpm discover                          # unattended discovery and build sessions until ALL PARTS COMPLETE
 pnpm local:smoke                       # whole Worker locally (local D1, test keys, one tick); no account, no op
 pnpm local:live                        # every loader once against the live sources, locally; slow, polite
-pnpm worker:dev                        # local Worker through op run and app.env
+pnpm local:live --only <id,id>         # just those sources, into .wrangler/local-live-only/
+pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
+pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
+pnpm worker:dev                        # local Worker, production settings, empty local D1 (op run)
 pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
+pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
 ```
 
@@ -168,6 +182,9 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
   `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
   Worker vars; production ingestion paces and identifies itself with them, separate from discovery's delay.
+  Two sources fail on the current `SOURCE_USER_AGENT` in ways that pull opposite ways: Oracle BI wants a browser
+  product token (`docs/sources/mmb-transparency.md`), and Eagan's site drops `Mozilla/5.0 (compatible; ...)`
+  (`docs/sources/eagan-bids.md`).
   `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (plain, optional, `https://` only) are Worker vars too.
 - Email alerts are off until `EMAIL_FROM` (plain, optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.env`; it
   needs a domain onboarded in Cloudflare Email Service. Only then does `scripts/wrangler.mjs` add the `EMAIL`

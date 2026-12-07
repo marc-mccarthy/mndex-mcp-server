@@ -5,6 +5,10 @@ import {
   childEnv,
   deployArgs,
   migrationsArgs,
+  PROD_DATA_PORT,
+  PROD_DATA_WARNING,
+  prodDataArgs,
+  prodDataConfig,
   WORKER_SECRETS,
   workerSecrets,
 } from '../scripts/wrangler.mjs';
@@ -155,5 +159,34 @@ describe('deployArgs', () => {
   it('adds the secrets file only when there is one', () => {
     expect(deployArgs('/c.json', '/s.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json', '--secrets-file', '/s.json']);
     expect(deployArgs('/c.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json']);
+  });
+});
+
+describe('prodDataConfig', () => {
+  it('points the D1 binding at production, keeps everything else, and leaves the input untouched', () => {
+    type Shape = { d1_databases: Record<string, unknown>[]; kv_namespaces: unknown };
+    const built = buildConfig(ENV, '/repo') as Shape;
+    const config = prodDataConfig(built) as Shape;
+    expect(config.d1_databases).toEqual([{ ...built.d1_databases[0], remote: true }]);
+    expect(built.d1_databases[0]).not.toHaveProperty('remote');
+    expect(config.kv_namespaces).toEqual(built.kv_namespaces);
+  });
+
+  it('turns email off, so a local run never mails customers', () => {
+    const built = buildConfig({ ...ENV, EMAIL_FROM: 'alerts@example.com' }, '/repo');
+    const config = prodDataConfig(built) as { vars: Record<string, string> };
+    expect(config).not.toHaveProperty('send_email');
+    expect(config.vars).not.toHaveProperty('EMAIL_FROM');
+    expect(config.vars.SOURCE_USER_AGENT).toBe('MNdex/0.1 (+owner)');
+  });
+});
+
+describe('prodDataArgs', () => {
+  it('runs wrangler dev on loopback without --test-scheduled, so the ingest cannot be fired', () => {
+    const args = prodDataArgs('/c.json');
+    expect(args).toEqual(['exec', 'wrangler', 'dev', '--config', '/c.json', '--ip', '127.0.0.1', '--port', String(PROD_DATA_PORT)]);
+    expect(args).not.toContain('--test-scheduled');
+    expect(args).not.toContain('--remote');
+    expect(PROD_DATA_WARNING).toMatch(/PRODUCTION database/);
   });
 });

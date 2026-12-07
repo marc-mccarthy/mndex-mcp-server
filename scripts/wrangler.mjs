@@ -108,6 +108,26 @@ export function buildConfig(env, root = ROOT) {
   return config;
 }
 
+export const PROD_DATA_PORT = 8788;
+
+// Local Worker code on the production D1 (a remote binding); email stays off so a local run never mails customers.
+export function prodDataConfig(config) {
+  const { send_email: _email, ...rest } = config;
+  const { EMAIL_FROM: _from, ...vars } = config.vars;
+  return { ...rest, vars, d1_databases: config.d1_databases.map((db) => ({ ...db, remote: true })) };
+}
+
+// No --test-scheduled: the hourly ingest cannot be fired, so untested loader code never writes production rows.
+export function prodDataArgs(configPath) {
+  return ['exec', 'wrangler', 'dev', '--config', configPath, '--ip', '127.0.0.1', '--port', String(PROD_DATA_PORT)];
+}
+
+export const PROD_DATA_WARNING = [
+  'local:prod runs your local code against the PRODUCTION database.',
+  'Anything a call writes there is real and cannot be undone: usage counts, signups, API keys, watch items.',
+  `MCP endpoint: http://127.0.0.1:${PROD_DATA_PORT}/mcp (the hourly ingest is not available in this mode).`,
+].join('\n');
+
 // Empty values (e.g. CLOUDFLARE_API_TOKEN locally) must not shadow `wrangler login`.
 export function childEnv(env) {
   return Object.fromEntries(Object.entries(env).filter(([k, v]) => v && CHILD_ENV.test(k)));
@@ -184,13 +204,18 @@ function deploy(configPath) {
 
 function main() {
   const mode = process.argv[2];
-  if (mode !== 'deploy' && mode !== 'dev') throw new Error('usage: node scripts/wrangler.mjs deploy|dev');
-  const config = buildConfig(process.env);
-  const configPath = join(ROOT, '.wrangler/app.wrangler.json');
+  if (mode !== 'deploy' && mode !== 'dev' && mode !== 'prod-data') {
+    throw new Error('usage: node scripts/wrangler.mjs deploy|dev|prod-data');
+  }
+  const built = buildConfig(process.env);
+  const config = mode === 'prod-data' ? prodDataConfig(built) : built;
+  const configPath = join(ROOT, mode === 'prod-data' ? '.wrangler/prod-data.wrangler.json' : '.wrangler/app.wrangler.json');
   mkdirSync(dirname(configPath), { recursive: true });
   writeFileSync(configPath, JSON.stringify(config, null, 2));
   if (mode === 'deploy') return deploy(configPath);
-  const result = spawnSync('pnpm', ['exec', 'wrangler', 'dev', '--config', configPath], { stdio: 'inherit', env: childEnv(process.env) });
+  if (mode === 'prod-data') console.error(PROD_DATA_WARNING);
+  const args = mode === 'prod-data' ? prodDataArgs(configPath) : ['exec', 'wrangler', 'dev', '--config', configPath];
+  const result = spawnSync('pnpm', args, { stdio: 'inherit', env: childEnv(process.env) });
   if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
   process.exit(result.status ?? 1);
 }

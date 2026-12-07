@@ -26,9 +26,12 @@
     "discover": "node scripts/discover.mjs",
     "local:smoke": "node scripts/local-smoke.mjs",
     "local:live": "node scripts/local-live.mjs",
+    "local:serve": "node scripts/local-serve.mjs",
+    "local:prod": "op run --env-file=app.env -- node scripts/wrangler.mjs prod-data",
     "prod:smoke": "node scripts/prod-smoke.mjs",
     "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
-    "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy"
+    "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy",
+    "worker:tail": "op run --env-file=app.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "1.2.4",
