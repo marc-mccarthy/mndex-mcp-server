@@ -1795,3 +1795,16 @@ PAID LAUNCH COMPLETE
   dockets into D1; or ask Free Law Project about a commercial API agreement.
   Next: Part 2 schema (docs/schema/normalized.md mapping for every verified Part 2 source) and Part 2 tool ideas,
   then PART 2 DISCOVERY COMPLETE.
+- 2026-12-07, Part 2 discovery: Part 2 schema and tool ideas. docs/schema/normalized.md now maps every verified
+  Part 2 source (`mmb-transparency`, `minneapolis-licenses`, `saint-paul-licenses`, `mngeo-health-facilities`,
+  `mpca-wimn`) and the two needs-human sources with fixtures (`age-liquor-licenses`, `courtlistener`): new tables
+  business_licenses, license_contacts, environmental_sites, payments and court_cases (planned), three new
+  contract_awards columns (`contract_type`, `starts_on`, `ends_on`) for state contracts, the Part 2 people_index roles,
+  sizes (Parts 1 and 2 about 5.2 GB, one database) and joins. docs/tool-ideas.md has the Part 2 tools, ranked.
+  DECISION: city and state business licenses go in a new business_licenses table, not in licenses, because Part 1's
+  license_changes and lookup_license read licenses by its unique DLI number.
+  DECISION: no businesses table. No free source publishes Secretary of State file numbers, so business_profile finds
+  a business by name_norm across the Part 2 and Part 1 tables, as possible matches, joined only by a source's own id.
+  Next: Part 2, the remaining metro counties and largest cities for business licenses (EnerGov license modules in
+  Shakopee and Cottage Grove, Accela in Maplewood and Roseville, open data in Rochester, Duluth and Bloomington),
+  then PART 2 DISCOVERY COMPLETE.

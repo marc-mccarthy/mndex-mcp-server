@@ -2,15 +2,17 @@
 
 Created: 2026-12-06 · Last updated: 2026-12-07
 
-The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 tables are defined here;
-Parts 2 and 3 add theirs when their discovery finishes. Source details are in `docs/sources/<id>.md`, and each
+The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
+defined here; Part 3 adds its own when its discovery finishes. Source details are in `docs/sources/<id>.md`, and each
 source's registry entry (`sources/registry.yaml`) gives its schedule and incremental strategy. Migrations in
 `migrations/` must match this file.
 
 ## Conventions
 
-- Every Part 1 source is `access_mode: stored`: each one is a bulk file, a page, or feeds a join, people_index or
-  an alert. No Part 1 table is live, so live_cache stays empty until a live source arrives.
+- Every Part 1 and Part 2 source is `access_mode: stored`: each one is a bulk file, a page, or feeds a join,
+  people_index or an alert (the Part 2 ArcGIS layers, `mpca-wimn`, `minneapolis-licenses` and
+  `mngeo-health-facilities`, have query APIs but feed name and parcel joins). No table is live yet, so live_cache
+  stays empty until a live source arrives.
 - Timestamps are ISO 8601 text in UTC (`2026-12-06T15:00:00Z`); date-only values are `YYYY-MM-DD`. Central-time
   source values are converted to UTC. When a source gives a date only as prose, the parsed value goes in the
   typed column and the original text in a `*_text` column, so a bad parse never loses data.
@@ -134,9 +136,11 @@ About 15,000 rows with history, about 3,000 new a year, at 2 KB, about 30 MB.
 | `opportunity_source_record_id` | Set where the same source lists the bid (Connex, Maple Grove, Anoka, Eagan) |
 | `awardee_name`, `awardee_name_norm`, `awardee_ref` | Ref is a vendor id where given (Connex `contractorId`, MnDOT bidder number) |
 | `award_cents`, `awarded_on`, `bid_opened_on`, `award_text` | `award_text` keeps a parsed sentence (Eagan, Maple Grove, Anoka notes) |
+| `contract_type`, `starts_on`, `ends_on` | Part 2 (state contracts): the SWIFT contract type and term; empty for bid awards |
 
-Index: `awardee_name_norm`, `awarded_on`. About 7,500 rows (Connex 5,416; MnDOT about 1,750 since 2016), about
-600 a year, at 500 B, about 5 MB.
+Index: `awardee_name_norm`, `awarded_on`, `ends_on`. Part 1: about 7,500 rows (Connex 5,416; MnDOT about 1,750
+since 2016), about 600 a year. Part 2 adds the state contracts: about 43,600 active in FY2027 and about 20,000 new
+a year. About 51,000 rows at 450 B, about 25 MB, growing about 10 MB a year.
 
 ### award_bidders
 
@@ -180,6 +184,68 @@ One row per inspection: `facility_name`, `facility_name_norm`, `facility_license
 `inspection_id`, `code_item`, `code_text`, `priority`, `points`, `status`, `comments`. About 39,000 rows at 700
 B, about 27 MB.
 
+### business_licenses (Part 2)
+
+City and state licenses for a business or premises (liquor, rental, food, tobacco and other city licenses, trade
+competency cards, licensed health facilities). DLI contractor licenses stay in `licenses`, because Part 1's
+license_changes and lookup_license read that table by its unique DLI number.
+
+| Columns | Notes |
+| ------- | ----- |
+| `license_number`, `agency_id`, `city_name`, `county_fips` | Number as published; not unique across sources (null for health facilities) |
+| `category` (`liquor`, `rental`, `food`, `tobacco`, `trade_card`, `health_facility`, `other`), `license_type`, `license_subtype` | Category from the source layer or the type text |
+| `name`, `name_norm`, `dba_name`, `dba_name_norm`, `entity_form` | Licensee or company, DBA; `entity_form` is the legal form where given (LLC, nonprofit corporation) |
+| `status` (`active`, `pending`, `inactive`, `expired`, `cancelled`, `other`), `status_raw` | |
+| `applied_on`, `issued_on`, `expires_on`, `source_changed_on` | `source_changed_on` is the source's own change date (Minneapolis liquor `lastUpdateDate`, AGED Change Date) |
+| `address`, `address_norm`, `zip`, `county_pin`, `state_pin` | Premises address; `state_pin` from a PIN, else by `address_norm` |
+| `tax_id`, `business_ref` | Minnesota tax ID (Saint Paul, often empty); the source's business id (Saint Paul `BusinessId`, AGED `iden`) |
+| `units` | Licensed rental units |
+| `details` | JSON of the source's other fields (endorsements, liquor type, rental tier and category, ward) |
+| `detail_url` | |
+
+Indexes: `name_norm`, `dba_name_norm`, `state_pin`, `address_norm`, `(category, issued_on)`, `(agency_id,
+category)`. About 62,000 rows (Minneapolis 24,143, Saint Paul 22,412, health facilities 501, and an estimated 15,000
+statewide liquor licenses from `age-liquor-licenses` once it is unblocked) at 700 B, about 45 MB.
+
+### license_contacts (Part 2)
+
+People and firms published on a business license: `business_license_id`, `role` (`owner`, `applicant`,
+`officer`, `holder`, `administrator`), `role_raw`, `name`, `name_norm`, `address` (mailing address where published;
+phone numbers and emails are never stored, DECISION 2026-12-07). Replaced with the parent when its hash changes.
+Index on `name_norm`. About 80,000 rows (Minneapolis rental owners and applicants 46,640, AGED owners and officers,
+Saint Paul card holders, health facility administrators) at 200 B, about 16 MB.
+
+### environmental_sites (Part 2)
+
+One row per MPCA site.
+
+| Columns | Notes |
+| ------- | ----- |
+| `site_id`, `name`, `name_norm`, `active` (0/1) | `site_id` as an integer text; `active_flag` `Y` is 1 |
+| `address`, `address_norm`, `city_name`, `county_name`, `zip` | Street trimmed; city from `address_city` |
+| `activity`, `activities`, `mpca_ids`, `program_codes`, `programs` | `*_list` fields as JSON arrays |
+| `industry`, `institutional_control` (0/1) | NAICS title trimmed; `ic_flag` |
+| `state_pin` | By `address_norm` match to parcels |
+| `lat`, `lon`, `detail_url` | `site_url` |
+
+Indexes: `name_norm`, `address_norm`, `state_pin`, `(county_name, city_name)`. About 191,600 rows at 600 B, about
+115 MB.
+
+### payments (Part 2)
+
+State payments to a payee: `payer_agency_id` (`state-mn` for the statewide by-payee report), `payee_name`,
+`payee_name_norm`, `budget_year`, `amount_cents`. The by-payee report gives one total per payee and budget year,
+with no agency, payee id, address or date. Index on `payee_name_norm`, `budget_year`. About 34,000 rows a year at
+200 B, about 7 MB a year.
+
+### court_cases (Part 2, waits for `courtlistener`)
+
+One row per CourtListener docket in a Minnesota court: `court_id`, `docket_number`, `case_name`, `case_name_full`,
+`nature_of_suit`, `cause`, `filed_on`, `terminated_on`, `last_filing_on`, `assigned_to`, `detail_url`
+(`https://www.courtlistener.com/docket/<id>/<slug>/`). Results carry the notice in DATA DESIGN 10 and the FCRA limit.
+No migration until the owner unblocks `courtlistener` (bzip2). Size not measured; planned at 300,000 rows at 1 KB,
+about 300 MB.
+
 ### people_index
 
 Every published name and the record it sits on, for person_records and contractor_profile (HARD RULE 6).
@@ -188,14 +254,20 @@ Every published name and the record it sits on, for person_records and contracto
 | ------ | ----- |
 | `name`, `name_norm` | As published, and normalized |
 | `entity_kind` | `person`, `business` or `unknown` (DLI `Bus_Pers`; else a business-suffix test) |
-| `role` | `parcel_owner`, `parcel_taxpayer`, `license_holder`, `license_dba`, `permit_owner`, `permit_applicant`, `permit_contractor`, `awardee`, `bidder`, `facility` |
+| `role` | Part 1: `parcel_owner`, `parcel_taxpayer`, `license_holder`, `license_dba`, `permit_owner`, `permit_applicant`, `permit_contractor`, `awardee`, `bidder`, `facility`. Part 2: `business_licensee`, `business_dba`, `license_owner`, `license_officer`, `license_applicant`, `card_holder`, `facility_administrator`, `contract_payee`, `payment_payee`, `environmental_site`, `case_party` |
 | `record_table`, `record_id` | Points to the row |
-| `shared_key` | The identifier that may join records as one entity: license number, `state_pin`, vendor id |
+| `shared_key` | The identifier that may join records as one entity: license number, `state_pin`, vendor id, Saint Paul `BusinessId`, AGED `iden` |
 | `source_id`, `source_as_of`, `first_seen_at`, `removed_at` | |
 
 Indexes on `name_norm`, `shared_key` and `(record_table, record_id)`. Rows are rewritten with their record. A name search reads only this
 table, never a live source, and returns possible matches, not identities. About 5,800,000 rows (parcels 3.5M,
 permit contacts 2.0M, licenses 0.3M, awards and bidders 40,000) at 170 B, about 1.0 GB.
+
+Part 2 adds about 430,000 rows, about 75 MB (environmental sites 191,600, business licensees and DBAs 90,000,
+license contacts 80,000, state contract payees 43,600, payment payees 34,000 a year), plus court parties once
+`courtlistener` is unblocked (split from `case_name_full` on ` v. `). SWIFT publishes a person payee as `LAST
+FIRST` (`DOE JANE`), so a person search also tries the words in the other order for `contract_payee` and
+`payment_payee` rows.
 
 ### ingest_state
 
@@ -232,9 +304,13 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
 | people_index | about 1.0 GB |
 | licenses, license_events, opportunities, awards, inspections | about 0.2 GB |
 | Part 1 | about 4.6 GB |
+| environmental_sites | about 0.12 GB |
+| business_licenses, license_contacts, state contracts, payments, Part 2 people_index rows | about 0.15 GB |
+| court_cases (planned, waits for `courtlistener`) | about 0.3 GB |
+| Parts 1 and 2 | about 5.2 GB |
 
-Part 1 fits one D1 database under the 7 GB line. Parcels are the group to move to their own binding if Parts 2 and
-3 push the total past it.
+Parts 1 and 2 fit one D1 database under the 7 GB line. Parcels are the group to move to their own binding if Part
+3 pushes the total past it.
 
 ## Source mapping
 
@@ -303,6 +379,24 @@ Overlaps: Saint Paul permits issued before 2025-07-01 come from the open-data la
 for Apple Valley, Eden Prairie, Edina, Minnetonka, St. Louis Park and Maple Grove. Hennepin septic permits are
 county permits on the same parcels as city permits, not duplicates.
 
+### Part 2: businesses
+
+| Source | Record id | Mapping | Parcel |
+| ------ | --------- | ------- | ------ |
+| `mmb-transparency` contracts | `Contract Id` | contract_awards: `Payee` as awardee (people_index `contract_payee`), `Total Contract Amount` as `award_cents` (often a not-to-exceed amount), `Contract Type` as `contract_type` and title, `Start Date` and `End Date` as `starts_on` and `ends_on`, `Contract Id` as `contract_number`, `Agency` as `agency_id` (`state-<slug>`, seeded into agencies on first sight); `awarded_on` empty (not published) | none |
+| `mmb-transparency` payments | `<budget year>:<Payee trimmed>` | payments: payee (people_index `payment_payee`), `Payment Amount`, the budget year of the Go URL; `payer_agency_id` `state-mn` | none |
+| `minneapolis-licenses` liquor | `liquor:<licenseNumber>` | business_licenses `liquor`: `licenseType` and `liquorType` as type and sub type, `licenseStatus` (`Approved` active, `Pending`, `Inactive`), issue and expiration dates, `licenseName` (people_index `business_licensee`), address, `lastUpdateDate` as `source_changed_on`, endorsements and ward in `details`, lat/long dropped (the parcel has the centroid) | `apn` as `27053-<apn>` |
+| `minneapolis-licenses` rental | `rental:<licenseNumber>` | business_licenses `rental`: `category`, `tier`, `milestone` and `shortTermRental` in `details`, `status` (`Active` active, `In Process` pending, `Hold` other), issue and expiration dates (text, parsed), address, `licensedUnits` as `units`; owner and applicant with mailing addresses to license_contacts (`owner`, `applicant`; people_index `license_owner`, `license_applicant`) | `apn` as `27053-<apn>` |
+| `saint-paul-licenses` | `CaseId` | business_licenses: `CaseNumber`, `CaseType` and `CaseWorkclass` as type and sub type, category from the type (`Liquor` liquor, `Food` food, `Tobacco` tobacco, `Rental` rental, `Competency Card` trade_card, else other), `CaseStatus` (`Active`, `Issued` active; `Expired`; `Withdrawn` cancelled), apply, issue and expire dates (Central), `CompanyName` and `DBA` (people_index `business_licensee`, `business_dba`, `shared_key` `stp-business:<BusinessId>`), `CompanyTypeName` as `entity_form`, `TaxID`, `BusinessId` as `business_ref`; card holder from the card detail to license_contacts (`holder`; people_index `card_holder`) | `MainParcel` as `27123-<MainParcel>` |
+| `mngeo-health-facilities` | `<hfid>:<provider_type>` | business_licenses `health_facility`: `provider_type` as type, `license_type` as `entity_form`, `name` (cut at 30 characters, people_index `facility`), address, city, zip, `hfid` as `business_ref`, status `active` (listed); `adminstrator` to license_contacts (`administrator`; people_index `facility_administrator`); telephone not stored | address |
+| `mpca-wimn` | `site_id` | environmental_sites as above (people_index `environmental_site`) | address |
+| `age-liquor-licenses` (needs-human) | `iden` | business_licenses `liquor`: `LicenseTypeCode` as type, `LicenseeName` and `DBA`, `LicenseStatus` (`Approved` active, `Canceled` cancelled), address with suite, `ExpiredDate`, `Lic_Start_Date` as issued, `modifiedDate` as `source_changed_on`, `IssuingAuthority` as `agency_id` and `County`; owners and officers to license_contacts (`officer`; people_index `license_officer`, `shared_key` `aged:<iden>`) | address |
+| `courtlistener` (needs-human) | docket `id` | court_cases from dockets whose `court_id` is a Minnesota court | none |
+
+Overlaps: Minneapolis and Saint Paul liquor licenses are also state AGED licenses; both rows stay (different
+license numbers and fields), and tools group them by `state_pin` or `address_norm`. A state contract can also appear
+as an `osp-solicitations` event (same SWIFT `Contract Id`).
+
 ## Joins and expected match rates
 
 The rates are estimates from small checks in discovery (one to a few records each); the build measures them.
@@ -318,6 +412,13 @@ The rates are estimates from small checks in discovery (one to a few records eac
 | opportunities across sources | `questcdn_id`, `state_project_number` | where both sources print the number |
 | inspections to parcels | `APN` | over 95% |
 | people_index across tables | `shared_key` only; names alone stay possible matches | n/a |
+| business_licenses to parcels | `state_pin` from the source PIN (Minneapolis, Saint Paul) | over 95% (3 of 3 checked for each) |
+| business_licenses to parcels | `address_norm` (health facilities, AGED) | 75-90% |
+| environmental_sites to parcels | `address_norm` | 60-80%; many sites are rural, a project or an intersection |
+| business names across Part 2 and Part 1 | `name_norm` (and `dba_name_norm`) across business_licenses, licenses, contract_awards, payments, environmental_sites, permit contractors | 20-40% of business licenses match another table; possible matches only |
+| state contracts to payments | `awardee_name_norm` = `payee_name_norm` (same SWIFT payee text) | over 90% of contracts with a payment in the year |
+| Saint Paul trade cards to DLI licenses | card company `name_norm` to `licenses.name_norm` | 50-70%; possible matches |
 
-Part 2 adds businesses, which join to licenses and contract_awards by business name and Secretary of State file
-number.
+No businesses table: the Secretary of State registry is paid and its terms forbid scraping (`sos-business-data`,
+DECISION 2026-12-07), so no source publishes an SOS file number for free. A business is found by `name_norm` across
+the tables above; only a source's own id (`BusinessId`, `iden`, a license number) joins records as one entity.

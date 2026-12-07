@@ -1,11 +1,11 @@
 # Tool Ideas
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The MCP tools each part's audience would use most, ranked by what a paying customer would value. Each is
 registered as `mndex_<name>`, is read-only, pages its results (`limit` up to 100, `cursor`) and returns each
-record's source name, link and as-of date. Tables are in `docs/schema/normalized.md`. Parts 2 and 3 add their
-sections when their discovery finishes.
+record's source name, link and as-of date. Tables are in `docs/schema/normalized.md`. Part 3 adds its section
+when its discovery finishes.
 
 ## Part 1: Contractors and trades
 
@@ -23,3 +23,23 @@ sections when their discovery finishes.
 | 10 | `inspection_history` | Food inspections for a facility name or address: score, date and violations | inspections, inspection_violations |
 
 `mndex_status` already reports each source's freshness and last error from ingest_state.
+
+## Part 2: Minnesota businesses
+
+No free source publishes Secretary of State filings (`sos-business-data` is paid and forbids scraping), so a
+business is found by name across the tables below, as possible matches.
+
+| Rank | Tool | What it answers | Reads |
+| ---- | ---- | --------------- | ----- |
+| 1 | `business_profile` | One business by name: state contracts and payments, city and state business licenses (with owners and officers), DLI licenses, environmental sites, bid awards and permits pulled, grouped by each source's own id and shown as possible matches by name | business_licenses, license_contacts, contract_awards, payments, licenses, environmental_sites, permits, people_index |
+| 2 | `state_contracts` | State agency contracts by payee, agency, contract type, amount, or start or end window; contracts ending soon are re-bid leads | contract_awards, agencies |
+| 3 | `new_business_licenses` | City and state business licenses issued, new or changed since a date, by city, county, category (liquor, rental, food, tobacco, trade card) or status; leads for distributors and suppliers, and the alert feed | business_licenses, license_contacts |
+| 4 | `search_business_licenses` | Business licenses by name, DBA, number, address, category or status, with owners, officers, applicants and card holders where published | business_licenses, license_contacts |
+| 5 | `vendor_payments` | What the state paid a payee in each budget year, ranked or by name | payments |
+| 6 | `environmental_sites` | MPCA sites by name, address, city, county, program (air, stormwater, tanks, leak sites, cleanups) or active flag; due diligence for a property or business | environmental_sites |
+| 7 | `person_records` | Extends the Part 1 tool to the Part 2 roles: business licensee or DBA, license owner, officer, applicant or card holder, facility administrator, state contract or payment payee, environmental site name; payee names are tried in both word orders | people_index, then the record tables |
+| 8 | `rental_licenses` | Minneapolis and Saint Paul rental licenses by owner, address, parcel or units; for investors, property managers and lenders | business_licenses, license_contacts, parcels |
+| 9 | `court_cases_for` | Federal District of Minnesota and Minnesota appellate cases naming a business, with the court notice and FCRA limit; waits for `courtlistener` (needs-human) | court_cases, people_index |
+
+`property_profile` (Part 1) also shows the business and rental licenses and environmental sites on a parcel once
+those tables are loaded.
