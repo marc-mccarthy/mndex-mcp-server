@@ -2594,7 +2594,7 @@
   access_mode: stored
   cost: free to download; commercial use needs a signed, approved DNR Data License Agreement (no fee stated)
   cost_model: non-commercial-only
-  update_frequency: as needed per layer (metadata "Maintenance and Update Frequency: As needed")
+  update_frequency: 'as needed per layer (metadata "Maintenance and Update Frequency: As needed")'
   incremental_strategy: small layers, full refresh weekly by objectid pages; upsert by each layer's own id (unique_swas_id for water accesses)
   est_records: 3,025 public water access sites; 83 state park, recreation area and wayside units (returnCountOnly, 2026-12-07)
   join_keys: dow_lake_id (to dnr-lakefinder), county name, unit or site name, point
@@ -2602,7 +2602,7 @@
   fixture_path: none
   status: needs-human
   priority: 2
-  notes: 'Layers - struc_water_access_sites (access_name, administrator, county_name, directions, launch_type, ramp_surface, ramps, docks, parking spaces, toilets, dow_lake_id, lake_name, water_body_acres, ...), bdry_dnr_lrs_prk (state parks, recreation areas and waysides), trans_state_trails_minnesota and trans_state_park_trails_roads (trail uses as 0/1 flags, surface, length), struc_state_forest_campgrounds, struc_dnr_wld_mgmt_areas_pub, bdry_dnr_leg_hunting_prk_pub. All under https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/<layer>/FeatureServer, maxRecordCount paging as mpca-wimn. Every DNR layer checked points to the DNR GIS Data License Agreement, and the commercial-use form covers Commons datasets, so one signed agreement listing these layers and the LakeFinder data would cover both entries.'
+  notes: "Layers - struc_water_access_sites (access_name, administrator, county_name, directions, launch_type, ramp_surface, ramps, docks, parking spaces, toilets, dow_lake_id, lake_name, water_body_acres, ...), bdry_dnr_lrs_prk (state parks, recreation areas and waysides), trans_state_trails_minnesota and trans_state_park_trails_roads (trail uses as 0/1 flags, surface, length), struc_state_forest_campgrounds, struc_dnr_wld_mgmt_areas_pub, bdry_dnr_leg_hunting_prk_pub. All under https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/<layer>/FeatureServer, maxRecordCount paging as mpca-wimn. Every DNR layer checked points to the DNR GIS Data License Agreement, and the commercial-use form covers Commons datasets, so one signed agreement listing these layers and the LakeFinder data would cover both entries."
 - id: mndot-511
   name: Minnesota 511 traveler information (road conditions, closures, crashes, construction, truck restrictions)
   agency: Minnesota Department of Transportation (MnDOT), run on Castle Rock ITS CARS
@@ -2628,7 +2628,7 @@
   fixture_path: fixtures/mndot-511.json
   status: verified
   priority: 1
-  notes: 'Other endpoints the app calls - cameras/map-features, custom/map-features, cms/messages|campaigns|floodgates/status/ACTIVE, locations/popular-routes, rest-areas, rwis, signs, avl (plows), commercial; config at new.511mn.org/configs/main.json. The road condition segments (MNSEG-) are winter driving reports; MNCARS- events are incidents, closures and work. Live per DATA DESIGN 1: the data changes faster than any schedule. Work zones also come from the public-domain WZDx feed (mndot-wzdx).'
+  notes: "Other endpoints the app calls - cameras/map-features, custom/map-features, cms/messages|campaigns|floodgates/status/ACTIVE, locations/popular-routes, rest-areas, rwis, signs, avl (plows), commercial; config at new.511mn.org/configs/main.json. The road condition segments (MNSEG-) are winter driving reports; MNCARS- events are incidents, closures and work. Live per DATA DESIGN 1: the data changes faster than any schedule. Work zones also come from the public-domain WZDx feed (mndot-wzdx)."
 - id: mndot-wzdx
   name: MnDOT Work Zone Data Exchange (WZDx) feed
   agency: Minnesota Department of Transportation (MnDOT), published by Castle Rock ITS CARS
@@ -2654,7 +2654,7 @@
   fixture_path: fixtures/mndot-wzdx.json
   status: verified
   priority: 1
-  notes: 'WZDx 4.0 (USDOT standard). Each feature - id, core_details (event_type work-zone, road_names, direction, description, update_date), beginning/ending_milepost and accuracy, start_date, end_date and accuracy, event_status (pending, active, planned, completed), vehicle_impact, location_method, types_of_work, MultiPoint geometry, bbox as [minLat, minLon, maxLat, maxLon]. No county or city: filter by point. The CARS API console is at https://mn.carsprogram.org/carsapi_v1/console/#/.'
+  notes: "WZDx 4.0 (USDOT standard). Each feature - id, core_details (event_type work-zone, road_names, direction, description, update_date), beginning/ending_milepost and accuracy, start_date, end_date and accuracy, event_status (pending, active, planned, completed), vehicle_impact, location_method, types_of_work, MultiPoint geometry, bbox as [minLat, minLon, maxLat, maxLon]. No county or city: filter by point. The CARS API console is at https://mn.carsprogram.org/carsapi_v1/console/#/."
 - id: metro-transit
   name: Metro Transit NexTrip API (real-time departures, routes, stops, vehicles) and GTFS schedule
   agency: Metropolitan Council, Metro Transit
@@ -2680,7 +2680,7 @@
   fixture_path: fixtures/metro-transit.json
   status: verified
   priority: 2
-  notes: 'NexTrip v2 paths (OpenAPI at https://svc.metrotransit.org/swagger/docs/v2/nextrip) - /nextrip/{stop_id} (stops, alerts, departures with actual flag, departure_text, departure_time epoch, route and direction), /nextrip/{route_id}/{direction_id}/{place_code}, /nextrip/routes, /nextrip/directions/{route_id}, /nextrip/stops/{route_id}/{direction_id}, /nextrip/stopid/{street}, /nextrip/vehicles/{route_id}, /nextrip/shape/{route_id}, /nextrip/agencies. Other specs - /swagger/docs/v1/alerts, /swagger/docs/v1/tripplanner, /swagger/docs/v1/schedule. GTFS static https://svc.metrotransit.org/mtgtfs/gtfs.zip; GTFS-realtime feeds listed on https://svc.metrotransit.org/. Stops also on the Commons (public domain) - https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0. Covers Metro Transit and the agencies in its NexTrip (agency_id); /nextrip/agencies lists Metro Transit, Met Council, Minnesota Valley, Maple Grove, Plymouth, SouthWest Transit, Airport (MAC) and University of Minnesota. Live per DATA DESIGN 1 (real-time transit).'
+  notes: "NexTrip v2 paths (OpenAPI at https://svc.metrotransit.org/swagger/docs/v2/nextrip) - /nextrip/{stop_id} (stops, alerts, departures with actual flag, departure_text, departure_time epoch, route and direction), /nextrip/{route_id}/{direction_id}/{place_code}, /nextrip/routes, /nextrip/directions/{route_id}, /nextrip/stops/{route_id}/{direction_id}, /nextrip/stopid/{street}, /nextrip/vehicles/{route_id}, /nextrip/shape/{route_id}, /nextrip/agencies. Other specs - /swagger/docs/v1/alerts, /swagger/docs/v1/tripplanner, /swagger/docs/v1/schedule. GTFS static https://svc.metrotransit.org/mtgtfs/gtfs.zip; GTFS-realtime feeds listed on https://svc.metrotransit.org/. Stops also on the Commons (public domain) - https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0. Covers Metro Transit and the agencies in its NexTrip (agency_id); /nextrip/agencies lists Metro Transit, Met Council, Minnesota Valley, Maple Grove, Plymouth, SouthWest Transit, Airport (MAC) and University of Minnesota. Live per DATA DESIGN 1 (real-time transit)."
 - id: mde-schools
   name: MDE school program locations, school buildings, district boundaries and attendance areas (Minnesota Geospatial Commons)
   agency: Minnesota Department of Education (MDE), published by MnGeo on the Minnesota Geospatial Commons
@@ -2732,7 +2732,7 @@
   fixture_path: none
   status: needs-human
   priority: 2
-  notes: 'pnpm capture recorded only the bot challenge (captures/mde-report-card/endpoints.json) and the script hint https://rc.education.mn.gov/api/embed/error-page/. Getting around a captcha is out of bounds. Same Radware challenge as mn-licensing-boards. Enrollment comes free from nces-ccd meanwhile.'
+  notes: "pnpm capture recorded only the bot challenge (captures/mde-report-card/endpoints.json) and the script hint https://rc.education.mn.gov/api/embed/error-page/. Getting around a captcha is out of bounds. Same Radware challenge as mn-licensing-boards. Enrollment comes free from nces-ccd meanwhile."
 - id: nces-ccd
   name: NCES Common Core of Data, EDGE public school and district characteristics (enrollment, teachers, lunch eligibility)
   agency: U.S. Department of Education, National Center for Education Statistics (NCES), EDGE program
@@ -2758,7 +2758,7 @@
   fixture_path: fixtures/nces-ccd.json
   status: verified
   priority: 2
-  notes: 'School layer FeatureServer/1 (where=LSTATE=''MN''): enrollment by grade, sex and race, MEMBER, TOTAL, teacher FTE, student/teacher ratio, free and reduced lunch, locale, address and lat/long; -2 means not applicable. District layer School_District_Characteristics_Current/FeatureServer/0: schools, students, teachers. Other EDGE layers on the host: public, private and postsecondary school locations, district offices, districts, locale, neighborhood poverty. Public schools only. Live per DATA DESIGN 1 (real ArcGIS /query, nothing joins on it in D1). Free route to enrollment while mde-report-card is behind a captcha; it has no test scores or graduation rates.'
+  notes: "School layer FeatureServer/1 (where=LSTATE='MN'): enrollment by grade, sex and race, MEMBER, TOTAL, teacher FTE, student/teacher ratio, free and reduced lunch, locale, address and lat/long; -2 means not applicable. District layer School_District_Characteristics_Current/FeatureServer/0: schools, students, teachers. Other EDGE layers on the host: public, private and postsecondary school locations, district offices, districts, locale, neighborhood poverty. Public schools only. Live per DATA DESIGN 1 (real ArcGIS /query, nothing joins on it in D1). Free route to enrollment while mde-report-card is behind a captcha; it has no test scores or graduation rates."
 - id: mpca-air
   name: MPCA air quality, AQI observations and forecasts for 17 Minnesota reporting areas (through EPA AirNow file products)
   agency: Minnesota Pollution Control Agency (MPCA), distributed by U.S. EPA AirNow
@@ -2784,7 +2784,7 @@
   fixture_path: fixtures/mpca-air.json
   status: verified
   priority: 2
-  notes: 'Pipe-delimited, no header, 17 fields - issue date, valid date, valid time, time zone, record sequence (-1 yesterday, 0 today, 1-4 forecast), data type (Y yesterday, O observed, F forecast), primary flag, reporting area, state, lat, lon, parameter (PM2.5, OZONE), AQI value, AQI category, action day, forecast discussion, forecast source. Filter state = MN. A tool must show values and forecast text unchanged, credit MPCA and EPA AirNow, and label observations preliminary. pca.state.mn.us/air/current-air-quality returned the Radware challenge to curl and headless Chrome (captures/mpca-air). HourlyAQObs files were 404 at the paths tried.'
+  notes: "Pipe-delimited, no header, 17 fields - issue date, valid date, valid time, time zone, record sequence (-1 yesterday, 0 today, 1-4 forecast), data type (Y yesterday, O observed, F forecast), primary flag, reporting area, state, lat, lon, parameter (PM2.5, OZONE), AQI value, AQI category, action day, forecast discussion, forecast source. Filter state = MN. A tool must show values and forecast text unchanged, credit MPCA and EPA AirNow, and label observations preliminary. pca.state.mn.us/air/current-air-quality returned the Radware challenge to curl and headless Chrome (captures/mpca-air). HourlyAQObs files were 404 at the paths tried."
 - id: mpca-impaired-waters
   name: MPCA impaired waters list (EPA-approved 303(d) list, 2024) - impaired lakes, streams, wetlands and beaches with pollutants
   agency: Minnesota Pollution Control Agency (MPCA), published on the Minnesota Geospatial Commons
@@ -2836,7 +2836,7 @@
   fixture_path: fixtures/civicplus-agendas.json
   status: verified
   priority: 2
-  notes: 'One reader for every CivicPlus Agenda Center; per-site config is host, agency and county. Row fields - file_id _MMDDYYYY-id, meeting date, title, agenda PDF, minutes PDF (empty until approved), body. Agenda text only in the PDF (packets up to 12 MB), so store the row and link. Apple Valley, Blaine, Burnsville and Lakeville have empty Agenda Centers; Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth have none; Minnetonka, Plymouth, Eden Prairie and Carver County answer a Cloudflare challenge. Stored, not live - no query API, and alerts can diff new agendas by body. Honor Crawl-delay 10.'
+  notes: "One reader for every CivicPlus Agenda Center; per-site config is host, agency and county. Row fields - file_id _MMDDYYYY-id, meeting date, title, agenda PDF, minutes PDF (empty until approved), body. Agenda text only in the PDF (packets up to 12 MB), so store the row and link. Apple Valley, Blaine, Burnsville and Lakeville have empty Agenda Centers; Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth have none; Minnetonka, Plymouth, Eden Prairie and Carver County answer a Cloudflare challenge. Stored, not live - no query API, and alerts can diff new agendas by body. Honor Crawl-delay 10."
 - id: leg-schedule
   name: Minnesota Legislature combined meeting calendar (House, Senate and joint committee meetings and floor sessions)
   agency: Minnesota Legislature, Legislative Reference Library
@@ -2847,7 +2847,7 @@
   access_method: page_html
   url: https://www.leg.mn.gov/cal
   auth: none
-  terms_summary: 'No terms, copyright or disclaimer page on leg.mn.gov, house.mn.gov or senate.mn (/disclaimer answers 404); robots.txt does not disallow /cal or /cal_details and sets no crawl delay. No fee, key or bot check.'
+  terms_summary: "No terms, copyright or disclaimer page on leg.mn.gov, house.mn.gov or senate.mn (/disclaimer answers 404); robots.txt does not disallow /cal or /cal_details and sets no crawl delay. No fee, key or bot check."
   terms_url: https://www.leg.mn.gov/robots.txt
   automation_allowed: unclear
   better_route: none
@@ -2862,7 +2862,7 @@
   fixture_path: fixtures/leg-schedule.json
   status: verified
   priority: 2
-  notes: 'Day page lists div.cal_item cards (chamber, committee, time); cal_details returns location, chair, agenda text, bills with authors and titles, committee and media links. A d1-d2 range returned fewer meetings than one of its days, so read one day per request. Stored - no query API, and alerts can report hearings on a watched bill or committee.'
+  notes: "Day page lists div.cal_item cards (chamber, committee, time); cal_details returns location, chair, agenda text, bills with authors and titles, committee and media links. A d1-d2 range returned fewer meetings than one of its days, so read one day per request. Stored - no query API, and alerts can report hearings on a watched bill or committee."
 - id: sos-election-results
   name: Secretary of State election results media files and polling place finder
   agency: Minnesota Secretary of State, Elections Division
@@ -2888,4 +2888,4 @@
   fixture_path: fixtures/sos-election-results.json
   status: needs-human
   priority: 2
-  notes: 'Semicolon-delimited, 16 fields per result row (state, county, precinct, office id and name, district, candidate code and name, party, precincts reporting and total, votes, percent, office total). Files - ussenate, ushouse, Governor, stsenate, LegislativeByDistrict, cntyRaces, local, judicial, allracesbyprecinct, pctstats. Samples fetched before the terms were checked; nothing more fetched. Pollfinder is an Angular app behind Radware; not read.'
+  notes: "Semicolon-delimited, 16 fields per result row (state, county, precinct, office id and name, district, candidate code and name, party, precincts reporting and total, votes, percent, office total). Files - ussenate, ushouse, Governor, stsenate, LegislativeByDistrict, cntyRaces, local, judicial, allracesbyprecinct, pctstats. Samples fetched before the terms were checked; nothing more fetched. Pollfinder is an Angular app behind Radware; not read."
