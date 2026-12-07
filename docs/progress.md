@@ -2014,3 +2014,6 @@ PART 2 DISCOVERY COMPLETE
   DECISION: `agency_id` and `county_fips` stay null, as the schema maps neither for this source.
   DECISION: a run out of budget keeps its start in the cursor and rewrites every facility next run (about 15 queries),
   rather than tracking a position, since both layers fit in one query each.
+  Every verified Part 2 source now has ingestion; the needs-human ones (`sos-business-data`, `mn-licensing-boards`,
+  `commerce-licenses`, `age-liquor-licenses`, `courtlistener`, `duluth-licenses`) wait on their NEEDS-HUMAN lines.
+  Next: Part 2 tools in docs/tool-ideas.md rank order, starting with `business_profile`.
