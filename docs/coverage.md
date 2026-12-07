@@ -119,6 +119,8 @@ Cities:
 | Maplewood | `maplewood-licenses` (Accela: liquor, food, tobacco, cannabis and hemp, lodging, massage, motor vehicle, pawn and secondhand, waste haulers, rental, building and public works contractors; no PIN, address only) |
 | Roseville | `roseville-licenses` (Accela: city contractor licenses and rental licenses and registrations; no liquor or other business license types) |
 | Cottage Grove | `cottage-grove-licenses` (EnerGov: 9,007 rental, liquor, CBD, massage, solicitor and peddler licenses, with Washington PIN on rentals and public applicant contacts) |
+| Rochester | `rochester-licenses` (Accela: rental housing licenses only, with owner, manager company, units and parcel on the detail page; no liquor or other business licenses public) |
+| Bloomington | none: `bloomington-licenses` (skipped: the city publishes application forms only, no license list, lookup or download) |
 
 ## Part 3: all things Minnesota
 

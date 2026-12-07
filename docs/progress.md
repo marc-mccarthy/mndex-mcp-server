@@ -1834,3 +1834,17 @@ PAID LAUNCH COMPLETE
   data yet (their permit sources are Laserfiche and report pages with no license module).
   Next: Part 2, Rochester and Bloomington business licenses (city license pages, open data), then
   PART 2 DISCOVERY COMPLETE.
+- 2026-12-07, Part 2 discovery: `rochester-licenses` and `bloomington-licenses`. Rochester's Accela site (the one
+  `rochester-permits` names) has a public Licenses module with one type, R Rental Housing; the detail page (plain GET)
+  has the owner with mailing address, managers with their management company, units, building type and the 6-digit
+  parcel suffix. Same terms as `rochester-permits`: `automation_allowed: unclear`, `cost_model: free`,
+  `status: verified`, priority 3. Dates typed into the masked date boxes in Playwright went to the Accela error page,
+  as on Maplewood; a street search worked ("Showing 1-10 of 100+"). Bloomington publishes only license information
+  pages and application forms (checked through its sitemap), no list, lookup or download: `status: skipped`.
+  Samples, Rochester fixture, capture, source doc, registry, catalog, coverage, access options and schema mapping added.
+  Web search was not permitted in this session; the city sites were read directly.
+  Every Part 2 starting source and the metro counties and largest cities now have a final registry status, the
+  schema maps every verified Part 2 source, and docs/tool-ideas.md has the Part 2 tools.
+  Next: Part 2 build, starting with the business_licenses, license_contacts, environmental_sites and payments
+  migration chunk.
+PART 2 DISCOVERY COMPLETE

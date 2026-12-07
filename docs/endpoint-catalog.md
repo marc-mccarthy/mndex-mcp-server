@@ -1376,6 +1376,26 @@ Both are the permit sites' Accela WebForms search with `module=Licenses`.
 
 Out of scope until the city allows commercial use (see `duluth-permits`).
 
+### rochester-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=ROCHESTER` | `unclear` | sample | not built |
+
+Rental housing licenses only; the same Accela WebForms search as `maplewood-licenses`.
+
+### bloomington-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/lic/business-licensing` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/eh/rental-housing-licensing-and-inspection-program` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/bldg/contractor-licensing-and-testing` | `unclear` | sample | not built |
+
+Information pages and application forms only; no license data is published (skipped).
+
 ### courtlistener
 
 | Method | Path | Class | Evidence | Tool |

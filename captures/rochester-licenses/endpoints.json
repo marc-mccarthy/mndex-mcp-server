@@ -1,0 +1,76 @@
+{
+  "source": "rochester-licenses",
+  "updatedAt": "2026-12-07T10:04:48.608Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/footer.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/header.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/WebService/AnnouncementService.asmx/GetAnnouncementOfSession",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx",
+      "query": [
+        "TabName",
+        "module"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report",
+      "query": [
+        "m"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 12
+    }
+  ]
+}

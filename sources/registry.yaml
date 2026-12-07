@@ -2499,3 +2499,55 @@
   status: needs-human
   priority: 3
   notes: Same EnerGov API and license search body as shakopee-licenses. The newest 40 rows were all rental licenses. Out of scope for the free version (commercial use prohibited without written permission), like duluth-permits and duluth-bids.
+- id: rochester-licenses
+  name: Rochester Licenses (Accela Citizen Access - rental housing licenses)
+  agency: City of Rochester
+  part: 2
+  audience: landlord service firms, property managers, lenders, insurers and investors researching Rochester rentals
+  level: city
+  record_type: license
+  access_method: page_html
+  url: https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses
+  auth: none
+  terms_summary: 'same site as rochester-permits: no terms of use, reuse or bot clause on the city site or Accela; footer "© 2026 City of Rochester"; aca-prod.accela.com has no robots.txt'
+  terms_url: https://www.rochestermn.gov/privacy-policy/
+  automation_allowed: unclear
+  better_route: a rental license export, or a written OK to republish, from the City of Rochester
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: live (rows change the same day; licenses run two years)
+  incremental_strategy: as maplewood-licenses - Accela general search one week of dates at a time (the grid caps at 100+ rows), detail page for new or changed records; upsert by license number with content_hash
+  est_records: not measured (the grid caps at 100+)
+  join_keys: address (address_norm, as rochester-permits); detail parcel number (last 6 digits of the Olmsted county PIN); owner and manager company names (name_norm, possible matches)
+  sample_path: samples/rochester-licenses/
+  fixture_path: fixtures/rochester-licenses.json
+  status: verified
+  priority: 3
+  notes: One public license type, R Rental Housing; no liquor or other business licenses in the search. Grid columns Date, License Number, Record Type, Status, Address, Expiration Date, Short Notes (no DBA). The detail page (plain GET, no session) has the owner with mailing address, managers with their management company, units, building type, next inspection date and the parcel. Dates typed into the masked date boxes in Playwright went to the Accela error page, as on Maplewood; a street search worked. Mapped in docs/schema/normalized.md.
+- id: bloomington-licenses
+  name: City of Bloomington business, rental and contractor licensing pages
+  agency: City of Bloomington (City Clerk licensing; Environmental Health; Building and Inspections)
+  part: 2
+  audience: B2B sales teams, lenders and insurers vetting Bloomington businesses
+  level: city
+  record_type: license
+  access_method: none
+  url: https://www.bloomingtonmn.gov/lic/business-licensing
+  auth: none
+  terms_summary: footer "©2026 City of Bloomington MN. All Rights Reserved."; no terms of use, reuse or bot clause (as bloomington-bids)
+  terms_url: https://www.bloomingtonmn.gov/lic/business-licensing
+  automation_allowed: unclear
+  better_route: a Minnesota Government Data Practices Act request to the City Clerk for a list of licensed businesses, rentals and contractors (out of scope for the free version)
+  access_mode: stored
+  cost: free pages; no license data published
+  cost_model: free
+  update_frequency: none
+  incremental_strategy: none
+  est_records: none published
+  join_keys: none
+  sample_path: samples/bloomington-licenses/
+  fixture_path: none
+  status: skipped
+  priority: 3
+  notes: Checked 2026-12-07 through the site's sitemap and the business licensing, solicitors, licensed business inspections, contractor licensing and rental housing licensing pages. They hold only application forms (PDF) and fee notes; no license list, lookup, download or open-data layer, and Bloomington has no public permit or license portal (bloomington-permits is monthly spreadsheets). Skipped until the city publishes license data.
