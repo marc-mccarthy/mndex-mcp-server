@@ -1425,14 +1425,14 @@
   cost: free (single issue PDFs); $180/year online subscription not needed
   cost_model: free
   update_frequency: weekly (Mondays)
-  incremental_strategy: weekly, read the current volume page on revisor.mn.gov, follow each new issue's 302 to its mn.gov PDF (If-None-Match), inflate the streams, cut the two bid sections by the Contents page and upsert one row per notice keyed by volume, number, page and title with content_hash
+  incremental_strategy: weekly, read the newest volume page on revisor.mn.gov, follow each new issue's 302 to its mn.gov PDF (inside mn.gov's robots.txt Visit-time, 00:00 to 12:00 UTC), cut the two bid sections by font size and upsert one row per notice keyed by agency, division and title with content_hash, so a notice that runs in several issues stays one row
   est_records: about 5 to 15 bid notices per issue, roughly 300 to 600 a year; 22 issues in Volume 51 (since 2026-07-06), 51 volumes in the index
   join_keys: agency name; MAC contract number and QuestCDN eBidDoc number (MAC notices); MPUC docket numbers; contact email
   sample_path: samples/state-register/
   fixture_path: fixtures/state-register.json
   status: verified
   priority: 1
-  notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 17 MB with the cover photo; extraction in a Worker not tried yet.
+  notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 12 to 18 MB with the cover photo; read by src/ingest/pdf.ts and ingested by src/ingest/state-register.ts.
 - id: public-notice-mn
   name: Public Notice Minnesota (statewide newspaper legal notices, including advertisements for bids)
   agency: Minnesota Newspaper Association (MNA)

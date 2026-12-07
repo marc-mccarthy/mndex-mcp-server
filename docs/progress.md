@@ -975,3 +975,25 @@ PART 1 DISCOVERY COMPLETE
   refused (NEEDS-HUMAN above). The tests ran once before the pre-test review, out of order; the reviews then ran
   as written. Verifier: pre-test FAIL (CLAUDE.md pdf.ts entry stale: fixed), FAIL (St. Cloud test items lacked
   the new `size`: fixed), PASS (two stale comments fixed); post-test PASS. Next: `state-register` ingestion.
+- 2026-12-06, Part 1 build: `state-register` ingestion chunk. `src/ingest/state-register.ts` runs weekly: it reads
+  the Revisor index for the newest volume and that volume's issue table, then each issue not yet loaded, oldest
+  first, follows the Revisor's 302 to the mn.gov PDF and cuts the State Contracts and Non-State Public Bids
+  sections into notices by font size (24 section, 15-16 agency, 14 division, 12.5 title, 10 body; footer, ad pages
+  and superscripts skipped). Deadline (latest timed date near deadline words, question, pre-bid, meeting and
+  opening dates skipped, a yearless date read forward from the issue date), contract, project or docket number,
+  QuestCDN eBidDoc, emails and links come from the body. It fetches mn.gov only inside its robots.txt Visit-time
+  (00:00 to 12:00 UTC), closes past-due notices each run, and after a new volume starts finishes the old one first.
+  Live check (2026-12-06, cached under the gitignored `.cache/`): issues 51:1, 51:5, 51:10, 51:15, 51:20, 51:21 and
+  51:22 give 62 notices, every deadline matching the printed text. The fixture now holds the printed layout
+  (synthetic) and the expected rows; tests draw it into PDFs (`placedPdf` takes a font size). 50 tests pass (with
+  the scheduler, PDF and St. Cloud tests); 100% coverage of the new file; lint (the known `useMathMinMax` hint only)
+  and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL
+  (Biome format, uncovered branches, dead null guards, an ad page dropping the agency: fixed), FAIL (two dead
+  `?? 0` fallbacks: fixed), PASS (an unused parameter dropped, agency numbers now need a digit); post-test PASS.
+  Next: another priority-1 source, or Part 1 tools.
+- DECISION: `state-register` keys a notice by agency, division and lowercased title, not the planned
+  volume:number:page:title, because most notices run in two or three issues in a row and the Minnesota State and
+  MnDOT standing notices run every week; one row per notice keeps `new_bids` from listing repeats. `posted_at` stays
+  the first issue's date. Two different notices with the same agency and title (a yearly printing bid) share a row,
+  and the later one shows as changed. A run that starts inside mn.gov's Visit-time may finish a few minutes past
+  12:00 UTC (the tick is capped at 10 minutes). The first load backfills the current volume only.

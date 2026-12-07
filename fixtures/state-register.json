@@ -1,4 +1,8 @@
 {
+  "volumeIndex": {
+    "url": "https://www.revisor.mn.gov/state_register/",
+    "volumes": ["98", "99"]
+  },
   "volumePage": {
     "url": "https://www.revisor.mn.gov/state_register/99/",
     "rows": [
@@ -21,45 +25,137 @@
     "status": 302,
     "location": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf"
   },
-  "issue": { "volume": 99, "number": 2, "date": "2099-01-11", "pages": "17-40" },
-  "notices": [
+  "issue": {
+    "volume": 99,
+    "number": 2,
+    "date": "2099-01-11",
+    "firstPage": 17,
+    "pages": [
+      [
+        [24, "Official Notices"],
+        [16, "Department of Examples"],
+        [12.5, "Notice of Hearing on Sample Rules"],
+        [10, "This notice is not a bid and is not stored."],
+        [24, "State Contracts"],
+        [10, "Formal Solicitations: sample boilerplate that comes before the first notice."],
+        [16, "Department of Examples"],
+        [14, "Sample Services Division"],
+        [12.5, "Request for Proposals for Example Consulting"],
+        [12.5, "Services"],
+        [10, "Docket No. X999/ZZ-99-001"],
+        [10, "The Department of Examples seeks proposals from qualified firms to review sample programs. Questions"],
+        [10, "must be received by January 20, 2099 at 4:00 p.m."],
+        [10, "The RFP is at https://example.mn.gov/rfp/ and proposals must be submitted to rfp.example@"],
+        [10, "example.mn.us no later than Monday, February 1, 2099 at 4:00 PM CT."]
+      ],
+      [
+        [24, "State Contracts"],
+        [10, "This request does not obligate the State to complete the work."],
+        [16, "Department of Samples"],
+        [12.5, "Notices Regarding Sample Contracting"],
+        [10, "New notices are posted daily on www.example.mn.gov/consult."],
+        [24, "Non-State Public Bids, Contracts & Grants"],
+        [16, "Sample Watershed District"],
+        [12.5, "Request for Qualifications for Engineering Services for Calendar Years 2099-2100"],
+        [10, "Firms may submit qualifications to Pat Example, pat.example@example.org, (555) 555-0100, on or before"],
+        [10, "3:00 P.M., January 31, 2099. See www.example-watershed.org."]
+      ],
+      [
+        [24, "Non-State Public Bids, Contracts & Grants"],
+        [16, "Example Airports"],
+        [16, "Commission (EAC)"],
+        [12.5, "Notice of Call for Bids for 2099 Example Hangar Roof Replacement"],
+        [10, "EAC Contract No.: 999-1-001"],
+        [10, "Bids Close At: 2:00 PM on February 2, 2099"],
+        [10, "Bid Opening Conference Call: 3:00 PM on February 2, 2099"],
+        [10, "Documents are on QuestCDN: enter eBidDoc #99999999 in the Search Projects page, or call info@questcdn.com."],
+        [12.5, "Notice of Call for Bids for 2099 Example Ramp Repair"],
+        [10, "Bids are due on February 9, 2099, with no time given."],
+        [21, "Subscribe to the Sample Register"],
+        [10, "Advertisement text that belongs to no notice."]
+      ]
+    ]
+  },
+  "expected": [
     {
-      "section": "State Contracts",
-      "page": 30,
-      "agency": "Department of Examples",
-      "division": "Sample Services Division",
+      "source_record_id": "department-of-examples:Sample Services Division:request for proposals for example consulting services",
+      "agency_id": "department-of-examples",
+      "department": "Sample Services Division",
       "title": "Request for Proposals for Example Consulting Services",
-      "reference": "Docket No. X999/ZZ-99-001",
-      "due": "Monday, February 1, 2099 at 4:00 PM CT",
-      "contact_email": "rfp.example@example.mn.us",
-      "links": ["https://example.mn.gov/rfp/"],
-      "body_start": "The Department of Examples seeks proposals from qualified firms to review sample programs."
+      "solicitation_type": "rfp",
+      "agency_number": "X999/ZZ-99-001",
+      "questcdn_id": null,
+      "status": "open",
+      "posted_at": "2099-01-11",
+      "due_at": "2099-02-01T22:00:00Z",
+      "due_text": null,
+      "contact": "rfp.example@example.mn.us",
+      "detail_url": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf#page=1",
+      "documents": [{ "title": "https://example.mn.gov/rfp/", "url": "https://example.mn.gov/rfp/" }]
     },
     {
-      "section": "Non-State Public Bids, Contracts & Grants",
-      "page": 35,
-      "agency": "Sample Watershed District",
+      "source_record_id": "department-of-samples::notices regarding sample contracting",
+      "agency_id": "department-of-samples",
+      "department": null,
+      "title": "Notices Regarding Sample Contracting",
+      "solicitation_type": "other",
+      "agency_number": null,
+      "questcdn_id": null,
+      "status": "unknown",
+      "posted_at": "2099-01-11",
+      "due_at": null,
+      "due_text": null,
+      "contact": null,
+      "detail_url": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf#page=2",
+      "documents": [{ "title": "www.example.mn.gov/consult", "url": "https://www.example.mn.gov/consult" }]
+    },
+    {
+      "source_record_id": "sample-watershed-district::request for qualifications for engineering services for calendar years 2099-2100",
+      "agency_id": "sample-watershed-district",
+      "department": null,
       "title": "Request for Qualifications for Engineering Services for Calendar Years 2099-2100",
-      "due": "3:00 P.M., January 31, 2099",
-      "contact": "Pat Example, pat.example@example.org, (555) 555-0100",
-      "links": ["www.example-watershed.org"],
-      "body_start": "The Sample Watershed District requests qualifications from engineering firms."
+      "solicitation_type": "rfq",
+      "agency_number": null,
+      "questcdn_id": null,
+      "status": "open",
+      "posted_at": "2099-01-11",
+      "due_at": "2099-01-31T21:00:00Z",
+      "due_text": null,
+      "contact": "pat.example@example.org",
+      "detail_url": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf#page=2",
+      "documents": [{ "title": "www.example-watershed.org", "url": "https://www.example-watershed.org" }]
     },
     {
-      "section": "Non-State Public Bids, Contracts & Grants",
-      "page": 36,
-      "agency": "Example Airports Commission (EAC)",
+      "source_record_id": "example-airports-commission-eac::notice of call for bids for 2099 example hangar roof replacement",
+      "agency_id": "example-airports-commission-eac",
+      "department": null,
       "title": "Notice of Call for Bids for 2099 Example Hangar Roof Replacement",
-      "fields": {
-        "Airport Location": "Example International Airport",
-        "Project Name": "2099 Example Hangar Roof Replacement",
-        "EAC Contract No.": "999-1-001",
-        "Bids Close At": "2:00 PM on February 2, 2099",
-        "Bid Opening Conference Call": "3:00 PM on February 2, 2099"
-      },
-      "questcdn_ebiddoc": "99999999",
-      "small_business_goal": "5%",
-      "links": ["https://example-airports.example.com"]
+      "solicitation_type": "bid",
+      "agency_number": "999-1-001",
+      "questcdn_id": "99999999",
+      "status": "open",
+      "posted_at": "2099-01-11",
+      "due_at": "2099-02-02T20:00:00Z",
+      "due_text": null,
+      "contact": null,
+      "detail_url": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf#page=3",
+      "documents": null
+    },
+    {
+      "source_record_id": "example-airports-commission-eac::notice of call for bids for 2099 example ramp repair",
+      "agency_id": "example-airports-commission-eac",
+      "department": null,
+      "title": "Notice of Call for Bids for 2099 Example Ramp Repair",
+      "solicitation_type": "bid",
+      "agency_number": null,
+      "questcdn_id": null,
+      "status": "unknown",
+      "posted_at": "2099-01-11",
+      "due_at": null,
+      "due_text": "February 9, 2099",
+      "contact": null,
+      "detail_url": "https://mn.gov/admin/assets/SR99_2_tcm36-900002.pdf#page=3",
+      "documents": null
     }
   ]
 }

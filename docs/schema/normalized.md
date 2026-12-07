@@ -253,7 +253,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `coon-rapids-bids` | News Flash or document id | title, posted, summary, link |
 | `minnetonka-bids` | project number | title, numbers, due from prose, location, overview, engineer, QuestCDN number |
 | `st-louis-park-bids` | PDF path | title, type, posted, PDF |
-| `state-register` | volume:number:page:title | agency, department (division), title, body; due, contact, QuestCDN and MAC numbers from the text |
+| `state-register` | agency_id:division:lowercased title (one row across the issues a notice runs in) | agency, department (division), title, body; due, contact (emails), links, QuestCDN eBidDoc and contract, project or docket number from the text; posted is the first issue's date |
 | `mndot-lettings` | Contract Id | opportunity: SP number, list job description as title, CSV job description and county as description, district as department, letting date as `due_at`; award: low bidder as awardee with MnDOT vendor number, amount, letting date as `bid_opened_on` (`awarded_on` not published); all bidders to award_bidders; source_as_of is the abstract's Posted Date |
 | `moorhead-bids` | post URL | title, posted, body, due from the timeline text, documents |
 | `spps-bids` | solicitation number | title, type, synopsis, due, prebid, buyer |

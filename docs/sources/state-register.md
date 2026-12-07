@@ -39,9 +39,24 @@ Other sections (rules, orders, official notices, grants) are Part 3 or out of sc
 ## Issue PDF format
 
 Issue 51:22 (2026-11-30) is 17,613,094 bytes, 78 pages (SR pages 641 to 718), mostly the full-page cover
-photo. The text is real text (not scanned) in compressed object streams (`/Type/ObjStm`); text extraction in
-a Worker is not tried yet. Page N of the PDF is SR page (first page + N - 1). The Contents page (PDF page 3)
-lists each section, agency and notice title with its SR page, which gives the notice boundaries.
+photo. The text is real text (not scanned) in compressed object streams (`/Type/ObjStm`), one Tj per word, in
+simple fonts whose ToUnicode maps declare two-byte codes; `src/ingest/pdf.ts` reads it. Page N of the PDF is SR
+page (first page + N - 1). The Contents page (PDF page 3) is set in two columns and is not used.
+
+Font sizes mark the structure, the same in every Volume 51 issue checked (1, 5, 10, 15, 20, 21, 22):
+
+| Size (pt) | Text |
+| --------- | ---- |
+| 24 | Section heading; repeated as the running heading at the top of every page of a section |
+| 15 to 16 | Agency heading (may wrap to a second line); 15 pt also on full-page advertisements |
+| 14 | Division heading |
+| 12.5 | Notice title (may wrap) |
+| 10 | Body |
+| 12 | Footer (`(Cite 51 SR 711)...`), below y 60 |
+| about 6 | Superscripts (`14th`) |
+
+A page with no running heading is an advertisement page: it is skipped and ends the notice before it. A 21 pt
+line inside a section (`Subscribe to the Minnesota State Register`) is an advertisement too and ends the section.
 
 Each notice in the two sections:
 
@@ -86,10 +101,24 @@ and an index).
 
 - Weekly, every Monday (no issue some holiday weeks; the production schedule PDF lists dates). About 5 to 15
   bid notices an issue, so roughly 300 to 600 a year.
-- Weekly: fetch the current volume page from the Revisor, find issue numbers not yet loaded, follow each
-  redirect, fetch the PDF with `If-None-Match`, inflate its streams, cut the two sections by the Contents page
-  and upsert one row per notice keyed by `<volume>:<number>:<page>:<title>`. In July read the new volume's
-  page. Backfill the current volume in a few ticks; older volumes only if needed.
+- Ingestion (`src/ingest/state-register.ts`, weekly): read the Revisor index for the newest volume and that
+  volume's page, then each issue not yet loaded, oldest first: follow its 302 to the mn.gov PDF, cut the two
+  bid sections by font size and upsert one row per notice. The first load backfills the current volume only.
+  When a new volume starts in July, the rest of the previous one is read first. mn.gov is fetched only inside
+  its robots.txt `Visit-time` (00:00 to 12:00 UTC); outside it the source waits for the next tick.
+- One row per notice, keyed `<agency_id>:<division>:<lowercased title>`, because most notices run in two or
+  three issues in a row (and the Minnesota State and MnDOT standing notices every week). A rerun updates the row:
+  `posted_at` stays the first issue's date, `source_as_of` and `detail_url` (`<pdf>#page=<n>`) follow the latest
+  issue, and only a change in the notice's text, deadline or links sets `changed_at`. Each run closes `open`
+  notices whose deadline has passed. Nothing is marked removed.
+- The deadline is the latest date printed near deadline words ("due", "deadline", "no later than", "close",
+  "received", ...) that has a time, skipping question, pre-bid, meeting and bid opening dates; a date with no
+  year is the next one after the issue date. With no time printed, `due_text` keeps the date and `due_at` is
+  empty. `agency_number` is the first contract, project, docket or bid number; `questcdn_id` the eBidDoc number;
+  `contact` the emails (QuestCDN's help address dropped); `documents` the links.
+- Live check (2026-12-06): issues 51:1, 51:5, 51:10, 51:15, 51:20, 51:21 and 51:22 give 62 notices, every
+  deadline matching the printed text. One Lake Superior College notice in 51:5 prints "August 7, 2025" for a
+  2026 deadline and is stored as printed.
 - The PDF is up to about 20 MB, under the Worker's 128 MB memory.
 
 ## Join keys

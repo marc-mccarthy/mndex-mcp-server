@@ -59,8 +59,9 @@ export function objectStream(objects: Record<number, string>): StreamObject {
   };
 }
 
-// Text placed at [x, y], one array per page, in an 8-point font whose every glyph is half an em (4 points) wide.
-export type PlacedText = [number, number, string];
+// Text placed at [x, y], one array per page, in an 8-point font (or the given size) whose every glyph is half an em
+// (4 points at 8 points) wide.
+export type PlacedText = [number, number, string, number?];
 export const GLYPH_WIDTH = 4;
 
 export function placedPdf(pages: PlacedText[][]): Promise<Uint8Array<ArrayBuffer>> {
@@ -70,7 +71,9 @@ export function placedPdf(pages: PlacedText[][]): Promise<Uint8Array<ArrayBuffer
     3: `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding /FirstChar 32 /Widths [${Array(95).fill(500).join(' ')}] >>`,
   };
   pages.forEach((texts, n) => {
-    const shown = texts.map(([x, y, text]) => `BT /F1 8 Tf 1 0 0 1 ${x} ${y} Tm (${text.replace(/[\\()]/g, '\\$&')}) Tj ET`);
+    const shown = texts.map(
+      ([x, y, text, size = 8]) => `BT /F1 ${size} Tf 1 0 0 1 ${x} ${y} Tm (${text.replace(/[\\()]/g, '\\$&')}) Tj ET`,
+    );
     objects[10 + n * 2] = `<< /Type /Page /Parent 2 0 R /Contents ${11 + n * 2} 0 R >>`;
     objects[11 + n * 2] = { data: shown.join('\n'), deflate: true };
   });

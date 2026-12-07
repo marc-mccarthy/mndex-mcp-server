@@ -39,6 +39,7 @@ describe('runIngest', () => {
       'blaine-permits',
       'brooklyn-park-permits',
       'st-cloud-permits',
+      'state-register',
     ]);
   });
 
