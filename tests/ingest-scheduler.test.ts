@@ -75,6 +75,7 @@ describe('runIngest', () => {
       'roseville-licenses',
       'rochester-licenses',
       'mngeo-health-facilities',
+      'leg-schedule',
     ]);
   });
 

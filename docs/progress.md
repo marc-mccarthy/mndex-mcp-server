@@ -2272,3 +2272,11 @@ PART 3 DISCOVERY COMPLETE
   (no empty author, title, `h3` or time divider), which would fail `pnpm test:coverage`'s 100% branches.
   Next: retry `leg-schedule` ingestion as a new chunk from e41cf05 with a test for empty cells, then
   `civicplus-agendas` and the `state-register` Official Notices into meetings, then the Part 3 tools.
+- 2026-12-07, Part 3 build: `leg-schedule` ingestion, retried as a new chunk from e41cf05 with a test for empty
+  cells (blank time divider, committee heading, bill author and title), which closed the open coverage finding.
+  DECISION: retried once rather than leaving the source blocked, since the one open finding was a missing test, not
+  a design problem. Both verifiers passed; 22 tests, lint, typechecks and `pnpm local:smoke` pass. A per-file
+  coverage run needs a permission this unattended run does not have; `pnpm test:coverage` runs at the end of
+  Part 3. This supersedes the BLOCKED entry above.
+  Next: Part 3 build, `civicplus-agendas` ingestion, then the `state-register` Official Notices into meetings, then
+  the Part 3 tools.
