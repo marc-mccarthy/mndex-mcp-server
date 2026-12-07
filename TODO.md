@@ -96,15 +96,22 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
-- [ ] T-032 @ai The first `pnpm local:live` run shows loaders failing a whole source on one unexpected record:
-      `dli-licenses` (unknown status "Withdrawn"), `open-parcels` (a parcel with no PIN), `connex` (an unexpected
-      OneOffice host); `metrogis-parcels` lost its connection. Make every loader skip and count bad records instead
-      of failing the source, and report the count in `mndex_status`. Full list when the run finishes.
+- [ ] T-032 @ai (in progress) The full `pnpm local:live` run (2026-12-07): 22 sources ok, 15 still resuming, 19
+      failed. Most fail the whole source on one record: `dli-licenses` (status "Withdrawn"), `metrogis-parcels`
+      and `open-parcels` (a parcel with no PIN), `mngeo-health-facilities` (a duplicate), `connex` (an unexpected
+      host), `anoka-county-bids` (a new layout), report files at `bloomington-permits`, `burnsville-permits`,
+      `moorhead-permits`, `rochester-licenses` and `rochester-permits`, and EnerGov contacts at
+      `cottage-grove-permits`, `shakopee-licenses` and `shakopee-permits`. Also `mmb-transparency` (user agent
+      refused), and `eagan-bids` and `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
+      are 403s (T-009). Fix: skip and count bad records, report them in `mndex_status`, re-run each live.
 
 ## Ideas
 
 - [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
-      docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage).
+      docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage). The partial local load measured 785 MB:
+      permits 517 bytes a row, parcels 534, people_index 163, environmental sites 452. A full load should be about
+      4 to 5 GB: under D1's 10 GB cap, near the 5 GB included ($0.75 per GB a month above it). Recheck after the
+      first full production load.
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
 - [ ] T-029 @owner Pick a custom domain for MNdex and add it to Cloudflare. workers.dev works for the MCP server,
       but email alerts (T-023) need a domain on Cloudflare DNS to send from; the account has none today. Then onboard
