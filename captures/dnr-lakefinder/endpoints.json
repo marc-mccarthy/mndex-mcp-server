@@ -1,0 +1,197 @@
+{
+  "source": "dnr-lakefinder",
+  "updatedAt": "2026-12-07T11:57:40.005Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www.dnr.state.mn.us/cdn-cgi/speculation",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html",
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 200,
+      "contentType": "application/speculationrules+json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www.dnr.state.mn.us/lakefind/index.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.dnr.state.mn.us/lakefind/showreport.html",
+      "query": [
+        "downum"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html",
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.dnr.state.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.5483845596034704:1796639731:WdVcUzKqw8Yk3W7fzSgH95OzkgKSSw2xBEqa7w8BpmQ/a66358473e590640",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.dnr.state.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.5483845596034704:1796639731:WdVcUzKqw8Yk3W7fzSgH95OzkgKSSw2xBEqa7w8BpmQ/a6635aabe916f6da",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.dnr.state.mn.us/cdn-cgi/rum",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html",
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gdid",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dnr.state.mn.us/lakefind/index.html",
+        "https://www.dnr.state.mn.us/lakefind/showreport.html?downum=27013300"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    }
+  ]
+}

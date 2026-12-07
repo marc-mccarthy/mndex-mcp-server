@@ -124,4 +124,8 @@ Cities:
 
 ## Part 3: all things Minnesota
 
-Not started.
+Statewide:
+
+| Record type | Sources |
+| ----------- | ------- |
+| Lakes and fishing | none yet: `dnr-lakefinder` (needs-human: every lake's size, depth, fish and invasive species, surveys, ice and water levels as free JSON, but DNR requires a signed Data License Agreement for commercial use) |

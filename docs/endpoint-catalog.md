@@ -1408,3 +1408,18 @@ Information pages and application forms only; no license data is published (skip
 
 The bulk keys are `bulk-data/<type>-<YYYY-MM-DD>.csv.bz2`, a new set each quarter; the S3 listing stops at early
 2025 keys. The REST API needs a token and, for a product, a commercial agreement.
+
+### dnr-lakefinder
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/search.cgi` | `unclear` | sample, capture | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/detail.cgi` | `unclear` | sample | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_out_by_lake.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_in_by_lake.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_out_by_lake_as_csv.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_in_by_lake_as_csv.cgi` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/water_levels_export.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/hydrograph_cgi.py` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/compass/feature_list.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/compass/feature_detail.cgi` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/offices.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/gazetteer/gazetteer2.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/mapserv/lakefinder_kml` | `unclear` | capture, docs | not built |
+| GET    | `https://www.dnr.state.mn.us/lakefind/index.html`, `https://www.dnr.state.mn.us/lakefind/search.html`, `https://www.dnr.state.mn.us/lakefind/lake.html`, `https://www.dnr.state.mn.us/lakefind/showreport.html`, `https://www.dnr.state.mn.us/lakefind/showstocking.html`, `https://www.dnr.state.mn.us/lakefind/ice.html`, `https://www.dnr.state.mn.us/lakefind/showlevel.html`, `https://www.dnr.state.mn.us/lakefind/was/report.html`, `https://www.dnr.state.mn.us/lakefind/fca/report.html` | `unclear` | capture | not built |
+
+No bot clause, but commercial use of DNR data needs a signed DNR Data License Agreement
+([docs/sources/dnr-lakefinder.md](sources/dnr-lakefinder.md)).

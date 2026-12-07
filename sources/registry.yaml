@@ -2551,3 +2551,29 @@
   status: skipped
   priority: 3
   notes: Checked 2026-12-07 through the site's sitemap and the business licensing, solicitors, licensed business inspections, contractor licensing and rental housing licensing pages. They hold only application forms (PDF) and fee notes; no license list, lookup, download or open-data layer, and Bloomington has no public permit or license portal (bloomington-permits is monthly spreadsheets). Skipped until the city publishes license data.
+- id: dnr-lakefinder
+  name: DNR LakeFinder (lake search, lake surveys, water access, stocking, ice in/out and water level reports)
+  agency: Minnesota Department of Natural Resources (DNR), Fisheries and Ecological and Water Resources
+  part: 3
+  audience: anglers, residents, visitors, lake associations, journalists
+  level: state
+  record_type: recreation
+  access_method: page_json
+  url: https://www.dnr.state.mn.us/lakefind/index.html
+  auth: none
+  terms_summary: 'Disclaimers page: "Individuals are granted permission to view or print information from this site for personal use and under fair use rights"; "For commercial uses, including print publications, publication on other websites or in other formats or media," "permission is required." Commercial-use page: "Users intending to use these data sets for commercial use will need to complete and submit this form" (Data License Agreement Form: "the Dataset in its entirety, or portions thereof, may not be resold commercially or privately"; "accepted upon signature and return"; signed by a DNR Data Steward). No bot, scraping or data-mining clause; maps.dnr.state.mn.us robots.txt disallows only /tmp/.'
+  terms_url: https://www.dnr.state.mn.us/aboutdnr/data-requests-commercial-use.html
+  automation_allowed: unclear
+  better_route: a signed DNR Data License Agreement for commercial use (no fee stated; form https://files.dnr.state.mn.us/eco/lakemapping/agreement.pdf, submitted per https://www.dnr.state.mn.us/aboutdnr/data-requests-commercial-use.html)
+  access_mode: stored
+  cost: free to view; commercial use needs a signed, approved DNR Data License Agreement (no fee stated)
+  cost_model: non-commercial-only
+  update_frequency: lake list and surveys as surveys are entered (no as-of date in the JSON); ice-out daily in spring; water levels as read
+  incremental_strategy: none in the API; a county search (87 calls) lists every lake with flags for which reports exist, then one detail call per surveyed lake; surveys carry surveyID and surveyDate to diff
+  est_records: LakeFinder page "4,500 lakes and rivers throughout Minnesota"; Hennepin County alone lists 377 basins, 89 with surveys and 54 stocked (search 2026-12-07)
+  join_keys: DOW number (lake id, 8 digits, county prefix), county id and name, lake name, point (lat/long)
+  sample_path: samples/dnr-lakefinder/
+  fixture_path: none
+  status: needs-human
+  priority: 1
+  notes: 'Endpoints - search.cgi (by name, county or id: lake list with morphology, fish species, invasive species, special regulations and a flag per report), detail.cgi?type=lake_survey (lake morphology, accesses, water clarity readings, and every survey with catch summaries, length counts and narrative; 239 KB for Lake Minnetonka), climatology ice_in/ice_out_by_lake(.cgi|_as_csv.cgi), water_levels_export.cgi (csv, dbf), compass feature_list/feature_detail (water access sites), offices.cgi (area office). The stocking and fish consumption reports are server-rendered HTML (Drupal proxy pages). The survey page says "you can access this data to develop custom reports and products", but the site-wide terms require permission for commercial publication, and MNdex is sold, so the free version cannot build on it until the owner signs the agreement. DNR Commons datasets may carry their own license, which then prevails (form, section 1); check each DNR source separately.'

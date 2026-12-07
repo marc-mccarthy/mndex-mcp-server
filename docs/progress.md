@@ -2123,3 +2123,19 @@ PART 2 DISCOVERY COMPLETE
   `courtlistener` ingestion once the owner approves a route, along with `court_cases_for` and the `case_party` role in
   `person_records`.
 PART 2 COMPLETE
+- 2026-12-07, Part 3 discovery: `dnr-lakefinder` (DNR LakeFinder). JSON endpoints on maps.dnr.state.mn.us:
+  `search.cgi` (by name, county or DOW id; a county search lists every basin with morphology, fish and invasive
+  species and a flag per report: Hennepin 377 basins, 89 surveyed), `detail.cgi?type=lake_survey` (every survey with
+  catch summaries, lengths and narrative), ice in/out and water level CSVs, water accesses; stocking and fish
+  consumption are server-rendered HTML. Captured (`pnpm capture` and a Playwright session) and sampled.
+  needs-human, `cost_model: non-commercial-only`: the DNR's site terms allow personal and fair use and say "For
+  commercial uses ... permission is required"; its commercial-use page asks for a signed Data License Agreement (no
+  fee stated, five-year term, attribution, no resale of the data as such). Added to docs/access-options.md.
+  DECISION: DNR web data is out of scope for the free version until the owner signs that agreement, since MNdex is
+  sold (FREE VERSION: anything needing a permission request or agreement). The form says a DNR dataset's own license
+  prevails, so each DNR source (Geospatial Commons layers included) is checked on its own metadata.
+NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list, surveys, ice, water levels,
+  accesses): fill in https://files.dnr.state.mn.us/eco/lakemapping/agreement.pdf and submit it as
+  https://www.dnr.state.mn.us/aboutdnr/data-requests-commercial-use.html describes; then set `dnr-lakefinder` to
+  verified so the build can store it.
+  Next: Part 3 discovery, DNR Geospatial Commons lake, park and stocking layers (their own metadata licenses).
