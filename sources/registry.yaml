@@ -1919,14 +1919,14 @@
   cost: free
   cost_model: free
   update_frequency: daily (records listed within two days of opening)
-  incremental_strategy: daily WebForms date-range search of the last 14 days (CSV export or 10-row grid pages), then the CapDetail page for each new record or changed status
-  est_records: about 3,500 building-module records a year (numbers reach BLD-26-03194 on 2026-12-06); history depth not measured
-  join_keys: Parcel Number = 12-digit Ramsey PIN, state_pin '27123-' || PIN (1 of 1 checked matched metrogis-parcels with the same address and owner); full address; licensed professional name and license number; owner name; Record Number
+  incremental_strategy: WebForms search of one week of opened dates at a time (POST with Referer and Origin), paging the 10-row grid by its Next postback, then the CapDetail page for each record whose grid row is new or changed; daily the last 30 days, every 30 days the last year, first load from 1999-01-01 (at most 400 detail pages a run)
+  est_records: about 3,500 building-module records a year (numbers reach BLD-26-03194 on 2026-12-06); records start in January 1999, so about 90,000 in all
+  join_keys: Parcel Number = 12-digit Ramsey PIN, state_pin '27123-' || PIN (1 of 1 checked matched metrogis-parcels with the same address and owner); full address (direction moved last to match parcels); licensed professional name and license number (DLI-shaped, EA807196); owner name; Record Number
   sample_path: samples/maplewood-permits/
   fixture_path: fixtures/maplewood-permits.json
   status: verified
   priority: 2
-  notes: Building, plumbing and mechanical records (residential and commercial) from application on, with status. The grid has date, number, type, work type, address, status and description; the detail page adds licensed professional, owner with mailing address, job value and parcel with block, lot and subdivision. Placeholder professional NEED CITY LICENSE OR INFO until staff fill it. Same Accela WebForms search as rochester-permits; the CSV export was not captured.
+  notes: Building, plumbing and mechanical records (residential and commercial) from application on, with status. The grid has date, number, type, work type, address, status and description; the detail page adds licensed professional, owner with mailing address, job value and parcel with block, lot and subdivision. Placeholder professional NEED CITY LICENSE OR INFO until staff fill it. Same Accela WebForms search as roseville-permits; the CSV export (Export2CSV.ashx after the export postback) has no detail link, so ingestion pages the grid.
 - id: maplewood-bids
   name: City of Maplewood Bid and Contract Opportunities (CivicPlus Bids module, city website)
   agency: City of Maplewood

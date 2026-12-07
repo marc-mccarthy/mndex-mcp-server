@@ -63,6 +63,7 @@ describe('runIngest', () => {
       'shakopee-bids',
       'shakopee-permits',
       'cottage-grove-permits',
+      'maplewood-permits',
     ]);
   });
 

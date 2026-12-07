@@ -784,8 +784,11 @@ other EnerGov detail calls are the same as Saint Paul's.
 | GET    | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture | not built |
 | POST   | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture, sample | not built |
 | GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=<>&capID2=<>&capID3=<>&agencyCode=MAPLEWOOD` | `unclear` | sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Export2CSV.ashx?flag=256` | `unclear` | sample | not built |
 
-The POST row covers the search, paging and the CSV export postbacks. The Licenses, Planning and Fire modules
+The POST row covers the search, paging and the CSV export postbacks. The export is served after the export
+postback, in the same session; it has the grid's columns but no detail link, so ingestion pages the grid
+instead. Ingestion uses the search page, its POST and the detail page. The Licenses, Planning and Fire modules
 were not evaluated.
 
 ### maplewood-bids

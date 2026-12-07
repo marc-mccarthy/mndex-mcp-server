@@ -276,7 +276,8 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `moorhead-permits` | `PERMIT NUMBER` | type `New Residential Building`, section heading as sub type, `DATE` as issued, `LEGAL DESCRIPTION` as description, valuation; `CONTRACTOR` contact (contractor, also `contractor_name`), or for `SELF (<names>)` the names as owner (`permit_owner`); source_as_of is the memo date | `PARCEL NUMBER` `58.623.0400` as county_pin `58-623-0400`, state_pin `27027-58-623-0400` (matches `open-parcels`); address |
 | `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`; type `Septic (SSTS)` with the `PERMIT_TYPE` code as sub type; status `other` (none published); site address and city (as typed) from layer 31; `source_as_of` is the pass start | `PID` |
 | `shakopee-permits`, `cottage-grove-permits` | `CaseId` | as `saint-paul-permits` | `MainParcel` |
-| `maplewood-permits`, `roseville-permits` | record number | grid type, status, opened, address, description, expiry; detail licensed professional (with DLI number), owner, applicant, job value | detail `Parcel` |
+| `maplewood-permits` | Record Number | grid Record Type, Project Name as work type, description, status, opened date as `applied_on`, address (`address_norm` with the leading direction moved last); detail licensed professional (contractor, also `contractor_name` and `contractor_license_number`, `shared_key` the license number; placeholder skipped), owner, Job Value (`estimated`, $0 none); temporary applications skipped | detail `Parcel Number` |
+| `roseville-permits` | record number | grid type, status, opened, address, description, expiry; detail licensed professional (with DLI number), owner, applicant, job value | detail `Parcel` |
 | `minneapolis-food-inspections` | `InspectionIDNumber` (violations add `ViolationIDNumber`) | inspections from the header row (`ViolationIDNumber` -1), violations from the rest; license ref `HealthFacilityIDNumber` | `APN` |
 
 Overlaps: Saint Paul permits issued before 2025-07-01 come from the open-data layer and later ones from PAULIE
@@ -292,7 +293,7 @@ The rates are estimates from small checks in discovery (one to a few records eac
 | ---- | --- | -------- |
 | permits to parcels | `state_pin` from the source PIN (Minneapolis, Saint Paul, Shakopee, Cottage Grove, Maplewood, Roseville, Hennepin septic, food inspections) | over 95% |
 | permits to parcels | `address_norm` (LOGIS, Blaine, Bloomington, Brooklyn Park, St. Cloud, Burnsville, Rochester) | 75-90%; units and new addresses miss |
-| permits to licenses | `contractor_license_number` = `license_number` (Roseville; Maplewood shows a license number not yet confirmed as DLI) | over 95% of those permits |
+| permits to licenses | `contractor_license_number` = `license_number` (Roseville; Maplewood, whose numbers have DLI's shape, `EA807196`) | over 95% of those permits |
 | permits to licenses | `contractor_name_norm` = `name_norm` or `dba_name_norm` | 50-70% of permits with a contractor; possible matches |
 | awards and bidders to licenses | `awardee_name_norm`/`bidder_name_norm` to license names | 20-40%: road and utility firms often hold no DLI license |
 | awards to opportunities | same-source key (Connex id, MnDOT Contract Id, Maple Grove `bidID`, Anoka `Bid#`, Eagan contract number) | 100% within a source |

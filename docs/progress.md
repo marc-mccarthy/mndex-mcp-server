@@ -1440,3 +1440,29 @@ PART 1 DISCOVERY COMPLETE
   check: while the public view stays frozen the daily run is a few empty searches, and new permits are picked up the
   day the city publishes them again.
   Next: `maplewood-permits` (Accela Citizen Access), then `roseville-permits`.
+- 2026-12-07, Part 1 build: `maplewood-permits` ingestion chunk. New shared `src/ingest/accela-permits.ts` reads an
+  Accela Citizen Access Building search from a per-site `AccelaSite` (base URL, agency, city, county FIPS, PIN digits,
+  first opened date): GET the WebForms form, POST it back with the week's dates, page the 10-row grid by its `Next >`
+  postback, and GET the detail page of each record whose grid row is new or changed. Stores Record Number, type,
+  project name (work type), description, status, opened date (`applied_on`), address (`address_norm` with the leading
+  direction moved last, as the owner address and parcels write it), Ramsey PIN (`state_pin`), Job Value (`estimated`),
+  the licensed professional (contractor, license number, people_index `shared_key` = license number; the
+  `NEED CITY LICENSE OR INFO` placeholder skipped) and the owner. Temporary online applications (`26TMP-…`, no detail
+  link) are skipped. `src/ingest/maplewood-permits.ts` is the site config. Live probes this session (Playwright and
+  curl, 100 ms+ apart): a postback without Referer and Origin is refused ("Potential cross-site request forgery
+  attacks"); a plain full postback returns the grid; 103 records for 2026-11-23 to 2026-12-07 over 11 pages (the
+  "100+" label is not a cap); records start in January 1999 (1995 to 1998 empty, start dates before 1995 error); license
+  numbers have DLI's shape (`EA807196`, `CR807184`); the CSV export (`Export2CSV.ashx?flag=256`) has no detail link.
+  Source doc, registry, schema mapping, coverage and endpoint catalog updated; real grid, detail and CSV samples added.
+  51 tests pass (maplewood-permits, ingest-scheduler, new-permits, property-profile, contractor-profile,
+  person-records); `accela-permits.ts` and `maplewood-permits.ts` 100% covered; lint (the known `useMathMinMax` hint
+  only), `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier: pre-test PASS; post-test PASS.
+  DECISION: ingestion pages the grid instead of using the CSV export, because only the grid carries each record's
+  detail link (licensed professional, owner, value and parcel are only on the detail page).
+  DECISION: first load from 1999-01-01 (about 90,000 records, at most 400 detail pages a run, about ten days of hourly
+  ticks), then daily the last 30 days and every 30 days the last year. A monthly rescan of all history would mean about
+  9,000 grid pages of about 500 KB each; status changes on records over a year old are rare and are not followed.
+  DECISION: a WebForms grid's paging is tied to its session, so a window cut short by the tick budget is searched again
+  from its first page on the next run; records already stored with the same grid row are not fetched again.
+  Next: `roseville-permits` (a new `AccelaSite` over `accela-permits.ts`; its grid adds an expiration column and its
+  detail page an applicant, which the reader does not parse yet).

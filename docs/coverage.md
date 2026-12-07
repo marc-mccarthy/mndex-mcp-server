@@ -1,6 +1,6 @@
 # Coverage
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Which record types MNdex has for each county and major city, by part. Source ids point to
 `sources/registry.yaml`. Discovery updates this after each source.
@@ -59,7 +59,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | Moorhead    | `moorhead-bids` (occasional service and materials RFPs, none open on 2026-12-06; construction bids on `questcdn`, needs-human) | `moorhead-permits` (monthly year-to-date New Homes report, about 60 to 100 permits a year, with builder, address, Clay County parcel and valuation; other permits only as monthly totals) |             |
 | Woodbury    | none: `woodbury-bids` skipped, the city site has no bid listing (construction bids on QuestCDN) | `woodbury-permits` (needs-human: city site blocked by Cloudflare; permit portal not identified) |             |
 | Shakopee    | `shakopee-bids` (a few RFPs and bids a year with QuestCDN project numbers; no awardees) | `shakopee-permits` (EnerGov search of 135,866 permits, every trade, daily, with Scott PIN, value, contractor and owner) |             |
-| Maplewood   | none (`maplewood-bids` skipped: the CivicPlus bid page is empty, closed bids included; bids go through QuestCDN) | `maplewood-permits` (Accela search and detail pages, about 3,500 building, plumbing and mechanical records a year, with Ramsey PIN, value, licensed professional and owner) |             |
+| Maplewood   | none (`maplewood-bids` skipped: the CivicPlus bid page is empty, closed bids included; bids go through QuestCDN) | `maplewood-permits` (Accela search and detail pages, about 3,500 building, plumbing and mechanical records a year since 1999, daily, with Ramsey PIN, value, licensed professional with DLI-shaped license number, and owner) |             |
 | Richfield   | none (`richfield-bids` skipped: the city's bid link redirects to QuestCDN and its CivicPlus bid list is empty) | `richfield-permits` (needs-human: Citizenserve portal behind a reCAPTCHA check) |             |
 | Cottage Grove | none (`cottage-grove-bids` skipped: 2 RFPs that closed in 2023, nothing open; construction bids on QuestCDN) | `cottage-grove-permits` (history only: EnerGov search of 71,976 permits issued 1994 through 2023, with Washington PIN, value and contractor; newer permits are not public, the city takes history requests by email) |             |
 | Roseville   | `connex` (Engineering bids, plan holders, results and abstracts; 64 awards); `roseville-bids` skipped (a few free-text RFQ pages) | `roseville-permits` (Accela search and detail pages, about 6,300 building, electrical, mechanical and plumbing records a year, daily, with Ramsey PIN, valuation, owner and the contractor's DLI license number) |             |
