@@ -1,5 +1,6 @@
 import type { Env } from '../env.js';
 import { anokaCountyBids } from './anoka-county-bids.js';
+import { blaineBids } from './blaine-bids.js';
 import { blainePermits } from './blaine-permits.js';
 import { bloomingtonBids } from './bloomington-bids.js';
 import { bloomingtonPermits } from './bloomington-permits.js';
@@ -74,6 +75,7 @@ export const SOURCES: IngestSource[] = [
   rochesterBids,
   brooklynParkBids,
   lakevilleBids,
+  blaineBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

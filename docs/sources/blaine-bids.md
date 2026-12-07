@@ -1,6 +1,6 @@
 # City of Blaine Bid Postings
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Blaine posts bids and RFPs in a CivicPlus Bids module ("Bid Postings") on its own site: 6 in all
 on 2026-12-06 (bidIDs 74 to 79, Nov 2024 to Jun 2026), none open. Most are service RFPs and EDA programs; the
@@ -38,3 +38,11 @@ awardee.
 ## Size and freshness
 
 0 open, 6 in all on 2026-12-06. Incremental: the all-bids list daily (one small page); detail for new `bidID`s.
+
+## Ingestion
+
+`src/ingest/blaine-bids.ts`, through the shared `src/ingest/civicplus-bids.ts` (see
+`docs/sources/washington-county-bids.md`), runs daily with the 10-second crawl delay. The `Bid Number` row goes to
+`agency_number`, the QuestCDN id (`Bid ID Number` in `Plan & Spec Available`, else `eBidDoc #` or `eBiDoc #` in the
+description) to `questcdn_id`. The description's `document.write` email script and its `<noscript>` warning are
+dropped. No awards are read.

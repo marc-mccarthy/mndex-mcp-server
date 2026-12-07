@@ -5,6 +5,7 @@ export interface SourceInfo {
 
 export const SOURCE_INFO: Record<string, SourceInfo> = {
   'anoka-county-bids': { name: 'Anoka County bids and proposals', url: 'https://www.anokacountymn.gov/288/Current-Bids-and-Proposals' },
+  'blaine-bids': { name: 'City of Blaine bid postings', url: 'https://www.blainemn.gov/bids.aspx' },
   'blaine-permits': { name: 'City of Blaine permit search', url: 'https://blaine.ims16.com/ims/Find3?cat=Permits' },
   'bloomington-bids': {
     name: 'City of Bloomington bids and requests for proposals',

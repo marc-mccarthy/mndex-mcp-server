@@ -5,18 +5,21 @@ export interface ListRow {
   summary: string;
   status: string;
   closes: string;
+  bidNo?: string;
 }
 export type Detail = Record<string, unknown>;
 
-// The CivicPlus markup, as on washingtoncountymn.gov and maplegrovemn.gov (samples/washington-county-bids/).
+// The CivicPlus markup, as on washingtoncountymn.gov and maplegrovemn.gov (samples/washington-county-bids/); Blaine's
+// optional Bid No. line as in samples/blaine-bids/bids-all.html.
 function listRowHtml(row: ListRow): string {
+  const bidNo = row.bidNo === undefined ? '' : `\n<span style="font-size:0.75em;"><strong>Bid No.</strong> ${row.bidNo}</span><br>`;
   const readOn =
     row.summary === ''
       ? ''
       : ` [<a href="bids.aspx?bidID=${row.bidID}" aria-label="Read on: ${row.title}">Read on<span class="visuallyHidden">: ${row.title}</span></a>]`;
   return `<div class="listItemsRow bid">
 	<div class="bidTitle" style="vertical-align: top">
-		<span><a href="bids.aspx?bidID=${row.bidID}">${row.title}</a></span><br>
+		<span><a href="bids.aspx?bidID=${row.bidID}">${row.title}</a></span><br>${bidNo}
 		<span>${row.summary}${readOn}</span>
 	</div>
 	<div class="bidStatus">

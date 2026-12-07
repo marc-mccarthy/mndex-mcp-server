@@ -50,6 +50,7 @@ describe('runIngest', () => {
       'rochester-bids',
       'brooklyn-park-bids',
       'lakeville-bids',
+      'blaine-bids',
     ]);
   });
 

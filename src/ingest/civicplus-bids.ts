@@ -50,7 +50,23 @@ const STATUS: Record<string, 'open' | 'closed' | 'awarded' | 'cancelled'> = {
   cancelled: 'cancelled',
   canceled: 'cancelled',
 };
-const ENTITIES: Record<string, string> = { amp: '&', nbsp: ' ', quot: '"', apos: "'", lt: '<', gt: '>' };
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  nbsp: ' ',
+  quot: '"',
+  apos: "'",
+  lt: '<',
+  gt: '>',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  ndash: '–',
+  mdash: '—',
+  hellip: '…',
+};
+// `eBidDoc #10145762` (Blaine writes `eBiDoc`) or `Bid ID Number 10145762`.
+const QUESTCDN_ID = /\b(?:eBid?Doc\s*#|Bid ID(?: Number)?:?)\s*(\d{6,})\b/i;
 
 const COLUMNS = [
   'agency_id',
@@ -59,6 +75,7 @@ const COLUMNS = [
   'solicitation_type',
   'category',
   'agency_number',
+  'questcdn_id',
   'status',
   'status_raw',
   'posted_at',
@@ -143,6 +160,8 @@ function decodeEntities(text: string): string {
 export function htmlToText(html: string): string | null {
   const text = decodeEntities(
     html
+      // CivicPlus hides emails behind a `document.write` script with a `<noscript>` warning.
+      .replace(/<(script|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
       .replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, '\n')
       .replace(/<[^>]*>/g, '')
       .replace(/ /g, ' '),
@@ -162,7 +181,11 @@ export function parseBidList(html: string): ListedBid[] {
   for (let index = 1; index < sections.length; index += 2) {
     const category = textOf(sections[index]);
     for (const row of sections[index + 1].split(/<div class="listItemsRow bid[^"]*">/).slice(1)) {
-      const title = /<a href="bids\.aspx\?bidID=(\d+)">([\s\S]*?)<\/a><\/span><br>\s*<span>([\s\S]*?)<\/span>\s*<\/div>/.exec(row);
+      // Some sites print `<strong>Bid No.</strong> <number>` on its own line between the title and the summary.
+      const title =
+        /<a href="bids\.aspx\?bidID=(\d+)">([\s\S]*?)<\/a><\/span><br>\s*(?:<span[^>]*>\s*<strong>Bid No\.<\/strong>[\s\S]*?<\/span><br>\s*)?<span>([\s\S]*?)<\/span>\s*<\/div>/.exec(
+          row,
+        );
       const values = /<div class="bidStatus">[\s\S]*?<\/div>\s*<div>\s*<span>([\s\S]*?)<\/span><br>\s*<span>([\s\S]*?)<\/span>/.exec(row);
       if (title === null || values === null) throw new Error(`CivicPlus bid list row has an unknown layout: ${row.slice(0, 200)}`);
       bids.push({
@@ -215,13 +238,15 @@ export function toOpportunity(site: CivicPlusSite, bid: ListedBid, detail: Map<s
   const dueAt = usDateTimeToIso(closes);
   const category = text('Category') ?? bid.category;
   const published = text('Publication Date/Time');
+  const description = text('Description') ?? bid.summary;
   return {
     agency_id: agencyId(site.agencyName),
     title,
-    description: text('Description') ?? bid.summary,
+    description,
     solicitation_type: solicitationType(`${title} ${category}`),
     category,
     agency_number: text('Bid Number') ?? site.bidNumber?.(title) ?? null,
+    questcdn_id: QUESTCDN_ID.exec(`${text('Plan & Spec Available') ?? ''}\n${description ?? ''}`)?.[1] ?? null,
     status: STATUS[statusRaw.toLowerCase()] ?? 'unknown',
     status_raw: statusRaw,
     posted_at: published === null ? null : usDateTimeToIso(published),

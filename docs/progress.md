@@ -1262,3 +1262,13 @@ PART 1 DISCOVERY COMPLETE
   detail page (bidID 2, `26-11`). 50 tests pass (lakeville-bids, ingest-scheduler, washington-county-bids,
   maple-grove-bids, new-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
   `pnpm typecheck:tests` and a coverage run still refused. Verifier: pre-test PASS; post-test PASS. Next: `blaine-bids`.
+- 2026-12-07, Part 1 build: `blaine-bids` ingestion chunk. `src/ingest/blaine-bids.ts` reads the City of Blaine
+  CivicPlus Bids module through the shared `civicplus-bids.ts`, daily, with the 10-second crawl delay and no award
+  parser. Shared parser additions: a list row's optional `Bid No.` line (the real list threw "unknown layout"
+  without it); `questcdn_id` from `Bid ID Number` in `Plan & Spec Available`, else `eBidDoc #`/`eBiDoc #` in the
+  description; descriptions drop the `document.write` email script and its `<noscript>` warning, and curly quote,
+  dash and ellipsis entities decode. Checked by the verifier against the saved list and detail (bidID 78: `26-30`,
+  QuestCDN 10145762). 64 tests pass (blaine-bids, lakeville-bids, ingest-scheduler, washington-county-bids,
+  maple-grove-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Not taken: keeping the list's
+  `Bid No.` for a bid whose detail page is gone (rare; the detail's `Bid Number` is the same). Next: `st-cloud-bids`.
