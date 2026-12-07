@@ -1,6 +1,6 @@
 # City of Coon Rapids Requests for Proposals
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Coon Rapids posts Requests for Quotations or Proposals on a CivicPlus content page, filled by a
 News Flash widget (category "Request for Proposals"). Construction bids go to the city's QuestCDN "Bid
@@ -34,8 +34,11 @@ Result: `automation_allowed: unclear` (all rights reserved, no reuse terms), `co
 
 ## Fields
 
-Per News Flash item (CivicPlus widget shape; not seen live on this page because it was empty): title, posted
-date, short summary and a link to the item or its Document Center PDF. Due date and scope are in the PDF.
+Per News Flash item: title, short summary and a link to the item (`/CivicAlerts.aspx?AID=<id>`) or its Document
+Center PDF. The widget prints no posted date. The RFP widget was empty on 2026-12-06 and 2026-12-07, so the item
+markup comes from the same widget on the home page (`samples/coon-rapids-bids/home-news-flash.html`):
+`li.widgetItem` > `h2.widgetTitle a`, then `div.widgetDesc` with a "Read on..." link. Due date and scope are in the
+linked item or PDF; ingestion reads a deadline from the summary only when it carries a year.
 
 ## Size and freshness
 

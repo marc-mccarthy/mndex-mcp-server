@@ -860,7 +860,7 @@
   fixture_path: fixtures/coon-rapids-bids.json
   status: verified
   priority: 3
-  notes: CivicPlus content page with a server-rendered News Flash widget (category Request for Proposals), empty on 2026-12-06, so the item shape in the fixture is the CivicPlus widget's, not seen live. RFP documents are Document Center PDFs. Construction bids link to the QuestCDN Bid Opportunities Portal.
+  notes: CivicPlus content page with a server-rendered News Flash widget (category Request for Proposals), empty on 2026-12-06 and 2026-12-07, so the item markup in the fixture is the same widget's on the city home page (samples/coon-rapids-bids/home-news-flash.html). RFP documents are Document Center PDFs. Construction bids link to the QuestCDN Bid Opportunities Portal.
 - id: apple-valley-bids
   name: City of Apple Valley Bids (CivicPlus Bids module)
   agency: City of Apple Valley

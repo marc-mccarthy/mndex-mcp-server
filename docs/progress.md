@@ -1289,3 +1289,14 @@ PART 1 DISCOVERY COMPLETE
   (apple-valley-bids, st-cloud-bids, ingest-scheduler, washington-county-bids, maple-grove-bids, lakeville-bids,
   blaine-bids, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
   `pnpm typecheck:tests` still refused. Verifier: pre-test PASS; post-test PASS. Next: `coon-rapids-bids`.
+- 2026-12-07, Part 1 build: `coon-rapids-bids` ingestion chunk. `src/ingest/coon-rapids-bids.ts` reads the City of
+  Coon Rapids RFP page daily: the items of its News Flash widget only (title, summary, link), keyed `news:<AID>` or
+  `document:<id>`, "Solicitation for Proposals" as `rfp` and "Request for Quotations" as `rfq`, a deadline with its
+  year in the summary as `due_text` (closed the day after), unlisted rows marked removed; a page with no News Flash
+  widget throws instead. The RFP widget was still empty on 2026-12-07, so the fixture follows the same widget's live
+  markup on the city home page, saved as `samples/coon-rapids-bids/home-news-flash.html`. 39 tests pass
+  (coon-rapids-bids, ingest-scheduler, new-bids, search-bids); lint (the known `useMathMinMax` hint only) and
+  `pnpm typecheck` clean; `pnpm typecheck:tests` and a coverage run still refused. Verifier: pre-test PASS (nit
+  taken: build the row once); post-test FAIL ("Request for Quotations" typed `other`: fixed, the test's expected
+  value corrected to `rfq`), then PASS. Next: `eagan-bids`, `burnsville-bids`, `minnetonka-bids`,
+  `st-louis-park-bids`, `moorhead-bids`.

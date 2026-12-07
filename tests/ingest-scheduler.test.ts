@@ -53,6 +53,7 @@ describe('runIngest', () => {
       'blaine-bids',
       'st-cloud-bids',
       'apple-valley-bids',
+      'coon-rapids-bids',
     ]);
   });
 

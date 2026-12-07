@@ -250,7 +250,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids` | `bidID` | CivicPlus Bids parser plus `Bid Number`; QuestCDN number from `Plan & Spec Available`, `Bid Number` or the description |
 | `eagan-bids` | contract number | title, due; award date, awardee, base bid from the award sentence |
 | `burnsville-bids` | project number | title, number, Document Center link |
-| `coon-rapids-bids` | News Flash or document id | title, posted, summary, link |
+| `coon-rapids-bids` | `news:<AID>`, `document:<id>`, else the link | title ("Solicitation for Proposals" as `rfp`, "Request for Quotations" as `rfq`), summary as description, link; a deadline with its year in the summary as `due_text` (closed the day after); no posted date in the widget |
 | `minnetonka-bids` | project number | title, numbers, due from prose, location, overview, engineer, QuestCDN number |
 | `st-louis-park-bids` | PDF path | title, type, posted, PDF |
 | `state-register` | agency_id:division:lowercased title (one row across the issues a notice runs in) | agency, department (division), title, body; due, contact (emails), links, QuestCDN eBidDoc and contract, project or docket number from the text; posted is the first issue's date |

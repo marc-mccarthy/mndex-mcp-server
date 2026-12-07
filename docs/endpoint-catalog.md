@@ -525,6 +525,9 @@ a Playwright browser. The capture's rows are Google Translate and analytics beac
 | GET    | `https://www.coonrapidsmn.gov/rss.aspx` | `unclear` | docs | not built |
 | GET    | `https://www.coonrapidsmn.gov/CivicAlerts.aspx` | `unclear` | docs | not built |
 | GET    | `https://www.coonrapidsmn.gov/copyright` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/` | `unclear` | sample | not built |
+
+The home page sample shows the live News Flash item markup that the empty RFP widget did not.
 
 The RFP list is a server-rendered News Flash widget, empty on 2026-12-06. `/CivicAlerts.aspx` redirects to
 `/m/newsflash`. The capture's other rows are the same CivicPlus scripts and script finds as

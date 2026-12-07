@@ -9,6 +9,7 @@ import { brooklynParkBids } from './brooklyn-park-bids.js';
 import { brooklynParkPermits } from './brooklyn-park-permits.js';
 import { burnsvillePermits } from './burnsville-permits.js';
 import { connex } from './connex.js';
+import { coonRapidsBids } from './coon-rapids-bids.js';
 import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
 import { createSourceFetch, type SourceFetch } from './fetch.js';
@@ -80,6 +81,7 @@ export const SOURCES: IngestSource[] = [
   blaineBids,
   stCloudBids,
   appleValleyBids,
+  coonRapidsBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

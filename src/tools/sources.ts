@@ -29,6 +29,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://www.burnsvillemn.gov/1549/Permit-Reports',
   },
   connex: { name: 'RTVision Connex contract board', url: 'https://connex.rtvision.com/contracts/out-for-bid' },
+  'coon-rapids-bids': {
+    name: 'City of Coon Rapids requests for proposals and quotations',
+    url: 'https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations',
+  },
   'dakota-county-bids': {
     name: 'Dakota County bids, proposals and solicitations',
     url: 'https://dakotacountymn.gov/businesses/bid-proposals-information',

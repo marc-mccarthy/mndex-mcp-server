@@ -1,13 +1,3 @@
 {
-  "bid_opportunities_portal": {
-    "questcdn_url": "https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html?projType=&group=7163&provider=7163"
-  },
-  "requests_for_proposals": [
-    {
-      "title": "Example Program Solicitation for Proposals 2099",
-      "posted": "2099-07-15",
-      "summary": "The city will accept proposals for example program administration services. Deadline August 14, 2099.",
-      "document_url": "/DocumentCenter/View/99001"
-    }
-  ]
+  "page_html": "<html><body><h1>Request for Proposals/Quotations</h1><p>The City of Coon Rapids posts Requests for Quotations or Proposals on an on-going basis throughout the year.</p><div data-widget-id=\"00000000-0000-0000-0000-000000000001\" data-widget-controller-path=\"/NewsFlash/Widget\"><section class=\"widget widgetNewsFlash skin83\" data-modulewidgettype=\"newsFlash\" aria-label=\"News Flash\"><div class=\"widgetBody\"><ol class=\"semanticList\"><li class=\"widgetItem\" data-index=\"0\"><a href=\"/CivicAlerts.aspx?AID=99001\" target=\"_self\"><img class=\"media\" src=\"/ImageRepository/Document?documentID=99\" alt=\"Example\" /></a><div class=\"text\"><h2 id=\"newsFlashItemHeader99001\" class=\"widgetTitle\">\t\t<a href=\"/CivicAlerts.aspx?AID=99001\" target=\"_self\">Example Program Solicitation for Proposals 2099 </a>\n</h2>\t<div class=\"widgetDesc\">\nThe city will accept proposals for example program administration services. Deadline August 14, 2099.\t\t<a id=\"newsFlashReadOn99001\" href=\"/CivicAlerts.aspx?AID=99001\" target=\"_self\" class=\"readOn\" aria-label=\"Read on...: Example Program Solicitation for Proposals 2099\">Read on...</a>\n</div></div></li><li class=\"widgetItem\" data-index=\"1\"><div class=\"text\"><h2 id=\"newsFlashItemHeader99002\" class=\"widgetTitle\"><a href=\"/DocumentCenter/View/99002\" target=\"_blank\">Example Mowing Services Request for Quotations</a></h2><div class=\"widgetDesc\">Quotes for example park mowing &amp; trimming.</div></div></li></ol></div></section></div><div data-widget-id=\"00000000-0000-0000-0000-000000000002\" data-widget-controller-path=\"/GraphicLinks/Widget\"><ul><li class=\"widgetItem GraphicLinks\"><a class=\"widgetDesc\" href=\"https://www.example.com/\">Example link</a></li></ul></div></body></html>"
 }
