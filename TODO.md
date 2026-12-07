@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-034
+Next ID: T-035
 
 ## Launch (owner)
 
@@ -31,6 +31,10 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
       `STRIPE_WEBHOOK_SECRET` fields of the `MNdex` 1Password item (they exist, empty); the next deploy uploads them.
       after T-001
+- [ ] T-034 @owner Approve one 1Password Touch ID prompt so `COMPATIBILITY_FLAGS` in the `MNdex` item becomes
+      `nodejs_compat,global_fetch_strictly_public` (stops the Worker fetching private addresses; my two tries timed
+      out): `env -u OP_SERVICE_ACCOUNT_TOKEN /opt/homebrew/bin/op item edit MNdex --vault MNdex
+      'COMPATIBILITY_FLAGS[text]=nodejs_compat,global_fetch_strictly_public'`. Before T-004.
 - [ ] T-004 @owner Merge `feat/docs` into `main` (type `/ship`); CI applies the migrations, deploys and smoke-tests
       production. Works before Stripe exists: the Free plan needs nothing else.
 - [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
