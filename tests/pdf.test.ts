@@ -128,6 +128,37 @@ describe('readPdfText', () => {
     await expect(readPdfText(await onePage('BT /F2 10 Tf ET', extra, resources))).rejects.toThrow('pdf: glyph width range is too large');
   });
 
+  it('turns rotated pages upright from their inherited or own /Rotate and media box', async () => {
+    const show = (matrix: string) => ({ data: `BT /F1 10 Tf ${matrix} 100 50 Tm (AB) Tj ET` });
+    const pdf = await buildPdf({
+      1: '<< /Type /Catalog /Pages 2 0 R >>',
+      2: '<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R] /Rotate 90 /MediaBox [0 0 600 800] /Resources << /Font << /F1 7 0 R >> >> >>',
+      3: '<< /Type /Page /Contents 10 0 R >>',
+      4: '<< /Type /Page /Rotate 180 /Contents 11 0 R >>',
+      5: '<< /Type /Page /Rotate -90 /MediaBox 8 0 R /Contents 12 0 R >>',
+      6: '<< /Type /Page /Rotate 0 /MediaBox [10 20 210 320] /Contents 13 0 R >>',
+      7: '<< /Type /Font /Subtype /TrueType /FirstChar 65 /Widths [500 600] >>',
+      8: '[10 20 210 9 0 R]',
+      9: '320',
+      10: show('0 1 -1 0'),
+      11: show('-1 0 0 -1'),
+      12: show('0 -1 1 0'),
+      13: show('1 0 0 1'),
+    });
+    expect(await readPdfText(pdf)).toEqual([
+      { ...at(1, 50, 500, 'AB'), width: 11 },
+      { ...at(2, 500, 750, 'AB'), width: 11 },
+      { ...at(3, 270, 90, 'AB'), width: 11 },
+      { ...at(4, 90, 30, 'AB'), width: 11 },
+    ]);
+    const tilted = await buildPdf({
+      1: '<< /Type /Catalog /Pages 2 0 R >>',
+      2: '<< /Type /Pages /Kids [3 0 R] >>',
+      3: '<< /Type /Page /Rotate 45 >>',
+    });
+    await expect(readPdfText(tilted)).rejects.toThrow('pdf: a page has /Rotate 45, not a multiple of 90');
+  });
+
   it('reads an empty page tree and a page with no contents', async () => {
     const empty = await buildPdf({ 1: '<< /Type /Catalog /Pages 2 0 R >>', 2: '<< /Type /Pages >>' });
     expect(await readPdfText(empty)).toEqual([]);

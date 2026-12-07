@@ -26,7 +26,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts; glyph widths split
-  one string's table cells at em-wide gaps and give each string's width) and groups it into lines; `normalize.ts` holds
+  one string's table cells at em-wide gaps and give each string's width; rotated pages are turned upright) and groups it into lines; `normalize.ts` holds
   `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
   with the site's crawl delay, plus an optional per-site bid number and award parser (`washington-county-bids`,

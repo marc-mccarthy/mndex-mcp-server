@@ -576,20 +576,46 @@ class PageReader {
 interface PageEntry {
   page: Map<string, PdfValue>;
   resources: Map<string, PdfValue> | undefined;
+  rotate: number;
+  mediaBox: number[];
 }
+
+const LETTER = [0, 0, 612, 792];
 
 function pageList(pdf: PdfFile): PageEntry[] {
   const catalog = [...pdf.objects.values()].find((object) => object.value instanceof Map && object.value.get('Type') === 'Catalog');
   if (catalog === undefined) throw new Error('pdf: no document catalog');
   const pages: PageEntry[] = [];
-  const walk = (node: Map<string, PdfValue> | undefined, inherited: Map<string, PdfValue> | undefined, depth: number) => {
+  const walk = (node: Map<string, PdfValue> | undefined, inherited: Omit<PageEntry, 'page'>, depth: number) => {
     if (node === undefined || depth > 64) throw new Error('pdf: broken page tree');
-    const resources = pdf.dict(node.get('Resources')) ?? inherited;
-    if (node.get('Type') === 'Page') pages.push({ page: node, resources });
-    else for (const kid of (pdf.resolve(node.get('Kids')) as PdfValue[] | undefined) ?? []) walk(pdf.dict(kid), resources, depth + 1);
+    const own: Omit<PageEntry, 'page'> = {
+      resources: pdf.dict(node.get('Resources')) ?? inherited.resources,
+      rotate: (pdf.resolve(node.get('Rotate')) as number | undefined) ?? inherited.rotate,
+      mediaBox:
+        ((pdf.resolve(node.get('MediaBox')) as PdfValue[] | undefined)?.map((value) => pdf.resolve(value)) as number[]) ??
+        inherited.mediaBox,
+    };
+    if (node.get('Type') === 'Page') pages.push({ page: node, ...own });
+    else for (const kid of (pdf.resolve(node.get('Kids')) as PdfValue[] | undefined) ?? []) walk(pdf.dict(kid), own, depth + 1);
   };
-  walk(pdf.dict((catalog.value as Map<string, PdfValue>).get('Pages')), undefined, 0);
+  walk(pdf.dict((catalog.value as Map<string, PdfValue>).get('Pages')), { resources: undefined, rotate: 0, mediaBox: LETTER }, 0);
   return pages;
+}
+
+// Maps page space to the page as a viewer shows it, turned clockwise by /Rotate, with the media box's corner at 0, 0.
+function upright({ rotate, mediaBox: [left, bottom, right, top] }: PageEntry): Matrix {
+  switch (((rotate % 360) + 360) % 360) {
+    case 0:
+      return [1, 0, 0, 1, -left, -bottom];
+    case 90:
+      return [0, -1, 1, 0, -bottom, right];
+    case 180:
+      return [-1, 0, 0, -1, right, top];
+    case 270:
+      return [0, 1, -1, 0, top, -left];
+    default:
+      throw new Error(`pdf: a page has /Rotate ${rotate}, not a multiple of 90`);
+  }
 }
 
 // Every string a page shows, at its start point in page space (y grows upward). Covers the fonts and filters
@@ -599,12 +625,12 @@ export async function readPdfText(bytes: Uint8Array): Promise<TextItem[]> {
   const pdf = new PdfFile(bytes);
   await pdf.loadObjectStreams();
   const items: TextItem[] = [];
-  for (const [index, { page, resources }] of pageList(pdf).entries()) {
+  for (const [index, entry] of pageList(pdf).entries()) {
     const reader = new PageReader(pdf, index + 1);
-    const contents = pdf.resolve(page.get('Contents'));
-    const refs = Array.isArray(contents) ? contents : contents === undefined ? [] : [page.get('Contents') as PdfValue];
+    const contents = pdf.resolve(entry.page.get('Contents'));
+    const refs = Array.isArray(contents) ? contents : contents === undefined ? [] : [entry.page.get('Contents') as PdfValue];
     const streams = await Promise.all(refs.map((ref) => pdf.streamData(ref)));
-    await reader.run(streams.map(bytesToString).join('\n'), resources, IDENTITY);
+    await reader.run(streams.map(bytesToString).join('\n'), entry.resources, upright(entry));
     items.push(...reader.items);
   }
   return items;

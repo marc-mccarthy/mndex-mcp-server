@@ -928,3 +928,12 @@ PART 1 DISCOVERY COMPLETE
   refused (NEEDS-HUMAN above). Verifier: pre-test PASS (note taken: a malformed non-number width would give NaN; not
   seen in any real file); post-test PASS. Next: rotated pages (September 2026 St. Cloud summary pages are
   `/Rotate 90`), then `st-cloud-permits` ingestion.
+- 2026-12-06, Part 1 build: PDF reader rotated-page chunk. `src/ingest/pdf.ts` now reads each page's `/Rotate` and
+  `/MediaBox` (inherited through the page tree) and reports positions on the page as a viewer shows it, turned
+  clockwise by `/Rotate` with the media box corner at 0, 0; a `/Rotate` that is not a multiple of 90 fails loudly.
+  Live check (2026-12-06): the September 2026 St. Cloud report's three `/Rotate 90` summary pages now read upright
+  (`Qty` and `Fees Charged` on one line, width 16.8 instead of 0). 9 PDF and 19 Brooklyn Park tests pass; 100%
+  coverage of pdf.ts; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests`
+  still refused (NEEDS-HUMAN above). The tests ran once before the pre-test review, out of order; both reviews then
+  ran as written. Verifier: pre-test PASS (note: a malformed media box would give NaN; not seen), post-test PASS.
+  Next: `st-cloud-permits` ingestion.
