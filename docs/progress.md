@@ -1177,3 +1177,17 @@ PART 1 DISCOVERY COMPLETE
   all fixed), PASS; post-test PASS. Next: `burnsville-permits`.
 - DECISION: `bloomington-permits` tenants stay out of people_index: the people_index roles have no tenant role, and
   the tenant is a business or project name with no shared key, so no person or contractor tool needs it.
+- 2026-12-07, Part 1 build: `burnsville-permits` ingestion chunk. `src/ingest/burnsville-permits.ts` checks daily:
+  it reads the Permit Reports page, takes each "Month YYYY" Document Center link not loaded before (month from the
+  link text; other links skipped), oldest first, waits the robots.txt crawl delay (10 s) before each PDF and reads
+  its one table through `pdf.ts`, with column starts from the header line (they shift month to month) and a wrapped
+  cell's next line joined to its permit. Type `Commercial Building`, Construction Type as sub type, status
+  `issued`, `$ -` as no valuation; the contractor goes to `permit_contacts` and people_index as
+  `permit_contractor`. Requests share a cookie jar: the Document Center answers a first request with a cookie and a
+  302 to the same URL. Checked against three real reports (2024-01, 2025-06, 2026-11). 33 tests pass
+  (burnsville-permits, ingest-scheduler, new-bids); 100% coverage of the new file; lint (the known `useMathMinMax`
+  hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test PASS (nit taken:
+  the 160-row pause test gets its own database); post-test PASS. Next: `moorhead-permits`.
+- DECISION: `burnsville-permits` stores a Contractor of `Owner` or `N/A...` as no contractor, so those words never
+  become a contractor in people_index; an owner's own name is kept as published, since the report does not say
+  whose name it is.

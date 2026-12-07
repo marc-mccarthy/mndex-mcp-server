@@ -272,7 +272,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `logis-epermits` | city code + `Permit #` | type, sub type, work type, description, dates; contractor | address |
 | `blaine-permits` | `RecordNumber` | type, sub type, `Milestone` status, description; applicant | address |
 | `st-cloud-permits` | `Permit Number` | Permit Type, Project Type (`sub_type`), Project Scope (`work_type`), description (a moving permit's "Moved from" location), applied, issued, valuation; BUSINESS NAME or Contractor Name contact (contractor, also `contractor_name`) | address |
-| `burnsville-permits` | `Record #` | issued, construction type, description, valuation; contractor | address |
+| `burnsville-permits` | `Record #` | type `Commercial Building`, Construction Type as sub type, issued, description, valuation (`$ -` none); Contractor contact (contractor, also `contractor_name`; `Owner` and `N/A...` left out) | address |
 | `moorhead-permits` | `PERMIT NUMBER` | issued, section heading as sub type, valuation; contractor | `PARCEL NUMBER` (Clay format, checked at build) |
 | `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`; type `Septic (SSTS)` with the `PERMIT_TYPE` code as sub type; status `other` (none published); site address and city (as typed) from layer 31; `source_as_of` is the pass start | `PID` |
 | `shakopee-permits`, `cottage-grove-permits` | `CaseId` | as `saint-paul-permits` | `MainParcel` |

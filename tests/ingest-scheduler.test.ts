@@ -43,6 +43,7 @@ describe('runIngest', () => {
       'minneapolis-food-inspections',
       'hennepin-septic',
       'bloomington-permits',
+      'burnsville-permits',
     ]);
   });
 

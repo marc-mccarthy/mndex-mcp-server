@@ -1,6 +1,6 @@
 # Burnsville Commercial Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 Commercial building permits issued by the City of Burnsville, from the monthly PDF reports on the
 [Permit Reports](https://www.burnsvillemn.gov/1549/Permit-Reports) page. Registry entry: `burnsville-permits`.
@@ -36,10 +36,12 @@ the month, then one table:
 | Location | text | Street address with optional `, Unit <x>`; no city, ZIP or parcel |
 | Construction Type | text | `Remodel`, `Roof`, `Tenant Improvement`, `New Construction`, `Retaining Wall`, `Shell`, ... |
 | Description of Work | text | Free text, often the tenant or project name |
-| Contractor | text | Company or person as entered (`horizon roofing inc`); no license number; sometimes the owner |
-| Valuation | money | `$ 2,500,000.00` with padding after `$` |
+| Contractor | text | Company or person as entered (`horizon roofing inc`); no license number; sometimes the owner's name, `Owner` or `N/A, no new construction taking place` |
+| Valuation | money | `$ 2,500,000.00` with padding after `$`; `$ -` when none was given |
 
-Rows are not sorted by date.
+Rows are not sorted by date. The column positions shift from month to month (June 2025 has 30 rows on one
+page), so the ingester reads them from the header line. The Document Center answers a first request with a
+session cookie and a 302 to the same URL; a client that drops the cookie loops.
 
 ## Terms
 
