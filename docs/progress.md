@@ -2240,3 +2240,20 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   terms name, so MNdex may download the election results media files and polling place data automatically.
   Next: Part 3 discovery, check every registry entry for Part 3 has a final status, update docs/schema/normalized.md
   and docs/tool-ideas.md for Part 3, then PART 3 DISCOVERY COMPLETE.
+- BLOCKED: Part 3 public meetings, Legistar retry: `https://webapi.legistar.com/v1/{hennepin,ramseycounty,stpaul}/bodies`
+  and the control `v1/seattle/bodies` all answer `500` ("A network-related or instance-specific error occurred while
+  establishing a connection to SQL Server"), and `https://stpaul.legistar.com/Calendar.aspx` still `403`. Dakota
+  County's meetings page links `https://dakota.legistar.com/Calendar.aspx`, so Dakota is behind the same block.
+  Retry Legistar in Part 3 build; a `legistar-meetings` source would cover Hennepin, Ramsey, Dakota and Saint Paul.
+- 2026-12-07, Part 3 discovery: every Part 3 registry entry has a final status (verified: `mndot-511`,
+  `mndot-wzdx`, `metro-transit`, `mde-schools`, `nces-ccd`, `mpca-air`, `mpca-impaired-waters`,
+  `civicplus-agendas`, `leg-schedule`; needs-human: `dnr-lakefinder`, `dnr-commons`, `mde-report-card`,
+  `sos-election-results`; `state-register` Official Notices added to the Part 1 source). docs/schema/normalized.md
+  adds meetings and meeting_bills, the live sources' mapping, live_cache sizing and Part 3 joins (all parts about
+  5.4 GB, one database). docs/tool-ideas.md adds the Part 3 tools: road_conditions, road_construction,
+  upcoming_meetings, school_info, transit_departures, air_quality, impaired_waters, bill_hearings.
+  DECISION: Part 3 discovery is complete with the metro meeting gaps above recorded as BLOCKED (Legistar, LIMS,
+  Cloudflare challenges); one more retry belongs in the build, not another discovery pass.
+  Next: Part 3 build, starting with the meetings migration.
+
+PART 3 DISCOVERY COMPLETE

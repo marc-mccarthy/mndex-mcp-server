@@ -4,8 +4,7 @@ Created: 2026-12-06 · Last updated: 2026-12-07
 
 The MCP tools each part's audience would use most, ranked by what a paying customer would value. Each is
 registered as `mndex_<name>`, is read-only, pages its results (`limit` up to 100, `cursor`) and returns each
-record's source name, link and as-of date. Tables are in `docs/schema/normalized.md`. Part 3 adds its section
-when its discovery finishes.
+record's source name, link and as-of date. Tables are in `docs/schema/normalized.md`.
 
 ## Part 1: Contractors and trades
 
@@ -42,3 +41,23 @@ business is found by name across the tables below, as possible matches.
 | 9 | `court_cases_for` | Federal District of Minnesota and Minnesota appellate cases naming a business, with the court notice and FCRA limit; waits for `courtlistener` (needs-human) | court_cases, people_index |
 
 `property_profile` (Part 1) also shows the business and rental licenses and environmental sites on a parcel.
+
+## Part 3: All things Minnesota
+
+The free public layer. Most Part 3 sources are live (DATA DESIGN 1): the tool queries the source's API at call
+time through live_cache, with a fetch timeout and a clear error when the source is down. Only meetings are stored.
+Lakes, parks, school report cards and elections wait on the owner (`dnr-lakefinder`, `dnr-commons`,
+`mde-report-card`, `sos-election-results` are needs-human), so `lake_info`, `park_info` and `election_results`
+are not listed yet. Part 3 has no person search: its sources publish no people in a searchable role (meeting
+chairs and candidates are public officials, not indexed).
+
+| Rank | Tool | What it answers | Reads |
+| ---- | ---- | --------------- | ----- |
+| 1 | `road_conditions` | Active 511 events (closures, crashes, winter driving conditions, weight limits) by road, county, city or near a point | `mndot-511` live, live_cache |
+| 2 | `road_construction` | MnDOT work zones by road, county or date window, with direction, mileposts, dates and lane impact | `mndot-wzdx` live, `mndot-511` construction events, live_cache |
+| 3 | `upcoming_meetings` | Public meetings by body, government, county, keyword or date window: legislative committee hearings with agenda and bills, and county and city board agendas and minutes | meetings |
+| 4 | `school_info` | Schools and districts by name, city, county, district or near an address: grades, address, enrollment by grade and race, teachers, lunch eligibility, attendance area | `mde-schools` and `nces-ccd` live (joined on NCES id), live_cache |
+| 5 | `transit_departures` | Next departures at a stop, or routes and stops near a street, for Metro Transit and the other metro providers | `metro-transit` live, live_cache |
+| 6 | `air_quality` | Current and yesterday's AQI and MPCA's forecast for a reporting area or city, with MPCA's discussion, labeled preliminary | `mpca-air` live, live_cache (waits on the owner's AirNow form, docs/progress.md) |
+| 7 | `impaired_waters` | Whether a lake or stream is on the impaired waters list, with pollutants, affected uses and listing years, by name, county or DNR lake id | `mpca-impaired-waters` live, live_cache |
+| 8 | `bill_hearings` | When and where a bill (HF or SF number) is heard, with committee, chair and agenda | meetings, meeting_bills |

@@ -3,7 +3,7 @@
 Created: 2026-12-06 · Last updated: 2026-12-07
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
-defined here; Part 3 adds its own when its discovery finishes. Source details are in `docs/sources/<id>.md`, and each
+defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
 source's registry entry (`sources/registry.yaml`) gives its schedule and incremental strategy. Migrations in
 `migrations/` must match this file.
 
@@ -11,8 +11,10 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
 
 - Every Part 1 and Part 2 source is `access_mode: stored`: each one is a bulk file, a page, or feeds a join,
   people_index or an alert (the Part 2 ArcGIS layers, `mpca-wimn`, `minneapolis-licenses` and
-  `mngeo-health-facilities`, have query APIs but feed name and parcel joins). No table is live yet, so live_cache
-  stays empty until a live source arrives.
+  `mngeo-health-facilities`, have query APIs but feed name and parcel joins).
+- Part 3 stores only meetings (`civicplus-agendas`, `leg-schedule`, `state-register` Official Notices). Its other
+  verified sources are `access_mode: live` (ArcGIS `/query`, the 511 and WZDx feeds, NexTrip, AirNow's file): no
+  table, the tool fetches at call time and keeps the answer in live_cache (DATA DESIGN 8).
 - Timestamps are ISO 8601 text in UTC (`2026-12-06T15:00:00Z`); date-only values are `YYYY-MM-DD`. Central-time
   source values are converted to UTC. When a source gives a date only as prose, the parsed value goes in the
   typed column and the original text in a `*_text` column, so a bad parse never loses data.
@@ -249,6 +251,30 @@ One row per CourtListener docket in a Minnesota court: `court_id`, `docket_numbe
 No migration until the owner unblocks `courtlistener` (bzip2). Size not measured; planned at 300,000 rows at 1 KB,
 about 300 MB.
 
+### meetings (Part 3)
+
+One row per public meeting or posted agenda. Stored, so alerts can report new agendas and hearings.
+
+| Columns | Notes |
+| ------- | ----- |
+| `agency_id`, `body` | Government and public body (`Board of Commissioners`, `House Workforce ... Finance and Policy`) |
+| `chamber` | `house`, `senate`, `joint` for `leg-schedule`; null elsewhere |
+| `meeting_date`, `meeting_time_text` | Date; time as published (`8:15 AM`, "Upon adjournment"); the Register's date and time come from the body text, kept in `meeting_time_text` when no date parses |
+| `title` | Agenda, Full Meeting Packet, Official Meeting Notice, the committee name |
+| `location`, `chair` | `leg-schedule` only |
+| `agenda_text` | `leg-schedule` agenda text and the Register notice body; null for CivicPlus (text only in the PDF) |
+| `agenda_url`, `minutes_url`, `detail_url`, `media_url` | Links as published; `minutes_url` fills in weeks later, which changes the hash |
+| `county_fips`, `city_name` | From the site config; null for state bodies |
+
+Indexes: `(meeting_date)`, `(agency_id, meeting_date)`. Size: about 2,000 legislative meetings, 330 CivicPlus rows
+and 150 Register notices a year at 1.5 KB, about 4 MB a year.
+
+### meeting_bills (Part 3)
+
+Bills on a legislative meeting's agenda: `meeting_id`, `bill` (`HF1316`), `session_year`, `author`, `title`,
+`status_url`. Child of meetings, replaced with it. Index on `(bill, session_year)`. About 6,000 rows a year at
+300 B, about 2 MB.
+
 ### people_index
 
 Every published name and the record it sits on, for person_records and contractor_profile (HARD RULE 6).
@@ -278,7 +304,10 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 
 ### live_cache
 
-`key` (normalized query), `body`, `expires_at`. Empty in Part 1.
+`key` (normalized query), `body`, `expires_at`. Filled by Part 3's live tools; keys are the tool name plus its
+normalized input (`road_conditions|I-94|hennepin`). About an hour per entry (a minute for 511 and NexTrip, whose
+data changes by the minute); the ingest cron deletes expired rows. Size is bounded by call volume: a few thousand
+rows at up to 50 KB, under 200 MB.
 
 ### Billing (paid launch)
 
@@ -311,9 +340,12 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
 | business_licenses, license_contacts, state contracts, payments, Part 2 people_index rows | about 0.15 GB |
 | court_cases (planned, waits for `courtlistener`) | about 0.3 GB |
 | Parts 1 and 2 | about 5.2 GB |
+| meetings, meeting_bills (Part 3) | about 6 MB a year |
+| live_cache (Part 3) | under 0.2 GB |
+| All parts | about 5.4 GB |
 
-Parts 1 and 2 fit one D1 database under the 7 GB line. Parcels are the group to move to their own binding if Part
-3 pushes the total past it.
+All parts fit one D1 database under the 7 GB line, because Part 3's other sources are live. Parcels are the group to
+move to their own binding if the total passes it.
 
 ## Source mapping
 
@@ -403,6 +435,27 @@ Overlaps: Minneapolis and Saint Paul liquor licenses are also state AGED license
 license numbers and fields), and tools group them by `state_pin` or `address_norm`. A state contract can also appear
 as an `osp-solicitations` event (same SWIFT `Contract Id`).
 
+### Part 3: stored meetings
+
+| Source | Record id | Mapping |
+| ------ | --------- | ------- |
+| `civicplus-agendas` | `<site host>:<numeric id from _MMDDYYYY-id>` | meetings: category `h2` as `body`, date from the `strong` text (and `file_id`), link text as `title`, `ViewFile/Agenda` and `ViewFile/Minutes` links as `agenda_url` and `minutes_url`; `agency_id`, `county_fips` and `city_name` from the site config |
+| `leg-schedule` | item id (`h_39455`, `s_19748`) | meetings: chamber from the id prefix and card, committee `h3` as `body` and `title`, `d1` as `meeting_date`, the time divider as `meeting_time_text`, `Location`, `Chair`, agenda text, the permalink as `detail_url`, `lrl.mn.gov/media` link as `media_url`; `agency_id` `state-legislature`; each bill link to meeting_bills (number, `session_year` from the link, author, title) |
+| `state-register` Official Notices | `recordId` as for its bid notices (`<agency id>:<division>:<title lowercased>`), plus the meeting date, since a board reuses the same title every meeting | meetings (when the title names a meeting or hearing): agency heading as `agency_id` and `body`, title, body as `agenda_text`, meeting date and time parsed from the body (`will meet on Thursday, December 10, 2026, at 12:00 p.m.`), the issue PDF as `detail_url` |
+
+### Part 3: live sources
+
+No table; each tool maps the response at call time.
+
+| Source | Query | Returns |
+| ------ | ----- | ------- |
+| `mndot-511` | `events/map-features` (whole state, filtered in the Worker) | event type, roads, direction, location, start and end, description, county |
+| `mndot-wzdx` | the WZDx feed (whole state, filtered in the Worker) | road, direction, mileposts, start and end dates, vehicle impact |
+| `metro-transit` | NexTrip `/nextrip/{stop_id}`, routes, stops | departures with route, time and real-time flag |
+| `mde-schools`, `nces-ccd` | ArcGIS `/query` by name, city, county or point | school, grades, address, district; enrollment and teachers joined on NCES id |
+| `mpca-air` | `reportingarea.dat` (filtered to Minnesota) | AQI, category, pollutant, forecast and discussion per reporting area |
+| `mpca-impaired-waters` | ArcGIS `/query` by name, county or `auid` | water body, pollutants, affected uses, listing year |
+
 ## Joins and expected match rates
 
 The rates are estimates from small checks in discovery (one to a few records each); the build measures them.
@@ -424,6 +477,9 @@ The rates are estimates from small checks in discovery (one to a few records eac
 | business names across Part 2 and Part 1 | `name_norm` (and `dba_name_norm`) across business_licenses, licenses, contract_awards, payments, environmental_sites, permit contractors | 20-40% of business licenses match another table; possible matches only |
 | state contracts to payments | `awardee_name_norm` = `payee_name_norm` (same SWIFT payee text) | over 90% of contracts with a payment in the year |
 | Saint Paul trade cards to DLI licenses | card company `name_norm` to `licenses.name_norm` | 50-70%; possible matches |
+| meeting_bills to bill status | `bill` and `session_year` to the Revisor and chamber bill pages (links as published) | 100% of bills on a legislative agenda |
+| `mde-schools` to `nces-ccd` | `fed_schnum` = `NCESSCH` | over 95% of public schools (nonpublic programs have no NCES row) |
+| `mpca-impaired-waters` lakes to DNR lakes | `auid` = DNR lake id (`dnr-lakefinder`, `dnr-commons`) | waits for the DNR agreement |
 
 No businesses table: the Secretary of State registry is paid and its terms forbid scraping (`sos-business-data`,
 DECISION 2026-12-07), so no source publishes an SOS file number for free. A business is found by `name_norm` across
