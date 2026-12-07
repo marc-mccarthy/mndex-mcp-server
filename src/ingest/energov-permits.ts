@@ -293,6 +293,7 @@ function addDays(date: string, days: number): string {
 
 export function windowEnd(scan: Scan): string {
   const end = addDays(scan.from, WINDOW_DAYS - 1);
+  // biome-ignore lint/complexity/useMathMinMax: ISO date strings; Math.min would return NaN.
   return end < scan.to ? end : scan.to;
 }
 

@@ -47,11 +47,11 @@ The Worker's home page (`/`) lists the plans, every data source with its as-of d
 claude.ai, Claude Code and Claude Desktop. `/signup` takes an email and shows a Free API key once (3 signups a day
 per IP), with Subscribe links that upgrade that key. `/terms` and `/privacy` hold the terms and what is stored.
 
-| Plan | Price | Tool calls per day | Watch items | API keys |
-| --- | --- | --- | --- | --- |
-| Free | $0 | 25 | 0 | 1 |
-| Pro | $29 a month | 2,000 | 250 | 1 |
-| Business | $99 a month | 20,000 | 2,500 | 5 |
+| Plan     | Price       | Tool calls per day | Watch items | API keys |
+| -------- | ----------- | ------------------ | ----------- | -------- |
+| Free     | $0          | 25                 | 0           | 1        |
+| Pro      | $29 a month | 2,000              | 250         | 1        |
+| Business | $99 a month | 20,000             | 2,500       | 5        |
 
 Add the server's `/mcp` URL as a custom connector in Claude (Settings → Connectors). It speaks MCP
 over Streamable HTTP. Without a key it allows the Free plan's 25 tool calls a day per IP. With an API key,
