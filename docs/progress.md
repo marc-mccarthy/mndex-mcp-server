@@ -2257,3 +2257,9 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   Next: Part 3 build, starting with the meetings migration.
 
 PART 3 DISCOVERY COMPLETE
+- 2026-12-07, Part 3 build: meetings migration (`migrations/0013_meetings.sql`): `meetings` with provenance, the
+  `chamber` enum and indexes on `meeting_date` and `(agency_id, meeting_date)`, and `meeting_bills` (cascades with
+  its meeting, indexed on `(bill, session_year)`), as docs/schema/normalized.md defines them. Tests in
+  tests/migrations.test.ts. Both verifiers passed. Before it, commit 4bc347d fixed a YAML parse error and fixture
+  formatting from Part 3 discovery that failed `pnpm lint`.
+  Next: Part 3 build, `leg-schedule` ingestion.

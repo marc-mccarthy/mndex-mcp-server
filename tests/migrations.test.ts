@@ -25,6 +25,7 @@ const STORED_TABLES = [
   'business_licenses',
   'environmental_sites',
   'payments',
+  'meetings',
 ];
 
 const ALL_TABLES = [
@@ -38,6 +39,7 @@ const ALL_TABLES = [
   'permit_contacts',
   'inspection_violations',
   'license_contacts',
+  'meeting_bills',
   'people_index',
   'customers',
   'api_keys',
@@ -99,6 +101,36 @@ describe('migrations', () => {
     const indexes = await indexedColumns(createTestDb(), 'permits');
     expect(indexes).toContainEqual(['issued_on']);
     expect(indexes).toContainEqual(['applied_on']);
+  });
+
+  it("index meetings by date and agency, and drop a meeting's bills with it", async () => {
+    const db = createTestDb();
+    const indexes = await indexedColumns(db, 'meetings');
+    expect(indexes).toContainEqual(['meeting_date']);
+    expect(indexes).toContainEqual(['agency_id', 'meeting_date']);
+    expect(await indexedColumns(db, 'meeting_bills')).toContainEqual(['bill', 'session_year']);
+    const meeting = await db
+      .prepare(
+        `INSERT INTO meetings (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+          chamber, meeting_date) VALUES ('leg-schedule', 'h_1', ${PROVENANCE_VALUES}, 'house', '2026-03-17')`,
+      )
+      .run();
+    await db
+      .prepare("INSERT INTO meeting_bills (source_id, meeting_id, bill, session_year) VALUES ('leg-schedule', ?, 'HF1316', 2026)")
+      .bind(meeting.meta.last_row_id)
+      .run();
+    await db.prepare("DELETE FROM meetings WHERE source_record_id = 'h_1'").run();
+    expect(await db.prepare('SELECT COUNT(*) AS n FROM meeting_bills').first('n')).toBe(0);
+  });
+
+  it('refuse a meeting chamber outside house, senate and joint', async () => {
+    const insert = createTestDb()
+      .prepare(
+        `INSERT INTO meetings (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+          chamber) VALUES ('leg-schedule', 'x_1', ${PROVENANCE_VALUES}, 'council')`,
+      )
+      .run();
+    await expect(insert).rejects.toThrow(/CHECK/);
   });
 
   it('let an upsert on the source key change nothing when the hash is the same', async () => {
