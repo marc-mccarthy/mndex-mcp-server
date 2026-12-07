@@ -1,0 +1,29 @@
+{
+  "source": "mpca-wimn",
+  "updatedAt": "2026-12-07T09:27:22.466Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0/query",
+      "query": [
+        "f",
+        "orderByFields",
+        "outFields",
+        "resultRecordCount",
+        "returnCountOnly",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=3&orderByFields=OBJECTID&f=json",
+        "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    }
+  ]
+}

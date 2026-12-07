@@ -102,6 +102,7 @@ Statewide:
 | Business filings | none: `sos-business-data` (needs-human: paid bulk file, $710 a month, and site terms forbid scraping) |
 | State contract awards | `mmb-transparency` (every state agency contract from SWIFT: payee, type, dates, amount; 43,584 active in FY2027; no working ingestion filter; the unfiltered export stops at 35,620 rows) |
 | State vendor payments | `mmb-transparency` (each payee's total paid in a budget year: 34,009 payees in 2027; no agency, id or date) |
+| Environmental permits and sites | `mpca-wimn` (191,564 MPCA sites statewide: air, stormwater, septic, feedlot, hazardous waste, tanks, cleanups; weekly) |
 | Licensed health facilities | `mngeo-health-facilities` (142 hospital and 359 nursing and boarding care home rows, annual; the full daily MDH directory returns 403 to automated clients) |
 | Professional licenses | none yet: `mn-licensing-boards` (needs-human: health boards and AELSLAGID lookups sit behind a captcha challenge; licensee lists are paid); `commerce-licenses` (needs-human: Vertafore terms are non-commercial only and forbid building a database) |
 

@@ -1270,3 +1270,18 @@ inquiry path.
 | GET    | `https://www.health.state.mn.us/facilities/regulation/directory/providersearch.html` | `unclear` | docs | not built |
 
 The last row is the full MDH directory, which answered automated clients with 403.
+
+### mpca-wimn
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/326/my_neighborhood_sites.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/326/env_my_neighborhood.zip`, `https://operations.gis.data.mn.gov/api/publicdownload/download/326/env_my_neighborhood.gpkg` | `open` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/326/metadata.pdf` | `open` | docs | not built |
+| GET    | `https://pca-gis02.pca.state.mn.us/arcgis/rest/services/WIMN/sites/MapServer/1/query` | `open` | docs | not built |
+| GET    | `http://services.pca.state.mn.us/api/v1/wimn/sites`, `http://services.pca.state.mn.us/api/doc/v1/wimn/sites` | `open` | docs | not built |
+| GET    | `https://webapp.pca.state.mn.us/wimn/site/<site_id>` | `open` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/274/aq_permits.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/322/isw_permits.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/325/mpca_agency_interests.csv` | `open` | docs | not built |
+
+The MPCA license allows use "for any purpose" if the metadata travels with the data. `services.pca.state.mn.us/wimn`
+answered with a Radware bot challenge; ingestion uses the Commons FeatureServer.

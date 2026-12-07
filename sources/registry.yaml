@@ -2239,3 +2239,29 @@
   status: verified
   priority: 3
   notes: Both layers share the fields objectid, hfid, name, address, city, state, zip (integer), telephone (integer), adminstrator (sic), license_type (the owner's legal form, e.g. NONPROFIT CORPORATION), provider_type. Text values are cut at 30 (name) and 40 (provider_type) characters, e.g. "ALLINA HEALTH RESTORATIVE SUIT", "SKILLED NURSING FACILITY/NURSING FACILIT". No license number, status, dates or capacity. objectid is not stable across rebuilds. The nursing layer's "provider type" separates nursing homes from boarding care homes. Only hospitals and nursing homes; home care, assisted living and other MDH facility types are only in the MDH directory, which returns 403 to automated clients (pnpm capture and WebFetch, 2026-12-07; captures/mdh-facilities left uncommitted). Administrator names go to people_index. Schema mapping waits for the Part 2 schema chunk.
+- id: mpca-wimn
+  name: MPCA What's In My Neighborhood Sites (environmental permits, registrations, licenses, cleanups and enforcement sites)
+  agency: Minnesota Pollution Control Agency (MPCA), published on the Minnesota Geospatial Commons
+  part: 2
+  audience: B2B sales teams (environmental consultants, haulers, contractors), lenders and insurers vetting a property or business, buyers doing due diligence
+  level: state
+  record_type: permit
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0
+  auth: none
+  terms_summary: 'Metadata: "Access Constraints: None"; "Use Constraints: Redistribution Conditions: If you obtain data from the MPCA, it is understood that you and/or your organization have the right to use them for any purpose. If you transmit or provide these data in any form to another user, the data should be accompanied by all documentation provided with the original data set including the full metadata record."'
+  terms_url: https://operations.gis.data.mn.gov/api/publicdownload/download/326/metadata.pdf
+  automation_allowed: yes
+  better_route: none (the MPCA WIMN API at services.pca.state.mn.us/api/v1/wimn/sites has the same sites plus owner search, but its host answers with a Radware bot challenge)
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: weekly or better (Commons item modified 2026-11-14; metadata "As needed", "Site locations and attributes are updated on a continual basis")
+  incremental_strategy: no modified-date field; full refresh weekly by resultOffset pages of 2000 ordered by objectid (about 96 pages, resumable cursor), upsert by site_id with content_hash, removed_at for dropped sites
+  est_records: 191564 sites (FeatureServer count 2026-12-07; the MPCA MapServer has 191572)
+  join_keys: site_id (MPCA), mpca_id_list (permit, registration and leak-site numbers), site name (business name, name_norm), street address and city (address_norm), county, latitude/longitude (to parcels by point)
+  sample_path: samples/mpca-wimn/
+  fixture_path: fixtures/mpca-wimn.json
+  status: verified
+  priority: 2
+  notes: Fields - objectid, site_id (double), name, active_flag (Y/N), address_street (trailing space), address_city, address_state, address_zip, city and county (derived from the point), cong/senate/house_district, huc8, watershed_name, site_url (https://webapp.pca.state.mn.us/wimn/site/<site_id>), activity, activity_list, mpca_id, mpca_id_list, program_code_list, program_name, program_name_list, industrial_classification (NAICS title, trailing space), ic_flag (institutional control), latitude, longitude, coord_collect_method_code/name. Covers air quality, stormwater (construction and industrial), SSTS, feedlots, hazardous waste, tanks and leak sites, remediation and enforcement. No owner, permit dates or status beyond active_flag. Site names are often a business, sometimes a project or place. The same data as CSV - https://operations.gis.data.mn.gov/api/publicdownload/download/326/my_neighborhood_sites.csv. Separate Commons layers add detail - MPCA Air Quality Permits (download/274/aq_permits.csv), Industrial Stormwater Permits (download/322/isw_permits.csv), MPCA Agency Interests (download/325). The separator inside the *_list fields was not seen in the sample (each sample row had one item). Schema mapping waits for the Part 2 schema chunk.

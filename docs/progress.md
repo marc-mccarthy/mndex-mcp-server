@@ -1735,3 +1735,12 @@ PAID LAUNCH COMPLETE
   NEEDS-HUMAN: delete the uncommitted `captures/mdh-facilities/` (a 403 and ArcGIS Hub page assets, not data).
   Next: Part 2, MPCA facility permits (What's in My Neighborhood / environmental data), liquor licenses (Alcohol and
   Gambling Enforcement), city business licenses.
+- 2026-12-07, Part 2 discovery: `mpca-wimn` (MPCA What's In My Neighborhood sites). 191,564 sites statewide on a
+  Geospatial Commons FeatureServer (name, address, active flag, activities and programs, MPCA permit and
+  registration numbers, NAICS title, point), plus the same data as CSV. The license lets users "use them for any
+  purpose" if the metadata travels with them: `cost_model: free`, `automation_allowed: yes`, `status: verified`,
+  priority 2, stored, weekly full refresh by 2000-row pages. MPCA's own WIMN API (with owner search) sits behind a
+  Radware challenge, so ingestion uses the Commons copy. Sample, fixture, capture, source doc, registry, catalog and
+  coverage added.
+  Next: Part 2, liquor licenses (Alcohol and Gambling Enforcement), city business licenses (Minneapolis, Saint Paul
+  open data), then CourtListener bulk files and the Part 2 schema and tool ideas.
