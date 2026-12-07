@@ -2154,3 +2154,9 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   work-zone feed with no login (`mn.carsprogram.org/carsapi_v1/api/wzdx`, 123 work zones, CC0 public domain in its
   header): verified, live. Captured, sampled, fixtures written.
   Next: Part 3 discovery, Metropolitan Council transit (GTFS and real time).
+- 2026-12-07, Part 3 discovery: `metro-transit` (Metro Transit NexTrip v2 and GTFS). No key: departures by stop
+  (`/nextrip/{stop_id}`), routes (144), agencies (9, including Minnesota Valley, Maple Grove, Plymouth, SouthWest
+  Transit), directions, stops by route or street, vehicles, shapes; GTFS zip 15.2 MB. No license, terms or rate
+  limit published (automation_allowed unclear, cost_model free); the Met Council's Commons transit layers are
+  public domain under Minn. Stat. ch. 13. Verified, live; samples (spec, one stop, routes) and fixture written.
+  Next: Part 3 discovery, MDE school report cards and enrollment.

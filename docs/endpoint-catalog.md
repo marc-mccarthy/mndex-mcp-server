@@ -1459,3 +1459,17 @@ Commercial use needs the same signed DNR Data License Agreement as `dnr-lakefind
 | GET    | `https://mn.carsprogram.org/hub/index.jsf` | `open` | docs | not built |
 
 CC0 public domain, stated in the feed header.
+
+### metro-transit
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://svc.metrotransit.org/nextrip/{stop_id}` | `unclear` | sample, docs | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/{route_id}/{direction_id}/{place_code}` | `unclear` | docs | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/routes`, `https://svc.metrotransit.org/nextrip/agencies` | `unclear` | sample | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/directions/{route_id}`, `https://svc.metrotransit.org/nextrip/stops/{route_id}/{direction_id}`, `https://svc.metrotransit.org/nextrip/stopid/{street}`, `https://svc.metrotransit.org/nextrip/vehicles/{route_id}`, `https://svc.metrotransit.org/nextrip/shape/{route_id}` | `unclear` | docs | not built |
+| GET    | `https://svc.metrotransit.org/swagger/docs/v2/nextrip`, `https://svc.metrotransit.org/swagger/docs/v1/alerts`, `https://svc.metrotransit.org/swagger/docs/v1/tripplanner`, `https://svc.metrotransit.org/swagger/docs/v1/schedule` | `open` | sample, docs | not built |
+| GET    | `https://svc.metrotransit.org/mtgtfs/gtfs.zip` | `unclear` | docs | not built |
+| GET    | `https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0/query` | `open` | docs | not built |
+
+No license or terms are published for NexTrip or GTFS; the Met Council's Commons transit layers are public domain.

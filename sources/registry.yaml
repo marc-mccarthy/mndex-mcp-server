@@ -2655,3 +2655,29 @@
   status: verified
   priority: 1
   notes: 'WZDx 4.0 (USDOT standard). Each feature - id, core_details (event_type work-zone, road_names, direction, description, update_date), beginning/ending_milepost and accuracy, start_date, end_date and accuracy, event_status (pending, active, planned, completed), vehicle_impact, location_method, types_of_work, MultiPoint geometry, bbox as [minLat, minLon, maxLat, maxLon]. No county or city: filter by point. The CARS API console is at https://mn.carsprogram.org/carsapi_v1/console/#/.'
+- id: metro-transit
+  name: Metro Transit NexTrip API (real-time departures, routes, stops, vehicles) and GTFS schedule
+  agency: Metropolitan Council, Metro Transit
+  part: 3
+  audience: riders, residents, visitors, journalists
+  level: district
+  record_type: transit
+  access_method: api
+  url: https://svc.metrotransit.org/nextrip
+  auth: none
+  terms_summary: 'No license, terms, key or rate limit published on svc.metrotransit.org (feed page: "We recommend checking for a new feed daily."; GTFS-realtime "refreshed every 5 seconds"); the NexTrip spec says "beta, subject to change". The Metropolitan Council''s transit datasets on the Minnesota Geospatial Commons (Metro Transit Stops, Routes, Patterns) say "None. This dataset is public domain under the Minnesota Government Data Practices Act (Minnesota Statutes Chapter 13)."'
+  terms_url: https://svc.metrotransit.org/
+  automation_allowed: unclear
+  better_route: none (the official open feeds; written reuse terms from Metro Transit would settle automation_allowed)
+  access_mode: live
+  cost: free
+  cost_model: free
+  update_frequency: real time (departures, vehicles); GTFS schedule weekly or as changed (gtfs.zip Last-Modified 2026-12-03)
+  incremental_strategy: none needed (live); GTFS by Last-Modified/ETag if ever stored
+  est_records: 144 routes (2026-12-07); GTFS zip 15.2 MB
+  join_keys: stop_id, route_id, direction_id, place_code, latitude/longitude
+  sample_path: samples/metro-transit/
+  fixture_path: fixtures/metro-transit.json
+  status: verified
+  priority: 2
+  notes: 'NexTrip v2 paths (OpenAPI at https://svc.metrotransit.org/swagger/docs/v2/nextrip) - /nextrip/{stop_id} (stops, alerts, departures with actual flag, departure_text, departure_time epoch, route and direction), /nextrip/{route_id}/{direction_id}/{place_code}, /nextrip/routes, /nextrip/directions/{route_id}, /nextrip/stops/{route_id}/{direction_id}, /nextrip/stopid/{street}, /nextrip/vehicles/{route_id}, /nextrip/shape/{route_id}, /nextrip/agencies. Other specs - /swagger/docs/v1/alerts, /swagger/docs/v1/tripplanner, /swagger/docs/v1/schedule. GTFS static https://svc.metrotransit.org/mtgtfs/gtfs.zip; GTFS-realtime feeds listed on https://svc.metrotransit.org/. Stops also on the Commons (public domain) - https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0. Covers Metro Transit and the agencies in its NexTrip (agency_id); /nextrip/agencies lists Metro Transit, Met Council, Minnesota Valley, Maple Grove, Plymouth, SouthWest Transit, Airport (MAC) and University of Minnesota. Live per DATA DESIGN 1 (real-time transit).'

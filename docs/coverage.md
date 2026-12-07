@@ -132,3 +132,4 @@ Statewide:
 | Parks, trails and water accesses | none yet: `dnr-commons` (needs-human: 3,025 public water accesses, 83 state park units, state trails and forest campgrounds as free FeatureServers, under the same DNR agreement) |
 | Road conditions and closures | `mndot-511` (live: every active 511 event statewide, 681 on 2026-12-07: winter driving conditions, closures, crashes, maintenance, weight and length limits) |
 | Road construction | `mndot-wzdx` (live, CC0: 123 MnDOT work zones with roads, direction, mileposts, dates and impact, updated every minute); construction events also in `mndot-511` |
+| Transit (Twin Cities metro) | `metro-transit` (live NexTrip: real-time departures, routes, stops and vehicles for Metro Transit and eight other metro providers; GTFS schedule) |
