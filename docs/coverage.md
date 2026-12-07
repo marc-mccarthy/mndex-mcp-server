@@ -129,3 +129,4 @@ Statewide:
 | Record type | Sources |
 | ----------- | ------- |
 | Lakes and fishing | none yet: `dnr-lakefinder` (needs-human: every lake's size, depth, fish and invasive species, surveys, ice and water levels as free JSON, but DNR requires a signed Data License Agreement for commercial use) |
+| Parks, trails and water accesses | none yet: `dnr-commons` (needs-human: 3,025 public water accesses, 83 state park units, state trails and forest campgrounds as free FeatureServers, under the same DNR agreement) |

@@ -1423,3 +1423,16 @@ The bulk keys are `bulk-data/<type>-<YYYY-MM-DD>.csv.bz2`, a new set each quarte
 
 No bot clause, but commercial use of DNR data needs a signed DNR Data License Agreement
 ([docs/sources/dnr-lakefinder.md](sources/dnr-lakefinder.md)).
+
+### dnr-commons
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_water_access_sites/FeatureServer/0/query` | `unclear` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_lrs_prk/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/trans_state_trails_minnesota/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/trans_state_park_trails_roads/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_state_forest_campgrounds/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_dnr_wld_mgmt_areas_pub/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_leg_hunting_prk_pub/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/835/metadata.pdf`, `https://operations.gis.data.mn.gov/api/publicdownload/download/835/trans_state_trails_minnesota.zip` | `unclear` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `open` | docs | not built |
+
+Commercial use needs the same signed DNR Data License Agreement as `dnr-lakefinder`.

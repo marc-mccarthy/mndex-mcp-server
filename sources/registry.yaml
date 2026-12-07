@@ -2577,3 +2577,29 @@
   status: needs-human
   priority: 1
   notes: 'Endpoints - search.cgi (by name, county or id: lake list with morphology, fish species, invasive species, special regulations and a flag per report), detail.cgi?type=lake_survey (lake morphology, accesses, water clarity readings, and every survey with catch summaries, length counts and narrative; 239 KB for Lake Minnetonka), climatology ice_in/ice_out_by_lake(.cgi|_as_csv.cgi), water_levels_export.cgi (csv, dbf), compass feature_list/feature_detail (water access sites), offices.cgi (area office). The stocking and fish consumption reports are server-rendered HTML (Drupal proxy pages). The survey page says "you can access this data to develop custom reports and products", but the site-wide terms require permission for commercial publication, and MNdex is sold, so the free version cannot build on it until the owner signs the agreement. DNR Commons datasets may carry their own license, which then prevails (form, section 1); check each DNR source separately.'
+- id: dnr-commons
+  name: DNR recreation layers on the Minnesota Geospatial Commons (public water access sites, state parks and recreation areas, state trails, state forest campgrounds, WMA public facilities)
+  agency: Minnesota Department of Natural Resources (DNR), published on the Minnesota Geospatial Commons
+  part: 3
+  audience: anglers, boaters, campers, hunters, residents and visitors
+  level: state
+  record_type: recreation
+  access_method: api
+  url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_water_access_sites/FeatureServer/0
+  auth: none
+  terms_summary: 'Metadata Use Constraints: "Use of the data are constrained only by the DNR GIS Data License Agreement"; Distribution Liability: "The Minnesota Department of Natural Resources General Geographic Data License Agreement is online: http://www.dnr.state.mn.us/sitetools/data_software_license.html" (that page has no body text). DNR commercial-use page: "Users intending to use these data sets for commercial use will need to complete and submit this form", whose Dataset is "the MNDNR published Dataset obtained from the Minnesota Geospatial Commons or other MNDNR Datasets".'
+  terms_url: https://www.dnr.state.mn.us/aboutdnr/data-requests-commercial-use.html
+  automation_allowed: unclear
+  better_route: the same signed DNR Data License Agreement as dnr-lakefinder, listing these layers (form https://files.dnr.state.mn.us/eco/lakemapping/agreement.pdf)
+  access_mode: stored
+  cost: free to download; commercial use needs a signed, approved DNR Data License Agreement (no fee stated)
+  cost_model: non-commercial-only
+  update_frequency: as needed per layer (metadata "Maintenance and Update Frequency: As needed")
+  incremental_strategy: small layers, full refresh weekly by objectid pages; upsert by each layer's own id (unique_swas_id for water accesses)
+  est_records: 3,025 public water access sites; 83 state park, recreation area and wayside units (returnCountOnly, 2026-12-07)
+  join_keys: dow_lake_id (to dnr-lakefinder), county name, unit or site name, point
+  sample_path: samples/dnr-commons/
+  fixture_path: none
+  status: needs-human
+  priority: 2
+  notes: 'Layers - struc_water_access_sites (access_name, administrator, county_name, directions, launch_type, ramp_surface, ramps, docks, parking spaces, toilets, dow_lake_id, lake_name, water_body_acres, ...), bdry_dnr_lrs_prk (state parks, recreation areas and waysides), trans_state_trails_minnesota and trans_state_park_trails_roads (trail uses as 0/1 flags, surface, length), struc_state_forest_campgrounds, struc_dnr_wld_mgmt_areas_pub, bdry_dnr_leg_hunting_prk_pub. All under https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/<layer>/FeatureServer, maxRecordCount paging as mpca-wimn. Every DNR layer checked points to the DNR GIS Data License Agreement, and the commercial-use form covers Commons datasets, so one signed agreement listing these layers and the LakeFinder data would cover both entries.'

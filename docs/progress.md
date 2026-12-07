@@ -2139,3 +2139,10 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   https://www.dnr.state.mn.us/aboutdnr/data-requests-commercial-use.html describes; then set `dnr-lakefinder` to
   verified so the build can store it.
   Next: Part 3 discovery, DNR Geospatial Commons lake, park and stocking layers (their own metadata licenses).
+- 2026-12-07, Part 3 discovery: `dnr-commons` (DNR recreation layers on the Geospatial Commons: 3,025 public water
+  access sites, 83 state park and recreation area units, state trails, forest campgrounds, WMA facilities). Free
+  FeatureServers, sampled, but their metadata says use is "constrained only by the DNR GIS Data License Agreement"
+  and the DNR commercial-use form covers Commons datasets, so needs-human with the same agreement as
+  `dnr-lakefinder` (one form can list both). DNR fishing regulations, seasons and stocking reports are DNR web
+  pages under the same site terms, so they wait on the same agreement; not captured separately.
+  Next: Part 3 discovery, MnDOT road conditions and construction (511).
