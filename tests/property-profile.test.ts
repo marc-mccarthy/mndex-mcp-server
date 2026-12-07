@@ -86,6 +86,41 @@ const INSPECTIONS: Row[] = [
   { source_record_id: 'I3', state_pin: PIN_A, inspected_on: '2026-09-01', removed_at: '2026-09-02T08:00:00Z' },
 ];
 
+const LICENSES: Row[] = [
+  {
+    source_record_id: 'B1',
+    license_number: 'B1',
+    category: 'rental',
+    status: 'active',
+    state_pin: PIN_A,
+    issued_on: '2026-01-01',
+    units: 1,
+    detail_url: 'https://example.test/B1',
+  },
+  { source_record_id: 'B2', license_number: 'B2', category: 'liquor', status: 'expired', address_norm: RANIER, issued_on: '2026-05-01' },
+  {
+    source_record_id: 'B3',
+    license_number: 'B3',
+    category: 'food',
+    status: 'active',
+    state_pin: PIN_A,
+    removed_at: '2026-11-02T08:00:00Z',
+  },
+];
+
+const SITES: Row[] = [
+  { source_record_id: 'S1', site_id: 'S1', name: 'Old Tank', name_norm: 'OLD TANK', active: 0, state_pin: PIN_B },
+  {
+    source_record_id: 'S2',
+    site_id: 'S2',
+    name: 'Ranier Cleaners',
+    name_norm: 'RANIER CLEANERS',
+    active: 1,
+    address_norm: RANIER,
+    programs: '["Hazardous Waste"]',
+  },
+];
+
 async function seed(): Promise<D1Database> {
   const db = createTestDb();
   for (const row of PARCELS) {
@@ -122,6 +157,9 @@ async function seed(): Promise<D1Database> {
   for (const row of INSPECTIONS) {
     await insert(db, 'inspections', { ...PROVENANCE, source_id: 'minneapolis-permits', ...row });
   }
+  for (const row of LICENSES) await insert(db, 'business_licenses', { ...PROVENANCE, source_id: 'minneapolis-licenses', ...row });
+  await insert(db, 'license_contacts', { source_id: 'minneapolis-licenses', business_license_id: 1, role: 'owner', name: 'Jordan Sample' });
+  for (const row of SITES) await insert(db, 'environmental_sites', { ...PROVENANCE, source_id: 'mpca-wimn', ...row });
   return db;
 }
 
@@ -134,7 +172,14 @@ interface Section {
 
 function body(result: ToolResult) {
   const [content] = result.content as { type: string; text: string }[];
-  return JSON.parse(content.text) as { notice: string; parcels: Section; permits: Section; inspections: Section };
+  return JSON.parse(content.text) as {
+    notice: string;
+    parcels: Section;
+    permits: Section;
+    inspections: Section;
+    business_licenses: Section;
+    environmental_sites: Section;
+  };
 }
 
 const pick = (section: Section, key: string) => section.items.map((item) => [item[key], item.matched_by]);
@@ -231,6 +276,41 @@ describe('mndex_property_profile', () => {
     ]);
   });
 
+  it('lists the business and rental licenses and environmental sites on a parcel, current ones first', async () => {
+    const db = await seed();
+    const byPin = body(await call(db, { state_pin: PIN_A }));
+    expect(pick(byPin.business_licenses, 'license_number')).toEqual([
+      ['B1', 'state_pin'],
+      ['B2', 'address'],
+    ]);
+    expect(byPin.business_licenses.items[0]).toMatchObject({
+      category: 'rental',
+      units: 1,
+      contacts: [{ role: 'owner', role_raw: null, name: 'Jordan Sample', address: null }],
+      source: { id: 'minneapolis-licenses', link: 'https://example.test/B1', as_of: '2026-12-06T08:00:00Z' },
+    });
+    expect(pick(byPin.environmental_sites, 'site_id')).toEqual([['S2', 'address']]);
+    expect(byPin.environmental_sites.items[0]).toMatchObject({
+      name: 'Ranier Cleaners',
+      active: true,
+      programs: ['Hazardous Waste'],
+      source: { id: 'mpca-wimn', link: SOURCE_INFO['mpca-wimn'].url, as_of: '2026-12-06T08:00:00Z' },
+    });
+    const byAddress = body(await call(db, { address: '10390 Ranier Ln N', city: 'Maple Grove' }));
+    expect(pick(byAddress.business_licenses, 'license_number')).toEqual([
+      ['B1', 'state_pin_of_possible_match'],
+      ['B2', 'address'],
+    ]);
+    expect(pick(byAddress.environmental_sites, 'site_id')).toEqual([
+      ['S2', 'address'],
+      ['S1', 'state_pin_of_possible_match'],
+    ]);
+    const limited = body(await call(db, { address: '10390 Ranier Ln N', city: 'Maple Grove', limit: 1 }));
+    expect(limited.business_licenses.more).toBe(true);
+    expect(pick(limited.environmental_sites, 'site_id')).toEqual([['S2', 'address']]);
+    expect(limited.environmental_sites.more).toBe(false);
+  });
+
   it('marks more rows when a section passes the limit', async () => {
     const profile = body(await call(await seed(), { address: '10390 Ranier Ln N', city: 'Maple Grove', limit: 1 }));
     expect(pick(profile.parcels, 'state_pin')).toEqual([[PIN_A, 'address']]);
@@ -277,6 +357,8 @@ describe('mndex_property_profile', () => {
     expect(profile.parcels).toEqual({ items: [], more: false });
     expect(profile.permits).toEqual({ items: [], more: false });
     expect(profile.inspections).toEqual({ items: [], more: false });
+    expect(profile.business_licenses).toEqual({ items: [], more: false });
+    expect(profile.environmental_sites).toEqual({ items: [], more: false });
   });
 
   it('needs exactly one of state_pin and address, a city with an address, and an address with letters or digits', async () => {

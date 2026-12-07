@@ -1,5 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress } from '../ingest/normalize.js';
+import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
+import { type SiteRow, toSite } from './environmental-sites.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
 import { dollars, errorMessage, errorResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
@@ -86,6 +88,14 @@ interface SaleRow {
 }
 
 interface MatchedPermitRow extends PermitRow {
+  by_pin: number;
+}
+
+interface MatchedLicenseRow extends BusinessLicenseRow {
+  by_pin: number;
+}
+
+interface MatchedSiteRow extends SiteRow {
   by_pin: number;
 }
 
@@ -187,7 +197,7 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
   for (const parcel of parcels.items) if (parcel.address_norm !== null) addresses.add(parcel.address_norm);
   const addressList = JSON.stringify([...addresses]);
   const where = `removed_at IS NULL AND (${inList('state_pin')} OR ${inList('address_norm')})`;
-  const [sales, permits, inspections] = await Promise.all([
+  const [sales, permits, inspections, licenses, sites] = await Promise.all([
     db
       .prepare(`SELECT * FROM parcel_sales WHERE ${inList('state_pin')} ORDER BY sale_date DESC`)
       .bind(pins)
@@ -205,8 +215,21 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
       [pins, pins, addressList],
       limit,
     ),
+    rows<MatchedLicenseRow>(
+      db,
+      `SELECT *, ${inList('state_pin')} AS by_pin FROM business_licenses WHERE ${where}
+        ORDER BY status <> 'active', COALESCE(issued_on, applied_on) DESC, id DESC`,
+      [pins, pins, addressList],
+      limit,
+    ),
+    rows<MatchedSiteRow>(
+      db,
+      `SELECT *, ${inList('state_pin')} AS by_pin FROM environmental_sites WHERE ${where} ORDER BY active DESC, name_norm, id`,
+      [pins, pins, addressList],
+      limit,
+    ),
   ]);
-  const contacts = await permitContacts(db, permits.items);
+  const [contacts, holders] = await Promise.all([permitContacts(db, permits.items), businessLicenseContacts(db, licenses.items)]);
   const pinMatch = byPin ? 'state_pin' : 'state_pin_of_possible_match';
   return {
     notice: NOTICE,
@@ -216,6 +239,14 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
       more: permits.more,
     },
     inspections: { items: inspections.items.map((row) => toInspection(row, pinMatch)), more: inspections.more },
+    business_licenses: {
+      items: licenses.items.map((row) => ({ matched_by: matchedBy(row, pinMatch), ...toBusinessLicense(row, holders) })),
+      more: licenses.more,
+    },
+    environmental_sites: {
+      items: sites.items.map((row) => ({ matched_by: matchedBy(row, pinMatch), ...toSite(row) })),
+      more: sites.more,
+    },
   };
 }
 

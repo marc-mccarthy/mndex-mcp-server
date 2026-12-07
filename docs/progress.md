@@ -2103,3 +2103,12 @@ PART 2 DISCOVERY COMPLETE
   verifier (PASS). `tests/rental-licenses.test.ts`, `tests/server.test.ts` and `tests/search-business-licenses.test.ts`
   23 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
   Next: Part 2 tools, `court_cases_for` (waits for `courtlistener`, needs-human), then the Part 2 done check.
+- 2026-12-07, Part 2 build: `property_profile` shows Part 2 records on a parcel (`src/tools/property-profile.ts`).
+  Two new sections, `business_licenses` (with published contacts; current ones first, then newest issued or applied)
+  and `environmental_sites` (active ones first, then by name), matched by the parcel's state_pin or address like
+  permits and inspections, each row with `matched_by`, source name, link and as-of date; `toSite` is now exported
+  from `environmental-sites.ts`. One pre-test verifier (FAIL: a wrong `more` expectation for sites under `limit: 1`,
+  where only the first parcel is found, and a Biome format error; both fixed) and one post-test verifier (PASS).
+  `tests/property-profile.test.ts`, `tests/environmental-sites.test.ts` and `tests/server.test.ts` 24 passed,
+  `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  Next: the Part 2 done check.

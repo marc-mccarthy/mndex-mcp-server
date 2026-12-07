@@ -41,5 +41,4 @@ business is found by name across the tables below, as possible matches.
 | 8 | `rental_licenses` | City rental licenses (Minneapolis, Saint Paul, Rochester, Shakopee, Cottage Grove, Maplewood, Roseville) by owner, address, parcel or units; for investors, property managers and lenders | business_licenses, license_contacts, parcels |
 | 9 | `court_cases_for` | Federal District of Minnesota and Minnesota appellate cases naming a business, with the court notice and FCRA limit; waits for `courtlistener` (needs-human) | court_cases, people_index |
 
-`property_profile` (Part 1) also shows the business and rental licenses and environmental sites on a parcel once
-those tables are loaded.
+`property_profile` (Part 1) also shows the business and rental licenses and environmental sites on a parcel.

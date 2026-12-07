@@ -57,7 +57,7 @@ const CURSOR = /^([01])\|([A-Z0-9 ]*)\|(\d+)$/;
 // Active sites first, then by name; rows with no name sort first among their group.
 const KEYS = ['(1 - active)', "COALESCE(name_norm, '')", 'id'];
 
-interface SiteRow {
+export interface SiteRow {
   id: number;
   source_id: string;
   source_as_of: string | null;
@@ -115,7 +115,7 @@ function filters(args: EnvironmentalSitesArgs): Query | string {
   return query;
 }
 
-function toSite(row: SiteRow) {
+export function toSite(row: SiteRow) {
   return {
     site_id: row.site_id,
     name: row.name,

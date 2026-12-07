@@ -31,7 +31,8 @@ lapsed, revoked, suspended, flagged for enforcement or dropped since a date, fil
 status, license type, subtype, city or ZIP; `mndex_contractor_profile` shows one contractor, by license number
 or name: license status and history, permits pulled, awards won and bids placed, with name matches marked as
 possible matches; `mndex_property_profile` shows one property, by parcel id or street address and city: owner
-and taxpayer, value and tax, building, sale history, permits and inspections, with address matches marked as
+and taxpayer, value and tax, building, sale history, permits, inspections, business and rental licenses and MPCA
+environmental sites, with address matches marked as
 possible matches; `mndex_new_permits` lists building permits issued or applied for since a date, filtered by
 city, county, type, keyword, status, valuation, contractor name or license number; `mndex_lookup_license`
 finds a DLI license by number, or license holders by name, license type, status or city, with name matches

@@ -181,7 +181,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Property profile',
       description:
-        'One Minnesota property by statewide parcel id (state_pin) or street address and city: owner and taxpayer, market value and tax, use and building, sale history, permits and inspections, newest first. Rows matched by address are possible matches. Each row carries its source name, link and as-of date.',
+        'One Minnesota property by statewide parcel id (state_pin) or street address and city: owner and taxpayer, market value and tax, use and building, sale history, permits and inspections, newest first, then business and rental licenses (current ones first) and MPCA environmental sites (active ones first). Rows matched by address are possible matches. Each row carries its source name, link and as-of date.',
       inputSchema: propertyProfileInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
