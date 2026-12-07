@@ -1,21 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { SourceFetch } from '../src/ingest/fetch.js';
 import {
-  API_URL,
   advance,
+  apiUrl,
   type Contact,
   type Detail,
-  ingestSaintPaulPermits,
   MAX_DETAILS_PER_RUN,
   type SearchResult,
-  saintPaulPermits,
   searchBody,
   toPermit,
   toSearchRow,
   windowEnd,
-} from '../src/ingest/saint-paul-permits.js';
+} from '../src/ingest/energov-permits.js';
+import type { SourceFetch } from '../src/ingest/fetch.js';
+import { SITE, saintPaulPermits } from '../src/ingest/saint-paul-permits.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -29,6 +28,7 @@ const NEXT_DAY = '2026-12-07T15:00:00Z';
 const NEXT_MONTH = '2027-01-06T15:00:00Z';
 const SEARCH = FIXTURE.search.Result.EntityResults;
 const CASE_1 = '00000000-0000-4000-8000-000000000001';
+const API_URL = apiUrl(SITE);
 
 interface FakePermit {
   search: SearchResult;
@@ -104,7 +104,7 @@ describe('saint-paul-permits', () => {
   });
 
   it('maps a search row, its detail and its contacts', () => {
-    const row = toSearchRow(SEARCH[0]);
+    const row = toSearchRow(SITE, SEARCH[0]);
     expect(row).toEqual({
       permit_number: 'DSIBLDRC-000001-2026',
       agency_id: 'city-saint-paul',
@@ -124,7 +124,7 @@ describe('saint-paul-permits', () => {
       state_pin: '27123-000000000001',
       detail_url: `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/${CASE_1}`,
     });
-    const mapped = toPermit(CASE_1, row, FIXTURE.permitdetail.Result, FIXTURE.contacts.Result);
+    const mapped = toPermit(SITE, CASE_1, row, FIXTURE.permitdetail.Result, FIXTURE.contacts.Result);
     expect(mapped.row).toMatchObject({
       description: 'Example bathroom remodel',
       valuation_cents: 5000000,
@@ -161,7 +161,7 @@ describe('saint-paul-permits', () => {
   });
 
   it('reads statuses, units, odd addresses and parcels, missing values and odd contacts', () => {
-    const map = (overrides: Partial<SearchResult>) => toSearchRow({ ...SEARCH[0], ...overrides });
+    const map = (overrides: Partial<SearchResult>) => toSearchRow(SITE, { ...SEARCH[0], ...overrides });
     expect(['Complete', 'Cancelled', 'Expired', 'In Review', 'Void', 'Hold', null].map((CaseStatus) => map({ CaseStatus }).status)).toEqual(
       ['finaled', 'cancelled', 'expired', 'applied', 'cancelled', 'other', 'other'],
     );
@@ -184,7 +184,7 @@ describe('saint-paul-permits', () => {
 
     const row = map({});
     const contact = (overrides: Partial<Contact>) => ({ ...FIXTURE.contacts.Result[0], ...overrides });
-    const odd = toPermit(CASE_1, row, { Description: null, Value: 0 }, [
+    const odd = toPermit(SITE, CASE_1, row, { Description: null, Value: 0 }, [
       contact({ ContactTypeName: 'Architect', GlobalEntityName: '', FirstName: 'Ann', LastName: null, GlobalEntityId: null }),
       contact({ ContactTypeName: null, GlobalEntityName: null, FirstName: ' ', LastName: '' }),
       contact({ ContactTypeName: null, GlobalEntityName: 'Example Design Inc' }),
@@ -201,8 +201,8 @@ describe('saint-paul-permits', () => {
         entityRef: '00000000-0000-4000-8000-0000000000e1',
       },
     ]);
-    expect(toPermit(CASE_1, row, {}, []).row).toMatchObject({ valuation_cents: null, contractor_name_norm: null });
-    expect(() => toPermit(CASE_1, row, { Value: '5' as unknown as number }, [])).toThrow(
+    expect(toPermit(SITE, CASE_1, row, {}, []).row).toMatchObject({ valuation_cents: null, contractor_name_norm: null });
+    expect(() => toPermit(SITE, CASE_1, row, { Value: '5' as unknown as number }, [])).toThrow(
       'saint-paul-permits: DSIBLDRC-000001-2026 has a non-numeric Value "5"',
     );
   });
@@ -228,10 +228,10 @@ describe('saint-paul-permits', () => {
         SortBy: 'PermitNumber.keyword',
       },
     });
-    expect(advance(scan, 100)).toEqual({ ...scan, page: 4 });
-    expect(advance(scan, 99)).toEqual({ ...scan, from: '2026-11-29', page: 1 });
-    expect(advance({ ...scan, from: '2026-12-04' }, 0)).toBeNull();
-    expect(() => advance({ ...scan, page: 100 }, 100)).toThrow('has over 10000 permits; shorten WINDOW_DAYS');
+    expect(advance(SITE, scan, 100)).toEqual({ ...scan, page: 4 });
+    expect(advance(SITE, scan, 99)).toEqual({ ...scan, from: '2026-11-29', page: 1 });
+    expect(advance(SITE, { ...scan, from: '2026-12-04' }, 0)).toBeNull();
+    expect(() => advance(SITE, { ...scan, page: 100 }, 100)).toThrow('has over 10000 permits; shorten WINDOW_DAYS');
   });
 
   it('loads every permit issued since PAULIE went live, with its contacts and people_index rows', async () => {
@@ -242,7 +242,7 @@ describe('saint-paul-permits', () => {
       permit(2),
       permit(0, { CaseId: 'old', CaseNumber: '25-000004', IssueDate: '2025-06-30T00:00:00', FinalDate: '2026-12-01T09:00:00' }),
     ]);
-    const result = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, null));
+    const result = await saintPaulPermits.run(context(db, paulie.fetch, NOW, null));
     expect(result).toEqual({ done: true, cursor: JSON.stringify({ lastFullAt: NOW }), rowsChanged: 1 });
     const issued = paulie.searches.filter((s) => s.field === 'IssueDate');
     expect(issued[0]).toEqual({ field: 'IssueDate', from: '2025-07-01', to: '2025-07-07', page: 1 });
@@ -330,7 +330,7 @@ describe('saint-paul-permits', () => {
       { ContactTypeName: 'Applicant', GlobalEntityName: '', FirstName: 'Ann', LastName: 'Sample', GlobalEntityId: null },
     ];
     const paulie = fakePaulie([{ ...permit(0), contacts }]);
-    await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, null));
+    await saintPaulPermits.run(context(db, paulie.fetch, NOW, null));
     expect(await rows(db, 'SELECT role, role_raw, name, entity_ref FROM permit_contacts ORDER BY id')).toEqual([
       { role: 'other', role_raw: 'Architect', name: 'Example Design Inc', entity_ref: 'g-1' },
       { role: 'applicant', role_raw: 'Applicant', name: 'Ann Sample', entity_ref: null },
@@ -344,13 +344,13 @@ describe('saint-paul-permits', () => {
   it('rescans the last 14 days daily, refetching only new or changed permits, and everything every 30 days', async () => {
     const db = createTestDb();
     const paulie = fakePaulie([permit(0), permit(0, { CaseId: 'case-b', CaseNumber: 'DSIBLDRC-000005-2026' })]);
-    const loaded = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, null));
+    const loaded = await saintPaulPermits.run(context(db, paulie.fetch, NOW, null));
 
     paulie.searches = [];
     paulie.details = [];
     paulie.permits[0] = permit(0, { CaseStatus: 'Complete', FinalDate: '2026-12-07T10:00:00' });
     paulie.permits.push(permit(0, { CaseId: 'case-c', CaseNumber: 'DSIBLDRC-000006-2026', IssueDate: '2026-12-07T08:00:00' }));
-    const daily = await ingestSaintPaulPermits(context(db, paulie.fetch, NEXT_DAY, loaded.cursor));
+    const daily = await saintPaulPermits.run(context(db, paulie.fetch, NEXT_DAY, loaded.cursor));
     expect(daily).toEqual({ done: true, cursor: loaded.cursor, rowsChanged: 2 });
     expect(paulie.searches.filter((s) => s.field === 'IssueDate')[0]).toMatchObject({ from: '2026-11-23' });
     expect(paulie.searches).toHaveLength(6);
@@ -365,7 +365,7 @@ describe('saint-paul-permits', () => {
 
     paulie.searches = [];
     paulie.details = [];
-    const monthly = await ingestSaintPaulPermits(context(db, paulie.fetch, NEXT_MONTH, daily.cursor));
+    const monthly = await saintPaulPermits.run(context(db, paulie.fetch, NEXT_MONTH, daily.cursor));
     expect(monthly).toEqual({ done: true, cursor: JSON.stringify({ lastFullAt: NEXT_MONTH }), rowsChanged: 0 });
     expect(paulie.searches[0]).toMatchObject({ field: 'IssueDate', from: '2025-07-01' });
     expect(paulie.details).toEqual([]);
@@ -374,12 +374,12 @@ describe('saint-paul-permits', () => {
   it('pages a busy week and stops a run after its detail limit, resuming where it left off', async () => {
     const db = createTestDb();
     const paulie = fakePaulie(numbered(MAX_DETAILS_PER_RUN + 50, '2026-12-01'));
-    const first = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, JSON.stringify({ lastFullAt: NOW })));
+    const first = await saintPaulPermits.run(context(db, paulie.fetch, NOW, JSON.stringify({ lastFullAt: NOW })));
     expect(first).toMatchObject({ done: false, rowsChanged: MAX_DETAILS_PER_RUN });
     expect(JSON.parse(first.cursor as string).pass.scans[0]).toEqual({ field: 'IssueDate', from: '2026-11-29', to: '2026-12-06', page: 5 });
 
     paulie.searches = [];
-    const second = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, first.cursor));
+    const second = await saintPaulPermits.run(context(db, paulie.fetch, NOW, first.cursor));
     expect(second).toEqual({ done: true, cursor: JSON.stringify({ lastFullAt: NOW }), rowsChanged: 50 });
     expect(paulie.searches[0]).toEqual({ field: 'IssueDate', from: '2026-11-29', to: '2026-12-05', page: 5 });
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: MAX_DETAILS_PER_RUN + 50 }]);
@@ -389,7 +389,7 @@ describe('saint-paul-permits', () => {
     const db = createTestDb();
     const paulie = fakePaulie([permit(0)]);
     const cursor = JSON.stringify({ lastFullAt: NOW });
-    const paused = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, cursor, 1));
+    const paused = await saintPaulPermits.run(context(db, paulie.fetch, NOW, cursor, 1));
     expect(paused).toMatchObject({ done: false, rowsChanged: 0 });
     expect(JSON.parse(paused.cursor as string).pass.scans[0]).toEqual({
       field: 'IssueDate',
@@ -400,7 +400,7 @@ describe('saint-paul-permits', () => {
     expect(paulie.details).toEqual([]);
 
     paulie.searches = [];
-    const resumed = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, paused.cursor));
+    const resumed = await saintPaulPermits.run(context(db, paulie.fetch, NOW, paused.cursor));
     expect(resumed).toMatchObject({ done: true, rowsChanged: 1 });
     expect(paulie.searches[0]).toEqual({ field: 'IssueDate', from: '2026-12-06', to: '2026-12-06', page: 1 });
   });
@@ -408,11 +408,11 @@ describe('saint-paul-permits', () => {
   it('pauses when the query budget runs out', async () => {
     const db = createTestDb();
     const paulie = fakePaulie([permit(0)]);
-    const paused = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, null, 0));
+    const paused = await saintPaulPermits.run(context(db, paulie.fetch, NOW, null, 0));
     expect(paused).toMatchObject({ done: false, rowsChanged: 0 });
     expect(JSON.parse(paused.cursor as string)).toMatchObject({ lastFullAt: null, pass: { full: true, startedAt: NOW } });
     expect(paulie.searches).toEqual([]);
-    const resumed = await ingestSaintPaulPermits(context(db, paulie.fetch, NOW, paused.cursor));
+    const resumed = await saintPaulPermits.run(context(db, paulie.fetch, NOW, paused.cursor));
     expect(resumed).toMatchObject({ done: true, rowsChanged: 1 });
   });
 
@@ -423,7 +423,7 @@ describe('saint-paul-permits', () => {
       async (url) =>
         url.endsWith('/search/search') && !url.includes('contacts') ? Response.json(search, { status }) : Response.json(other);
     const page = (results: unknown[]) => ({ Success: true, Result: { EntityResults: results } });
-    const run = (fetch: SourceFetch) => ingestSaintPaulPermits(context(db, fetch, NOW, null));
+    const run = (fetch: SourceFetch) => saintPaulPermits.run(context(db, fetch, NOW, null));
     const source = 'saint-paul-permits';
     await expect(run(answer({}, 503))).rejects.toThrow(`${source}: search answered HTTP 503`);
     await expect(run(answer({ Success: false, ErrorMessage: 'Bad search' }))).rejects.toThrow(`${source}: search failed: Bad search`);

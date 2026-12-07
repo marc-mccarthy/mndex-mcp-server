@@ -1410,3 +1410,20 @@ PART 1 DISCOVERY COMPLETE
   EnerGov code out of `src/ingest/saint-paul-permits.ts` into a shared module (as `civicplus-bids.ts` serves several
   cities) with a per-site config, then add `src/ingest/shakopee-permits.ts`. After it: `maplewood-permits`,
   `cottage-grove-permits`, `roseville-permits`.
+- 2026-12-07, Part 1 build: `shakopee-permits` ingestion chunk. The Tyler EnerGov reader moved from
+  `src/ingest/saint-paul-permits.ts` to the shared `src/ingest/energov-permits.ts` with a per-site `EnergovSite`
+  (Self Service URL, tenant, agency, city, county FIPS, PIN digits, first stored issue date, people_index shared-key
+  prefix); Saint Paul's behaviour and test assertions are unchanged (its test now passes the site). Write SQL binds the
+  source id; the changed-row check keeps it inlined so 100 ids fit D1's 100 bound parameters.
+  `src/ingest/shakopee-permits.ts`: Shakopee ePortal, tenant `ShakopeeMNProd`, Scott County 27139 with 9-digit PINs,
+  shared key `shakopee-energov:<GlobalEntityId>`. A contact whose person name is just its contact type
+  (`ELECTRICAL CONTRACTOR`) counts as having no person name (applies to both sites). Live probe this session: the
+  `SearchModule: 2` week search filters by issue date on Shakopee too (70 permits 2026-11-24 to 2026-11-30, all in
+  range); the oldest issue date is 1985-08-20. 49 tests pass (saint-paul-permits, shakopee-permits, ingest-scheduler,
+  new-permits, property-profile, contractor-profile, person-records); lint (the known `useMathMinMax` hint only),
+  `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier: pre-test FAIL (Biome format: fixed), PASS; post-test PASS.
+  DECISION: Shakopee stores every permit issued since 1985-01-01, as property history is worth the first load of
+  about 136,000 permits (detail and contacts, 400 a run, about two weeks of hourly ticks); the shared 7-day window
+  stays, as Shakopee issues about 70 permits a week.
+  Next: `maplewood-permits`, `cottage-grove-permits` (EnerGov: a new site config over `energov-permits.ts`),
+  `roseville-permits`.

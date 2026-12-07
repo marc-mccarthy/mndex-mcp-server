@@ -1,6 +1,6 @@
 # Saint Paul PAULIE Permits (Tyler EnerGov Self Service)
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 PAULIE is the City of Saint Paul's permitting and licensing system since mid-2025, run on Tyler EnerGov Self
 Service: <https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search> (linked from
@@ -51,7 +51,8 @@ object with the same paging and sort. Checked live on 2026-12-06:
 
 ## Ingestion
 
-`src/ingest/saint-paul-permits.ts`, daily. It searches one week of dates at a time (`SearchModule: 2`, sorted by
+`src/ingest/saint-paul-permits.ts` (the site's settings) over the shared EnerGov reader in
+`src/ingest/energov-permits.ts`, daily. It searches one week of dates at a time (`SearchModule: 2`, sorted by
 `PermitNumber.keyword` so pages stay stable, 100 a page): permits issued in the last 14 days and permits finaled in
 the last 14 days; every 30 days, and on the first load, every permit issued since 2025-07-01. It keeps only
 permits issued from 2025-07-01 to today (earlier years come from `saint-paul-permits-open-data`; this also drops

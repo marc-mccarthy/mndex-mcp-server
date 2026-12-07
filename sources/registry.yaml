@@ -1867,8 +1867,8 @@
   cost: free
   cost_model: free
   update_frequency: daily (permits listed the day after issue)
-  incremental_strategy: as saint-paul-permits; daily search sorted by IssueDate descending down to the cursor, then permitdetail and contacts per new permit; monthly pass sorted by FinalDate; skip issue dates after the fetch date
-  est_records: 135866 in the search on 2026-12-06; history depth not measured
+  incremental_strategy: as saint-paul-permits (shared src/ingest/energov-permits.ts); daily week-by-week search of permits issued or finaled in the last 14 days, every 30 days every permit issued since 1985-01-01; permitdetail and contacts only for new or changed search rows; skip issue dates after the fetch date
+  est_records: 135866 in the search on 2026-12-06, issued since 1985-08-20
   join_keys: MainParcel = Scott County PIN, state_pin '27139-' || MainParcel (5 of 5 checked matched metrogis-parcels with the same address); site address; contractor company (GlobalEntityName, no license number) and GlobalEntityId; CaseNumber
   sample_path: samples/shakopee-permits/
   fixture_path: fixtures/shakopee-permits.json

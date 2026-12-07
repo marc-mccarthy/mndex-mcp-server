@@ -61,6 +61,7 @@ describe('runIngest', () => {
       'moorhead-bids',
       'spps-bids',
       'shakopee-bids',
+      'shakopee-permits',
     ]);
   });
 

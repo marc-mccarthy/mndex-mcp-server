@@ -1,6 +1,6 @@
 # Shakopee ePortal Permits (Tyler EnerGov Self Service)
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Shakopee's ePortal for permits and licenses runs on Tyler EnerGov Self Service:
 <https://shakopeemn-energovpub.tylerhost.net/apps/selfservice#/home>, linked from the city's
@@ -37,17 +37,23 @@ search body in `samples/shakopee-permits/search-request.json` was sent unchanged
 
 ## Size and freshness (2026-12-06)
 
-- 135,866 permits in the search (`PermitsFound`). History depth not measured.
+- 135,866 permits in the search (`PermitsFound`), issued since 1985-08-20.
 - Permits issued the previous day are listed: 4 of the 5 newest were issued 2026-12-05. The newest row had an
   issue date of 2026-12-31 on an expired permit (a bad date); skip issue dates after the fetch date.
 - Search calls take about half a second.
 - Numbers carry a type prefix, a counter and the year: `ELEC-039790-2026`, `ELER-…`, `MECR-…`, `FIRE-…`.
 
-## Incremental fetch
+## Ingestion
 
-As `saint-paul-permits`: daily, page the search by `IssueDate` descending down to the cursor, then call detail
-and contacts for each new permit; a monthly pass sorted by `FinalDate` catches status changes. Shakopee issues
-far fewer permits than Saint Paul, so a daily run is a few dozen permits.
+`src/ingest/shakopee-permits.ts` holds the site's settings over the shared EnerGov reader in
+`src/ingest/energov-permits.ts`, which works as described in [saint-paul-permits](saint-paul-permits.md#ingestion):
+daily, one week of dates at a time (`SearchModule: 2`; checked 2026-12-07: issued 2026-11-24 to 2026-11-30 gave 70
+permits, all in range), permits issued or finaled in the last 14 days, and every 30 days, and on the first load,
+every permit issued since 1985-01-01 (the oldest issue date in the search is 1985-08-20, `SH006812`). Issue dates
+after today are skipped. The first load fetches detail and contacts for about 136,000 permits, 400 a run, so it
+takes about two weeks of hourly ticks; later runs are a few dozen permits a day. Contractor contacts whose person
+name is just their contact type (`ELECTRICAL CONTRACTOR`) keep the company name; with no company they are dropped.
+`people_index.shared_key` is `shakopee-energov:<GlobalEntityId>`.
 
 ## Fields
 
