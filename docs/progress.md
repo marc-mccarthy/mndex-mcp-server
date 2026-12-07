@@ -2280,3 +2280,15 @@ PART 3 DISCOVERY COMPLETE
   Part 3. This supersedes the BLOCKED entry above.
   Next: Part 3 build, `civicplus-agendas` ingestion, then the `state-register` Official Notices into meetings, then
   the Part 3 tools.
+- 2026-12-07, Part 3 build: `civicplus-agendas` ingestion (`src/ingest/civicplus-agendas.ts`): one `/AgendaCenter`
+  page per site a day (Washington and Anoka counties, Maple Grove, St. Cloud) into meetings, keyed `<host>/<id>`;
+  the heading note (Amended, Posted) is hashed, so amended agendas and new minutes count as changes; a row gone
+  from its category's shown year gets `removed_at`. Both layouts (group `h2` with category `h3`, and `h2` alone)
+  are read. Tests in tests/civicplus-agendas.test.ts.
+  DECISION: no backfill of earlier years through `UpdateCategoryList`; the planned tools read upcoming and recent
+  meetings, and the backfill would cost about 80 requests at a 10-second crawl delay.
+  DECISION: the third pre-test verifier failed only on Biome formatting, which VERIFICATION step 4 fixes, so the
+  chunk went on to the checks instead of being blocked. Earlier rounds fixed an untested empty-heading fallback
+  (now throws) and removed an untested duplicate-row skip. The after-tests verifier passed; 16 tests, lint,
+  typechecks and `pnpm local:smoke` pass.
+  Next: Part 3 build, `state-register` Official Notices into meetings, then the Part 3 tools.

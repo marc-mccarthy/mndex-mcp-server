@@ -32,6 +32,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Burnsville monthly commercial building permit reports',
     url: 'https://www.burnsvillemn.gov/1549/Permit-Reports',
   },
+  'civicplus-agendas': {
+    name: 'County and city CivicPlus Agenda Centers (Washington and Anoka counties, Maple Grove, St. Cloud)',
+    url: 'https://www.washingtoncountymn.gov/AgendaCenter',
+  },
   connex: { name: 'RTVision Connex contract board', url: 'https://connex.rtvision.com/contracts/out-for-bid' },
   'coon-rapids-bids': {
     name: 'City of Coon Rapids requests for proposals and quotations',

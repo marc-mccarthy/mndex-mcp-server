@@ -73,3 +73,14 @@ Each `tr.catAgendaRow` inside `#table<catID>` (category name in the `h2` with `a
   link, and read the PDF only if a tool needs agenda items.
 - Honor `Crawl-delay: 10`: a daily run is one landing page per site plus one `UpdateCategoryList` per category
   for a backfill.
+- Each category shows its own latest year: St. Cloud's only body showed 2025 on 2026-12-07. Sites with group
+  headings put each category name in an `h3` under the group's `h2`; sites without them use the `h2`.
+- The heading can carry `— Amended <date time>` or `— Posted <date time>` after the meeting date.
+
+## Ingestion
+
+`src/ingest/civicplus-agendas.ts` reads each site's `/AgendaCenter` once a day (one request per site, so the crawl
+delay never applies) and upserts every row into meetings, keyed `<host>/<id>`. The heading note is hashed, so an
+amended agenda counts as changed, as does newly posted minutes. A row gone from its category's shown year gets
+`removed_at`; other years are left alone. The cursor is the host of the next site when a tick's budget runs out.
+Earlier years (`UpdateCategoryList`) are not backfilled: the tools read upcoming and recent meetings.

@@ -76,6 +76,7 @@ describe('runIngest', () => {
       'rochester-licenses',
       'mngeo-health-facilities',
       'leg-schedule',
+      'civicplus-agendas',
     ]);
   });
 
