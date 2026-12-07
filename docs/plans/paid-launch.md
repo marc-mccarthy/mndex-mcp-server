@@ -100,10 +100,12 @@ The Worker serves plain HTML, no framework:
 ## Local testing
 
 - `pnpm local:smoke` runs the whole Worker locally with no Cloudflare account and no 1Password: it builds a
-  local-only Wrangler config, applies `migrations/` to a local D1 (`--local`), starts `wrangler dev --local
-  --test-scheduled`, triggers one ingest tick through `/__scheduled`, then calls the MCP tools with a test key
+  local-only Wrangler config, applies `migrations/` to a local D1 (`--local`), starts `wrangler dev --local`,
+  triggers one ingest tick through `/cdn-cgi/local/scheduled`, then calls the MCP tools with a test key
   (list tools, a free call, a call over the limit, a watch and its alert) and checks each answer. It never uses
   `--remote` and never deploys.
+- Built: `scripts/local-smoke.mjs`. The seed makes every source never due (the tick fetches nothing), adds a Pro and
+  a Free key (the Free one over its daily limit) and a permit stamped between the watch item and the tick.
 - Stripe is tested with recorded webhook payloads signed by a test secret, never the live API.
 
 ## Launch checklist (owner)

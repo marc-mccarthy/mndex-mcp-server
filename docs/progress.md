@@ -1613,3 +1613,22 @@ PART 1 COMPLETE
   NEEDS-HUMAN: after creating the Payment Links, set `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in `app.env`
   and run `pnpm worker:deploy`.
   Next: PAID LAUNCH chunk 6, local end to end (`pnpm local:smoke`).
+- 2026-12-07, PAID LAUNCH: chunk 6, local end to end. `pnpm local:smoke` (`scripts/local-smoke.mjs`) writes a
+  local-only Wrangler config, applies `migrations/` and a seed to a local D1 in a temp folder, runs `wrangler dev
+  --local`, fires one tick and checks ten things: home page, bad key 401, tools/list, a Free call, a call over the
+  limit, a Pro watch_add, alerts before and after the tick, and that no source ran. All ten pass; no process left.
+  Its first run found a real bug: `src/worker.ts` exported `MCP_PATH`, and workerd refuses to start when the main
+  module has a named export that is not a handler, so the Worker would not have deployed. `MCP_PATH` moved to
+  `src/billing/metering.ts`, and a test now pins `src/worker.ts` to its default export. 25 tests pass in
+  local-smoke, worker and metering; lint (the known `useMathMinMax` hint only), `pnpm typecheck` and
+  `pnpm typecheck:tests` clean. Verifier: pre-test PASS (Cloudflare credentials now stripped from the child env);
+  post-test PASS, with its own smoke run.
+  DECISION: the tick goes through `/cdn-cgi/local/scheduled?time=<ms>&format=json` instead of `--test-scheduled` and
+  `/__scheduled`: this wrangler always serves that route, it takes an explicit tick time and returns the outcome.
+  DECISION: the seed sets every `SOURCE_INFO` id (read from `src/tools/sources.ts`, a superset of `SOURCES`) never
+  due, so the smoke tick fetches no real site; the last check confirms no source ran.
+  DECISION: the permit is stamped an hour ahead and the tick two hours ahead, so the alert window (watch item added,
+  tick] holds it without waiting; the Free key's usage row is seeded far over any limit.
+  DECISION: the local config pins `compatibility_date` 2026-11-01 and `nodejs_compat`, the values the config tests
+  use, since the real ones live in 1Password.
+  Next: finish PAID LAUNCH (move the plan's lasting content to README.md and docs/, delete the plan).

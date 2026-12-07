@@ -74,8 +74,14 @@ Needs Node 26, pnpm and the 1Password CLI (`op`). Commands, layout and test rule
 ```sh
 pnpm install
 pnpm test
+pnpm local:smoke
 pnpm worker:dev
 ```
+
+`pnpm local:smoke` runs the whole Worker on your machine with no Cloudflare account and no 1Password: a local
+database in a temporary folder, a Pro and a Free test key, one ingest run that fetches nothing, and checks of the
+home page, a bad key, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
+before every deploy.
 
 ## License
 

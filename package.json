@@ -24,6 +24,7 @@
     "tracker": "node scripts/tracker/build.mjs && open docs/endpoint-tracker.html",
     "capture": "node scripts/capture/capture.mjs",
     "discover": "node scripts/discover.mjs",
+    "local:smoke": "node scripts/local-smoke.mjs",
     "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
     "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy"
   },

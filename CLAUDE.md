@@ -70,6 +70,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
+- `scripts/local-smoke.mjs` (`pnpm local:smoke`): writes `.wrangler/local-smoke.wrangler.json` (no account, D1 id
+  `local`), applies `migrations/` and a seed to a local D1 in a temp folder (`--persist-to`), runs `wrangler dev --local`,
+  fires one tick through `/cdn-cgi/local/scheduled?time=<ms>`, and checks the Worker over HTTP and MCP. The seed makes
+  every `SOURCE_INFO` id never due, so the tick fetches nothing.
 - `scripts/tracker/build.mjs`: renders `docs/endpoint-catalog.md` to `docs/endpoint-tracker.html`, with
   each step read from the repo (captures, samples, fixtures, source docs, registry, schema, tools) or
   ticked in `docs/endpoint-status.json`.
@@ -104,6 +108,7 @@ pnpm tracker                           # write docs/endpoint-tracker.html and op
 pnpm capture <id> <url>                # record one page's endpoints (headless Chrome)
 pnpm capture <id> --playwright <name>  # record what a playwright-cli session has requested so far
 pnpm discover                          # unattended discovery and build sessions until ALL PARTS COMPLETE
+pnpm local:smoke                       # whole Worker locally (local D1, test keys, one tick); no account, no op
 pnpm worker:dev                        # local Worker through op run and app.env
 pnpm worker:deploy                     # deploy through op run and app.env
 ```
@@ -125,3 +130,5 @@ pnpm worker:deploy                     # deploy through op run and app.env
   share one `unknown` IP count.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets (`pnpm exec wrangler secret put`), not in
   `app.env` or the built config; Stripe code throws when one is unset. Tests mock `fetch` and never call Stripe.
+- `src/worker.ts` exports only its default handler: workerd treats every named export of the main module as an
+  entrypoint and refuses to start on a plain constant. Vitest cannot catch this; `pnpm local:smoke` does.

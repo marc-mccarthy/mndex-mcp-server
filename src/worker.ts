@@ -1,5 +1,5 @@
 import { createMcpHandler } from '@modelcontextprotocol/server';
-import { type Access, KEY_PATH_PREFIX, meterCall, resolveCaller } from './billing/metering.js';
+import { type Access, KEY_PATH_PREFIX, MCP_PATH, meterCall, resolveCaller } from './billing/metering.js';
 import { handleSignup } from './billing/signup.js';
 import { handleStripeWebhook } from './billing/stripe.js';
 import { handleWelcome } from './billing/welcome.js';
@@ -8,8 +8,7 @@ import { runIngest } from './ingest/scheduler.js';
 import { homePage, privacyPage, termsPage } from './pages/public.js';
 import { createMndexServer } from './server.js';
 
-export const MCP_PATH = '/mcp';
-
+// Workerd treats every named export of the main module as an entrypoint, so this file exports only the handler.
 const PAGES: Record<string, (url: URL, env: Env) => Response | Promise<Response>> = {
   '/': homePage,
   '/terms': termsPage,

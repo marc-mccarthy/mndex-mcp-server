@@ -3,6 +3,7 @@ import { errorResult } from '../tools/result.js';
 import { hashApiKey } from './keys.js';
 import { PLANS, type Plan, planFor } from './plans.js';
 
+export const MCP_PATH = '/mcp';
 export const KEY_PATH_PREFIX = '/mcp/k/';
 
 export interface Caller {

@@ -17,9 +17,9 @@ const runIngestMock = vi.fn(async () => {});
 vi.mock('../src/ingest/scheduler.js', () => ({ runIngest: (...args: unknown[]) => runIngestMock(...(args as [])) }));
 
 import { createApiKey, createCustomer } from '../src/billing/keys.js';
-import type { Access, Meter } from '../src/billing/metering.js';
+import { type Access, MCP_PATH, type Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
-import worker, { MCP_PATH } from '../src/worker.js';
+import worker from '../src/worker.js';
 import { createTestDb } from './d1.js';
 
 let ENV: Env;
@@ -40,6 +40,10 @@ function accessOf(handler: (typeof handlers)[number]): Access {
 const meterOf = async (handler: (typeof handlers)[number]): Promise<Meter> => accessOf(handler).meter;
 
 describe('worker', () => {
+  it('exports only the default handler, as workerd rejects other named exports', async () => {
+    expect(Object.keys(await import('../src/worker.js'))).toEqual(['default']);
+  });
+
   it('hands /mcp to an MCP handler built for this request, metered per IP on the Free plan', async () => {
     const response = await fetchWorker(MCP_PATH);
     expect(await response.text()).toBe('from the handler');
