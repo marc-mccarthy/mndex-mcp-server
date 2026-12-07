@@ -81,6 +81,12 @@ describe('signup', () => {
     expect(usage).toBe(SIGNUPS_PER_IP_PER_DAY);
   });
 
+  it('counts signups from one IPv6 /64 together, so rotating addresses in it does not reset the limit', async () => {
+    for (let i = 0; i < SIGNUPS_PER_IP_PER_DAY; i++)
+      expect((await post(`email=v${i}%40example.com`, `2001:db8:5:6::${i + 1}`)).status).toBe(200);
+    expect((await post('email=more%40example.com', '2001:db8:5:6:aaaa::9')).status).toBe(429);
+  });
+
   it('counts calls without CF-Connecting-IP under one unknown address', async () => {
     const response = await handleSignup(
       new Request(URL_, {

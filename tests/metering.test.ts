@@ -46,6 +46,16 @@ describe('resolveCaller', () => {
     });
   });
 
+  it('meters every IPv6 address in one /64 as one caller, since one subscriber holds the whole /64', async () => {
+    const db = createTestDb();
+    const subject = `ip:${await hashApiKey('2001:db8:0:1::/64')}`;
+    for (const ip of ['2001:db8::1:0:0:0:1', '2001:0DB8:0000:0001:ffff:1:2:3', '2001:db8:0:1::abcd', '2001:db8:0:1::']) {
+      expect(await caller(db, '/mcp', { 'CF-Connecting-IP': ip })).toMatchObject({ subject });
+    }
+    expect(await caller(db, '/mcp', { 'CF-Connecting-IP': '2001:db8:0:2::1' })).not.toMatchObject({ subject });
+    expect(await caller(db, '/mcp', { 'CF-Connecting-IP': '::1' })).toMatchObject({ subject: `ip:${await hashApiKey('0:0:0:0::/64')}` });
+  });
+
   it('finds the customer and plan from a Bearer key or a /mcp/k/ path key', async () => {
     const { db, customerId, key } = await withKey();
     await db.prepare("UPDATE customers SET plan = 'pro' WHERE id = ?").bind(customerId).run();

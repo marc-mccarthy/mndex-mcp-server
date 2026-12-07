@@ -179,17 +179,24 @@ function webhookSecret(): string {
   return `whsec_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
 }
 
-function httpsUrl(text: string): string | null {
-  if (!URL.canParse(text)) return null;
+const HTTPS_ONLY = 'url must be an https:// URL with no user name or password';
+const PUBLIC_ONLY = 'url must name a public host by its domain name, not an IP address, localhost or an internal name';
+// The Worker POSTs to this host, so refuse IP literals (private, loopback, metadata), single-label and internal names.
+const INTERNAL_HOST = /^\[|^[\d.]+$|^[^.]*$|\.(localhost|local|internal)$/;
+
+function webhookUrlError(text: string): string | null {
+  if (!URL.canParse(text)) return HTTPS_ONLY;
   const url = new URL(text);
-  return url.protocol === 'https:' && url.username === '' && url.password === '' ? url.href : null;
+  if (url.protocol !== 'https:' || url.username !== '' || url.password !== '') return HTTPS_ONLY;
+  return INTERNAL_HOST.test(url.hostname.replace(/\.$/, '')) ? PUBLIC_ONLY : null;
 }
 
 export async function alertWebhook(db: D1Database, access: Access, args: AlertWebhookArgs): Promise<CallToolResult> {
   const refused = args.url === undefined ? needsKey(access) : needsPaidPlan(access);
   if (refused !== null) return errorResult(refused);
-  const url = args.url === undefined ? null : httpsUrl(args.url);
-  if (args.url !== undefined && url === null) return errorResult('url must be an https:// URL with no user name or password');
+  const invalid = args.url === undefined ? null : webhookUrlError(args.url);
+  if (invalid !== null) return errorResult(invalid);
+  const url = args.url === undefined ? null : new URL(args.url).href;
   const secret = url === null ? null : webhookSecret();
   try {
     await db

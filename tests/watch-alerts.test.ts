@@ -188,6 +188,25 @@ describe('mndex_alert_webhook', () => {
     for (const url of ['http://hooks.example/', 'https://user:pw@hooks.example/', 'not a url']) {
       expect(errorText(await call(pro, 'mndex_alert_webhook', { url }))).toBe('url must be an https:// URL with no user name or password');
     }
+    for (const url of [
+      'https://localhost/',
+      'https://LOCALHOST./x',
+      'https://api.localhost/',
+      'https://127.0.0.1/',
+      'https://2130706433/',
+      'https://10.0.0.5:8443/',
+      'https://169.254.169.254/latest/meta-data/',
+      'https://[::1]/',
+      'https://[fd00::1]/',
+      'https://metadata.google.internal/',
+      'https://printer.local/',
+      'https://intranet/',
+    ]) {
+      expect(errorText(await call(pro, 'mndex_alert_webhook', { url }))).toBe(
+        'url must name a public host by its domain name, not an IP address, localhost or an internal name',
+      );
+    }
+    expect(await db.prepare('SELECT webhook_url FROM customers WHERE id = ?').bind(pro.customerId).first('webhook_url')).toBeNull();
     const free = await customer('free');
     expect(errorText(await call(free, 'mndex_alert_webhook', { url: 'https://hooks.example/' }))).toMatch(/need the Pro or Business plan/);
     expect(body(await call(free, 'mndex_alert_webhook'))).toEqual({ webhook_url: null });

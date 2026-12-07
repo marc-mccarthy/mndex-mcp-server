@@ -48,8 +48,9 @@ plan, and Stripe keeps only a fee per payment.
 ## Metering
 
 - `usage` holds one row per subject and UTC day: `customer:<id>` (a customer's keys share one limit), a hashed IP
-  for calls without a key, or `signup:<hash>` for signups. Each tool call counts in one statement that only rises
-  while under the limit, so concurrent calls cannot overshoot it.
+  for calls without a key, or `signup:<hash>` for signups. The IP is `CF-Connecting-IP`, which Cloudflare sets; an
+  IPv6 address counts by its /64, since one subscriber holds the whole /64. Each tool call counts in one statement
+  that only rises while under the limit, so concurrent calls cannot overshoot it.
 - Over the limit, the call is refused before any query runs, with an error naming the limit, the reset time
   (midnight UTC) and the upgrade link. `mndex_status` is never counted.
 
@@ -63,7 +64,9 @@ plan, and Stripe keeps only a fee per payment.
   never uses up the other's alerts. An item lists at most 100 changes per window, newest first; with `more: true`
   its `since` points the caller to the read tools for the rest.
 - `mndex_alerts` checks 25 items a call (up to 50), least recently checked first, and reports `items_pending`.
-- `mndex_alert_webhook` sets or clears one HTTPS URL and returns a new `whsec_` secret once. After each tick,
+- `mndex_alert_webhook` sets or clears one HTTPS URL and returns a new `whsec_` secret once. The host must be a
+  public domain name: IP literals, `localhost`, single-label names and `.localhost`, `.local` or `.internal` names
+  are refused. After each tick,
   `pushAlerts` POSTs new alerts to at most 25 customers (picked at random, so failing webhooks cannot hold every
   slot), 100 items each, with `MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. A failed
   POST (non-2xx, redirect or 10-second timeout) is logged and retried next tick.

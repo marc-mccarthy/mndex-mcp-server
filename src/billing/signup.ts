@@ -2,7 +2,7 @@ import type { Env } from '../env.js';
 import { htmlPage } from '../pages/html.js';
 import { plansTable } from '../pages/public.js';
 import { createApiKey, createCustomer, hashApiKey } from './keys.js';
-import { countUnderDailyLimit } from './metering.js';
+import { clientAddress, countUnderDailyLimit } from './metering.js';
 import { PLANS } from './plans.js';
 import { keyPage } from './welcome.js';
 
@@ -33,8 +33,7 @@ async function readEmail(request: Request): Promise<string | null> {
 async function createFreeAccount(request: Request, env: Env, url: URL, now: Date): Promise<Response> {
   const email = await readEmail(request);
   if (email === null) return formPage(400, '<p>Enter a valid email address.</p>');
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-  if (!(await countUnderDailyLimit(env.DB, `signup:${await hashApiKey(ip)}`, now, SIGNUPS_PER_IP_PER_DAY))) {
+  if (!(await countUnderDailyLimit(env.DB, `signup:${await hashApiKey(clientAddress(request))}`, now, SIGNUPS_PER_IP_PER_DAY))) {
     return formPage(429, `<p>Only ${SIGNUPS_PER_IP_PER_DAY} signups a day are allowed from one address. Try again tomorrow.</p>`);
   }
   const customerId = await createCustomer(env.DB, email, now.toISOString());

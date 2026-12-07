@@ -31,13 +31,26 @@ function keyFrom(request: Request, url: URL): string | null | Response {
   return url.pathname.startsWith(KEY_PATH_PREFIX) ? url.pathname.slice(KEY_PATH_PREFIX.length) : null;
 }
 
+function ipv6Network(address: string): string {
+  const [head, tail] = address.split('::');
+  const left = head === '' ? [] : head.split(':');
+  const right = tail === undefined || tail === '' ? [] : tail.split(':');
+  const zeros = tail === undefined ? [] : Array<string>(8 - left.length - right.length).fill('0');
+  const groups = [...left, ...zeros, ...right].slice(0, 4).map((group) => Number.parseInt(group, 16).toString(16));
+  return `${groups.join(':')}::/64`;
+}
+
+// The address a daily limit counts against. Cloudflare sets CF-Connecting-IP; a client cannot forge it. One IPv6
+// subscriber holds a whole /64, so it counts as one address.
+export function clientAddress(request: Request): string {
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  return /^[0-9a-f:]+$/i.test(ip) && ip.includes(':') ? ipv6Network(ip) : ip;
+}
+
 export async function resolveCaller(db: D1Database, request: Request, url: URL): Promise<Caller | Response> {
   const key = keyFrom(request, url);
   if (key instanceof Response) return key;
-  if (key === null) {
-    const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-    return { subject: `ip:${await hashApiKey(ip)}`, customerId: null, plan: PLANS.free };
-  }
+  if (key === null) return { subject: `ip:${await hashApiKey(clientAddress(request))}`, customerId: null, plan: PLANS.free };
   const customer = await db
     .prepare(
       `SELECT customers.id, customers.plan FROM api_keys JOIN customers ON customers.id = api_keys.customer_id
