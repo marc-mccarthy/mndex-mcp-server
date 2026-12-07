@@ -53,11 +53,3 @@ From the day page and `cal_details`:
 - Agendas change up to the meeting, so a stored meeting is re-read until its date passes.
 - Bill numbers join the meeting to bill status pages; the session is in the bill links (`ls_year=94`,
   `session_year=2025`).
-- A canceled meeting stays on its day with `<span class='text-danger'>Canceled</span>` in the card header. The
-  first cards of a day can come before any time divider; their time is in the detail header's `<b>` only.
-
-## Ingestion
-
-`src/ingest/leg-schedule.ts` reads today through 14 days ahead once a day: each day page, then each meeting's
-`cal_details`. A meeting that is canceled or gone from its day gets `removed_at`; a changed meeting has its
-meeting_bills replaced. The cursor is the next day to read when a tick's budget runs out.

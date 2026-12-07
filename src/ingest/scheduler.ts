@@ -22,7 +22,6 @@ import { createSourceFetch, type SourceFetch } from './fetch.js';
 import { hennepinSeptic } from './hennepin-septic.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
 import { lakevilleBids } from './lakeville-bids.js';
-import { legSchedule } from './leg-schedule.js';
 import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { maplewoodLicenses } from './maplewood-licenses.js';
@@ -127,7 +126,6 @@ export const SOURCES: IngestSource[] = [
   rosevilleLicenses,
   rochesterLicenses,
   mngeoHealthFacilities,
-  legSchedule,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

@@ -63,7 +63,6 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL',
   },
   'lakeville-bids': { name: 'City of Lakeville bid postings', url: 'https://www.lakevillemn.gov/bids.aspx' },
-  'leg-schedule': { name: 'Minnesota Legislature combined meeting calendar', url: 'https://www.leg.mn.gov/cal' },
   'logis-epermits': { name: 'LOGIS ePermits public permit search', url: 'https://epermits.logis.org/default.aspx' },
   'maple-grove-bids': { name: 'City of Maple Grove bids', url: 'https://www.maplegrovemn.gov/bids.aspx' },
   'maplewood-licenses': {
