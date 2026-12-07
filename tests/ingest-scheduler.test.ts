@@ -64,6 +64,7 @@ describe('runIngest', () => {
       'shakopee-permits',
       'cottage-grove-permits',
       'maplewood-permits',
+      'roseville-permits',
     ]);
   });
 

@@ -1466,3 +1466,24 @@ PART 1 DISCOVERY COMPLETE
   from its first page on the next run; records already stored with the same grid row are not fetched again.
   Next: `roseville-permits` (a new `AccelaSite` over `accela-permits.ts`; its grid adds an expiration column and its
   detail page an applicant, which the reader does not parse yet).
+- 2026-12-07, Part 1 build: `roseville-permits` ingestion chunk. `src/ingest/roseville-permits.ts` is a new
+  `AccelaSite` (`ROSEVILLE_MN`, Ramsey 27123, 12-digit PINs) over `src/ingest/accela-permits.ts`, which now also
+  reads: the grid's Expiration Date as `expires_on` (null where a site has no such column; an unreadable date
+  throws), street-only grid addresses (`address_norm` in the site's city, a trailing `Unit`/`Apt`/`Ste`/`Suite`/`#`
+  dropped as parcels keep units apart), the detail page's Applicant (business name, else the person; stored as an
+  `applicant` contact and a `permit_applicant` people_index row, no phone or email), a Licensed Professional block
+  that starts with an email line (dropped), and the `Work Valuation ($):` label. Maplewood rows are unchanged apart
+  from `expires_on` null and the applicant in the content hash. Live probe this session (1 s apart): a plain HTTP
+  postback for 2026-11-30 to 2026-12-07 returned "Showing 1-10 of 100+" and the `Next >` postback "Showing 11-20";
+  the real grid section is saved as `samples/roseville-permits/search-results-grid.html`. Fixture rewritten as
+  synthetic Accela HTML. 57 tests pass (roseville-permits, maplewood-permits, ingest-scheduler, new-permits,
+  property-profile, contractor-profile, person-records); `accela-permits.ts` and `roseville-permits.ts` fully
+  covered; lint (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean. Verifier:
+  pre-test PASS (one regex suggestion taken: `Ste`-like street words are no longer cut); post-test PASS.
+  DECISION: Roseville's first load starts at 1995-01-01, the earliest start date Maplewood's identical Accela search
+  accepts, because Roseville's history depth could not be measured: later probes this session got Accela's own
+  "connection attempt failed" page, then 503 and Cloudflare 502 pages. Empty early weeks cost two requests each,
+  once. Measure the oldest record when Accela answers and move `firstOpenedDate` up.
+  Next: check the registry for any verified, in-scope Part 1 source still without ingestion and docs/tool-ideas.md
+  for any Part 1 tool not registered; if none, append PART 1 COMPLETE and start PAID LAUNCH. The untracked
+  `captures/maple-grove-permits/` is another writer's work and was left alone.

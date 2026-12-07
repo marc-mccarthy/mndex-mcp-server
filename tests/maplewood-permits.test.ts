@@ -366,7 +366,7 @@ describe('maplewood-permits', () => {
     const block = (label: string, inner: string) =>
       `<h1><span id="x">${label}</span></h1><span class="ACA_SmLabel ACA_SmLabel_FontSize"><table><tr><td></td><td>${inner}</td></tr></table></span>\n</div>`;
     const read = (body: string) => parseDetail(SITE, page(body), 'test');
-    expect(read('')).toEqual({ professional: null, owner: null, jobValue: null, parcel: null });
+    expect(read('')).toEqual({ applicant: null, professional: null, owner: null, jobValue: null, parcel: null });
     expect(read('<h1><span id="x">Licensed Professional:</span></h1><p>none</p>').professional).toBeNull();
     expect(read(block('Licensed Professional:', '<br/>  ')).professional).toBeNull();
     expect(read(block('Licensed Professional:', 'SOLO  BUILDER<br/>')).professional).toEqual({
@@ -433,6 +433,7 @@ describe('maplewood-permits', () => {
       status: 'applied',
       status_raw: 'Plan Review',
       applied_on: '2026-12-04',
+      expires_on: null,
       address: '1705 North Atlantic Street, Maplewood MN 55109',
       address_norm: '1705 ATLANTIC ST N|MAPLEWOOD',
       detail_url:
@@ -443,6 +444,7 @@ describe('maplewood-permits', () => {
 
     const placeholder = parseDetail(SITE, readFileSync(join(SAMPLES, 'capdetail-BLD-26-03192CB.html'), 'utf8'), 'sample');
     expect(placeholder).toEqual({
+      applicant: null,
       professional: null,
       owner: { name: 'LAKEVIEW COMMONS SR LIVING LLC', address: '1200 LAKEWOOD DR N, SAINT PAUL MN 55119' },
       jobValue: 25000,
@@ -450,6 +452,7 @@ describe('maplewood-permits', () => {
     });
     const licensed = parseDetail(SITE, readFileSync(join(SAMPLES, 'capdetail-BLD-26-03166RE.html'), 'utf8'), 'sample');
     expect(licensed).toEqual({
+      applicant: null,
       professional: {
         name: 'NORTHLAND ELECTRIC LLC',
         address: '7705 AQUILA AVE N, Brooklyn Park, MN, 55445',

@@ -277,7 +277,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`; type `Septic (SSTS)` with the `PERMIT_TYPE` code as sub type; status `other` (none published); site address and city (as typed) from layer 31; `source_as_of` is the pass start | `PID` |
 | `shakopee-permits`, `cottage-grove-permits` | `CaseId` | as `saint-paul-permits` | `MainParcel` |
 | `maplewood-permits` | Record Number | grid Record Type, Project Name as work type, description, status, opened date as `applied_on`, address (`address_norm` with the leading direction moved last); detail licensed professional (contractor, also `contractor_name` and `contractor_license_number`, `shared_key` the license number; placeholder skipped), owner, Job Value (`estimated`, $0 none); temporary applications skipped | detail `Parcel Number` |
-| `roseville-permits` | record number | grid type, status, opened, address, description, expiry; detail licensed professional (with DLI number), owner, applicant, job value | detail `Parcel` |
+| `roseville-permits` | Permit Number | as `maplewood-permits`, plus grid Expiration Date as `expires_on` (no project name, so no work type), street-only address (`address_norm` in Roseville, unit dropped), detail applicant (business, else person; `permit_applicant`, no phone or email) and Work Valuation | detail `Parcel Number` |
 | `minneapolis-food-inspections` | `InspectionIDNumber` (violations add `ViolationIDNumber`) | inspections from the header row (`ViolationIDNumber` -1), violations from the rest; license ref `HealthFacilityIDNumber` | `APN` |
 
 Overlaps: Saint Paul permits issued before 2025-07-01 come from the open-data layer and later ones from PAULIE

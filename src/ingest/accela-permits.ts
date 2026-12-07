@@ -21,7 +21,7 @@ export const RECENT_DAYS = 30;
 export const REFRESH_DAYS = 365;
 export const REFRESH_EVERY_DAYS = 30;
 export const MAX_DETAILS_PER_RUN = 400;
-// About seven statements per permit keeps a batch near 350; each batch is one D1 query.
+// At most nine statements per permit keeps a batch under 450; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SEARCH_BUTTON = 'ctl00$PlaceHolderMain$btnNewSearch';
@@ -59,6 +59,7 @@ export const SEARCH_COLUMNS = [
   'status',
   'status_raw',
   'applied_on',
+  'expires_on',
   'address',
   'address_norm',
   'detail_url',
@@ -83,22 +84,24 @@ export interface Professional {
   licenseNumber: string | null;
 }
 
-export interface Owner {
+export interface Party {
   name: string;
   address: string | null;
 }
 
 export interface Detail {
+  applicant: Party | null;
   professional: Professional | null;
-  owner: Owner | null;
+  owner: Party | null;
   jobValue: number | null;
   parcel: string | null;
 }
 
 export interface Permit {
   row: Row;
+  applicant: Party | null;
   professional: Professional | null;
-  owner: Owner | null;
+  owner: Party | null;
 }
 
 interface Pass {
@@ -203,6 +206,11 @@ export function gridRows(site: AccelaSite, html: string): SearchRow[] {
     const opened = span(row, 'lblUpdatedTime');
     const appliedOn = usDateToIso(opened ?? '');
     if (appliedOn === null) throw new Error(`${site.id}: ${permitNumber} has an unreadable date "${opened}"`);
+    // Only some sites show the Expiration Date column, and a record may leave it empty.
+    const expiration = span(row, 'lblExpirationDate');
+    const expiresOn = expiration === null ? null : usDateToIso(expiration);
+    if (expiresOn === null && expiration !== null)
+      throw new Error(`${site.id}: ${permitNumber} has an unreadable expiration date "${expiration}"`);
     const statusRaw = span(row, 'lblStatus');
     const address = span(row, 'lblAddress');
     rows.push({
@@ -216,8 +224,9 @@ export function gridRows(site: AccelaSite, html: string): SearchRow[] {
       status: statusRaw === null ? 'other' : (STATUS[statusRaw] ?? 'other'),
       status_raw: statusRaw,
       applied_on: appliedOn,
+      expires_on: expiresOn,
       address,
-      address_norm: addressNorm(address),
+      address_norm: addressNorm(address, site.city),
       detail_url: new URL(decodeHtml(href), site.acaUrl).href,
     });
   }
@@ -227,14 +236,16 @@ export function gridRows(site: AccelaSite, html: string): SearchRow[] {
 const DIRECTIONS = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/i;
 
 // "2515 North White Bear Avenue, Unit 14, Maplewood MN 55109": the street, then the city before the state and ZIP.
+// Some sites show only the street ("534 Lovell Ave W Unit 7"), which is in the site's own city.
 // Accela puts the street direction first; parcels and the owner's address put it last ("2515 WHITE BEAR AVE N").
-export function addressNorm(address: string | null): string | null {
+export function addressNorm(address: string | null, siteCity?: string): string | null {
   if (address === null) return null;
   const parts = address.split(',').map((part) => part.trim());
-  const city = /^(.+?)\s+[A-Z]{2}\s+\d{5}(?:-\d{4})?$/.exec(parts[parts.length - 1])?.[1];
+  const city = parts.length < 2 ? siteCity : /^(.+?)\s+[A-Z]{2}\s+\d{5}(?:-\d{4})?$/.exec(parts[parts.length - 1])?.[1];
   // Without a house number a street name matches every parcel on it.
-  if (parts.length < 2 || city === undefined || !/^\d/.test(parts[0])) return null;
-  const words = parts[0].split(/\s+/);
+  if (city === undefined || !/^\d/.test(parts[0])) return null;
+  // Parcels keep the unit apart from the street.
+  const words = parts[0].replace(/\s+(?:(?:Unit|Apt|Ste|Suite)\s+|#\s*)\S+$/i, '').split(/\s+/);
   if (words.length > 3 && DIRECTIONS.test(words[1])) words.push(...words.splice(1, 1));
   return normalizeAddress(words.join(' '), city);
 }
@@ -259,14 +270,14 @@ function labelled(html: string, label: string): string | null {
 }
 
 // "NAME / address lines / <license type>  <license number>": the type and number are split by two spaces, so the
-// lines keep their inner spacing until the license line is found.
+// lines keep their inner spacing until the license line is found. Some sites put the email first; it is not stored.
 function professional(html: string): Professional | null {
   const block = labelled(html, 'Licensed Professional:');
   if (block === null) return null;
   const [name, ...rest] = block
     .split(/<br\s*\/?>/i)
     .map((line) => decodeHtml(line.replace(/<[^>]*>/g, '')).trim())
-    .filter((line) => line !== '');
+    .filter((line) => line !== '' && !/^\S+@\S+$/.test(line));
   if (name === undefined || NO_PROFESSIONAL.test(name)) return null;
   const license = /^(.*?)\s{2,}(\S+)$/.exec(rest.at(-1) ?? '');
   const address = (license === null ? rest : rest.slice(0, -1)).map((line) => line.replace(/\s+/g, ' ')).join(', ');
@@ -278,7 +289,7 @@ function professional(html: string): Professional | null {
   };
 }
 
-function owner(html: string): Owner | null {
+function owner(html: string): Party | null {
   const block = labelled(html, 'Owner:');
   if (block === null) return null;
   // The blue star marks the primary owner.
@@ -286,12 +297,24 @@ function owner(html: string): Owner | null {
   return name === undefined ? null : { name, address: rest.length === 0 ? null : rest.join(', ') };
 }
 
+// The applicant's business, else the person; phones and email are not stored, and no address is shown.
+function applicant(html: string): Party | null {
+  const block = labelled(html, 'Applicant:');
+  if (block === null) return null;
+  const field = (name: string) => text(new RegExp(`class='contactinfo_${name}'>([^<]*)<`).exec(block)?.[1]);
+  const person = text(['firstname', 'middlename', 'lastname'].map(field).join(' '));
+  const name = field('businessname') ?? person;
+  return name === null ? null : { name, address: null };
+}
+
 export function parseDetail(site: AccelaSite, html: string, url: string): Detail {
   if (!html.includes('_lblRecordStatus"')) throw new Error(`${site.id}: ${url} has no record detail`);
-  const value = text(/Job Value\(\$\):<\/h2><\/span><span[^>]*>([^<]*)</.exec(html)?.[1]);
+  // Sites label the same field "Job Value($):" or "Work Valuation ($):".
+  const value = text(/(?:Job Value|Work Valuation) ?\(\$\):<\/h2><\/span><span[^>]*>([^<]*)</.exec(html)?.[1]);
   const jobValue = value === null ? null : Number(value.replace(/[$,]/g, ''));
   if (jobValue !== null && !Number.isFinite(jobValue)) throw new Error(`${site.id}: ${url} has a non-numeric Job Value "${value}"`);
   return {
+    applicant: applicant(html),
     professional: professional(html),
     owner: owner(html),
     jobValue,
@@ -313,6 +336,7 @@ export function toPermit(site: AccelaSite, searchRow: SearchRow, detail: Detail)
       contractor_name_norm: normalizeName(pro?.name ?? null),
       contractor_license_number: pro?.licenseNumber ?? null,
     },
+    applicant: detail.applicant,
     professional: pro,
     owner: detail.owner,
   };
@@ -348,7 +372,7 @@ async function changedRows(site: AccelaSite, context: IngestContext, rows: Searc
 async function permitStatements(site: AccelaSite, context: IngestContext, permit: Permit): Promise<D1PreparedStatement[]> {
   const { db, now } = context;
   const values = COLUMNS.map((column) => permit.row[column]);
-  const hash = await contentHash([...values, permit.professional, permit.owner]);
+  const hash = await contentHash([...values, permit.applicant, permit.professional, permit.owner]);
   const id = permit.row.permit_number as string;
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(site.id, id),
@@ -356,7 +380,8 @@ async function permitStatements(site: AccelaSite, context: IngestContext, permit
     db.prepare(UPSERT).bind(site.id, id, now, now, hash, now, now, ...values),
   ];
   const pro = permit.professional;
-  const contacts: [string, 'contractor' | 'owner', string | null, string | null, string | null, string][] = [];
+  const contacts: [string, 'applicant' | 'contractor' | 'owner', string | null, string | null, string | null, string][] = [];
+  if (permit.applicant !== null) contacts.push([permit.applicant.name, 'applicant', 'Applicant', null, null, 'permit_applicant']);
   if (pro !== null) contacts.push([pro.name, 'contractor', pro.licenseType, pro.licenseNumber, pro.address, 'permit_contractor']);
   if (permit.owner !== null) contacts.push([permit.owner.name, 'owner', 'Owner', null, permit.owner.address, 'permit_owner']);
   for (const [name, role, roleRaw, license, address, peopleRole] of contacts) {

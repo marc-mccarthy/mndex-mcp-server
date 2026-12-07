@@ -44,7 +44,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `energov-permits.ts` reads a Tyler EnerGov Self Service permit search, with each permit's detail and contacts, from
   a per-site host, tenant and county (`saint-paul-permits`, `shakopee-permits`, `cottage-grove-permits`);
   `accela-permits.ts` reads an Accela Citizen Access Building search (WebForms postbacks, one week at a time, with
-  each record's detail page) from a per-site base URL and county (`maplewood-permits`). One `<source_id>.ts` per stored source.
+  each record's detail page) from a per-site base URL and county (`maplewood-permits`, `roseville-permits`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
