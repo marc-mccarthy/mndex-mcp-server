@@ -1688,3 +1688,10 @@ PAID LAUNCH COMPLETE
   the unfiltered export capped at 35,620 rows, which the build chunk must log as partial or blocked.
   Note: payment and contract payees include people (`LAST FIRST`), so they go into people_index.
   Next: Part 2, professional licensing boards (health boards, accountancy, real estate, engineering, cosmetology).
+  Leads from a first search (not yet evaluated): the Nursing, Pharmacy and Medical Practice boards sell licensee lists
+  (https://mn.gov/boards/nursing/about-us/general-information/lists-data-requests.jsp,
+  https://mn.gov/boards/pharmacy/public/datarequests.jsp, https://mn.gov/boards/medical-practice/consumers/data), so
+  bulk is `paid`; the free routes are their verification lookups (Medical Practice: Professional Profile and AIM
+  DocFinder, updated daily) and Nursing's monthly discipline PDFs (https://mn.gov/boards/nursing/public/discipline).
+  Minn. Stat. 214.071 requires each health board to keep a licensee directory. Start with those, then
+  https://mn.gov/elicense/agencies for the other boards.
