@@ -69,7 +69,7 @@ INSERT INTO permits (source_id, source_record_id, fetched_at, content_hash, firs
 `;
 }
 
-function smokeEnv() {
+export function smokeEnv() {
   const {
     CLOUDFLARE_ACCOUNT_ID: _account,
     CLOUDFLARE_API_TOKEN: _token,
@@ -78,13 +78,13 @@ function smokeEnv() {
   return env;
 }
 
-function wrangler(args) {
+export function wrangler(args) {
   const result = spawnSync('pnpm', ['exec', 'wrangler', ...args], { cwd: ROOT, stdio: 'inherit', env: smokeEnv() });
   if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
   if (result.status !== 0) throw new Error(`wrangler ${args.slice(0, 3).join(' ')} exited with ${result.status}`);
 }
 
-function freePort() {
+export function freePort() {
   return new Promise((resolve, reject) => {
     const server = createServer();
     server.on('error', reject);
@@ -95,7 +95,7 @@ function freePort() {
   });
 }
 
-async function waitUntilReady(base, dev) {
+export async function waitUntilReady(base, dev) {
   const deadline = Date.now() + READY_MS;
   while (Date.now() < deadline) {
     if (dev.exitCode !== null) throw new Error(`wrangler dev exited with ${dev.exitCode}`);
@@ -114,14 +114,14 @@ function check(name, condition, detail) {
   console.log(`ok - ${name}`);
 }
 
-async function mcpClient(base, key) {
+export async function mcpClient(base, key) {
   const client = new Client({ name: 'mndex-local-smoke', version: '0.0.0' });
   const headers = key === undefined ? {} : { Authorization: `Bearer ${key}` };
   await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', base), { requestInit: { headers } }));
   return client;
 }
 
-async function callJson(client, name, args) {
+export async function callJson(client, name, args) {
   const result = await client.callTool({ name, arguments: args });
   const text = result.content?.[0]?.text ?? '';
   return { isError: result.isError === true, text, json: result.isError ? null : JSON.parse(text) };

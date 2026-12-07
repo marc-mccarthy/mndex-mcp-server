@@ -25,17 +25,17 @@ Next ID: T-030
 Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 
 - [ ] T-001 @owner Create the Stripe account, the Pro and Business products (monthly prices with lookup keys
-      `pro` and `business`) and their Payment Links (success URL `https://<host>/welcome?session_id={CHECKOUT_SESSION_ID}`).
-      Put the link URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`.
-- [ ] T-002 @owner Put `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in 1Password and set them as Worker secrets:
-      `pnpm exec wrangler secret put STRIPE_SECRET_KEY --name <WORKER_NAME>` (same for the webhook secret). after T-001
-- [ ] T-003 @owner Fill `SOURCE_USER_AGENT` in 1Password, starting with a browser token and naming MNdex and your
-      contact, e.g. `Mozilla/5.0 (compatible; MNdex/1.0; +mailto:<contact>)`. The state payments source
-      (`mmb-transparency`) refuses anything that does not look like a browser.
-- [ ] T-004 @owner Run `pnpm local:smoke`, apply `migrations/` to the remote D1 database, then `pnpm worker:deploy`.
-      after T-001 T-002 T-003
-- [ ] T-005 @owner Add the Stripe webhook `https://<host>/stripe/webhook` (Developers → Webhooks) for
-      `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`. after T-004
+      `pro` and `business`) and their Payment Links (success URL
+      `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
+      URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`. Not needed for the Free plan to go live.
+- [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
+      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex` 1Password item (they exist, empty); the next deploy uploads them.
+      after T-001
+- [ ] T-004 @owner Merge `feat/docs` into `main` (type `/ship`); CI applies the migrations, deploys and smoke-tests
+      production. Works before Stripe exists: the Free plan needs nothing else.
+- [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+      (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
+      `customer.subscription.deleted`. after T-001 T-004
 - [ ] T-006 @owner Send the connector link to five prospects (general contractors, property managers, insurance
       agents) and ask whether they would pay $29 a month for license-change alerts. Adjust prices in
       `src/billing/plans.ts` from what they say. after T-004
@@ -100,9 +100,17 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
       docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage).
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
-- [ ] T-029 @owner Pick a custom domain for MNdex (optional; workers.dev works without one).
+- [ ] T-029 @owner Pick a custom domain for MNdex and add it to Cloudflare. workers.dev works for the MCP server,
+      but email alerts (T-023) need a domain on Cloudflare DNS to send from; the account has none today.
 
 ## Done
+
+- [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
+      naming MNdex's home page instead of a personal contact (2026-12-07).
+- [x] Deploy setup (2026-12-07): D1 `mndex-mcp-server`, KV `mndex-mcp-server-oauth`, Cloudflare token
+      `Secrets/MNdex Cloudflare API Token`, `MNdex` item with every `app.env` field, service account "MNdex MCP
+      Server" (`Secrets/MNdex 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
+      and the CI deploy job.
 
 - [x] Discovery and build of Parts 1 to 3 and the paid launch: 30 tools, 1,111 tests at 100% coverage, local smoke
       test passing (2026-12-07, `ALL PARTS COMPLETE` in docs/progress.md).

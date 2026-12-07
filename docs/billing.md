@@ -94,12 +94,18 @@ item and its alert.
 
 ## Launch steps (owner)
 
+Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp-server` D1 and OAuth KV, the
+`MNdex` item with every `app.env` field, the "MNdex MCP Server" service account and its GitHub secret, and the
+`MCP_URL` variable. `SOURCE_USER_AGENT` names MNdex and its home page, not a personal contact.
+
 1. Create the Stripe account, the Pro and Business products (each monthly price with lookup key `pro` or
-   `business`), and their Payment Links (success URL `https://<host>/welcome?session_id={CHECKOUT_SESSION_ID}`).
-   Put the secret key, webhook secret and link URLs in 1Password and `app.env`, and set the two secrets with
-   `pnpm exec wrangler secret put STRIPE_SECRET_KEY --name <WORKER_NAME>` and the same for `STRIPE_WEBHOOK_SECRET`.
-2. Fill `SOURCE_USER_AGENT` in 1Password.
-3. Run `pnpm local:smoke`, apply `migrations/` to the remote D1 database, then `pnpm worker:deploy`.
-4. Add the Stripe webhook endpoint `https://<host>/stripe/webhook` (Developers → Webhooks) for
-   `checkout.session.completed`, `customer.subscription.updated` and `customer.subscription.deleted`.
-5. Send the connector link to the first prospects.
+   `business`), and their Payment Links (success URL
+   `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
+   key and webhook secret in the `MNdex` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
+   URLs in `app.env`; each deploy uploads the two secrets.
+2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
+   worker:deploy` does the same from your Mac.)
+3. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+   (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
+   `customer.subscription.deleted`.
+4. Send the connector link to the first prospects.

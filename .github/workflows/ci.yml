@@ -8,9 +8,10 @@ on:
 permissions:
   contents: read
 
+# Pull requests cancel their older runs; main never does, since that would cancel a deploy midway.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -28,3 +29,33 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm typecheck:tests
       - run: pnpm test
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    concurrency:
+      group: deploy-main
+      cancel-in-progress: false
+    env:
+      MCP_URL: ${{ vars.MCP_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Require MCP_URL so the smoke test hits production
+        run: test -n "$MCP_URL" || { echo "MCP_URL repo variable is empty" >&2; exit 1; }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+      - name: Apply D1 migrations and deploy to Cloudflare Workers
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: op run --env-file=app.env -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/wrangler.mjs deploy
+      - name: Smoke test production
+        run: sleep 15 && pnpm prod:smoke

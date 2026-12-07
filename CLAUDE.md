@@ -81,7 +81,13 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   starts the pass over when it saw fewer licenses than the search lists (`shakopee-licenses`, `cottage-grove-licenses`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
-- `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler.
+- `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler; `deploy` first
+  applies `migrations/` to the remote D1 (stops on failure), then uploads `STRIPE_SECRET_KEY` and
+  `STRIPE_WEBHOOK_SECRET` as Worker secrets through a temporary 0600 secrets file (empty ones skipped).
+  `scripts/prod-smoke.mjs` (`pnpm prod:smoke`): checks production at `MCP_URL` after a deploy, with no API key.
+- `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
+  `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
+  prints each source's result, rows stored and each table's size, and writes `.wrangler/local-live/result.json`.
 - `scripts/local-smoke.mjs` (`pnpm local:smoke`): writes `.wrangler/local-smoke.wrangler.json` (no account, D1 id
   `local`), applies `migrations/` and a seed to a local D1 in a temp folder (`--persist-to`), runs `wrangler dev --local`,
   fires one tick through `/cdn-cgi/local/scheduled?time=<ms>`, and checks the Worker over HTTP and MCP. The seed makes
@@ -123,12 +129,19 @@ pnpm capture <id> <url>                # record one page's endpoints (headless C
 pnpm capture <id> --playwright <name>  # record what a playwright-cli session has requested so far
 pnpm discover                          # unattended discovery and build sessions until ALL PARTS COMPLETE
 pnpm local:smoke                       # whole Worker locally (local D1, test keys, one tick); no account, no op
+pnpm local:live                        # every loader once against the live sources, locally; slow, polite
 pnpm worker:dev                        # local Worker through op run and app.env
-pnpm worker:deploy                     # deploy through op run and app.env
+pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
+pnpm prod:smoke                        # check production at MCP_URL (no API key)
 ```
 
 ## Gotchas
 
+- Pushing to `main` deploys through CI (`deploy` job in `.github/workflows/ci.yml`): `op run` with the repo secret
+  `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex` vault; token
+  kept in `Secrets/MNdex 1Pass SA Token`), then `pnpm prod:smoke` against the repo variable `MCP_URL`
+  (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
+  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`.
 - `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
   field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses. Discovery
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.

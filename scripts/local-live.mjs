@@ -1,0 +1,182 @@
+import { spawn } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { get } from 'node:http';
+import { dirname, join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { fileURLToPath } from 'node:url';
+import { callJson, freePort, localConfig, mcpClient, smokeEnv, sourceIds, waitUntilReady, wrangler } from './local-smoke.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const LIVE_USER_AGENT = 'Mozilla/5.0 (compatible; MNdex/1.0; local live check)';
+export const MAX_TICKS = 60;
+
+export function liveConfig(root = ROOT) {
+  const config = localConfig(root);
+  return {
+    ...config,
+    name: 'mndex-live',
+    vars: { ...config.vars, SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: LIVE_USER_AGENT },
+  };
+}
+
+export function untriedSources(ids, states) {
+  const tried = new Set(states.map((state) => state.source_id));
+  return ids.filter((id) => !tried.has(id));
+}
+
+// ok: a full pass finished; partial: the first pass is still resuming from its cursor; error: the last run threw.
+export function sourceResults(ids, states, rowCounts) {
+  const byId = new Map(states.map((state) => [state.source_id, state]));
+  return ids.map((id) => {
+    const state = byId.get(id);
+    const rows = rowCounts.get(id) ?? 0;
+    if (state === undefined) return { id, result: 'not run', rows, error: null };
+    if (state.last_error) return { id, result: 'error', rows, error: state.last_error };
+    return { id, result: state.last_success_at ? 'ok' : 'partial', rows, error: null };
+  });
+}
+
+export function shorten(text, max = 110) {
+  const line = String(text).replace(/\s+/g, ' ').trim();
+  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+}
+
+function getJson(url) {
+  return new Promise((resolve, reject) => {
+    get(url, (response) => {
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => {
+        body += chunk;
+      });
+      response.on('end', () => {
+        if (response.statusCode !== 200) return reject(new Error(`${url} answered ${response.statusCode}: ${shorten(body)}`));
+        try {
+          resolve(JSON.parse(body));
+        } catch {
+          reject(new Error(`${url} did not answer JSON: ${shorten(body)}`));
+        }
+      });
+    }).on('error', reject);
+  });
+}
+
+function findSqlite(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const found = findSqlite(path);
+      if (found) return found;
+    } else if (entry.name.endsWith('.sqlite') && !entry.name.startsWith('metadata')) return path;
+  }
+  return null;
+}
+
+function readDatabase(path) {
+  const db = new DatabaseSync(path, { readOnly: true });
+  try {
+    const tables = db
+      .prepare(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'",
+      )
+      .all()
+      .map((row) => row.name);
+    const rowCounts = new Map();
+    for (const table of tables) {
+      const hasSource = db.prepare(`SELECT 1 FROM pragma_table_info('${table}') WHERE name = 'source_id'`).get();
+      if (!hasSource) continue;
+      for (const row of db.prepare(`SELECT source_id, COUNT(*) AS n FROM "${table}" GROUP BY source_id`).all()) {
+        rowCounts.set(row.source_id, (rowCounts.get(row.source_id) ?? 0) + row.n);
+      }
+    }
+    const bytes = new Map(
+      db
+        .prepare('SELECT name, SUM(pgsize) AS bytes FROM dbstat GROUP BY name')
+        .all()
+        .map((row) => [row.name, row.bytes]),
+    );
+    const sizes = tables
+      .map((table) => {
+        const rows = db.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get().n;
+        return { table, rows, bytes: bytes.get(table) ?? 0 };
+      })
+      .filter((size) => size.rows > 0)
+      .sort((a, b) => b.bytes - a.bytes);
+    return { rowCounts, sizes, totalBytes: [...bytes.values()].reduce((sum, n) => sum + n, 0) };
+  } finally {
+    db.close();
+  }
+}
+
+function printReport(results, sizes, totalBytes) {
+  console.log('\nsource results');
+  for (const r of results) {
+    console.log(`${r.result.padEnd(8)} ${r.id.padEnd(34)} ${String(r.rows).padStart(9)} rows${r.error ? `  ${shorten(r.error)}` : ''}`);
+  }
+  const count = (result) => results.filter((r) => r.result === result).length;
+  console.log(
+    `\n${count('ok')} ok, ${count('partial')} partial, ${count('error')} error, ${count('not run')} not run, of ${results.length}`,
+  );
+  console.log('\ntable sizes (rows, bytes, bytes per row)');
+  for (const s of sizes) {
+    console.log(
+      `${s.table.padEnd(28)} ${String(s.rows).padStart(9)} ${String(s.bytes).padStart(12)} ${String(Math.round(s.bytes / s.rows)).padStart(6)}`,
+    );
+  }
+  console.log(`database total ${totalBytes} bytes`);
+}
+
+async function main() {
+  const persist = join(ROOT, '.wrangler/local-live');
+  rmSync(persist, { recursive: true, force: true });
+  mkdirSync(persist, { recursive: true });
+  const configPath = join(ROOT, '.wrangler/local-live.wrangler.json');
+  writeFileSync(configPath, JSON.stringify(liveConfig(), null, 2));
+  const local = ['--local', '--persist-to', persist, '--config', configPath];
+  const ids = sourceIds(readFileSync(join(ROOT, 'src/tools/sources.ts'), 'utf8'));
+  let dev = null;
+  let states = [];
+  try {
+    wrangler(['d1', 'migrations', 'apply', 'DB', ...local]);
+    const port = await freePort();
+    // Its own process group, so stopping it also stops the workerd process it starts.
+    dev = spawn(
+      'pnpm',
+      ['exec', 'wrangler', 'dev', ...local, '--ip', '127.0.0.1', '--port', String(port), '--show-interactive-dev-session=false'],
+      { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: smokeEnv(), detached: true },
+    );
+    const base = `http://127.0.0.1:${port}/`;
+    await waitUntilReady(base, dev);
+    const client = await mcpClient(base);
+    for (let tick = 1; tick <= MAX_TICKS; tick++) {
+      const outcome = await getJson(new URL(`/cdn-cgi/local/scheduled?time=${Date.now()}&format=json`, base));
+      if (outcome?.outcome !== 'ok') throw new Error(`tick ${tick} did not finish: ${JSON.stringify(outcome)}`);
+      const status = await callJson(client, 'mndex_status', {});
+      states = status.json?.sources ?? [];
+      const left = untriedSources(ids, states);
+      const errors = states.filter((state) => state.last_error).length;
+      console.log(
+        `${new Date().toTimeString().slice(0, 5)} tick ${tick}: ${ids.length - left.length} of ${ids.length} sources tried, ${errors} with errors`,
+      );
+      if (left.length === 0) break;
+    }
+    await client.close();
+  } finally {
+    if (dev?.pid !== undefined && dev.exitCode === null) process.kill(-dev.pid, 'SIGTERM');
+  }
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  const sqlite = findSqlite(persist);
+  if (sqlite === null) throw new Error(`no local D1 database found under ${persist}`);
+  const { rowCounts, sizes, totalBytes } = readDatabase(sqlite);
+  const results = sourceResults(ids, states, rowCounts);
+  writeFileSync(join(persist, 'result.json'), JSON.stringify({ results, sizes, totalBytes }, null, 2));
+  printReport(results, sizes, totalBytes);
+  console.log(`\nfull result: ${join(persist, 'result.json')}; the database stays in ${persist} until the next run`);
+}
+
+if (import.meta.main) {
+  main().catch((error) => {
+    console.error(`local-live: ${error.message}`);
+    process.exit(1);
+  });
+}

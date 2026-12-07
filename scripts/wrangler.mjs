@@ -1,5 +1,6 @@
-import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { constants } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +24,9 @@ export const CLOUDFLARE_SETTINGS = [
   'SOURCE_REQUEST_DELAY_MS',
   'SOURCE_USER_AGENT',
 ];
+
+// Uploaded as Worker secrets, never as vars: wrangler prints a var's value in its binding table, and op run masks only a whole match.
+export const WORKER_SECRETS = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'];
 
 // Hourly: each tick runs the sources whose own schedule is due (src/ingest/scheduler.ts).
 export const INGEST_CRON = '0 * * * *';
@@ -68,7 +72,10 @@ export function buildConfig(env, root = ROOT) {
     compatibility_flags: env.COMPATIBILITY_FLAGS.split(',')
       .map((f) => f.trim())
       .filter(Boolean),
-    d1_databases: [{ binding: 'DB', database_name: env.D1_DATABASE_NAME, database_id: env.D1_DATABASE_ID }],
+    // Absolute: wrangler reads migrations_dir relative to the built config in .wrangler/.
+    d1_databases: [
+      { binding: 'DB', database_name: env.D1_DATABASE_NAME, database_id: env.D1_DATABASE_ID, migrations_dir: join(root, 'migrations') },
+    ],
     triggers: { crons: [INGEST_CRON] },
     vars: {
       SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'),
@@ -99,6 +106,75 @@ export function childEnv(env) {
   return Object.fromEntries(Object.entries(env).filter(([k, v]) => v && CHILD_ENV.test(k)));
 }
 
+// An empty secret is left out, so it neither uploads as empty nor replaces the one already on the Worker.
+export function workerSecrets(env) {
+  return Object.fromEntries(WORKER_SECRETS.filter((key) => env[key]?.trim()).map((key) => [key, env[key]]));
+}
+
+export function migrationsArgs(configPath) {
+  return ['exec', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--remote', '--config', configPath];
+}
+
+export function deployArgs(configPath, secretsPath) {
+  const args = ['exec', 'wrangler', 'deploy', '--config', configPath];
+  return secretsPath ? [...args, '--secrets-file', secretsPath] : args;
+}
+
+function fail(message) {
+  console.error(`wrangler.mjs: ${message}`);
+  process.exit(1);
+}
+
+// CI=true makes wrangler skip its confirmation prompt; at a terminal a "no" would exit 0 and the deploy would go on.
+function migrate(configPath) {
+  const result = spawnSync('pnpm', migrationsArgs(configPath), { stdio: 'inherit', env: { ...childEnv(process.env), CI: 'true' } });
+  if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
+  if (result.status !== 0) throw new Error(`D1 migrations failed (exit ${result.status ?? 'none'}); not deploying`);
+}
+
+// The secrets live in a private file only for the length of the wrangler call. One left by a killed run goes first:
+// writeFileSync keeps an existing file's mode, so it would not be made private again.
+function deploy(configPath) {
+  const secretsPath = join(ROOT, '.wrangler/secrets.json');
+  const removeSecrets = () => rmSync(secretsPath, { force: true });
+  removeSecrets();
+  migrate(configPath);
+  // The exit listener covers every process.exit; a signal is caught so it cannot kill this process before the file is gone,
+  // and is passed on to wrangler. A second signal kills wrangler outright.
+  process.on('exit', removeSecrets);
+  let wrangler;
+  let interrupted;
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+    process.on(signal, () => {
+      removeSecrets();
+      if (interrupted) {
+        wrangler?.kill('SIGKILL');
+        console.error(`wrangler.mjs: ${signal} again; wrangler is killed and the secrets file is removed`);
+        process.exit(128 + constants.signals[signal]);
+      }
+      interrupted = signal;
+      console.error(`wrangler.mjs: ${signal}; stopping wrangler, send it again to force`);
+      wrangler?.kill(signal);
+    });
+  }
+  const secrets = workerSecrets(process.env);
+  const skipped = WORKER_SECRETS.filter((key) => !(key in secrets));
+  if (skipped.length) console.error(`wrangler.mjs: empty, not uploaded (the Worker keeps any earlier value): ${skipped.join(', ')}`);
+  const hasSecrets = Object.keys(secrets).length > 0;
+  if (hasSecrets) writeFileSync(secretsPath, JSON.stringify(secrets), { mode: 0o600 });
+  wrangler = spawn('pnpm', deployArgs(configPath, hasSecrets ? secretsPath : undefined), { stdio: 'inherit', env: childEnv(process.env) });
+  wrangler.on('error', (error) => fail(`could not run pnpm exec wrangler: ${error.message}`));
+  wrangler.on('exit', (status, signal) => {
+    removeSecrets();
+    if (signal) console.error(`wrangler.mjs: wrangler was killed by ${signal}`);
+    if (interrupted) {
+      console.error(`wrangler.mjs: interrupted by ${interrupted}; the secrets file is removed`);
+      process.exit(128 + constants.signals[interrupted]);
+    }
+    process.exit(status ?? 1);
+  });
+}
+
 function main() {
   const mode = process.argv[2];
   if (mode !== 'deploy' && mode !== 'dev') throw new Error('usage: node scripts/wrangler.mjs deploy|dev');
@@ -106,7 +182,8 @@ function main() {
   const configPath = join(ROOT, '.wrangler/app.wrangler.json');
   mkdirSync(dirname(configPath), { recursive: true });
   writeFileSync(configPath, JSON.stringify(config, null, 2));
-  const result = spawnSync('pnpm', ['exec', 'wrangler', mode, '--config', configPath], { stdio: 'inherit', env: childEnv(process.env) });
+  if (mode === 'deploy') return deploy(configPath);
+  const result = spawnSync('pnpm', ['exec', 'wrangler', 'dev', '--config', configPath], { stdio: 'inherit', env: childEnv(process.env) });
   if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
   process.exit(result.status ?? 1);
 }

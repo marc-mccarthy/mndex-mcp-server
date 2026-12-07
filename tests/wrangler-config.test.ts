@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { buildConfig, CLOUDFLARE_SETTINGS, childEnv } from '../scripts/wrangler.mjs';
+import {
+  buildConfig,
+  CLOUDFLARE_SETTINGS,
+  childEnv,
+  deployArgs,
+  migrationsArgs,
+  WORKER_SECRETS,
+  workerSecrets,
+} from '../scripts/wrangler.mjs';
 
 const ENV = {
   CLOUDFLARE_ACCOUNT_ID: 'acct',
@@ -27,7 +35,7 @@ describe('buildConfig', () => {
       main: '/repo/src/worker.ts',
       compatibility_date: '2026-11-01',
       compatibility_flags: ['nodejs_compat'],
-      d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id' }],
+      d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id', migrations_dir: '/repo/migrations' }],
       triggers: { crons: ['0 * * * *'] },
       vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)', PRO_PAYMENT_LINK: '', BUSINESS_PAYMENT_LINK: '' },
       workers_dev: true,
@@ -94,5 +102,44 @@ describe('childEnv', () => {
       PATH: '/bin',
       CLOUDFLARE_ACCOUNT_ID: 'acct',
     });
+  });
+});
+
+describe('workerSecrets', () => {
+  it('passes each filled secret as is and leaves out empty ones', () => {
+    expect(WORKER_SECRETS).toEqual(['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET']);
+    expect(workerSecrets({ STRIPE_SECRET_KEY: 'sk_test_1', STRIPE_WEBHOOK_SECRET: ' ', PATH: '/bin' })).toEqual({
+      STRIPE_SECRET_KEY: 'sk_test_1',
+    });
+    expect(workerSecrets({})).toEqual({});
+  });
+
+  it('never puts a secret in the Worker vars', () => {
+    const vars = buildConfig({ ...ENV, STRIPE_SECRET_KEY: 'sk_test_1', STRIPE_WEBHOOK_SECRET: 'whsec_1' }).vars;
+    expect(Object.keys(vars as object)).not.toEqual(expect.arrayContaining(['STRIPE_SECRET_KEY']));
+    expect(Object.keys(vars as object)).not.toEqual(expect.arrayContaining(['STRIPE_WEBHOOK_SECRET']));
+  });
+});
+
+describe('migrationsArgs', () => {
+  it('applies the DB migrations to the remote database through the built config', () => {
+    expect(migrationsArgs('/repo/.wrangler/app.wrangler.json')).toEqual([
+      'exec',
+      'wrangler',
+      'd1',
+      'migrations',
+      'apply',
+      'DB',
+      '--remote',
+      '--config',
+      '/repo/.wrangler/app.wrangler.json',
+    ]);
+  });
+});
+
+describe('deployArgs', () => {
+  it('adds the secrets file only when there is one', () => {
+    expect(deployArgs('/c.json', '/s.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json', '--secrets-file', '/s.json']);
+    expect(deployArgs('/c.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json']);
   });
 });

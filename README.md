@@ -123,6 +123,23 @@ database in a temporary folder, a Pro and a Free test key, one ingest run that f
 home page, a bad key, the tool list, a Free call, a call over the daily limit, and a watch item and its alert. Run it
 before every deploy.
 
+### Deploy
+
+Pushing to `main` deploys through CI: after the build job passes, the deploy job applies any new D1 migrations to the
+production database, deploys the Worker with its Stripe secrets, waits a few seconds and runs `pnpm prod:smoke`
+against production (home page, a bad key is a 401, the tool list and an `mndex_status` call, with no API key). A
+failed migration stops the deploy.
+
+CI needs:
+
+- Repository secret `OP_SERVICE_ACCOUNT_TOKEN`: a 1Password service account with read access to the `MNdex` vault.
+- Repository variable `MCP_URL`: the production `/mcp` URL. The deploy job refuses to run while it is empty.
+- Every field `app.env` names in the `MNdex` 1Password item, including `CLOUDFLARE_API_TOKEN` (Workers and D1 edit),
+  `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. The two Stripe fields may stay empty until Stripe is set up, but
+  they must exist, because `op run` fails on a missing field. An empty secret is not uploaded.
+
+`pnpm worker:deploy` still deploys from your machine the same way, migrations first, and asks no confirmation.
+
 ## License
 
 MIT

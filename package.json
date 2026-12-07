@@ -25,6 +25,8 @@
     "capture": "node scripts/capture/capture.mjs",
     "discover": "node scripts/discover.mjs",
     "local:smoke": "node scripts/local-smoke.mjs",
+    "local:live": "node scripts/local-live.mjs",
+    "prod:smoke": "node scripts/prod-smoke.mjs",
     "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
     "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy"
   },
