@@ -55,6 +55,7 @@ describe('mndex_status', () => {
       'mndex_rental_licenses',
       'mndex_upcoming_meetings',
       'mndex_bill_hearings',
+      'mndex_road_conditions',
       'mndex_watch_add',
       'mndex_watch_list',
       'mndex_watch_remove',

@@ -16,6 +16,7 @@ import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
 import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js';
+import { roadConditions, roadConditionsInput } from './tools/road-conditions.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
@@ -342,6 +343,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => billHearings(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_road_conditions',
+    {
+      title: 'Road conditions',
+      description:
+        'Active Minnesota 511 events from MnDOT, fetched live and kept for a minute: closures, crashes, winter driving conditions, frost, construction, maintenance and weight or length limits, most severe first. Filter by road (I-94, US 10, MN 36), words such as a city name, or a point and radius; normal driving conditions only on request. Each event carries its headline, location, description, start, end and update times, a point, its source name, link and as-of time.',
+      inputSchema: roadConditionsInput,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    (args) => metered(() => roadConditions(env, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

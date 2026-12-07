@@ -61,8 +61,10 @@ taxpayer and market value; `mndex_upcoming_meetings` lists public meetings from 
 legislative committee hearings with their bills, county and city board agendas and minutes, and state board
 meetings and hearings from the State Register, by board or committee name, title or agenda words, dates, chamber,
 county or city; `mndex_bill_hearings` shows when and where a bill (HF or SF number) is on a committee agenda,
-earliest first, by session year or from a date. Each record comes
-with its source name, link and as-of date.
+earliest first, by session year or from a date; `mndex_road_conditions` asks Minnesota 511 live (answers kept a
+minute) for closures, crashes, winter driving conditions, construction and weight or length limits, most severe
+first, by road, words such as a city name, or a point and radius. Each record comes with its source name, link and
+as-of date.
 
 ## Use
 

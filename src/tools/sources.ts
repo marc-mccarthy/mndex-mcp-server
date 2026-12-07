@@ -173,6 +173,11 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
   'washington-county-bids': { name: 'Washington County bids', url: 'https://washingtoncountymn.gov/bids.aspx' },
 };
 
+// Live sources (DATA DESIGN 1): queried at call time, never ingested, so not in SOURCE_INFO or ingest_state.
+export const LIVE_SOURCE_INFO: Record<string, SourceInfo> = {
+  'mndot-511': { name: 'Minnesota 511 traveler information (MnDOT)', url: 'https://511mn.org/' },
+};
+
 export interface SourceRef {
   id: string;
   name: string;
@@ -181,7 +186,7 @@ export interface SourceRef {
 }
 
 export function sourceRef(sourceId: string, link: string | null, asOf: string): SourceRef {
-  const info = SOURCE_INFO[sourceId];
+  const info = SOURCE_INFO[sourceId] ?? LIVE_SOURCE_INFO[sourceId];
   if (info === undefined) throw new Error(`no name for source ${sourceId}`);
   return { id: sourceId, name: info.name, link: link ?? info.url, as_of: asOf };
 }

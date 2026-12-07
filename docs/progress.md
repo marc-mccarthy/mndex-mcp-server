@@ -2320,3 +2320,13 @@ PART 3 DISCOVERY COMPLETE
   tests/upcoming-meetings.test.ts and tests/server.test.ts), lint, typechecks and `pnpm local:smoke` pass.
   Next: Part 3 build, `road_conditions` (`mndot-511` live, the first live tool, with the live_cache helper), then the
   other live tools in rank order.
+- 2026-12-07, Part 3 build: `mndex_road_conditions` (`src/tools/road-conditions.ts`), the first live tool: fetches
+  MnDOT 511's statewide events list at call time, filters by route, words (a city name) or a point and radius, hides
+  normal driving conditions unless asked, most severe first, offset paging, each answer page kept 60 seconds in
+  live_cache. The shared live helper `src/tools/live.ts` (`fetchLiveJson`, `cachedAnswer`) and `LIVE_SOURCE_INFO` in
+  `src/tools/sources.ts` serve the later live tools. Tests in tests/road-conditions.test.ts.
+  DECISION: no county filter: 511 events carry only the state FIPS (27), and a county needs boundaries MNdex does not
+  store; words and a point cover it. docs/tool-ideas.md updated.
+  Both verifiers passed; 19 tests (with tests/server.test.ts and tests/bill-hearings.test.ts), lint, typechecks and
+  `pnpm local:smoke` pass. Per-file coverage needs a permission this run lacks; `pnpm test:coverage` runs at the end.
+  Next: Part 3 build, `road_construction` (`mndot-wzdx` live plus 511 construction events).

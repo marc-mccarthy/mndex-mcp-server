@@ -90,9 +90,10 @@ export async function callTool(
   args: Record<string, unknown>,
   meter: Meter = async () => null,
   caller: Caller = ANONYMOUS,
+  env: Partial<Env> = {},
 ) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer({ DB } as Env, accessFor(caller, meter)).connect(serverSide);
+  await createMndexServer({ ...env, DB } as Env, accessFor(caller, meter)).connect(serverSide);
   const client = new Client({ name: 'test', version: '0.0.0' });
   await client.connect(clientSide);
   const result = await client.callTool({ name, arguments: args });
