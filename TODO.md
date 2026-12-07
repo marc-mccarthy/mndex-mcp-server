@@ -88,8 +88,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       (an outage) on the last try, and the calendar pages 403. Use only what answers without getting past a bot check.
 - [ ] T-021 @ai Re-check `saint-paul-bids`: since 2026-12-06 every portal URL returns 200 with an empty body. Find
       whether the city moved its bids, and update the source or mark it skipped.
-- [ ] T-022 @ai Add OAuth so MNdex can be listed in the claude.ai connector directory. Needs the
-      `@cloudflare/workers-oauth-provider` package, so ask the owner to approve the install first.
 - [ ] T-023 @ai Email alerts through Cloudflare Email Service (included in the $5 plan: 3,000 a month, then $0.35 per
       1,000), built to switch on once a sending domain exists (T-029); webhook alerts already work.
 
@@ -119,6 +117,12 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-022 OAuth sign-in at `/oauth/mcp` with `@cloudflare/workers-oauth-provider` 1.2.4: consent page takes the
+      customer's API key, grants slide 30 days while used and end a year after sign-in, dead grants are revoked
+      (2026-12-07, fe9b44f and 34779d2).
+- [x] Security review of billing and accounts: IPv6 /64 limits, webhook host rules, Customer Portal plan changes,
+      random upgrade tokens, POST-only key reveal, no framing, no raw database errors, usage pruning (2026-12-07,
+      d31fb5a and 033f1b9).
 - [x] T-033 A failing source now waits 6 hours, or its own interval if shorter, before the next try, instead of
       being retried every hourly tick (2026-12-07).
 - [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
