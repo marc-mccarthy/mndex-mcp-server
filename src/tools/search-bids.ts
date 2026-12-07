@@ -1,0 +1,61 @@
+import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
+import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
+import { errorMessage, errorResult, jsonResult } from './result.js';
+
+export interface SearchBidsArgs extends BidFilterArgs {
+  status?: 'open' | 'closed' | 'awarded' | 'cancelled' | 'unknown';
+  number?: string;
+  due_after?: string;
+  due_before?: string;
+}
+
+export const searchBidsInput = fromJsonSchema<SearchBidsArgs>({
+  type: 'object',
+  properties: {
+    ...BID_FILTER_PROPERTIES,
+    status: { type: 'string', enum: ['open', 'closed', 'awarded', 'cancelled', 'unknown'], description: 'Status the source gives.' },
+    number: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 100,
+      description: "The agency's own bid or project number, a QuestCDN number or a MnDOT state project (SP) number, exact.",
+    },
+    due_after: { type: 'string', pattern: DATE_OR_TIME, description: 'Due on or after this date (YYYY-MM-DD) or UTC time.' },
+    due_before: { type: 'string', pattern: DATE_OR_TIME, description: 'Due before this date (YYYY-MM-DD) or UTC time.' },
+  },
+  additionalProperties: false,
+});
+
+const OFFSET = /^\d{1,9}$/;
+
+function searchQuery(args: SearchBidsArgs) {
+  const query = bidFilters(args);
+  if (args.status !== undefined) query.add('status = ?', args.status);
+  if (args.number !== undefined) {
+    query.add('(agency_number = ? OR questcdn_id = ? OR state_project_number = ?)', args.number, args.number, args.number);
+  }
+  if (args.due_after !== undefined) query.add('due_at >= ?', args.due_after);
+  if (args.due_before !== undefined) query.add('due_at < ?', args.due_before);
+  return query;
+}
+
+export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<CallToolResult> {
+  const limit = args.limit ?? 25;
+  if (args.cursor !== undefined && !OFFSET.test(args.cursor)) return errorResult('cursor is not a next_cursor from this tool');
+  const offset = Number(args.cursor ?? 0);
+  const query = searchQuery(args);
+  const direction = args.status === 'open' ? 'ASC' : 'DESC';
+  try {
+    const { results } = await db
+      .prepare(
+        `SELECT * FROM opportunities WHERE ${query.where.join(' AND ')}
+         ORDER BY due_at IS NULL, due_at ${direction}, id ${direction} LIMIT ? OFFSET ?`,
+      )
+      .bind(...query.values, limit + 1, offset)
+      .all<BidRow>();
+    const nextCursor = results.length > limit ? String(offset + limit) : null;
+    return jsonResult({ bids: results.slice(0, limit).map(toBid), next_cursor: nextCursor });
+  } catch (error) {
+    return errorResult(`search_bids failed: ${errorMessage(error)}`);
+  }
+}

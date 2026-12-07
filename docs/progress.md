@@ -1011,3 +1011,14 @@ PART 1 DISCOVERY COMPLETE
   format in sources.ts: fixed), PASS; post-test PASS. Next: `search_bids`.
 - DECISION: `new_bids` filters by county FIPS code, not county name, since no county-name table exists yet, and
   does not join `agencies`, which no ingester fills; it returns `agency_id`. Add both when a tool needs names.
+- 2026-12-06, Part 1 build: `search_bids` tool chunk. `src/tools/search-bids.ts` registers `mndex_search_bids`:
+  opportunities (removed rows left out) by keyword, agency, county FIPS, city, category, type, status, an exact
+  bid number (agency number, QuestCDN or MnDOT SP) and a due window (after inclusive, before exclusive); open bids
+  soonest due first, other searches latest due first, undated last; offset paging with `next_cursor`. The filters
+  and row shape both bid tools share moved to `src/tools/bids.ts`, the test helpers to `tests/bid-rows.ts`;
+  new_bids is unchanged. 26 tests pass (new-bids, search-bids, server); 100% coverage of src/tools and server.ts;
+  lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused
+  (NEEDS-HUMAN above). Verifier: pre-test PASS (nit taken: two needless exports dropped); post-test PASS. Next:
+  `license_changes`.
+- DECISION: `search_bids` pages by offset, not a keyset, because its sort key (`due_at`) can be null and changes
+  direction with the status filter; the table is small (about 15,000 rows), so offsets stay cheap.

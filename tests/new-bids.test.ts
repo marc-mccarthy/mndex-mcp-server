@@ -1,79 +1,9 @@
-import { Client } from '@modelcontextprotocol/client';
-import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { describe, expect, it } from 'vitest';
-import type { Env } from '../src/env.js';
 import { SOURCES } from '../src/ingest/scheduler.js';
-import { createMndexServer } from '../src/server.js';
 import { SOURCE_INFO, sourceRef } from '../src/tools/sources.js';
-import { createTestDb } from './d1.js';
+import { type Bid, bidsBody as body, callTool, dbWithBids as dbWith, failingDb, titles } from './bid-rows.js';
 
-interface Bid {
-  source_id?: string;
-  source_record_id: string;
-  first_seen_at: string;
-  title: string;
-  agency_id?: string | null;
-  description?: string | null;
-  solicitation_type?: string | null;
-  category?: string | null;
-  city_name?: string | null;
-  county_fips?: string | null;
-  estimate_cents?: number | null;
-  detail_url?: string | null;
-  documents?: string | null;
-  source_as_of?: string | null;
-  removed_at?: string | null;
-}
-
-async function dbWith(bids: Bid[]): Promise<D1Database> {
-  const db = createTestDb();
-  for (const bid of bids) {
-    await db
-      .prepare(
-        `INSERT INTO opportunities (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
-           removed_at, agency_id, title, description, solicitation_type, category, status, city_name, county_fips, estimate_cents,
-           detail_url, documents)
-         VALUES (?, ?, '2026-12-06T08:00:00Z', ?, 'hash', ?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?, ?, ?, ?)`,
-      )
-      .bind(
-        bid.source_id ?? 'bloomington-bids',
-        bid.source_record_id,
-        bid.source_as_of ?? null,
-        bid.first_seen_at,
-        bid.first_seen_at,
-        bid.removed_at ?? null,
-        bid.agency_id ?? null,
-        bid.title,
-        bid.description ?? null,
-        bid.solicitation_type ?? null,
-        bid.category ?? null,
-        bid.city_name ?? null,
-        bid.county_fips ?? null,
-        bid.estimate_cents ?? null,
-        bid.detail_url ?? null,
-        bid.documents ?? null,
-      )
-      .run();
-  }
-  return db;
-}
-
-async function callNewBids(DB: D1Database, args: Record<string, unknown>) {
-  const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  await createMndexServer({ DB } as Env).connect(serverSide);
-  const client = new Client({ name: 'test', version: '0.0.0' });
-  await client.connect(clientSide);
-  const result = await client.callTool({ name: 'mndex_new_bids', arguments: args });
-  await client.close();
-  return result;
-}
-
-function body(result: Awaited<ReturnType<typeof callNewBids>>) {
-  const [content] = result.content as { type: string; text: string }[];
-  return JSON.parse(content.text) as { bids: Record<string, unknown>[]; next_cursor: string | null };
-}
-
-const titles = (result: Awaited<ReturnType<typeof callNewBids>>) => body(result).bids.map((bid) => bid.title);
+const callNewBids = (db: D1Database, args: Record<string, unknown>) => callTool(db, 'mndex_new_bids', args);
 
 const SAMPLE: Bid[] = [
   { source_record_id: 'a', first_seen_at: '2026-11-20T08:00:00Z', title: 'Old roof bid' },
@@ -190,21 +120,13 @@ describe('mndex_new_bids', () => {
   });
 
   it('reports a database error as a tool error', async () => {
-    const DB = {
-      prepare: () => ({
-        bind: () => ({
-          all: () => Promise.reject(new Error('D1 unavailable')),
-        }),
-      }),
-    } as unknown as D1Database;
-    const result = await callNewBids(DB, { since: '2026-12-01' });
+    const result = await callNewBids(failingDb(new Error('D1 unavailable')), { since: '2026-12-01' });
     expect(result.isError).toBe(true);
     expect(result.content).toEqual([{ type: 'text', text: 'new_bids failed: D1 unavailable' }]);
   });
 
   it('reports a non-Error rejection as text', async () => {
-    const DB = { prepare: () => ({ bind: () => ({ all: () => Promise.reject('down') }) }) } as unknown as D1Database;
-    const result = await callNewBids(DB, { since: '2026-12-01' });
+    const result = await callNewBids(failingDb('down'), { since: '2026-12-01' });
     expect(result.content).toEqual([{ type: 'text', text: 'new_bids failed: down' }]);
   });
 });

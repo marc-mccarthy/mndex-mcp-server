@@ -18,10 +18,11 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/worker.ts`: the Worker entry; `/mcp` goes to a per-request MCP handler, any other path is 404, and the
   hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env)` registers the tools: `mndex_status`, which also reports each
-  source's `ingest_state` (last success, next due, last error), and `mndex_new_bids`.
-- `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, keyset paging
-  with `next_cursor`); `result.ts` builds results and errors; `sources.ts` names each ingested source and its
-  link (`sourceRef`), and every source in `SOURCES` must have an entry.
+  source's `ingest_state` (last success, next due, last error), `mndex_new_bids` and `mndex_search_bids`.
+- `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
+  `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `result.ts` builds results
+  and errors; `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
+  must have an entry. Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call).
 - `src/env.ts`: the Worker bindings and vars. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick and saves its cursor in `ingest_state`; `source.ts` is the source

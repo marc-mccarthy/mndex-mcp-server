@@ -1,6 +1,7 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
+import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { SERVER_NAME, VERSION } from './version.js';
 
 interface SourceStatus {
@@ -52,6 +53,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => newBids(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_search_bids',
+    {
+      title: 'Search bids',
+      description:
+        'Search open and past Minnesota bids, RFPs and other solicitations by keyword, agency, status, due-date window, county, city, category, type or bid number (agency, QuestCDN or MnDOT SP). Open bids come soonest due first, others latest due first. Each bid carries its documents, source name, link and as-of date.',
+      inputSchema: searchBidsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => searchBids(env.DB, args),
   );
   return server;
 }
