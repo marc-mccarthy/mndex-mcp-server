@@ -2112,3 +2112,14 @@ PART 2 DISCOVERY COMPLETE
   `tests/property-profile.test.ts`, `tests/environmental-sites.test.ts` and `tests/server.test.ts` 24 passed,
   `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
   Next: the Part 2 done check.
+- 2026-12-07, Part 2 done check. Every verified Part 2 source has ingestion (logged 2026-12-07 after
+  `mngeo-health-facilities`); the needs-human sources wait on their NEEDS-HUMAN lines. Every Part 2 tool in
+  docs/tool-ideas.md is registered (`business_profile`, `state_contracts`, `new_business_licenses`,
+  `search_business_licenses`, `vendor_payments`, `environmental_sites`, `person_records` with the Part 2 roles,
+  `rental_licenses`, and `property_profile`'s Part 2 sections) except `court_cases_for`.
+  BLOCKED: `court_cases_for`: its only source, `courtlistener`, is needs-human (bzip2 bulk files Workers cannot read;
+  see the NEEDS-HUMAN line for court cases above), so court_cases has no rows to query.
+  DECISION: no court_cases migration yet; an empty table with no ingestion would be dead schema. It comes with the
+  `courtlistener` ingestion once the owner approves a route, along with `court_cases_for` and the `case_party` role in
+  `person_records`.
+PART 2 COMPLETE
