@@ -2222,3 +2222,8 @@ NEEDS-HUMAN: sign the DNR Data License Agreement for LakeFinder data (lake list,
   `cost_model: free`. Verified, stored. Captured, sampled, fixture written.
   Next: Part 3 discovery, state boards' meeting notices (the State Register's meeting notices or mn.gov public
   meetings), then Secretary of State elections.
+- 2026-12-07, Part 3 discovery: state boards' meetings come from `state-register`'s Official Notices section
+  (issue 51:22, SR 707-709: a State Board of Investment meeting notice, a DEED public hearing, three other
+  notices). Same layout as the bid sections `src/ingest/state-register.ts` already parses, so it is a Part 3
+  addition to that source, not a new one; documented in docs/sources/state-register.md and coverage.
+  Next: Part 3 discovery, Secretary of State election results and polling places.

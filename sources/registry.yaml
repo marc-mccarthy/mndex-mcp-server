@@ -1432,7 +1432,7 @@
   fixture_path: fixtures/state-register.json
   status: verified
   priority: 1
-  notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 12 to 18 MB with the cover photo; read by src/ingest/pdf.ts and ingested by src/ingest/state-register.ts.
+  notes: The legal home of state P/T solicitations over $50,000 and of bids from local bodies that advertise statewide (watershed districts, the Metropolitan Airports Commission, CM-at-risk firms). Notices are free text; due date, reference numbers and links are pulled by pattern and the body is kept. Text PDF in compressed object streams, about 12 to 18 MB with the cover photo; read by src/ingest/pdf.ts and ingested by src/ingest/state-register.ts. Part 3 - its Official Notices section carries state boards' meeting notices and public hearings (5 notices in 51:22) in the same layout; not yet read.
 - id: public-notice-mn
   name: Public Notice Minnesota (statewide newspaper legal notices, including advertisements for bids)
   agency: Minnesota Newspaper Association (MNA)

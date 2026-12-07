@@ -1,6 +1,6 @@
 # Minnesota State Register
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The official weekly publication of the Executive Branch (Minn. Stat. ch. 14, Minn. R. ch. 1400), published
 every Monday by the Department of Administration's Communications Division. Registry entry:
@@ -13,7 +13,15 @@ every Monday by the Department of Administration's Communications Division. Regi
 - **Non-State Public Bids, Contracts & Grants**: bids, RFPs and RFQs from any tax-supported body (watershed
   districts, the Metropolitan Airports Commission, school districts) and their construction managers.
 
-Other sections (rules, orders, official notices, grants) are Part 3 or out of scope.
+- **Official Notices** (Part 3, not yet read): state boards' and agencies' meeting notices and public hearings.
+  Issue 51:22 (SR pages 707 to 709) held five: an "Official Meeting Notice" of the Executive Council, State Board
+  of Investment and Land Exchange Board ("will meet on Thursday, December 10, 2026, at 12:00 p.m."), a DEED
+  notice of public hearing on a Minnesota Forward Fund award (place, time, project, amount), a DHS Medical
+  Assistance rate notice, an OEMS ambulance application notice and a MnDOT and Metropolitan Council request for
+  feedback. Same layout as the bid sections (agency, division, notice title, body), so `parseIssue` can read it
+  by adding the section name; meeting date, time and place are in the body text.
+
+Other sections (rules, orders, grants) are out of scope; Proposed Rules notices also carry rule hearing dates.
 
 ## Endpoints
 
