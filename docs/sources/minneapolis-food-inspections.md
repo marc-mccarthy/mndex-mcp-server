@@ -62,8 +62,9 @@ needs neither.
 There is no modified-date field, and `OBJECTID` changes with each weekly republish. Key rows by
 `InspectionIDNumber` and `ViolationIDNumber`. So:
 
-- Weekly, on Saturday: fetch rows with `DateOfInspection` in the last 60 days (about 2,000 rows, one page)
-  and upsert with `content_hash`; violation status can change on a follow-up.
+- Daily, the layer's `dataLastEditDate` is checked; after each weekly republish, fetch rows with
+  `DateOfInspection` in the last 60 days (about 2,000 rows, one page) and upsert with `content_hash`;
+  violation status can change on a follow-up.
 - Monthly: a full pass (3 pages of 16,000) sets `removed_at` on rows gone from the layer, which is how the
   oldest year leaves each January.
 

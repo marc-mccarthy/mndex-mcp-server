@@ -10,6 +10,7 @@ import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
 import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
+import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { mndotLettings } from './mndot-lettings.js';
 import { isoSeconds } from './normalize.js';
@@ -54,6 +55,7 @@ export const SOURCES: IngestSource[] = [
   brooklynParkPermits,
   stCloudPermits,
   stateRegister,
+  minneapolisFoodInspections,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

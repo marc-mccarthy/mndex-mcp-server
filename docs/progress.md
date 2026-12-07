@@ -1118,3 +1118,17 @@ PART 1 DISCOVERY COMPLETE
   `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome
   format: fixed), PASS; post-test PASS. Not taken: filtering removed records in the summaries, since people_index
   rows are rewritten and removed with their record. Next: `inspection_history`.
+- 2026-12-07, Part 1 build: `minneapolis-food-inspections` ingestion chunk (taken before `inspection_history`, whose
+  tables no ingester filled). `src/ingest/minneapolis-food-inspections.ts` checks the layer's edit date daily and
+  skips when it is unchanged; after a republish it reads inspections from the last 60 days, and every 30 days all of
+  them, then marks inspections the full pass did not see removed (with their people_index rows). It pages by
+  `InspectionIDNumber` 2,000 rows at a time and holds back a page's last inspection when more rows follow, so an
+  inspection is never split. The header row (`ViolationIDNumber` -1) gives the score; every other row is a
+  violation, all of an inspection's violations written in one `json_each` insert and rewritten when its
+  content_hash changes. Each named inspection adds a `facility` people_index row, shared_key the city food license
+  number. 13 tests pass (plus ingest-scheduler and new-bids, which check `SOURCES` and source names); 100%
+  coverage of the new file; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test PASS (nits taken: unused exports
+  dropped, Biome format); post-test PASS. Next: `inspection_history`.
+- DECISION: `minneapolis-food-inspections` checks daily (one layer-info request) rather than weekly, like
+  `minneapolis-permits`, so a run never lands just before the Friday republish and waits a week.

@@ -40,6 +40,7 @@ describe('runIngest', () => {
       'brooklyn-park-permits',
       'st-cloud-permits',
       'state-register',
+      'minneapolis-food-inspections',
     ]);
   });
 
