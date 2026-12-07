@@ -67,16 +67,25 @@ Business license detail (`Result`): `LicenseNumber`, `LicenseType`, `Classificat
 Competency card detail (`Result`): `LicenseHolder`, `FirstName`, `MiddleName`, `LastName`, `Company`, plus the same
 license fields (`LicenseDistrict` is `External to St. Paul` for out-of-city holders).
 
-## Ingestion plan
+## Ingestion
 
-Stored, daily: search `SearchModule: 10` one month of `ApplicationDate` at a time (under the 10,000-row page
-limit), sorted by `LicenseNumber.keyword`, for the last 45 days each day and every month since the first
-application date once a month; upsert by `CaseId` with `content_hash` over the search row. For new or changed
-competency cards, fetch the card detail for the holder's name (one call each); business licenses need no detail
-call for the stored fields. Licenses whose search row is gone on the monthly full pass get `removed_at`. Whether
-every license has an `ApplicationDate` is not yet checked: the ingest chunk must compare the monthly windows'
-sum with the unfiltered total (22,412) and fall back to keyword-free paging by `LicenseNumber.keyword` in both
-sort directions if rows are missing.
+`src/ingest/saint-paul-licenses.ts`, stored, daily. It searches `SearchModule: 10` by `ApplicationDate` window,
+sorted by `LicenseNumber.keyword`, 100 rows a page. Each day it reads the last 45 days. Every 30 days, and on the
+first load, it reads every date from 1900-01-01, oldest first, so a license renewed during the pass moves to a
+window not yet read. A window whose `TotalFound` reaches the 10,000-row limit is split in half by date.
+
+- Rows are upserted by `CaseId` with `content_hash`.
+- A row whose search columns are unchanged is only marked seen (`fetched_at`).
+- A new or changed competency card gets one card detail call for the holder's name, at most 400 per run; a page
+  cut short is read again on the next run.
+- Business licenses need no detail call.
+- Card addresses (the holder's company, often written `MPLS`) are stored but not normalized.
+
+At the end of a full pass, licenses not seen get `removed_at`, but only when the rows seen in the pass are at least
+the unfiltered total (`SearchModule: 1`, `LicensesFound`). Otherwise the run fails with both counts and marks
+nothing removed. Whether every license has an `ApplicationDate`, and whether `ApplicationDateTo` includes its whole
+day as the permit search's `To` does, could not be checked live when this was built; that count guard is what
+shows either problem.
 
 ## Join keys
 

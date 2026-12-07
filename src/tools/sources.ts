@@ -109,6 +109,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Roseville permits (Accela Citizen Access)',
     url: 'https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building',
   },
+  'saint-paul-licenses': {
+    name: 'City of Saint Paul PAULIE licenses and competency cards',
+    url: 'https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search',
+  },
   'saint-paul-permits': {
     name: 'City of Saint Paul PAULIE permits',
     url: 'https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search',

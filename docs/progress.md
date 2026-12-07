@@ -1883,3 +1883,23 @@ PART 2 DISCOVERY COMPLETE
   rows are stamped at UTC midnight (off-sale `issueDate` 1475539200000), newer ones at a Central time, so one rule
   would shift one group by a day.
   Next: Part 2 ingestion, `saint-paul-licenses`.
+- 2026-12-07, Part 2 build: `saint-paul-licenses` ingestion (`src/ingest/saint-paul-licenses.ts`, daily). Searches
+  PAULIE licenses by application-date window, splitting any window that reaches the 10,000-row limit: the last 45
+  days each day, every date oldest first every 30 days and on the first load. Business licenses and competency cards
+  go to business_licenses; each new or changed card's holder (card detail, at most 400 calls a run) goes to
+  license_contacts and people_index `card_holder`; company and DBA to `business_licensee` and `business_dba` with
+  `stp-business:<BusinessId>`. Unchanged rows are only marked seen. Three pre-test verifiers (an `Address.City` type
+  error, an exact-10,000-row window, then coverage gaps and a page cut short by the detail-call limit, all fixed)
+  and one post-test verifier (PASS). `tests/saint-paul-licenses.test.ts`, `tests/saint-paul-permits.test.ts` and
+  `tests/ingest-scheduler.test.ts` 34 passed; `pnpm lint`, both typechecks and `pnpm local:smoke` pass. The
+  coverage command for the new file needed approval this session and was not run.
+  DECISION: live requests to PAULIE needed approval this session, so whether every license has an ApplicationDate
+  and whether `ApplicationDateTo` includes its whole day stay unchecked. A full pass that sees fewer licenses than
+  the unfiltered `LicensesFound` fails with both counts and marks nothing removed. The scheduler then keeps the old
+  cursor and repeats the pass each tick until the counts match. That is loud and safe; if it fires, add a fallback
+  (paging by license number) for the missing rows.
+  DECISION: competency card addresses (the holder's company, often written `MPLS`) are stored but get no
+  address_norm, so they never falsely join to parcels; only business licenses' Saint Paul premises are normalized.
+  DECISION: `detail_url` is set only for business licenses (`#/businessLicense/<CaseId>`, the route seen in the
+  Cottage Grove capture); the card page route is unconfirmed.
+  Next: Part 2 ingestion, the next verified source in the registry without ingestion.

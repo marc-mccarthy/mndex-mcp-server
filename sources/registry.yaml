@@ -2335,14 +2335,14 @@
   cost: free
   cost_model: free
   update_frequency: live (rows change the same day)
-  incremental_strategy: daily SearchModule 10 searches by one month of LicenseCriteria.ApplicationDate (moves on renewal; 3059 in November 2026, under the 10000-row paging limit) for the last 45 days, all months once a month with removed_at for dropped rows; upsert by CaseId with content_hash; competency card detail only for new or changed cards (holder name)
+  incremental_strategy: daily SearchModule 10 searches by LicenseCriteria.ApplicationDate window (moves on renewal; 3059 in November 2026), split in half when a window reaches the 10000-row paging limit, for the last 45 days; every 30 days all dates from 1900-01-01 oldest first, with removed_at for dropped rows only when the rows seen reach the unfiltered total; upsert by CaseId with content_hash; competency card detail only for new or changed cards (holder name)
   est_records: 22412 (2026-12-07)
   join_keys: MainParcel = Ramsey PIN, state_pin '27123-' || MainParcel (3 of 3 checked matched metrogis-parcels); CompanyName and DBA (name_norm); TaxID (Minnesota tax ID, often empty); BusinessId; competency card holder name (people_index) and Company (to dli-licenses, possible matches)
   sample_path: samples/saint-paul-licenses/
   fixture_path: fixtures/saint-paul-licenses.json
   status: verified
   priority: 2
-  notes: Same EnerGov API as saint-paul-permits, FilterModule 10. ModuleName 8 business licenses (liquor, food, tobacco and other DSI licenses, number like DSIBLLIQ-000182-2025) and 9 trade competency cards (ventilation, steam/hot water and others, master and journeyworker). Details - GET licenses/business/{CaseId} and GET licenses/professional/{CaseId} (holder FirstName, LastName, Company). License contacts answer 412 (not public). Not yet checked that every license has an ApplicationDate; the ingest chunk must compare the monthly sums with the unfiltered total. Mapped in docs/schema/normalized.md (Part 2).
+  notes: Same EnerGov API as saint-paul-permits, FilterModule 10. ModuleName 8 business licenses (liquor, food, tobacco and other DSI licenses, number like DSIBLLIQ-000182-2025) and 9 trade competency cards (ventilation, steam/hot water and others, master and journeyworker). Details - GET licenses/business/{CaseId} and GET licenses/professional/{CaseId} (holder FirstName, LastName, Company). License contacts answer 412 (not public). Not yet checked live that every license has an ApplicationDate; the ingestion's full pass fails rather than mark rows removed when it sees fewer licenses than the unfiltered total. Ingested by src/ingest/saint-paul-licenses.ts. Mapped in docs/schema/normalized.md (Part 2).
 - id: courtlistener
   name: CourtListener Bulk Data (Free Law Project) - federal District of Minnesota and Minnesota appellate dockets and opinions
   agency: Free Law Project (non-profit), from federal PACER and Minnesota appellate court publications

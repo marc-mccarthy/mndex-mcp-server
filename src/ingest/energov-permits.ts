@@ -28,7 +28,7 @@ export const MAX_DETAILS_PER_RUN = 400;
 const WRITE_CHUNK = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-interface SearchAddress {
+export interface SearchAddress {
   AddressLine1?: string | null;
   AddressLine2?: string | null;
   PreDirection?: string | null;
@@ -177,7 +177,7 @@ function localDate(site: EnergovSite, value: string | null, field: string, permi
   return trimmed.slice(0, 10);
 }
 
-function street(address: SearchAddress | null): { full: string | null; withoutUnit: string | null } {
+export function street(address: SearchAddress | null): { full: string | null; withoutUnit: string | null } {
   if (address === null) return { full: null, withoutUnit: null };
   const parts = [address.AddressLine1, address.PreDirection, address.AddressLine2, address.StreetTypeName, address.PostDirection];
   // Some imported legacy permits keep their street only in FullAddress.

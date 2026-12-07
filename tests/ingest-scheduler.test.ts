@@ -67,6 +67,7 @@ describe('runIngest', () => {
       'roseville-permits',
       'mmb-transparency',
       'minneapolis-licenses',
+      'saint-paul-licenses',
     ]);
   });
 
