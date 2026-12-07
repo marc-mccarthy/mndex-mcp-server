@@ -1,6 +1,6 @@
 # City of Minnetonka Bid Postings
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-07
 
 The City of Minnetonka lists its open construction bids on one Granicus (Vision) content page, as accordion
 items holding the full Advertisement for Bids. Bids are submitted on QuestCDN, which the page names by bid
@@ -52,3 +52,13 @@ overview in an `<h3>`), so the parser must key on text, not position.
 2026 Minnetonka bids (sidewalks, a force main), so roughly 5 to 10 a year. Incremental: fetch the page daily; key by city project number (or the accordion `id` when it has
 none); mark items that disappear as removed. Join keys: city project number, QuestCDN document number, agency.
 Minnetonka is not among the agencies `connex` lists by count.
+
+## Ingestion
+
+`src/ingest/minnetonka-bids.ts` reads the accordion daily and skips the "Active Bids" placeholder ("None at this
+time."). Each bid is keyed by city project number (else `item:<accordion id>`), with the project number in
+`agency_number`, the QuestCDN number in `questcdn_id`, the contact as published, and the overview, bid number,
+deadline, location and quantities in `description`. A deadline with a year becomes `due_at` (or `due_text` with no
+time) and closes the bid once past; one with no year stays only in the description. Unlisted bids are marked
+removed; a page with no accordion widget throws. Akamai's 403 to a plain fetch is recorded as the source's
+`last_error` until the city allows MNdex.

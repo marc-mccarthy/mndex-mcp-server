@@ -23,6 +23,7 @@ import { mapleGroveBids } from './maple-grove-bids.js';
 import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
+import { minnetonkaBids } from './minnetonka-bids.js';
 import { mndotLettings } from './mndot-lettings.js';
 import { moorheadPermits } from './moorhead-permits.js';
 import { isoSeconds } from './normalize.js';
@@ -86,6 +87,7 @@ export const SOURCES: IngestSource[] = [
   coonRapidsBids,
   eaganBids,
   burnsvilleBids,
+  minnetonkaBids,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

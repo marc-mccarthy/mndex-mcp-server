@@ -56,6 +56,7 @@ describe('runIngest', () => {
       'coon-rapids-bids',
       'eagan-bids',
       'burnsville-bids',
+      'minnetonka-bids',
     ]);
   });
 

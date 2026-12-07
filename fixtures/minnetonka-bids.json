@@ -1,31 +1,3 @@
 {
-  "items": [
-    {
-      "accordion_id": "2099ExampleStreetReconstruction",
-      "title": "2099 Example Street Reconstruction",
-      "city_project_number": "99901",
-      "bid_number": "2099-001-ENG",
-      "bid_deadline": "1 p.m. local time on Thursday, March 12, 2099",
-      "location": "Bids will be opened at Example City Hall, 100 Example Blvd., Example, MN",
-      "overview": "Bids will be received electronically at the QuestCDN bidding site and will then be opened publicly and read aloud for the furnishing of all labor, material and equipment for construction of the following approximate major quantities:",
-      "quantities": [
-        { "item": "Example Wearing Course Mix", "quantity": "1000", "unit": "Ton" },
-        { "item": "Example Concrete Curb and Gutter", "quantity": "500", "unit": "Lin Ft" }
-      ],
-      "questcdn_document_number": "99999991",
-      "contact": "Example Engineer, Example Engineering, 555-555-0100"
-    },
-    {
-      "accordion_id": "ExampleTrail",
-      "title": "Example Trail",
-      "city_project_number": "99902",
-      "bid_number": null,
-      "bid_deadline": "10 a.m. local time on Tuesday, April 7, 2099",
-      "location": "Bids will be opened at Example City Hall, 100 Example Blvd., Example, MN",
-      "overview": "Bids will be received electronically at the QuestCDN bidding site.",
-      "quantities": [{ "item": "Example Bituminous Trail", "quantity": "2000", "unit": "Sq Yd" }],
-      "questcdn_document_number": "99999992",
-      "contact": null
-    }
-  ]
+  "page_html": "<h2>Active Bids</h2>\n<div aria-label=\"Accordion\" class=\" content_area clearfix\" id=\"widget_9999\" role=\"region\"><div class=\"accordion_widget mn-accordion\"><div class='accordion-item' id='2099ExampleStreetReconstruction' data-index='1'><div class='accordion-heading' tabindex='0' aria-expanded='true' role='button'><div class='title'>2099 Example Street Reconstruction</div><div class='icon'><i class='arrow right' role='presentation'></i></div></div>\n<div class='accordion-content' aria-hidden='true' visibility='hidden'><div class='inner-content'><p>City project number 99901</p>\n<p>Bid number 2099-001-ENG</p>\n<h3>Bid Deadline</h3>\n<p>1 p.m. local time on Thursday, March 12, 2099</p>\n<h3>Location</h3>\n<p>Bids will be opened at Example City Hall, 100 Example Blvd., Example, MN</p>\n<p><a href=\"http://www.questcdn.com/\" target=\"_blank\" rel=\"noopener\">Submit bids online.</a></p>\n<h3>Overview</h3>\n<p>Bids will be received electronically at the <a href=\"http://www.questcdn.com/\">QuestCDN bidding site </a>and will then be opened publicly for the following approximate major quantities:</p>\n<h3>Quantities</h3>\n<table style=\"width: 100%;\" class=\"tableData\">\n<tbody>\n<tr><td class=\"\"><span class=\"tableData\">&nbsp;Item</span></td><td><span class=\"tableData\">&nbsp;Quantity</span></td><td><span class=\"tableData\">&nbsp;Unit</span></td></tr>\n<tr><td><span class=\"tableData\">&nbsp;Example Wearing Course Mix</span></td><td><span class=\"tableData\">&nbsp;1000</span></td><td><span class=\"tableData\">&nbsp;Ton</span></td></tr>\n<tr><td><span class=\"tableData\">&nbsp;Example Concrete Curb and Gutter</span></td><td><span class=\"tableData\">&nbsp;500</span></td><td><span class=\"tableData\">&nbsp;LIN FT</span></td></tr>\n</tbody>\n</table>\n<p>Digital copies of the Bidding Documents are available at <a href=\"http://www.questcdn.com/\">www.questcdn.com</a>. These documents may be downloaded by entering bid document No. 99999991 on the SEARCH PROJECTS page.</p>\n<p>Contractors may examine the plans at Example City Hall.</p>\n<h3>Inquiries</h3>\n<p>Contact&nbsp;<a href=\"mailto:&#101;&#120;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#99;&#111;&#109;\">Example Engineer,</a> PE - Project Engineer, 555-555-0100.</p>\n<p><br />\n</p></div></div></div>\n<div class='accordion-item' id='ExampleTrail' data-index='2'><div class='accordion-heading' tabindex='0' aria-expanded='true' role='button'><div class='title'>Example Trail</div><div class='icon'><i class='arrow right' role='presentation'></i></div></div>\n<div class='accordion-content' aria-hidden='true' visibility='hidden'><div class='inner-content'><p>City Project number 99902</p>\n<h3>Bid Deadline</h3>\n<p>10 a.m. local time, Tuesday, April 7</p>\n<h3>Contact&nbsp;</h3>\n<p>Direct inquiries to <a href=\"mailto:&#101;&#120;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#99;&#111;&#109;\">Example Consultant, Example &amp; Partners</a>, 555-555-0101. No questions will be answered within 48 hours of bid opening.</p>\n<h3>Overview</h3>\n<h3><span style=\"font-size: 13px;\">Bids will be received electronically at the QuestCDN bidding site.</span></h3>\n<h3>Quantities</h3>\n<table class=\"tableData\"><tbody>\n<tr><td class=\"\" style=\"\">&nbsp;Item</td><td><span class=\"tableData\">&nbsp;Quantity</span></td><td><span class=\"tableData\">&nbsp;Unit</span></td></tr>\n<tr><td><span class=\"tableData\">&nbsp;Example Bituminous Trail</span></td><td><span class=\"tableData\">&nbsp;2,000</span></td><td><span class=\"tableData\">&nbsp;Square Yards</span></td></tr>\n</tbody></table>\n<p>These documents may be downloaded by entering bid document No. 99999992 on the SEARCH PROJECTS page.</p>\n<h3></h3>\n<p>The city reserves the right to accept or reject any or all bids.</p></div></div></div>\n</div></div>\n    <script>\n        $(function () { var accordionElement = $(\"#widget_9999 .accordion_widget\").get(0); });\n    </script>\n<footer><p>Contact Us</p><p>Example City Hall</p></footer>"
 }

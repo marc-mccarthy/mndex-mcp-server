@@ -1323,3 +1323,16 @@ PART 1 DISCOVERY COMPLETE
   DECISION: the RFP PDFs (1.4 MB each, 10-second crawl delay) are not fetched, so `due_text` stays empty; the city
   takes an RFP down when it closes, so listed means open and removal marks the close.
   Next: `minnetonka-bids`, `st-louis-park-bids`, `moorhead-bids`.
+- 2026-12-07, Part 1 build: `minnetonka-bids` ingestion chunk. `src/ingest/minnetonka-bids.ts` reads the City of
+  Minnetonka bid postings accordion daily, skipping the "Active Bids / None at this time." placeholder: each bid keyed
+  by city project number (else `item:<accordion id>`), project number as `agency_number`, QuestCDN bid document
+  number as `questcdn_id`, contact as published, and overview, bid number, deadline, location and quantities in the
+  description; the deadline is read with Rochester's `dueDate` (closed once past); a deadline with no year stays only
+  in the description. Unlisted bids marked removed; a page with no accordion widget throws. Fixture rewritten as a
+  synthetic `page_html`; checked against both saved pages (live: none; 2026-03-14 Wayback copy: 25609 and 26305).
+  50 tests pass (minnetonka-bids, ingest-scheduler, rochester-bids, new-bids, search-bids); lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused. Verifier: pre-test
+  PASS (coverage nit taken: edge-branch tests added; one restating comment removed); post-test PASS.
+  NEEDS-HUMAN: minnetonka-bids: the city's Akamai returns 403 to plain HTTP, so the Worker's fetch will likely record
+  HTTP 403 as `last_error`; ask the City of Minnetonka to allow MNdex's User-Agent (MNdex does not evade bot checks).
+  Next: `st-louis-park-bids`, `moorhead-bids`.
