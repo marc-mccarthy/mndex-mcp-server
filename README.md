@@ -57,7 +57,10 @@ by payee name (as possible matches), year or minimum amount; `mndex_environmenta
 stormwater, tanks, leak sites, cleanups) by name or address (as possible matches), parcel id, city, county, program
 or active flag; `mndex_rental_licenses` lists city rental licenses, most units first, by owner or contact name (as
 possible matches), address, parcel id, city, county, minimum units or status, each with the parcel's owner,
-taxpayer and market value. Each record comes
+taxpayer and market value; `mndex_upcoming_meetings` lists public meetings from a date onward, soonest first:
+legislative committee hearings with their bills, county and city board agendas and minutes, and state board
+meetings and hearings from the State Register, by board or committee name, title or agenda words, dates, chamber,
+county or city. Each record comes
 with its source name, link and as-of date.
 
 ## Use

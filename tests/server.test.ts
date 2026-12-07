@@ -53,6 +53,7 @@ describe('mndex_status', () => {
       'mndex_vendor_payments',
       'mndex_environmental_sites',
       'mndex_rental_licenses',
+      'mndex_upcoming_meetings',
       'mndex_watch_add',
       'mndex_watch_list',
       'mndex_watch_remove',

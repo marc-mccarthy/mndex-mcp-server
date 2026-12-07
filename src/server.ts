@@ -18,6 +18,7 @@ import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js'
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
+import { upcomingMeetings, upcomingMeetingsInput } from './tools/upcoming-meetings.js';
 import { vendorPayments, vendorPaymentsInput } from './tools/vendor-payments.js';
 import {
   alertWebhook,
@@ -318,6 +319,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => rentalLicenses(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_upcoming_meetings',
+    {
+      title: 'Upcoming meetings',
+      description:
+        'Minnesota public meetings from a date (default today) onward, soonest first: legislative committee hearings with agenda and bills, county and city board agendas and minutes (Washington and Anoka counties, Maple Grove, St. Cloud), and state board meetings and public hearings from the State Register. Filter by board or committee name words, title or agenda words, date window, legislative chamber, county FIPS or city. Each meeting carries its time, location, links, source name and as-of date.',
+      inputSchema: upcomingMeetingsInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => upcomingMeetings(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

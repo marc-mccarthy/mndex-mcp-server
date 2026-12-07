@@ -2303,3 +2303,12 @@ PART 3 DISCOVERY COMPLETE
   checks it, and `mndex_status` shows any error.
   Both verifiers passed; 17 tests, lint, typechecks and `pnpm local:smoke` pass.
   Next: Part 3 build, the Part 3 tools (docs/tool-ideas.md), starting with upcoming_meetings.
+- 2026-12-07, Part 3 build: `mndex_upcoming_meetings` (`src/tools/upcoming-meetings.ts`): meetings from a date
+  (default today in Minnesota) onward, soonest first, with each meeting's bills, filtered by body name, title or
+  agenda words, date window, chamber, county FIPS or city, paged by `(meeting_date, id)`. Tests in
+  tests/upcoming-meetings.test.ts. The first pre-test verifier found leaked bill ids and a test seeding bug (fixed);
+  the second failed only on Biome formatting, which VERIFICATION step 4 fixed, as for `civicplus-agendas`. The
+  after-tests verifier passed; 14 tests, lint, typechecks and `pnpm local:smoke` pass.
+  DECISION: the stored tools (`upcoming_meetings`, then `bill_hearings`) come before the live ones despite their
+  rank, since they need no live_cache fetch code; the live tools follow in rank order.
+  Next: Part 3 build, `bill_hearings`, then `road_conditions` (the first live tool, with the live_cache helper).
