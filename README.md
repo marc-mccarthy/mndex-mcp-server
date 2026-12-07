@@ -23,7 +23,7 @@ license export. `pnpm discover` runs discovery and then the build for each part 
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server has eleven read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
+server has twelve read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
 fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
 county, city, category, type or keyword; `mndex_search_bids` searches open and past bids by those filters
 plus status, due-date window and bid number; `mndex_license_changes` lists DLI licenses added, changed,
@@ -40,7 +40,10 @@ and the solicitation, filtered by agency, awardee or bidder name, title words an
 `mndex_person_records` lists every record where a name appears in its published role (parcel owner or
 taxpayer, license holder, permit party, awardee, bidder or food facility), as possible matches; `mndex_inspection_history`
 lists Minneapolis food inspections newest first, with score and every violation, by facility name, food
-license number, address or parcel id. Each record comes with its source name, link and as-of date.
+license number, address or parcel id; `mndex_business_profile` shows one business by name: city and state business
+licenses with their published owners, officers and contacts, state contracts and bid awards, state payments by
+budget year, DLI licenses, MPCA environmental sites and permits pulled, all as possible matches. Each record comes
+with its source name, link and as-of date.
 
 ## Use
 

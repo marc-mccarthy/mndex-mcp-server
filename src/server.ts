@@ -2,6 +2,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Access } from './billing/metering.js';
 import type { Env } from './env.js';
 import { alerts, alertsInput } from './tools/alerts.js';
+import { businessProfile, businessProfileInput } from './tools/business-profile.js';
 import { contractAwardsFor, contractAwardsForInput } from './tools/contract-awards-for.js';
 import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { inspectionHistory, inspectionHistoryInput } from './tools/inspection-history.js';
@@ -234,6 +235,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => inspectionHistory(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_business_profile',
+    {
+      title: 'Business profile',
+      description:
+        'One Minnesota business by name (whole name or first words, as possible matches): city and state business licenses with their published owners, officers and contacts, state contracts and bid awards, state payments by budget year, DLI licenses, MPCA environmental sites and permits pulled as contractor. Each row carries its source name, link and as-of date.',
+      inputSchema: businessProfileInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => businessProfile(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

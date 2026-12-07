@@ -2017,3 +2017,15 @@ PART 2 DISCOVERY COMPLETE
   Every verified Part 2 source now has ingestion; the needs-human ones (`sos-business-data`, `mn-licensing-boards`,
   `commerce-licenses`, `age-liquor-licenses`, `courtlistener`, `duluth-licenses`) wait on their NEEDS-HUMAN lines.
   Next: Part 2 tools in docs/tool-ideas.md rank order, starting with `business_profile`.
+- 2026-12-07, Part 2 build: `business_profile` tool (`src/tools/business-profile.ts`, `mndex_business_profile`). One
+  business by name (whole name or first words): business_licenses matched by name, DBA or a license_contacts name
+  (`matched_by`), each with its published contacts; contracts (contract_awards by awardee, state contracts and bid
+  awards); payments by budget year; DLI licenses; MPCA environmental sites; permits by contractor name. Each section
+  has `more` past `limit` (up to 25), each row its source name, link and as-of date; all are possible matches. One
+  pre-test verifier (PASS) and one post-test verifier (PASS; notes on thinner `more` and removed-row coverage for
+  some sections, which follow the same tested pattern). `tests/business-profile.test.ts` and `tests/server.test.ts`
+  14 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  DECISION: rows are not grouped into one entity; each carries its source's own id (`business_ref`, license number,
+  `site_id`) so a caller can group them, and the notice says only those ids join rows. It reads the record tables
+  directly rather than people_index, as each section needs its own row fields.
+  Next: Part 2 tools, `state_contracts`.
