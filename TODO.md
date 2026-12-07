@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-035
+Next ID: T-038
 
 ## Launch (owner)
 
@@ -105,6 +105,14 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       refused; fixed by a per-site agent in `src/ingest/fetch.ts`), and `eagan-bids` (agent refused, same fix) and
       `mndot-lettings` (connection lost). `minnetonka-bids` and `st-louis-park-bids`
       are 403s (T-009). Fix: skip and count bad records, report them in `mndex_status`, re-run each live.
+- [ ] T-035 @ai `rows_skipped` and `last_warning` show only the last tick, so a pass that skips records on one
+      tick and finishes on another reports too few. Keep per-pass totals in `ingest_state` with an `in_pass` flag
+      (a cursor alone cannot tell a paused pass from a finished one), reset when a pass starts.
+- [ ] T-036 @ai The Accela search runner (Maplewood and Roseville permits; Maplewood, Roseville and Rochester
+      licenses) calls `skip()` with nothing else counted as read, so a tick whose only record is skipped fails the
+      whole source. Count each record read (`countRead`), with a test.
+- [ ] T-037 @ai `moorhead-permits` marks a skipped post loaded. Safe mid-year (the next post repeats the year to
+      date), but a skipped last post of a year loses December. Leave a skipped post unloaded, like Burnsville.
 
 ## Ideas
 
