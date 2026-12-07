@@ -98,11 +98,15 @@ first and last name, business name. CSV columns: `Date`, `Permit Number`, `Permi
 (about 13 listings; folders have `type` 0 and their `entryId` is the folder id, checked live on 2026-12-06), then
 fetches each `Detail Report Spreadsheet` (xlsx) not yet loaded or whose modified date (`data[9]`) changed, oldest
 month first (a permit listed again in a later month keeps the later row), and upserts by `Permit ID` with
-`content_hash`, resuming mid-file across ticks. `source_as_of` is the file's modified date. Permits are never
+`content_hash`, resuming mid-file across ticks. `source_as_of` is the file's modified date. A file never replaces a
+permit, its contacts or its people_index rows written from a file with a later modified date, so a file read late
+cannot undo a newer one; an earlier month whose file was modified later wins over a later month. Permits are never
 marked removed, since each file holds one month's issued permits. The older `xls` files (BIFF) need a reader the
 Worker does not have and are skipped. A spreadsheet without the expected header is skipped and counted in
 `rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a permit with no ID or
-a non-numeric date or valuation is skipped and counted.
+a non-numeric date or valuation is skipped and counted. The cursor lists such a file under `skipped`. When it fails
+again on a later pass, it also counts as read, so it alone never fails the run. A file that fails for the first time
+counts in full, so a changed layout still fails the run.
 
 A Worker can read the xlsx with no library: it is a zip of XML parts (`xl/sharedStrings.xml`,
 `xl/worksheets/sheet1.xml`) deflated with method 8, which `DecompressionStream('deflate-raw')` inflates

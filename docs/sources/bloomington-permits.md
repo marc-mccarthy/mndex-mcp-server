@@ -76,8 +76,12 @@ plumbing, mechanical, electrical or demolition permits.
   city may re-post a month under a new URL; the upsert absorbs duplicates. A file replaced at the same URL is
   not read again (the page gives no modified date). A file without the expected columns is skipped and counted
   in `rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a row with no
-  permit number or a non-numeric date or valuation is skipped and counted. Nothing is marked removed. The tenant goes to
-  `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
+  permit number or a non-numeric date or valuation is skipped and counted. The cursor lists such a file under
+  `skipped`. When it fails again on a later pass, it also counts as read, so it alone never fails the run. A file
+  that fails for the first time counts in full, so a changed layout still fails the run. `source_as_of` is the
+  file's `Last-Modified`. A file read late never replaces a permit or its tenant written from a file with a later
+  `Last-Modified`; when either file has no `Last-Modified`, the later load wins. Nothing is marked removed. The
+  tenant goes to `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
 - Join to parcels by normalized address to `metrogis-parcels` (Hennepin County). Not checked yet.
 - No contractor name, so these permits do not feed `contractor_profile`; they do feed `property_profile` and
   new-construction alerts by value.

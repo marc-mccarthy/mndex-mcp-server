@@ -84,11 +84,15 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
   New Homes link is marked done. Nothing is marked removed, since each report is year to date. Each cell is
   its own string; the headings are centered, so the contractor and address columns split halfway between
   the CONTRACTOR and ADDRESS headings, and the parcel number (found by its shape) splits the address from the
-  legal description. `source_as_of` is the memo date. An owner-builder (`SELF (<names>)`) is stored as the
-  permit's owner, not its contractor. A starred row number is read like any other, and a note line that starts
-  with `*` is left out. A report with any other line it cannot place is skipped and counted in `rows_skipped`, and its
-  post is not marked loaded, so each later pass tries it again (the last post of a year has no later post that
-  repeats its permits); a permit with an unreadable date is skipped and counted.
+  legal description. `source_as_of` is the memo date, or empty when the memo has none. An owner-builder
+  (`SELF (<names>)`) is stored as the permit's owner, not its contractor. A starred row number is read like any
+  other, and a note line that starts with `*` is left out. A report with any other line it cannot place is skipped
+  and counted in `rows_skipped`, and its post is not marked loaded, so each later pass tries it again (the last post
+  of a year has no later post that repeats its permits); a permit with an unreadable date is skipped and counted.
+  The cursor lists such a post under `skipped`. When it fails again on a later pass, it also counts as read, so it
+  alone never fails the run. A report that fails for the first time counts in full, so a changed layout still fails
+  the run. A report read late never replaces a permit, its contacts or its people_index rows written from a report
+  with a later memo date; when either memo has no date, the later load wins.
 - BPV: optional; store month totals if a tool needs city-level trends.
 
 ## Join keys

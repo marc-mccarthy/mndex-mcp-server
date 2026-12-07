@@ -403,7 +403,7 @@ describe('burnsvillePermits', () => {
     const files = { [DECEMBER.url]: [['Total', '', '', '', '', '', '$ 9.00']], [JANUARY.url]: [...FIXTURE.report.rows, badDate] };
     const ctx = context(createTestDb(), fakeSite(PAGE_HTML, files).fetch, NOW);
     const result = await ingest(ctx);
-    expect(result).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2099-01'] }), rowsChanged: 3 });
+    expect(result).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2099-01'], skipped: ['2098-12'] }), rowsChanged: 3 });
     expect(ctx.skips).toEqual({
       checked: 6,
       skipped: 2,
@@ -415,11 +415,11 @@ describe('burnsvillePermits', () => {
     const db = createTestDb();
     const files = { [DECEMBER.url]: [['Total', '', '', '', '', '', '$ 9.00']], [JANUARY.url]: FIXTURE.report.rows };
     const first = await ingest(context(db, fakeSite(PAGE_HTML, files).fetch, NOW));
-    expect(first.cursor).toBe(JSON.stringify({ loaded: ['2099-01'] }));
+    expect(first.cursor).toBe(JSON.stringify({ loaded: ['2099-01'], skipped: ['2098-12'] }));
 
     const site = fakeSite(PAGE_HTML, files);
     const again = context(db, site.fetch, LATER, { cursor: first.cursor, firstLoad: false });
-    expect(await ingest(again)).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2099-01'] }) });
+    expect(await ingest(again)).toMatchObject({ done: true, cursor: first.cursor });
     expect(site.urls.filter((url) => url === DECEMBER.url)).not.toHaveLength(0);
     expect(site.urls).not.toContain(JANUARY.url);
     expect(again.skips).toMatchObject({ skipped: 1, first: expect.stringContaining(DECEMBER.url) });
@@ -428,6 +428,16 @@ describe('burnsvillePermits', () => {
     files[DECEMBER.url] = permits(1);
     const fixed = await ingest(context(db, fakeSite(PAGE_HTML, files).fetch, LATER, { cursor: first.cursor, firstLoad: false }));
     expect(fixed.cursor).toBe(JSON.stringify({ loaded: ['2098-12', '2099-01'] }));
+  });
+
+  it('counts a newly unreadable month in full, however many months loaded before, so a changed layout fails the run', async () => {
+    const files = { [FEBRUARY.url]: [['Total', '', '', '', '', '', '$ 9.00']] };
+    const cursor = JSON.stringify({ loaded: ['2098-12', '2099-01'] });
+    const ctx = context(createTestDb(), fakeSite(`${FEBRUARY_LINK}${PAGE_HTML}`, files).fetch, LATER, { cursor, firstLoad: false });
+    const result = await ingest(ctx);
+    expect(ctx.skips).toMatchObject({ checked: 1, skipped: 1 });
+    expect(tooManySkipped(ctx.skips as Skips)).toBe(true);
+    expect(result.cursor).toBe(JSON.stringify({ loaded: ['2098-12', '2099-01'], skipped: ['2099-02'] }));
   });
 
   it('replaces a permit contact when a reread report changes it, and drops it for an owner', async () => {

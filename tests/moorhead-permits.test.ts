@@ -15,6 +15,7 @@ import {
   toPermit,
 } from '../src/ingest/moorhead-permits.js';
 import { readPdfText, textLines } from '../src/ingest/pdf.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 import { type ReportPage, reportPdf } from './pdf-file.js';
@@ -400,14 +401,97 @@ describe('moorheadPermits', () => {
     const site = fakeSite(pages, { [JANUARY_PDF]: report(), [FEBRUARY_PDF]: [[...HEADER, [[38, 'DUPLEX:']], [[38, 'Total: 4']]]] });
     const ctx = context(createTestDb(), site.fetch, NOW);
     const result = await ingest(ctx);
-    expect(result).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST] }), rowsChanged: 4 });
+    expect(result).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST], skipped: [FEBRUARY_POST] }), rowsChanged: 4 });
     expect(ctx.skips).toMatchObject({ skipped: 1, first: `${SOURCE_ID}: ${FEBRUARY_PDF} has a line "Total: 4" outside every permit row` });
     const next = context(createTestDb(), site.fetch, NOW, { cursor: result.cursor });
-    expect(await ingest(next)).toEqual({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST] }), rowsChanged: 0 });
+    expect(await ingest(next)).toEqual({ done: true, cursor: result.cursor, rowsChanged: 0 });
     expect(next.skips).toMatchObject({ checked: 2, skipped: 1 });
   });
 
-  it('uses the run time as of when the memo has no date', async () => {
+  it('counts a newly unreadable report in full, however many posts loaded before, so a changed layout fails the run', async () => {
+    const pages = {
+      [NEWS_LIST]: listHtml([FEBRUARY_POST, JANUARY_POST]),
+      [FEBRUARY_POST]: postHtml([{ href: FEBRUARY_PDF, text: 'New Homes Report' }]),
+    };
+    const site = fakeSite(pages, { [FEBRUARY_PDF]: [[...HEADER, [[38, 'DUPLEX:']], [[38, 'Total: 4']]]] });
+    const ctx = context(createTestDb(), site.fetch, LATER, {
+      firstLoad: false,
+      cursor: JSON.stringify({ loaded: [OLDER_POST, JANUARY_POST] }),
+    });
+    const result = await ingest(ctx);
+    expect(ctx.skips).toMatchObject({ checked: 1, skipped: 1 });
+    expect(tooManySkipped(ctx.skips as Skips)).toBe(true);
+    expect(result.cursor).toBe(JSON.stringify({ loaded: [OLDER_POST, JANUARY_POST], skipped: [FEBRUARY_POST] }));
+  });
+
+  it('never lets a report read late overwrite a newer report, its contacts or its people', async () => {
+    const db = createTestDb();
+    const marchPost = `${BASE}/news/posts/march-2099-building-housing-update/`;
+    const marchPdf = 'https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/aaaa0005/march-new-homes-2099.pdf';
+    const dated = (date: string, rows: Record<string, string[][]>): ReportPage[] => [
+      [[[355.8, 'MEMORANDUM']], [[358.8, date]], ...HEADER, ...sections(rows), [[476.5, ' ']]],
+    ];
+    const pages = {
+      [NEWS_LIST]: listHtml([marchPost, FEBRUARY_POST]),
+      [FEBRUARY_POST]: postHtml([{ href: FEBRUARY_PDF, text: 'New Homes Report' }]),
+      [marchPost]: postHtml([{ href: marchPdf, text: 'New Homes Report' }]),
+    };
+    const pdfs: Record<string, ReportPage[]> = {
+      [FEBRUARY_PDF]: [[...HEADER, [[38, 'DUPLEX:']], [[38, 'Total: 4']]]],
+      [marchPdf]: dated('April 2, 2099', {
+        DUPLEX: [
+          ['1', '02/10/99', 'PB99-0001', 'MARCH HOMES', '1 A ST', '58.903.0010', 'LOT 1', '$300.00'],
+          ['2', '02/11/99', 'PB99-0002', '', '2 A ST', '58.903.0020', 'LOT 2', '$200.00'],
+        ],
+      }),
+    };
+    const first = await ingest(context(db, fakeSite(pages, pdfs).fetch, NOW));
+    expect(first.rowsChanged).toBe(2);
+
+    pdfs[FEBRUARY_PDF] = dated('March 2, 2099', {
+      DUPLEX: [
+        ['1', '02/10/99', 'PB99-0001', 'FEBRUARY HOMES', '1 A ST', '58.903.0010', 'LOT 1', '$100.00'],
+        ['2', '02/11/99', 'PB99-0002', 'SELF (ROE RICHARD)', '2 A ST', '58.903.0020', 'LOT 2', '$200.00'],
+        ['3', '02/12/99', 'PB99-0003', 'ONLY FEBRUARY LLC', '3 A ST', '58.903.0030', 'LOT 3', '$50.00'],
+      ],
+    });
+    const late = await ingest(context(db, fakeSite(pages, pdfs).fetch, LATER, { firstLoad: false, cursor: first.cursor }));
+    expect(late).toEqual({ done: true, cursor: JSON.stringify({ loaded: [marchPost, FEBRUARY_POST] }), rowsChanged: 1 });
+    const permits = await db
+      .prepare('SELECT source_record_id, contractor_name, valuation_cents, source_as_of, changed_at FROM permits ORDER BY 1')
+      .all();
+    expect(permits.results).toEqual([
+      {
+        source_record_id: 'PB99-0001',
+        contractor_name: 'MARCH HOMES',
+        valuation_cents: 30_000,
+        source_as_of: '2099-04-02',
+        changed_at: NOW,
+      },
+      { source_record_id: 'PB99-0002', contractor_name: null, valuation_cents: 20_000, source_as_of: '2099-04-02', changed_at: NOW },
+      {
+        source_record_id: 'PB99-0003',
+        contractor_name: 'ONLY FEBRUARY LLC',
+        valuation_cents: 5_000,
+        source_as_of: '2099-03-02',
+        changed_at: LATER,
+      },
+    ]);
+    const contacts = await db
+      .prepare('SELECT p.source_record_id, c.name FROM permit_contacts c JOIN permits p ON p.id = c.permit_id ORDER BY 1')
+      .all();
+    expect(contacts.results).toEqual([
+      { source_record_id: 'PB99-0001', name: 'MARCH HOMES' },
+      { source_record_id: 'PB99-0003', name: 'ONLY FEBRUARY LLC' },
+    ]);
+    const people = await db.prepare('SELECT name, source_as_of FROM people_index ORDER BY name').all();
+    expect(people.results).toEqual([
+      { name: 'MARCH HOMES', source_as_of: '2099-04-02' },
+      { name: 'ONLY FEBRUARY LLC', source_as_of: '2099-03-02' },
+    ]);
+  });
+
+  it('stores no as of when the memo has no date', async () => {
     const db = createTestDb();
     const pdf: ReportPage[] = [
       [...HEADER, ...sections({ DUPLEX: [['1', '01/30/99', 'PB99-0010', '', '1 A ST', '58.903.0010', '', '$2.00']] })],
@@ -415,7 +499,7 @@ describe('moorheadPermits', () => {
     const site = fakeSite({ [NEWS_LIST]: listHtml([JANUARY_POST]), [JANUARY_POST]: postHtml(FIXTURE.post.links) }, { [JANUARY_PDF]: pdf });
     expect((await ingest(context(db, site.fetch, NOW))).rowsChanged).toBe(1);
     expect(await db.prepare('SELECT source_as_of, contractor_name FROM permits').first()).toEqual({
-      source_as_of: NOW,
+      source_as_of: null,
       contractor_name: null,
     });
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permit_contacts').first()).toEqual({ n: 0 });

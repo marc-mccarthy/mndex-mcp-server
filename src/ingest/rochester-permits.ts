@@ -1,5 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
-import { BadRecord, countRead, readEach, readOneAsync } from './skips.js';
+import { BadRecord, readEach, readOrRetry } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -72,11 +72,16 @@ interface SheetFile {
   asOf: string;
 }
 
-// `loaded` maps each loaded file's entry id to its modified time; `pending` holds a load in progress.
+// `loaded` maps each loaded file's entry id to its modified time; `skipped` lists the entry id of each file that could
+// not be read; `pending` holds a load in progress.
 interface Cursor {
   loaded: Record<string, string>;
+  skipped?: string[];
   pending?: { queue: SheetFile[]; row: number };
 }
+
+// A file never replaces a permit a file modified later wrote, so a file read late cannot undo a newer one.
+const notNewerThan = (asOf: string) => `(${asOf} IS NULL OR permits.source_as_of IS NULL OR permits.source_as_of <= ${asOf})`;
 
 interface ListingEntry {
   name: string;
@@ -98,18 +103,20 @@ const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, so
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
+  WHERE ${notNewerThan('excluded.source_as_of')}
   RETURNING changed_at`;
 
-const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL)`;
+const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL)
+  AND ${notNewerThan('?3')}`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (${STALE})`;
 const CONTACTS_DELETE = `DELETE FROM permit_contacts WHERE permit_id IN (${STALE})`;
 const THIS_PERMIT = `FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1`;
 const CONTACT_INSERT = `INSERT INTO permit_contacts (source_id, permit_id, role, role_raw, name, name_norm, address)
-  SELECT source_id, id, ?2, ?3, ?4, ?5, ?6 ${THIS_PERMIT}
+  SELECT source_id, id, ?2, ?3, ?4, ?5, ?6 ${THIS_PERMIT} AND content_hash = ?7
   AND NOT EXISTS (SELECT 1 FROM permit_contacts c WHERE c.permit_id = permits.id AND c.role = ?2)`;
 const PEOPLE_INSERT = `INSERT INTO people_index
   (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id, source_as_of, first_seen_at)
-  SELECT ?2, ?3, ?4, ?5, 'permits', id, NULL, source_id, source_as_of, ?6 ${THIS_PERMIT}
+  SELECT ?2, ?3, ?4, ?5, 'permits', id, NULL, source_id, source_as_of, ?6 ${THIS_PERMIT} AND content_hash = ?7
   AND NOT EXISTS (SELECT 1 FROM people_index p WHERE p.record_table = 'permits' AND p.record_id = permits.id AND p.role = ?5)`;
 
 function text(value: string): string | null {
@@ -213,8 +220,8 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
     permit.owner?.address ?? null,
   ]);
   const statements = [
-    db.prepare(PEOPLE_DELETE).bind(id, hash),
-    db.prepare(CONTACTS_DELETE).bind(id, hash),
+    db.prepare(PEOPLE_DELETE).bind(id, hash, asOf),
+    db.prepare(CONTACTS_DELETE).bind(id, hash, asOf),
     db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   const contacts: [Party | null, 'contractor' | 'owner', string, string][] = [
@@ -224,10 +231,10 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
   for (const [contact, role, roleRaw, peopleRole] of contacts) {
     if (contact === null) continue;
     const norm = normalizeName(contact.name);
-    statements.push(db.prepare(CONTACT_INSERT).bind(id, role, roleRaw, contact.name, norm, contact.address));
+    statements.push(db.prepare(CONTACT_INSERT).bind(id, role, roleRaw, contact.name, norm, contact.address, hash));
     if (norm !== null) {
       const kind = isBusinessName(contact.name) ? 'business' : 'unknown';
-      statements.push(db.prepare(PEOPLE_INSERT).bind(id, contact.name, norm, kind, peopleRole, now));
+      statements.push(db.prepare(PEOPLE_INSERT).bind(id, contact.name, norm, kind, peopleRole, now, hash));
     }
   }
   return statements;
@@ -294,8 +301,8 @@ async function readSpreadsheet(context: IngestContext, file: SheetFile): Promise
   return readEach(context, sheetRecords(rows, file.name), toPermit);
 }
 
-// Oldest month first, so a permit listed again later keeps its newest row. Nothing is marked removed: each file
-// holds one month's issued permits, not a full list.
+// Oldest month first, so a permit listed again later keeps its newest row unless the earlier file is dated later
+// (notNewerThan). Nothing is marked removed: each file holds one month's issued permits, not a full list.
 export async function ingestRochesterPermits(context: IngestContext): Promise<IngestResult> {
   const cursor: Cursor = context.cursor === null ? { loaded: {} } : JSON.parse(context.cursor);
   let rowsChanged = 0;
@@ -306,13 +313,11 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
     cursor.pending = { queue, row: 0 };
   }
   const pending = cursor.pending;
-  // The files loaded before count as read, so a file skipped again is counted, not taken for a new layout.
-  countRead(context, Object.keys(cursor.loaded).length);
   while (pending.queue.length > 0) {
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
     // A file it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
-    const permits = await readOneAsync(context, () => readSpreadsheet(context, file));
+    const permits = await readOrRetry(context, cursor, String(file.entryId), () => readSpreadsheet(context, file));
     if (permits !== undefined) {
       for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();
@@ -324,7 +329,7 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
     pending.queue.shift();
     pending.row = 0;
   }
-  return { done: true, cursor: JSON.stringify({ loaded: cursor.loaded }), rowsChanged };
+  return { done: true, cursor: JSON.stringify({ loaded: cursor.loaded, skipped: cursor.skipped }), rowsChanged };
 }
 
 export const rochesterPermits: IngestSource = { id: SOURCE_ID, intervalHours: 24, run: ingestRochesterPermits };

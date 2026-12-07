@@ -336,6 +336,47 @@ describe('rochester-permits', () => {
     expect(JSON.parse(fixed.cursor as string).loaded).toHaveProperty(String(JAN_2018));
   });
 
+  it('counts a newly unreadable spreadsheet in full, however many loaded before, so a changed layout fails the run', async () => {
+    const site = await fakeWebLink();
+    site.files[JAN_2018] = await buildXlsx({ A1: 'Permit ID', B1: 'Issue Date', A2: 'R18-0001CB', B2: '43101' });
+    const loaded = { [SEPT_2026]: '10/6/2026 9:00:02 AM' };
+    const ctx = context(createTestDb(), site.fetch, LATER, JSON.stringify({ loaded }));
+    const result = await ingestRochesterPermits(ctx);
+    expect(ctx.skips).toMatchObject({ checked: 1, skipped: 1 });
+    expect(tooManySkipped(ctx.skips as Skips)).toBe(true);
+    expect(JSON.parse(result.cursor as string)).toEqual({ loaded, skipped: [String(JAN_2018)] });
+  });
+
+  it("never lets a spreadsheet read late overwrite a newer month's permit, contacts or people", async () => {
+    const site = await fakeWebLink();
+    const feb2018 = 1205;
+    site.folders[YEAR_2018_ID].push(doc('2018.02 Detail Report Spreadsheet', feb2018, 'xlsx', '3/5/2018 1:00:00 PM'));
+    const older = FIXTURE.olderDetailSheet;
+    const withRow = (row: Cells) => buildXlsx(sheetCells(older, [{ ...older.rows[0], ...row }]), 0);
+    site.files[feb2018] = await withRow({ M3: '7000', O3: 'FEB BUILDERS LLC' });
+    site.files[JAN_2018] = await buildXlsx({ A1: 'Permit ID', B1: 'Issue Date', A2: 'R17-0004CB', B2: '43108' });
+    const db = createTestDb();
+    const first = await ingestRochesterPermits(context(db, site.fetch, NOW, null));
+    expect(JSON.parse(first.cursor as string).loaded).not.toHaveProperty(String(JAN_2018));
+
+    site.files[JAN_2018] = await withRow({ P3: 'JAN OWNER LLC' });
+    const late = await ingestRochesterPermits(context(db, site.fetch, LATER, first.cursor));
+    expect(late).toMatchObject({ done: true, rowsChanged: 0 });
+    expect(JSON.parse(late.cursor as string).loaded).toHaveProperty(String(JAN_2018));
+    expect(
+      await rows(db, "SELECT contractor_name, valuation_cents, source_as_of, changed_at FROM permits WHERE permit_number = 'R17-0004CB'"),
+    ).toEqual([{ contractor_name: 'FEB BUILDERS LLC', valuation_cents: 700_000, source_as_of: '2018-03-05', changed_at: NOW }]);
+    expect(
+      await rows(
+        db,
+        `SELECT c.role, c.name FROM permit_contacts c JOIN permits p ON p.id = c.permit_id WHERE p.permit_number = 'R17-0004CB'`,
+      ),
+    ).toEqual([{ role: 'contractor', name: 'FEB BUILDERS LLC' }]);
+    expect(
+      await rows(db, `SELECT i.name, i.role FROM people_index i JOIN permits p ON p.id = i.record_id WHERE p.permit_number = 'R17-0004CB'`),
+    ).toEqual([{ name: 'FEB BUILDERS LLC', role: 'permit_contractor' }]);
+  });
+
   it('loads each monthly spreadsheet from 2018, oldest first, with contacts and people_index rows', async () => {
     const db = createTestDb();
     const site = await fakeWebLink();

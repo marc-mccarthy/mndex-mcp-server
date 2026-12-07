@@ -2,7 +2,7 @@ import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
-import { BadRecord, countRead, readEach, readOneAsync, type Skips } from './skips.js';
+import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'burnsville-permits';
@@ -47,9 +47,11 @@ export interface MonthReport {
   url: string;
 }
 
-// Months loaded in full; any other month on the page is read, so a report posted late is still picked up.
+// Months loaded in full; any other month on the page is read, so a report posted late is still picked up. `skipped`
+// lists the months whose report could not be read.
 export interface Cursor {
   loaded: string[];
+  skipped?: string[];
 }
 
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
@@ -240,13 +242,11 @@ export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
     if (!hasBudget(context.budget)) return pause();
     const fetch = withCookieJar(context.fetch);
     const months = (await readReportsPage(fetch)).filter((report) => !cursor.loaded.includes(report.month));
-    // The months read on earlier passes count as read, so a month skipped again is counted, not taken for a new layout.
-    countRead(context, cursor.loaded.length);
     for (const report of months) {
       await sleep(crawlDelayMs);
       if (!hasBudget(context.budget)) return pause();
       // A month it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
-      const rows = await readOneAsync(context, () => readMonth(fetch, report, context));
+      const rows = await readOrRetry(context, cursor, report.month, () => readMonth(fetch, report, context));
       if (rows === undefined) continue;
       for (let start = 0; start < rows.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();

@@ -5,6 +5,7 @@ import {
   readEach,
   readOne,
   readOneAsync,
+  readOrRetry,
   type Skips,
   skip,
   skipWarning,
@@ -34,6 +35,25 @@ describe('skips', () => {
     skip(holder, 'x: one');
     expect(holder.skips).toEqual({ checked: 4, skipped: 1, first: 'x: one' });
     expect(tooManySkipped(holder.skips as Skips)).toBe(false);
+  });
+
+  it('keeps an unreadable report on the cursor for the next pass, and counts only a repeat failure as read too', async () => {
+    const holder: { skips?: Skips } = {};
+    const cursor: { skipped?: string[] } = {};
+    expect(await readOrRetry(holder, cursor, 'a', async () => bad('x: a')())).toBeUndefined();
+    expect(cursor.skipped).toEqual(['a']);
+    expect(holder.skips).toEqual({ checked: 1, skipped: 1, first: 'x: a' });
+    expect(await readOrRetry(holder, cursor, 'b', async () => bad('x: b')())).toBeUndefined();
+    expect(await readOrRetry(holder, cursor, 'a', async () => bad('x: a')())).toBeUndefined();
+    expect(cursor.skipped).toEqual(['b', 'a']);
+    expect(holder.skips).toEqual({ checked: 4, skipped: 3, first: 'x: a' });
+    expect(await readOrRetry(holder, cursor, 'c', async () => 'c')).toBe('c');
+    expect(await readOrRetry(holder, cursor, 'a', async () => 'a')).toBe('a');
+    expect(cursor.skipped).toEqual(['b']);
+    expect(await readOrRetry(holder, cursor, 'b', async () => 'b')).toBe('b');
+    expect(JSON.stringify(cursor)).toBe('{}');
+    await expect(readOrRetry(holder, cursor, 'd', async () => Promise.reject(new Error('HTTP 503')))).rejects.toThrow('HTTP 503');
+    expect(holder.skips).toEqual({ checked: 8, skipped: 3, first: 'x: a' });
   });
 
   it('lets any other error fail the source', async () => {

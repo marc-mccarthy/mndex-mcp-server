@@ -384,6 +384,54 @@ describe('bloomington-permits', () => {
     expect(JSON.parse(fixed.cursor as string).loaded).toEqual([MAR_2098, JAN_2099, DEC_2098]);
   });
 
+  it('counts a newly unreadable file in full, however many files loaded before, so a changed layout fails the run', async () => {
+    const site = await fakeSite();
+    site.files[DEC_2098] = await buildXlsx(cells([{ A: 'Permit Number', B: 'Issued On' }]));
+    const ctx = context(createTestDb(), site.fetch, LATER, JSON.stringify({ loaded: [MAR_2098, JAN_2099] }));
+    const result = await ingestBloomingtonPermits(ctx);
+    expect(ctx.skips).toMatchObject({ checked: 1, skipped: 1 });
+    expect(tooManySkipped(ctx.skips as Skips)).toBe(true);
+    expect(JSON.parse(result.cursor as string)).toEqual({ loaded: [MAR_2098, JAN_2099], skipped: [DEC_2098] });
+  });
+
+  it("never lets a file read late overwrite a newer file's permit or its tenants", async () => {
+    const site = await fakeSite();
+    site.files[DEC_2098] = await buildXlsx(cells([{ A: 'Permit Number', B: 'Issued On' }]));
+    site.modified[DEC_2098] = 'Tue, 05 Jan 2099 10:00:00 GMT';
+    site.files[JAN_2099] = await sheet([
+      { A: 'PRBD209800010', B: '72660', C: 'Jan Bank', D: '10 SAMPLE CT, BLOOMINGTON, MN 55400', G: '95000' },
+      { A: 'PRBD209800011', B: '72661', D: '11 SAMPLE CT, BLOOMINGTON, MN 55400', G: '1000' },
+    ]);
+    const db = createTestDb();
+    const first = await ingestBloomingtonPermits(context(db, site.fetch, NOW, null));
+    expect(JSON.parse(first.cursor as string).loaded).toEqual([MAR_2098, JAN_2099]);
+
+    site.files[DEC_2098] = await sheet([
+      { A: 'PRBD209800010', B: '72660', C: 'Sample Bank', D: '10 SAMPLE CT, BLOOMINGTON, MN 55400', G: '90000' },
+      { A: 'PRBD209800011', B: '72661', C: 'Dec Cafe', D: '11 SAMPLE CT, BLOOMINGTON, MN 55400', G: '500' },
+      { A: 'PRBD209800012', B: '72662', C: 'Dec Only', D: '12 SAMPLE CT, BLOOMINGTON, MN 55400', G: '700' },
+    ]);
+    const late = await ingestBloomingtonPermits(context(db, site.fetch, LATER, first.cursor));
+    expect(late).toMatchObject({ done: true, rowsChanged: 1 });
+    expect(JSON.parse(late.cursor as string)).toEqual({ loaded: [MAR_2098, JAN_2099, DEC_2098] });
+    expect(
+      await rows(
+        db,
+        "SELECT permit_number, valuation_cents, source_as_of, changed_at FROM permits WHERE permit_number LIKE 'PRBD20980001%' ORDER BY 1",
+      ),
+    ).toEqual([
+      { permit_number: 'PRBD209800010', valuation_cents: 9_500_000, source_as_of: '2099-02-02T14:30:00Z', changed_at: NOW },
+      { permit_number: 'PRBD209800011', valuation_cents: 100_000, source_as_of: '2099-02-02T14:30:00Z', changed_at: NOW },
+      { permit_number: 'PRBD209800012', valuation_cents: 70_000, source_as_of: '2099-01-05T10:00:00Z', changed_at: LATER },
+    ]);
+    expect(await rows(db, 'SELECT p.permit_number, c.name FROM permit_contacts c JOIN permits p ON p.id = c.permit_id ORDER BY 1')).toEqual(
+      [
+        { permit_number: 'PRBD209800010', name: 'Jan Bank' },
+        { permit_number: 'PRBD209800012', name: 'Dec Only' },
+      ],
+    );
+  });
+
   it('skips and counts a row it cannot read, loading the rest of its file', async () => {
     const site = await fakeSite();
     site.files[DEC_2098] = await sheet([

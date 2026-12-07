@@ -90,6 +90,24 @@ export function countRead(holder: { skips?: Skips }, records = 1): void {
   skipsOf(holder).checked += records;
 }
 
+// One report file a loader keeps unloaded when it cannot read it, so each later pass tries it again; `skipped` on the
+// loader's cursor keeps its key. A report that failed on an earlier pass also counts as read, so it alone never fails
+// a run; a report failing for the first time counts in full, so a changed layout still does.
+export async function readOrRetry<R>(
+  holder: { skips?: Skips },
+  cursor: { skipped?: string[] },
+  key: string,
+  read: () => Promise<R>,
+): Promise<R | undefined> {
+  const before = cursor.skipped ?? [];
+  const value = await readOneAsync(holder, read);
+  const others = before.filter((other) => other !== key);
+  if (value === undefined && others.length < before.length) countRead(holder);
+  const skipped = value === undefined ? [...others, key] : others;
+  cursor.skipped = skipped.length === 0 ? undefined : skipped;
+  return value;
+}
+
 // A record the loader knows it cannot read without trying, counted like one that failed.
 export function skip(holder: { skips?: Skips }, reason: string): void {
   readOne(holder, () => {

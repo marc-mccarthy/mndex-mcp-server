@@ -1,7 +1,7 @@
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, monthDateToIso, normalizeAddress, normalizeName } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
-import { BadRecord, countRead, readEach, readOneAsync, type Skips } from './skips.js';
+import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'moorhead-permits';
@@ -72,10 +72,15 @@ export interface Report {
   rows: ReportRow[];
 }
 
-// Update posts whose New Homes report is loaded, or that had none.
+// Update posts whose New Homes report is loaded, or that had none, and those whose report could not be read.
 export interface Cursor {
   loaded: string[];
+  skipped?: string[];
 }
+
+// A report never replaces a permit a newer report wrote, so a report read late cannot undo a later one; without a memo
+// date on either side the later load wins.
+const notNewerThan = (asOf: string) => `(${asOf} IS NULL OR permits.source_as_of IS NULL OR permits.source_as_of <= ${asOf})`;
 
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
@@ -85,18 +90,20 @@ const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, so
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
+  WHERE ${notNewerThan('excluded.source_as_of')}
   RETURNING changed_at`;
 
-const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND content_hash <> ?2`;
+const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND content_hash <> ?2
+  AND ${notNewerThan('?3')}`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (${STALE})`;
 const CONTACTS_DELETE = `DELETE FROM permit_contacts WHERE permit_id IN (${STALE})`;
 const THIS_PERMIT = `FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1`;
 const CONTACT_INSERT = `INSERT INTO permit_contacts (source_id, permit_id, role, role_raw, name, name_norm)
-  SELECT source_id, id, ?2, 'Contractor', ?3, ?4 ${THIS_PERMIT}
+  SELECT source_id, id, ?2, 'Contractor', ?3, ?4 ${THIS_PERMIT} AND content_hash = ?5
   AND NOT EXISTS (SELECT 1 FROM permit_contacts c WHERE c.permit_id = permits.id)`;
 const PEOPLE_INSERT = `INSERT INTO people_index
   (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id, source_as_of, first_seen_at)
-  SELECT ?2, ?3, ?4, ?5, 'permits', id, NULL, source_id, source_as_of, ?6 ${THIS_PERMIT}
+  SELECT ?2, ?3, ?4, ?5, 'permits', id, NULL, source_id, source_as_of, ?6 ${THIS_PERMIT} AND content_hash = ?7
   AND NOT EXISTS (SELECT 1 FROM people_index p WHERE p.record_table = 'permits' AND p.record_id = permits.id)`;
 
 function clean(value: string): string {
@@ -261,26 +268,26 @@ export async function readPost(
   return { asOf: report.asOf, permits: readEach(holder, report.rows, toPermit) };
 }
 
-async function permitStatements(context: IngestContext, permit: Permit, asOf: string): Promise<D1PreparedStatement[]> {
+async function permitStatements(context: IngestContext, permit: Permit, asOf: string | null): Promise<D1PreparedStatement[]> {
   const { db, now } = context;
   const values = COLUMNS.map((column) => permit.row[column]);
   const hash = await contentHash([...values, permit.contact?.role ?? null, permit.contact?.name ?? null]);
   const id = permit.row.permit_number as string;
   const statements = [
-    db.prepare(PEOPLE_DELETE).bind(id, hash),
-    db.prepare(CONTACTS_DELETE).bind(id, hash),
+    db.prepare(PEOPLE_DELETE).bind(id, hash, asOf),
+    db.prepare(CONTACTS_DELETE).bind(id, hash, asOf),
     db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   const { contact } = permit;
   if (contact !== null) {
     const kind = isBusinessName(contact.name) ? 'business' : contact.role === 'owner' ? 'person' : 'unknown';
-    statements.push(db.prepare(CONTACT_INSERT).bind(id, contact.role, contact.name, contact.norm));
-    statements.push(db.prepare(PEOPLE_INSERT).bind(id, contact.name, contact.norm, kind, `permit_${contact.role}`, now));
+    statements.push(db.prepare(CONTACT_INSERT).bind(id, contact.role, contact.name, contact.norm, hash));
+    statements.push(db.prepare(PEOPLE_INSERT).bind(id, contact.name, contact.norm, kind, `permit_${contact.role}`, now, hash));
   }
   return statements;
 }
 
-async function writeChunk(context: IngestContext, permits: Permit[], asOf: string): Promise<number> {
+async function writeChunk(context: IngestContext, permits: Permit[], asOf: string | null): Promise<number> {
   const statements = await Promise.all(permits.map((permit) => permitStatements(context, permit, asOf)));
   const results = await context.db.batch<{ changed_at?: string }>(statements.flat());
   context.budget.queriesLeft -= 1;
@@ -295,17 +302,15 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const pause = (): IngestResult => ({ done: false, cursor: JSON.stringify(cursor), rowsChanged });
   if (!hasBudget(context.budget)) return pause();
   const posts = (await readPosts(context.fetch)).filter((post) => !cursor.loaded.includes(post));
-  // The posts loaded before count as read, so a post skipped again is counted, not taken for a new layout.
-  countRead(context, cursor.loaded.length);
   for (const post of posts) {
     if (!hasBudget(context.budget)) return pause();
     // A report it cannot read is skipped and counted, and left unloaded so the next pass tries it again: the last post
     // of a year has no later post that repeats its permits.
-    const report = await readOneAsync(context, () => readPost(context.fetch, post, context));
+    const report = await readOrRetry(context, cursor, post, () => readPost(context.fetch, post, context));
     if (report === undefined) continue;
     for (let start = 0; report !== null && start < report.permits.length; start += CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return pause();
-      rowsChanged += await writeChunk(context, report.permits.slice(start, start + CHUNK_ROWS), report.asOf ?? context.now);
+      rowsChanged += await writeChunk(context, report.permits.slice(start, start + CHUNK_ROWS), report.asOf);
     }
     cursor.loaded = [...cursor.loaded, post];
   }
