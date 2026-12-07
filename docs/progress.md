@@ -2402,3 +2402,7 @@ PART 3 COMPLETE
   docs/access-options.md for the sources that wait on the owner. docs/tool-ideas.md matches the registered tools
   (`air_quality` and `court_cases_for` blocked, as logged above).
 ALL PARTS COMPLETE
+- 2026-12-07, cleanup: deleted the uncommitted discovery leftovers the NEEDS-HUMAN lines above asked for: captures
+  aelslagid-licenses, bosw-licenses, maple-grove-permits, mdh-facilities and nursing-licenses, and the samples
+  mmb-transparency/{contracts-go-head.xml,contracts-since-293600.csv,index.html} and
+  sos-business-data/{minnesota-business-snapshot-data,new-business-filings-2026}.html.

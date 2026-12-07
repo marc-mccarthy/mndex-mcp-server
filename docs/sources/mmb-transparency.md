@@ -15,7 +15,7 @@ selected data can be downloaded". Minn. Stat. 16A.056 requires the database. Reg
 - The portal has no terms, bot or reuse clause. `https://transparency.systems.state.mn.us/robots.txt` is a 404.
 - Every portal page loads a ShieldSquare (Radware) script (`/18f5227b-.../stormcaster.js`, `validate.perfdrive.com`).
   Plain HTTP passed it on 2026-12-07. mn.gov's own MMB pages answered plain HTTP with a ShieldSquare captcha after
-  the first request (`samples/mmb-transparency/index.html` is that captcha page).
+  the first request.
 
 Result: `cost_model: free`, `automation_allowed: unclear` (no bot clause, but a bot-protection script), `status:
 verified`. A scheduled MMB extract is the better route.
