@@ -69,7 +69,9 @@ date goes to `parcel_sales`, and `OWNER_NAME` and `TAX_NAME` go to people_index 
 shared key. County OBJECTIDs sit in blocks of one million (Anoka from 1, Carver from 1,000,000, and so on).
 A point with no `STATE_PIN`, `COUNTY_PIN` or `CO_CODE` (267 on 2026-12-07: Carver 247, Washington 19, Anoka 1, such
 as Anoka's OBJECTID 126343, an address point with every PIN null) is skipped and counted in `rows_skipped`, as is a
-non-numeric value field; more than half of a page unreadable fails the run before anything is marked removed.
+non-numeric value field; a skipped parcel that still has its `STATE_PIN` is marked seen for the pass, so it and its
+people_index rows are never marked removed. More than half of a page unreadable fails the run before anything is
+marked removed.
 
 ## Fields
 

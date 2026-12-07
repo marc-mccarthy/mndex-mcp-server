@@ -100,9 +100,9 @@ fetches each `Detail Report Spreadsheet` (xlsx) not yet loaded or whose modified
 month first (a permit listed again in a later month keeps the later row), and upserts by `Permit ID` with
 `content_hash`, resuming mid-file across ticks. `source_as_of` is the file's modified date. Permits are never
 marked removed, since each file holds one month's issued permits. The older `xls` files (BIFF) need a reader the
-Worker does not have and are skipped. A spreadsheet without the expected header is skipped, counted in
-`rows_skipped` and marked loaded until its modified date changes; a permit with no ID or a non-numeric date or
-valuation is skipped and counted.
+Worker does not have and are skipped. A spreadsheet without the expected header is skipped and counted in
+`rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a permit with no ID or
+a non-numeric date or valuation is skipped and counted.
 
 A Worker can read the xlsx with no library: it is a zip of XML parts (`xl/sharedStrings.xml`,
 `xl/worksheets/sheet1.xml`) deflated with method 8, which `DecompressionStream('deflate-raw')` inflates

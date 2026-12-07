@@ -74,9 +74,9 @@ plumbing, mechanical, electrical or demolition permits.
   loaded before (keyed by URL), loads them oldest report month first (month and year from the file name), and
   upserts by permit number with `content_hash`, 100 permits per batch, resuming mid-file from its cursor. The
   city may re-post a month under a new URL; the upsert absorbs duplicates. A file replaced at the same URL is
-  not read again (the page gives no modified date). A file without the expected columns is skipped, counted in
-  `rows_skipped` and marked loaded; a row with no permit number or a non-numeric date or valuation is skipped and
-  counted. Nothing is marked removed. The tenant goes to
+  not read again (the page gives no modified date). A file without the expected columns is skipped and counted
+  in `rows_skipped`, and it is not marked loaded, so each later pass tries it again until it reads; a row with no
+  permit number or a non-numeric date or valuation is skipped and counted. Nothing is marked removed. The tenant goes to
   `permit_contacts` as `tenant`; people_index has no tenant role, so it is not indexed.
 - Join to parcels by normalized address to `metrogis-parcels` (Hennepin County). Not checked yet.
 - No contractor name, so these permits do not feed `contractor_profile`; they do feed `property_profile` and

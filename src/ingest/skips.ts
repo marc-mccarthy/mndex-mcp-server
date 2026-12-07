@@ -85,6 +85,11 @@ export function skipWarning(skips: Skips): string | null {
   return `${skips.skipped} skipped; the first: ${short}`;
 }
 
+// Records read without readOne, counted so a few skips among many reads never look like a changed layout.
+export function countRead(holder: { skips?: Skips }, records = 1): void {
+  skipsOf(holder).checked += records;
+}
+
 // A record the loader knows it cannot read without trying, counted like one that failed.
 export function skip(holder: { skips?: Skips }, reason: string): void {
   readOne(holder, () => {

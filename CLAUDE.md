@@ -107,7 +107,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
 - `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler; `deploy` first
   applies `migrations/` to the remote D1 (stops on failure), then uploads `STRIPE_SECRET_KEY` and
-  `STRIPE_WEBHOOK_SECRET` as Worker secrets through a temporary 0600 secrets file (empty ones skipped).
+  `STRIPE_WEBHOOK_SECRET` as Worker secrets through a temporary 0600 secrets file (empty ones skipped); `dev` first
+  applies `migrations/` to its local D1.
   `scripts/prod-smoke.mjs` (`pnpm prod:smoke`): checks production at `MCP_URL` after a deploy, with no API key.
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
   `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
@@ -115,10 +116,13 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `--only <id,id>` (`onlySources`) runs just those sources in `.wrangler/local-live-only/`, every other source seeded
   never due (`onlySeedSql`), so the full run's database stays as it was.
 - `scripts/local-serve.mjs` (`pnpm local:serve`): brings the `.wrangler/local-live/` D1 up to the current migrations
-  and serves it with `wrangler dev --local` on `127.0.0.1:8787`; no account, no op, never fires the ingest.
-  `scripts/wrangler.mjs prod-data` (`pnpm local:prod`): the production config with the D1 binding `remote: true` and
-  email off, served on `127.0.0.1:8788` without `--test-scheduled`, so local code reads and writes production rows
-  but the ingest cannot run.
+  and serves it with `wrangler dev --local` on `127.0.0.1:8787`; no account, no op. Its config sets the Worker var
+  `MNDEX_INGEST=off`.
+  `scripts/wrangler.mjs prod-data` (`pnpm local:prod`): the production config with the D1 binding `remote: true`,
+  email off, no Cron Trigger and `MNDEX_INGEST=off`, served on `127.0.0.1:8788`, so local code reads and writes
+  production rows but the ingest cannot run. `wrangler dev` always serves `/cdn-cgi/local/scheduled`, with or without
+  `--test-scheduled`; with `MNDEX_INGEST=off` the `scheduled` handler in `src/worker.ts` logs one line and loads
+  nothing.
 - `scripts/local-smoke.mjs` (`pnpm local:smoke`): writes `.wrangler/local-smoke.wrangler.json` (no account, D1 id
   `local`), applies `migrations/` and a seed to a local D1 in a temp folder (`--persist-to`), runs `wrangler dev --local`,
   fires one tick through `/cdn-cgi/local/scheduled?time=<ms>`, and checks the Worker over HTTP and MCP. The seed makes
@@ -164,7 +168,7 @@ pnpm local:live                        # every loader once against the live sour
 pnpm local:live --only <id,id>         # just those sources, into .wrangler/local-live-only/
 pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
 pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
-pnpm worker:dev                        # local Worker, production settings, empty local D1 (op run)
+pnpm worker:dev                        # local Worker, production settings, migrated local D1 with no data (op run)
 pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)

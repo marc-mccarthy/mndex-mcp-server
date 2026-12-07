@@ -26,6 +26,12 @@ export function serveArgs(configPath, persist, port = SERVE_PORT) {
   ];
 }
 
+// The ingest is off: wrangler dev always serves /cdn-cgi/local/scheduled, and serving must never fetch the live sites.
+export function serveConfig(root = ROOT) {
+  const config = liveConfig(root);
+  return { ...config, vars: { ...config.vars, MNDEX_INGEST: 'off' } };
+}
+
 export function connectHelp(port = SERVE_PORT) {
   const url = `http://127.0.0.1:${port}/mcp`;
   return [
@@ -40,7 +46,7 @@ function main() {
   const persist = join(ROOT, SERVE_PERSIST);
   if (!existsSync(persist)) throw new Error(`no local data in ${persist}; run pnpm local:live first`);
   const configPath = join(ROOT, '.wrangler/local-serve.wrangler.json');
-  writeFileSync(configPath, JSON.stringify(liveConfig(), null, 2));
+  writeFileSync(configPath, JSON.stringify(serveConfig(), null, 2));
   // Brings an older local:live database up to the current schema before serving it.
   wrangler(['d1', 'migrations', 'apply', 'DB', '--local', '--persist-to', persist, '--config', configPath]);
   console.error(connectHelp());

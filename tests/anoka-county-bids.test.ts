@@ -327,6 +327,26 @@ describe('anoka-county-bids', () => {
     expect((await awards(db))[0]).toMatchObject({ removed_at: null });
   });
 
+  it('keeps a highway bid that still names its project but lost its link from being marked removed', async () => {
+    const db = createTestDb();
+    const site = fakeSite();
+    const second = { ...site.highway[0], project_number: 'SP 002-999-002', title: 'Example Road' };
+    const third = { ...site.highway[0], project_number: 'SP 002-999-003', title: 'Other Road' };
+    site.highway.push(second, third);
+    await ingest(context(db, site.fetch, NOW));
+    expect(await opportunity(db, 'SP 002-999-002')).toMatchObject({ removed_at: null });
+
+    const noProject = '<li class="InfoAdvanced widgetItem"><p>Tuesday, January 12, 2099<br>Example road</p></li>';
+    const linkless = highwayHtml(site.highway).replace(/<a href="[^"]*"[^>]*>Example Road<\/a>/, 'Example Road');
+    site.highwayRaw = `${linkless}${noProject}`;
+    const ctx = context(db, site.fetch, NEXT_DAY);
+    await ingest(ctx);
+    expect(ctx.skips).toMatchObject({ skipped: 2, first: expect.stringContaining('highway bid has an unknown layout') });
+    expect(await opportunity(db, 'SP 002-999-002')).toMatchObject({ removed_at: null });
+    expect(await opportunity(db, 'SP 002-999-001')).toMatchObject({ removed_at: null });
+    expect(await opportunity(db, 'SP 002-999-003')).toMatchObject({ removed_at: null });
+  });
+
   it('stores an award with a blank amount, and none for a blank or unreadable awardee', async () => {
     const { db, site } = await firstLoad();
     site.awarded = [

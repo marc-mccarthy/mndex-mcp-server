@@ -4,6 +4,8 @@ export interface Env {
   OAUTH_KV: KVNamespace;
   SOURCE_REQUEST_DELAY_MS: string;
   SOURCE_USER_AGENT: string;
+  // "off" in local:prod and local:serve: a scheduled tick then loads nothing, even through /cdn-cgi/local/scheduled.
+  MNDEX_INGEST?: string;
   // Stripe Payment Link URLs; empty until the owner creates them.
   PRO_PAYMENT_LINK: string;
   BUSINESS_PAYMENT_LINK: string;

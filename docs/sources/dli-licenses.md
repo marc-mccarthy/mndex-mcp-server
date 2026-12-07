@@ -72,8 +72,8 @@ contractor license.
   request, so it is `terminated`; `Denied` (44) and `Denied- Duplicate` (1) are the state refusing the license, so
   they are `revoked`. `status_raw` keeps the published value. The `status` CHECK allows no `other`, so a status
   not in this list, an unknown `Bus_Pers` or flag, a date that is not `MM/DD/YYYY` or a row without `Lic_Number`
-  skips that row and counts it in `rows_skipped`; a stored license whose row is skipped is marked removed at the
-  end of the pass.
+  skips that row and counts it in `rows_skipped`; a stored license whose row is skipped but still has its
+  `Lic_Number` is marked seen for the pass, so it is never reported removed.
 - `City` may carry trailing spaces; addresses mix cases.
 - A few fields contain doubled quotes (`""`, standard CSV escaping; 4 rows on 2026-12-05), so parse with a real
   CSV parser, not by splitting on `"`.

@@ -79,5 +79,6 @@ description, due time and contact stored from its current row. Each `Awarded To`
 match, and `award_text` keeps both cells. Due times come from the last "no later than 3:00 PM" in the prose on the
 `Opening Date`, else the date alone. A highway list item is a bid when it names a project number or starts with a
 letting day (`Tuesday, January 12, 2027`); other items are the page's widgets and are left out. A bid entry with no
-project number or no advertisement link is skipped and counted in `rows_skipped`; when that is more than half of
-the highway entries, the run fails.
+project number or no advertisement link is skipped and counted in `rows_skipped`; one that still names its project
+number keeps its stored bid from being marked removed. When that is more than half of the highway entries, the run
+fails.

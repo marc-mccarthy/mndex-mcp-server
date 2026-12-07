@@ -1,4 +1,5 @@
 import { agencyId, centralDate, contentHash, httpDateToIso, isBusinessName, normalizeName } from './normalize.js';
+import { countRead, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'connex';
@@ -241,7 +242,10 @@ async function fetchAwardee(context: IngestContext, detail: Detail): Promise<Awa
   const host = detail.appSite?.fqdn;
   if (!host || detail.appUid == null) return null;
   // A consultant can run its own OneOffice (oneoffice.wsbeng.com), which does not answer from outside; MNdex only asks RTVision's.
-  if (!ONEOFFICE_HOST.test(host)) return null;
+  if (!ONEOFFICE_HOST.test(host)) {
+    skip(context, `${SOURCE_ID}: contract ${detail.id} names OneOffice host "${host}", which MNdex does not ask; its awardee is left out`);
+    return null;
+  }
   const base = `https://${host}/api/table/`;
   const contract = await getData<{ contractor_id: number | null }>(
     context,
@@ -332,7 +336,10 @@ export async function ingestConnex(context: IngestContext): Promise<IngestResult
   for (let start = 0; start < pending.length; start += CONTRACTS_PER_BATCH) {
     if (start >= CONTRACTS_PER_RUN || !hasBudget(context.budget)) return pause(rowsChanged);
     const statements: D1PreparedStatement[] = [];
-    for (const entry of pending.slice(start, start + CONTRACTS_PER_BATCH)) statements.push(...(await contractStatements(context, entry)));
+    for (const entry of pending.slice(start, start + CONTRACTS_PER_BATCH)) {
+      countRead(context);
+      statements.push(...(await contractStatements(context, entry)));
+    }
     rowsChanged += await writeBatch(context, statements);
   }
   return { done: true, cursor: null, rowsChanged };

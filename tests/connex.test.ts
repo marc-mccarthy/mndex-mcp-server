@@ -13,6 +13,7 @@ import {
   stateProjectNumber,
 } from '../src/ingest/connex.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -293,13 +294,35 @@ describe('connex', () => {
     expect(await award(db, '90002')).toMatchObject({ awardee_name: 'Example Paving, Inc.' });
   });
 
-  it("stores an award on a consultant's own OneOffice without its awardee, and never asks that host", async () => {
+  it("stores an award on a consultant's own OneOffice without its awardee, counts it skipped, and never asks that host", async () => {
     const db = createTestDb();
     const site = fakeConnex();
     (site.contracts['90002'] as { data: Detail }).data.appSite = { fqdn: 'oneoffice.wsbeng.com' };
-    await ingestConnex(context(db, site.fetch, NOW, null));
+    const ctx = context(db, site.fetch, NOW, null);
+    await ingestConnex(ctx);
     expect(await award(db, '90002')).toMatchObject({ awardee_name: null });
     expect(site.requests.filter((url) => !url.startsWith(API_URL))).toEqual([]);
+    expect(ctx.skips).toMatchObject({
+      skipped: 1,
+      first: 'connex: contract 90002 names OneOffice host "oneoffice.wsbeng.com", which MNdex does not ask; its awardee is left out',
+    });
+  });
+
+  it('counts an unexpected OneOffice host as skipped, not thrown, even when it is the only contract a run reads', async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    (site.contracts['90002'] as { data: Detail }).data.appSite = { fqdn: 'evil.example.com' };
+    site.lists['out-for-bid'] = [];
+    site.lists.upcoming = [];
+    site.lists.awarded[0].award = '2026-11-20';
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    site.requests.length = 0;
+    const ctx = context(db, site.fetch, NEXT_DAY, null);
+    expect(await ingestConnex(ctx)).toMatchObject({ done: true });
+    expect(site.requests.filter((url) => !url.startsWith(API_URL))).toEqual([]);
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: expect.stringContaining('"evil.example.com"') });
+    expect(tooManySkipped(ctx.skips as Skips)).toBe(false);
+    expect(await award(db, '90002')).toMatchObject({ awardee_name: null, removed_at: null });
   });
 
   it('treats a missing OneOffice contract or contractor as no awardee', async () => {

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { BadRecord, readEach, readOne, readOneAsync, type Skips, skip, skipWarning, tooManySkipped } from '../src/ingest/skips.js';
+import {
+  BadRecord,
+  countRead,
+  readEach,
+  readOne,
+  readOneAsync,
+  type Skips,
+  skip,
+  skipWarning,
+  tooManySkipped,
+} from '../src/ingest/skips.js';
 
 const bad = (reason: string) => () => {
   throw new BadRecord(reason);
@@ -15,6 +25,15 @@ describe('skips', () => {
     skip(holder, 'x: third');
     expect(holder.skips).toEqual({ checked: 5, skipped: 3, first: 'x: first' });
     expect(tooManySkipped(holder.skips as Skips)).toBe(true);
+  });
+
+  it('counts records read without readOne, so one skip among them is not most of the run', () => {
+    const holder: { skips?: Skips } = {};
+    countRead(holder);
+    countRead(holder, 2);
+    skip(holder, 'x: one');
+    expect(holder.skips).toEqual({ checked: 4, skipped: 1, first: 'x: one' });
+    expect(tooManySkipped(holder.skips as Skips)).toBe(false);
   });
 
   it('lets any other error fail the source', async () => {

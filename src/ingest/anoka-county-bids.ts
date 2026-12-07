@@ -257,14 +257,25 @@ function highwayBid(text: string[], item: string, today: string): Opportunity {
   };
 }
 
-export function parseHighwayBids(html: string, today: string, holder: { skips?: Skips } = {}): Map<string, Opportunity> {
-  const entries = html
+function highwayEntries(html: string): { item: string; text: string[] }[] {
+  return html
     .split(/<li\b[^>]*\bclass="InfoAdvanced\b/i)
     .slice(1)
     .map((item) => ({ item, text: lines(item.split(/<\/li>/i)[0].replace(/^[^>]*>/, '')) }))
     .filter((entry) => stateProjectNumber(entry.text.join('\n')) !== null || LETTING_DAY.test(entry.text[0] ?? ''));
-  const bids = readEach(holder, entries, (entry) => highwayBid(entry.text, entry.item, today));
+}
+
+export function parseHighwayBids(html: string, today: string, holder: { skips?: Skips } = {}): Map<string, Opportunity> {
+  const bids = readEach(holder, highwayEntries(html), (entry) => highwayBid(entry.text, entry.item, today));
   return new Map(bids.map((bid) => [bid.agency_number as string, bid]));
+}
+
+// Every project the highway page lists, read or skipped: a skipped one is still published, so it is never marked removed.
+function listedHighwayKeys(html: string): string[] {
+  return highwayEntries(html).flatMap((entry) => {
+    const project = stateProjectNumber(entry.text.join('\n'));
+    return project === null ? [] : [`SP ${project}`];
+  });
 }
 
 // The purchasing page's current and awarded tables; a bid in both is taken as awarded.
@@ -344,10 +355,11 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
     const today = centralDate(new Date(context.now));
     const page = parsePurchasingPage(await getHtml(PURCHASING_URL, context), today);
     await sleep(crawlDelayMs);
-    const highway = parseHighwayBids(await getHtml(HIGHWAY_URL, context), today, context);
+    const highwayPage = await getHtml(HIGHWAY_URL, context);
+    const highway = parseHighwayBids(highwayPage, today, context);
     const opportunities = new Map([...page.opportunities, ...highway]);
     const statements = [...(await opportunityStatements(context, opportunities)), ...(await awardStatements(context, page.awards))];
-    let rowsChanged = await markRemoved(context, [...opportunities.keys()]);
+    let rowsChanged = await markRemoved(context, [...opportunities.keys(), ...listedHighwayKeys(highwayPage)]);
     for (let start = 0; start < statements.length; start += STATEMENTS_PER_BATCH) {
       const results = await context.db.batch<{ changed_at: string }>(statements.slice(start, start + STATEMENTS_PER_BATCH));
       context.budget.queriesLeft -= 1;

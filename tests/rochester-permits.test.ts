@@ -11,6 +11,7 @@ import {
   toPermit,
   WEBLINK,
 } from '../src/ingest/rochester-permits.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { readFirstSheet } from '../src/ingest/xlsx.js';
 import { createTestDb } from './d1.js';
@@ -310,17 +311,29 @@ describe('rochester-permits', () => {
     });
   });
 
-  it('skips and counts a spreadsheet it cannot read, loads the others and marks it loaded', async () => {
+  it('skips and counts a spreadsheet it cannot read, loads the others, and tries it again on the next pass', async () => {
     const site = await fakeWebLink();
+    const good = site.files[JAN_2018];
     site.files[JAN_2018] = await buildXlsx({ A1: 'Permit ID', B1: 'Issue Date', A2: 'R18-0001CB', B2: '43101' });
     const ctx = context(createTestDb(), site.fetch, NOW, null);
     const result = await ingestRochesterPermits(ctx);
-    expect(JSON.parse(result.cursor as string).loaded).toHaveProperty(String(JAN_2018));
+    expect(JSON.parse(result.cursor as string).loaded).not.toHaveProperty(String(JAN_2018));
     expect(ctx.skips).toMatchObject({
       skipped: 1,
       first: 'rochester-permits: 2018.01 Detail Report Spreadsheet has no "Permit Type" column',
     });
     expect(await rows(ctx.db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 3 }]);
+
+    site.requests.length = 0;
+    const again = context(ctx.db, site.fetch, LATER, result.cursor);
+    expect(JSON.parse((await ingestRochesterPermits(again)).cursor as string).loaded).not.toHaveProperty(String(JAN_2018));
+    expect(site.requests.filter((request) => request.startsWith('file '))).toEqual([`file ${JAN_2018}`]);
+    expect(again.skips).toMatchObject({ skipped: 1 });
+    expect(tooManySkipped(again.skips as Skips)).toBe(false);
+
+    site.files[JAN_2018] = good;
+    const fixed = await ingestRochesterPermits(context(ctx.db, site.fetch, LATER, result.cursor));
+    expect(JSON.parse(fixed.cursor as string).loaded).toHaveProperty(String(JAN_2018));
   });
 
   it('loads each monthly spreadsheet from 2018, oldest first, with contacts and people_index rows', async () => {

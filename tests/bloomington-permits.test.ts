@@ -12,6 +12,7 @@ import {
   toPermit,
 } from '../src/ingest/bloomington-permits.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { readFirstSheet } from '../src/ingest/xlsx.js';
 import { createTestDb } from './d1.js';
@@ -354,8 +355,9 @@ describe('bloomington-permits', () => {
     expect(ctx.skips).toMatchObject({ skipped: 0 });
   });
 
-  it('skips and counts a file it cannot read, loads the others and does not read it again', async () => {
+  it('skips and counts a file it cannot read, loads the others, and tries it again on the next pass', async () => {
     const site = await fakeSite();
+    const good = site.files[DEC_2098];
     site.files[DEC_2098] = await buildXlsx(
       cells([
         { A: 'Permit Number', B: 'Issued On' },
@@ -366,9 +368,20 @@ describe('bloomington-permits', () => {
     const ctx = context(db, site.fetch, NOW, null);
     const result = await ingestBloomingtonPermits(ctx);
     expect(result).toMatchObject({ done: true });
-    expect(JSON.parse(result.cursor as string).loaded).toContain(DEC_2098);
+    expect(JSON.parse(result.cursor as string).loaded).toEqual([MAR_2098, JAN_2099]);
     expect(ctx.skips).toMatchObject({ skipped: 1, first: `bloomington-permits: ${DEC_2098} has no "Date Issued" column` });
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 4 }]);
+
+    site.requests.length = 0;
+    const again = context(db, site.fetch, LATER, result.cursor);
+    expect(JSON.parse((await ingestBloomingtonPermits(again)).cursor as string).loaded).toEqual([MAR_2098, JAN_2099]);
+    expect(site.requests).toEqual([REPORTS_URL, DEC_2098]);
+    expect(again.skips).toMatchObject({ skipped: 1, first: `bloomington-permits: ${DEC_2098} has no "Date Issued" column` });
+    expect(tooManySkipped(again.skips as Skips)).toBe(false);
+
+    site.files[DEC_2098] = good;
+    const fixed = await ingestBloomingtonPermits(context(db, site.fetch, LATER, result.cursor));
+    expect(JSON.parse(fixed.cursor as string).loaded).toEqual([MAR_2098, JAN_2099, DEC_2098]);
   });
 
   it('skips and counts a row it cannot read, loading the rest of its file', async () => {

@@ -18,6 +18,7 @@ import {
 import { withCookieJar } from '../src/ingest/cookie-jar.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import { readPdfText, textLines } from '../src/ingest/pdf.js';
+import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 import { type ReportPage, reportPdf } from './pdf-file.js';
@@ -402,12 +403,31 @@ describe('burnsvillePermits', () => {
     const files = { [DECEMBER.url]: [['Total', '', '', '', '', '', '$ 9.00']], [JANUARY.url]: [...FIXTURE.report.rows, badDate] };
     const ctx = context(createTestDb(), fakeSite(PAGE_HTML, files).fetch, NOW);
     const result = await ingest(ctx);
-    expect(result).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2098-12', '2099-01'] }), rowsChanged: 3 });
+    expect(result).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2099-01'] }), rowsChanged: 3 });
     expect(ctx.skips).toEqual({
       checked: 6,
       skipped: 2,
       first: `${SOURCE_ID}: ${DECEMBER.url} has a line "Total $ 9.00" outside every permit row`,
     });
+  });
+
+  it('tries a skipped month again on the next pass, counting it each time, and loads it once it reads', async () => {
+    const db = createTestDb();
+    const files = { [DECEMBER.url]: [['Total', '', '', '', '', '', '$ 9.00']], [JANUARY.url]: FIXTURE.report.rows };
+    const first = await ingest(context(db, fakeSite(PAGE_HTML, files).fetch, NOW));
+    expect(first.cursor).toBe(JSON.stringify({ loaded: ['2099-01'] }));
+
+    const site = fakeSite(PAGE_HTML, files);
+    const again = context(db, site.fetch, LATER, { cursor: first.cursor, firstLoad: false });
+    expect(await ingest(again)).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: ['2099-01'] }) });
+    expect(site.urls.filter((url) => url === DECEMBER.url)).not.toHaveLength(0);
+    expect(site.urls).not.toContain(JANUARY.url);
+    expect(again.skips).toMatchObject({ skipped: 1, first: expect.stringContaining(DECEMBER.url) });
+    expect(tooManySkipped(again.skips as Skips)).toBe(false);
+
+    files[DECEMBER.url] = permits(1);
+    const fixed = await ingest(context(db, fakeSite(PAGE_HTML, files).fetch, LATER, { cursor: first.cursor, firstLoad: false }));
+    expect(fixed.cursor).toBe(JSON.stringify({ loaded: ['2098-12', '2099-01'] }));
   });
 
   it('replaces a permit contact when a reread report changes it, and drops it for an owner', async () => {

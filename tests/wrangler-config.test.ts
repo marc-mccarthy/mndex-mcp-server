@@ -4,6 +4,7 @@ import {
   CLOUDFLARE_SETTINGS,
   childEnv,
   deployArgs,
+  devMigrationsArgs,
   migrationsArgs,
   PROD_DATA_PORT,
   PROD_DATA_WARNING,
@@ -172,6 +173,16 @@ describe('prodDataConfig', () => {
     expect(config.kv_namespaces).toEqual(built.kv_namespaces);
   });
 
+  it('drops the Cron Trigger and switches the ingest off, so local code never loads sources into production', () => {
+    const built = buildConfig(ENV, '/repo') as { triggers?: unknown; vars: Record<string, string> };
+    const config = prodDataConfig(built) as { triggers?: unknown; vars: Record<string, string> };
+    expect(built.triggers).toEqual({ crons: ['0 * * * *'] });
+    expect(config).not.toHaveProperty('triggers');
+    expect(config.vars.MNDEX_INGEST).toBe('off');
+    expect(built.vars).not.toHaveProperty('MNDEX_INGEST');
+    expect(PROD_DATA_WARNING).toMatch(/MNDEX_INGEST=off/);
+  });
+
   it('turns email off, so a local run never mails customers', () => {
     const built = buildConfig({ ...ENV, EMAIL_FROM: 'alerts@example.com' }, '/repo');
     const config = prodDataConfig(built) as { vars: Record<string, string> };
@@ -182,11 +193,28 @@ describe('prodDataConfig', () => {
 });
 
 describe('prodDataArgs', () => {
-  it('runs wrangler dev on loopback without --test-scheduled, so the ingest cannot be fired', () => {
+  it('runs wrangler dev on loopback', () => {
     const args = prodDataArgs('/c.json');
     expect(args).toEqual(['exec', 'wrangler', 'dev', '--config', '/c.json', '--ip', '127.0.0.1', '--port', String(PROD_DATA_PORT)]);
-    expect(args).not.toContain('--test-scheduled');
     expect(args).not.toContain('--remote');
     expect(PROD_DATA_WARNING).toMatch(/PRODUCTION database/);
+  });
+});
+
+describe('devMigrationsArgs', () => {
+  it('applies the DB migrations to the local database of worker:dev, never the remote one', () => {
+    const args = devMigrationsArgs('/repo/.wrangler/app.wrangler.json');
+    expect(args).toEqual([
+      'exec',
+      'wrangler',
+      'd1',
+      'migrations',
+      'apply',
+      'DB',
+      '--local',
+      '--config',
+      '/repo/.wrangler/app.wrangler.json',
+    ]);
+    expect(args).not.toContain('--remote');
   });
 });

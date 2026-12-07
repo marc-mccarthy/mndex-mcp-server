@@ -12,6 +12,8 @@ export function workerSecrets(env: Env): Record<string, string>;
 
 export function migrationsArgs(configPath: string): string[];
 
+export function devMigrationsArgs(configPath: string): string[];
+
 export function deployArgs(configPath: string, secretsPath?: string): string[];
 
 export const PROD_DATA_PORT: number;

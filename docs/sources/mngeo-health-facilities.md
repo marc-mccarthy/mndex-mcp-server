@@ -66,7 +66,9 @@ again and then marks the rest removed. The nursing layer lists some facilities t
 provider type, identical but for `objectid` (hfid 733 at objectids 299 and 300 on 2026-12-07); the copy is dropped.
 A second listing whose details differ, or a row with no whole-number `hfid` or no provider type, is skipped and
 counted in `rows_skipped` (7 on 2026-12-07: Boarding and Lodging registrations at objectids 341 and 354 to 359 with
-no `hfid`, six of them with no name either); more than half of a layer unreadable fails the run before anything is marked removed.
+no `hfid`, six of them with no name either). A row skipped for a blank provider type keeps every stored facility
+with its `hfid` marked seen, so none is marked removed. More than half of a layer unreadable fails the run before
+anything is marked removed.
 
 ## Quirks
 

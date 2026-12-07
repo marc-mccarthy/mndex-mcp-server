@@ -111,13 +111,14 @@ export function buildConfig(env, root = ROOT) {
 export const PROD_DATA_PORT = 8788;
 
 // Local Worker code on the production D1 (a remote binding); email stays off so a local run never mails customers.
+// wrangler dev always serves /cdn-cgi/local/scheduled, so the ingest is switched off in the Worker itself, not only
+// by dropping the Cron Trigger: local loader code must never write production rows or push customer webhooks.
 export function prodDataConfig(config) {
-  const { send_email: _email, ...rest } = config;
+  const { send_email: _email, triggers: _triggers, ...rest } = config;
   const { EMAIL_FROM: _from, ...vars } = config.vars;
-  return { ...rest, vars, d1_databases: config.d1_databases.map((db) => ({ ...db, remote: true })) };
+  return { ...rest, vars: { ...vars, MNDEX_INGEST: 'off' }, d1_databases: config.d1_databases.map((db) => ({ ...db, remote: true })) };
 }
 
-// No --test-scheduled: the hourly ingest cannot be fired, so untested loader code never writes production rows.
 export function prodDataArgs(configPath) {
   return ['exec', 'wrangler', 'dev', '--config', configPath, '--ip', '127.0.0.1', '--port', String(PROD_DATA_PORT)];
 }
@@ -125,7 +126,7 @@ export function prodDataArgs(configPath) {
 export const PROD_DATA_WARNING = [
   'local:prod runs your local code against the PRODUCTION database.',
   'Anything a call writes there is real and cannot be undone: usage counts, signups, API keys, watch items.',
-  `MCP endpoint: http://127.0.0.1:${PROD_DATA_PORT}/mcp (the hourly ingest is not available in this mode).`,
+  `MCP endpoint: http://127.0.0.1:${PROD_DATA_PORT}/mcp (no Cron Trigger, and MNDEX_INGEST=off makes any scheduled tick load nothing).`,
 ].join('\n');
 
 // Empty values (e.g. CLOUDFLARE_API_TOKEN locally) must not shadow `wrangler login`.
@@ -140,6 +141,10 @@ export function workerSecrets(env) {
 
 export function migrationsArgs(configPath) {
   return ['exec', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--remote', '--config', configPath];
+}
+
+export function devMigrationsArgs(configPath) {
+  return ['exec', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--config', configPath];
 }
 
 export function deployArgs(configPath, secretsPath) {
@@ -157,6 +162,13 @@ function migrate(configPath) {
   const result = spawnSync('pnpm', migrationsArgs(configPath), { stdio: 'inherit', env: { ...childEnv(process.env), CI: 'true' } });
   if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
   if (result.status !== 0) throw new Error(`D1 migrations failed (exit ${result.status ?? 'none'}); not deploying`);
+}
+
+// A new local D1 has no tables; local migrations never touch the remote database.
+function migrateLocal(configPath) {
+  const result = spawnSync('pnpm', devMigrationsArgs(configPath), { stdio: 'inherit', env: { ...childEnv(process.env), CI: 'true' } });
+  if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);
+  if (result.status !== 0) throw new Error(`local D1 migrations failed (exit ${result.status ?? 'none'})`);
 }
 
 // The secrets live in a private file only for the length of the wrangler call. One left by a killed run goes first:
@@ -214,6 +226,7 @@ function main() {
   writeFileSync(configPath, JSON.stringify(config, null, 2));
   if (mode === 'deploy') return deploy(configPath);
   if (mode === 'prod-data') console.error(PROD_DATA_WARNING);
+  if (mode === 'dev') migrateLocal(configPath);
   const args = mode === 'prod-data' ? prodDataArgs(configPath) : ['exec', 'wrangler', 'dev', '--config', configPath];
   const result = spawnSync('pnpm', args, { stdio: 'inherit', env: childEnv(process.env) });
   if (result.error) throw new Error(`could not run pnpm exec wrangler: ${result.error.message}`);

@@ -157,10 +157,15 @@ async function fetchLayer(context: IngestContext, layerUrl: string): Promise<Att
   return answer.features.map((feature) => feature.attributes);
 }
 
-async function markRemoved(context: IngestContext, passStartedAt: string): Promise<number> {
+// A facility skipped for a blank provider type still lists its hfid, so its rows are marked seen before removals.
+async function markRemoved(context: IngestContext, passStartedAt: string, listedHfids: string[]): Promise<number> {
   const { db, now } = context;
   const gone = `source_id = '${SOURCE_ID}' AND removed_at IS NULL AND fetched_at < ?1`;
   const results = await db.batch([
+    db
+      .prepare(`UPDATE business_licenses SET fetched_at = ?1 WHERE source_id = '${SOURCE_ID}'
+        AND business_ref IN (SELECT value FROM json_each(?2))`)
+      .bind(now, JSON.stringify(listedHfids)),
     db
       .prepare(`UPDATE people_index SET removed_at = ?2 WHERE record_table = 'business_licenses' AND removed_at IS NULL
         AND record_id IN (SELECT id FROM business_licenses WHERE ${gone})`)
@@ -168,7 +173,11 @@ async function markRemoved(context: IngestContext, passStartedAt: string): Promi
     db.prepare(`UPDATE business_licenses SET removed_at = ?2 WHERE ${gone}`).bind(passStartedAt, now),
   ]);
   context.budget.queriesLeft -= 1;
-  return results[1].meta.changes;
+  return results[2].meta.changes;
+}
+
+function unreadHfids(attributes: Attributes[]): string[] {
+  return attributes.filter((row) => Number.isInteger(row.hfid) && text(row.provider_type) === null).map((row) => String(row.hfid));
 }
 
 // Both layers hold about 500 rows, so every run reads them whole. A run out of budget keeps its start in the cursor
@@ -177,9 +186,12 @@ export async function ingestMngeoHealthFacilities(context: IngestContext): Promi
   const startedAt: string = context.cursor === null ? context.now : JSON.parse(context.cursor).startedAt;
   const pause = (rowsChanged: number): IngestResult => ({ done: false, cursor: JSON.stringify({ startedAt }), rowsChanged });
   const facilities = new Map<string, Facility>();
+  const unread: string[] = [];
   for (const url of LAYER_URLS) {
     if (!hasBudget(context.budget)) return pause(0);
-    readEach(context, await fetchLayer(context, url), (attributes) => {
+    const layer = await fetchLayer(context, url);
+    unread.push(...unreadHfids(layer));
+    readEach(context, layer, (attributes) => {
       const facility = toFacility(attributes);
       const listed = facilities.get(facility.id);
       // The nursing layer lists some facilities twice, row for row the same but the objectid; that copy is dropped.
@@ -195,7 +207,7 @@ export async function ingestMngeoHealthFacilities(context: IngestContext): Promi
     rowsChanged += await writeBatch(context, all.slice(start, start + BATCH_FACILITIES));
   }
   if (!hasBudget(context.budget)) return pause(rowsChanged);
-  rowsChanged += await markRemoved(context, startedAt);
+  rowsChanged += await markRemoved(context, startedAt, unread);
   return { done: true, cursor: null, rowsChanged };
 }
 

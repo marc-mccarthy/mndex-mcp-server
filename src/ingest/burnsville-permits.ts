@@ -2,7 +2,7 @@ import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
-import { BadRecord, readEach, readOneAsync, type Skips } from './skips.js';
+import { BadRecord, countRead, readEach, readOneAsync, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'burnsville-permits';
@@ -229,7 +229,7 @@ async function writeChunk(context: IngestContext, rows: PermitRow[]): Promise<nu
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-// Each month is read once, oldest first, after its report appears; nothing is marked removed, since a month's
+// Each month is loaded once, oldest first, after its report appears; nothing is marked removed, since a month's
 // report never lists another month's permits. A month cut short by the budget is read again on resume. The
 // Document Center answers a first request with a cookie and a redirect to the same URL, so requests share a jar.
 export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
@@ -240,11 +240,14 @@ export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
     if (!hasBudget(context.budget)) return pause();
     const fetch = withCookieJar(context.fetch);
     const months = (await readReportsPage(fetch)).filter((report) => !cursor.loaded.includes(report.month));
+    // The months read on earlier passes count as read, so a month skipped again is counted, not taken for a new layout.
+    countRead(context, cursor.loaded.length);
     for (const report of months) {
       await sleep(crawlDelayMs);
       if (!hasBudget(context.budget)) return pause();
-      // A month it cannot read is skipped and counted, and marked loaded like the others.
-      const rows = (await readOneAsync(context, () => readMonth(fetch, report, context))) ?? [];
+      // A month it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
+      const rows = await readOneAsync(context, () => readMonth(fetch, report, context));
+      if (rows === undefined) continue;
       for (let start = 0; start < rows.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();
         rowsChanged += await writeChunk(context, rows.slice(start, start + CHUNK_ROWS));

@@ -216,6 +216,19 @@ describe('mngeo-health-facilities', () => {
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM people_index WHERE removed_at IS NOT NULL')).toEqual([{ n: 0 }]);
   });
 
+  it('keeps a facility whose provider type went blank from being marked removed, as its hfid is still listed', async () => {
+    const db = createTestDb();
+    await ingestMngeoHealthFacilities(context(db, fakeLayers().fetch, NOW, null));
+    const ctx = context(db, fakeLayers([hospital(0), hospital(1, { provider_type: ' ' })]).fetch, LATER, null);
+    expect(await ingestMngeoHealthFacilities(ctx)).toMatchObject({ done: true });
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: 'mngeo-health-facilities: hfid 9001 has no provider_type' });
+    expect(await rows(db, "SELECT source_record_id, removed_at FROM business_licenses WHERE business_ref = '9001' ORDER BY 1")).toEqual([
+      { source_record_id: '9001:HOSPITAL', removed_at: null },
+      { source_record_id: '9001:ORGAN PROCUREMENT', removed_at: null },
+    ]);
+    expect(await rows(db, 'SELECT COUNT(*) AS n FROM people_index WHERE removed_at IS NOT NULL')).toEqual([{ n: 0 }]);
+  });
+
   it('sets state_pin when exactly one live parcel has the address', async () => {
     const db = createTestDb();
     await db

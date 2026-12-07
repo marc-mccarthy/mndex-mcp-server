@@ -49,8 +49,11 @@ office" above `BCOM-24-46`); the ingester joins them to the permit below. Some r
 only the title and month (July 2025 has 12 pages, April 2024 23,832), and a total under the last permit that has
 only a valuation (`$ 5,216,009.00`); both are left out. June 2024 cuts a heading short (`Constructio`), so a
 heading of five or more letters matches the start of the column name. A report with any other line it cannot
-place is skipped, counted in `rows_skipped` and marked loaded, as is a permit with an unreadable date or valuation.
-Months loaded before this change keep the title lines the old reader appended to their last permit until reread.
+place is skipped and counted in `rows_skipped`, and it is not marked loaded, so each later pass tries it again (and
+counts it again) until it reads; a permit with an unreadable date or valuation is skipped and counted. A loaded month
+is never read again, so months loaded before this reader keep the title lines the old reader appended to their last
+permit. To reread every month, clear the cursor (`UPDATE ingest_state SET cursor = NULL WHERE source_id =
+'burnsville-permits'`); the next pass reads them all and the upsert by permit number replaces each row.
 
 ## Terms
 

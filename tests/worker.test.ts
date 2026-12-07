@@ -89,6 +89,21 @@ describe('worker', () => {
     expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
   });
 
+  it('runs no ingest and logs one line when MNDEX_INGEST is off (local:prod, local:serve)', async () => {
+    runIngestMock.mockClear();
+    const waitUntil = vi.fn();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    ENV.MNDEX_INGEST = 'off';
+    await worker.scheduled({ scheduledTime: Date.parse('2026-12-06T15:00:00Z'), cron: '0 * * * *' } as ScheduledController, ENV, {
+      waitUntil,
+    } as unknown as ExecutionContext);
+    expect(runIngestMock).not.toHaveBeenCalled();
+    expect(waitUntil).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log).toHaveBeenCalledWith('[mndex] scheduled tick skipped: MNDEX_INGEST is off');
+    log.mockRestore();
+  });
+
   it('routes /stripe/webhook to the signature check and /welcome to the checkout page', async () => {
     ENV.STRIPE_WEBHOOK_SECRET = 'whsec_test';
     const webhook = await worker.fetch(

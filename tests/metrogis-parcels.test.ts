@@ -361,4 +361,25 @@ describe('metrogis-parcels', () => {
     ]);
     expect(ctx.skips).toEqual({ checked: 3, skipped: 1, first: 'metrogis-parcels: OBJECTID 2 has no STATE_PIN, COUNTY_PIN or CO_CODE' });
   });
+
+  it('keeps a skipped parcel that still has its PIN, and its names, from being marked removed', async () => {
+    const db = createTestDb();
+    const layer = fakeLayer([parcel(1), parcel(2), parcel(3)]);
+    const first = await ingestMetrogisParcels(context(db, layer.fetch, NOW, null));
+
+    layer.features = [parcel(1), parcel(2, { EMV_TOTAL: 'n/a' }), parcel(3)];
+    layer.exportDate += 1;
+    const ctx = context(db, layer.fetch, LATER, first.cursor);
+    expect(await ingestMetrogisParcels(ctx)).toMatchObject({ done: true });
+    expect(ctx.skips).toMatchObject({ skipped: 1, first: 'metrogis-parcels: 27123-000000000002 has a non-numeric EMV_TOTAL "n/a"' });
+    expect(await rows(db, 'SELECT state_pin, fetched_at, removed_at FROM parcels ORDER BY state_pin')).toEqual([
+      { state_pin: '27123-000000000001', fetched_at: LATER, removed_at: null },
+      { state_pin: '27123-000000000002', fetched_at: LATER, removed_at: null },
+      { state_pin: '27123-000000000003', fetched_at: LATER, removed_at: null },
+    ]);
+    expect(await rows(db, "SELECT removed_at FROM people_index WHERE shared_key = '27123-000000000002'")).toEqual([
+      { removed_at: null },
+      { removed_at: null },
+    ]);
+  });
 });

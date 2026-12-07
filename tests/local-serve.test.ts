@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { connectHelp, SERVE_PERSIST, SERVE_PORT, serveArgs } from '../scripts/local-serve.mjs';
+import { liveConfig } from '../scripts/local-live.mjs';
+import { connectHelp, SERVE_PERSIST, SERVE_PORT, serveArgs, serveConfig } from '../scripts/local-serve.mjs';
 
 describe('serveArgs', () => {
   it('serves the local:live database locally on loopback, never remote and never firing the ingest', () => {
@@ -19,8 +20,16 @@ describe('serveArgs', () => {
       String(SERVE_PORT),
     ]);
     expect(args).not.toContain('--remote');
-    expect(args).not.toContain('--test-scheduled');
     expect(SERVE_PERSIST).toBe('.wrangler/local-live');
+  });
+});
+
+describe('serveConfig', () => {
+  it('is the local:live config with the ingest switched off, so serving never fetches the live sites', () => {
+    const config = serveConfig('/repo');
+    expect(config).toEqual({ ...liveConfig('/repo'), vars: { ...liveConfig('/repo').vars, MNDEX_INGEST: 'off' } });
+    expect(config).not.toHaveProperty('triggers');
+    expect(liveConfig('/repo').vars).not.toHaveProperty('MNDEX_INGEST');
   });
 });
 

@@ -1,5 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
-import { BadRecord, readEach, readOneAsync } from './skips.js';
+import { BadRecord, countRead, readEach, readOneAsync } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -306,17 +306,21 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
     cursor.pending = { queue, row: 0 };
   }
   const pending = cursor.pending;
+  // The files loaded before count as read, so a file skipped again is counted, not taken for a new layout.
+  countRead(context, Object.keys(cursor.loaded).length);
   while (pending.queue.length > 0) {
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
-    // A file it cannot read is skipped and counted, and marked loaded until it changes.
-    const permits = (await readOneAsync(context, () => readSpreadsheet(context, file))) ?? [];
-    for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
-      if (!hasBudget(context.budget)) return pause();
-      rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS), file.asOf);
-      pending.row = start + CHUNK_ROWS;
+    // A file it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
+    const permits = await readOneAsync(context, () => readSpreadsheet(context, file));
+    if (permits !== undefined) {
+      for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
+        if (!hasBudget(context.budget)) return pause();
+        rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS), file.asOf);
+        pending.row = start + CHUNK_ROWS;
+      }
+      cursor.loaded[file.entryId] = file.modified;
     }
-    cursor.loaded[file.entryId] = file.modified;
     pending.queue.shift();
     pending.row = 0;
   }

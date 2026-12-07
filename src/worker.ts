@@ -49,6 +49,10 @@ export default {
     return page(url, env);
   },
   scheduled: (controller, env, ctx) => {
+    if (env.MNDEX_INGEST === 'off') {
+      console.error('[mndex] scheduled tick skipped: MNDEX_INGEST is off');
+      return;
+    }
     ctx.waitUntil(runIngest(env, new Date(controller.scheduledTime)));
   },
 } satisfies ExportedHandler<Env>;

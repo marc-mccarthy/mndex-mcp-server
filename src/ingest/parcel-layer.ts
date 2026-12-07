@@ -73,6 +73,8 @@ interface ParsedFeature {
   asOf: string | null;
 }
 
+type PageEntry = ParsedFeature | { objectId: number; seenPin: string };
+
 export interface Feature {
   attributes: Attributes;
   geometry?: Point | null;
@@ -321,8 +323,30 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
     return { objectId: Number(feature.attributes.OBJECTID), row, asOf: epochDate(feature.attributes.EXP_DATE, row.state_pin) };
   }
 
-  async function writeChunk(context: IngestContext, parsed: ParsedFeature[]): Promise<number> {
-    const statements = await Promise.all(parsed.map(({ row, asOf }) => rowStatements(context, row, asOf)));
+  // A skipped parcel that still has its PIN is still published, so it is marked seen; otherwise markRemoved would remove it.
+  function pageEntries(context: IngestContext, features: Feature[]): PageEntry[] {
+    const parsed = readEach(context, features, (feature) => parseFeature(feature, context.now.slice(0, 10)));
+    const byObjectId = new Map(parsed.map((entry) => [entry.objectId, entry]));
+    return features.flatMap((feature): PageEntry[] => {
+      const objectId = Number(feature.attributes.OBJECTID);
+      const entry = byObjectId.get(objectId);
+      if (entry !== undefined) return [entry];
+      const pin = text(feature.attributes.STATE_PIN);
+      return pin === null ? [] : [{ objectId, seenPin: pin }];
+    });
+  }
+
+  function entryStatements(context: IngestContext, entry: PageEntry): Promise<D1PreparedStatement[]> | D1PreparedStatement[] {
+    if ('row' in entry) return rowStatements(context, entry.row, entry.asOf);
+    return [
+      context.db
+        .prepare(`UPDATE parcels SET fetched_at = ?1 WHERE source_id = '${id}' AND source_record_id = ?2`)
+        .bind(context.now, entry.seenPin),
+    ];
+  }
+
+  async function writeChunk(context: IngestContext, entries: PageEntry[]): Promise<number> {
+    const statements = await Promise.all(entries.map((entry) => entryStatements(context, entry)));
     const results = await context.db.batch<{ changed_at?: string }>(statements.flat());
     context.budget.queriesLeft -= 1;
     return results.filter((result) => result.results[0]?.changed_at === context.now).length;
@@ -403,10 +427,10 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
       if (!hasBudget(context.budget)) return pause();
       const page = await fetchPage(context, cursor.lastObjectId);
       const features = page.features as Feature[];
-      const parsed = readEach(context, features, (feature) => parseFeature(feature, context.now.slice(0, 10)));
-      for (let start = 0; start < parsed.length; start += CHUNK_ROWS) {
+      const entries = pageEntries(context, features);
+      for (let start = 0; start < entries.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();
-        const chunk = parsed.slice(start, start + CHUNK_ROWS);
+        const chunk = entries.slice(start, start + CHUNK_ROWS);
         rowsChanged += await writeChunk(context, chunk);
         cursor.lastObjectId = chunk[chunk.length - 1].objectId;
       }

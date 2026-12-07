@@ -95,7 +95,8 @@ then upcoming, then awards newest first, at most 400 contracts a tick; the pass 
 contracts add two OneOffice calls for the awardee. A contract whose detail answers 404 is stored from its list
 row. The awardee is read only from RTVision's hosted sites (`<code>.app.rtvision.com`); a contract on a consultant's
 own OneOffice (contract 14204 names `oneoffice.wsbeng.com`, WSB's, which resolves to WSB's network and timed out on
-2026-12-07) is stored with no awardee, and that host is never asked. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
+2026-12-07), or on any other host, is stored with no awardee and counted in `rows_skipped`, and that host is never
+asked. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
 
 ## Quirks
 
