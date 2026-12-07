@@ -1,5 +1,6 @@
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import type { Env } from './env.js';
+import { contractorProfile, contractorProfileInput } from './tools/contractor-profile.js';
 import { licenseChanges, licenseChangesInput } from './tools/license-changes.js';
 import { newBids, newBidsInput } from './tools/new-bids.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
@@ -76,6 +77,17 @@ export function createMndexServer(env: Env): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => licenseChanges(env.DB, args),
+  );
+  server.registerTool(
+    'mndex_contractor_profile',
+    {
+      title: 'Contractor profile',
+      description:
+        'One Minnesota contractor by DLI license number or name: license status and change history, permits pulled, contract awards won and bids placed, newest first. Rows matched by license number name that license; rows matched by name are possible matches. Each row carries its source name, link and as-of date.',
+      inputSchema: contractorProfileInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => contractorProfile(env.DB, args),
   );
   return server;
 }

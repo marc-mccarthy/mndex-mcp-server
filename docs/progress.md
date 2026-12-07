@@ -1031,3 +1031,21 @@ PART 1 DISCOVERY COMPLETE
   pass (license-changes, server); 100% coverage of the new file; lint (the known `useMathMinMax` hint only) and
   `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome
   format: fixed), PASS; post-test PASS. Next: `contractor_profile`.
+- 2026-12-06, Part 1 build: `contractor_profile` tool chunk. `src/tools/contractor-profile.ts` registers
+  `mndex_contractor_profile`: one contractor by DLI license number or by name (exactly one). It gives the license(s)
+  with their license_events history; permits (removed left out) matched by license number (`contractor_license_number`
+  or a permit_contacts `license_number`) or by `contractor_name_norm` equal to the license's name or DBA (or the given
+  name through `normalizeName`); awards won and bids placed (on an award or a letting) by normalized name. Every row
+  says how it matched (`license_number`, `name`, or in name mode `license_number_of_possible_match`), and a notice
+  says name matches are possible matches (HARD RULE 6). Each section holds up to `limit` (1 to 25) rows, newest first,
+  with a `more` flag; lists go to SQL as one JSON parameter through `json_each`, so no query nears D1's 100 bound
+  parameters. 12 tests pass (contractor-profile, server); 100% coverage of the new file; lint (the known
+  `useMathMinMax` hint only) and `pnpm typecheck` clean; `pnpm typecheck:tests` still refused (NEEDS-HUMAN above).
+  Verifier: pre-test FAIL (two uncovered branches, permits found through a name-matched license labelled as sure:
+  both fixed), PASS; post-test PASS. Not taken: capping license history, since it is bounded by at most 25 licenses
+  and DLI writes a few events per license a year; tightening the bidder `removed_at` check, since the award_bidders
+  CHECK (migrations/0004_bids.sql) links each row to exactly one of an award or an opportunity. Next:
+  `property_profile`.
+- DECISION: `contractor_profile` matches permits, awards and bids on each table's own normalized name column, not
+  through people_index, since those columns are filled from the same `normalizeName` and are indexed; people_index
+  stays for `person_records`.
