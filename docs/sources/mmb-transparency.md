@@ -86,13 +86,23 @@ Sample: `samples/mmb-transparency/payments-by-payee-2027.csv` (5 rows). Fixture 
   programs; some payee names are masked as not public.
 - Grants and Purchase Orders are their own dashboards with the same entry URL pattern. Not yet explored.
 
-## Build notes
+## Ingestion
 
-- Payments: one Go URL per budget year (current and prior, about 1 MB each), full refresh daily; diff each payee's
-  amount by `content_hash`. `source_record_id` is the budget year plus `name_norm` of the payee.
-- Contracts: no Go URL filter works (see above), so the only plain-HTTP route is the unfiltered report, cut at 35,620
-  rows of all years. A build chunk should take that full export and log what it misses, or log a `BLOCKED:`.
-- Production pacing applies (`SOURCE_REQUEST_DELAY_MS`); the user agent must look like a browser and still name
-  MNdex and its contact (`SOURCE_USER_AGENT`).
-- Payee names join to licenses and bids by name only (`name_norm`); there is no vendor id or SOS file number in
-  the main report.
+`src/ingest/mmb-transparency.ts`, daily. Each pass signs in as the guest (session cookie through
+`src/ingest/cookie-jar.ts`), then runs three steps, resuming across ticks from the step and the last key written
+(rows go in key order):
+
+- Payments for the prior and current budget years (the budget year starts July 1, Central), one Go URL each, into
+  `payments` with `payer_agency_id` `state-mn`. `source_record_id` is `<budget year>:<Payee trimmed>`; payee names
+  that differ only by surrounding spaces are summed. A blank amount fails the run. Payees missing from a complete
+  year's export are marked removed, with their people_index rows.
+- Contracts from the unfiltered report into `contract_awards`, keyed by the 10-digit `Contract Id`; each agency is
+  seeded into `agencies` as `state-<slug>`. The export stops at about 35,620 rows of all years, so contracts it
+  leaves out (part of FY2027's 43,584) are missed and never marked removed. A `Contract Id` listed twice with
+  different values fails the run.
+- Payees go to people_index as `payment_payee` and `contract_payee`, with no `shared_key` (no vendor id is
+  published); they join licenses and bids by `name_norm` only.
+
+Oracle BI refuses a user agent that does not look like a browser; the run then fails with an error naming
+`SOURCE_USER_AGENT`, which must start with a browser token (for example `Mozilla/5.0 (compatible; MNdex/1.0;
++<contact>)`) and still name MNdex and its contact. Untested against the live site from the build session.

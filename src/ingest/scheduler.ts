@@ -28,6 +28,7 @@ import { metrogisParcels } from './metrogis-parcels.js';
 import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
 import { minneapolisPermits } from './minneapolis-permits.js';
 import { minnetonkaBids } from './minnetonka-bids.js';
+import { mmbTransparency } from './mmb-transparency.js';
 import { mndotLettings } from './mndot-lettings.js';
 import { moorheadBids } from './moorhead-bids.js';
 import { moorheadPermits } from './moorhead-permits.js';
@@ -106,6 +107,7 @@ export const SOURCES: IngestSource[] = [
   cottageGrovePermits,
   maplewoodPermits,
   rosevillePermits,
+  mmbTransparency,
 ];
 
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {

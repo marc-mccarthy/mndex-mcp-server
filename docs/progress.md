@@ -1855,3 +1855,18 @@ PART 2 DISCOVERY COMPLETE
   `tests/migrations.test.ts` 35 passed. `pnpm lint` fails only on README.md and `src/ingest/energov-permits.ts`,
   both untouched by this chunk and committed earlier; fixed next as a separate chore.
   Next: Part 2 ingestion, starting with `mmb-transparency` (state contracts and payments).
+- 2026-12-07, Part 2 build: `mmb-transparency` ingestion (`src/ingest/mmb-transparency.ts`, daily). Signs in as the
+  Oracle BI guest, loads payments by payee for the prior and current budget years into payments, then the
+  unfiltered contracts report into contract_awards (contract type and term), seeding state agencies and writing
+  people_index `payment_payee` and `contract_payee` rows. Resumes across ticks from the step and last key written.
+  Three verifiers passed (the first's four suggestions were applied); `tests/mmb-transparency.test.ts` and
+  `tests/ingest-scheduler.test.ts` 33 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  DECISION: contracts are never marked removed, because the only working export stops at about 35,620 rows of all
+  years; a contract it leaves out is missed, not withdrawn.
+  DECISION: a blank payment amount or a Contract Id listed twice with different values fails the run (explicit
+  errors), since either would silently store a wrong total.
+  NEEDS-HUMAN: Oracle BI refuses user agents that do not look like a browser. Set SOURCE_USER_AGENT in the MNdex
+  1Password item to start with a browser token and still name MNdex and your contact, for example
+  `Mozilla/5.0 (compatible; MNdex/1.0; +mailto:<contact>)`, then check one tick's `mndex_status` for
+  `mmb-transparency`. The build session could not test that form against the live site.
+  Next: Part 2 ingestion, `minneapolis-licenses`.

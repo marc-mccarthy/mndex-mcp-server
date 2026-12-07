@@ -75,6 +75,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     url: 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0',
   },
   'minnetonka-bids': { name: 'City of Minnetonka bid postings', url: 'https://www.minnetonkamn.gov/services/projects/bid-postings' },
+  'mmb-transparency': {
+    name: 'Minnesota Management and Budget, MN Open Checkbook',
+    url: 'https://mn.gov/mmb/transparency-mn/contracts-grants.jsp',
+  },
   'mndot-lettings': { name: 'MnDOT highway construction lettings', url: 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx' },
   'moorhead-bids': {
     name: 'City of Moorhead Bids and Procurement',

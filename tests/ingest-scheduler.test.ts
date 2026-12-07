@@ -65,6 +65,7 @@ describe('runIngest', () => {
       'cottage-grove-permits',
       'maplewood-permits',
       'roseville-permits',
+      'mmb-transparency',
     ]);
   });
 

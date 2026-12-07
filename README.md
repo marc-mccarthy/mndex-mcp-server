@@ -15,7 +15,8 @@ answers questions about it through MCP tools. It is built in three parts:
 
 ## Status
 
-Part 1 and the paid launch are built; Part 2 is next. The database tables are in `migrations/`, described
+Part 1 and the paid launch are built; the Part 2 build has started, with state contracts and vendor payments
+from MN Open Checkbook loading nightly. The database tables are in `migrations/`, described
 in `docs/schema/normalized.md`, and the planned tools in `docs/tool-ideas.md`. An hourly Cron Trigger loads
 each source on its own schedule; the first is the Department of Labor and Industry's nightly contractor
 license export. `pnpm discover` runs discovery and then the build for each part unattended, from
