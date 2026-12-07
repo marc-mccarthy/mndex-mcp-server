@@ -3,22 +3,25 @@
     "url": "https://www.ci.stcloud.mn.us/812/Building-Permit-Reports",
     "links": [
       { "href": "/DocumentCenter/View/90001/January-2099", "text": "January (PDF)" },
-      { "href": "https://ci.stcloud.mn.us/DocumentCenter/View/90002/February-2099", "text": "February (PDF)" },
-      { "href": "/DocumentCenter/View/90003/Year-End-2098", "text": "Year-End 2098 (PDF)" }
+      { "href": "https://ci.stcloud.mn.us/DocumentCenter/View/90002/Sept-2099", "text": "September (PDF)" },
+      { "href": "/DocumentCenter/View/90003/Year-End-2098", "text": "Year-End 2098 (PDF)" },
+      { "href": "/DocumentCenter/View/80001/December-2025", "text": "December (PDF)" }
     ]
   },
   "report": {
     "month": "2099-01",
+    "note": "Cells hold their printed lines separated by \\n; the tests draw each cell centered on its column and row, as the real reports do.",
     "summary": {
       "title": "Building Permits - Summary",
       "issuedBetween": ["1/1/2099", "1/31/2099"],
-      "grandTotal": { "qty": 4, "valuation": "$1,250,000.00", "fees": "$9,876.50" }
+      "grandTotal": { "qty": 5, "valuation": "$1,250,000.00", "fees": "$9,876.50" }
     },
+    "stamp": "2/1/2099 12:51:03 PM",
     "tables": [
       {
         "title": "Commercial Building Permits",
         "columns": [
-          "Permit Number",
+          "Permit\nNumber",
           "Site Address",
           "Permit Type",
           "Project Type",
@@ -27,17 +30,17 @@
           "BUSINESS NAME",
           "Applied Date",
           "Issued Date",
-          "Project Valuation"
+          "Project\nValuation"
         ],
         "rows": [
           [
             "CBLD99-0001",
-            "100 EXAMPLE AVE S, ST CLOUD, MN 56301",
-            "Commercial Building Permit",
+            "100 EXAMPLE AVE S, ST\nCLOUD, MN 56301",
+            "Commercial Building\nPermit",
             "Commercial/Industrial",
-            "Alteration/Tenant Finish",
-            "Tenant finish for a sample office",
-            "EXAMPLE BUILDERS INC",
+            "Alteration/Tenant\nFinish",
+            "Tenant finish for a sample\noffice with new walls and\ndoors",
+            "EXAMPLE\nBUILDERS INC",
             "12/15/2098",
             "1/5/2099",
             "$1,200,000.00"
@@ -47,7 +50,7 @@
       {
         "title": "Residential Building Permits",
         "columns": [
-          "Permit Number",
+          "Permit\nNumber",
           "Site Address",
           "Permit Type",
           "Project Type",
@@ -56,27 +59,27 @@
           "BUSINESS NAME",
           "Applied Date",
           "Issued Date",
-          "Project Valuation"
+          "Project\nValuation"
         ],
         "rows": [
           [
             "RBLD99-0001",
-            "200 SAMPLE ST N, ST CLOUD, MN 56303",
-            "Residential Building Permit",
+            "200 SAMPLE ST N, #4, ST\nCLOUD, MN 56303",
+            "Residential Building\nPermit",
             "Single Family",
             "Alteration",
             "Finish basement",
             "",
             "1/8/2099",
             "1/9/2099",
-            "$50,000.00"
+            "$ 50,000.00"
           ]
         ]
       },
       {
         "title": "Residential Electrical Permits",
         "columns": [
-          "Permit Number",
+          "Permit\nNumber",
           "Site Address",
           "Permit Type",
           "Project Type",
@@ -88,21 +91,21 @@
         "rows": [
           [
             "ELEC99-0001",
-            "300 TEST RD, ST CLOUD, MN 56304",
-            "Residential Electrical Permit",
-            "Remodel",
+            "300 TEST RD, ST\nCLOUD, MN 56304",
+            "Residential Electrical\nPermit",
+            "Residential Dwelling\nRemodel",
             "Replace panel",
-            "SAMPLE ELECTRIC LLC",
+            "SAMPLE\nELECTRIC LLC",
             "1/12/2099",
             "1/12/2099"
           ],
           [
             "ELEC99-0002",
-            "400 FAKE LN, ST CLOUD, MN 56301",
-            "Residential Electrical Permit",
-            "Remodel",
+            "400 FAKE LN",
+            "Residential Electrical\nPermit",
+            "Residential Dwelling\nRemodel",
             "Add circuits",
-            "SAMPLE ELECTRIC LLC",
+            "Pat Example",
             "1/20/2099",
             "1/21/2099"
           ]

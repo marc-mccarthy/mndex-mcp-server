@@ -38,6 +38,7 @@ describe('runIngest', () => {
       'logis-epermits',
       'blaine-permits',
       'brooklyn-park-permits',
+      'st-cloud-permits',
     ]);
   });
 

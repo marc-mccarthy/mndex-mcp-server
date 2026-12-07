@@ -271,7 +271,7 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `brooklyn-park-permits` | `Permit Number` | type, status, created, event date, fees, value, comments; `Issued To` (applicant) | address |
 | `logis-epermits` | city code + `Permit #` | type, sub type, work type, description, dates; contractor | address |
 | `blaine-permits` | `RecordNumber` | type, sub type, `Milestone` status, description; applicant | address |
-| `st-cloud-permits` | `Permit Number` | type, project type and scope, description, applied, issued, valuation; contractor | address |
+| `st-cloud-permits` | `Permit Number` | Permit Type, Project Type (`sub_type`), Project Scope (`work_type`), description (a moving permit's "Moved from" location), applied, issued, valuation; BUSINESS NAME or Contractor Name contact (contractor, also `contractor_name`) | address |
 | `burnsville-permits` | `Record #` | issued, construction type, description, valuation; contractor | address |
 | `moorhead-permits` | `PERMIT NUMBER` | issued, section heading as sub type, valuation; contractor | `PARCEL NUMBER` (Clay format, checked at build) |
 | `hennepin-septic` | `PERMIT_ID` | `PERMIT_NO`, type code; site address and city from layer 31 | `PID` |

@@ -59,23 +59,29 @@ export function objectStream(objects: Record<number, string>): StreamObject {
   };
 }
 
+// Text placed at [x, y], one array per page, in an 8-point font whose every glyph is half an em (4 points) wide.
+export type PlacedText = [number, number, string];
+export const GLYPH_WIDTH = 4;
+
+export function placedPdf(pages: PlacedText[][]): Promise<Uint8Array<ArrayBuffer>> {
+  const objects: PdfObjects = {
+    1: '<< /Type /Catalog /Pages 2 0 R >>',
+    2: `<< /Type /Pages /Kids [${pages.map((_, n) => `${10 + n * 2} 0 R`).join(' ')}] /Resources << /Font << /F1 3 0 R >> >> >>`,
+    3: `<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding /FirstChar 32 /Widths [${Array(95).fill(500).join(' ')}] >>`,
+  };
+  pages.forEach((texts, n) => {
+    const shown = texts.map(([x, y, text]) => `BT /F1 8 Tf 1 0 0 1 ${x} ${y} Tm (${text.replace(/[\\()]/g, '\\$&')}) Tj ET`);
+    objects[10 + n * 2] = `<< /Type /Page /Parent 2 0 R /Contents ${11 + n * 2} 0 R >>`;
+    objects[11 + n * 2] = { data: shown.join('\n'), deflate: true };
+  });
+  return buildPdf(objects);
+}
+
 // Report pages as lines of [x, text] cells, drawn top down 10 points apart, the way report generators place each cell.
 export type ReportPage = [number, string][][];
 
 export function reportPdf(pages: ReportPage[]): Promise<Uint8Array<ArrayBuffer>> {
-  const objects: PdfObjects = {
-    1: '<< /Type /Catalog /Pages 2 0 R >>',
-    2: `<< /Type /Pages /Kids [${pages.map((_, n) => `${10 + n * 2} 0 R`).join(' ')}] /Resources << /Font << /F1 3 0 R >> >> >>`,
-    3: '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
-  };
-  pages.forEach((lines, n) => {
-    const cells = lines.flatMap((line, row) =>
-      line.map(([x, text]) => `BT /F1 8 Tf 1 0 0 1 ${x} ${560 - row * 10} Tm (${text.replace(/[\\()]/g, '\\$&')}) Tj ET`),
-    );
-    objects[10 + n * 2] = `<< /Type /Page /Parent 2 0 R /Contents ${11 + n * 2} 0 R >>`;
-    objects[11 + n * 2] = { data: cells.join('\n'), deflate: true };
-  });
-  return buildPdf(objects);
+  return placedPdf(pages.map((lines) => lines.flatMap((line, row) => line.map(([x, text]): PlacedText => [x, 560 - row * 10, text]))));
 }
 
 // A one-page PDF showing `content` with Helvetica as /F1, plus any extra objects (numbered from 10).

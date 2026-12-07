@@ -937,3 +937,28 @@ PART 1 DISCOVERY COMPLETE
   still refused (NEEDS-HUMAN above). The tests ran once before the pre-test review, out of order; both reviews then
   ran as written. Verifier: pre-test PASS (note: a malformed media box would give NaN; not seen), post-test PASS.
   Next: `st-cloud-permits` ingestion.
+- 2026-12-06, Part 1 build: `st-cloud-permits` ingestion chunk. `src/ingest/st-cloud-permits.ts` runs daily: it
+  lists the reports page and reads each month from January 2026 not on the cursor's loaded list, oldest first, 10
+  seconds apart (robots.txt `Crawl-delay: 10`). The reports are spreadsheets printed to PDF with every cell centered
+  across and down, so each string goes to the column whose heading center is nearest its own center (item widths),
+  and each row's cell takes the lines that balance around the row's permit-number line. Every permit number printed
+  in the detail tables must become a row, and the rows may not pass the summary's GRAND TOTAL. Permit Type, Project
+  Type (`sub_type`), Project Scope (`work_type`), description, applied and issued dates and valuation are stored;
+  the contractor is a `contractor` contact (role_raw BUSINESS NAME or Contractor Name) and a `permit_contractor`
+  people_index row. Live check (2026-12-06, the reports page and the eleven 2026 PDFs at the crawl delay, cached
+  under the gitignored `.cache/`): all eleven parse, 348 to 638 permits a month, 5,527 in all. The fixture now holds
+  cells as printed lines (still synthetic) and tests draw them centered into PDFs (`placedPdf` in tests/pdf-file.ts,
+  a font with glyph widths). 53 tests pass (with the scheduler, Brooklyn Park and PDF tests); 100% coverage of the
+  new file and the scheduler; lint (the known `useMathMinMax` hint only) and `pnpm typecheck` clean;
+  `pnpm typecheck:tests` still refused (NEEDS-HUMAN above). Verifier: pre-test FAIL (Biome format, a timing
+  assertion that could flake: fixed), FAIL (two uncovered branches: a redundant sort tie-break removed, a test added
+  for rows whose lines nearly touch), PASS; post-test PASS. Next: `state-register` on the PDF reader.
+- DECISION: `st-cloud-permits` starts at January 2026. Reports from April 2018 to 2025 are laid out differently by
+  hand (2022 is a summary only; 2024 and 2025 print "Issued Date Project Valuation" as one heading, misspell
+  "Spplied Date" and use "Permit Subtype"), and every one would need its own fixes; 2026 alone gives 5,527 permits.
+- DECISION: `st-cloud-permits` accepts the hand-made variations of the 2026 reports: wrapped, stray-space and merged
+  headings (a merged heading's width is shared by character count), export-style headings (RECORD ID, ADDR FULL
+  LINE#, DATE OPENED, DATE STATUS), moving permits (the To location is the address, "Moved from <From>" the
+  description), "####" cells as lost values (three July 2026 permits; two have no issue date), "$ -" as zero, and
+  detail tables that list fewer permits than the summary counts (April 2026 543 of 544; April has no Commercial
+  Building table). A month is read once, so later corrections to a posted report are not seen.

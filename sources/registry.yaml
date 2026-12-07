@@ -1321,14 +1321,14 @@
   cost: free
   cost_model: free
   update_frequency: monthly (PDF posted on the first working day of the next month)
-  incremental_strategy: monthly, list the reports page for new month links, fetch the PDF, inflate its object streams with DecompressionStream, parse the detail tables and upsert by Permit Number with content_hash; backfill one month per tick from 2022
-  est_records: 457 permits issued in 2026-11; about 5,000 to 6,000 a year; monthly PDFs since at least 2022
+  incremental_strategy: daily, list the reports page for month links not yet loaded (from 2026-01, oldest first, 10 s apart per robots.txt), read the PDF's detail tables and upsert by Permit Number with content_hash; earlier reports' hand-made layouts are not read
+  est_records: 5,527 permits in the eleven 2026 reports (348 to 638 a month); monthly PDFs since April 2018
   join_keys: Permit Number (also in Accela); Site Address (full, with ZIP) to open-parcels (Stearns, Benton, Sherburne); Business/Contractor Name (no license number) to dli-licenses
   sample_path: samples/st-cloud-permits/
   fixture_path: fixtures/st-cloud-permits.json
   status: verified
   priority: 1
-  notes: Every permit type (building, demolition, electrical, HVAC, plumbing, roofing/siding/windows, ventilation, sign) with address, project type, description, contractor, applied and issued dates; building permits add scope and valuation. Long cells are clipped in the rendered PDF. Text extraction not tried in discovery. Accela public search covers Building, Enforcement, Licenses, Env Health, Fire, Engineering and Planning with no login.
+  notes: Every permit type (building, demolition, electrical, HVAC, plumbing, roofing/siding/windows, ventilation, sign) with address, project type, description, contractor, applied and issued dates; building permits add scope and valuation. Long cells are clipped in the rendered PDF but whole in its text. Each month's layout varies by hand (see docs/sources/st-cloud-permits.md). Accela public search covers Building, Enforcement, Licenses, Env Health, Fire, Engineering and Planning with no login.
 - id: eagan-permits
   name: City of Eagan LAMA permitting portal (permit search and Open Data reports)
   agency: City of Eagan, Community Development (Building Inspections)

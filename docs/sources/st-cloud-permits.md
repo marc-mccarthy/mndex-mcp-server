@@ -15,17 +15,20 @@ Accela Citizen Access search. Registry entry: `st-cloud-permits`. The city's bid
 
 ## Reports page
 
-CivicPlus content page listing one PDF per month in the Document Center, January 2022 (perhaps earlier
-further down the page) to November 2026, plus Year-End PDFs for 2023, 2024 and 2025. Links are
-`/DocumentCenter/View/<id>/<Month-YYYY>`, some relative and some absolute on `ci.stcloud.mn.us`; read the
-month from the link slug or text. November 2026 is `/DocumentCenter/View/33323/November-2026`, stamped
-12/1/2026 12:51:03 PM, so reports appear on the first working day of the next month.
+CivicPlus content page listing one PDF per month in the Document Center, April 2018 to November 2026, plus
+Year-End PDFs for 2018 to 2025. Links are `/DocumentCenter/View/<id>/<Month-YYYY>` (also `Sept-2024`,
+`Oct-2024`), some relative and some absolute on `ci.stcloud.mn.us`, often repeated in one list item; one
+October 2022 link has a broken href beside a good one. November 2026 is
+`/DocumentCenter/View/33323/November-2026`, stamped 12/1/2026 12:51:03 PM, so reports appear on the first
+working day of the next month.
 
 ## PDF format
 
 November 2026: 3,232,713 bytes, more than 40 landscape pages, text (one image, the logo; fonts and content
-in compressed object streams). Text extraction was not tried in discovery; the layout was read from the
-rendered pages.
+in compressed object streams). The reports are spreadsheets printed to PDF: every cell is centered across
+and down in its row, so wrapped cells spread above and below the permit number's line, and two rows' lines
+can sit less than a point apart. Ingestion places each string by its center (glyph widths) and each cell's
+lines by their balance around a row's line.
 
 - Pages 1 to 3: "City of St Cloud, MN / Building Permits - Summary / Issued Between 11/1/2026 and
   11/30/2026": Qty, Valuation and Fees Charged per permit type and subtype, with a GRAND TOTAL (457 permits,
@@ -52,9 +55,26 @@ Name, Applied Date, Issued Date.
 | Applied Date, Issued Date | date | `M/D/YYYY` |
 | Project Valuation | money | Building tables only |
 
-Quirks: text overflowing a cell is clipped in the rendered page (the full string may still be in the
-content stream); St. Cloud spans Stearns, Benton and Sherburne counties and the report has no county or
-parcel.
+Quirks: text overflowing a cell is clipped in the rendered page, but the full string is in the content
+stream; St. Cloud spans Stearns, Benton and Sherburne counties and the report has no county or parcel.
+
+Each 2026 month is laid out by hand, so ingestion accepts what the 2026 reports show:
+
+- Headings may wrap ("Permit / Number"), carry a stray space ("Permi t Type"), or be two headings in one
+  string ("Project Type Project Scope", May 2026).
+- Some tables keep the permit system's export headings (February 2026 pools: RECORD ID, ADDR FULL LINE#,
+  RECORD TYPE, Pool Type, Project Types, DATE OPENED, DATE STATUS), and the Manufactured Homes table has
+  Project Scope but no Project Type.
+- Moving permits (March 2026) have From-Present and To-Proposed Location of Building and Classification of
+  building; the To location is stored as the address and "Moved from <From>" as the description.
+- Spreadsheet cells too narrow for their value print as `#######` (the value is lost; July 2026 has three
+  such rows, two with no issue date), sometimes in one string with the next cells; `$ -` means zero.
+- September 2026's three summary pages are `/Rotate 90`.
+- The detail tables can list fewer permits than the summary's GRAND TOTAL (April 2026 543 of 544, October
+  582 of 586; April has no Commercial Building table), never more.
+
+Reports before 2026 differ further (2022: summary only; 2024 and 2025: "Issued Date Project Valuation" as one
+heading, a "Spplied Date" typo, "Permit Subtype"), so ingestion starts at January 2026.
 
 ## Terms
 
@@ -72,6 +92,9 @@ Result: `automation_allowed: unclear` (all rights reserved, no reuse terms), `co
 
 - 457 permits issued in 2026-11 (trades dominate: 116 residential electrical, 94 residential HVAC, 83
   residential roofing/siding/windows). About 5,000 to 6,000 a year.
-- Monthly: fetch the reports page, find month links not yet loaded, fetch the PDF, inflate the object
-  streams with `DecompressionStream('deflate')`, read the detail tables and upsert by Permit Number with
-  content_hash. Backfill one month per tick from 2022.
+- 2026 so far: 5,527 permits in eleven reports (348 to 638 a month).
+- Ingestion (`src/ingest/st-cloud-permits.ts`, daily): fetch the reports page, then each month from January
+  2026 not yet loaded, oldest first, 10 seconds apart (the robots.txt crawl delay); read the detail tables
+  and upsert by Permit Number with content_hash. The contractor is a `contractor` contact (role_raw is the
+  table's heading, BUSINESS NAME or Contractor Name) and a `permit_contractor` people_index row. A month is
+  read once, so later corrections to a posted report are not seen.
