@@ -22,7 +22,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   source's `ingest_state` (last success, next due, last error), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
-  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
+  `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts` and `mndex_alert_webhook`
   (`src/tools/watch.ts`, `src/tools/alerts.ts`).
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the

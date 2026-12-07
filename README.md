@@ -23,7 +23,7 @@ license export. `pnpm discover` runs discovery and then the build for each part 
 `docs/discovery-prompt.md`, and logs to `docs/progress.md`. Every code chunk is reviewed by a Sonnet
 verifier before its tests run and by another after. Lines starting with `DECISION:`, `NEEDS-HUMAN:` or
 `BLOCKED:` in `docs/progress.md` are what it left for you to review. `pnpm tracker` shows every endpoint found and how far each has got. The
-server has seventeen read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
+server has eighteen read tools so far (the account tools are under Use): `mndex_status` reports the version, whether the database answers, and how
 fresh each source is; `mndex_new_bids` lists bids and RFPs first seen since a date, filtered by agency,
 county, city, category, type or keyword; `mndex_search_bids` searches open and past bids by those filters
 plus status, due-date window and bid number; `mndex_license_changes` lists DLI licenses added, changed,
@@ -54,7 +54,9 @@ license number, address, parcel id, city, county, category, type or status, acti
 `mndex_vendor_payments` lists what the state paid each payee in a budget year, biggest first or latest year first,
 by payee name (as possible matches), year or minimum amount; `mndex_environmental_sites` finds MPCA sites (air,
 stormwater, tanks, leak sites, cleanups) by name or address (as possible matches), parcel id, city, county, program
-or active flag. Each record comes
+or active flag; `mndex_rental_licenses` lists city rental licenses, most units first, by owner or contact name (as
+possible matches), address, parcel id, city, county, minimum units or status, each with the parcel's owner,
+taxpayer and market value. Each record comes
 with its source name, link and as-of date.
 
 ## Use

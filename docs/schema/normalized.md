@@ -204,7 +204,7 @@ license_changes and lookup_license read that table by its unique DLI number.
 | `detail_url` | |
 
 Indexes: `name_norm`, `dba_name_norm`, `state_pin`, `address_norm`, `(category, issued_on)`, `(agency_id,
-category)`. About 77,000 rows (Minneapolis 24,143, Saint Paul 22,412, Cottage Grove 9,007, Shakopee 5,807, health
+category)`, `(category, units, id)` (rental_licenses, most units first). About 77,000 rows (Minneapolis 24,143, Saint Paul 22,412, Cottage Grove 9,007, Shakopee 5,807, health
 facilities 501, Maplewood, Roseville and Rochester not measured, and an estimated 15,000 statewide liquor licenses from
 `age-liquor-licenses` once it is unblocked) at 700 B, about 55 MB.
 

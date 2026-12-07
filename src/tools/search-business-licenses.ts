@@ -74,7 +74,7 @@ interface MatchRow extends BusinessLicenseRow {
   inactive: number;
 }
 
-interface Search {
+export interface Search {
   query: Query;
   matchedBy: string;
   matchValues: unknown[];
@@ -99,7 +99,7 @@ function refusal(args: SearchBusinessLicensesArgs): string | null {
   return null;
 }
 
-function nameSearch(query: Query, norm: string): Omit<Search, 'query'> {
+export function nameSearch(query: Query, norm: string): Omit<Search, 'query'> {
   const words = wordPrefix(norm);
   const name = startsWithWords('name_norm');
   const dba = startsWithWords('dba_name_norm');

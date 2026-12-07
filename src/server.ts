@@ -14,6 +14,7 @@ import { newBusinessLicenses, newBusinessLicensesInput } from './tools/new-busin
 import { newPermits, newPermitsInput } from './tools/new-permits.js';
 import { personRecords, personRecordsInput } from './tools/person-records.js';
 import { propertyProfile, propertyProfileInput } from './tools/property-profile.js';
+import { rentalLicenses, rentalLicensesInput } from './tools/rental-licenses.js';
 import { searchBids, searchBidsInput } from './tools/search-bids.js';
 import { searchBusinessLicenses, searchBusinessLicensesInput } from './tools/search-business-licenses.js';
 import { stateContracts, stateContractsInput } from './tools/state-contracts.js';
@@ -306,6 +307,17 @@ export function createMndexServer(env: Env, access: Access): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     (args) => metered(() => environmentalSites(env.DB, args)),
+  );
+  server.registerTool(
+    'mndex_rental_licenses',
+    {
+      title: 'Rental licenses',
+      description:
+        'Minnesota city rental licenses (Minneapolis, Saint Paul, Rochester, Shakopee, Cottage Grove, Maplewood, Roseville) by owner, DBA or published contact name (whole name or first words, as possible matches), street address and city, parcel id, city, county, minimum units or status; most units first. Each license carries its status, dates, address, units, published owners, applicants and managers, the parcel owner, taxpayer and market value where the parcel is known, its source name, link and as-of date; for investors, property managers and lenders.',
+      inputSchema: rentalLicensesInput,
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    (args) => metered(() => rentalLicenses(env.DB, args)),
   );
   registerWatchTools(server, env, access, metered);
   return server;

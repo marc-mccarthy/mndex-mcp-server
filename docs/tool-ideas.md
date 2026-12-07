@@ -38,7 +38,7 @@ business is found by name across the tables below, as possible matches.
 | 5 | `vendor_payments` | What the state paid a payee in each budget year, ranked or by name | payments |
 | 6 | `environmental_sites` | MPCA sites by name, address, city, county, program (air, stormwater, tanks, leak sites, cleanups) or active flag; due diligence for a property or business | environmental_sites |
 | 7 | `person_records` | Extends the Part 1 tool to the Part 2 roles: business licensee or DBA, license owner, officer, applicant or card holder, facility administrator, state contract or payment payee, environmental site name; payee names are tried in both word orders | people_index, then the record tables |
-| 8 | `rental_licenses` | City rental licenses (Minneapolis, Saint Paul, Shakopee, Cottage Grove) by owner, address, parcel or units; for investors, property managers and lenders | business_licenses, license_contacts, parcels |
+| 8 | `rental_licenses` | City rental licenses (Minneapolis, Saint Paul, Rochester, Shakopee, Cottage Grove, Maplewood, Roseville) by owner, address, parcel or units; for investors, property managers and lenders | business_licenses, license_contacts, parcels |
 | 9 | `court_cases_for` | Federal District of Minnesota and Minnesota appellate cases naming a business, with the court notice and FCRA limit; waits for `courtlistener` (needs-human) | court_cases, people_index |
 
 `property_profile` (Part 1) also shows the business and rental licenses and environmental sites on a parcel once

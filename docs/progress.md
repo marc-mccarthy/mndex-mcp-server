@@ -2092,3 +2092,14 @@ PART 2 DISCOVERY COMPLETE
   pre-test verifier ran the test file, 7 passed). `tests/person-records.test.ts` and `tests/server.test.ts` 15
   passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
   Next: Part 2 tools, `rental_licenses`.
+- 2026-12-07, Part 2 build: `rental_licenses` tool (`src/tools/rental-licenses.ts`, `mndex_rental_licenses`). City
+  rental licenses (business_licenses `rental`) by owner, DBA or published contact name (whole name or first words, as
+  possible matches, with `matched_by`; the name match `nameSearch` is now exported from
+  `search-business-licenses.ts`), street address and city, parcel id, city, county FIPS, minimum units and status;
+  most units first, licenses with no unit count last, paged with a `<units>|<id>` cursor; each with its published
+  contacts, the parcel's owner, taxpayer, market value and units where the parcel is loaded, source name, link and
+  as-of date. Migration `0012_business_licenses_units.sql` adds the `(category, units, id)` index for that order.
+  One pre-test verifier (FAIL: Biome import order and line length, fixed with `biome check --write`) and one post-test
+  verifier (PASS). `tests/rental-licenses.test.ts`, `tests/server.test.ts` and `tests/search-business-licenses.test.ts`
+  23 passed, `pnpm lint`, both typechecks and `pnpm local:smoke` pass.
+  Next: Part 2 tools, `court_cases_for` (waits for `courtlistener`, needs-human), then the Part 2 done check.
