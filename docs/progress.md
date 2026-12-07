@@ -1744,3 +1744,17 @@ PAID LAUNCH COMPLETE
   coverage added.
   Next: Part 2, liquor licenses (Alcohol and Gambling Enforcement), city business licenses (Minneapolis, Saint Paul
   open data), then CourtListener bulk files and the Part 2 schema and tool ideas.
+- 2026-12-07, Part 2 discovery: `age-liquor-licenses` (DPS Alcohol and Gambling Enforcement, AGED Public Data
+  Access). Every state liquor license (licensee, DBA, status, premises address, type code, expiry, issuing authority,
+  county, change date) and each license's owners and officers, from a JSON POST (`_invoke/GetPage`) with paging and
+  a one-day Change Date filter (38 licenses changed on 2026-12-04), so daily incremental fetch works. DPS terms have
+  no bot or reuse clause (`automation_allowed: unclear`, `cost_model: free`), but the host runs a Radware bot
+  manager: a Playwright session and one plain curl POST got data, the next plain POST got a 302 challenge
+  (`validate.perfdrive.com`). Per the earlier captcha DECISION, discovery did not try to get past it:
+  `status: needs-human`, priority 2. Samples (City, Change Date, owner officers), synthetic fixture, capture, source
+  doc, registry, catalog, coverage and access options added.
+  NEEDS-HUMAN: ask AGED (651-201-7507) for a scheduled export of liquor licenses and owners/officers, or for MNdex
+  to be allowlisted on `https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/GetPage`; then build the ingest chunk
+  against `fixtures/age-liquor-licenses.json`.
+  Next: Part 2, city business licenses (Minneapolis and Saint Paul open data), then CourtListener bulk files and the
+  Part 2 schema and tool ideas.

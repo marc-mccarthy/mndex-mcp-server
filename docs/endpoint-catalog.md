@@ -1285,3 +1285,16 @@ The last row is the full MDH directory, which answered automated clients with 40
 
 The MPCA license allows use "for any purpose" if the metadata travels with the data. `services.pca.state.mn.us/wimn`
 answered with a Radware bot challenge; ingestion uses the Commons FeatureServer.
+
+### age-liquor-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/welcome`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/license-search`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/owner-officers-search` | `unclear` | capture | not built |
+| POST   | `https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/GetPage` | `unclear` | sample, capture | not built |
+| POST   | `https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/Execute` | `unclear` | capture | not built |
+| GET    | `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/permit-search`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/brand-search` | `unclear` | docs | not built |
+
+The DPS terms have no bot clause, but the host's Radware bot manager answered a plain HTTP client's second request
+with a 302 challenge; the POST to `https://app.dps.mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24` in the capture is
+that bot manager's sensor, not data.

@@ -105,6 +105,7 @@ Statewide:
 | Environmental permits and sites | `mpca-wimn` (191,564 MPCA sites statewide: air, stormwater, septic, feedlot, hazardous waste, tanks, cleanups; weekly) |
 | Licensed health facilities | `mngeo-health-facilities` (142 hospital and 359 nursing and boarding care home rows, annual; the full daily MDH directory returns 403 to automated clients) |
 | Professional licenses | none yet: `mn-licensing-boards` (needs-human: health boards and AELSLAGID lookups sit behind a captcha challenge; licensee lists are paid); `commerce-licenses` (needs-human: Vertafore terms are non-commercial only and forbid building a database) |
+| Liquor licenses | none yet: `age-liquor-licenses` (needs-human: every state liquor license with owners/officers and a daily change date, free JSON, but the host's Radware bot manager challenges plain HTTP clients) |
 
 ## Part 3: all things Minnesota
 

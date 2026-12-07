@@ -2265,3 +2265,29 @@
   status: verified
   priority: 2
   notes: Fields - objectid, site_id (double), name, active_flag (Y/N), address_street (trailing space), address_city, address_state, address_zip, city and county (derived from the point), cong/senate/house_district, huc8, watershed_name, site_url (https://webapp.pca.state.mn.us/wimn/site/<site_id>), activity, activity_list, mpca_id, mpca_id_list, program_code_list, program_name, program_name_list, industrial_classification (NAICS title, trailing space), ic_flag (institutional control), latitude, longitude, coord_collect_method_code/name. Covers air quality, stormwater (construction and industrial), SSTS, feedlots, hazardous waste, tanks and leak sites, remediation and enforcement. No owner, permit dates or status beyond active_flag. Site names are often a business, sometimes a project or place. The same data as CSV - https://operations.gis.data.mn.gov/api/publicdownload/download/326/my_neighborhood_sites.csv. Separate Commons layers add detail - MPCA Air Quality Permits (download/274/aq_permits.csv), Industrial Stormwater Permits (download/322/isw_permits.csv), MPCA Agency Interests (download/325). The separator inside the *_list fields was not seen in the sample (each sample row had one item). Schema mapping waits for the Part 2 schema chunk.
+- id: age-liquor-licenses
+  name: AGED Public Data Access (liquor licenses, permits and license owners/officers)
+  agency: Minnesota Department of Public Safety, Alcohol and Gambling Enforcement Division (AGED)
+  part: 2
+  audience: beverage distributors and suppliers, B2B sales teams selling to bars and restaurants, insurers, lenders, buyers vetting a bar or liquor store
+  level: state
+  record_type: license
+  access_method: page_json
+  url: https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/welcome
+  auth: none
+  terms_summary: 'DPS terms (https://dps.mn.gov/privacy-policy) limit only photographs ("Licensing restrictions prohibit republication, retransmission, reproduction, or other use of the licensed material") and disclaim "the accuracy, completeness, or usefulness of any information"; no bot, scraping or reuse clause. app.dps.mn.gov/robots.txt is 404; dps.mn.gov/robots.txt disallows *.aspx and /search. The host runs a Radware (ShieldSquare) bot manager that challenged a plain HTTP client on its second request'
+  terms_url: https://dps.mn.gov/privacy-policy
+  automation_allowed: unclear
+  better_route: a scheduled export of licenses and owners/officers from AGED (651-201-7507), or an allowlist for MNdex past the Radware challenge on _invoke/GetPage
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: "periodically throughout each business day" (app welcome page)
+  incremental_strategy: one Change Date day per run (Parameters_ChangeDate, exact day; 38 licenses on 2026-12-04), after a backfill by City prefix; upsert by iden with content_hash; owners/officers by iden
+  est_records: not measured (unfiltered request was challenged); Mora alone has 43 licenses including canceled ones
+  join_keys: iden (AGED license id), licensee name and DBA (name_norm, to businesses and other licenses), premises address (address_norm, to parcels), city/county, owner/officer names (people_index)
+  sample_path: samples/age-liquor-licenses/
+  fixture_path: fixtures/age-liquor-licenses.json
+  status: needs-human
+  priority: 2
+  notes: Code On Time app. Searches POST JSON to https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/GetPage (controller SearchResults for licenses, OwnerOfficersSearchResults for owners/officers; ExternalFilter Parameters_City, Parameters_ChangeDate, Parameters_Iden; PageIndex/PageSize; TotalRowCount). Rows are arrays in Fields order - iden, LicenseeName, DBA, LicenseStatus (Approved, Canceled), Address, suitebuildingNumber, City, State, ZipCode, LicenseTypeCode (ONSS, MOOFSL, CTCMBS ...; no code list found), ExpiredDate, IssuingAuthority, County, modifiedDate (Change Date), Lic_Start_Date. Owner officers add LastName, firstName, liqOwnerOfficer_ID. Permit Search and Brand Search pages exist but were not driven. A browser session (Playwright) was never shown a captcha; a plain curl POST worked once, then got a Radware 302 to validate.perfdrive.com. Discovery does not bypass bot challenges, so status is needs-human until AGED offers an export or an allowlist; the fixture is ready for the ingest chunk.
