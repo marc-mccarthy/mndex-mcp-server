@@ -1,0 +1,882 @@
+{
+  "source": "saint-paul-permits",
+  "updatedAt": "2026-12-06T17:49:49.016Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/calendar/eventsCountForToday",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/CommonSetting/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/dashboard/notifications",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/capFileTypes/6a95c088-4873-409c-beee-c1ec5b0c64c8/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/entityattachments/6a95c088-4873-409c-beee-c1ec5b0c64c8/1/true",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/common/setup/sort",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 9
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/conditions/isentityconditionsexist/6a95c088-4873-409c-beee-c1ec5b0c64c8/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/project/6a95c088-4873-409c-beee-c1ec5b0c64c8/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 4
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/setup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/inspections/settings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/70bec1d3-8079-ba31-5d54-d6b8c504776d",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/contact/4dacb9a3-e43c-68f1-3581-330f15244fc6/33381b5b-2eea-a4fc-5cc4-f110742a906f",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/actionPermission/1/6a95c088-4873-409c-beee-c1ec5b0c64c8",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/activities/1/6a95c088-4873-409c-beee-c1ec5b0c64c8",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/donut/1/6a95c088-4873-409c-beee-c1ec5b0c64c8",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energovsetting/applySubmitForReviewRule",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energovsetting/isereviewenable",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energovsetting/reviewmessage",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/globalsetting/getglobalsetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/googleanalyticssetting/gettenantgoogleanalyticssetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/home/getfastlinks",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/GetSelectedTenantCulture/",
+      "query": [
+        "loadBody",
+        "loadFooter",
+        "loadHeader"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home",
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/GetTenants",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home",
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 6
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/Menu",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/MenuWithSubRecordsData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/report/name",
+      "query": [
+        "category",
+        "packageClassId",
+        "packageTypeId"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/systemwide/systeminfo",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/systemwide/systeminfo/energovapiversion",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/TcpSetting/isTylerPaymentsUsed/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/tenants/getTenantCommentsSetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/tenants/tenantfavicon/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/tenantsettings/SoftwarePackageSettings",
+      "query": [
+        "settingName"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/tenantSettings/SoftwarePackageSettings",
+      "query": [
+        "settingName",
+        "softwarePackageName",
+        "tenantId"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 11
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/tyleridsetting/fileUploadChunkSize",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/walkmesetting/gettenantwalkmesetting",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/welcome/tileicons/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/welcome/tiles/tenanttiledetail/1",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/welcome/tileslayout/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/welcome/tiletype/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/cityofstpaulmnprod/directiveTemplate/paginationTemplate",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/cityofstpaulmnprod/EnerGovCart/AddToCartTemplate",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/cityofstpaulmnprod/EnerGovCart/AddToTylerCartTemplate",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/cityofstpaulmnprod/energovpermit/detail",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/cityofstpaulmnprod/home/home",
+      "query": [
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/home"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/x/directiveTemplate/Template",
+      "query": [
+        "templateName",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "query": [
+        "csp_test"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/address/locationData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/customfields/data/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/events/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search/summary",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/holds//search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/inspections/search/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 3
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/permits/search/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/itemreviews/search/items",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/search",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/summary/search/remainingfeestotoal",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/permitdetail",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/resource/SelfService.EnerGov.Resources.Common.CommonResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 4
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/resource/SelfService.EnerGov.Resources.EReview.EReviewResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/resource/SelfService.EnerGov.Resources.Hold.HoldResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/resource/SelfService.EnerGov.Resources.Inspection.InspectionResource/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/resource/SelfService.Resources.SelfService/keyvalues/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "authuser",
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/permit/6a95c088-4873-409c-beee-c1ec5b0c64c8"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

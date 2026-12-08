@@ -1,0 +1,121 @@
+{
+  "source": "dakota-county-bids",
+  "updatedAt": "2026-12-06T16:26:20.093Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://dakotacountymn.gov/businesses/bid-proposals-information",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://dakotacountymn.gov/libs/granite/csrf/token.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/dakotacountymn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://adobedc.demdex.net/ee/v1/interact",
+      "query": [
+        "configId",
+        "requestId"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dakotacountymn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dakotacountymn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dakotacountymn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://dakotacountymn.gov/businesses/bid-proposals-information",
+        "https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services"
+      ],
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_url": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/5fhmhvdj/october-new-homes-2026.pdf",
+  "post_url": "https://www.moorheadmn.gov/news/posts/october-2026-building-housing-update/",
+  "fetched_at": "2026-12-06",
+  "title": "MEMORANDUM, November 2, 2026, RE: New Home Construction from 01/01/2026 - 10/31/2026",
+  "columns": ["#", "DATE", "PERMIT NUMBER", "CONTRACTOR", "ADDRESS", "PARCEL NUMBER", "LEGAL DESCRIPTION", "VALUATION"],
+  "sections": {
+    "SINGLE FAMILY DETACHED": [
+      ["1", "03/17/26", "PB26-0084", "JORDAHL CUSTOM HOMES", "2415 37 AVE S", "58.623.0400", "PRAIRIE PARKWAY 1ST ADDITION, BLOCK 3, LOT 6", "$265,000.00"],
+      ["8", "04/15/26", "PB26-0147", "THOMSEN HOMES, LLC", "3046 32 AVE S", "58.808.0620", "VILLAGE GREEN 6TH ADDITION, BLOCK 2, LOT 18", "$242,600.00"],
+      ["13", "05/18/26", "PB26-0245", "TODD NELSON CONSTRUCTION", "6837 2 ST NW", "58.622.0170", "PRESERVE ON BROADWAY ADDITION, BLOCK 2, LOT 8", "$875,000.00"],
+      ["58", "10/14/26", "PB26-1646", "JORDAHL CUSTOM HOMES", "2310 44 ST S", "58.353.0340", "HORIZON SHORES 10TH ADDITION, BLOCK 4, LOT 10", "$320,000.00"]
+    ],
+    "SINGLE FAMILY ATTACHED": [
+      ["1", "06/17/26", "PB26-0366", "ACM PROPERTIES LLC", "2745 38 AVE S", "58.627.0430", "PRAIRIE PARKWAY 3RD ADDITION", "$739,506.00"]
+    ],
+    "DUPLEX": [],
+    "TOWNHOMES": [],
+    "THREE AND FOUR FAMILY APARTMENTS": [],
+    "MULTI-PLEX APARTMENTS": []
+  },
+  "rows_in_report": { "SINGLE FAMILY DETACHED": 58, "SINGLE FAMILY ATTACHED": 3 }
+}

@@ -1,0 +1,50 @@
+{
+  "reportsPage": {
+    "url": "https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports",
+    "links": [
+      "/sites/default/files/2099-02/Building-Permits-Issued-January-2099.xlsx",
+      "/sites/default/files/2099-01/Building-Permits-Issued-December-2098.xlsx",
+      "/sites/default/files/building_permits_issued_march_2098.xlsx"
+    ]
+  },
+  "sheet": {
+    "url": "/sites/default/files/2099-02/Building-Permits-Issued-January-2099.xlsx",
+    "rows": [
+      {
+        "A": "Permit Number",
+        "B": "Date Issued",
+        "C": "Tenant Name",
+        "D": "Location",
+        "E": "Description",
+        "F": "Applicant Valuation",
+        "G": "Total Valuation",
+        "H": "calGNContactDescription"
+      },
+      {
+        "A": "PRBD209900001",
+        "B": "72686",
+        "C": "Example Coffee Co",
+        "D": "100 EXAMPLE BLVD, BLOOMINGTON, MN 55400",
+        "E": "Interior tenant improvement for a coffee shop",
+        "F": "25000",
+        "G": "25000"
+      },
+      {
+        "A": "PRBD209900002",
+        "B": "72695",
+        "D": "200 SAMPLE AVE S, BLOOMINGTON, MN 55400",
+        "E": "Build new single-family home.",
+        "F": "450000",
+        "G": "350123.45"
+      },
+      {
+        "A": "PRBD209900003",
+        "B": "72700",
+        "D": "300 TEST RD, BLOOMINGTON, MN 55400",
+        "E": "Replace deck with a 12 x 16 deck.",
+        "F": "8000",
+        "G": "8000"
+      }
+    ]
+  }
+}

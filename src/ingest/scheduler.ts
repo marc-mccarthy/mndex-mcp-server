@@ -1,0 +1,250 @@
+import { emailAlerts } from '../billing/alert-email.js';
+import { pushAlerts } from '../billing/alert-webhook.js';
+import { recordFinishedTick } from '../billing/alerts.js';
+import type { Env } from '../env.js';
+import { anokaCountyBids } from './anoka-county-bids.js';
+import { appleValleyBids } from './apple-valley-bids.js';
+import { blaineBids } from './blaine-bids.js';
+import { blainePermits } from './blaine-permits.js';
+import { bloomingtonBids } from './bloomington-bids.js';
+import { bloomingtonPermits } from './bloomington-permits.js';
+import { brooklynParkBids } from './brooklyn-park-bids.js';
+import { brooklynParkPermits } from './brooklyn-park-permits.js';
+import { burnsvilleBids } from './burnsville-bids.js';
+import { burnsvillePermits } from './burnsville-permits.js';
+import { civicplusAgendas } from './civicplus-agendas.js';
+import { connex } from './connex.js';
+import { coonRapidsBids } from './coon-rapids-bids.js';
+import { cottageGroveLicenses } from './cottage-grove-licenses.js';
+import { cottageGrovePermits } from './cottage-grove-permits.js';
+import { dakotaCountyBids } from './dakota-county-bids.js';
+import { dliLicenses } from './dli-licenses.js';
+import { eaganBids } from './eagan-bids.js';
+import { createSourceFetch, type SourceFetch } from './fetch.js';
+import { hennepinSeptic } from './hennepin-septic.js';
+import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
+import { lakevilleBids } from './lakeville-bids.js';
+import { legSchedule } from './leg-schedule.js';
+import { logisEpermits } from './logis-epermits.js';
+import { mapleGroveBids } from './maple-grove-bids.js';
+import { maplewoodLicenses } from './maplewood-licenses.js';
+import { maplewoodPermits } from './maplewood-permits.js';
+import { metrogisParcels } from './metrogis-parcels.js';
+import { minneapolisFoodInspections } from './minneapolis-food-inspections.js';
+import { minneapolisLicenses } from './minneapolis-licenses.js';
+import { minneapolisPermits } from './minneapolis-permits.js';
+import { minnetonkaBids } from './minnetonka-bids.js';
+import { mmbTransparency } from './mmb-transparency.js';
+import { mndotLettings } from './mndot-lettings.js';
+import { mngeoHealthFacilities } from './mngeo-health-facilities.js';
+import { moorheadBids } from './moorhead-bids.js';
+import { moorheadPermits } from './moorhead-permits.js';
+import { mpcaWimn } from './mpca-wimn.js';
+import { isoSeconds } from './normalize.js';
+import { openParcels } from './open-parcels.js';
+import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
+import { rochesterBids } from './rochester-bids.js';
+import { rochesterLicenses } from './rochester-licenses.js';
+import { rochesterPermits } from './rochester-permits.js';
+import { rosevilleLicenses } from './roseville-licenses.js';
+import { rosevillePermits } from './roseville-permits.js';
+import { saintPaulLicenses } from './saint-paul-licenses.js';
+import { saintPaulPermits } from './saint-paul-permits.js';
+import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
+import { shakopeeBids } from './shakopee-bids.js';
+import { shakopeeLicenses } from './shakopee-licenses.js';
+import { shakopeePermits } from './shakopee-permits.js';
+import { addEarlierSkips, newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
+import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
+import { sppsBids } from './spps-bids.js';
+import { stCloudBids } from './st-cloud-bids.js';
+import { stCloudPermits } from './st-cloud-permits.js';
+import { stLouisParkBids } from './st-louis-park-bids.js';
+import { stateRegister } from './state-register.js';
+import { washingtonCountyBids } from './washington-county-bids.js';
+
+// A tick stops well inside the Cron limits: 15 minutes of wall time and 1,000 D1 queries per invocation.
+const TICK_MS = 10 * 60 * 1000;
+const TICK_QUERIES = 900;
+const HOUR_MS = 60 * 60 * 1000;
+// Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
+const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
+// A failing source waits this long, or its own interval if shorter, so a blocked site is not asked every hour.
+const ERROR_RETRY_HOURS = 6;
+
+interface StateRow {
+  source_id: string;
+  cursor: string | null;
+  next_due_at: string | null;
+  last_success_at: string | null;
+  rows_skipped: number;
+  last_warning: string | null;
+  in_pass: number;
+}
+
+export const SOURCES: IngestSource[] = [
+  dliLicenses,
+  metrogisParcels,
+  openParcels,
+  connex,
+  minneapolisPermits,
+  saintPaulPermitsOpenData,
+  saintPaulPermits,
+  rochesterPermits,
+  washingtonCountyBids,
+  mapleGroveBids,
+  anokaCountyBids,
+  bloomingtonBids,
+  hennepinSupplierPortal,
+  mndotLettings,
+  logisEpermits,
+  blainePermits,
+  brooklynParkPermits,
+  stCloudPermits,
+  stateRegister,
+  minneapolisFoodInspections,
+  hennepinSeptic,
+  bloomingtonPermits,
+  burnsvillePermits,
+  moorheadPermits,
+  ramseyCountyOpportunities,
+  dakotaCountyBids,
+  rochesterBids,
+  brooklynParkBids,
+  lakevilleBids,
+  blaineBids,
+  stCloudBids,
+  appleValleyBids,
+  coonRapidsBids,
+  eaganBids,
+  burnsvilleBids,
+  minnetonkaBids,
+  stLouisParkBids,
+  moorheadBids,
+  sppsBids,
+  shakopeeBids,
+  shakopeePermits,
+  cottageGrovePermits,
+  maplewoodPermits,
+  rosevillePermits,
+  mmbTransparency,
+  minneapolisLicenses,
+  saintPaulLicenses,
+  mpcaWimn,
+  shakopeeLicenses,
+  cottageGroveLicenses,
+  maplewoodLicenses,
+  rosevilleLicenses,
+  rochesterLicenses,
+  mngeoHealthFacilities,
+  legSchedule,
+  civicplusAgendas,
+];
+
+function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
+  const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';
+  return sources.filter((source) => dueAt(source) <= now).sort((a, b) => dueAt(a).localeCompare(dueAt(b)));
+}
+
+// A pass is open from a tick that returns not done until the tick that finishes it; its skips add up over its ticks,
+// and a finished pass keeps its totals until the next pass starts. A cursor alone cannot tell, as many stay set
+// between passes.
+function passSkips(previous: StateRow | undefined, skips: Skips): Skips {
+  return previous?.in_pass ? addEarlierSkips(skips, previous.rows_skipped, previous.last_warning) : skips;
+}
+
+function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined, skips: Skips) {
+  const nowIso = isoSeconds(now);
+  const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : (previous?.next_due_at ?? nowIso);
+  const lastSuccess = result.done ? nowIso : (previous?.last_success_at ?? null);
+  const pass = passSkips(previous, skips);
+  return db
+    .prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning,
+         in_pass)
+       VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?)
+       ON CONFLICT (source_id) DO UPDATE SET cursor = excluded.cursor, next_due_at = excluded.next_due_at,
+         last_success_at = excluded.last_success_at, last_error = NULL, rows_changed = excluded.rows_changed,
+         rows_skipped = excluded.rows_skipped, last_warning = excluded.last_warning, in_pass = excluded.in_pass`,
+    )
+    .bind(source.id, result.cursor, nextDue, lastSuccess, result.rowsChanged, pass.skipped, skipWarning(pass), result.done ? 0 : 1)
+    .run();
+}
+
+// What a run that failed only for too many skips still saves, for a source marked retriesSkippedReports.
+interface KeptRun {
+  cursor: string | null;
+  inPass: number;
+  pass: Skips;
+}
+
+function saveError(db: D1Database, source: IngestSource, message: string, now: Date, kept?: KeptRun) {
+  const keep = (column: string) => `${column} = CASE WHEN ?8 THEN excluded.${column} ELSE ingest_state.${column} END`;
+  return db
+    .prepare(
+      `INSERT INTO ingest_state (source_id, next_due_at, last_error, cursor, in_pass, rows_skipped, last_warning)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error,
+         ${['cursor', 'in_pass', 'rows_skipped', 'last_warning'].map(keep).join(', ')}`,
+    )
+    .bind(
+      source.id,
+      isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS)),
+      message,
+      kept?.cursor ?? null,
+      kept?.inPass ?? 0,
+      kept?.pass.skipped ?? 0,
+      kept === undefined ? null : skipWarning(kept.pass),
+      kept === undefined ? 0 : 1,
+    )
+    .run();
+}
+
+// One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
+// budget is spent, then mark the tick finished, push alerts to customer webhooks and email alert digests.
+export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
+  const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  const nowIso = isoSeconds(now);
+  await env.DB.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
+  await env.DB.prepare('DELETE FROM usage WHERE day < ?')
+    .bind(new Date(now.getTime() - USAGE_KEEP_MS).toISOString().slice(0, 10))
+    .run();
+  const { results } = await env.DB.prepare(
+    'SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state',
+  ).all<StateRow>();
+  budget.queriesLeft -= 3;
+  const states = new Map(results.map((row) => [row.source_id, row]));
+  for (const source of dueSources(sources, states, nowIso)) {
+    if (!hasBudget(budget)) break;
+    const previous = states.get(source.id);
+    const skips = newSkips();
+    let kept: KeptRun | undefined;
+    try {
+      const result = await source.run({
+        db: env.DB,
+        fetch,
+        now: nowIso,
+        cursor: previous?.cursor ?? null,
+        firstLoad: previous?.last_success_at == null,
+        budget,
+        skips,
+      });
+      if (tooManySkipped(skips)) {
+        // Its writes are stored; the saved cursor makes the unreadable report a repeat on the next run, not new forever.
+        if (source.retriesSkippedReports) {
+          kept = { cursor: result.cursor, inPass: result.done ? 0 : 1, pass: passSkips(previous, skips) };
+        }
+        throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
+      }
+      await saveResult(env.DB, source, result, now, previous, skips);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`[mndex] ingest ${source.id} failed: ${message}`);
+      await saveError(env.DB, source, message, now, kept);
+    }
+    budget.queriesLeft -= 1;
+  }
+  await recordFinishedTick(env.DB, nowIso);
+  await pushAlerts(env.DB);
+  await emailAlerts(env);
+}

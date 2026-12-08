@@ -1,0 +1,44 @@
+{
+  "day": {
+    "date": "3/17/2026",
+    "items": [
+      { "id": "h_99001", "chamber": "House", "time": "8:15 AM", "committee": "Example Finance and Policy" },
+      { "id": "s_99002", "chamber": "Senate", "time": "8:30 AM", "committee": "Example Education Committee" }
+    ]
+  },
+  "details": {
+    "h_99001": {
+      "chamber": "House",
+      "time": "8:15 AM",
+      "committee": "Example Finance and Policy",
+      "location": "Capitol G3",
+      "chair": "Rep. Example Chair",
+      "agenda": "HF9901 (Sample) Example bill on contractor reporting. Presentations on an example topic.",
+      "bills": [{ "bill": "HF9901", "author": "Sample", "title": "Example bill on contractor reporting." }],
+      "committee_href": "https://www.house.leg.state.mn.us/cmte/Home/?comm=99016",
+      "media_href": "https://www.lrl.mn.gov/media/file?mtgid=9990001",
+      "permalink": "https://www.leg.mn.gov/cal?type=single&mtgid=h_99001&d1=3/17/2026"
+    },
+    "s_99002": {
+      "chamber": "Senate",
+      "time": "8:30 AM",
+      "committee": "Example Education Committee",
+      "location": "Minnesota Senate Bldg, Room 1150",
+      "chair": "Sen. Example Chair",
+      "agenda": "SF9902 (Example) Example school bill.",
+      "bills": [{ "bill": "SF9902", "author": "Example", "title": "Example school bill." }],
+      "committee_href": null,
+      "media_href": null,
+      "permalink": "https://www.leg.mn.gov/cal?type=single&mtgid=s_99002&d1=3/17/2026"
+    }
+  },
+  "html": {
+    "day": "<html><body><a id=\"calendar_anchor\"></a>\n<div class='card border-dark senate_item cal_item ml-lg-3' id='s_99003'>\n <div class='card-header'>\n<span class='float-right'>Senate</span>\n<h3>Example Rules Committee</h3>\n <span class='text-danger'>Canceled</span>\n   </div> \n <div><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>\n   </div> \n<div class='time_divider bg-light'>8:15 AM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_99001'>\n <div class='card-header'>\n<span class='float-right'>House</span>\n<h3>Example Finance and Policy</h3>\n   </div> \n <div><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>\n   </div> \n<div class='time_divider bg-light'>8:30 AM</div><div class='card border-dark senate_item cal_item ml-lg-3' id='s_99002'>\n <div class='card-header'>\n<span class='float-right'>Senate</span>\n<h3>Example Education Committee</h3>\n   </div> \n <div><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>\n   </div> \n<div class='time_divider bg-light'>Upon adjournment</div><div class='card border-dark comm_item cal_item ml-lg-3' id='c_9904'>\n <div class='card-header'>\n<h3>Example Joint Commission &amp; Panel</h3>\n   </div> \n <div><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>\n   </div> \n</body></html>",
+    "empty_day": "<html><body><a id=\"calendar_anchor\"></a>\n<div class='alert alert-info'>No meetings scheduled.</div></body></html>",
+    "details": {
+      "h_99001": "<div class='card-header bg-house text-white'><span class='float-right'>House</span><b>8:15 AM</b>&nbsp;&nbsp; &nbsp; &nbsp;<h3><a href='https://www.house.leg.state.mn.us/cmte/Home/?comm=99016'>Example Finance and Policy</a><br /></h3></div><div class='card-body  mb-3'><div class='float-right text-center mb-3 d-print-none' style='clear:right;'><a href='https://www.lrl.mn.gov/media/file?mtgid=9990001' class='btn btn-sm btn-outline-primary mt-2 ml-2'>Audio/Video</a></div><div class='float-right text-center mr-2 d-print-none' style='clear:right;'><a href='cal?type=single&mtgid=h_99001&d1=3/17/2026'><i class='fas fa-link fa-2x'></i><br/>Calendar<br/>Permalink</a></div><div class=''><b>Location: </b>Capitol G3<br /><b>Chair: </b>Rep. Example Chair<br /> <h4 Class='mt-3'>Agenda:</h4> \n<a href='https://www.house.leg.state.mn.us/bills/billnum.asp?Billnumber=HF9901&ls_year=94&session_year=2025&session_number=0' title='Information for HF9901'>HF9901</a>\n (Sample) Example bill on contractor reporting.<br /><br />Presentations on an example topic<br /><br /><h4>Bills Added</h4>   <div class='border rounded mb-2 p-2 cal-mouseover'>   <div class='row lrl-row-print-nonblock  '>  <div class='col-md-2 cal_open_bill '><a href='http://www.house.leg.state.mn.us/bills/billnum.asp?Billnumber=HF9901&ls_year=94&session_year=2025&session_number=0' >HF9901</a>     <i class='fas fa-chevron-down fa-xs float-right mt-1  d-inline-block' aria-label='open bill info'></i>   </div><!-- end column-->     <div class='col-md-2 cal_open_bill '> <!-- begin column -->Sample     </div><!-- end column-->     <div class='col-md-8 cal_open_bill '> <!-- begin column -->Example bill on contractor reporting.   </div><!-- end column-->      </div><!--row--> <div class='bill_details mb-2'><ul class='list-unstyled ml-4'>\n<li> \n<a href='http://www.revisor.mn.gov/bills/bill.php?f=HF9901&b=house&y=2025&ssn=0'>Status of HF9901 in the House</a></li> <li><a href='http://www.revisor.mn.gov/bills/bill.php?f=HF9901&b=senate&y=2025&ssn=0'>Status of HF9901 in the Senate</a></li></ul>\n</div></div><div class='cal_house_docs'><h4>Committee Documents: </h4><a href='https://www.house.leg.state.mn.us/comm/docs/example.pdf'>Example Agenda</a><br /></div><hr /><h4>INTERPRETATION SERVICES, ACCESSIBILITY, AND ACCOMMODATION REQUESTS:</h4><ul><li>Example accessibility notice.</li></ul> </div> </div>",
+      "s_99002": "<div class='card-header bg-senate text-white'><span class='float-right'>Senate</span><b>8:30 AM</b>&nbsp;&nbsp; &nbsp; &nbsp;<h3>Example Education Committee<br /></h3></div><div class='card-body  mb-3'><div class='float-right text-center mr-2 d-print-none' style='clear:right;'><a href='cal?type=single&mtgid=s_99002&d1=3/17/2026'><i class='fas fa-link fa-2x'></i><br/>Calendar<br/>Permalink</a></div><div class=''><b>Location: </b>Minnesota Senate Bldg, Room 1150<br /><b>Chair: </b>Sen. Example Chair<br /> <h4 Class='mt-3'>Agenda:</h4> \nSF9902 (Example) Example school bill.<br /><h4>Bills Added</h4>   <div class='border rounded mb-2 p-2 cal-mouseover'>   <div class='row lrl-row-print-nonblock  '>  <div class='col-md-2 cal_open_bill '><a href='https://www.senate.mn/bills/example?bill=SF9902&session_year=2025' >SF9902</a>   </div><!-- end column-->     <div class='col-md-2 cal_open_bill '> <!-- begin column -->Example     </div><!-- end column-->     <div class='col-md-8 cal_open_bill '> <!-- begin column -->Example school bill.   </div><!-- end column-->      </div><!--row--> <div class='bill_details mb-2'><ul class='list-unstyled ml-4'><li><a href='http://www.revisor.mn.gov/bills/bill.php?f=SF9902&b=senate&y=2025&ssn=0'>Status of SF9902 in the Senate</a></li></ul>\n</div></div><hr /> </div> </div>",
+      "c_9904": "<div class='card-header bg-dark text-white'><h3>Example Joint Commission &amp; Panel<br /></h3></div><div class='card-body  mb-3'><div class=''><b>Location: </b>State Office Building, Room 10<br /><hr /> </div> </div>"
+    }
+  }
+}

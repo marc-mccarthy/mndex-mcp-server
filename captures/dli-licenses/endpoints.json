@@ -1,0 +1,181 @@
+{
+  "source": "dli-licenses",
+  "updatedAt": "2026-12-06T11:09:52.960Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://ims.dli.mn.gov/ims/Account/Login",
+      "query": [
+        "ReturnUrl"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://ims.dli.mn.gov/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.dli.mn.gov/license-and-registration-lookup",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gdid",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://ims.dli.mn.gov/",
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://ims.dli.mn.gov/",
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/dhs/people-we-serve/children-and-families/services/refugee-programs/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mdva/resources/familyassistance/911-service-bonus.jsp",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mnit/search/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mnit/services/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://ims.dli.mn.gov/",
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://ims.dli.mn.gov/",
+        "https://www.dli.mn.gov/license-and-registration-lookup"
+      ],
+      "count": 2
+    }
+  ]
+}

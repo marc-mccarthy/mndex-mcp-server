@@ -1,0 +1,182 @@
+{
+  "search": {
+    "Result": {
+      "EntityResults": [
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000001",
+          "CaseNumber": "DSIBLDRC-000001-2026",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000000a1",
+          "CaseType": "Residential Building Remodel by Licensed Contractor",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000000b1",
+          "CaseWorkclass": "Residential Remodel",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000000c1",
+          "CaseStatus": "Issued",
+          "ProjectName": "",
+          "IssueDate": "2026-12-06T00:00:00",
+          "ApplyDate": "2026-11-23T16:22:16.13",
+          "ExpireDate": null,
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "AVE",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "100",
+            "AddressLine2": "EXAMPLE",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "SAINT PAUL",
+            "ProvinceName": "MN",
+            "PostalCode": "55100",
+            "IsMain": true,
+            "FullAddress": "100 EXAMPLE AVE SAINT PAUL MN 55100"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "100 EXAMPLE AVE SAINT PAUL MN 55100",
+          "MainParcel": "000000000001",
+          "Description": ""
+        },
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000002",
+          "CaseNumber": "PWSWRSS-000002-2026",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000000a2",
+          "CaseType": "PW Sewer Permit: Cured in Place Pipe Liner",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000000b2",
+          "CaseWorkclass": "Cured-in-Place Pipe Liner",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000000c2",
+          "CaseStatus": "Cancelled",
+          "ProjectName": "",
+          "IssueDate": "2027-01-09T13:28:24",
+          "ApplyDate": "2026-07-09T12:39:39.72",
+          "ExpireDate": null,
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "ST",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "200",
+            "AddressLine2": "FICTION",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "SAINT PAUL",
+            "ProvinceName": "MN",
+            "PostalCode": "55100",
+            "IsMain": true,
+            "FullAddress": "200 FICTION ST SAINT PAUL MN 55100"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "200 FICTION ST SAINT PAUL MN 55100",
+          "MainParcel": "000000000002",
+          "Description": ""
+        },
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000003",
+          "CaseNumber": "00-000003",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000000a3",
+          "CaseType": "L DSI PM EV - L DSI PM EV",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000000b3",
+          "CaseWorkclass": "L DSI PM EV",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000000c3",
+          "CaseStatus": "Complete",
+          "ProjectName": "",
+          "IssueDate": "5014-05-02T00:00:00",
+          "ApplyDate": "2014-05-01T15:03:07",
+          "ExpireDate": null,
+          "CompleteDate": null,
+          "FinalDate": "2014-07-16T10:04:34",
+          "Address": {
+            "StreetTypeName": "AVE",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "300",
+            "AddressLine2": "PRETEND",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "ST PAUL",
+            "ProvinceName": "MN",
+            "PostalCode": "55100-0003",
+            "IsMain": true,
+            "FullAddress": "300 PRETEND AVE ST PAUL 55100-0003"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "300 PRETEND AVE ST PAUL 55100-0003",
+          "MainParcel": "000000000003",
+          "Description": ""
+        }
+      ],
+      "PermitsFound": 3,
+      "TotalFound": 3,
+      "TotalPages": 1
+    },
+    "Success": true
+  },
+  "permitdetail": {
+    "Result": {
+      "PermitId": "00000000-0000-4000-8000-000000000001",
+      "PermitNumber": "DSIBLDRC-000001-2026",
+      "PermitType": "Residential Building Remodel by Licensed Contractor",
+      "PermitStatus": "Issued",
+      "IssueDate": "2026-12-06T06:00:00Z",
+      "ExpireDate": "2027-06-04T05:00:00Z",
+      "FinalizeDate": null,
+      "ApplyDate": "2026-11-23T22:22:16.13Z",
+      "WorkClassName": "Residential Remodel",
+      "Description": "Example bathroom remodel",
+      "MainAddress": "100 EXAMPLE AVE \r\nSAINT PAUL, MN 55100",
+      "MainParcelNumber": "000000000001",
+      "AssignedTo": "Inspector, Example",
+      "DistrictName": "Ward 4",
+      "SquareFeet": 0,
+      "Value": 50000,
+      "ShowSquareFeet": false,
+      "ShowValue": true,
+      "Issued": true
+    },
+    "Success": true
+  },
+  "contacts": {
+    "Result": [
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000001",
+        "ContactTypeName": "Applicant",
+        "GlobalEntityName": "Example Bathrooms LLC",
+        "FirstName": "Jane",
+        "LastName": "Sample",
+        "IsBilling": true,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000000d1",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000000e1"
+      },
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000001",
+        "ContactTypeName": "Contractor/Contracting Company",
+        "GlobalEntityName": "Example Bathrooms LLC",
+        "FirstName": "Jane",
+        "LastName": "Sample",
+        "IsBilling": false,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000000d2",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000000e1"
+      },
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000001",
+        "ContactTypeName": "Stated Property Owner",
+        "GlobalEntityName": "",
+        "FirstName": "JOHN",
+        "LastName": "EXAMPLE",
+        "IsBilling": false,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000000d3",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000000e3"
+      }
+    ],
+    "Success": true
+  }
+}

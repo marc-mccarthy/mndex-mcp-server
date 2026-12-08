@@ -1,0 +1,1566 @@
+{
+  "source": "rochester-bids",
+  "updatedAt": "2026-12-06T17:03:39.015Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://bidvault.uccs.com/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://bidvault.uccs.com/_nuxt/builds/meta/b8a00699-e518-423f-bb91-716f1e50b434.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://bidvault.uccs.com/api/auth/expires",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.userway.org/widgetapp/2026-11-24-13-11-54/locales/en-US.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/rochestermn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://prod.citibot.net/api-v2/account/68ac168e9615b67e81037dc4/chatConfig",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 3
+    },
+    {
+      "method": "GET",
+      "url": "https://www.rochestermn.gov/business-development/bid-proposal-requests/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://prod.citibot.net/api-v2/account/68ac168e9615b67e81037dc4/chatConfig",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 204,
+      "contentType": "",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://api.userway.org/api/v1/tunings/H6PdhDaboV",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://bidvault.uccs.com/api/sentry-tunnel",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "status": 204,
+      "contentType": "",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.mapbox.com/geocoding/v5/mapbox.places/%7BSEARCH%7D.json",
+      "query": [
+        "access_token"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/a11y-data/v0/page/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/stats/enabled-feature",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/tunings/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/acl",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/agree-to-terms",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/change",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/expires",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/login",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/logout",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/refresh",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/reset",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/roles",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/send-verify-email",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/session",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/session/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/sessions",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/auth/terms",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/csrfp",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/file-download",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/health-check",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/meteosource/point",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/meteosource/time-machine",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document-resend-mail/%7Bid%7D",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document-sign",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document-view",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document/cip/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document/construction/contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/ms-document/rw/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/oauth2/authorize",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/oauth2/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/oidc",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/oidc/bearer",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/oidc/login",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/option",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/quicklink",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/sentry-tunnel",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/banner-image-path",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/chart-theme",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/external-links",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/site-header-logo",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/table-results-per-page",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/theme",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/title",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/application/top",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/construction/connex-for-public-pages",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/trimble/use-trimble-access",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/settings/trimble/use-trimble-connect",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/connex",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/connex/agency",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/list",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/servers",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/session",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/synergy/token",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/cip/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/contract-completion",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/funding-split",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal-contractor",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal-detail",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal-equipment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal-lock-history",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/journal-note",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/material-on-hand",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/material-on-hand-adjustment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/offline-tracking",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/payment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project-completion",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project-item",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project-item-amount",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project-item-transaction",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/project-item-transaction-adjustment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/construction/public:contract",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/address",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/document:mail-log",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/logo",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/map-app",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/me:user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/model-approval-field",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-approval",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-approval-code",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-approval-workflow",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-comment",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-extra",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-document-notify-user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/ms-template",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/my:page-filter-preference",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/record-tag",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/spatial-reference",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/user",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/core/user/scope/me",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/table/rw/formSelect:profile-info",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://bidvault.uccs.com/api/update-log",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://bidvault.uccs.com/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cse.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://csqr-autopush.corp.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 3
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://vimeo.com/api/oembed.json",
+      "query": [
+        "url"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://vine.co/oembed.json",
+      "query": [
+        "url"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.googleapis.com/youtube/v3/videos",
+      "query": [
+        "id"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.rochestermn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.rochestermn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.rochestermn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.rochestermn.gov/search",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+      ],
+      "count": 1
+    }
+  ]
+}

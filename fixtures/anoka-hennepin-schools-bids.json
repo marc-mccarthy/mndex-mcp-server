@@ -1,0 +1,22 @@
+{
+  "source": "https://www.ahschools.us/purchasing",
+  "fetched_at": "2026-01-02T12:00:00Z",
+  "request_for_quotes": [
+    {
+      "title": "#27901Q Example Elementary Fence Repair",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-quotes/post/27901q-example-elementary-fence-repair"
+    }
+  ],
+  "request_for_bids": [
+    {
+      "title": "#27902B Sample Middle School Roof Replacement",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27902b-sample-ms-roof-replacement"
+    },
+    {
+      "title": "#27903B Example Bid #1 - Paper Goods Rebid",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27903b-example-bid-1-paper-goods-rebid-1767355200000"
+    }
+  ],
+  "request_for_proposals": [],
+  "request_for_information": []
+}

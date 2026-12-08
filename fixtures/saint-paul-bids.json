@@ -1,0 +1,133 @@
+{
+  "openEvents": {
+    "dataViewSet": {
+      "pagingInfo": {
+        "sortOrderName": "SourcingEvent.ByCompany",
+        "pageSize": 10,
+        "hasNext": false,
+        "hasPrevious": false,
+        "isAscending": true
+      },
+      "data": [
+        {
+          "resourceId": "SourcingEvent[ByCompany](1,9901)",
+          "fields": {
+            "SourcingEvent": { "value": 9901 },
+            "Company": { "value": 1 },
+            "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+            "EventReference": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+            "_op_EventVersionString_spc_translation_cp_": { "value": "9901-0" },
+            "SourcingEventType": { "value": "REQUEST FOR BID" },
+            "Category": { "value": "" },
+            "SubCategory": { "value": "" },
+            "OpenDate": { "value": "2027010518000000" },
+            "CloseDate": { "value": "2027020220000000" },
+            "DerivedCloseDate": { "value": "2027020220000000" },
+            "CurrencyCode": { "value": "USD" },
+            "RequireBidBond": { "value": true }
+          },
+          "representativeText": "9901-0 - RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027"
+        },
+        {
+          "resourceId": "SourcingEvent[ByCompany](8,9902)",
+          "fields": {
+            "SourcingEvent": { "value": 9902 },
+            "Company": { "value": 8 },
+            "Name": { "value": "RFP-SPRWS-EXAMPLE WATER METER STUDY" },
+            "EventReference": { "value": "RFP-SPRWS-EXAMPLE WATER METER STUDY" },
+            "_op_EventVersionString_spc_translation_cp_": { "value": "9902-1" },
+            "SourcingEventType": { "value": "REQUEST FOR PROPOSALS" },
+            "Category": { "value": "" },
+            "SubCategory": { "value": "" },
+            "OpenDate": { "value": "2027011018000000" },
+            "CloseDate": { "value": "2027021521000000" },
+            "DerivedCloseDate": { "value": "2027021521000000" },
+            "CurrencyCode": { "value": "USD" },
+            "RequireBidBond": { "value": false }
+          },
+          "representativeText": "9902-1 - RFP-SPRWS-EXAMPLE WATER METER STUDY"
+        }
+      ]
+    },
+    "status": "COMPLETED"
+  },
+  "eventSummary": {
+    "resourceId": "SourcingEvent[ByCompany](1,9901|NotificationStatus=2)",
+    "fields": {
+      "SourcingEvent": { "value": 9901 },
+      "Company": { "value": 1 },
+      "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+      "Description": {
+        "value": "City of Saint Paul Public Works is looking for bids for Example Street Reconstruction. Curb and gutter, sidewalk and paving.\nTHE CLOSING TIME FOR THIS EVENT IS 2:00:00 P.M CENTRAL TIME ZONE."
+      },
+      "SourcingEventType": { "value": "REQUEST FOR BID" },
+      "QandAOpenDate": { "value": "2027010518000000" },
+      "DerivedTextQAClose": { "value": "2027012820000000" },
+      "DerivedCloseDate": { "value": "2027020220000000" },
+      "Sealed": { "value": true },
+      "RequireAllLines": { "value": true },
+      "RequireBidBond": { "value": true },
+      "BidBondPercent": { "value": 5 },
+      "EventLinesCount": { "value": 1 },
+      "AwardedLink": { "value": false },
+      "_op_EventVersionString_spc_translation_cp_": { "value": "9901-0" }
+    },
+    "representativeText": "9901-0 - RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027",
+    "status": "COMPLETED"
+  },
+  "attachments": [
+    { "Attachment_prd_Title": "EVENT 9901 BID SPECS.pdf", "mimeType": "application/pdf" },
+    { "Attachment_prd_Title": "EVENT 9901 BID FORM.xlsx", "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
+  ],
+  "planHolders": [
+    {
+      "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,501,1)",
+      "SourcingEvent": 9901,
+      "Company": 1,
+      "NotifiedSupplier": "COSP 0000005010001",
+      "DerivedSupplierName": "Example Paving Inc",
+      "AwardedStatus": "No",
+      "ResponseTag": "No response",
+      "SourcingEvent_col_Status": 2
+    },
+    {
+      "resourceId": "SourcingEventPlanHolder[PartOfKey](1,9901,COSP,502,1)",
+      "SourcingEvent": 9901,
+      "Company": 1,
+      "NotifiedSupplier": "COSP 0000005020001",
+      "DerivedSupplierName": "Sample Utilities LLC",
+      "AwardedStatus": "Yes",
+      "ResponseTag": "Responded",
+      "SourcingEvent_col_Status": 4
+    }
+  ],
+  "bidTabulations": {
+    "dataViewSet": {
+      "pagingInfo": { "sortOrderName": "SourcingEvent.ByFinalizedDate", "pageSize": 20, "hasNext": false, "hasPrevious": false },
+      "data": [
+        {
+          "resourceId": "SourcingEvent[ByCompany](1,9900)",
+          "fields": {
+            "SourcingEvent": { "value": 9900 },
+            "Company": { "value": 1 },
+            "Name": { "value": "RFB-PW-EXAMPLE SEWER REPAIRS 2026" },
+            "FinalizedDate": { "value": "20261215" }
+          },
+          "representativeText": "9900-1 - RFB-PW-EXAMPLE SEWER REPAIRS 2026"
+        }
+      ]
+    }
+  },
+  "bidTabulationPdf": {
+    "event": "9900",
+    "version": "1",
+    "name": "RFB-PW-EXAMPLE SEWER REPAIRS 2026",
+    "openDate": "11/02/2026 05:00:00 PM",
+    "closeDate": "12/01/2026 02:00:00 PM",
+    "currency": "USD",
+    "bids": [
+      { "supplier": "Example Excavating Inc.", "address": "100 Example Ave N, Sampletown, MN 55000", "bidAmount": "812,345.67" },
+      { "supplier": "Sample Pipe Co.", "address": "200 Sample Street, Exampleville, MN 55001", "bidAmount": "905,000.00" }
+    ]
+  }
+}

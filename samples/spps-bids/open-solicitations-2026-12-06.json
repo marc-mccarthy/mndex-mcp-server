@@ -1,0 +1,37 @@
+{
+  "source": "https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625",
+  "fetched_at": "2026-12-06T19:08:00Z",
+  "method": "plain HTTP GET; rows parsed from agency-specific-open-2026-12-06.html",
+  "solicitations": [
+    {
+      "sol_name": "A227657-A - Fresh Bakery Items",
+      "number": "A227657-A",
+      "type": "ITB",
+      "buyer": "Pamela Anderson",
+      "synopsis": "Provide Fresh Bakery Items to ISD #625 for School Year(s) 2023-2024 Per ITB document (attached herein) terms, conditions, and criteria....",
+      "closing": "5/15/2023 at 14:00 Hours CST",
+      "pre_conference": "--",
+      "link": "https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=Saint Paul Public Schools ISD 625&p=A227657-A&d=5/15/2023&g="
+    },
+    {
+      "sol_name": "27-0030-FAC - Request for Proposals (RFP) for Architect Services Harding High School and Johnson Senior High School FY 27 Multi-Site Flooring 0225-27-01 - BY INVITATION ONLY EVENT",
+      "number": "27-0030-FAC",
+      "type": "RFP",
+      "buyer": "Javier Gonzalez",
+      "synopsis": "Only for selected firms from the SPPS\nBoard of Education (BOE) approved slate of architects and engineers - BY INVITATION ONLY...",
+      "closing": "12/16/2026 at 14:00 Hours CST",
+      "pre_conference": "12/01/2026 at 13:00 Hours CST",
+      "link": "https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=Saint Paul Public Schools ISD 625&p=27-0030-FAC&d=12/16/2026&g="
+    },
+    {
+      "sol_name": "27-0032-FAC - Maxfield Elementary School Electrical Panel and Switchgear Replacement Project No. 4180-26-01",
+      "number": "27-0032-FAC",
+      "type": "ITB",
+      "buyer": "Javier Gonzalez",
+      "synopsis": "Login to Getall to see ITB documents available in ARC in the link at the far-right column....",
+      "closing": "12/22/2026 at 14:00 Hours CST",
+      "pre_conference": "12/09/2026 at 08:00 Hours CST",
+      "link": "https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=Saint Paul Public Schools ISD 625&p=27-0032-FAC&d=12/22/2026&g="
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "source": "carver-county-bids",
+  "updatedAt": "2026-12-06T16:36:08.198Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://api.userway.org/api/a11y-data/v0/page/https%3A%2F%2Fwww.carvercountymn.gov%2Fgovernment%2Frequests-for-bids-and-proposals%2Frfp-archive%2F-npage-2/DESKTOP/WIDGET_OFF/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive/-npage-2"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/carvercountymn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive/-npage-2"
+      ],
+      "status": 304,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://settings.luckyorange.com/5ae36b18",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive/-npage-2"
+      ],
+      "status": 404,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://api.userway.org/api/v1/tunings/ZPSIRjZtfS",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive/-npage-2"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

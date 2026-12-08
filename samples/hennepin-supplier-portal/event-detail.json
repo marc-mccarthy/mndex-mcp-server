@@ -1,0 +1,40 @@
+{
+  "fetched_at": "2026-12-06T11:20:00Z",
+  "request": {
+    "method": "POST",
+    "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+    "form": {
+      "ICType": "Panel",
+      "ICElementNum": "0",
+      "ICStateNum": "1",
+      "ICAction": "SCP_COSP_WK_FL_DESCR$0",
+      "ICSID": "<value from the list page's hidden ICSID field>"
+    }
+  },
+  "note": "Parsed from the HTML; keys are PeopleSoft element ids without the $0 suffix. Description shortened.",
+  "detail": {
+    "SCP_P_AUCDTL_VW_AUC_NAME": "Administration Deferred Loan Program Roof Replacem",
+    "BUS_UNIT_AUC_VW_DESCR": "",
+    "SCP_P_AUCDTL_VW_AUC_ID": "PFP0000558",
+    "SCP_P_AUCDTL_VW_AUC_STATUS": "Posted",
+    "PO_OPRDEFN_VW_OPRDEFNDESC": "Sarah Montgomery",
+    "SCP_COSP_WK_FL_DESCR5": "Yes",
+    "SCP_P_AUCDTL_VW_MULTIPLE_BIDS_FLG": "Not Allowed",
+    "SCP_P_AUCDTL_VW_NAME1": "Sarah Montgomery",
+    "SCP_P_AUCDTL_VW_DESCRLONG": "REQUEST FOR PROPOSAL: Administration of Deferred Loan Program for Roof Replacement for Owner Occupied Homes ... RESPONSES DUE: Wednesday, December 9th, 2026, by 3:00 PM (CST) ...",
+    "SCP_P_AUCDTL_VW_SCP_STRT_DATE_CHAR": "11/06/2026 12:00 PM CST",
+    "SCP_P_AUCDTL_VW_SCP_END_DATE_CHAR": "12/09/2026 03:00 PM CST",
+    "SCP_P_AUCDTL_VW_AUC_ROUND": "1",
+    "SCP_P_AUCDTL_VW_AUC_VERSION": "1",
+    "SCP_P_AUCDTL_VW_AUC_FORMAT": "Sell",
+    "SCP_P_AUCDTL_VW_AUC_TYPE": "RFx",
+    "SCP_COSP_WK_FL_AUC_INFO_SMSG2": "Yes",
+    "PYMT_TR_EFF_VW_DESCR": "",
+    "lines": [
+      {
+        "SCP_COSP_WK_FL_QTY_REQ_C": "1.0000",
+        "description": "Provide the total cost of your proposal."
+      }
+    ]
+  }
+}

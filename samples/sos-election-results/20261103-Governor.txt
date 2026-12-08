@@ -1,0 +1,4 @@
+MN;;;0331;Governor & Lt Governor;;0901;Steven Young and Jane Kirby;;;GP;4105;4105;51432;1.82;2831267
+MN;;;0331;Governor & Lt Governor;;0402;Amy Klobuchar and Ben Schierer;;;DFL;4105;4105;1570672;55.48;2831267
+MN;;;0331;Governor & Lt Governor;;0303;Lisa Demuth and Ryan Wilson;;;R;4105;4105;1206705;42.62;2831267
+MN;;;0331;Governor & Lt Governor;;9901;WRITE-IN;;;WI;4105;4105;2458;0.09;2831267

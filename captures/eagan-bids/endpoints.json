@@ -1,0 +1,209 @@
+{
+  "source": "eagan-bids",
+  "updatedAt": "2026-12-06T17:24:32.156Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://cityofeagan.com/index.php",
+      "query": [
+        "format",
+        "group",
+        "option",
+        "plugin"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cityofeagan.com/rfp",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://ad.doubleclick.net/ccm/s/collect",
+      "query": [
+        "_gsid",
+        "auid",
+        "fmt",
+        "gtm"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 204,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_ee",
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google.com/ccm/collect",
+      "query": [
+        "_gsid",
+        "apvc",
+        "auid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "fmt",
+        "frm",
+        "gcd",
+        "gtm",
+        "navt",
+        "npa",
+        "rcb",
+        "rnd",
+        "scrsrc",
+        "tag_exp",
+        "tfd",
+        "tft",
+        "tid",
+        "tids"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google.com/rmkt/collect/385676992/",
+      "query": [
+        "async",
+        "auid",
+        "bg",
+        "cv",
+        "data",
+        "dma",
+        "en",
+        "ept",
+        "fmt",
+        "frm",
+        "fst",
+        "gcd",
+        "gcp",
+        "gtm",
+        "guid",
+        "hn",
+        "npa",
+        "pscdl",
+        "random",
+        "rcb",
+        "tag_exp",
+        "tiba",
+        "u_h",
+        "u_w",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "url"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://cityofeagan.com/rfp"
+      ],
+      "count": 1
+    }
+  ]
+}

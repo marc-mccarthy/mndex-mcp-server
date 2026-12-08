@@ -1,0 +1,146 @@
+{
+  "licenseSearch": {
+    "d": {
+      "Controller": "SearchResults",
+      "View": "grid1",
+      "ViewType": "Grid",
+      "PageIndex": 0,
+      "PageSize": 30,
+      "Fields": [
+        { "Name": "iden", "Type": "Int32", "Label": "Iden", "IsPrimaryKey": true },
+        { "Name": "LicenseeName", "Len": 80, "Label": "Licensee Name" },
+        { "Name": "DBA", "Len": 150, "Label": "Dba" },
+        { "Name": "LicenseStatus", "Len": 50, "Label": "License Status" },
+        { "Name": "Address", "Len": 80, "Label": "Address" },
+        { "Name": "suitebuildingNumber", "Len": 60, "Label": "Suite/Buildng Number" },
+        { "Name": "City", "Len": 150, "Label": "City" },
+        { "Name": "State", "Len": 50, "Label": "State" },
+        { "Name": "ZipCode", "Len": 50, "Label": "Zip Code" },
+        { "Name": "LicenseTypeCode", "Len": 80, "Label": "License Type Code" },
+        { "Name": "ExpiredDate", "Type": "DateTime", "Label": "Expired Date" },
+        { "Name": "IssuingAuthority", "Len": 100, "Label": "Issuing Authority" },
+        { "Name": "County", "Len": 50, "Label": "County" },
+        { "Name": "modifiedDate", "Type": "Date", "Label": "Change Date" },
+        { "Name": "Lic_Start_Date", "Type": "Date", "Label": "Start Date" }
+      ],
+      "TotalRowCount": 3,
+      "Filter": ["Parameters_City:=undefined"],
+      "IsAuthenticated": false,
+      "Rows": [
+        [
+          900001,
+          "Example Taproom LLC",
+          "Example Taproom",
+          "Approved",
+          "100 Sample Ave",
+          null,
+          "Sampleton",
+          "MN",
+          "55100",
+          "ONSS",
+          "2027-08-31T00:00:00.000",
+          "Sampleton",
+          "Hennepin",
+          "2026-12-04T00:00:00.000",
+          "2019-09-01T00:00:00.000"
+        ],
+        [
+          900002,
+          "Sampleton Municipal Liquor Store",
+          "Sample Bottle Shop",
+          "Approved",
+          "200 Test St",
+          "Suite 2",
+          "Sampleton",
+          "MN",
+          "55100-1234",
+          "MOOFSL",
+          "2027-01-01T00:00:00.000",
+          "Sampleton",
+          "Hennepin",
+          "2025-12-24T00:00:00.000",
+          null
+        ],
+        [
+          900003,
+          "Placeholder Supper Club Inc.",
+          "Placeholder Supper Club",
+          "Canceled",
+          "3000 Fake Hwy",
+          null,
+          "Testville",
+          "MN",
+          "55200",
+          "CTCMBS",
+          "2023-06-30T00:00:00.000",
+          "Example Co",
+          "Ramsey",
+          "2023-07-05T00:00:00.000",
+          "2011-03-05T00:00:00.000"
+        ]
+      ]
+    }
+  },
+  "ownerOfficersSearch": {
+    "d": {
+      "Controller": "OwnerOfficersSearchResults",
+      "View": "grid1",
+      "ViewType": "Grid",
+      "PageIndex": 0,
+      "PageSize": 30,
+      "Fields": [
+        { "Name": "Iden", "Type": "Int32", "Label": "Iden" },
+        { "Name": "LastName", "Len": 100, "Label": "Last Name" },
+        { "Name": "firstName", "Len": 50, "Label": "first Name" },
+        { "Name": "LicenseeName", "Label": "Licensee Name" },
+        { "Name": "DBA", "Label": "Dba" },
+        { "Name": "LicenseTypeCode", "Label": "License Type Code" },
+        { "Name": "IssuingAuthority", "Label": "Issuing Authority" },
+        { "Name": "Address", "Label": "Address" },
+        { "Name": "suitebuildingNumber", "Label": "Suite Number" },
+        { "Name": "City", "Label": "City" },
+        { "Name": "State", "Label": "State" },
+        { "Name": "ZipCode", "Label": "Zip Code" },
+        { "Name": "ExpiredDate", "Type": "DateTime", "Label": "Expired Date" },
+        { "Name": "liqOwnerOfficer_ID", "Type": "Int32", "Label": "liq Owner Officer#", "IsPrimaryKey": true, "Hidden": true }
+      ],
+      "TotalRowCount": 2,
+      "Filter": ["Parameters_Iden:=undefined"],
+      "IsAuthenticated": false,
+      "Rows": [
+        [
+          900001,
+          "Sample",
+          "Alex Q",
+          "Example Taproom LLC",
+          "Example Taproom",
+          "ONSS",
+          "Sampleton",
+          "100 Sample Ave",
+          null,
+          "Sampleton",
+          "MN",
+          "55100",
+          "2027-08-31T00:00:00.000",
+          910001
+        ],
+        [
+          900001,
+          "Sample",
+          "Jordan R",
+          "Example Taproom LLC",
+          "Example Taproom",
+          "ONSS",
+          "Sampleton",
+          "100 Sample Ave",
+          null,
+          "Sampleton",
+          "MN",
+          "55100",
+          "2027-08-31T00:00:00.000",
+          910002
+        ]
+      ]
+    }
+  }
+}

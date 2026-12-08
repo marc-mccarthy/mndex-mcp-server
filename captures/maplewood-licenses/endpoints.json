@@ -1,0 +1,48 @@
+{
+  "source": "maplewood-licenses",
+  "updatedAt": "2026-12-07T09:57:43.208Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/MAPLEWOOD/bottom.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/MAPLEWOOD/header.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx",
+      "query": [
+        "TabName",
+        "module"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses"
+      ],
+      "status": 200,
+      "count": 1
+    }
+  ]
+}

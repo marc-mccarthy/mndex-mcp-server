@@ -1,0 +1,163 @@
+{
+  "folderListing": {
+    "data": {
+      "name": "2026",
+      "folderId": 9000001,
+      "results": [
+        {
+          "name": "2026.09 Detail Report Spreadsheet",
+          "entryId": 9000101,
+          "type": -2,
+          "extension": "xlsx",
+          "isEdoc": true,
+          "data": [
+            "2026.09 Detail Report Spreadsheet",
+            9000101,
+            null,
+            -2,
+            null,
+            -2,
+            "xlsx",
+            17,
+            "10/6/2026 9:00:00 AM",
+            "10/6/2026 9:00:02 AM"
+          ]
+        },
+        {
+          "name": "2026.09 Monthly Report",
+          "entryId": 9000102,
+          "type": -2,
+          "extension": "pdf",
+          "isEdoc": true,
+          "data": ["2026.09 Monthly Report", 9000102, null, -2, null, -2, "pdf", 17, "10/6/2026 9:00:03 AM", "10/6/2026 9:00:04 AM"]
+        }
+      ],
+      "failed": false,
+      "errMsg": null,
+      "path": "\\*Public\\Reports\\Building Permit Reports\\2026",
+      "totalEntries": 2,
+      "sortAscending": true,
+      "sortColumn": ""
+    }
+  },
+  "detailSheet": {
+    "title_row": { "D2": "City of Rochester Monthly Detail Report" },
+    "header_row": {
+      "B5": "Permit Type",
+      "C5": "Category\n",
+      "D5": "Alteration Description",
+      "E5": "Addition Description",
+      "F5": "Permit ID",
+      "G5": "Date of Issue",
+      "H5": "Parcel\n",
+      "I5": "Address\n",
+      "J5": "Quadrant\n",
+      "K5": "Construction Type Code",
+      "L5": "Principal Building Use",
+      "M5": "Occupancy",
+      "N5": "Valuation\n",
+      "O5": "Work Description",
+      "P5": "Contractor",
+      "Q5": "Owner"
+    },
+    "rows": [
+      {
+        "B6": "Commercial Bldg",
+        "C6": "Addition",
+        "D6": "",
+        "E6": "",
+        "F6": "R26-0001CB",
+        "G6": "46282",
+        "H6": "000001",
+        "I6": "100 SW EXAMPLE RD, ROCHESTER, MN 55900",
+        "J6": "SW",
+        "K6": "999",
+        "L6": "Business",
+        "M6": "",
+        "N6": "250000",
+        "O6": "Addition of offices to an example building.",
+        "P6": "EXAMPLE BUILDERS INC\nPAT SAMPLE\n1 EXAMPLE AVE\nEXAMPLETOWN, MN 55000",
+        "Q6": "EXAMPLE HOLDINGS LLC\n100  EXAMPLE RD SW\nROCHESTER, MN 55900"
+      },
+      {
+        "B7": "Residential Trade",
+        "C7": "Mechanical (HVAC)",
+        "D7": "",
+        "E7": "",
+        "F7": "R26-0002RM",
+        "G7": "46293",
+        "H7": "000002",
+        "I7": "200 NW SAMPLE DR, ROCHESTER, MN 55900",
+        "J7": "NW",
+        "K7": "",
+        "L7": "",
+        "M7": "",
+        "N7": "8000",
+        "O7": "Installation of furnace and air conditioner",
+        "P7": "SAMPLE HEATING LLC\nJORDAN EXAMPLE\nPO BOX 1\nEXAMPLEVILLE, MN 55001",
+        "Q7": "DOE, ALEX\n200  SAMPLE DR NW\nROCHESTER, MN 55900"
+      },
+      {
+        "B8": "Commercial Bldg",
+        "C8": "Alteration",
+        "D8": "",
+        "E8": "",
+        "F8": "R25-0003CB",
+        "G8": "46266",
+        "H8": "000003",
+        "I8": "300 SE TEST ST, STE# 10, ROCHESTER, MN 55900",
+        "J8": "SE",
+        "K8": "999",
+        "L8": "Institutional",
+        "M8": "",
+        "N8": "1200000",
+        "O8": "Remodel of example rooms",
+        "P8": "",
+        "Q8": "EXAMPLE HOSPITAL\n300  TEST ST SE\nROCHESTER, MN 55900"
+      },
+      {}
+    ]
+  },
+  "olderDetailSheet": {
+    "title_row": { "A1": "City of Rochester, MN   January 2018 Monthly Detail List" },
+    "header_row": {
+      "A2": "Type of Permit",
+      "B2": "Category",
+      "C2": "Alteration Description",
+      "D2": "Addition Description",
+      "E2": "Permit #",
+      "F2": "Issue Date",
+      "G2": "Parcel",
+      "H2": "Address",
+      "I2": "Quadrant",
+      "J2": "Const Type Code",
+      "K2": "Principal Bldg Use",
+      "L2": "Occupancy",
+      "M2": "Valuation",
+      "N2": "Work Description",
+      "O2": "Contractor",
+      "P2": "Owner"
+    },
+    "rows": [
+      {
+        "A3": "Commercial Bldg",
+        "B3": "Alteration",
+        "C3": "",
+        "D3": "",
+        "E3": "R17-0004CB",
+        "F3": "43108",
+        "G3": "HLCRPN",
+        "H3": "400 NW EXAMPLE AVE, ROCHESTER, MN 55900",
+        "I3": "NW",
+        "J3": "",
+        "K3": "Business",
+        "L3": "",
+        "M3": "6000",
+        "N3": "Interior alteration, new offices",
+        "O3": "OWNER",
+        "P3": "*"
+      }
+    ]
+  },
+  "accelaExportCsv": "\"Date\",\"Permit Number\",\"Permit Type\",\"Status\",\"Address\",\"Short Notes\",\n\"12/06/2026\",\"R26-0005RM\",\"Residential Mechanical (Gas Piping)\",\"Application Submitted\",\"500 NW EXAMPLE ST, ROCHESTER MN 55900\",,\n\"12/05/2026\",\"TEMP26-0006BP\",\"Building Permit (RB, CB, MFB)\",\"Application received\",\"600 SW SAMPLE DR, ROCHESTER MN 55900\",,\n\"12/04/2026\",\"R26-0002RM\",\"Residential Mechanical (HVAC)\",\"Issued\",\"200 NW SAMPLE DR, ROCHESTER MN 55900\",,\n"
+}

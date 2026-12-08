@@ -1,0 +1,66 @@
+{
+  "source": "minneapolis-licenses",
+  "updatedAt": "2026-12-07T09:36:20.178Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query",
+      "query": [
+        "f",
+        "outFields",
+        "resultRecordCount",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query?where=1%3D1&outFields=licenseNumber&returnGeometry=false&resultRecordCount=2&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0/query",
+      "query": [
+        "f",
+        "outFields",
+        "resultRecordCount",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0/query?where=1%3D1&outFields=licenseNumber&returnGeometry=false&resultRecordCount=2&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0/query",
+      "query": [
+        "f",
+        "outFields",
+        "resultRecordCount",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0/query?where=1%3D1&outFields=licenseNumber&returnGeometry=false&resultRecordCount=2&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    }
+  ]
+}

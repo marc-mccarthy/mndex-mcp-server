@@ -1,0 +1,72 @@
+MN;01;0005;0102;U.S. Senator;;1001;Marisa Simonetti;;;IND;1;1;34;3.73;911
+MN;01;0005;0102;U.S. Senator;;1102;Rebecca Whiting;;;LIB;1;1;24;2.63;911
+MN;01;0005;0102;U.S. Senator;;0403;Peggy Flanagan;;;DFL;1;1;367;40.29;911
+MN;01;0005;0102;U.S. Senator;;0304;Michele Tafoya;;;R;1;1;486;53.35;911
+MN;01;0005;0102;U.S. Senator;;9901;WRITE-IN;;;WI;1;1;0;0.00;911
+MN;01;0005;0111;U.S. Representative District 8;8;0301;Pete Stauber;;;R;1;1;507;55.90;907
+MN;01;0005;0111;U.S. Representative District 8;8;0402;Trina Swanson;;;DFL;1;1;400;44.10;907
+MN;01;0005;0111;U.S. Representative District 8;8;9901;WRITE-IN;;;WI;1;1;0;0.00;907
+MN;01;0005;0130;State Senator District 10;10;0301;Nathan Wesenberg;;;R;1;1;504;55.88;902
+MN;01;0005;0130;State Senator District 10;10;0402;Tara Killen;;;DFL;1;1;398;44.12;902
+MN;01;0005;0130;State Senator District 10;10;9901;WRITE-IN;;;WI;1;1;0;0.00;902
+MN;01;0005;0206;State Representative District 10A;10A;0401;Melissa Maertens;;;DFL;1;1;399;44.28;901
+MN;01;0005;0206;State Representative District 10A;10A;0302;Mark Striemer;;;R;1;1;502;55.72;901
+MN;01;0005;0206;State Representative District 10A;10A;9901;WRITE-IN;;;WI;1;1;0;0.00;901
+MN;01;0005;0331;Governor & Lt Governor;;0901;Steven Young and Jane Kirby;;;GP;1;1;33;3.61;913
+MN;01;0005;0331;Governor & Lt Governor;;0402;Amy Klobuchar and Ben Schierer;;;DFL;1;1;392;42.94;913
+MN;01;0005;0331;Governor & Lt Governor;;0303;Lisa Demuth and Ryan Wilson;;;R;1;1;486;53.23;913
+MN;01;0005;0331;Governor & Lt Governor;;9901;WRITE-IN;;;WI;1;1;2;0.22;913
+MN;01;0005;0332;Secretary of State;;0401;Steve Simon;;;DFL;1;1;385;43.16;892
+MN;01;0005;0332;Secretary of State;;0902;Seth Kuhl-Stennes;;;GP;1;1;19;2.13;892
+MN;01;0005;0332;Secretary of State;;0303;Tad Jude;;;R;1;1;460;51.57;892
+MN;01;0005;0332;Secretary of State;;1104;George "Chip" Tangen;;;LIB;1;1;28;3.14;892
+MN;01;0005;0332;Secretary of State;;9901;WRITE-IN;;;WI;1;1;0;0.00;892
+MN;01;0005;0333;State Auditor;;0801;Jay Reeves;;;FI;1;1;38;4.21;902
+MN;01;0005;0333;State Auditor;;0302;Scott Jensen;;;R;1;1;496;54.99;902
+MN;01;0005;0333;State Auditor;;0403;Zack Filipovich;;;DFL;1;1;368;40.80;902
+MN;01;0005;0333;State Auditor;;9901;WRITE-IN;;;WI;1;1;0;0.00;902
+MN;01;0005;0335;Attorney General;;0401;Keith Ellison;;;DFL;1;1;384;42.29;908
+MN;01;0005;0335;Attorney General;;0302;Ronald J. Schutz;;;R;1;1;524;57.71;908
+MN;01;0005;0335;Attorney General;;9901;WRITE-IN;;;WI;1;1;0;0.00;908
+MN;01;0005;0351;CONSTITUTIONAL AMENDMENT 1;;9001;YES;;;NP;1;1;672;72.41;928
+MN;01;0005;0351;CONSTITUTIONAL AMENDMENT 1;;9002;NO;;;NP;1;1;231;24.89;928
+MN;01;0005;0391;County Commissioner District 1;01;9001;Timothy Catlin;;;NP;1;1;407;48.05;847
+MN;01;0005;0391;County Commissioner District 1;01;9003;J. Mark Wedel;;;NP;1;1;436;51.48;847
+MN;01;0005;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;1;1;4;0.47;847
+MN;01;0005;0402;County Treasurer;;9001;Lori A. Grams;;;NP;1;1;727;99.86;728
+MN;01;0005;0402;County Treasurer;;9901;WRITE-IN;;;WI;1;1;1;0.14;728
+MN;01;0005;0403;County Recorder;;9001;Tara L. Snyder;;;NP;1;1;713;99.44;717
+MN;01;0005;0403;County Recorder;;9901;WRITE-IN;;;WI;1;1;4;0.56;717
+MN;01;0005;0404;County Sheriff;;9001;Daniel Guida;;;NP;1;1;725;98.51;736
+MN;01;0005;0404;County Sheriff;;9901;WRITE-IN;;;WI;1;1;11;1.49;736
+MN;01;0005;0405;County Attorney;;9001;James (Jim) Ratz;;;NP;1;1;719;99.72;721
+MN;01;0005;0405;County Attorney;;9901;WRITE-IN;;;WI;1;1;2;0.28;721
+MN;01;0005;0431;Soil and Water Supervisor District 1;3001;9001;Thomas Fasteland;;;NP;1;1;695;99.71;697
+MN;01;0005;0431;Soil and Water Supervisor District 1;3001;9901;WRITE-IN;;;WI;1;1;2;0.29;697
+MN;01;0005;0432;Soil and Water Supervisor District 2;3001;9001;Francis Dierickx;;;NP;1;1;694;99.57;697
+MN;01;0005;0432;Soil and Water Supervisor District 2;3001;9901;WRITE-IN;;;WI;1;1;3;0.43;697
+MN;01;0005;7002;Associate Justice - Supreme Court 1;;9001;Sarah Hennesy;;;NP;1;1;628;99.21;633
+MN;01;0005;7002;Associate Justice - Supreme Court 1;;9901;WRITE-IN;;;WI;1;1;5;0.79;633
+MN;01;0005;7005;Associate Justice - Supreme Court 4;;9001;Paul Thissen;;;NP;1;1;626;99.52;629
+MN;01;0005;7005;Associate Justice - Supreme Court 4;;9901;WRITE-IN;;;WI;1;1;3;0.48;629
+MN;01;0005;7010;Judge - Court of Appeals 1;;9001;Elizabeth Bentley;;;NP;1;1;613;99.35;617
+MN;01;0005;7010;Judge - Court of Appeals 1;;9901;WRITE-IN;;;WI;1;1;4;0.65;617
+MN;01;0005;7016;Judge - Court of Appeals 7;;9001;Rachel Bond;;;NP;1;1;610;99.35;614
+MN;01;0005;7016;Judge - Court of Appeals 7;;9901;WRITE-IN;;;WI;1;1;4;0.65;614
+MN;01;0005;7022;Judge - Court of Appeals 13;;9001;Jeanne Cochran;;;NP;1;1;611;99.35;615
+MN;01;0005;7022;Judge - Court of Appeals 13;;9901;WRITE-IN;;;WI;1;1;4;0.65;615
+MN;01;0005;7024;Judge - Court of Appeals 15;;9001;Kevin G. Ross;;;NP;1;1;612;99.35;616
+MN;01;0005;7024;Judge - Court of Appeals 15;;9901;WRITE-IN;;;WI;1;1;4;0.65;616
+MN;01;0005;7027;Judge - Court of Appeals 18;;9001;JaPaul J. Harris;;;NP;1;1;603;99.50;606
+MN;01;0005;7027;Judge - Court of Appeals 18;;9901;WRITE-IN;;;WI;1;1;3;0.49;606
+MN;01;0005;9100;Judge - 9th District Court 1;09;9001;Matti Adam;;;NP;1;1;602;99.67;604
+MN;01;0005;9100;Judge - 9th District Court 1;09;9901;WRITE-IN;;;WI;1;1;2;0.33;604
+MN;01;0005;9101;Judge - 9th District Court 2;09;9001;Henry C. Ambelang;;;NP;1;1;270;40.60;665
+MN;01;0005;9101;Judge - 9th District Court 2;09;9002;Matthew R. Mallie;;;NP;1;1;392;58.95;665
+MN;01;0005;9101;Judge - 9th District Court 2;09;9901;WRITE-IN;;;WI;1;1;3;0.45;665
+MN;01;0005;9103;Judge - 9th District Court 4;09;9001;Charles D. Halverson;;;NP;1;1;608;99.35;612
+MN;01;0005;9103;Judge - 9th District Court 4;09;9901;WRITE-IN;;;WI;1;1;4;0.65;612
+MN;01;0005;9104;Judge - 9th District Court 5;09;9001;Kimberly Wimmer;;;NP;1;1;600;99.34;604
+MN;01;0005;9104;Judge - 9th District Court 5;09;9901;WRITE-IN;;;WI;1;1;4;0.66;604
+MN;01;0005;9111;Judge - 9th District Court 12;09;9001;Sarah L. McBroom;;;NP;1;1;607;99.35;611
+MN;01;0005;9111;Judge - 9th District Court 12;09;9901;WRITE-

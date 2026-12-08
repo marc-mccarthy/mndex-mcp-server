@@ -1,0 +1,35 @@
+{
+  "source_url": "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+  "fetched_at": "2026-12-06",
+  "via": "playwright-cli browser (plain HTTP gets a Cloudflare 403)",
+  "tables": {
+    "Requests For Proposals (RFP) and Invitations For Bids (IFB)": {
+      "columns": ["Division", "Number", "Number href", "Title/General Description", "Issue Date", "Due Date", "Type"],
+      "rows": [
+        ["Transit", "26P262", "/getdoc/68597ad6-c9d6-49a7-bbc3-e94cee6b6b88/Number.aspx", "Metro Green Line Extension – Perimeter Fencing at Parcels 418 and 419", "11/13/2026", "12/8/2026", "RFQ"],
+        ["RA", "26P216", "/getdoc/bc481f0b-2b48-46ab-b764-fdd8dcd618b6/Number.aspx", "390 Robert Street Custodial Services", "11/6/2026", "12/9/2026", "IFB"],
+        ["ES", "25P347", "/getdoc/6c277af3-1a5b-4fc3-8003-9aa981071014/Number.aspx", "Seneca Centrate Line Section Replacement (Contracting - with Small Business Goal)", "11/10/2026", "12/17/2026", "IFB"],
+        ["Transit", "26P300", "/getdoc/754a6da1-3a63-4c60-a586-ae149e4087df/Number.aspx", "Blue Line Franklin Avenue Station Renovation Construction", "11/17/2026", "12/17/2026", "IFB"],
+        ["Transit", "26P209", "/getdoc/8c4ad9b6-afe2-4e97-bb8d-9311a7878d87/Number.aspx", "NEW Green Line OMF Power Switch Upgrades", "11/30/2026", "1/7/2027", "IFB"]
+      ],
+      "rows_on_page": 12
+    },
+    "MCUB Select small business opportunities": { "rows": [], "empty_text": "There are no opportunities listed at this time. Please check back often as this list changes regularly." },
+    "Small contract opportunities (under $175,000)": { "rows": [], "empty_text": "There are no opportunities listed at this time. Please check back often as this list changes regularly." }
+  },
+  "notice_26P300": {
+    "url": "https://metrocouncil.org/getdoc/754a6da1-3a63-4c60-a586-ae149e4087df/Number.aspx",
+    "content_type": "application/pdf",
+    "bytes": 113688,
+    "file_name": "26P300_Ad.pdf",
+    "title": "00150 Advertisement for Bids",
+    "bid_opening": "December 17, 2026, at 2:00PM",
+    "project_number": "62511",
+    "contract_number": "26P300",
+    "questcdn_ebiddoc": "10449104",
+    "pre_bid_meeting": "December 1, 2026, at 10:00 AM, via Microsoft TEAMS",
+    "scope_first_sentence": "The Franklin Station Renovation Construction project is an update to an existing METRO Blue Line LRT station at 1820 Franklin Ave East.",
+    "geographic_area": "Hennepin County",
+    "dated": "16th day of November 2026"
+  }
+}

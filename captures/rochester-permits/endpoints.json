@@ -1,0 +1,213 @@
+{
+  "source": "rochester-permits",
+  "updatedAt": "2026-12-06T17:55:49.657Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/footer.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Building&TabName=Building"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/header.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Building&TabName=Building"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://aca-prod.accela.com/ROCHESTER/WebService/AnnouncementService.asmx/GetAnnouncementOfSession",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Building&TabName=Building"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://lf.rochestermn.gov/WebLink/Browse.aspx",
+      "query": [
+        "cr",
+        "dbid",
+        "id",
+        "repo"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx",
+      "query": [
+        "TabName",
+        "module"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Building&TabName=Building"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/CacheTagInfo",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetBreadCrumbs",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetColumnInfo",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetFolderListing2",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetMetaData",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetOpenSettings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/JavascriptStrings.aspx/GetAllStrings",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://lf.rochestermn.gov/WebLink/SharedService.aspx/SetTimeZoneOffset",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3591221&dbid=0&repo=ROCHESTER"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://rum.browser-intake-datadoghq.com/api/v2/rum",
+      "query": [
+        "batch_time",
+        "dd-api-key",
+        "dd-evp-origin",
+        "dd-evp-origin-version",
+        "dd-request-id",
+        "ddsource",
+        "ddtags"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Building&TabName=Building"
+      ],
+      "status": 202,
+      "count": 4
+    }
+  ]
+}

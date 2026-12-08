@@ -1,0 +1,28 @@
+{
+  "fetched_at": "2026-12-06T11:20:30Z",
+  "request": {
+    "method": "POST",
+    "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_AUC.GBL",
+    "criteria": { "business_unit": "HNCTY", "event_status": "Awarded" }
+  },
+  "note": "Read in Playwright from the Event search results grid (1-876 of 876). First 2 rows. Awarded events show no awardee name.",
+  "total": 876,
+  "rows": [
+    {
+      "event_id": "HNCTY-PFP0000551",
+      "event_name": "Weatherization and Energy Efficiency Improvement",
+      "type_of_opportunity": "Professional Services",
+      "format": "Sell",
+      "type": "RFx",
+      "status": "Awarded"
+    },
+    {
+      "event_id": "HNCTY-PFP0000549",
+      "event_name": "Franklin Library Planning Study",
+      "type_of_opportunity": "Professional Services",
+      "format": "Sell",
+      "type": "RFx",
+      "status": "Awarded"
+    }
+  ]
+}

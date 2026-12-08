@@ -1,0 +1,79 @@
+{
+  "listing": {
+    "pageProps": {
+      "nodeResource": {
+        "__typename": "NodeLandingPage",
+        "id": "9001",
+        "path": "/businesses/doing-business-ramsey-county",
+        "title": "Doing Business with Ramsey County",
+        "content": [
+          {
+            "__typename": "ParagraphRichText",
+            "id": "9002",
+            "body": {
+              "processed": "<h2>Open opportunities</h2>\n<ul>\n<li><a href=\"/businesses/doing-business-ramsey-county/example-snow-removal-services\" data-entity-type=\"node\" data-entity-uuid=\"00000000-0000-4000-8000-000000000001\" title=\"Example Snow Removal Services\">Example Snow Removal Services</a></li>\n<li><a href=\"https://www.demandstar.com/app/agencies/minnesota/ramsey-county/procurement-opportunities/00000000-0000-4000-8000-000000000000/\">Contract opportunities</a> (on DemandStar)</li>\n</ul>\n<h2>Closed opportunities</h2>\n<ul>\n<li><a href=\"/businesses/doing-business-ramsey-county/example-shelter-services\" data-entity-type=\"node\" data-entity-uuid=\"00000000-0000-4000-8000-000000000002\" title=\"Example Shelter Services\">Example Shelter Services</a></li>\n</ul>\n<h2>Ensuring equitable opportunities</h2>"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "detail": {
+    "pageProps": {
+      "nodeResource": {
+        "__typename": "NodeBasicPage",
+        "id": "9003",
+        "siteSlug": "www",
+        "path": "/businesses/doing-business-ramsey-county/example-snow-removal-services",
+        "title": "Example Snow Removal Services",
+        "status": true,
+        "summary": "Ramsey County is seeking snow removal services for an example county facility.",
+        "requiredPageDepartment": { "name": "Finance", "id": "9004" },
+        "content": [
+          {
+            "__typename": "ParagraphRichText",
+            "id": "9005",
+            "body": {
+              "processed": "<p>Ramsey County is seeking snow removal services for an example county facility.</p>\n<p>The county anticipates awarding one contract for approximately $25,000 per year.</p>\n<h2>How to apply</h2>\n<p>Complete and submit the application by 3 p.m. CST on Dec. 20, 2026.</p>"
+            }
+          },
+          {
+            "__typename": "ParagraphRichText",
+            "id": "9006",
+            "body": {
+              "processed": "<h2>Schedule</h2>\n<table><thead><tr><th>Milestone</th><th>Date</th></tr></thead><tbody><tr><td>Request for applications posted.</td><td>Dec. 1, 2026</td></tr><tr><td>Applications must be received by.</td><td>Dec. 20, 2026<br/>3 p.m. CST</td></tr></tbody></table>\n<ul><li><a href=\"https://assets.ramseycountymn.gov/files/2026-12/Example-Exhibits.pdf\" data-entity-type=\"media\">Solicitation exhibits&nbsp;</a></li></ul>\n<h2>Contact information</h2>\n<p>For any questions regarding this solicitation, contact <a href=\"mailto:pat.example@example.gov\">pat.example@example.gov</a>.</p>"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "closed_detail": {
+    "pageProps": {
+      "nodeResource": {
+        "__typename": "NodeBasicPage",
+        "id": "9007",
+        "siteSlug": "www",
+        "path": "/businesses/doing-business-ramsey-county/example-shelter-services",
+        "title": "Example Shelter Services",
+        "status": true,
+        "summary": null,
+        "requiredPageDepartment": null,
+        "content": [
+          {
+            "__typename": "ParagraphAccordions",
+            "id": "9008",
+            "textItems": [{ "id": "9009", "title": "Eligibility" }]
+          },
+          {
+            "__typename": "ParagraphRichText",
+            "id": "9010",
+            "body": {
+              "processed": "<p>Applications were due by Nov. 3, 2026.</p>"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

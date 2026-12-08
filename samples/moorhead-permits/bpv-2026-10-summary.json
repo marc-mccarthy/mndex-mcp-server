@@ -1,0 +1,12 @@
+{
+  "source_url": "https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/hcjpmatv/october-bpv-2026.pdf",
+  "fetched_at": "2026-12-06",
+  "title": "CITY OF MOORHEAD BUILDING CODES, 2026 BUILDING AND PERMIT VALUATION SUMMARY SHEET (PAGE 1)",
+  "columns": ["month", "434 Residential Remodel #", "valuation", "437 Commercial Remodel #", "valuation", "438 Garages #", "valuation", "Residential (page 2) #", "valuation", "Commercial (page 3) #", "valuation", "MOVE/DEMO #", "TOTAL PERMITS", "TOTAL VALUATION"],
+  "rows": [
+    ["SEP", "402", "397,657.00", "9", "5,545,553.00", "3", "168,835.00", "23", "5,822,000.00", "0", "0.00", "0", "437", "11,934,045.00"],
+    ["OCT", "300", "673,648.00", "7", "1,024,169.00", "2", "33,550.00", "4", "1,295,000.00", "0", "0.00", "0", "313", "3,026,367.00"],
+    ["2026", "1731", "5,244,862.00", "64", "19,665,764.00", "7", "216,681.00", "61", "22,315,340.00", "7", "4,050,768.00", "18", "1888", "51,493,415.00"]
+  ],
+  "page4_totals_2026": { "total_permits_all_trades": 2615, "total_revenue": "488,789.44" }
+}

@@ -1,0 +1,400 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Env } from '../src/env.js';
+import { runIngest, SOURCES } from '../src/ingest/scheduler.js';
+import { BadRecord, readEach, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
+import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
+import { createTestDb } from './d1.js';
+
+const NOW = new Date('2026-12-06T15:00:00Z');
+const noFetch = vi.fn(async () => {
+  throw new Error('no network in tests');
+});
+
+function source(id: string, run: (context: IngestContext) => Promise<IngestResult>, intervalHours = 24): IngestSource {
+  return { id, intervalHours, run: vi.fn(run) };
+}
+
+async function state(env: Env) {
+  const { results } = await env.DB.prepare('SELECT * FROM ingest_state ORDER BY source_id').all();
+  return results;
+}
+
+describe('runIngest', () => {
+  it('registers every stored source', () => {
+    expect(SOURCES.map((s) => s.id)).toEqual([
+      'dli-licenses',
+      'metrogis-parcels',
+      'open-parcels',
+      'connex',
+      'minneapolis-permits',
+      'saint-paul-permits-open-data',
+      'saint-paul-permits',
+      'rochester-permits',
+      'washington-county-bids',
+      'maple-grove-bids',
+      'anoka-county-bids',
+      'bloomington-bids',
+      'hennepin-supplier-portal',
+      'mndot-lettings',
+      'logis-epermits',
+      'blaine-permits',
+      'brooklyn-park-permits',
+      'st-cloud-permits',
+      'state-register',
+      'minneapolis-food-inspections',
+      'hennepin-septic',
+      'bloomington-permits',
+      'burnsville-permits',
+      'moorhead-permits',
+      'ramsey-county-opportunities',
+      'dakota-county-bids',
+      'rochester-bids',
+      'brooklyn-park-bids',
+      'lakeville-bids',
+      'blaine-bids',
+      'st-cloud-bids',
+      'apple-valley-bids',
+      'coon-rapids-bids',
+      'eagan-bids',
+      'burnsville-bids',
+      'minnetonka-bids',
+      'st-louis-park-bids',
+      'moorhead-bids',
+      'spps-bids',
+      'shakopee-bids',
+      'shakopee-permits',
+      'cottage-grove-permits',
+      'maplewood-permits',
+      'roseville-permits',
+      'mmb-transparency',
+      'minneapolis-licenses',
+      'saint-paul-licenses',
+      'mpca-wimn',
+      'shakopee-licenses',
+      'cottage-grove-licenses',
+      'maplewood-licenses',
+      'roseville-licenses',
+      'rochester-licenses',
+      'mngeo-health-facilities',
+      'leg-schedule',
+      'civicplus-agendas',
+    ]);
+    expect(SOURCES.filter((s) => s.retriesSkippedReports).map((s) => s.id)).toEqual([
+      'rochester-permits',
+      'bloomington-permits',
+      'burnsville-permits',
+      'moorhead-permits',
+    ]);
+  });
+
+  it('builds the paced fetch from env when none is given', async () => {
+    const env = { DB: createTestDb(), SOURCE_REQUEST_DELAY_MS: '0', SOURCE_USER_AGENT: '' } as Env;
+    await expect(runIngest(env, NOW, [])).rejects.toThrow('SOURCE_USER_AGENT is empty');
+  });
+
+  it('runs a new source, records success and schedules it by its interval', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO live_cache VALUES ('old', '{}', '2026-12-06T14:00:00Z'), ('new', '{}', '2026-12-06T16:00:00Z')",
+    ).run();
+    const daily = source('daily', async (context) => {
+      expect(context).toMatchObject({ now: '2026-12-06T15:00:00Z', cursor: null, firstLoad: true });
+      return { done: true, cursor: '{"etags":{}}', rowsChanged: 7 };
+    });
+    await runIngest(env, NOW, [daily], noFetch);
+    expect(await state(env)).toEqual([
+      {
+        source_id: 'daily',
+        cursor: '{"etags":{}}',
+        next_due_at: '2026-12-07T15:00:00Z',
+        last_success_at: '2026-12-06T15:00:00Z',
+        last_error: null,
+        rows_changed: 7,
+        rows_skipped: 0,
+        last_warning: null,
+        in_pass: 0,
+      },
+    ]);
+    const { results } = await env.DB.prepare('SELECT key FROM live_cache').all();
+    expect(results).toEqual([{ key: 'new' }]);
+  });
+
+  it('skips sources not yet due, runs due ones oldest first, and keeps an unfinished one due', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at) VALUES
+       ('later', NULL, '2026-12-07T00:00:00Z', '2026-12-06T00:00:00Z'),
+       ('newer', NULL, '2026-12-06T12:00:00Z', '2026-12-05T12:00:00Z'),
+       ('older', 'c1', '2026-12-05T00:00:00Z', '2026-12-04T00:00:00Z')`,
+    ).run();
+    const order: string[] = [];
+    const record = (id: string, result: IngestResult) =>
+      source(id, async (context) => {
+        order.push(`${id}:${context.cursor}:${context.firstLoad}`);
+        return result;
+      });
+    const later = record('later', { done: true, cursor: null, rowsChanged: 0 });
+    await runIngest(
+      env,
+      NOW,
+      [
+        later,
+        record('newer', { done: true, cursor: null, rowsChanged: 1 }),
+        record('older', { done: false, cursor: 'c2', rowsChanged: 3 }),
+      ],
+      noFetch,
+    );
+    expect(order).toEqual(['older:c1:false', 'newer:null:false']);
+    expect(later.run).not.toHaveBeenCalled();
+    expect((await state(env)).find((row) => row.source_id === 'older')).toEqual({
+      source_id: 'older',
+      cursor: 'c2',
+      next_due_at: '2026-12-05T00:00:00Z',
+      last_success_at: '2026-12-04T00:00:00Z',
+      last_error: null,
+      rows_changed: 3,
+      rows_skipped: 0,
+      last_warning: null,
+      in_pass: 1,
+    });
+  });
+
+  it('keeps a new unfinished source due now', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await runIngest(env, NOW, [source('big', async () => ({ done: false, cursor: 'c', rowsChanged: 0 }))], noFetch);
+    expect(await state(env)).toMatchObject([{ source_id: 'big', cursor: 'c', next_due_at: '2026-12-06T15:00:00Z', last_success_at: null }]);
+  });
+
+  it('records a failure, keeps the cursor, waits before retrying and goes on to the next source', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare("INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('bad', 'keep', '2026-12-06T00:00:00Z')").run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const good = source('good', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('bad', async () => {
+          throw new Error('HTTP 503');
+        }),
+        source('worse', () => Promise.reject('down')),
+        source('hourly', () => Promise.reject('down'), 1),
+        good,
+      ],
+      noFetch,
+    );
+    expect(log).toHaveBeenCalledWith('[mndex] ingest bad failed: HTTP 503');
+    log.mockRestore();
+    const rows = await state(env);
+    expect(rows.find((row) => row.source_id === 'bad')).toMatchObject({
+      cursor: 'keep',
+      last_error: 'HTTP 503',
+      next_due_at: '2026-12-06T21:00:00Z',
+    });
+    expect(rows.find((row) => row.source_id === 'worse')).toMatchObject({
+      cursor: null,
+      last_error: 'down',
+      next_due_at: '2026-12-06T21:00:00Z',
+    });
+    expect(rows.find((row) => row.source_id === 'hourly')).toMatchObject({ next_due_at: '2026-12-06T16:00:00Z' });
+    expect(good.run).toHaveBeenCalled();
+  });
+
+  it('saves how many records a run skipped with the first reason, and clears them on a clean run', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const reason = `x: ${'a long reason '.repeat(20)}`;
+    const skipping = source('skipping', async (context) => {
+      readEach(context, [1, 2, 3, 4, 5], (n) => {
+        if (n > 3) throw new BadRecord(n === 4 ? reason : 'x: second');
+        return n;
+      });
+      return { done: true, cursor: null, rowsChanged: 3 };
+    });
+    await runIngest(env, NOW, [skipping], noFetch);
+    const [saved] = await state(env);
+    expect(saved).toMatchObject({ last_error: null, rows_changed: 3, rows_skipped: 2 });
+    expect(saved.last_warning).toBe(`2 skipped; the first: ${reason.slice(0, 199)}…`);
+
+    const clean = source('skipping', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(env, new Date('2026-12-08T15:00:00Z'), [clean], noFetch);
+    expect(await state(env)).toMatchObject([{ rows_skipped: 0, last_warning: null }]);
+  });
+
+  it('adds up skips over the ticks of one pass, and keeps the finished pass totals until the next pass starts', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const ticks: [boolean | 'fail', string[]][] = [
+      [false, []],
+      [false, ['x: first']],
+      ['fail', []],
+      [true, ['x: second', 'x: third']],
+      [true, []],
+    ];
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const passing = source('passing', async (context) => {
+      const [done, reasons] = ticks.shift() as [boolean | 'fail', string[]];
+      if (done === 'fail') throw new Error('x: down');
+      readEach(context, [...reasons, 'a', 'b', 'c', 'd'], (record) => {
+        if (record.startsWith('x: ')) throw new BadRecord(record);
+        return record;
+      });
+      return { done, cursor: done ? null : 'more', rowsChanged: 0 };
+    });
+    const at = (iso: string) => runIngest(env, new Date(iso), [passing], noFetch);
+    const saved = async () => (await state(env))[0];
+
+    await at('2026-12-06T15:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 0, last_warning: null });
+    await at('2026-12-06T16:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 1, last_warning: '1 skipped; the first: x: first', in_pass: 1 });
+    await at('2026-12-06T17:00:00Z');
+    expect(await saved()).toMatchObject({ last_error: 'x: down', rows_skipped: 1, in_pass: 1 });
+    await at('2026-12-06T23:00:00Z');
+    expect(await saved()).toMatchObject({ cursor: null, rows_skipped: 3, last_warning: '3 skipped; the first: x: first', in_pass: 0 });
+    await at('2026-12-07T00:00:00Z');
+    expect(passing.run).toHaveBeenCalledTimes(4);
+    expect(await saved()).toMatchObject({ rows_skipped: 3, last_warning: '3 skipped; the first: x: first' });
+    await at('2026-12-07T23:00:00Z');
+    expect(await saved()).toMatchObject({ rows_skipped: 0, last_warning: null, in_pass: 0 });
+    log.mockRestore();
+  });
+
+  it('fails a run that could not read more than half of the records it looked at, keeping the cursor', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('files', 'keep', '2026-12-06T00:00:00Z')",
+    ).run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const files = source('files', async (context) => {
+      await readOneAsync(context, async () => 'read');
+      for (const name of ['b', 'c']) {
+        await readOneAsync(context, async () => {
+          throw new BadRecord(`files: ${name} has an unknown layout`);
+        });
+      }
+      return { done: true, cursor: 'moved', rowsChanged: 1 };
+    });
+    await runIngest(env, NOW, [files], noFetch);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([
+      {
+        cursor: 'keep',
+        last_error: '2 of 3 records could not be read, more than half; the first: files: b has an unknown layout',
+        next_due_at: '2026-12-06T21:00:00Z',
+      },
+    ]);
+  });
+
+  it('saves the cursor and pass totals of a source that retries skipped reports when too many were skipped', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, in_pass, rows_skipped, last_warning)
+       VALUES ('files', '{"loaded":[]}', '2026-12-06T00:00:00Z', 1, 2, '2 skipped; the first: files: old')`,
+    ).run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const runs: (string | null)[] = [];
+    const files: IngestSource = {
+      ...source('files', async (context) => {
+        runs.push(context.cursor);
+        const cursor: { loaded: string[]; skipped?: string[] } = JSON.parse(context.cursor as string);
+        await readOrRetry(context, cursor, 'bad.xlsx', async () => {
+          throw new BadRecord('files: bad.xlsx has an unknown layout');
+        });
+        return { done: true, cursor: JSON.stringify(cursor), rowsChanged: 0 };
+      }),
+      retriesSkippedReports: true,
+    };
+    await runIngest(env, NOW, [files], noFetch);
+    expect(await state(env)).toMatchObject([
+      {
+        cursor: '{"loaded":[],"skipped":["bad.xlsx"]}',
+        last_error: expect.stringContaining('1 of 1 records could not be read'),
+        in_pass: 0,
+        rows_skipped: 3,
+        last_warning: '3 skipped; the first: files: old',
+      },
+    ]);
+    await runIngest(env, new Date('2026-12-06T22:00:00Z'), [files], noFetch);
+    log.mockRestore();
+    expect(runs).toEqual(['{"loaded":[]}', '{"loaded":[],"skipped":["bad.xlsx"]}']);
+    expect(await state(env)).toMatchObject([{ last_error: null, rows_skipped: 1, last_warning: expect.stringContaining('bad.xlsx') }]);
+  });
+
+  it('keeps the pass open when a retrying source fails for too many skips before its pass is done', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const files: IngestSource = {
+      ...source('files', async (context) => {
+        await readOrRetry(context, {}, 'bad.xlsx', async () => {
+          throw new BadRecord('files: bad.xlsx has an unknown layout');
+        });
+        return { done: false, cursor: 'more', rowsChanged: 0 };
+      }),
+      retriesSkippedReports: true,
+    };
+    await runIngest(env, NOW, [files], noFetch);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([{ cursor: 'more', in_pass: 1, rows_skipped: 1 }]);
+  });
+
+  it('deletes usage counts older than 2 days and counts the deletes in the budget', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      "INSERT INTO usage (subject, day, calls) VALUES ('ip:a', '2026-12-03', 1), ('ip:a', '2026-12-04', 2), ('ip:a', '2026-12-05', 3), ('ip:a', '2026-12-06', 4)",
+    ).run();
+    let queriesLeft = 0;
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('only', async (context) => {
+          queriesLeft = context.budget.queriesLeft;
+          return { done: true, cursor: null, rowsChanged: 0 };
+        }),
+      ],
+      noFetch,
+    );
+    const { results } = await env.DB.prepare('SELECT day FROM usage ORDER BY day').all();
+    expect(results).toEqual([{ day: '2026-12-04' }, { day: '2026-12-05' }, { day: '2026-12-06' }]);
+    expect(queriesLeft).toBe(900 - 3);
+  });
+
+  it('stops starting sources once the tick budget is spent', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const second = source('second', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await runIngest(
+      env,
+      NOW,
+      [
+        source('first', async (context) => {
+          context.budget.queriesLeft = 1;
+          return { done: false, cursor: 'c', rowsChanged: 0 };
+        }),
+        second,
+      ],
+      noFetch,
+    );
+    expect(second.run).not.toHaveBeenCalled();
+  });
+
+  it('emails alert digests after the tick when email is on', async () => {
+    const send = vi.fn(async () => ({ messageId: 'm1' }));
+    const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
+    await env.DB.exec(
+      `INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
+       INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
+       INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
+         VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
+    );
+    await runIngest(env, NOW, [], noFetch);
+    expect(send).toHaveBeenCalledOnce();
+  });
+
+  it('marks the tick finished at its start time, never moving the mark back', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const mark = () => env.DB.prepare('SELECT finished_tick_at FROM ingest_ticks').first<string>('finished_tick_at');
+    await runIngest(env, NOW, [], noFetch);
+    expect(await mark()).toBe('2026-12-06T15:00:00Z');
+    await runIngest(env, new Date('2026-12-06T14:00:00Z'), [], noFetch);
+    expect(await mark()).toBe('2026-12-06T15:00:00Z');
+  });
+});

@@ -1,0 +1,64 @@
+{
+  "source": "eden-prairie-bids",
+  "updatedAt": "2026-12-06T17:27:49.058Z",
+  "endpoints": [
+    {
+      "method": "POST",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "authuser",
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.edenprairiemn.gov/city-government/departments/public-works/engineering/bid-requests"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_p",
+        "_s",
+        "_tu",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.edenprairiemn.gov/city-government/departments/public-works/engineering/bid-requests"
+      ],
+      "status": 204,
+      "count": 2
+    }
+  ]
+}

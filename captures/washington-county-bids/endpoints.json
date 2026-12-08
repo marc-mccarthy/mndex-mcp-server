@@ -1,0 +1,537 @@
+{
+  "source": "washington-county-bids",
+  "updatedAt": "2026-12-06T16:32:04.347Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/washingtoncountymn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://heatmaps.monsido.com/v1/settings/7xUbVKA1UChtNGYrPIC9zg.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://pagecorrect.monsido.com/v1/settings/7xUbVKA1UChtNGYrPIC9zg.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://residentagent.civicplus.com/api/v1/public/agents/2697C5C0-3712-4215-8A36-657C8D1B5526/configuration",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://washingtoncountymn.gov/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://washingtoncountymn.gov/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://washingtoncountymn.gov/bids.aspx",
+      "query": [
+        "bidID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://washingtoncountymn.gov/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://washingtoncountymn.gov/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://analytics.google.com/g/collect",
+      "query": [
+        "_ee",
+        "_eu",
+        "_fv",
+        "_gaz",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "ec_mode",
+        "ecid",
+        "en",
+        "frm",
+        "gaf",
+        "gcd",
+        "gtm",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dt",
+        "gjid",
+        "jid",
+        "sr",
+        "t",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.microsoft.com/resources/sharedsource/licensingbasics/sharedsourcelicenses.mspx.",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://breeze.aimon.applicationinsights.io/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cse.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://csqr-autopush.corp.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc-int.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://heatmaps.monsido.com/v1/settings/%7Btoken%7D.json",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "callback",
+        "key",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://washingtoncountymn.gov/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://washingtoncountymn.gov/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://washingtoncountymn.gov/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://washingtoncountymn.gov/api/v1/SplashModal/Get",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://washingtoncountymn.gov/Services/ValidateEmail.ashx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://washingtoncountymn.gov/bids.aspx",
+        "https://washingtoncountymn.gov/bids.aspx?bidID=839"
+      ],
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "source": "plymouth-bids",
+  "updatedAt": "2026-12-06T17:13:32.020Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://c.go-mpulse.net/api/config.json",
+      "query": [
+        "acao",
+        "ak.ai",
+        "d",
+        "key",
+        "plugins",
+        "si",
+        "sl",
+        "t",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/plymouthmn.gov/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.plymouthmn.gov/Shared/GetFontSizeCookie",
+      "query": [
+        "_"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "_tu",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid"
+      ],
+      "status": 204,
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+MN;01;;0391;County Commissioner District 1;01;9001;Timothy Catlin;;;NP;2;2;662;50.11;1321
+MN;01;;0391;County Commissioner District 1;01;9003;J. Mark Wedel;;;NP;2;2;654;49.51;1321
+MN;01;;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;2;2;5;0.38;1321
+MN;01;;0393;County Commissioner District 3;03;9001;Patrick Murphy;;;NP;19;19;869;54.28;1601
+MN;01;;0393;County Commissioner District 3;03;9002;Travis J. Leiviska;;;NP;19;19;723;45.16;1601
+MN;01;;0393;County Commissioner District 3;03;9901;WRITE-IN;;;WI;19;19;9;0.56;1601
+MN;01;;0395;County Commissioner District 5;05;9001;Michael L. Kearney;;;NP;10;10;1204;97.49;1235
+MN;01;;0395;County Commissioner District 5;05;9901;WRITE-IN;;;WI;10;10;31;2.51;1235
+MN;01;;0402;County Treasurer;;9001;Lori A. Grams;;;NP;51;51;6855;99.48;6891
+MN;01;;0402;County Treasurer;;9901;WRITE-IN;;;WI;51;51;36;0.52;6891
+MN;01;;0403;County Recorder;;9001;Tara L. Snyder;;;NP;51;51;6644;99.39;6685
+MN;01;;0403;County Recorder;;9901;WRITE-IN;;;WI;51;51;41;0.61;6685
+MN;01;;0404;County Sheriff;;9001;Daniel Guida;;;NP;51;51;6971;98.34;7089
+MN;01;;0404;County Sheriff;;9901;WRITE-IN;;;WI;51;51;118;1.66;7089
+MN;01;;0405;County Attorney;;9001;James (Jim) Ratz;;;NP;51;51;6591;99.23;6642
+MN;01;;0405;County Attorney;;9901;WRITE-IN;;;WI;51;51;51;0.77;6642
+MN;01;;0431;Soil and Water Supervisor District 1;3001;9001;Thomas Fasteland;;;NP;51;51;6556;99.48;6590
+MN;01;;0431;Soil and Water Supervisor District 1;3001;9901;WRITE-IN;;;WI;51;51;34;0.52;6590
+MN;01;;0432;Soil and Water Supervisor District 2;3001;9001;Francis Dierickx;;;NP;51;51;6445;99.38;6485
+MN;01;;0432;Soil and Water Supervisor District 2;3001;9901;WRITE-IN;;;WI;51;51;40;0.62;6485
+MN;02;;0391;County Commissioner District 1;01;9001;John Heinrich;;;NP;18;18;12948;68.57;18882
+MN;02;;0391;County Commissioner District 1;01;9002;Wayne J. Grimmer;;;NP;18;18;5824;30.84;18882
+MN;02;;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;18;18;110;0.58;18882
+MN;02;;0392;County Commissioner District 2;02;9001;Regan Birr;;;NP;18;18;8116;38.56;21047
+MN;02;;0392;County Commissioner District 2;02;9002;Brian Kirkham;;;NP;18;18;12798;60.81;21047
+MN;02;;0392;County Commissioner District 2;02;9901;WRITE-IN;;;WI;18;18;133;0.63;21047
+MN;02;;0393;County Commissioner District 3;03;9001;Jeff Reinert;;;NP;18;18;12060;50.59;23841
+MN;02;;0393;County Commissioner District 3;03;9002;Melissa "Mel" Lawlis;;;NP;18;18;11652;48.87;23841
+MN;02;;0393;County Commissioner District 3;03;9901;WRITE-IN;;;WI;18;18;129;0.54;23841
+MN;02;;0394;County Commissioner District 4;04;9002;Jennifer (Jenny) Geisler;;;NP;17;17;9922;49.23;20153
+MN;02;;0394;County Commissioner District 4;04;9003;Jerry Koch;;;NP;17;17;10122;50.23;20153
+MN;02;;0394;County Commissioner District 4;04;9901;WRITE-IN;;;WI;17;17;109;0.54;20153
+MN;02;;0404;County Sheriff;;9001;Brad Wise;;;NP;128;128;120632;98.31;122702
+MN;02;;0404;County Sheriff;;9901;WRITE-IN;;;WI;128;128;2070;1.69;122702
+MN;02;;0405;County Attorney;;9001;Brad Johnson;;;NP;128;128;117419;98.81;118828
+MN;02;;0405;County Attorney;;9901;WRITE-IN;;;WI;128;128;1409;1.19;118828
+MN;02;;0432;Soil and Water Supervisor District 2;4002;9001;Jim Lindahl;;;NP;22;22;23288;99.03;23517
+MN;02;;0432;Soil and Water Supervisor District 2;4002;9901;WRITE-IN;;;WI;22;22;229;0.97;23517
+MN;02;;0433;Soil and Water Supervisor District 3;4003;9001;Glenda Meixell;;;NP;28;28;19909;98.80;20150
+MN;02;;0433;Soil and Water Supervisor District 3;4003;9901;WRITE-IN;;;WI;28;28;241;1.20;20150
+MN;03;;0391;County Commissioner District 1;01;9001;Daniel Bergstrom;;;NP;19;19;1364;43.87;3109
+MN;03;;0391;County Commissioner District 1;01;9002;Erica Jepson;;;NP;19;19;1735;55.81;3109
+MN;03;;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;19;19;10;0.32;3109
+MN;03;;0392;County Commissioner District 2;02;9001;David Meyer;;;NP;3;3;2505;99.29;2523
+MN;03;;0392;County Commissioner District 2;02;9901;WRITE-IN;;;WI;3;3;18;0.71;2523
+MN;03;;0400;County Auditor/Treasurer;;9003;Kim Frederick;;;NP;47;47;6425;41.66;15424
+MN;03;;0400;County Auditor/Treasurer;;9006;Amy Rosing;;;NP;47;47;8966;58.13;15424
+MN;03;;0400;County Auditor/Treasurer;;9901;WRITE-IN;;;WI;47;47;33;0.21;15424
+MN;03;;0404;County Sheriff;;9001;Luke Sweere;;;NP;47;47;9278;59.02;15720
+MN;03;;0404;County Sheriff;;9002;Shane Richard;;;NP;47;47;6405;40.74;15720
+MN;03;;0404;County Sheriff;;9901;WRITE-IN;;;WI;47;47;37;0.24;15720
+MN;03;;0405;County Attorney;;9001;Brian W. McDonald;;;NP;47;47;13189;99.31;13280
+MN;03;;0405;County Attorney;;9901;WRITE-IN;;;WI;47;47;91;0.69;13280
+MN;03;;0431;Soil and Water Supervisor District 1;1005;9001;Curtis R. Ballard;;;NP;47;47;13208;99.50;13275
+MN;03;;0431;Soil and Water Supervisor District 1;1005;9901;WRITE-IN;;;WI;47;47;67;0.50;13275
+MN;03;;0434;Soil and Water Supervisor District 4;1005;9001;Eugene Pavelko;;;NP;47;47;13013;99.44;13086
+MN;03;;0434;Soil and Water Supervisor District 4;1005;9901;WRITE-IN;;;WI;47;47;73;0.56;13086
+MN;04;;0391;County Commissioner District 1;01;9001;Ann Skoe;;;NP;13;13;2015;47.91;4206
+MN;04;;0391;County Commissioner District 1;01;9002;Craig Gaasvig;;;NP;13;13;2181;51.85;4206
+MN;04;;0391;County Commissioner District 1;01;9901;WRITE-IN;;;WI;13;13;10;0.24;4206
+MN;04;;0393;County Commissioner District 3;03;9001;Scott Winger;;;NP;10;10;3400;98.49;3452
+MN;04;;0393;County Commissioner District 3;03;9901;WRITE-IN;;;WI;10;10;52;1.51;3452
+MN;04;;0400;County Auditor/Treasurer;;9001;JoDee Treat;;;NP;61;61;15931;99.33;16038
+MN;04;;0400;County Auditor/Treasurer;;9901;WRITE-IN;;;WI;61;61;107;0.67;16038
+MN;04;;0404;County Sheriff;;9001;Jason Riggs;;;NP;61;61;16312;99.11;16459
+MN;04;;0404;County Sheriff;;9901;WRITE-IN;;;WI;61;61;147;0.89;16459
+MN;04;;0405;County Attorney;;9001;David Louis Hanson;;;NP;61;61;15049;98.96;15207
+MN;04;;0405;County Attorney;;9901;WRITE-IN;;;WI;61;61;158;1.04;15207
+MN;04;;0431;Soil and Water Supervisor District 1;8007;9001;Ray Hendrickson;;;NP;61;61;15220;99.48;15300
+MN;04;;0431;Soil an

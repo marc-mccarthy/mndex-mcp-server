@@ -1,0 +1,34 @@
+{
+  "abstractList": {
+    "url": "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+    "letting_year": "2099",
+    "letting_dates": ["02/10/2099", "01/20/2099"],
+    "total": 2,
+    "columns": ["Letting Date", "View Abstract (CSV)", "Contract Id", "S.P Number", "District", "Posted Date", "Job Description"],
+    "rows": [
+      [
+        "01/20/2099",
+        "abstractCSV.aspx?ContractId=990001",
+        "990001",
+        "9999-01",
+        "Metro",
+        "02/15/2099",
+        "9999-01 (TH 999=99) In Example County on TH 999 From Sample Road to Test Avenue Grading, Bituminous Surfacing and Lighting 1.25 Miles"
+      ],
+      [
+        "02/10/2099",
+        "abstractCSV.aspx?ContractId=990002",
+        "990002",
+        "9998-02",
+        "Duluth",
+        "03/01/2099",
+        "9998-02 (TH 998=98) Bridge No. 99001 Over Example Creek Bridge Replacement 0.10 Miles"
+      ]
+    ]
+  },
+  "abstractCsv": {
+    "url": "https://transport.dot.state.mn.us/PostLetting/abstractCSV.aspx?ContractId=990001",
+    "content_type": "Application/x-csv; charset=utf-8",
+    "body": "\"Letting Date\",\"Job Description\",\"Contract Id\",\"SP Number\",\"District\",\"County\"\r\n\"01/20/2099\",\"LOCATED ON T.H.999 FROM SAMPLE ROAD TO TEST AVENUE IN EXAMPLEVILLE.\",\"990001\",\"9999-01\",\"Metro\",\"EXAMPLE\"\r\n\r\n\"ContractId\",\"SectionDescription\",\"LineNumber\",\"ItemNumber\",\"ItemDescription\",\"UnitPrice\",\"Quantity\",\"UnitName\",\"Engineers (Unit Price)\",\"Engineers (Extended Amount)\",\"Example Paving, LLC (Unit Price) \",\"Example Paving, LLC (Extension)  \",\"Sample Bridge Company (Unit Price) \",\"Sample Bridge Company (Extension)  \"\r\n\"990001\",\"0001 -  SP 9999-01\",\"0005\",\"2021501/00010\",\"MOBILIZATION\",\"100000\",\"1\",\"LS\",\"100000\",\"100000\",\"     $95,000.00\",\"     $95,000.00\",\"    $120,000.00\",\"    $120,000.00\"\r\n\"990001\",\"0001 -  SP 9999-01\",\"0010\",\"2104503/00195\",\"SAWING CONCRETE PAVEMENT (FULL DEPTH)\",\"5\",\"200\",\"L F\",\"5\",\"1000\",\"          $4.50\",\"        $900.00\",\"          $6.00\",\"      $1,200.00\"\r\n\r\n\"Bidder Number\",\"Bidder Name\",\"Bidder Amount\"\r\n\"0000999001\",\"Example Paving, LLC\",\"     $95,900.00\"\r\n\"0000999002\",\"Sample Bridge Company\",\"    $121,200.00\"\r\n"
+  }
+}

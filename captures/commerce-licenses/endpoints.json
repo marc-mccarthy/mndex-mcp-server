@@ -1,0 +1,104 @@
+{
+  "source": "commerce-licenses",
+  "updatedAt": "2026-12-07T09:21:04.599Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www.pulseportal.com/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.pulseportal.com/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.pulseportal.com/blank.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://pulseportal.com/mn/Inquiry/searchEntityForProducerInfoSimple.do",
+        "https://www.pulseportal.com/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www.pulseportal.com/errors/500.jsp",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://pulseportal.com/mn/Inquiry/searchEntityForProducerInfoSimple.do"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_et",
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "ae",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "epn.percent_scrolled",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://pulseportal.com/mn/Inquiry/searchEntityForProducerInfoSimple.do",
+        "https://www.pulseportal.com/"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "list": [
+    {
+      "bid_id": 901,
+      "category": "Public Works",
+      "title": "Example Tree Removal Project",
+      "bid_no": "99-30",
+      "status": "Closed",
+      "closes": "4/30/2099 3:00 PM"
+    }
+  ],
+  "details": [
+    {
+      "bid_id": 901,
+      "bid_number": "99-30",
+      "bid_title": "Example Tree Removal Project",
+      "category": "Public Works",
+      "status": "Closed",
+      "bid_recipient": "Example Forester, Public Works",
+      "description_html": "<p>Sealed bids will be received for an example tree removal contract.</p>",
+      "publication": "4/10/2099 12:00 AM",
+      "publication_information": "QuestCDN.com and Example Paper (4/10/99)",
+      "closing": "4/30/2099 3:00 PM",
+      "submittal_information": "QuestCDN.com or in person at Example Public Works",
+      "contact_person": "Example Forester, forester@example.org, Ph 555-555-0100",
+      "download_available": "www.questcdn.com",
+      "fee": "25.00",
+      "plan_spec_available": "Plans at www.questcdn.com, Bid ID Number 99999999",
+      "related_documents": ["/DocumentCenter/View/99001"]
+    }
+  ]
+}

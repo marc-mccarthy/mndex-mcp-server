@@ -1,0 +1,82 @@
+{
+  "source": "POST https://epermits.logis.org/search.aspx?city=mg (Issued Date From 11/1/2026, To 11/30/2026, then the grid's Export to Excel image button)",
+  "fetched_at": "2026-12-06T18:11:00Z",
+  "note": "Rows of xl/worksheets/sheet1.xml in Export.xlsx (95,861 bytes), keyed by column letter, read in a browser with DecompressionStream('deflate-raw'). 1,052 rows: 1 header and 1,051 Maple Grove permits issued in November 2026 (Plumbing 303, Electrical 274, Building 225, Mechanical 191, Sign 24, Fire 22, Sewer & Water 7, Public Works 5); 57 have no contractor (owner-pulled), 242 have a Final Date. Dates are Excel serial days (46356 = 2026-11-30). The header ' Issued Date' has a leading space.",
+  "rows": [
+    {
+      "A": "Permit #",
+      "B": "Permit Type",
+      "C": "Sub Type",
+      "D": "Work Type",
+      "E": "Description",
+      "F": "Address",
+      "G": "Contractor",
+      "H": " Issued Date",
+      "I": "Applied Date",
+      "J": "Final Date",
+      "K": "Expiration Date",
+      "L": "Cancelled Date",
+      "M": "ePermit"
+    },
+    {
+      "A": "MG426381",
+      "B": "Building",
+      "C": "Deck",
+      "D": "New",
+      "E": "Adding 12x12 deck off back of screen porch with spiral stairs",
+      "F": "10390 Ranier La N",
+      "G": "ESLER CONSTRUCTION LLC",
+      "H": "46356",
+      "I": "46280",
+      "M": "Y"
+    },
+    {
+      "A": "MG428263",
+      "B": "Building",
+      "C": "Deck",
+      "D": "New",
+      "E": "Build new deck",
+      "F": "17117 72nd Pl N",
+      "G": "NORTHERNPRO GENERAL CONTRACTING CORPORATION",
+      "H": "46356",
+      "I": "46325",
+      "M": "Y"
+    },
+    {
+      "A": "MG429055",
+      "B": "Electrical",
+      "C": "Commercial",
+      "D": "New",
+      "E": "INSTALL NEW LIGHTING FOR DROP CEILING ADD IN ROOM 193, WIRE NEW SPLIT COOLING UNIT",
+      "F": "10000 Mission Dr",
+      "G": "COLLINS ELECTRIC  CONSTRUCTION  CO",
+      "H": "46356",
+      "I": "46346",
+      "M": "Y"
+    },
+    {
+      "A": "MG429214",
+      "B": "Building",
+      "C": "Re-Roof",
+      "D": "New",
+      "E": "Replace roofing",
+      "F": "8054 Narcissus La N",
+      "H": "46356",
+      "I": "46356",
+      "M": "Y"
+    },
+    {
+      "A": "MG429204",
+      "B": "Plumbing",
+      "C": "Water Heater",
+      "D": "Replace",
+      "E": "replace gas water heater",
+      "F": "10900 99th Pl N",
+      "G": "WELD & SONS PLUMBING COMPANY",
+      "H": "46356",
+      "I": "46356",
+      "J": "46359"
+    }
+  ],
+  "grid_row_edina": "ED233537 | Inspections | Building | Int Remodel, Bsmt Finish (434) | Alteration/Remodel | Putting lower walls back together after water mitigation. Add interior walls. Add egress window | 6405 Rolf Ave | PLATINUM REMODELING | 11/30/2026 | 11/6/2026 | | | | Y  (search.aspx?city=ed results grid, 601 permits issued in November 2026)"
+}

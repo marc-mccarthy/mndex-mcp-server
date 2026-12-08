@@ -1,0 +1,14 @@
+{
+  "source": "Playwright snapshot of https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+  "fetchedAt": "2026-12-06T16:43:43Z",
+  "rowCount": 25,
+  "columns": ["Event Name", "Business Unit", "Event ID", "Event Format", "Event Type", "COM Event Type", "Ends In", "Start Date", "End Date"],
+  "rows": [
+    ["BID-PW-Gray/Black Colored Class A Aggregate", "City of Minneapolis", "0000004401", "Sell", "RFx", "Formal Bid", "2 days", "11/18/2026 10:00 AM CST", "12/08/2026 11:30 AM CST"],
+    ["BID-MCC - Parking Facility Repairs", "City of Minneapolis", "0000004391", "Sell", "RFx", "Informal Bid Non-TMP", "2 days", "11/04/2026 09:15 AM CST", "12/08/2026 02:00 PM CST"],
+    ["BID-PW - Pavement sawing and sealing", "City of Minneapolis", "0000004398", "Sell", "RFx", "Formal Bid", null, "11/09/2026 09:43 AM CST", "12/08/2026 02:00 PM CST"],
+    ["BID-MCC-FREIGHT ELEVATOR MODERNIZATION", "City of Minneapolis", "0000003984", "Sell", "RFx", "Formal Bid", null, "10/27/2026 03:00 PM CST", "12/09/2026 01:00 PM CST"],
+    ["RFP - FPS - Construction Photography Services", "City of Minneapolis", "0000004409", "Sell", "RFx", "Standard Contract", null, "11/24/2026 12:22 PM CST", "12/10/2026 02:00 PM CST"]
+  ],
+  "note": "First 5 of 25 rows; all 25 event ids: 4401, 4391, 4398, 3984, 4409, 4356, 4361, 4383, 4393, 4381, 4408, 4411, 4394, 4353, 4310, 4418, 4396, 4362, 4405, 4389, 4321, 4417, 4399, 4363, 4284. Event 4399 had an empty name cell. Clicking Go to Event posts back to the same URL and Cloudflare answered 403."
+}

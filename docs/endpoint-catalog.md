@@ -1,456 +1,1602 @@
 # Endpoint Catalog
 
-Created: 2026-10-31 · Last updated: 2026-12-03
+Created: 2026-12-06 · Last updated: 2026-12-07
 
-Every OurFamilyWizard endpoint this repo knows of, what it does to the record, where the knowledge
-comes from, and which tool covers it. `src/endpoints.ts` is the code side: only endpoints listed
-there with a class can be called at all.
+Every endpoint, bulk file or page MNdex calls or has documented, what it costs to reach, where the
+knowledge comes from, and which MCP tool reads its data. Discovery (`docs/discovery-prompt.md`) adds a
+section per source as it evaluates it; `sources/registry.yaml` holds the source-level facts and
+`docs/sources/<id>.md` the field lists.
 
-Methods come from OFW's public web-app code, captured by the owner on 2026-11-03 (main bundle
-`main-CMYirji4` plus 214 chunks, 255 request definitions). Request bodies, query parameters, paging
-and response shapes come only from the HAR captures (`docs/har-capture.md`).
+`pnpm tracker` turns this file into `docs/endpoint-tracker.html` (gitignored): one row per method and URL,
+with each step from discovery to live, read from the repo or ticked in `docs/endpoint-status.json`. Every
+method is colored the same way.
 
-In the Tool column, `not built` means no tool covers the row yet. Reads are added one area at a time,
-each after its capture exists (phases 20 and on in `docs/plans/mock-ofw.md`); writes too, and each
-area's switch decides whether they run (D090 in `docs/decisions.md`). A write the app code names but
-no capture holds is listed as `not built: needs owner capture`. Under R8 (D114) no row is "won't build":
-`not built: to build (D114)` has its evidence, `not built: needs capture (D114)` still needs it,
-`not built: needs capture; once captured, built gate-closed (owner's rule 4)` sends to, pays, approves or decides for someone;
-`not built: to build, gate-closed (...)` is a money, sign-in or session path: built, then refused live until its gate opens
-(`docs/decisions.md`, rules 1, 4 and 6).
+In the Tool column, name each MCP tool in backticks (`mndex_...`); `not built` means no tool reads the
+row's data yet. The tracker flags a named tool that no file under `src/` registers.
 
 ## Legend
 
-**Class** (as in `src/endpoints.ts`):
+**Method**: the HTTP method, any of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `QUERY`; several are
+comma-separated. Every endpoint found is recorded, whatever its method.
 
-- `read`: changes nothing.
-- `read-gated`: may stamp a co-parent-visible time depending on the item; the calling tool decides: one message
-  and its reply chain (`markReadVerdict`), and the journal list and one journal entry (by the entry's author and history).
-- `stamps-view`: records your own visit. Allowed: each section's Last Viewed POST in "Last Viewed panel" below,
-  through its own area at `read` or higher (D109); and the two Info Bank detail reads (treated so, D077) and the 16 Info
-  Bank pages, through `OFW_INFOBANK` at `read` or higher. The Last Viewed POSTs and the Info Bank reads record only your
-  own visit, which the owner accepts, so they need no gate (`docs/decisions.md`, rule 3). Any other `stamps-view`
-  endpoint is not in `src/endpoints.ts` and is always refused.
-- `updates-last-seen`: treated as updating the co-parent-visible last-seen status (unverified); allowed only through
-  `OFW_ACCOUNT=read`, and only while `OFW_ALLOW_TRACE=on`.
-- `report-request`: asks OFW to build a report it leaves in your own Notifications folder, sent to nobody. Allowed through
-  its own area at `read` or higher with no trace gate: the owner runs every report at its area's read level
-  (`docs/decisions.md`, rule 3). Each tool still asks first (`confirmToken`).
-- `write-private`: changes what only you see; refused unless the endpoint's area is `private` or `shared`.
-- `write-shared`: changes what the co-parent sees; refused unless the endpoint's area is `shared`. Three
-  rows let one private body through at `private`: `POST /pub/v3/messages` with `draft: true`, `POST` and
-  `PUT /pub/v3/events` with `publicFlag: false`, and `POST /pub/v3/myfiles/multipart` with one
-  `shareClass=PRIVATE` (`privateBody` in `src/endpoints.ts`).
-- `write`: a write not built yet; it gets `write-private` or `write-shared` when it is built.
+**Path**: the full URL in backticks; several are comma-separated. The query string may be shown, but a
+row is keyed by method, origin and path only.
 
-Each endpoint in `src/endpoints.ts` also names an **area** (`calendar`, `messages`, `journal`,
-`expenses`, `calls`, `infobank`, `account`, or `always` for `GET /pub/v2/profiles`, which `ofw_healthcheck` probes).
-A request is refused while its area switch (`OFW_<AREA>`) is `off`. A row with a **gate**
-(`OFW_ALLOW_TRACE`, `OFW_ALLOW_SIGNIN`) is also refused while that gate is not
-`on` (`docs/write-gates.md`, "The owner's gates"). `POST /pub/v3/messages` is a draft save or a send
-depending on its body: `draft: true` needs `OFW_MESSAGES=private`, any other body needs `OFW_MESSAGES=shared`.
-- `read?`: a GET whose side effects are not settled. It stays uncallable until a HAR or help-center
-  evidence settles it.
+**Class**:
 
-**Evidence:** `upstream` (called by ported ofw-mcp code, some verified live by upstream), `app` (the
-app code names the path and method), `har` (seen in an owner capture in `har-results/`).
+- `open`: no account, key or fee.
+- `key`: a free API key or token is needed (`needs-human` until the owner gets one).
+- `login`: only behind an account (`needs-human`; never automated by discovery).
+- `paid`: a fee or license agreement is needed (`needs-human`; never ordered by discovery).
+- `unclear`: reachable with no login, but robots.txt disallows it or the terms limit reuse or are unclear.
+  Captured; the terms are quoted in `docs/sources/<id>.md` so the owner can decide on republishing.
+- `blocked-terms`: the terms explicitly forbid automated access. Never fetched; the row records the
+  endpoint, and `docs/access-options.md` the legal route (bulk agreement, subscription, data request).
 
-## How OFW records views
+**Evidence**: `docs` (the source's official API or file documentation), `sample` (a sample saved under
+`samples/<source_id>/`), `capture` (recorded by `pnpm capture` in `captures/<source_id>/endpoints.json`).
 
-OFW's help center: "Every feature in an OurFamilyWizard parent account tracks the last time it was
-viewed by family members", shown in each section's View History
-([source](https://www.ourfamilywizard.com/knowledge-center/tips-tricks/practitioners-mobile/client-view-mode)).
+## Sources
 
-The app code shows the mechanism: when a section page loads, the app sends
-`POST /pub/v1/sectionViews/{SECTION}` (`JOURNALS`, `MESSAGES`, `INFOBANK`, others) and gets the
-section's view history back as `views`. That POST, not the section's GET reads, is what most likely
-records the view. This is an inference from the code, not a live observation. Consequences:
+Each section is headed by the source id from `sources/registry.yaml`:
 
-- Seen in the owner's Calls capture (2026-11-14): loading the Calls page sent
-  `POST /pub/v1/sectionViews/CALLS` twice and got `{title, views[]}` back. The call reads beside
-  it were plain GETs, and opening a call's details sent no write.
-- `POST /pub/v1/sectionViews/{section}` is `stamps-view`: the only way to read View History, and it
-  records your own view, which the owner accepts, so its area alone opens it: `ofw_get_view_history` sends it for the
-  sections in "Last Viewed panel" below; every other section stays refused.
-- The section GETs below are treated as `read` on that basis. Item-level "First Viewed" stamps on
-  messages remain `read-gated`.
-
-Help-center findings (public articles under `support.ourfamilywizard.com/hc/en-us/articles/`, read as
-search excerpts on 2026-11-10; the number is the article id):
-
-- Journal entries a co-parent shared: viewing the list records "First Previewed", opening one records
-  "First Viewed" (26331021104269). The journal list and one entry are `read-gated` for that reason: while
-  `OFW_ALLOW_TRACE` is off, the tools list only your own entries and open only an entry you wrote or already opened.
-- Received message bodies record "First Viewed" on first open (25983066322701); sent messages never do
-  (34715817360909).
-- Every page shows the co-parent a per-section "Last Viewed" (26333730346381); the app writes it with
-  `POST /pub/v1/sectionViews/{section}`. Whether plain GETs also update it is unknown and cannot be read
-  from a HAR.
-- Sign-In History shows every family member's last sign-in time (26333916016653). Each OFW sign-in, a
-  token login included, is likely visible there; whether a token login counts is unknown.
-- ToneMeter and Writing Assistant use is private (36582029121677, 36058984807053).
-- No endpoint is in this catalog yet for: message search; InfoBank Health, Family
-  Vitals and Sizes; billing and subscription status; OFWpay history; the calendar change report;
-  professional-access status. Each needs a capture.
-
-## Last Viewed panel
-
-One bodiless POST per section, no query, as the web app sends it. The answer is `{ title, views[] }`, one row per
-account member with `user` and `lastViewedDate` (null: never viewed), and the caller's own row already holds the view
-the request records, at the request's second (every capture). A `lastViewedDate` more than a day back lacks the
-`yesterdayTodayTomorrow` keys (D112). Each section opens at its own area's `read`: `CALENDAR`
-calendar, `CALLS` calls, `DASHBOARD` notifications (the Home page), `EXPENSES` expenses, `INFOBANK` files (sent by the
-My Files page), `JOURNALS` journal, `MESSAGES` messages, `MY_PROFILE` profile (D109).
-
-| Method | Path                                   | Class               | Evidence | Tool                                                          |
-| ------ | -------------------------------------- | ------------------- | -------- | ------------------------------------------------------------- |
-| POST   | `/pub/v1/sectionViews/CALENDAR`, `/CALLS`, `/DASHBOARD`, `/EXPENSES`, `/INFOBANK`, `/JOURNALS`, `/MESSAGES`, `/MY_PROFILE` | `stamps-view` | app, har (`CALLS`, `CALENDAR` in owner captures; all eight in discovery runs 6 and 7) | `ofw_get_view_history`: records your own view of the section, which the other parent sees in the panel; no gate beyond the section's area (owner rule 3). Every mock route is `captured` with its shape file (D112). Needs capture (D114): `NOTIFICATIONS` and `SECURITY`, in the enum only and never seen sent |
-
-## Account and profile
-
-| Method | Path                                   | Class               | Evidence | Tool                                                          |
-| ------ | -------------------------------------- | ------------------- | -------- | ------------------------------------------------------------- |
-| GET    | `/pub/v2/profiles`                     | `read`              | upstream, app, har | `ofw_get_profile`, `ofw_healthcheck`                |
-| GET    | `/pub/v1/profiles`                     | `read`              | app, har | `ofw_get_profile` with `includeAccount: true`: `account`, with the account holder's own `userId`, `familyId` and `familyMembers[]`, which v2 lacks (D105); also area `calendar`, for the owner's `userId` that `ofw_get_event` compares with the event history, and area `journal`, for the owner's `userId` that the journal list filters by and `ofw_get_journal_entry` compares with the entry history while `OFW_ALLOW_TRACE` is off |
-| GET    | `/pub/v1/users/useraccountstatus`      | `updates-last-seen` | upstream, app, har | `ofw_get_notifications` (only with `OFW_ACCOUNT=read`, gate-closed until `OFW_ALLOW_TRACE=on`); returns one field, `userAccountStatus`; whether it updates last-seen is not shown by any capture |
-| GET    | `/pub/v1/users/user-management-data`   | `read`              | app, har | `ofw_list_account_users`: `children`, `thirdParties` and `professionals`, each row with its user, email, phone, display type and status (D105) |
-| GET    | `/pub/v1/users/phone-country-code-options` | `read`          | har      | `ofw_get_profile` with `includePhoneCountryCodes: true`: `phoneCountryCodes`, rows of `label` and `value` (D105) |
-| GET    | `/pub/v1/users/coparent-invite-properties` | `read`          | har      | `ofw_get_profile` with `includeCoparentInvite: true`: `coparentInvite`, two booleans, `canShareInvite` and `canAddEmail`; it sends no invitation (D105) |
-| GET    | `/pub/v1/preferences/banners?group=dashboard&browserLocale=en_US` | `read` | app, har | `ofw_list_dashboard_banners`: every capture an empty array, so no row shape is known (D105) |
-| GET    | `/pub/v1/users/user-management-report` | `read`              | app, har | `ofw_get_user_management_report`: a PDF, asked for with `Accept: application/pdf` as captured; text when the extractor reads it, else the PDF (D106). Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-` (D111) |
-| POST   | `/pub/v1/familymembers`                | `write`             | app      | not built                                                            |
-| PUT    | `/pub/v1/users/addresses`              | `write`             | app      | not built: needs owner capture                                       |
-| PATCH  | `/pub/v1/users/phone-country-code-options` | `write`         | app      | not built: needs owner capture                                       |
-| POST   | `/pub/v1/users/user-management-data`   | `write`             | app      | not built: needs owner capture                                       |
-| POST   | `/pub/v1/users/user-management-report` | `write`             | app      | not built: needs owner capture                                       |
-| PATCH  | `/pub/v1/users/{id}/{id}`              | `write`             | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4) |
-| POST   | `/pub/v1/users/coparent/verifyEmailToken` | `write`          | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4) |
-| PATCH  | `/pub/v2/users/synced-email-address`   | `write`             | app      | not built: needs owner capture                                       |
-| PUT    | `/pub/v1/preferences/banners`          | `write`             | app      | not built: needs owner capture                                       |
-| PUT    | `/pub/v1/preferences/sample-family-banner/dismissed` | `write` | app      | not built: needs owner capture                                       |
-| GET    | `/pub/v1/addresses/countries`          | `read`              | app, har | `ofw_get_profile` with `includeCountries: true`: `countries`, rows of `id` and `displayValue` for the address form (fourth discovery run). Mock route `captured` |
-| GET    | `/pub/v1/addresses/provinces/US`       | `read`              | app, har | `ofw_get_profile` with `includeProvinces: true`: `provinces`, `{ country, names }`, the state names the address form offers. The path ends in a country code, by default the first profile address's; only `US` was captured (discovery runs 6 and 7), so only that literal row is allowlisted and any other country is refused with `PROVINCES_NOT_CAPTURED` before any option is read (D112) |
-| GET    | `/pub/v1/addresses/timezones/{id}`     | `read?`             | app      | not built: needs owner step capture; the discovery run had no id to send and sent none (D108) |
-| PATCH  | `/pub/v1/addresses/timezones/{id}`     | `write`             | app      | not built: needs owner capture                                       |
-| GET    | `/pub/v1/integrations/{id}/status`     | `read?`             | app      | not built: needs owner step capture; the discovery run had no id to send and sent none (D108) |
-| GET    | `/ofw/myaccount/loginhstry.form`       | `read` (HTML page)  | app, har (saved page, 47) | `ofw_get_signin_history` (`OFW_ACCOUNT=read`, D093): parses the one Name / Sign-In Time table. Sent with the Bearer token like every request; whether OFW serves the page to it is not known until the first live call, and a redirect, a 401, a 429 or a page without that table fails closed with nothing retried. No capture shows a view time for this page. `detail: true` adds the popup's rows (next row) |
-| GET    | `/ofw/myaccount/popup/signinhist/{id}.form` | `read` | har (catalog run, `signin-popup`; saved page 47 links it) | `ofw_get_signin_history` with `detail: true` (`OFW_ACCOUNT=read`): reads your userId from `GET /pub/v1/profiles`, then parses the popup's one Sign-In Time / IP Address table (`signinTbl`), newest first, cut to `detailMax` (default 100). The page offers the popup for every family member, but it was captured for the account holder's own id only, so the tool asks for that id alone. An HTML page sent with the bearer token only (`requestPage`); a redirect, a 401, a 429 or a page without that table fails closed with nothing retried. Mock route `inferred`: an HTML page has no JSON shape |
-| GET    | `/pub/v1/professional/link-to-pro-modal`, `/lookup/countrycodes`, `/lookup/referrals` | `read` | har (fourth discovery run, owner session) | `ofw_get_professional_access`: `linkToProModal` (`showModal`), `countryCodes` and `referrals` (rows of `id` and `displayValue`). Mock routes `captured` |
-| GET    | `/pub/v2/professional/families` | `read` | har (fourth discovery run) | `ofw_get_professional_access`: `families`, passed through; every capture was an empty list, so no row shape is known. Mock route `captured` |
-| GET    | `/pub/v1/landing` | `read` | har (discovery, owner session, step 51) | `ofw_get_dashboard_summary`: the Home page counts `upcomingEvents`, `unreadMessages`, `outstandingExpenses`, `pendingRequestCount`, `missedCalls`; opens nothing. Mock route `captured` |
-| GET    | `/pub/v1/render-flag/all` | `read` | har (discovery, owner session) | `ofw_list_render_flags`: the app's display flags, a name per onboarding prompt, each a boolean; sets none. Mock route `captured` |
-| GET | `/pub/v1/users/payments` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `payments`: the card on file (type, last four digits, expiry) and billing address. Mock route `captured` |
-| GET | `/pub/v1/users/payments/{id}` | `read` | har (owner session) | `ofw_get_billing` section `payment` with `paymentId` from the history: status, card, amounts, order. Mock route `captured` |
-| GET | `/pub/v1/users/payments/history` | `read` | har (owner session) | `ofw_get_billing` section `payments`: the subscription payment history, each row with its `paymentId`. Mock route `captured` |
-| GET    | `/pub/v1/subscriptions` | `read?` | har (discovery run 16) | not built: needs capture: answered 404 with no body |
-| GET | `/pub/v1/subscriptions/{id}` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `subscription`; the id is always your own userId, read from `GET /pub/v1/profiles` first. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/{id}/detail` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `subscription`: `detail`, with the card type and last four digits and the services. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/billing` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `billing` (default). Mock route `captured` |
-| GET | `/pub/v1/subscriptions/coupons` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `offers`, sent with `status=available` as captured; every capture an empty list. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/features` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `features`. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/upgrades` | `read` | har (discovery run 16, owner session) | `ofw_get_billing` section `offers`. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/renewals` | `read` | har (discovery run 16) | `ofw_get_billing` section `offers`. Mock route `captured` |
-| GET | `/pub/v1/subscriptions/web-renewal-eligibility` | `read` | har (discovery run 16) | `ofw_get_billing` section `offers`. Mock route `captured` |
-| GET    | `/pub/v2/subscriptions` | `read?` | har (discovery run 16) | not built: needs capture: answered 404 with no body |
-| GET | `/pub/v2/subscriptions/services` | `read` | har (discovery run 16) | `ofw_get_billing` section `services`. Mock route `captured` |
-| GET | `/pub/v1/professional/subscriptions` | `read` | har (discovery run 16) | `ofw_get_billing` section `professional`; every capture an empty list. Mock route `captured` |
-| GET | `/pub/v1/pricingGroup` | `read` | har (discovery run, owner session) | `ofw_get_billing` section `pricing`: your pricing group code and every package it offers, with price, product, services and whether a fee waiver or split payment is available. A plain read; it buys nothing. Mock route `captured` |
-| GET    | `/pub/v1/users/registrations` | `read?` | har (discovery run 16) | not built: needs capture: answered 404 with no body |
-| GET    | `/pub/v1/users/registrations/feewaiver/welcome` | `read?` | har (discovery run) | not built: needs capture: answered 400 with no body |
-| GET    | `/pub/v1/professional/subscription-code-packages` | `read?` | har (discovery run) | not built: needs capture: answered 404 with no body |
-| GET | `/pub/v1/users/registrations/{id}` | `read` | har (discovery run 16, owner session) | `ofw_get_registration`; the id is always your own userId, read from `GET /pub/v1/profiles` first. Mock route `captured` |
-| GET | `/pub/v1/registrations/experiments` | `read` | har (owner session) | `ofw_get_registration`; every capture an empty list. Mock route `captured` |
-| GET | `/pub/v1/users/social/me/social-identities` | `read` | har (owner session) | `ofw_get_registration`; every capture an empty list. Mock route `captured` |
-| GET    | `/pub/v1/auth/google/client` | `read` | har (owner session) | `ofw_check_token_issuer` issuer `google`: reports the client id issued, its value withheld. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `captured` |
-| GET    | `/pub/v2/payments/tokens/client_token` | `read` | har (owner session) | `ofw_check_token_issuer` issuer `payments`, sent with `country=US` only (the one captured value): reports the client token and customer id issued, both withheld. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `captured` |
-| POST   | `/pub/v1/users/iterable/jwt-token` | `write-private` | har (owner session) | `ofw_request_messaging_token` (`OFW_ACCOUNT=private`, confirmed first), bodiless, sent with the literal `claim=USER_ID` only, as captured; answers `{ token }`, a JWT: reports the token issued with its algorithm and times, its value withheld. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split skips the token issuers on purpose, so there is no shape file |
-| POST   | `/pub/v1/zendesk/getUserJwtToken` | `write-private` | har (owner session) | `ofw_request_support_token` (`OFW_ACCOUNT=private`, confirmed first), bodiless, no query, as captured; answers `{ token }`, a JWT: reports the token issued with its algorithm and times, its value withheld. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split skips the token issuers on purpose, so there is no shape file |
-
-## Messages
-
-Folders (from `GET /pub/v1/messageFolders`, as recorded from live data on 2026-10-31; the guarded run
-captured the route, and the mock answers its shape): Inbox, Sent, Drafts, Archived, Action Items, Notifications, All Messages and any
-user-made folder. Archived has `folderType` `TRASH`, Notifications `SYSTEM_MESSAGES` and All Messages
-`ALL_CORRESPONDENCE`. The server syncs Inbox, Sent and Drafts, and Notifications when asked by name; a
-message in any other folder (Archived held two unread ones) is not in its cache. Notifications holds
-OFW's own notices to the account holder alone (author `userId` -99, "OFW System Message", `canReply:
-false`, one recipient: the account holder), such as "<Name> Report ready for download"; the folder list,
-its list page and three notice details are in the owner's session capture and the catalog run's
-`messages-system` entry. OFW answered `totalMessageCount: 0` for every
-folder, so a folder count cannot prove a sync complete.
-
-| Method            | Path                                                                           | Class                   | Evidence      | Tool                                                                        |
-| ----------------- | ------------------------------------------------------------------------------ | ----------------------- | ------------- | --------------------------------------------------------------------------- |
-| GET               | `/pub/v1/messageFolders`                                                       | `read`                  | upstream, app, har | `ofw_list_message_folders`, sync                                            |
-| POST              | `/pub/v1/messageFolders` | `write-private` | app, har | `ofw_create_message_folder` (D107): `{ name }`, answered 201 with `{ entityId }`. Folders are visible only to their creator (help center, "How do I organize messages into folders?") |
-| DELETE            | `/pub/v1/messageFolders/{id}` | `write` | app | not built: needs capture (D114): delete folder |
-| DELETE            | `/pub/v1/messageFolders`                                                       | `write`                 | app           | not built: needs owner capture                                              |
-| GET               | `/pub/v3/messages` (list)                                                      | `read`                  | upstream, app, har | sync, `ofw_list_drafts`; the Notifications folder by its `SYSTEM_MESSAGES` id, the same query as the inbox (captured seven times in the owner's session) |
-| GET               | `/pub/v3/messages/{id}`                                                        | `read-gated`            | upstream, app, har | `ofw_get_message`, sync, `ofw_check_freshness`, `ofw_status`, the walk of `ofw_get_message_reply_chain`. Captured for sent and read inbox messages, with and without files and a reply link, and for three Notifications messages: opening an unread notice marked it read in the list after, with the account holder's own viewed time, so `ofw_get_message` opens a notice whatever the trace gate says; a message that replies to none answers `inReplyTo: null` and `showContext: false`, and `files` holds file ids (D108) |
-| GET               | `/pub/v3/messages/{id}/reply-chain`                                            | `read-gated`            | app, har      | `ofw_get_message_reply_chain` (D108): the earlier messages of the thread, newest first, without the message itself, each a full message with `folder` null; an unthreaded message answers `[]`. Captured 49 times, for read messages only, every member read, so whether it marks an unread member read is unknown. The tool refuses an unread or uncached message and, after walking the thread by detail reads of proven-read messages, any thread with an unread or uncached earlier message, before the chain read |
-| GET               | `/pub/v3/messages/contacts?includeSelf=true`                                   | `read`                  | app, har      | `ofw_list_message_contacts`: the people you can message, yourself included (D105)    |
-| GET               | `/pub/v1/messageRecipientsPVM`                                                 | `read?`                 | app, har      | not built: needs capture (D114): the one capture is a 403 with an empty body, so no answer is known (D105) |
-| GET               | `/pub/v3/messages/folders/unread-count?in=INBOX`                               | `read`                  | app, har      | `ofw_list_message_folders` with `includeInboxUnreadCount: true`: `inboxUnreadCount`, one number; it opens no message and marks none read (D105) |
-| POST              | `/pub/v3/messages/folders/unread-count`                                        | `write`                 | app           | not built: needs owner capture                                              |
-| GET               | `/pub/v3/messages/report`                                                      | `read?` (PDF)           | app           | not built: needs capture (D114); the catalog run sends it only when no mail is unread, and the POST below is the report the app sends (D106). Like the POST it may mark messages read, so R2 shapes its design |
-| POST              | `/pub/v3/messages/report` | `report-request` | app, har | `ofw_generate_messages_report` (`OFW_MESSAGES=read`): a bodiless POST answered 202, with the captured query. In the owner's session an unread inbox message read as read right after it with no open between, so it is treated as marking messages read; the owner runs every report at the area's read level with no trace gate (rule 3), so it is sent even while folders hold unread mail. Mock route `inferred` (the answer is an empty 202) |
-| GET               | `/ofw/shim/{area}/retrieve-report.form?filename=` (`messages`, `expenses`, ...; a `.zip`) | `read?` | har (link only) | not built: needs capture (D114): the download a report-ready notification links to. No capture fetched it. Its file name is only in the notice's body, which `ofw_get_message` returns as it is (folder `notifications`) |
-| POST              | `/pub/v3/messages` | `write-shared` | upstream, app, har | `ofw_save_draft` (`draft: true`, `OFW_MESSAGES=private`). Captured as three draft saves (D107). `ofw_send_message` and `ofw_reply_to_message` send the same body with `draft: false` (a reply adds `replyToId` and `includeOriginal: true`), registered only at `OFW_MESSAGES=shared`: the `draft: false` send and the reply fields come from upstream ofw-mcp's send, and no capture holds a send or a reply (needs capture to confirm). The mock route stays inferred |
-| DELETE            | `/pub/v1/messages`                                                             | `write-private`                 | upstream, app | `ofw_delete_draft`, draft cleanup. In the app it also archives a non-draft message, so only the tool-layer checks (cached draft id, Drafts folder; `docs/write-gates.md`) keep it to drafts |
-| PATCH             | `/pub/v1/messages`                                                             | `write`                 | app           | not built: moves messages to a folder (query `id=<folderId>`, form `messageIds`); app evidence, not captured |
-| POST              | `/pub/v3/messages/affidavit`                                                   | `write`                 | app           | not built: needs capture; once captured, built gate-closed (owner's rule 4): requests a business-records affidavit, a paid OFW service |
-| GET               | `/pub/v3/messages/admin-report-data`                                           | `read?`                 | app, har      | not built: needs capture (D114): an admin read; the one capture (fourth discovery run) answered 404 with no body (D108) |
-| GET, POST, DELETE | `/pub/v1/autoreply`                                                            | `read?` / `write`       | app, har (GET) | not built: the GET needs capture (D114): its one capture is a 400 with an empty body (D105); setting it needs capture and, once captured, is built gate-closed (owner's rule 4), since the auto-reply answers people for the owner |
-| GET               | `/pub/v3/tonecheck/features`                                                   | `read`                  | app, har      | `ofw_get_writing_assistance`: `features`, the ToneMeter and Writing Assistant flags and tone options (D105) |
-| PUT               | `/pub/v3/tonecheck/features`                                                   | `write`                 | app           | not built: needs owner capture                                              |
-| GET               | `/pub/v1/preferences/ai-writing-assistance`                                    | `read`                  | har           | `ofw_get_writing_assistance`: `aiWritingAssistance`, one boolean (D105)              |
-| GET               | `/pub/v1/preferences/ai-writing-assistance/history`                            | `read`                  | app, har      | `ofw_get_writing_assistance` with `includeHistory: true`: `aiWritingAssistanceHistory`, each time the preference was turned on or off (D105); a change on a near day adds `yesterdayTodayTomorrow` and `yesterdayTodayTomorrowTime` to its timestamp |
-| GET               | `/pub/v1/preferences/ai-writing-assistance/history/report`                     | `read`                  | app, har      | `ofw_get_writing_assistance_report` (D108): a PDF answered at once to a bare GET (one capture), asked for with `Accept: application/pdf` like every report read; text when the extractor reads it, else the PDF. Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-`, asked for with `Accept: application/pdf` (D113) |
-| PUT               | `/pub/v1/preferences/ai-writing-assistance?enabled=`                           | `write-private`                 | har           | `ofw_set_writing_assistance` (D107): bodiless, `enabled=true` or `false`, answered 200 with no body |
-| PUT               | `/pub/v1/preferences/tonemeter-ai?enabled=`                                    | `write-private`                 | har           | `ofw_set_writing_assistance` (D107): bodiless, `enabled=true` or `false`, answered 200 with no body; no read of it was captured |
-| POST              | `/pub/v1/content-analysis/highlights`                                          | `write-private`                 | app, har      | `ofw_request_message_highlights` (D107): `{ source: { type: "message", id }, types: ["calendarEvent"] }`, answered `{ source, matches }`, every capture an empty list. Refused for an unread inbox message, an uncached id and on a no-read day |
-| POST              | `/pub/v2/tonecheck` | `write-private` | app, har | `ofw_request_tone_check` (D107): `{ text, sessionId, usage: { objectType, objectId? } }`, answered `{ id, sentences, sessionId, score }`; every capture scored 0 with no flagged sentence. Private (help center, "How do I use Tone Analysis?") |
-| POST              | `/pub/v2/tonecheck/rewrite`                                                    | `write`                 | app           | not built: needs capture (D114): Writing Assistant rewrite |
-
-## My Files and attachments
-
-| Method      | Path                          | Class   | Evidence      | Tool                                              |
-| ----------- | ----------------------------- | ------- | ------------- | ------------------------------------------------- |
-| GET         | `/pub/v1/myfiles?start=&max=&view=myfiles` (0-based; `metadata.last`; the page also sends `sort=creationDate_desc&searchTerm=`)| `read`  | app, har      | `ofw_list_files`. The fifth discovery run's bare `GET /pub/v1/myfiles`, with no query, answered 500, so the tool always sends `start`, `max` and `view` |
-| GET         | `/pub/v1/myfiles/{id}`        | `read`  | upstream, app, har | attachment metadata in sync (`OFW_MESSAGES`), and `ofw_get_file` (`OFW_INFOBANK=read`): one record by its id, nothing downloaded. The fifth discovery run opened 17 more records, PDFs (private and shared) and shared JPEGs with a `DEFAULT` thumbnail; the shape gained no key (D110) |
-| GET         | `/pub/v1/myfiles/{id}/data`   | `read`  | upstream, app, har | `ofw_download_attachment`: reads a file by its id, never its message; refuses one the cache links to an unread inbox message (D104). Captured as 200 with the bytes (PDFs, one answered as `application/pdf;charset=UTF-8`, and JPEGs) and no `Location`; the My Files page fetches `?thumb=DEFAULT` thumbnails, never sent here. Mock route `captured` with a binary shape file of two bodies, an `inline` `application/pdf` `.pdf` starting `%PDF-` and an `inline` `image/jpeg` `.jpg` starting `FF D8 FF`, asked for with `Accept: */*` as the web app does (D113) |
-| GET         | `/pub/v1/myfiles/sharedusers` | `read`  | app, har      | `ofw_list_files` with `includeSharedUsers: true`: `sharedUsers` (the other parent and the children) and `privilegedUsers` (professionals) (D104) |
-| PUT, DELETE | `/pub/v1/myfiles/{id}`        | `write` | app           | not built: edit or delete a file                         |
-| DELETE      | `/pub/v1/myfiles`             | `write` | app           | not built                                                |
-| POST        | `/pub/v3/myfiles/multipart`   | `write-shared` | upstream, app | `ofw_upload_attachment`, `ofw_upload_expense_pdf` |
-| POST        | `/pub/v2/files`               | `write` | app           | not built                                                |
-
-## Calendar and events
-
-| Method      | Path                                                                             | Class             | Evidence      | Tool                                            |
-| ----------- | -------------------------------------------------------------------------------- | ----------------- | ------------- | ----------------------------------------------- |
-| GET         | `/pub/v1/calendar/basic`, `/detailed`                                            | `read`            | upstream, app, har | `ofw_list_events` (detailed by default; basic holds day flags only), `ofw_save_calendar_ics`. Sent bare, without `startDate` and `endDate`, each answered 400 (fourth discovery run); the tool always sends both (D108) |
-| GET         | `/pub/v2/calendar/basic`, `/detailed`                                            | `read`            | app, har      | `ofw_list_events` with `version: "v2"`: the reads the current web app sends; the detailed rows add `dropOffParent` and `pickUpParent` (D103) |
-| GET         | `/pub/v1/calendar/agenda`, `/pub/v2/calendar/agenda`                             | `read`            | app, har      | `ofw_list_events` with `agenda: true`: one entry per day keyed `YYYY-MM-DD`, each with `calendarItems`, a `guardianData` array and `dateHasEvent` (D103). The bare v1 agenda answered 400 like the bare basic and detailed reads (D108) |
-| GET         | `/pub/v1/calendar/icalendar`                                                     | `read`            | app, har      | `ofw_list_events` with `format: "ofw_ics"`: OFW's own export, `text/calendar` asked for with `Accept: application/json` as the web app does; one capture of a month answered an empty body (D103). Mock route `captured` with a binary shape file: `text/calendar`, an `.ics` attachment, `BEGIN:VCALENDAR`, an empty body allowed (D111) |
-| GET         | `/pub/v1/calendar/preference`                                                    | `read`            | app, har      | `ofw_get_calendar_preferences`: `weekStartDay`, each connected calendar's display setting, the event-import address (D103) |
-| GET         | `/pub/v1/calendar/preference/weekstartday`                                       | `read`            | app, har      | `ofw_get_calendar_preferences` with `includeWeekStartDay: true`: `weekStartDay`, the web app's own request for it, which `GET /pub/v1/calendar/preference` also answers. Mock route `captured` |
-| POST        | `/pub/v1/calendar/preference/weekstartday` | `write-private` | app, har | `ofw_set_week_start_day` (D107): `{ weekStartDay }`, `SUNDAY` or `MONDAY` as captured, answered 200 with no body |
-| PUT         | `/pub/v1/calendar/preference/generateemailaddress`                               | `write`           | app           | not built                                              |
-| PUT         | `/pub/v1/calendar/preference`                                                    | `write`           | app           | not built: needs owner capture                         |
-| PUT         | `/pub/v1/calendar/icalendar`                                                     | `write`           | app           | not built: needs owner capture                         |
-| POST        | `/pub/v2/calendar/agenda`                                                        | `write`           | app           | not built: needs owner capture                         |
-| GET         | `/pub/v3/events/{id}`                                                            | `read`            | upstream, app, har | `ofw_get_event` (D103): while `OFW_ALLOW_TRACE` is off, only after its history shows the owner created the event or already viewed it (owner rule 3); `ofw_update_event`, `ofw_delete_event` re-reads, so the row itself carries no gate |
-| POST        | `/pub/v3/events`                                                                 | `write-shared`           | upstream, app, har | `ofw_create_event`                         |
-| PUT         | `/pub/v3/events/{id}`                                                            | `write-shared`    | upstream, app, har | `ofw_update_event`; `publicFlag: false` passes at `private` |
-| DELETE      | `/pub/v3/events/{id}`                                                            | `write-private`   | upstream, app, har | `ofw_delete_event`, which refuses a shared event below `shared` |
-| POST        | `/pub/v3/events/{id}`                                                            | `write`           | app           | not built: needs owner capture                         |
-| DELETE      | `/pub/v3/events/recurrences/{id}`                                                | `write`           | app           | not built: needs owner capture                         |
-| POST        | `/pub/v3/events/recurrences/{id}/history`                                        | `write`           | app           | not built: needs owner capture                         |
-| GET         | `/pub/v3/events/recurrences/{id}`                                                | `read`            | app, har      | `ofw_get_event` with `series: true`: every occurrence of a series; while `OFW_ALLOW_TRACE` is off only for an event the owner created; the id is the event's internal `eventId`, not its `eventRecurrenceId` (D103) |
-| GET         | `/pub/v3/events/recurrences/{id}/history`                                        | `read`            | app, har      | `ofw_get_event_history`: rows of `action` (Created, Updated, First Viewed), `dateTime` and `changingUser`; the id is an `eventRecurrenceId` (D103) |
-| GET         | `/pub/v3/events/email-import/draftevents`                                        | `read`            | app, har      | `ofw_list_email_import_drafts`: every capture an empty list, so the row shape is unknown (D103) |
-| GET         | `/pub/v1/import/features`                                                        | `read`            | app, har      | `ofw_get_calendar_import_features`: one flag, `canImport` (D103) |
-| POST        | `/pub/v1/import/events`                                                          | `write`           | app           | not built                                              |
-| GET         | `/pub/v1/calendar/connected`                                                     | `read`            | app, har      | `ofw_list_connected_calendars`                         |
-| POST        | `/pub/v1/calendar/connected`                                                     | `write`           | app           | not built                                              |
-| GET         | `/pub/v1/calendar/connected/{id}/history`                                        | `read`            | app, har      | `ofw_get_connected_calendar_history`: rows of `action` (Created, Subscribed, Unsubscribed), `dateTime` and `changingUser` (D103) |
-| GET         | `/pub/v1/calendar/connected/event/{id}`, `/pub/v2/calendar/connected/event/{id}` | `read`            | app, har      | `ofw_get_connected_event`: v2 with `ccSubscriptionId` when `subscriptionId` is given, else v1; the same object either way (D103) |
-| GET         | `/pub/v1/calendar/connected/preferences`                                         | `read`            | app, har      | `ofw_list_connected_calendars` with `includePreferences: true`: a map of calendar id to name, colour and whether it is shown (D103) |
-| PATCH       | `/pub/v1/calendar/connected/preferences`                                         | `write`           | app           | not built                                              |
-| PATCH       | `/pub/v1/calendar/connected/{id}`, `/{id}/active`                                | `write`           | app           | not built                                              |
-
-## Holidays and parenting schedules
-
-| Method                  | Path                                                                                      | Class             | Evidence | Tool                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------- | ----------------- | -------- | ----------------------------------------------------------------------- |
-| GET                     | `/pub/v3/holidays?year=&start=&max=` (1-based; `metadata.last`)                           | `read`            | app, har | `ofw_list_holidays`: every capture an empty page, so a row's shape is unknown (D103) |
-| POST                    | `/pub/v3/holidays`                                                                        | `write`           | app      | not built                                                                  |
-| GET, PUT, DELETE        | `/pub/v3/holidays/{id}`                                                                   | `read?` / `write` | app      | not built                                                                  |
-| GET                     | `/pub/v3/holidays/{id}/history`                                                           | `read?`           | app      | not built                                                                      |
-| POST                    | `/pub/v3/holidays/{id}/history`                                                           | `write`           | app      | not built: needs owner capture                                             |
-| GET                     | `/pub/v3/holidays/common?year=`, `/common/{id}?yearBegin=&yearEnd=`                       | `read`            | app, har | `ofw_list_common_holidays`: the preset holidays of a year, or one of them (its `holidayDateId`) across a range of years (D103) |
-| GET                     | `/pub/v1/parentingschedules?start=&max=&status=` (1-based; `metadata.last`; `ACTIVE` or `OTHER`) | `read`     | app, har | `ofw_list_parenting_schedules`, `status` option (D104): `ACTIVE` answered empty, `OTHER` one ended schedule |
-| POST                    | `/pub/v1/parentingschedules`                                                              | `write`           | app      | not built                                                                  |
-| PUT                     | `/pub/v1/parentingschedules`                                                              | `write`           | app      | not built: needs owner capture                                             |
-| GET                     | `/pub/v1/parentingschedules/{id}`                                                         | `read`            | app, har | `ofw_get_parenting_schedule`: the same object as its list row (D104)       |
-| PATCH                   | `/pub/v1/parentingschedules/{id}?status=VIEWED` | `write-private` | app, har (owner session, twice) | `ofw_mark_parenting_schedule_viewed` (`OFW_CALENDAR=private`, confirmed first): the web app's view mark, bodiless, answered `{ status: "VIEWED" }`; gate-closed until `OFW_ALLOW_TRACE=on`. Gate class `write`, and the allowlist row takes exactly `?status=VIEWED` (`exactQuery`), so `status=REQUESTED`, which the app code also names, and any content edit stay refused. Mock route `captured`, bodiless |
-| PUT, DELETE             | `/pub/v1/parentingschedules/{id}` | `write` | app | not built: needs capture (D114): a content edit or delete |
-| GET                     | `/pub/v1/parentingschedules/{id}/history`                                                 | `read`            | app, har | `ofw_get_parenting_schedule_history`: rows of `action` (Created, Ended), `dateTime` and `changingUser` (D104) |
-| PATCH                   | `/pub/v1/parentingschedules/{id}/history`                                                 | `write`           | app      | not built: needs owner capture                                             |
-| PUT                     | `/pub/v1/parentingschedules/{id}/render`                                                  | `write`           | app      | not built: a PUT, so treated as a write until the HAR shows it changes nothing |
-| GET                     | `/pub/v1/parentingschedules/templates?start=&max=` (0-based; `metadata.last`)             | `read`            | app, har | `ofw_list_schedule_templates`: the preset rotations, each with 14 days of guardians (D104) |
-| PUT                     | `/pub/v1/parentingschedules/templates`                                                    | `write`           | app      | not built: needs owner capture                                             |
-| GET                     | `/pub/v1/parentingschedules/templates/{id}/customized?startDate=&interval=`               | `read?`           | app      | not built: needs owner step capture; the discovery run had no template id, `startDate` or `interval` to send and sent none (D108) |
-| POST                    | `/pub/v2/parent-schedules`, `/pub/v3/parent-schedules`                                    | `write`           | app      | not built                                                                      |
-| POST                    | `/pub/v1/custody-ai/parse-schedule`                                                       | `write`           | app      | not built: an AI parse; a POST, so a write until shown otherwise               |
-
-## Schedule change requests and decisions
-
-| Method    | Path                                                | Class             | Evidence | Tool                                                       |
-| --------- | --------------------------------------------------- | ----------------- | -------- | ---------------------------------------------------------- |
-| GET       | `/pub/v1/schedulechangerequests?createDateStart=&createDateEnd=` (both empty, or both `YYYY-MM-DD`) | `read` | app, har | `ofw_list_schedule_change_requests`, area `calendar`: every capture an empty list, so a row's shape is unknown (D104) |
-| GET       | `/pub/v1/schedulechangerequests/report`             | `read`            | har      | `ofw_get_schedule_change_report`, area `calendar` (D108): a PDF answered at once to a bare GET (one capture, from an account with no requests), asked for with `Accept: application/pdf`; text when the extractor reads it, else the PDF. Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-`, asked for with `Accept: application/pdf` (D113) |
-| POST      | `/pub/v1/schedulechangerequests`                    | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): sends a request to the other parent |
-| GET, PUT  | `/pub/v1/schedulechangerequests/{id}`               | `read?` / `write` | app      | not built                                                         |
-| GET       | `/pub/v1/schedulechangerequests/{id}/history`       | `read?`           | app      | not built                                                         |
-| POST      | `/pub/v1/schedulechangerequests/{id}/history`       | `write`           | app      | not built: needs owner capture                                    |
-| PATCH     | `/pub/v1/schedulechangerequests/{id}/status`        | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): accept or decline         |
-| POST      | `/pub/v1/schedulechangerequests/{id}/counter-offer` | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): answers the other parent  |
-| POST      | `/pub/v1/report/scheduleChangeRequestHistory`       | `write` (PDF)     | app      | not built: report by POST; whether it changes anything is unknown |
-| GET       | `/pub/v1/decisions`                                 | `read`            | app, har | `ofw_list_decisions`; the capture holds two empty lists           |
-| POST      | `/pub/v1/decisions`                                 | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): proposes a decision       |
-| GET       | `/pub/v1/decisions/{id}`                            | `read?`           | app      | not built                                                         |
-| POST      | `/pub/v1/decisions/{id}`                            | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4) |
-| GET       | `/pub/v1/decisions/report`                          | `read`            | app, har | `ofw_get_decisions_report`: a PDF answered at once, `includeArchived` and `includeHistory` false as captured (D106). Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-`, asked for with `Accept: application/pdf` (D113) |
-| PATCH     | `/pub/v1/decisions/{id}/agreement`                  | `write`           | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): agree or disagree         |
-| PATCH     | `/pub/v1/decisions/{id}/archive-status`             | `write`           | app      | not built                                                         |
-
-## Calls
-
-| Method | Path                                                            | Class         | Evidence | Tool                                        |
-| ------ | --------------------------------------------------------------- | ------------- | -------- | ------------------------------------------- |
-| GET    | `/pub/v1/calls/log?page=&size=` (1-based; `metadata.last`)      | `read`        | app, har | `ofw_list_calls`                            |
-| GET    | `/pub/v1/calls/{id}`                                            | `read`        | app, har | `ofw_get_call`                              |
-| GET    | `/pub/v1/calls/{id}/{artifact}`                                 | `read?`       | app      | not built: needs capture (D114): recording or transcript (Max plan) |
-| GET    | `/pub/v1/calls/consent`                                         | `read`        | app, har | `ofw_get_call_consent`                      |
-| GET    | `/pub/v1/calls/consent/history`                                 | `read`        | app, har | `ofw_get_call_consent` with `includeHistory: true`: `consentHistory`, rows of `description` and `timestamp` (D104) |
-| GET    | `/pub/v1/calls/transcripts-available`, `/transcripts-requested` | `read`        | app, har | `ofw_get_call_features` with `includeTranscripts: true`: one boolean, and `allTranscriptsRequested` with `transcriptErrorDetails`, both sent without the query the app code gives the second (`sortDirection`, `ids` of the shown calls), as captured (D104) |
-| GET    | `/pub/v1/calls/activity-report`                                 | `read`        | app, har | `ofw_get_calls_activity_report`: a PDF answered at once for `since` through `until`; recordings and transcripts always false (D106). Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-`, asked for with `Accept: application/pdf` (D113) |
-| GET    | `/pub/v1/calls/features`                                        | `read`        | app, har | `ofw_get_call_features`                     |
-| PUT    | `/pub/v1/calls/consent`                                         | `write`       | app      | not built: needs capture; once captured, built gate-closed (owner's rule 4): grants or withdraws call consent, co-parent-visible |
-| POST   | `/pub/v1/calls/report`                                          | `report-request`       | app, har | `ofw_request_calls_report` (D106), from `OFW_CALLS=read` (rule 3): a bodiless POST answered 202 with no body; the report arrives as a "Calls Report ready for download" message in your Notifications folder. Recordings, transcripts and `sendToCustomerServiceNotes` always false. Mock route `captured`: a binary shape file of the empty 202 (D111) |
-| POST   | `/pub/v1/calls/{id}/request-transcript`, `/request-transcripts` | `write`       | app      | not built                                          |
-| POST   | `/pub/v1/calls/rebuild-artifacts`                               | `write`       | app      | not built                                          |
-| POST   | `/pub/v1/calls/request-transcripts`                             | `write`       | app      | not built: needs owner capture                     |
-| POST   | `/pub/v1/calls/{id}`                                            | `write`       | app      | not built: needs owner capture                     |
-| POST   | `/pub/v1/calls/consent/history`                                 | `write`       | app      | not built: needs owner capture                     |
-| PUT    | `/pub/v1/calls/log`                                             | `write`       | app      | not built: needs owner capture                     |
-
-## Expenses, payments and child support
-
-| Method            | Path                                                                           | Class             | Evidence      | Tool                                                         |
-| ----------------- | ------------------------------------------------------------------------------ | ----------------- | ------------- | ------------------------------------------------------------ |
-| GET               | `/pub/v2/expense/categories`                                                   | `read`            | upstream, har (discovery run) | `ofw_list_expense_categories` with `version: "v2"`: the v3 rows as `data`, with paging `metadata` (`perPage`, `currentPage`, `page`, `count`, `first`, `last`); the one capture is a bare GET answering one page of 20 with `last: true`, so no next-page query is known. The v3 list is the one the web app calls. Mock route `captured` |
-| GET               | `/pub/v3/expense/categories`                                                   | `read`            | app, har | `ofw_list_expense_categories` |
-| GET               | `/pub/v2/expense/categories/{id}`                                              | `read`            | app, har | `ofw_get_expense_category`: one category, the same object as its row in the v3 list (D101) |
-| POST, PUT, DELETE | `/pub/v2/expense/categories`, `/pub/v2/expense/categories/{id}`               | `write`           | app           | not built                                                           |
-| DELETE            | `/pub/v3/expense/categories`                                                   | `write`           | app           | not built: needs owner capture                                      |
-| GET               | `/pub/v2/expense/expenses/totals`                                              | `read`            | upstream, app, har | `ofw_get_expense_totals`: two formatted strings, `amountOwesFmt` and `amountOwedFmt` |
-| GET               | `/pub/v2/expense/expenses` (list)                                              | `read`            | upstream, app, har | `ofw_list_expenses`; one page of five rows captured |
-| GET | `/pub/v2/expense/expenses/payable` | `read` | app, har (discovery run 16) | `ofw_get_expense_payments` section `payable`: the expenses you can pay now. Mock route `captured` |
-| GET               | `/pub/v2/expense/expenses/{id}`                                                | `read`            | upstream, app, har | `ofw_get_expense` (D105); `ofw_update_expense` and `ofw_mark_expense_reimbursed` also re-read it |
-| GET               | `/pub/v2/expense/expenses/{id}/history`                                        | `read`            | app, har | `ofw_get_expense_history`: rows of `historyText`, the link fields null in every capture (D102) |
-| GET               | `/pub/v2/expense/expenses/{id}/report`                                         | `read`            | app, har | `ofw_get_expense_report`: a PDF of one expense, asked for with `Accept: application/pdf`; text when the extractor reads it, else the PDF (D102). Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-` (D111) |
-| GET               | `/pub/v2/expense/expenses/report`                                              | `read?` (PDF)     | app, har      | not built: needs capture (D114): the one capture is a 400 with an empty body, so no answer is known; the POST below is the report the app sends (D106) |
-| POST              | `/pub/v2/expense/expenses/report`                                              | `report-request`           | app, har      | `ofw_request_expenses_report` (D106), from `OFW_EXPENSES=read` (rule 3): a bodiless POST answered 202 with no body, by date range and `statusFilters` or by `ids`, as the two captures send it; the report arrives as an "Expenses Report ready for download" message in your Notifications folder. Always `sendToCustomerServiceNotes=false`. Mock route `captured`: a binary shape file of the empty 202 (D111) |
-| GET               | `/pub/v2/expense/status`                                                       | `read`            | app, har | `ofw_list_expense_statuses`: the status groups of the web app's filter (D101) |
-| GET               | `/pub/v1/expense/features`                                                     | `read`            | app, har | `ofw_get_expense_features`: one number, `numberOfPaymentsAllowed`, its meaning undocumented (D101) |
-| GET               | `/pub/v2/expense/scheduled`                                                    | `read`            | app, har | `ofw_list_scheduled_expenses`: every capture was an empty list, so the row shape is unknown (D101) |
-| POST              | `/pub/v2/expense`                                                              | `write-shared`           | upstream, app | `ofw_create_expense`                                         |
-| POST              | `/pub/v2/expense/expenses`                                                     | `write`           | app           | not built: needs owner capture                                      |
-| PUT, DELETE       | `/pub/v2/expense/expenses/{id}`                                                | `write-shared`           | upstream, app | `ofw_update_expense`; delete not built                           |
-| PUT               | `/pub/v2/expense/expenses/{id}/status`                                         | `write-shared`           | upstream, app | `ofw_mark_expense_reimbursed`                                |
-| PUT               | `/pub/v2/expense/expenses/{id}/request_receipt`                                | `write`           | app           | not built                                                           |
-| PUT               | `/pub/v2/expense/expenses/{id}/history`                                        | `write`           | app           | not built: needs owner capture                                      |
-| GET | `/pub/v2/expense/payments` | `read` | app, har (discovery run 16, owner session) | `ofw_get_expense_payments` section `payments` (default), sent with `size` (10 as captured). Mock route `captured` |
-| GET | `/pub/v2/expense/payments/status` | `read` | app, har (discovery run 16, owner session) | `ofw_get_expense_payments` section `statuses`. Mock route `captured` |
-| GET | `/pub/v2/expense/payments/status/description` | `read` | app, har (discovery run 16, owner session) | `ofw_get_expense_payments` section `statuses`. Mock route `captured` |
-| GET | `/pub/v1/expense/payments/accounts` | `read` | har (discovery run 16, owner session) | `ofw_get_expense_payments` section `accounts`, paged by `start` and `max` (0 and 2 as captured); every capture an empty list. Mock route `captured` |
-| GET | `/pub/v1/expense/payments/status` | `read` | har (discovery run 16, owner session) | `ofw_get_expense_payments` section `setup`: each parent's payment setup and the plan's payment allowance. Mock route `captured` |
-| GET               | `/pub/v1/expense/payments/customers/me`                                        | `read?`           | har (owner session) | not built: needs capture: answered 404 in all four captures |
-| GET, POST         | `/pub/v2/childsupport`                                                         | `read?` / `write` | app, har      | not built: needs capture (D114): the bare `GET` answered 404 with no body for this account, again in the fifth discovery run (D110) |
-| GET               | `/pub/v2/childsupport/{id}/history`                                            | `read?`           | app           | not built: needs owner step capture; the discovery run had no id to send and sent none (D108) |
-| PUT               | `/pub/v2/childsupport/{id}/recurrences/stop`                                   | `write`           | app           | not built                                                           |
-
-## Journal
-
-| Method             | Path                                                                 | Class                   | Evidence      | Tool                                      |
-| ------------------ | -------------------------------------------------------------------- | ----------------------- | ------------- | ----------------------------------------- |
-| GET                | `/pub/v1/journals?start=&max=` (1-based as sent; optional `type`, `JOURNAL` or `CHECKIN`) | `read-gated` | upstream, app, har | `ofw_list_journal_entries`: rows of `note`, `type`, `author`, `viewableToUsers` and more. A list that shows the other parent's shared entries is treated as stamping "First Previewed" on them (help center); your own entries are never stamped. With any of `shared`, `hasLocation`, `hasAttachment`, `userIds`, `startDate` and `endDate`, it sends the filtered page the web app sends (`start=0&max=50` and the filters in the captured order; `userIds`, `startDate` and `endDate` always, empty when unset); only that first page is captured, so a filtered `start` other than 1 is refused, and `type` is never sent with the filters. While `OFW_ALLOW_TRACE` is off the tool reads your `userId` (`GET /pub/v1/profiles`) and always sends the filtered page with `userIds` set to you, so only your own entries are listed; `userIds` naming anyone else is refused. With the gate on, every entry is listed. |
-| GET                | `/pub/v1/journals/{id}`                                              | `read-gated`           | app, har      | `ofw_get_journal_entry` (D110): the entry as its list row, with each attachment's full file record (its `createdDateTime` an object, where the list row's is null). One capture, the fifth discovery run, of an own private entry with one shared JPEG. Treated as stamping "First Viewed" on an entry the co-parent shared (help center, "How do I create, edit or delete a check-in?"). While `OFW_ALLOW_TRACE` is off the tool first reads the entry's history and your `userId`, and sends this only for an entry whose history has a `Created` or `First Viewed` row of yours. Takes no query |
-| GET                | `/pub/v1/journals/{id}/history`                                      | `read`           | app, har      | `ofw_get_journal_entry`, as its trace check while `OFW_ALLOW_TRACE` is off and with `includeHistory: true` (D110): `{ history }`, rows of `action`, `dateTime` (with the near-day keys), `changingUser` and `locationMayBeMocked`; the one capture, of a private entry, holds one `Created` row; on a shared entry it also shows the previewed and viewed times (help center, same page), whose action strings no capture shows (`First Previewed` and `First Viewed` are assumed, as the calendar history spells `First Viewed`). Treated as recording nothing, like the calendar event history (tested 2026-12-01). Takes no query |
-| PATCH              | `/pub/v1/journals/{id}?status=viewed` | `write-private` | app, har (owner session, four times) | `ofw_mark_journal_entry_viewed` (`OFW_JOURNAL=private`, confirmed first): the app's "first viewed" mark, bodiless, each capture answering `{ status: "viewed" }`; gate-closed until `OFW_ALLOW_TRACE=on`. Gate class `write`, not `stamps-view`, so `OFW_JOURNAL=read` cannot send it, and the row takes exactly `?status=viewed` (`exactQuery`), so no content edit passes. Mock route `captured`, bodiless; it counts as a view on every entry |
-| POST               | `/pub/v1/search/journals`                                            | `read?`                 | app           | not built: a search by POST; settle with the HAR |
-| GET                | `/pub/v2/journals/report`                                            | `read`                  | app, har      | `ofw_get_journal_report`: a PDF of every entry answered at once (D106), from `OFW_JOURNAL=read` with no trace gate: the owner runs every report at its area's read level (rule 3); no capture shows whether it records "First Previewed" on the entries it shows. Mock route `captured` with a binary shape file: `application/pdf`, a `.pdf` attachment, `%PDF-`, asked for with `Accept: application/pdf` (D113). |
-| POST               | `/pub/v2/journals/report`                                            | `report-request`                | app, har      | `ofw_request_journal_report` (D106), from `OFW_JOURNAL=read` with no trace gate (rule 3): a bodiless POST answered 202 with no body; the report arrives as a "Journals Report ready for download" message in your Notifications folder. Always `sendToCustomerServiceNotes=false`. Mock route `captured`: a binary shape file of the empty 202 (D111). |
-| POST               | `/pub/v1/journals`                                                   | `write-private`                 | upstream, app | `ofw_create_journal_entry`                |
-| POST               | `/pub/v2/journals`                                                   | `write`                 | app           | not built: needs capture: the app code names it beside v1; `ofw_create_journal_entry` sends v1 only |
-| PUT, DELETE        | `/pub/v2/journals/{id}`, `/pub/v1/journals/{id}`, `/pub/v1/journals` | `write` | app | not built: needs capture (D114): no capture of a content edit or delete (D107) |
-| PATCH              | `/pub/v2/journals/{id}`, `/pub/v1/journals` | `write` | app | not built: needs capture (D114): no capture of a content edit (D107). `PATCH /pub/v1/journals/{id}` is the view mark above; any other query on it stays refused (`exactQuery`) |
-
-## InfoBank
-
-| Method | Path                                                                                    | Class                | Evidence | Tool                                                                              |
-| ------ | --------------------------------------------------------------------------------------- | -------------------- | -------- | --------------------------------------------------------------------------------- |
-| GET    | `/ofw/infobank.form`, `/ofw/infobank/activities.form`, `/ofw/infobank/addressbook.form?section=0`, `/ofw/infobank/childcare.form`, `/ofw/infobank/classschedule.form`, `/ofw/infobank/education.form`, `/ofw/infobank/emergency.form`, `/ofw/infobank/familyvitals.form`, `/ofw/infobank/financial.form`, `/ofw/infobank/insurance.form`, `/ofw/infobank/medical.form`, `/ofw/infobank/medinsurance.form`, `/ofw/infobank/physicans.form`, `/ofw/infobank/religion.form`, `/ofw/infobank/schools.form`, `/ofw/infobank/teachers.form` | `stamps-view` | app, har (saved pages 41 and 42, discovery run) | `ofw_get_infobank_page` (`OFW_INFOBANK=read`) `section` `home` or the section name, the address book sent with `section=0` as the menu links it: parses the page's Last viewed panel (each member's name and time, `Never` as null), the member tabs some sections show (`?uid=`, `?scheduleOwnerId=` or `#` links: userId, name, which one the page opened), each entry table with header cells (id, columns as shown, rows as cells by position) and the notes shown in place of entries. Every saved entry table held a header row and no data row, so no row layout is known. Each saved page showed your own Last viewed time as its load time, so a page load is treated as recording your own Info Bank visit, which the owner accepts at `OFW_INFOBANK=read` with no gate (rule 3), as for the Last Viewed POST. Sent with the bearer token only (`requestPage`); a redirect, a 401, a 429 or a page without the Info Bank title and Last viewed panel fails closed with nothing retried. The Family Vitals and Health values load from the two `details.json` rows below. Mock routes `inferred`: HTML pages have no JSON shape |
-| GET    | `/ofw/infobank/api/familyvitals/details.json`, `/ofw/infobank/api/medical/details.json` | `stamps-view` | har (named in the saved pages' own script; fourth discovery run, catalog run, owner session) | `ofw_get_infobank_details` (`OFW_INFOBANK=read`): `section` `familyvitals` or `medical`, sent with `ts` (milliseconds) and `id` (the member's user id) as captured. Each answered 200 with JSON for one family member: Family Vitals sizes, measurements and a summary, and the Health lists (conditions, medications, immunizations, incidents, procedures, test results, providers, insurance); the /pub API covers none of it. Every captured list was empty, so no row shape is known. Class `stamps-view` (D077's design input): an Info Bank page load most likely records your own section visit, which the owner accepts with no gate (rule 3). The Family Vitals summary carries `ssn`, so the tool withholds a Social Security number unless `includeSsn: true`. The web app itself sends this request with its session cookie and no bearer token (5 such requests in the owner session capture); the server sends its bearer token only and keeps no cookie, so whether OFW serves it is known only at the first live call. A non-JSON answer, a redirect, a 401 or a 429 fails with OFW's answer and nothing is retried (`requestLegacyJson`). Shape files built from the saved answers with `har-split.mjs`'s own shaping rules, since the script keeps `/pub/` entries only; mock routes `captured` |
-
-## Legacy web pages
-
-Captured in the fourth discovery run (D108). They are the old web app's session pages; each row says
-what the /pub API already covers and what it does not. Under R8 (D114) they are all to build; the
-money, sign-in and session rows are built gate-closed.
+```markdown
+### <source_id>
 
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
-| GET    | `/ofw/appv2/home.form`, `/ofw/appv2/messageboard.form`, `/ofw/appv2/myfiles.form`, `/ofw/appv2/localstorage.json` | `read` | har (discovery run; `home.form`, `myfiles.form` and `localstorage.json` also owner session) | `ofw_get_app_session` `page` `home`, `messageboard`, `myfiles` or `localstorage`: each answered the same JSON, the signed-in user's id, name, initials, colour, role flags, locale and time zone (also in `GET /pub/v2/profiles` and `GET /pub/v1/profiles`), client-view-mode fields, the three `.form` pages a `redirectUrl`, and `auth`, a 91-character sign-in token the app stores, a new value per request. A token issuer under owner rule 6: gate-closed until `OFW_ALLOW_SIGNIN=on`, and `auth` and `cvmSessionId` are never returned, each replaced by `[withheld]` and described by kind and length only. Old pages, sent with the bearer token only (`requestLegacyJson`). Shape files built like the Info Bank ones; mock routes `captured` |
-| GET    | `/ofw/myaccount/myprofile.form`, `/ofw/myaccount/notifications.form`, `/ofw/myaccount/colormanagement/managecolors.form` | `read` | har (fourth discovery run, catalog run) | `ofw_get_account_settings` (`OFW_ACCOUNT=read`): `profile`, `notifications` and `colors`, the My Account form data. The profile, address and contact fields are also in `GET /pub/v2/profiles`; only here: date of birth, title, credential and referral, the email, text and push notification settings, and the colour preferences. The web app itself sends these pages with its session cookie and no bearer token (the owner session capture shows it for the Info Bank and `localstorage.json` requests); the server sends its bearer token only and keeps no cookie, so whether OFW serves it is known only at the first live call. A non-JSON answer, a redirect, a 401 or a 429 fails with OFW's answer and nothing is retried (`requestLegacyJson`). Shape files built like the Info Bank ones; mock routes `captured` |
-| GET    | `/ofw/myaccount/loginsecurity.form` | `read` (JSON) | har (fourth discovery run) | `ofw_get_login_security`: the security question, `hasSecurityCode` and contact details; `securityAnswer1` and `securityCode` withheld. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split shapes `/pub/` entries only |
-| GET    | `/ofw/myaccount/promocodes/popup/getmore.form`, `/ofw/analytics.json` | `read` | har (discovery run 16; `analytics.json` also owner session) | `ofw_get_billing` sections `codePackages` (the parent-account code packages the page offers professionals, each with quantity and price) and `analytics` (the app's analytics record of the account: plan, My Files space, ToneMeter, creation and expiry dates, auto-renew, role, state, city and postal code). Plain reads: they buy and send nothing, so no gate. Old pages, sent with the bearer token only, as above (`requestLegacyJson`). Shape files built like the Info Bank ones; mock routes `captured` |
-| GET    | `/ofw/expenses/categories.form`, `/ofw/expenses/report.form` | `read` | har (fourth discovery run) | `ofw_get_expense_forms` (`OFW_EXPENSES=read`): `categories` and `report`, the old category page and report form, JSON; `GET /pub/v3/expense/categories` and the expense report tools cover the same data. Old pages, sent with the bearer token only, as above. Shape files built like the Info Bank ones; mock routes `captured` |
-| GET    | `/ofw/expenses.form` | `read` | har (discovery run) | `ofw_get_legacy_page` page `expenses` (`OFW_EXPENSES=read`): the old Expense Log page answered an HTML shell, title "Expenses - Expense Log", no heading and no JSON data; the tool reports its title, headings, length and whether it is empty, never the markup. Its expenses are in `GET /pub/v2/expense/expenses`. No Last Viewed panel in the page, so treated as a plain read. Mock route `inferred`: an HTML page has no JSON shape |
-| GET    | `/ofw/keepalive.form` | `read` | har (owner session) | `ofw_get_session_status` check `keepalive`, sent with `java=true` only, as captured; answers `"OK"`. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split shapes `/pub/` entries only |
-| POST   | `/ofw/keepalive.form` | `write-private` | har (owner session) | `ofw_request_session_keepalive` (`OFW_ACCOUNT=private`, confirmed first), bodiless, sent with `initial=true` only, as captured; answers `"OK"`. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split shapes `/pub/` entries only |
-| GET    | `/ofw/loginstatus.json` | `read` | har (owner session) | `ofw_get_session_status` check `status` (default): `{status}`, `OK` in every capture. Gate-closed until `OFW_ALLOW_SIGNIN=on`. Mock route `inferred`: har-split shapes `/pub/` entries only |
-| GET    | `/ofw/home/orphan.form`, `/ofw/calendar/invalidaccess.form` | `read` | har (discovery run) | `ofw_get_legacy_page` pages `orphan` (`OFW_ACCOUNT=read`; answered `{}`, reported as empty) and `calendar-invalidaccess` (`OFW_CALENDAR=read`; the Insufficient Permissions error page, an empty title and that heading). Each page opens only with its own area; another is refused with `PAGE_AREA_OFF` before any request. Plain reads, sent with the bearer token only (`requestPage`). Mock routes `inferred`: `{}` and an HTML page give no shape to hold |
-| GET    | `/ofw/calendar`, `/ofw/expenses`, `/ofw/expenses/popup`, `/ofw/infobank`, `/ofw/myaccount` | `read?` | har | not built: needs capture (D114): each answered 403 |
-| GET    | `/ofw/account.form`, `/ofw/mycases/popup/addclient/step1.form` | `read?` | har | not built: needs capture (D114): each answered 404; the second is a professional page |
-| GET    | `/ofw/accountsetup.form`, `/ofw/history.form`, `/ofw/home.form`, `/ofw/myaccount/usermanagement.form` | `read?` | har | not built: needs capture (D114): no answer was recorded (status 0); the user management data is in `GET /pub/v1/users/user-management-data` |
-| GET    | `/ofw/expenses/ofwpay.form`, `/ofw/expenses/payments.form`, `/ofw/expenses/payments/popup`, `/ofw/expenses/recurringpayments.form`, `/ofw/expenses/recurringpayments/popup`, `/ofw/myaccount.form`, `/ofw/myaccount/billing.form` | `read?` | har (discovery, no answer) | not built: needs capture (blocked by the capture guard, status 0) |
-| PATCH  | `/ofw/myaccount.form` | `write` | app | not built: needs owner capture |
-| POST   | `/ofw/signup/changepassword.form` | `write` | app | not built: to build, gate-closed (rule 6, sign-in): a password change |
+```
 
-## Other reads
+### open-parcels
 
-| Method | Path                                                             | Class   | Evidence | Tool                                          |
-| ------ | ---------------------------------------------------------------- | ------- | -------- | --------------------------------------------- |
-| GET    | `/pub/v1/intake`                                                 | `read?` | app      | not built: to build, gate-closed (money; captured in discovery run 16): a billing intake flow |
-| POST   | `/pub/v1/content-analysis/extractions` | `write` | app      | not built: AI analysis by POST; no capture (the highlights request is under Messages) |
+| Method    | Path                                                                                                                         | Class  | Evidence              | Tool      |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------- | ------ | --------------------- | --------- |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer`                   | `open` | docs, capture         | not built |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0`                 | `open` | docs, capture         | not built |
+| GET, POST | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0/query`           | `open` | docs, sample, capture | not built |
+| POST      | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/layers`            | `open` | capture               | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/plan_parcels_open.gpkg`                                  | `open` | docs                  | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/plan_parcels_open.zip`                                   | `open` | docs                  | not built |
+| GET       | `https://operations.gis.data.mn.gov/api/publicdownload/download/511/metadata.pdf`                                            | `open` | docs                  | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b`                                         | `open` | docs, capture         | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/data`                                    | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/info/metadata/metadata.xml`              | `open` | docs, capture         | not built |
+| POST      | `https://www.arcgis.com/sharing/rest/content/items/69148d3959194a05a23964cc60f6517b/groups`                                  | `open` | capture               | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets`                                                                                | `open` | capture               | not built |
+| GET       | `https://gis.data.mn.gov/datasets/open-parcels-in-minnesota`                                                                 | `open` | capture               | not built |
 
-## To build (R8)
+### metrogis-parcels
 
-Rows the catalog once listed as never built on an agent's reason, lifted by R8 (D114). Their build
-order is in `docs/plans/mock-ofw.md`, "R8 build-out".
+| Method    | Path                                                                                                       | Class  | Evidence              | Tool      |
+| --------- | ---------------------------------------------------------------------------------------------------------- | ------ | --------------------- | --------- |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_Aggregate/FeatureServer`        | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points_Aggregate/FeatureServer/0/query` | `open` | docs, sample          | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points/FeatureServer`                  | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcel_Points/FeatureServer/0`                | `open` | docs                  | not built |
+| GET       | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels_Aggregate/FeatureServer`              | `open` | docs                  | not built |
+| GET, POST | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels/FeatureServer`                        | `open` | docs, capture         | not built |
+| POST      | `https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels/FeatureServer/layers`                 | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/136b28bd0d874076b702ca55b9aafffc`                       | `open` | capture               | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/136b28bd0d874076b702ca55b9aafffc/info/metadata/metadata.xml` | `open` | capture          | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/9c1267487c5e48c287262c21665d0389`                       | `open` | docs                  | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets/136b28bd0d874076b702ca55b9aafffc`                             | `open` | capture               | not built |
+| GET       | `https://gis.data.mn.gov/maps/136b28bd0d874076b702ca55b9aafffc/about`                                      | `open` | capture               | not built |
+| GET       | `https://metrogis.org/how-do-i-get/parcel-data`                                                            | `open` | docs                  | not built |
+
+### dli-licenses
+
+| Method | Path                                                                                             | Class  | Evidence     | Tool      |
+| ------ | ------------------------------------------------------------------------------------------------ | ------ | ------------ | --------- |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport.zip`                            | `open` | docs         | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Boiler.csv`                     | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Building_Officials.csv`         | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Contractor_Registrations.csv`   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Continuing_Education.csv`       | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Electrical.csv`                 | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Elevator.csv`                   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_High_Pressure_Piping.csv`       | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Manufactured_Structures.csv`    | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Mechanical_Contractor_Bond.csv` | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Plumbing.csv`                   | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Residential_Contractors.csv`    | `open` | docs, sample | not built |
+| GET    | `https://secure.doli.state.mn.us/ccld/data/MNDLILicRegCertExport_Water_Conditioning.csv`         | `open` | docs, sample | not built |
+| GET    | `https://www.dli.mn.gov/license-and-registration-lookup`                                         | `open` | capture      | not built |
+| GET    | `https://ims.dli.mn.gov/ims/Account/Login`                                                       | `login` | capture     | not built |
+
+### osp-solicitations
+
+| Method | Path                                                                                                                                | Class     | Evidence       | Tool      |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------- | --------- |
+| GET    | `https://osp.admin.mn.gov/GS-auto`                                                                                                  | `unclear` | docs, sample   | not built |
+| GET    | `https://osp.admin.mn.gov/PT-auto`                                                                                                  | `unclear` | docs, sample   | not built |
+| GET    | `https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/`                                                         | `unclear` | capture        | not built |
+| GET    | `https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/contracts-expiring-in-7-months/`                           | `unclear` | docs           | not built |
+| GET    | `https://guest.supplier.systems.state.mn.us/psc/fmssupap/SUPPLIER/ERP/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL`                           | `login`   | docs           | not built |
+| POST   | `https://mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24`                                                                               | `unclear` | capture        | not built |
+| GET    | `https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/`                                                                  | `unclear` | capture        | not built |
+
+### questcdn
+
+| Method | Path                                                     | Class           | Evidence | Tool      |
+| ------ | -------------------------------------------------------- | --------------- | -------- | --------- |
+| GET    | `https://qcpi.questcdn.com/cdn/posting/`                 | `blocked-terms` | docs     | not built |
+
+### hennepin-procureware
+
+| Method    | Path                                                         | Class     | Evidence        | Tool      |
+| --------- | ------------------------------------------------------------ | --------- | --------------- | --------- |
+| GET       | `https://hennepin.procureware.com/Bids`                      | `unclear` | docs            | not built |
+| POST      | `https://hennepin.procureware.com/domain/Generic/Grid`       | `unclear` | sample, capture | not built |
+| GET, POST | `https://hennepin.procureware.com/domain/Abe/RenderViewAjax` | `unclear` | capture         | not built |
+| GET       | `https://hennepin.procureware.com/signalr/negotiate`         | `unclear` | capture         | not built |
+| GET       | `https://hennepin.procureware.com/signalr/start`             | `unclear` | capture         | not built |
+| POST      | `https://hennepin.procureware.com/signalr/send`              | `unclear` | capture         | not built |
+
+### hennepin-supplier-portal
 
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
-| GET    | `/pub/v1/professional/search` | `read?` | har (fourth discovery run, D108) | not built: needs capture (D114): answered 400 with no query |
+| GET    | `https://supplier.hennepin.us/` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/NUI_FRAMEWORK.PT_LANDINGPAGE.GBL` | `unclear` | docs | not built |
+| GET, POST | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | sample | not built |
+| POST   | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_AUC.GBL` | `unclear` | sample, capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/AUC_MANAGE_BIDS.AUC_RESP_INQ_DTL.GBL` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/HC_AUC.HC_BID_TABU_FL.GBL` | `unclear` | docs | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PTGPLT.ISCRIPT1.FieldFormula.IScript_GroupletBuilder` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_INFRAME` | `unclear` | capture | not built |
+| POST   | `https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/s/WEBLIB_PT_NAV.ISCRIPT1.FieldFormula.IScript_PT_NAV_MRU_Update` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/NUI_FRAMEWORK.PTGPLT_APP_TILE_FL.GBL` | `unclear` | capture | not built |
+| GET    | `https://supplier.hennepin.us/psc/fprd_newwin/SUPPLIER/ERP/c/PTGP_MENU.PTGP_GROUPLETS_FL.GBL` | `unclear` | capture | not built |
 
-Groups the app code names whose methods and paths no capture holds yet:
+### demandstar
 
-| Group                                            | Examples                                                                                     | Status                                                                 |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Practitioner, admin and Custody Schedule Builder | `/pub/v1/professional/*`, `/pub/v2/professional/*`, `/pub/v1/admin/*`, `/pub/csb/*`          | needs capture (D114)                                                   |
-| Integrations                                     | `/pub/v1/clio/*`, Clara; Zendesk and Iterable beyond their built token POSTs                 | needs capture (D114); a request that reaches a person needs owner decision |
-| App telemetry and UI state                       | `/pub/v1/tracking/batch/events`, `/pub/v1/render-flag`, `/link-to-pro-modal-status`          | needs capture (D114)                                                   |
-| Account changes affecting others                 | `/pub/v1/users/{id}/deactivate`, `/reactivate`                                               | needs capture (D114)                                                   |
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.demandstar.com/app/agencies/minnesota/ramsey-county/procurement-opportunities/98cdb2f5-ed67-485d-8b2e-291e644403e5/` | `blocked-terms` | docs | not built |
 
-## Built gate-closed (owner rules 4 and 6)
+### ramsey-county-opportunities
 
-Built like every endpoint (owner rule 1), then gate-closed: no tool call reaches OFW until the owner opens
-its gate. Each needs a capture first where none is listed. Token issuers are built gate-closed too.
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county.json` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence.json` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en.json` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses.json` | `unclear` | capture | not built |
+| GET    | `https://content.ramseycountymn.gov/api/alerts/www` | `unclear` | capture | not built |
+| GET    | `https://cdn.weglot.com/projects-settings/0dd01dd46e07b593cf78209a175e57e55.json` | `unclear` | capture | not built |
+| POST   | `https://www.ramseycountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.7658049448407306:1796553321:o2oGcDbndVHqzv9zJc57hUH0N2ruE97IVRr1t7c9Zss/a65aecf82df8efcf` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/archived-documents` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/articles` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/documents` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/events` | `unclear` | capture | not built |
+| GET    | `https://www.ramseycountymn.gov/api/search/events/date` | `unclear` | capture | not built |
+| GET    | `https://search-api.swiftype.com/api/v1/public/engines/search.json` | `unclear` | capture | not built |
 
-| Group                         | Examples                                                                                                                                                                                                                              | Reason                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Money movement and billing    | `/pub/v1/payments/tokens/*`, `/pub/v2/expense/payments` POST, `/ofw/expenses/*payments*`, subscription purchases and changes, applying a coupon (the pricing, billing and payment reads are built ungated, under Account and profile and Legacy web pages) | R7: moves money or changes billing        |
-| Account security and identity | `/pub/v2/users/password/reset`, `/pub/v1/users/coparent/email*`, username sync, step-up, social login, `/pub/v1/accesstoken`, `/pub/v1/users/{id}/request-child-password-reset`                                                        | sign-in rule: changes how an account signs in |
-| Registration and onboarding   | sign-up steps under `/pub/v1/registrations/*` and `/pub/v1/users/registrations/*` (their two reads are built: `ofw_get_registration`), `/pub/v1/join/*`, fee waiver                                                                                                                                              | sign-in rule and R7: sign-up flows and billing |
+### dakota-county-bids
 
-## What the HAR captures must settle
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://dakotacountymn.gov/businesses/bid-proposals-information` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/businesses/bid-proposals-information/fiber-locating-services` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information.model.json` | `unclear` | sample | not built |
+| GET    | `https://dakotacountymn.gov/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/fiber-locating-services.model.json` | `unclear` | sample | not built |
+| GET    | `https://dakotacountymn.gov/sitemap.xml` | `unclear` | docs | not built |
+| GET    | `https://dakotacountymn.gov/content/dam/site/main/documents/purchasing/rfp-documents/RFPFiberLocatingServices.pdf` | `unclear` | docs | not built |
+| GET    | `https://dakotacountymn.gov/libs/granite/csrf/token.json` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/dakotacountymn.gov/domain.json` | `unclear` | capture | not built |
+| POST   | `https://adobedc.demdex.net/ee/v1/interact` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://dakotacountymn.gov/api/sharepoint` | `unclear` | capture | not built |
 
-1. Query parameters, paging and response types for every `read?` row.
-2. Whether any `read?` GET changes anything. The section-views finding makes most of them plain
-   reads; the call artifact reads are the ones to watch, and whether `reply-chain` marks an unread
-   earlier message read (its tool refuses such a thread, D108).
-3. Request bodies for the writes, which the app code shows only in part.
+Dakota's construction and transportation bids are on QuestCDN (groups `7956508` and `6261`), catalogued under
+`questcdn`.
+
+### anoka-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.anokacountymn.gov/288/Current-Bids-and-Proposals` | `unclear` | sample, capture | not built |
+| GET    | `https://www.anokacountymn.gov/338/Advertisements-for-Bid` | `unclear` | sample, capture | not built |
+| GET    | `https://www.anokacountymn.gov/DocumentCenter/View/44527` | `unclear` | docs | not built |
+| GET    | `https://www.anokacountymn.gov/Bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/antiforgery` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/v1/SplashModal/Get` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Pages/MenuMain/HiddenMainSubMenus` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://www.anokacountymn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/anokacountymn.gov/domain.json` | `unclear` | capture | not built |
+| POST   | `https://www.google-analytics.com/g/collect` | `unclear` | capture | not built |
+
+Anoka's highway plans are on QuestCDN (group `6091`), catalogued under `questcdn`; its bid documents are on
+Public Purchase, catalogued under `public-purchase`.
+
+### public-purchase
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://publicpurchase.com/gems/anokacounty,mn/buyer/public/home` | `blocked-terms` | docs | not built |
+
+### washington-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://washingtoncountymn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://washingtoncountymn.gov/DocumentCenter/View/80256` | `unclear` | docs | not built |
+| GET    | `https://washingtoncountymn.gov/antiforgery` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/v1/SplashModal/Get` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Pages/MenuMain/HiddenMainSubMenus` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/assets/` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/core/bitstreams/` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/washingtoncountymn.gov/domain.json` | `unclear` | capture | not built |
+
+`/bids.aspx` takes `bidID` for one bid and `CatID`, `txtSort`, `showAllBids` for the list; one row covers all.
+
+### scott-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.scottcountymn.gov/` | `unclear` | capture | not built |
+| GET    | `https://www.scottcountymn.gov/bids.aspx` | `unclear` | docs | not built |
+| POST   | `https://www.scottcountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.8649311044632172:1796571319:8wRtaT7lkM90gW1BR2ijpG0UchFGxOjqteQY_GyTmJI/a65cb1062b7d4bce` | `unclear` | capture | not built |
+
+Every page returns a Cloudflare block to MNdex; `/bids.aspx` is the likely bids page, not confirmed
+(`docs/sources/scott-county-bids.md`).
+
+### carver-county-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.carvercountymn.gov/government/requests-for-bids-and-proposals` | `unclear` | capture | not built |
+| GET    | `https://www.carvercountymn.gov/government/requests-for-bids-and-proposals/rfp-archive` | `unclear` | sample | not built |
+| GET    | `https://www.carvercountymn.gov/Home/Components/RFP/RFP/306/3369` | `unclear` | sample | not built |
+| GET    | `https://www.carvercountymn.gov/home/showpublisheddocument/28711/639155643421330000` | `unclear` | docs | not built |
+| GET    | `https://connex.rtvision.com/contracts/out-for-bid` | `login` | docs | not built |
+| GET    | `https://api.userway.org/api/a11y-data/v0/page/https%3A%2F%2Fwww.carvercountymn.gov%2Fgovernment%2Frequests-for-bids-and-proposals%2Frfp-archive%2F-npage-2/DESKTOP/WIDGET_OFF/status` | `unclear` | capture | not built |
+| POST   | `https://api.userway.org/api/v1/tunings/ZPSIRjZtfS` | `unclear` | capture | not built |
+| GET    | `https://docaccess.com/domains/carvercountymn.gov/domain.json` | `unclear` | capture | not built |
+| GET    | `https://settings.luckyorange.com/5ae36b18` | `unclear` | capture | not built |
+
+The archive pages (`/-npage-<n>`) and sort paths (`/-sortn-<column>/-sortd-<dir>`) share the archive row.
+Akamai returns 403 outside a real browser.
+
+### connex
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-out-for-bid` | `unclear` | sample, capture | not built |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-upcoming` | `unclear` | sample | not built |
+| QUERY, GET | `https://connex.rtvision.com/api/contract/list-awarded` | `unclear` | sample, capture | not built |
+| GET    | `https://connex.rtvision.com/api/contract/69335` | `unclear` | sample, capture | not built |
+| QUERY  | `https://connex.rtvision.com/api/option/agency` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/api/auth/terms` | `unclear` | docs | not built |
+| GET    | `https://connex.rtvision.com/api/synergy/bidvault` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contracts/out-for-bid` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contract/out-for-bid/69335` | `unclear` | capture | not built |
+| GET    | `https://connex.rtvision.com/contract/awarded/57356` | `unclear` | capture | not built |
+| GET    | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:contract/208` | `unclear` | capture | not built |
+| GET    | `https://mn-ci-bloomington.app.rtvision.com/api/table/core/formSelect:organization/924` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/plan-holder` | `unclear` | sample, capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/public:bid-tab` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/ad-for-bid` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/addendum` | `unclear` | capture | not built |
+| QUERY  | `https://mn-ci-bloomington.app.rtvision.com/api/table/construction/project` | `unclear` | capture | not built |
+
+The contract id rows stand for `/api/contract/<id>` and `/contract/<list>/<id>`; the Bloomington rows stand for
+every agency's OneOffice site (`<appSite.fqdn>`). `captures/connex/endpoints.json` also holds about 100
+script-only paths from the app bundle (auth, plan downloads, bidding), all behind a login.
+
+### minneapolis-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | sample, capture | not built |
+| POST   | `https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL` | `unclear` | capture | not built |
+| POST   | `https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot` | `unclear` | capture | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/future-opportunties/` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/` | `unclear` | sample, capture | not built |
+| GET    | `https://www.minneapolismn.gov/media/-www-content-assets/documents/bid-tabulations/Bid-Tab-Event-4339---PW---Folwell-Safe-Routes-to-School.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.minneapolismn.gov/media/minneapolismngov/site-assets/javascript/site-wide-notices/emergency-en.json` | `unclear` | capture | not built |
+
+The eSupplier rows sit behind a Cloudflare managed challenge (the `cdn-cgi` row); the POST is the PeopleSoft
+postback for sorting and "Go to Event", which returned 403. The PDF row stands for every tabulation PDF.
+`captures/minneapolis-bids/endpoints.json` also holds the page's analytics and ad beacons, which carry no data.
+
+### saint-paul-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/land/99-2` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/menu/XiSupplierHome` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid` | `unclear` | sample | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%29.XiSupplierPortalSummary` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent.XiSupplierPortalSummary` | `unclear` | capture | not built |
+| POST   | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%7CNotificationStatus%3D2%29` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventAttachment.ListAttachmentCardList` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PlanHoldersCardList` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventPlanHolder.PrimeContractorListSupplier` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventContact.ListContactCardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQandA.SupplierQAndACardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventQuestion.SupplierQuestionsCardList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/navigation/SourcingEvent%5BByCompany%5D%281%2C1750%29.BidTabulation` | `unclear` | sample | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/LandingPageWidget.LandingPageWidgetPreviewList` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/apps` | `unclear` | capture | not built |
+| GET, POST | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/banner/home` | `unclear` | capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/ssoconfig/SSOCfgInfoServlet` | `unclear` | capture | not built |
+
+The event-specific rows (event 1778, event 1750) stand for every event: the path carries
+`SourcingEvent[ByCompany](<company>,<event>)`. The `BidTabulation` row returns a PDF built on request. `apps`,
+`banner/home` (the POST is telemetry), `LandingPageWidget` and `SSOCfgInfoServlet` are app-shell calls with no
+records. The capture's `developer.mozilla.org` script find is not an endpoint.
+
+### rochester-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.rochestermn.gov/business-development/bid-proposal-requests/` | `unclear` | sample, capture | not built |
+| GET    | `https://media-002-us.cdn.govstack.com/rochestermn-us/media/tp0fomzl/rfq_link_10_2.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.rochestermn.gov/privacy-policy/` | `unclear` | sample | not built |
+| GET    | `https://www.rochestermn.gov/search` | `unclear` | capture | not built |
+| GET    | `https://www.rochestermn.gov/api/assets/`, `https://www.rochestermn.gov/api/core/bitstreams/`, `https://www.rochestermn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://bidvault.uccs.com/` | `login` | sample, capture | not built |
+| GET    | `https://bidvault.uccs.com/api/auth/expires` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/table/construction/public:contract`, `https://bidvault.uccs.com/api/table/construction/contract`, `https://bidvault.uccs.com/api/table/construction/project` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/auth/login`, `https://bidvault.uccs.com/api/auth/session`, `https://bidvault.uccs.com/api/oauth2/token` | `login` | capture | not built |
+| GET    | `https://bidvault.uccs.com/api/synergy/connex`, `https://bidvault.uccs.com/api/synergy/connex/agency` | `login` | capture | not built |
+| POST   | `https://bidvault.uccs.com/api/sentry-tunnel` | `login` | capture | not built |
+
+The capture also lists about 70 more bidVAULT `/api/table/...` and `/api/settings/...` paths mined from its
+scripts (journals, payments, documents, users); all sit behind the bidVAULT login and are not listed one by
+one. The `/rochestermn.gov/api/...` paths are script finds from the GovStack theme, not called on load.
+Rochester's OneOffice bidding and awards are catalogued under `connex`, airport plans under `questcdn`.
+
+### duluth-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://duluthmn.gov/purchasing/bids-request-for-proposals/` | `unclear` | sample, capture | not built |
+| GET    | `https://duluthmn.gov/media/rvtlrn4n/26-aa03-bid-summary.pdf` | `unclear` | sample | not built |
+| GET    | `https://duluthmn.gov/disclaimers/` | `unclear` | sample | not built |
+| GET    | `https://duluthmn.gov/api/assets/`, `https://duluthmn.gov/api/core/bitstreams/`, `https://duluthmn.gov/api/sharepoint` | `unclear` | capture | not built |
+| GET    | `https://www.bidexpress.com/` | `login` | docs | not built |
+
+The bid summary row stands for every `/media/<key>/<name>.pdf` document the page links (2,078). The
+`/api/...` paths are script finds from the site theme, not called on load.
+
+### bloomington-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/pur/bids-and-requests-proposals-advertisement` | `unclear` | sample, capture | not built |
+| GET    | `https://www.bloomingtonmn.gov/fin/bids/26-56-it-ticketing-system` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/api/assets/`, `https://www.bloomingtonmn.gov/api/core/bitstreams/`, `https://www.bloomingtonmn.gov/api/sharepoint` | `unclear` | capture | not built |
+
+The detail row stands for every `/fin/bids/<slug>` and `/pur/bids/<slug>` page. The `/api/...` paths are
+script finds, not called on load. Bloomington's construction contracts are catalogued under `connex`.
+
+### bids-and-tenders
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://bloomingtonmn.bidsandtenders.net/Module/Tenders/en/Tender/Detail/384c207b-0038-47b9-881e-d7c8b9c900b3` | `blocked-terms` | docs | not built |
+| GET    | `https://bloomingtonmn.bidsandtenders.net/Module/Tenders/sitemap.xml` | `blocked-terms` | docs | not built |
+
+Rows come from links on the Bloomington page and the portal's robots.txt; never fetched.
+
+### brooklyn-park-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=bids-rfps` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/city-information/bids-rfps/` | `unclear` | capture | not built |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=terms-of-use` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/10/Brooklyn_Park_Community_Development_Software_RFP.pdf` | `unclear` | docs | not built |
+
+The upload row stands for every bid packet and addendum PDF. Construction bids are on QuestCDN (group 7073,
+catalogued under `questcdn`) and awards under `connex`.
+
+### plymouth-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.plymouthmn.gov/departments/public-works/project-spotlight/projects-out-to-bid` | `unclear` | sample | not built |
+| GET    | `https://www.plymouthmn.gov/home/showpublisheddocument/29773/639305840302900000` | `unclear` | docs | not built |
+| GET    | `https://www.plymouthmn.gov/Shared/GetFontSizeCookie` | `unclear` | capture | not built |
+| GET    | `https://www.plymouthmn.gov/about/digital-accessibility-privacy-policy-and-notices` | `unclear` | docs | not built |
+| GET    | `https://www.plymouthmn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://qap.questcdn.com/qap/projects/prj_browse/ipp_browse_grid.html` | `blocked-terms` | docs | not built |
+
+All plymouthmn.gov rows return 403 to plain HTTP (Akamai) and were read in a Playwright browser. The document
+row stands for every `/home/showpublisheddocument/<docId>/<version>` PDF. The QuestCDN row is Plymouth's plan
+room (provider 7545), linked from the page and never fetched.
+
+### woodbury-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.woodburymn.gov/bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.woodburymn.gov/documentcenter/view/4379` | `unclear` | docs | not built |
+
+No bid listing exists: `/bids.aspx` returns the custom 404 in a browser and 403 (Cloudflare) to plain HTTP.
+The site search page calls `/Search/Results?searchPhrase=<text>&pageNumber=1&perPage=10&departmentId=-1`
+(seen in the browser's request log, not in the saved capture); a `fetch()` of it from the page got the
+Cloudflare block. The Document Center row is a 2025 RFP PDF found by
+search.
+
+### maple-grove-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.maplegrovemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.maplegrovemn.gov/site/copyright` | `unclear` | sample | not built |
+| GET    | `https://www.maplegrovemn.gov/RSSFeed.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.maplegrovemn.gov/antiforgery`, `https://www.maplegrovemn.gov/api/v1/SplashModal/Get`, `https://www.maplegrovemn.gov/Pages/MenuMain/HiddenMainSubMenus`, `https://www.maplegrovemn.gov/Toggle` | `unclear` | capture | not built |
+| GET    | `https://www.maplegrovemn.gov/api/assets/`, `https://www.maplegrovemn.gov/api/core/bitstreams/`, `https://www.maplegrovemn.gov/api/integrated-report`, `https://www.maplegrovemn.gov/api/integrated-report-action`, `https://www.maplegrovemn.gov/api/sharepoint`, `https://www.maplegrovemn.gov/Services/ValidateEmail.ashx` | `unclear` | capture | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list
+(`?CatID=showStatus&txtSort=Category&showAllBids=on`) and each bid (`?bidID=<id>`). The RSS row is from robots.txt,
+never fetched. The `/api/...` and `.ashx` paths are CivicPlus script finds, not called on load.
+
+### lakeville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.lakevillemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.lakevillemn.gov/DocumentCenter/View/18506` | `unclear` | docs | not built |
+| GET    | `https://www.lakevillemn.gov/site/copyright` | `unclear` | sample | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`; the Document Center row
+stands for each bid's documents. The capture's other rows are the same CivicPlus scripts and script finds as
+`maple-grove-bids`.
+
+### blaine-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.blainemn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.blainemn.gov/site/copyright` | `unclear` | sample | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list and each `?bidID=<id>`. The capture's other rows are
+the same CivicPlus scripts and script finds as `maple-grove-bids`.
+
+### st-cloud-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ci.stcloud.mn.us/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.ci.stcloud.mn.us/755/Disclaimer---Accuracy-of-Information` | `unclear` | sample | not built |
+| GET    | `https://www.ci.stcloud.mn.us/copyright` | `unclear` | docs | not built |
+
+The `bids.aspx` row covers the open list, the all-bids list (by category, or flat with
+`?CatID=All&txtSort=BidNumberDesc&showAllBids=on`) and each `?bidID=<id>`. The capture's other rows are the
+same CivicPlus scripts and script finds as `maple-grove-bids`.
+
+### eagan-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://cityofeagan.com/rfp` | `unclear` | sample, capture | not built |
+| GET    | `https://cityofeagan.com/images/PublicWorks/Eng/<NN-NN>AdforBid.pdf` | `unclear` | sample | not built |
+| GET    | `https://cityofeagan.com/privacy-policy` | `unclear` | docs | not built |
+
+The capture's other rows are Joomla's `index.php` and analytics beacons. Open Public Works bids are on QuestCDN
+(provider 7193), linked from the page and never fetched.
+
+### burnsville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.burnsvillemn.gov/501/Bids-and-RFPs` | `unclear` | sample, capture | not built |
+| GET    | `https://www.burnsvillemn.gov/DocumentCenter/View/<id>/<slug>` | `unclear` | sample | not built |
+| GET    | `https://www.burnsvillemn.gov/copyright` | `unclear` | docs | not built |
+
+The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Construction
+bids are on QuestCDN (provider 7093), linked from the page and never fetched.
+
+### eden-prairie-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.edenprairiemn.gov/city-government/departments/public-works/engineering/bid-requests` | `unclear` | capture | not built |
+
+No bid listing exists: the page is one paragraph linking the city's QuestCDN plan room (provider 5167361, group
+1081, catalogued under `questcdn`; never fetched). The site returns 403 (Akamai) to plain HTTP and was read in
+a Playwright browser. The capture's rows are Google Translate and analytics beacons.
+
+### coon-rapids-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations` | `unclear` | sample, capture | not built |
+| GET    | `https://www.coonrapidsmn.gov/DocumentCenter/View/<id>` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/rss.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/CivicAlerts.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/copyright` | `unclear` | docs | not built |
+| GET    | `https://www.coonrapidsmn.gov/` | `unclear` | sample | not built |
+
+The home page sample shows the live News Flash item markup that the empty RFP widget did not.
+
+The RFP list is a server-rendered News Flash widget, empty on 2026-12-06. `/CivicAlerts.aspx` redirects to
+`/m/newsflash`. The capture's other rows are the same CivicPlus scripts and script finds as
+`maple-grove-bids`. Construction bids are on QuestCDN (group 7163), linked from the page and never fetched.
+
+### apple-valley-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.applevalleymn.gov/bids.aspx` | `unclear` | sample, capture | not built |
+| GET    | `https://www.applevalleymn.gov/bids.aspx?CatID=showStatus&txtSort=Category&showAllBids=on` | `unclear` | sample, capture | not built |
+| GET    | `https://www.applevalleymn.gov/bids.aspx?bidID=<id>` | `unclear` | sample | not built |
+| GET    | `https://www.applevalleymn.gov/copyright` | `unclear` | sample | not built |
+
+The capture's other rows are the same CivicPlus scripts and script finds as `maple-grove-bids`. Plans and
+online bidding are on QuestCDN, named by project number in each description and never fetched.
+
+### edina-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.edinamn.gov/bids.aspx` | `unclear` | capture | not built |
+| GET    | `https://www.edinamn.gov/DocumentCenter/View/<id>` | `unclear` | docs | not built |
+
+No bid listing exists: in a Playwright browser `/bids.aspx` lands on the city's QuestCDN plan room (group 7223,
+catalogued under `questcdn`). That one load was the redirect's doing; nothing from QuestCDN was saved. Plain HTTP
+and headless Chrome get a Cloudflare challenge (403), which is the capture's two rows. RFPs appear only as
+Document Center PDFs found by web search.
+
+### minnetonka-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.minnetonkamn.gov/services/projects/bid-postings` | `unclear` | sample, capture | not built |
+| GET    | `https://web.archive.org/cdx/search/cdx?url=minnetonkamn.gov/services/projects/bid-postings&output=json` | `unclear` | sample | not built |
+| GET    | `https://www.minnetonkamn.gov/government/contact-us/privacy-policy` | `unclear` | docs | not built |
+
+Akamai returns 403 to plain HTTP; the page was read in a Playwright browser. The capture's rows are a Granicus
+font-size cookie call and an Akamai mPulse beacon. Open bids render server-side as accordion items. The Wayback
+Machine row is how the item shape was seen while the live list was empty.
+
+### st-louis-park-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.stlouisparkmn.gov/Government/Legal-Notices` | `unclear` | sample, capture | not built |
+| GET    | `https://www.stlouisparkmn.gov/files/assets/main/v/<n>/administration/documents/legal-notices/<file>.pdf` | `unclear` | docs | not built |
+| GET    | `https://www.stlouisparkmn.gov/Government/Departments-Divisions/Engineering/Bid-Notices` | `unclear` | docs | not built |
+| GET    | `https://www.stlouisparkmn.gov/Government/Policies` | `unclear` | sample | not built |
+
+Akamai returns 403 to plain HTTP for the page and the PDFs; both load in a Playwright browser. The capture's rows
+are Google Analytics beacons. Specifications and bid tabulations are in the city's OneOffice/BidVAULT plan room
+(`https://mn-ci-st-louis-park.app.rtvision.com/`), not evaluated and never fetched.
+
+### mankato-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.mankatomn.gov/About-Mankato/Business/Bids-and-Requests-for-Proposals` | `unclear` | capture | not built |
+
+No bid listing exists: the page holds one link to the city's QuestCDN plan room (group 7383, catalogued under
+`questcdn`; never fetched) and an unfilled "INSERT BIDS TABLE" placeholder. Akamai returns 403 to plain HTTP;
+headless Chrome and a Playwright browser get 200. The capture's other rows are analytics beacons, Google Maps
+scripts and OpenCities script finds (`/api/v1/myarea/search` and others), none about bids.
+
+### minneapolis-permits
+
+| Method    | Path | Class | Evidence | Tool |
+| --------- | ---- | ----- | -------- | ---- |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer` | `open` | docs, capture | not built |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0` | `open` | docs, capture | not built |
+| GET       | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0/query` | `open` | docs, sample | not built |
+| POST      | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/layers` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/df4bfccbe60b42a6a93fb7bc1fd84cc0` | `open` | docs, capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/df4bfccbe60b42a6a93fb7bc1fd84cc0/data` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/df4bfccbe60b42a6a93fb7bc1fd84cc0/info/metadata/metadata.xml` | `open` | capture | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets` | `open` | capture | not built |
+| GET       | `https://opendata.minneapolismn.gov/api/search/v1/collections/dataset/items` | `open` | docs | not built |
+| GET       | `https://opendata.minneapolismn.gov/datasets/cityoflakes::ccs-permits/about` | `open` | capture | not built |
+
+Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, basemap styles and sprites.
+
+### minneapolis-food-inspections
+
+| Method    | Path | Class | Evidence | Tool |
+| --------- | ---- | ----- | -------- | ---- |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer` | `open` | docs, capture | not built |
+| GET, POST | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0` | `open` | docs, capture | not built |
+| GET       | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query` | `open` | docs, sample | not built |
+| POST      | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/layers` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab` | `open` | docs, capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/data` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/groups` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/relationships` | `open` | capture | not built |
+| GET       | `https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/info/metadata/metadata.xml` | `open` | docs, capture | not built |
+| GET       | `https://opendata.arcgis.com/api/v3/datasets` | `open` | docs, capture | not built |
+| GET       | `https://opendata.arcgis.com/api/discussions/v2/settings/4eea8bf452e34f8c9d9ac07c54c0b4ab` | `open` | capture | not built |
+| GET       | `https://opendata.minneapolismn.gov/datasets/cityoflakes::food-inspections/about` | `open` | capture | not built |
+
+Ingestion reads only `/0/query`. The capture's other rows are Hub page scripts, Hub newsletter and event
+APIs, basemap styles and sprites.
+
+### hennepin-septic
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://gis.hennepin.us/naturalresources/` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/31/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/33` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/33/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/34/query` | `unclear` | sample | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/26/query` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/17/query` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/export` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer/legend` | `unclear` | capture | not built |
+| GET    | `https://gis.hennepin.us/arcgis/rest/services/Geoprocessing/NaturalResourcesPrint/GPServer/PrintResults` | `unclear` | capture | not built |
+
+Ingestion reads only layers 31 and 33. The app's script also builds document links as
+`https://gis.hennepin.us/septic_attachments/<DOC_NAME>`; the one tried returned 404, so it has no row. The
+capture's other rows are basemap tiles and Esri services.
+
+### scott-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.scottcountymn.gov/1783/ePermit-Information` | `unclear` | docs | not built |
+| GET    | `https://www.scottcountymn.gov/2183/Basic-Building-Permits` | `unclear` | docs | not built |
+| GET    | `https://www.scottcountymn.gov/2216/Request-Data` | `unclear` | docs | not built |
+| GET    | `https://gis.co.scott.mn.us/arcgis/rest/services` | `open` | docs | not built |
+
+The page URLs come from the county's site search; each returned a Cloudflare 403. The GIS server has no
+permit service.
+
+### carver-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.carvercountymn.gov/departments/public-services/land-management/building-permits` | `unclear` | docs | not built |
+
+Akamai returns 403; no public permit search or report was found.
+
+### washington-county-septic
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://washingtonseptic.onegov.rtvision.com/` | `login` | capture | not built |
+| GET    | `https://washingtoncountymn.gov/618/Septic` | `open` | docs | not built |
+
+The portal landing page makes no data requests; record search needs an account.
+
+### dakota-county-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.co.dakota.mn.us/Environment/WaterResources/SepticSystem` | `open` | docs | not built |
+
+### anoka-county-inspections
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.anokacountymn.gov/1831/Food-Service-License` | `open` | docs | not built |
+
+### anoka-hennepin-schools-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ahschools.us/purchasing` | `unclear` | capture, sample | not built |
+| GET    | `https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/<slug>` | `unclear` | sample | not built |
+| POST   | `https://www.ahschools.us/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d8c8e79b64c96/CvUFimrvC_oBWLc4jugU--E6hi69cA9Zvc2N-ZU06cRrgsdcfOnjj5QdoEREd8DM4kP3paW1Xy0uzKJCmFRxVw8-HRt05liylgMmluTec9AQJGNRx4hhzxtm2DjWaU0r` | `unclear` | capture | not built |
+
+Cloudflare challenges plain HTTP and headless Chrome; the sample is a Playwright snapshot of the list.
+
+### mpls-schools-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://procurement.mpls.k12.mn.us/` | `unclear` | capture | not built |
+| GET    | `https://www.mpschools.org/departments/finance/procurement` | `unclear` | sample | not built |
+| GET    | `https://www.mpschools.org/departments/finance/procurement/~board/open-bids-and-proposals/post/<slug>` | `unclear` | capture, sample | not built |
+| GET    | `https://www.mpschools.org/fs/resource-manager/view/<uuid>` | `unclear` | sample | not built |
+
+Cloudflare challenges plain HTTP and headless Chrome on both hosts; the sample is a Playwright snapshot of
+the list. The capture's other rows are Cloudflare challenge and analytics calls.
+
+### spps-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625` | `unclear` | capture, sample | not built |
+| GET    | `https://erfp.integratise.com/getall/registration_initial_tmp.asp?c=<agency>&p=<number>&d=<closing date>&g=` | `unclear` | sample | not built |
+| GET    | `https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps` | `unclear` | capture | not built |
+
+The spps.org page is behind Cloudflare; the GetAll list it embeds answers plain HTTP. Row links open a
+GetAll sign-up form.
+
+### saint-paul-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/permitdetail` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/inspections/search/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/permits/search/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/fees/search/summary` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/summary/search/remainingfeestotoal` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/events/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/holds//search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/search` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/submittals/itemreviews/search/items` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/customfields/data/` | `unclear` | capture | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/address/locationData` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/entityattachments/{caseId}/1/true` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/attachments/search/capFileTypes/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/conditions/isentityconditionsexist/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/activities/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/donut/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/workflow/summary/actionPermission/1/{caseId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/{permitTypeId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/permits/setup/contact/{typeWorkclassId}/{workclassId}` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/project/{caseId}/1` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/ereviews/setup` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/inspections/settings` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/common/setup/sort` | `unclear` | capture | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/criteria` | `unclear` | sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/Home/GetTenants` | `unclear` | capture | not built |
+
+The search call was replayed and saved as a sample; the capture holds a permit detail page's calls (the
+earlier search page's calls were not kept). The capture's other rows are page setup, settings and analytics.
+Ingestion uses search, permitdetail and contacts.
+
+### shakopee-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/permits/permitdetail` | `unclear` | sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/Home/GetTenants` | `unclear` | capture, sample | not built |
+
+The capture is the search page's load (status lists, search setup, menus, analytics). Search, permitdetail and
+contacts were called with the `saint-paul-permits` bodies and this tenant's headers and saved as samples; the
+other EnerGov detail calls are the same as Saint Paul's.
+
+### maplewood-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/maplewood/Default.aspx` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture | not built |
+| POST   | `https://aca-prod.accela.com/maplewood/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=<>&capID2=<>&capID3=<>&agencyCode=MAPLEWOOD` | `unclear` | sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Export2CSV.ashx?flag=256` | `unclear` | sample | not built |
+
+The POST row covers the search, paging and the CSV export postbacks. The export is served after the export
+postback, in the same session; it has the grid's columns but no detail link, so ingestion pages the grid
+instead. Ingestion uses the search page, its POST and the detail page. The Licenses, Planning and Fire modules
+were not evaluated.
+
+### maplewood-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://maplewoodmn.gov/bids.aspx` | `unclear` | sample | not built |
+| GET    | `https://maplewoodmn.gov/Bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on&Status=open` | `unclear` | capture, sample | not built |
+
+Skipped: both views say "There are no open bid postings at this time." on 2026-12-06, closed, awarded and
+cancelled included. The capture's other rows are CivicPlus scripts. Construction bids go through QuestCDN.
+
+### richfield-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www5.citizenserve.com/Portal/?installationid=420` | `unclear` | capture | not built |
+| GET    | `https://www5.citizenserve.com/Portal/PortalController?Action=showSearchPage&ctzPagePrefix=Portal_&installationID=420` | `unclear` | sample | not built |
+| GET    | `https://www4.citizenserve.com/Portal/default.html?installationID=420` | `unclear` | docs | not built |
+
+Needs-human: every page answers first with a reCAPTCHA v3 gate (`portal_public_page`). Playwright passed it and
+was sent to the www4 host, which timed out on 2026-12-06.
+
+### richfield-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.richfieldmn.gov/773/Projects-for-Bid` | `no` | docs | not built |
+| GET    | `https://www.richfieldmn.gov/Bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on&Status=open` | `unclear` | docs | not built |
+
+Skipped: `/773` redirects to a QuestCDN page (terms forbid bots); the CivicPlus bid list is empty.
+
+### cottage-grove-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/permits/permitdetail` | `unclear` | sample | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/Home/GetTenants` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/787/Permit-History` | `unclear` | sample | not built |
+
+The public search holds history only: 71,976 permits, but 55 applied for since 2023-01-01 and 1 since
+2024-01-01. The Permit History page says to email the Building Division for permit history. The capture's
+other rows are page setup, status lists, settings and analytics.
+
+### cottage-grove-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx?CatID=showStatus&txtSort=Date&showAllBids=on` | `unclear` | sample | not built |
+| GET    | `https://www.cottagegrovemn.gov/bids.aspx?bidID=<id>` | `unclear` | docs | not built |
+
+Skipped: no open postings on 2026-12-06; the closed view lists 2 RFPs that closed in 2023. Construction bids
+go through QuestCDN. The capture's other rows are CivicPlus scripts.
+
+### roseville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Default.aspx` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture | not built |
+| POST   | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=<>&capID2=<>&capID3=<>&agencyCode=ROSEVILLE_MN` | `unclear` | sample | not built |
+
+The POST row covers the search, paging and the CSV export postbacks. The Enforcement, Fire, Planning and
+Licenses modules were not evaluated.
+
+### roseville-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.cityofroseville.com/890/Bids-RFPs-RFQs` | `unclear` | capture, sample | not built |
+| GET    | `https://www.cityofroseville.com/<page id>/<title>` | `unclear` | sample | not built |
+| GET    | `https://www.cityofroseville.com/2950/Construction-Bidding` | `unclear` | sample | not built |
+
+Skipped: four free-text request pages, no list or status. Engineering bids are on ConneX MN (`connex`). The
+CivicPlus Bids module (`/bids.aspx`) returns 404. The capture's other rows are CivicPlus scripts.
+
+### shakopee-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://shakopeemn.gov/business_development/rfps_bids.php` | `unclear` | capture, sample | not built |
+| GET    | `https://shakopeemn.gov/bid_detail_T5_R<id>.php` | `unclear` | sample | not built |
+
+The capture's other rows are Revize CMS scripts. Bid documents are PDFs under
+`https://shakopeemn.gov/Documents/Business And Development/RFPs Bids/`; construction plans are on QuestCDN.
+
+### saint-paul-permits-open-data
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0/query` | `open` | docs, sample | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Approved_Building_Permits/FeatureServer/0` | `open` | docs | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Building_Permits_/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Permit_Tppe_Demolition_Permit/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://information.stpaul.gov/api/search/v1/collections/dataset/items` | `open` | docs | not built |
+| GET    | `https://www.arcgis.com/sharing/rest/content/items/85d285812604427c9270ea44842081d0` | `open` | docs | not built |
+
+The three services are views of one layer, frozen at 2025-07-01.
+
+### rochester-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetFolderListing2` | `unclear` | capture, sample | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/ElectronicFile.aspx` | `unclear` | sample | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/Browse.aspx` | `unclear` | capture | not built |
+| GET    | `https://lf.rochestermn.gov/WebLink/DocView.aspx` | `unclear` | docs | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetOpenSettings` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetBreadCrumbs` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/CacheTagInfo` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetColumnInfo` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/FolderListingService.aspx/GetMetaData` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/JavascriptStrings.aspx/GetAllStrings` | `unclear` | capture | not built |
+| POST   | `https://lf.rochestermn.gov/WebLink/SharedService.aspx/SetTimeZoneOffset` | `unclear` | capture | not built |
+| GET    | `https://www.rochestermn.gov/council-administration/plans-reports-studies/building-permit-reports-archive/` | `unclear` | docs | not built |
+| GET, POST | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/WebService/AnnouncementService.asmx/GetAnnouncementOfSession` | `unclear` | capture | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/header.html` | `unclear` | capture | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/footer.html` | `unclear` | capture | not built |
+
+Ingestion lists folders with GetFolderListing2 and downloads each monthly Detail Report Spreadsheet with
+ElectronicFile.aspx (`docid`, `dbid=0`, `repo=ROCHESTER`). The CapHome POST is the WebForms search and its
+CSV export (status only). The capture also holds a Datadog analytics beacon, not listed.
+
+### duluth-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/criteria` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/Home/GetTenants` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/inspections/search/setup` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/codecases/search/setup` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/arcgis/search/address` | `unclear` | capture | not built |
+| GET    | `https://eplace.duluthmn.gov/arcgis/search/parcel` | `unclear` | capture | not built |
+| GET    | `https://duluthmn.gov/eplace` | `unclear` | capture | not built |
+
+Commercial use needs the city's written permission (`docs/access-options.md`). The permitdetail and contacts
+calls are the same as `saint-paul-permits`; `captures/duluth-permits/endpoints.json` holds the other 99
+endpoints (page setup, settings, script finds).
+
+### bloomington-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports` | `unclear` | capture | not built |
+| GET    | `https://www.bloomingtonmn.gov/sites/default/files/2026-12/Building-Permits-Issued-November-2026.xlsx` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Permit/Locator` | `unclear` | capture | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Property` | `unclear` | docs | not built |
+| GET    | `https://permits.bloomingtonmn.gov/prodportal/Planning/Locator` | `unclear` | docs | not built |
+
+Each month's xlsx has its own path under `/sites/default/files/<upload YYYY-MM>/`; read the links from the
+reports page. The CityView portal pages show a CAPTCHA first and are not used. The page capture's other
+endpoints (analytics, accessibility widget, Drupal asset APIs from script finds) are in
+`captures/bloomington-permits/endpoints.json`.
+
+### brooklyn-park-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.brooklynpark.org/wp-json/wp/v2/pages?slug=building-permit-reports` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitValuationReport-2026-12-02T141316.406.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitEventReport-100.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.brooklynpark.org/terms-of-use/` | `unclear` | docs | not built |
+| GET    | `https://www.brooklynpark.org/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://nwesuite.brooklynpark.org/esuite.permits/` | `unclear` | capture | not built |
+| GET    | `https://nwesuite.brooklynpark.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx` | `unclear` | capture | not built |
+
+Each month's PDFs have their own path under `/wp-content/uploads/<YYYY>/<MM>/`; read the links from the
+reports page. `captures/brooklyn-park-permits/endpoints.json` holds the eSuite page's other requests.
+
+### bsa-online
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://bsaonline.com/Home/MunicipalityHome?uid=2691` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/CD_PermitAjaxApplication/ApplyForPermit?uid=3100` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/BuildingDepartmentRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/AdvancedRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/SiteSearch/SpecialAssessmentRecordSearch` | `blocked-terms` | docs | not built |
+| GET    | `https://bsaonline.com/TermsOfUse/BsaoTermsOfUse` | `blocked-terms` | docs | not built |
+
+The terms ban bots and commercial use without BS&A's written consent; the legal routes are in
+`docs/access-options.md`.
+
+### logis-epermits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://epermits.logis.org/search.aspx?city=mg` | `unclear` | capture | not built |
+| POST   | `https://epermits.logis.org/search.aspx?city=mg` | `unclear` | sample | not built |
+| GET    | `https://epermits.logis.org/default.aspx` | `unclear` | capture | not built |
+| GET    | `https://epermits.logis.org/home.aspx?city=mg` | `unclear` | docs | not built |
+| GET    | `https://epermits.logis.org/privacy.aspx?city=mg` | `unclear` | docs | not built |
+| GET    | `https://epermits.logis.org/robots.txt` | `unclear` | docs | not built |
+
+The POST is both the search and the Export to Excel postback; `city=<code>` picks one of 15 member cities
+(codes in `docs/sources/logis-epermits.md`).
+
+### woodbury-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.woodburymn.gov/1346/Building-Permits-Inspections` | `unclear` | docs | not built |
+
+Cloudflare blocks MNdex on this page; the permit portal behind it is not identified
+(`docs/sources/woodbury-permits.md`).
+
+### lakeville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.lakevillemn.gov/Archive.aspx?AMID=73` | `unclear` | capture | not built |
+| GET    | `https://www.lakevillemn.gov/Archive.aspx?ADID=2067` | `unclear` | docs | not built |
+| GET    | `https://www.lakevillemn.gov/robots.txt` | `unclear` | docs | not built |
+
+`AMID=73` lists the monthly reports; `ADID=<n>` returns one PDF of totals by permit type (skipped: no
+per-permit records).
+
+### blaine-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://blaine.ims16.com/ims/Account/Anonymous?returnUrl=%2Fims` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Find3?cat=Permits` | `unclear` | sample | not built |
+| POST   | `https://blaine.ims16.com/ims/Find3?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Find3/Results?cat=Permits` | `unclear` | sample | not built |
+| POST   | `https://blaine.ims16.com/ims/Find3/Find3Export?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/SearchExport.csv?cat=Permits` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Base/Details?EncrID=714231809` | `unclear` | sample | not built |
+| GET    | `https://blaine.ims16.com/ims/Reports?cat=Permits` | `unclear` | docs | not built |
+| POST   | `https://blaine.ims16.com/ims/xActionRules/GetRules` | `unclear` | capture | not built |
+| POST   | `https://blaine.ims16.com/ims/xLinks/GetLinks` | `unclear` | capture | not built |
+
+`Find3` and `Reports` take `cat=Permits`, `Approvals`, `Licenses`, `Locations` or `Pros`; the export URL
+carries the guest's `CurrentUserId` (`docs/sources/blaine-permits.md`).
+
+### st-cloud-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.ci.stcloud.mn.us/812/Building-Permit-Reports` | `unclear` | capture | not built |
+| GET    | `https://ci.stcloud.mn.us/DocumentCenter/View/33323/November-2026` | `unclear` | sample | not built |
+| GET    | `https://aca-prod.accela.com/scmn/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | docs | not built |
+| POST   | `https://aca-prod.accela.com/scmn/Cap/CapHome.aspx?module=Building&TabName=Building` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/scmn/APO/APOLookup.aspx?TabName=Home` | `unclear` | docs | not built |
+| GET    | `https://aca-prod.accela.com/scmn/GeneralProperty/PropertyLookUp.aspx?isLicensee=Y&TabName=Home` | `unclear` | docs | not built |
+
+One Document Center PDF per month (`/DocumentCenter/View/<id>/<Month-YYYY>`); the Accela postback works as
+for `rochester-permits` (`docs/sources/st-cloud-permits.md`).
+
+### eagan-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://eagan.onlama.com/` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/Dashboard.aspx` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/AdvancedSearch.aspx` | `unclear` | docs | not built |
+| GET    | `https://eagan.onlama.com/robots.txt` | `unclear` | docs | not built |
+
+A Cloudflare challenge blocks MNdex past the home page (`docs/sources/eagan-permits.md`).
+
+### burnsville-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.burnsvillemn.gov/1549/Permit-Reports` | `unclear` | docs | not built |
+| GET    | `https://www.burnsvillemn.gov/DocumentCenter/View/35309/November-2026-Commercial-Building-Report` | `unclear` | sample | not built |
+| GET    | `https://burnsvillemn.gov/DocumentCenter/View/25814` | `unclear` | docs | not built |
+| GET    | `https://burnsvillemn.portal.opengov.com/search` | `unclear` | capture | not built |
+| GET    | `https://api-east.viewpointcloud.com/v2/burnsvillemn/general_settings/1` | `unclear` | capture | not built |
+
+One Document Center PDF per month; the OpenGov search sits behind Cloudflare Turnstile
+(`docs/sources/burnsville-permits.md`).
+
+### mankato-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections` | `unclear` | capture | not built |
+| GET    | `https://www.mankatomn.gov/Residents/Permit-and-License-Applications/Building-Inspections?FH_0=Folder_<guid>` | `unclear` | capture | not built |
+| POST   | `https://www.mankatomn.gov/ocapi/getdoc/folderlist` | `unclear` | capture | not built |
+| GET    | `https://www.mankatomn.gov/files/181d0358-6c77-4e97-8a94-ff87b505def4/Permit-Report-November-2026.pdf` | `unclear` | sample | not built |
+| GET    | `https://www.mankatomn.gov/robots.txt` | `unclear` | docs | not built |
+
+Akamai returns 403 to plain HTTP; a browser reads all of these (`docs/sources/mankato-permits.md`).
+
+### state-register
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.revisor.mn.gov/state_register/` | `unclear` | docs | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/51/` | `unclear` | sample | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/51/22/` | `unclear` | sample | not built |
+| GET    | `https://www.revisor.mn.gov/state_register/40/pdf/` | `unclear` | docs | not built |
+| GET    | `https://www.revisor.mn.gov/robots.txt` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/admin/assets/SR51_22_tcm36-776013.pdf` | `unclear` | sample | not built |
+| GET    | `https://mn.gov/admin/bookstore/register.jsp` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/admin/rest/html/State%20Register?id=36-11810&detailPage=/admin/bookstore/register.jsp` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/admin/rest/rss/State%20Register?id=36-11757&detailPage=/admin/bookstore/register.jsp` | `unclear` | docs | not built |
+| GET    | `https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/` | `unclear` | capture | not built |
+| POST   | `https://cas.avalon.perfdrive.com/jsdata` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/robots.txt` | `unclear` | docs | not built |
+
+The three `mn.gov/admin/bookstore` and `/admin/rest` URLs redirect to the ShieldSquare check
+(`validate.perfdrive.com`); ingestion uses the Revisor pages and the `/admin/assets/` PDFs
+(`docs/sources/state-register.md`).
+
+### public-notice-mn
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, POST | `https://www.mnpublicnotice.com/default.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Search.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Details.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Archive/ArchiveSearch.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/authenticate.aspx` | `login` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/Terms-of-Use.aspx` | `blocked-terms` | docs | not built |
+| GET    | `https://www.mnpublicnotice.com/robots.txt` | `blocked-terms` | docs | not built |
+
+The terms forbid storing the content in any database or cache; only robots.txt, the home page and the terms
+were fetched (`docs/sources/public-notice-mn.md`).
+
+### mndot-lettings
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, POST | `https://transport.dot.state.mn.us/PostLetting/Abstract.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://transport.dot.state.mn.us/PostLetting/abstractCSV.aspx?ContractId=260124` | `unclear` | sample | not built |
+| GET, POST | `https://transport.dot.state.mn.us/PreLetting/advertisement.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/PostLetting/ItemsUsedForPastProjects.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refVendor.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refProjectId.aspx` | `unclear` | docs | not built |
+| GET    | `https://transport.dot.state.mn.us/Reference/refItem.aspx` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/index.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/advertisements.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/postletting.html` | `unclear` | capture | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/abstract.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/abstract-emergency.html` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/bidlet/letdate.html` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/Urlsearch?columns=docnumber,docname&folderid=36618412` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/UrlSearch?folderid=30998156&columns=DOCNUMBER,DOCNAME,WORKORD_NO,SP_NO_MULTI` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=30785965` | `unclear` | docs | not built |
+| GET    | `https://edocs-public.dot.state.mn.us/edocs_public/DMResultSet/download?docId=38929156` | `unclear` | docs | not built |
+| GET    | `https://www.dot.state.mn.us/robots.txt` | `unclear` | docs | not built |
+
+The other URLs in `captures/mndot-lettings/endpoints.json` (Google Analytics, Google Translate, mn.gov
+pages named in page scripts) are site furniture, not data.
+
+### moorhead-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.moorheadmn.gov/business-development/bids-and-procurement/` | `open` | capture, sample | not built |
+| GET    | `https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/` | `open` | capture | not built |
+| GET    | `https://www.moorheadmn.gov/news/rfp-professional-services/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/news/posts/rfp-snow-removal-services/` | `open` | sample | not built |
+| GET    | `https://www.moorheadmn.gov/media/vuvb5xu4/2026-rfp-snow-removal-services.pdf` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/government/city-administration/website-copyright-and-licensing/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/robots.txt` | `open` | docs | not built |
+
+The RFP post row is the 2026-08-09 Wayback copy; the live post is gone. The other `/news/rfp-<department>/`
+feeds have the same shape (`docs/sources/moorhead-bids.md`). The other URLs in
+`captures/moorhead-bids/endpoints.json` (Google Analytics, Google site search, oEmbed and YouTube URLs from
+page scripts) are site furniture, not data.
+
+### moorhead-permits
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.moorheadmn.gov/news/building-and-housing/` | `open` | capture | not built |
+| GET    | `https://www.moorheadmn.gov/news/posts/october-2026-building-housing-update/` | `open` | capture | not built |
+| GET    | `https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/5fhmhvdj/october-new-homes-2026.pdf` | `open` | sample | not built |
+| GET    | `https://media-001-us.cdn.govstack.com/moorheadmn-003-us/media/hcjpmatv/october-bpv-2026.pdf` | `open` | sample | not built |
+| GET    | `https://www.moorheadmn.gov/property-services/building-and-home-improvement/building-permits/` | `open` | docs | not built |
+| GET    | `https://www.moorheadmn.gov/property-services/building-and-home-improvement/permit-history/` | `open` | docs | not built |
+| GET, POST | `https://www.moorheadproperty.org/Disc.aspx` | `unclear` | docs | not built |
+
+moorheadproperty.org gates per-property permit history behind a disclaimer that must be accepted; only the
+disclaimer page was fetched (`docs/sources/moorhead-permits.md`). The other URLs in
+`captures/moorhead-permits/endpoints.json` are site furniture, not data.
+
+### metro-council-bids
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx` | `unclear` | capture, sample | not built |
+| GET    | `https://metrocouncil.org/getdoc/754a6da1-3a63-4c60-a586-ae149e4087df/Number.aspx` | `unclear` | sample | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracts-Procurement.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Forecasted-Contracts.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Council-Invoice-Payments.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/Terms-Conditions.aspx` | `unclear` | docs | not built |
+| GET    | `https://metrocouncil.org/robots.txt` | `unclear` | docs | not built |
+
+Cloudflare answers plain HTTP with 403 on every row but robots.txt; a browser passes. The other URLs in
+`captures/metro-council-bids/endpoints.json` (`/API/GlobalNav*.ashx` menu JSON, Cloudflare challenge and RUM,
+Kentico web analytics, Clarity, Google Analytics, page links mined from scripts) are site furniture, not data.
+
+### sos-business-data
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/business-data-available` | `blocked-terms` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/5125/business-bulk-la.pdf` | `paid` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/5124/bulkrequestcorp_commercialusers.pdf` | `paid` | sample | not built |
+| GET    | `https://www.sos.mn.gov/media/d3skshdo/business-bulk-order-implementation-guide-and-record-layout.pdf` | `paid` | docs | not built |
+| GET    | `https://www.sos.mn.gov/media/3973/acitvebusinessdataorderrequest.pdf` | `paid` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/new-business-filings-2026/` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/minnesota-business-snapshot-data/` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sos.mn.gov/business-liens/business-liens-data/snapshot-reports/` | `blocked-terms` | docs | not built |
+| GET    | `https://mblsportal.sos.mn.gov/Business/Search` | `blocked-terms` | docs | not built |
+
+The site terms forbid scraping, so nothing here is fetched again. The bulk and active business files are paid
+orders delivered to an MBLS account. The first three rows were fetched once, before the terms were read; after that,
+sos.mn.gov answered with a Radware bot challenge (`validate.perfdrive.com`).
+
+### mmb-transparency
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://transparency.systems.state.mn.us/analytics/TransPortalPublicEntry` | `unclear` | sample, capture | not built |
+| GET    | `https://transparency.systems.state.mn.us/analytics/saw.dll?Go` | `unclear` | sample | not built |
+| GET    | `https://transparency.systems.state.mn.us/analytics/saw.dll?loadViewMenuModel` | `unclear` | capture | not built |
+| POST   | `https://transparency.systems.state.mn.us/analytics/saw.dll?ReloadDashboard`, `https://transparency.systems.state.mn.us/analytics/saw.dll?DownloadStatus`, `https://transparency.systems.state.mn.us/analytics/saw.dll?getDeploymentProfile` | `unclear` | capture | not built |
+| POST   | `https://transparency.systems.state.mn.us/c99a4269-161c-4242-a3f0-28d44fa6ce24` | `unclear` | capture | not built |
+| GET    | `https://mn.gov/mmb/transparency-mn/contracts-grants.jsp` | `unclear` | sample | not built |
+| GET    | `https://transparency.systems.state.mn.us/robots.txt` | `unclear` | sample | not built |
+
+`TransPortalPublicEntry` (with `Dashboard&PortalPath=/shared/Citizens Portal/_portal/<Contracts|Grants|Purchase
+Orders|Payments>`) signs in the guest user; `saw.dll?Go&Path=<analysis>&Format=csv` returns an analysis as CSV over
+plain HTTP with a browser-like user agent. `Action=Navigate&P0=1&P1=eq&P2=<column>&P3="<value>"` filters an
+analysis on its prompted column: `Payments 5.2 - by Payee` by `"Budget Calendar"."Budget Period"` (one budget year).
+The contracts report filters on a page variable instead, which a Go URL cannot set. The POST to the GUID path is the ShieldSquare bot script's beacon, and
+the `saw.dll/.../*.xml` files are Oracle BI interface resources, not data.
+
+### mn-licensing-boards
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://mn.gov/aelslagid/roster.html`, `https://mn.gov/aelslagid/license-lookup/` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/social-work/public/verifyalicense.jsp` | `unclear` | docs | not built |
+| GET    | `https://mbn.hlb.state.mn.us/` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/nursing/public/discipline` | `unclear` | docs | not built |
+| GET    | `https://mn.gov/boards/medical-practice/consumers/data` | `paid` | docs | not built |
+| GET    | `https://mn.gov/boards/nursing/about-us/general-information/lists-data-requests.jsp` | `paid` | docs | not built |
+
+Every row answered `pnpm capture` with a ShieldSquare hCaptcha challenge (`validate.perfdrive.com`), so nothing was
+read; the licensee lists are paid orders.
+
+### commerce-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.sircon.com/ComplianceExpress/Inquiry/consumerInquiry.do` | `blocked-terms` | docs | not built |
+| GET    | `https://www.sircon.com/landingPages/states/minnesota/otherBiz/content.jsp` | `blocked-terms` | docs | not built |
+| GET    | `https://www.pulseportal.com/` | `blocked-terms` | capture | not built |
+
+Vertafore's terms allow only personal, non-commercial use and forbid building a database from the content. The
+PULSE home page was captured once before the terms were read; its `errors/500.jsp` row comes from a wrong guessed
+inquiry path.
+
+### mngeo-health-facilities
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer/0/query` | `unclear` | sample, capture | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0/query` | `unclear` | sample, capture | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/494/metadata.pdf`, `https://operations.gis.data.mn.gov/api/publicdownload/download/495/metadata.pdf` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/494/health_facility_hospitals.zip`, `https://operations.gis.data.mn.gov/api/publicdownload/download/495/health_facility_nursing_boarding.zip` | `unclear` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `unclear` | docs | not built |
+| GET    | `https://www.health.state.mn.us/facilities/regulation/directory/providersearch.html` | `unclear` | docs | not built |
+
+The last row is the full MDH directory, which answered automated clients with 403.
+
+### mpca-wimn
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/326/my_neighborhood_sites.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/326/env_my_neighborhood.zip`, `https://operations.gis.data.mn.gov/api/publicdownload/download/326/env_my_neighborhood.gpkg` | `open` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/326/metadata.pdf` | `open` | docs | not built |
+| GET    | `https://pca-gis02.pca.state.mn.us/arcgis/rest/services/WIMN/sites/MapServer/1/query` | `open` | docs | not built |
+| GET    | `http://services.pca.state.mn.us/api/v1/wimn/sites`, `http://services.pca.state.mn.us/api/doc/v1/wimn/sites` | `open` | docs | not built |
+| GET    | `https://webapp.pca.state.mn.us/wimn/site/<site_id>` | `open` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/274/aq_permits.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/322/isw_permits.csv`, `https://operations.gis.data.mn.gov/api/publicdownload/download/325/mpca_agency_interests.csv` | `open` | docs | not built |
+
+The MPCA license allows use "for any purpose" if the metadata travels with the data. `services.pca.state.mn.us/wimn`
+answered with a Radware bot challenge; ingestion uses the Commons FeatureServer.
+
+### age-liquor-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/welcome`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/license-search`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/owner-officers-search` | `unclear` | capture | not built |
+| POST   | `https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/GetPage` | `unclear` | sample, capture | not built |
+| POST   | `https://app.dps.mn.gov/AGEDIS5/DataAccess/_invoke/Execute` | `unclear` | capture | not built |
+| GET    | `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/permit-search`, `https://app.dps.mn.gov/AGEDIS5/DataAccess/pages/brand-search` | `unclear` | docs | not built |
+
+The DPS terms have no bot clause, but the host's Radware bot manager answered a plain HTTP client's second request
+with a 302 challenge; the POST to `https://app.dps.mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24` in the capture is
+that bot manager's sensor, not data.
+
+### minneapolis-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Active_Rental_Licenses/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/On_Sale_Liquor/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Off_Sale_Liquor/FeatureServer/0/query` | `open` | sample, capture | not built |
+| GET    | `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Plumber_Gas_Specific/FeatureServer/0/query`, `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Mechanical_Heating/FeatureServer/0/query`, `https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Residential_Specialty/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://opendata.minneapolismn.gov/api/search/v1/collections/dataset/items` | `open` | docs | not built |
+
+All items are CC0. The three trade license layers are stale (every row expired by 2024-12-01) and are not ingested.
+Saint Paul's open data `Liquor_Licenses` view
+(`https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Liquor_Licenses/FeatureServer/0`, 306 rows) has
+not changed since 2025-07-01; current Saint Paul licenses are under `saint-paul-licenses`.
+
+### saint-paul-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/professional/{CaseId}` | `unclear` | sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/businessEntities/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| GET    | `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/licensestatus`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessstatus`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/businessTypes`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/business/companyTypes`, `https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice/api/energov/licenses/professional/status` | `unclear` | capture | not built |
+
+The search is the permit search with `FilterModule: 10`. License contacts answer 412 (not public); the other
+calls the detail page makes (holds, inspections, fees, attachments, custom fields) are in
+`captures/saint-paul-licenses/endpoints.json`.
+
+### shakopee-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | capture | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/entity/contacts/search/search` | `unclear` | capture, sample | not built |
+| POST   | `https://shakopeemn-energovpub.tylerhost.net/apps/selfservice/api/energov/businessEntities/search/search` | `unclear` | capture | not built |
+
+The search is the Saint Paul license search body with this tenant's headers. License contacts are public here.
+
+### cottage-grove-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+| GET    | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/licenses/business/{CaseId}` | `unclear` | docs | not built |
+| POST   | `https://eplcss.cottagegrovemn.gov/energov_prod/selfservice/api/energov/entity/contacts/search/search` | `unclear` | sample | not built |
+
+The capture of a license page recorded only the app shell; the calls above were made with curl.
+
+### maplewood-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/MAPLEWOOD/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=MAPLEWOOD` | `unclear` | sample | not built |
+
+### roseville-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=ROSEVILLE_MN` | `unclear` | docs | not built |
+
+Both are the permit sites' Accela WebForms search with `module=Licenses`.
+
+### duluth-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| POST   | `https://eplace.duluthmn.gov/energov_prod/selfservice/api/energov/search/search` | `unclear` | sample | not built |
+
+Out of scope until the city allows commercial use (see `duluth-permits`).
+
+### rochester-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| POST   | `https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses` | `unclear` | capture, sample | not built |
+| GET    | `https://aca-prod.accela.com/ROCHESTER/Cap/CapDetail.aspx?Module=Licenses&TabName=Licenses&capID1={id1}&capID2={id2}&capID3={id3}&agencyCode=ROCHESTER` | `unclear` | sample | not built |
+
+Rental housing licenses only; the same Accela WebForms search as `maplewood-licenses`.
+
+### bloomington-licenses
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.bloomingtonmn.gov/lic/business-licensing` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/eh/rental-housing-licensing-and-inspection-program` | `unclear` | sample | not built |
+| GET    | `https://www.bloomingtonmn.gov/bldg/contractor-licensing-and-testing` | `unclear` | sample | not built |
+
+Information pages and application forms only; no license data is published (skipped).
+
+### courtlistener
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/dockets-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/opinion-clusters-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET, HEAD | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/bulk-data/courts-2026-09-30.csv.bz2` | `open` | docs | not built |
+| GET    | `https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/?list-type=2&prefix=bulk-data/` | `open` | docs | not built |
+| GET    | `https://www.courtlistener.com/api/rest/v4/search/` | `key` | docs | not built |
+
+The bulk keys are `bulk-data/<type>-<YYYY-MM-DD>.csv.bz2`, a new set each quarter; the S3 listing stops at early
+2025 keys. The REST API needs a token and, for a product, a commercial agreement.
+
+### dnr-lakefinder
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/search.cgi` | `unclear` | sample, capture | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/detail.cgi` | `unclear` | sample | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_out_by_lake.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_in_by_lake.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_out_by_lake_as_csv.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/climatology/ice_in_by_lake_as_csv.cgi` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/water_levels_export.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/lakefinder/hydrograph_cgi.py` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/compass/feature_list.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/compass/feature_detail.cgi` | `unclear` | docs | not built |
+| GET    | `https://maps.dnr.state.mn.us/cgi-bin/offices.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/gazetteer/gazetteer2.cgi`, `https://maps.dnr.state.mn.us/cgi-bin/mapserv/lakefinder_kml` | `unclear` | capture, docs | not built |
+| GET    | `https://www.dnr.state.mn.us/lakefind/index.html`, `https://www.dnr.state.mn.us/lakefind/search.html`, `https://www.dnr.state.mn.us/lakefind/lake.html`, `https://www.dnr.state.mn.us/lakefind/showreport.html`, `https://www.dnr.state.mn.us/lakefind/showstocking.html`, `https://www.dnr.state.mn.us/lakefind/ice.html`, `https://www.dnr.state.mn.us/lakefind/showlevel.html`, `https://www.dnr.state.mn.us/lakefind/was/report.html`, `https://www.dnr.state.mn.us/lakefind/fca/report.html` | `unclear` | capture | not built |
+
+No bot clause, but commercial use of DNR data needs a signed DNR Data License Agreement
+([docs/sources/dnr-lakefinder.md](sources/dnr-lakefinder.md)).
+
+### dnr-commons
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_water_access_sites/FeatureServer/0/query` | `unclear` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_lrs_prk/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/trans_state_trails_minnesota/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/trans_state_park_trails_roads/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_state_forest_campgrounds/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/struc_dnr_wld_mgmt_areas_pub/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_leg_hunting_prk_pub/FeatureServer/0/query` | `unclear` | docs | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/835/metadata.pdf`, `https://operations.gis.data.mn.gov/api/publicdownload/download/835/trans_state_trails_minnesota.zip` | `unclear` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `open` | docs | not built |
+
+Commercial use needs the same signed DNR Data License Agreement as `dnr-lakefinder`.
+
+### mndot-511
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://api-511x-mn.carsprogram.org/events/map-features` | `unclear` | sample, capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/cameras/map-features`, `https://api-511x-mn.carsprogram.org/custom/map-features` | `unclear` | capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/cms/messages/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/campaigns/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/floodgates/status/ACTIVE`, `https://api-511x-mn.carsprogram.org/cms/webAppOnlyFloodgates/status/ACTIVE` | `unclear` | capture | not built |
+| GET    | `https://api-511x-mn.carsprogram.org/locations/popular-routes`, `https://api-511x-mn.carsprogram.org/locations/popular-areas`, `https://api-511x-mn.carsprogram.org/rest-areas`, `https://api-511x-mn.carsprogram.org/rwis`, `https://api-511x-mn.carsprogram.org/signs`, `https://api-511x-mn.carsprogram.org/avl`, `https://api-511x-mn.carsprogram.org/commercial` | `unclear` | capture, docs | not built |
+| GET    | `https://new.511mn.org/configs/main.json`, `https://511mn.org/data/popular-areas.json` | `unclear` | capture | not built |
+| GET    | `https://mn.carsprogram.org/hub/data/feu-t.xml`, `https://mn.carsprogram.org/hub/data/feu-g.xml`, `https://mn.carsprogram.org/hub/data/feu-m.xml`, `https://mn.carsprogram.org/hub/data/feu-w.xml`, `https://mn.carsprogram.org/hub/data/waze/cifs.xml` | `login` | docs | not built |
+
+511mn.org shows no terms; the official XML feeds need a login requested from Castle Rock
+([docs/sources/mndot-511.md](sources/mndot-511.md)).
+
+### mndot-wzdx
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://mn.carsprogram.org/carsapi_v1/api/wzdx` | `open` | sample | not built |
+| GET    | `https://mn.carsprogram.org/hub/index.jsf` | `open` | docs | not built |
+
+CC0 public domain, stated in the feed header.
+
+### metro-transit
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://svc.metrotransit.org/nextrip/{stop_id}` | `unclear` | sample, docs | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/{route_id}/{direction_id}/{place_code}` | `unclear` | docs | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/routes`, `https://svc.metrotransit.org/nextrip/agencies` | `unclear` | sample | not built |
+| GET    | `https://svc.metrotransit.org/nextrip/directions/{route_id}`, `https://svc.metrotransit.org/nextrip/stops/{route_id}/{direction_id}`, `https://svc.metrotransit.org/nextrip/stopid/{street}`, `https://svc.metrotransit.org/nextrip/vehicles/{route_id}`, `https://svc.metrotransit.org/nextrip/shape/{route_id}` | `unclear` | docs | not built |
+| GET    | `https://svc.metrotransit.org/swagger/docs/v2/nextrip`, `https://svc.metrotransit.org/swagger/docs/v1/alerts`, `https://svc.metrotransit.org/swagger/docs/v1/tripplanner`, `https://svc.metrotransit.org/swagger/docs/v1/schedule` | `open` | sample, docs | not built |
+| GET    | `https://svc.metrotransit.org/mtgtfs/gtfs.zip` | `unclear` | docs | not built |
+| GET    | `https://arcgis.metc.state.mn.us/data2/rest/services/transportation/Transit_Stops/FeatureServer/0/query` | `open` | docs | not built |
+
+No license or terms are published for NexTrip or GTFS; the Met Council's Commons transit layers are public domain.
+
+### mde-schools
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_program_locs/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_program_locs/FeatureServer/0` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_school_buildings/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_district_boundaries/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_attendance_areas/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_pubschool_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_nonpubschool_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/struc_schooldistrictctr_2000s/FeatureServer/0/query`, `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mde/bdry_school_district_1990s/FeatureServer/0/query` | `open` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/dataset/items` | `open` | sample | not built |
+
+MDE and MnGeo grant the right "to use it for any purpose".
+
+### mde-report-card
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://rc.education.mn.gov/` | `unclear` | capture | not built |
+| GET    | `https://rc.education.mn.gov/api/embed/error-page/` | `unclear` | capture | not built |
+| GET    | `https://education.mn.gov/MDE/Data/` | `unclear` | docs | not built |
+| GET    | `https://public.education.mn.gov/MDEAnalytics/DataTopic.jsp` | `unclear` | docs | not built |
+
+The Report Card and the MDE site answered with a Radware hCaptcha challenge (`validate.perfdrive.com`), and the
+Data Reports and Analytics host timed out, so nothing was read.
+
+### nces-ccd
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_Characteristics_Current/FeatureServer/1/query` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_Characteristics_Current/FeatureServer` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/School_District_Characteristics_Current/FeatureServer/0/query` | `open` | sample | not built |
+| GET    | `https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services` | `open` | sample | not built |
+| GET    | `https://www.arcgis.com/sharing/rest/content/items/5cd68dad64f641f6b847367493e92657` | `open` | sample | not built |
+| GET    | `https://educationdata.urban.org/api/v1/schools/ccd/directory/{year}/` | `unclear` | sample, docs | not built |
+
+NCES EDGE layers are U.S. Government works (data.gov open licenses). The Urban Institute API is ODC-By, but its
+robots.txt disallows `/api/`; not used.
+
+### mpca-air
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://files.airnowtech.org/airnow/today/reportingarea.dat` | `unclear` | sample, docs | not built |
+| GET    | `https://docs.airnowapi.org/docs/DataUseGuidelines.pdf` | `open` | sample | not built |
+| GET    | `https://www.pca.state.mn.us/air/current-air-quality` | `unclear` | capture | not built |
+| POST   | `https://www.pca.state.mn.us/c99a4269-161c-4242-a3f0-28d44fa6ce24` | `unclear` | capture | not built |
+| GET    | `https://www.pca.state.mn.us/api/embed/error-page/` | `unclear` | capture | not built |
+
+The MPCA page answered curl and headless Chrome with a Radware hCaptcha challenge; the POST and error-page rows are
+that challenge's own calls. AirNow's guidelines ask users to return a signed form (docs/access-options.md).
+
+### mpca-impaired-waters
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/13/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/7/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer/8/query` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_impaired_water_2024/FeatureServer` | `open` | sample | not built |
+| GET    | `https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca` | `open` | sample | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/315/metadata.pdf` | `open` | sample | not built |
+| GET    | `https://operations.gis.data.mn.gov/api/publicdownload/download/315/env_impaired_water_2024.zip` | `open` | docs | not built |
+| GET    | `https://gis.data.mn.gov/api/search/v1/collections/all/items` | `open` | sample | not built |
+
+Layers 0–16 share the `/query` shape; only the three read are listed. The 2026 draft and proposed lists and the
+other MPCA water layers sit in the same folder.
+
+### civicplus-agendas
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter` | `open` | sample, capture | not built |
+| POST   | `https://www.washingtoncountymn.gov/AgendaCenter/UpdateCategoryList` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/ViewFile/Agenda/{_MMDDYYYY-id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/ViewFile/Minutes/{_MMDDYYYY-id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/PreviousVersions/{id}` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/AgendaCenter/Search/` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/RSSFeed.aspx` | `open` | sample | not built |
+| GET    | `https://www.anokacountymn.gov/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.maplegrovemn.gov/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.ci.stcloud.mn.us/AgendaCenter` | `open` | sample | not built |
+| GET    | `https://www.washingtoncountymn.gov/api/v1/SplashModal/Get` | `open` | capture | not built |
+| GET    | `https://residentagent.civicplus.com/api/v1/public/agents/2697C5C0-3712-4215-8A36-657C8D1B5526/configuration` | `open` | capture | not built |
+
+Every CivicPlus site serves the same Agenda Center paths; only the landing pages read are listed for the other
+sites. `Search/` answered 404 with the parameters the page script builds. The last two rows are site chrome
+(splash modal, chat agent config) with no meeting data.
+
+### leg-schedule
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://www.leg.mn.gov/calendarday` | `open` | sample, capture | not built |
+| GET    | `https://www.leg.mn.gov/cal?d1={M/D/YYYY}` | `open` | sample | not built |
+| GET    | `https://www.leg.mn.gov/cal_details?id={item id}&type=day&d1={M/D/YYYY}` | `open` | sample | not built |
+| GET    | `https://www.leg.mn.gov/cal.aspx?type=week` | `open` | sample | not built |
+| GET    | `https://www.lrl.mn.gov/media/file?mtgid={n}` | `open` | sample | not built |
+| GET    | `https://www.house.mn.gov/Schedules/{MDYYYY}` | `open` | sample | not built |
+| GET    | `https://www.mnsenate.gov/schedule/senate/upcoming-all` | `open` | sample | not built |
+| GET    | `https://www.leg.state.mn.us/search` | `open` | capture | not built |
+
+`/cal` with `type=all`, `type=week` or `type=single&mtgid=` uses the same path. The House and Senate schedule
+pages (linked from the calendar as `house.leg.state.mn.us` and `senate.mn`, which redirect) render their
+meetings by script, so the samples hold only the page shell; the combined calendar covers both chambers.
+
+### sos-election-results
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/ussenate.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/ushouse.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/Governor.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/stsenate.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/LegislativeByDistrict.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/cntyRaces.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/local.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/judicial.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/allracesbyprecinct.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresultsfiles.sos.mn.gov/{YYYYMMDD}/pctstats.txt` | `blocked-terms` | sample | not built |
+| GET    | `https://electionresults.sos.mn.gov/` | `blocked-terms` | sample | not built |
+| GET    | `https://pollfinder.sos.mn.gov/` | `blocked-terms` | sample | not built |
+
+The SOS site terms forbid data collection with or without bots; these were fetched once on 2026-12-07 before the
+terms were checked, and are not fetched again (docs/sources/sos-election-results.md).

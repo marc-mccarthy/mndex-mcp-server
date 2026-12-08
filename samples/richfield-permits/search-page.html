@@ -1,0 +1,58 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizenserve Online Portal</title>
+<script src="https://www.google.com/recaptcha/api.js?render=6LeKdrMZAAAAAHhaf46zpFeRsB-VLv8kRAqKVrEW"></script>
+<style>
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #fff; color: #4d4d4d; }
+.portal-captcha-wrap { margin: 18vh auto 0; text-align: center; padding: 24px; }
+.portal-captcha-wrap p { line-height: 1.5; margin: 8px 0; }
+.portal-captcha-wrap button { padding: 9px 18px; cursor: pointer; }
+#captchaError { color: #a00; display: none; }
+</style>
+</head>
+<body>
+<div class="portal-captcha-wrap">
+    <p id="captchaStatus">Verifying your request...</p>
+    <p id="captchaError">Please try again. If the problem continues, contact your municipality.</p>
+    <button type="button" id="captchaRetry" onclick="runPortalCaptcha();" style="display:none;">Try Again</button>
+</div>
+<form id="portalCaptchaForm" action="/PublicCaptcha" method="post">
+    <input type="hidden" name="target" value="/Portal/PortalController?Action=showSearchPage&amp;ctzPagePrefix=Portal_&amp;installationID=420">
+    <input type="hidden" id="portalCaptchaToken" name="g-recaptcha-response" value="">
+</form>
+<script type="text/javascript">
+function showPortalCaptchaFailure() {
+    document.getElementById("captchaStatus").innerHTML = "CAPTCHA verification could not be completed.";
+    document.getElementById("captchaError").style.display = "block";
+    document.getElementById("captchaRetry").style.display = "inline-block";
+}
+function runPortalCaptcha() {
+    document.getElementById("captchaRetry").style.display = "none";
+    document.getElementById("captchaError").style.display = "none";
+    document.getElementById("captchaStatus").innerHTML = "Verifying your request...";
+    if (typeof grecaptcha === "undefined" || "6LeKdrMZAAAAAHhaf46zpFeRsB-VLv8kRAqKVrEW".length === 0) {
+        showPortalCaptchaFailure();
+        return;
+    }
+    grecaptcha.ready(function() {
+        grecaptcha.execute("6LeKdrMZAAAAAHhaf46zpFeRsB-VLv8kRAqKVrEW", {action: "portal_public_page"}).then(function(token) {
+            if (!token) {
+                showPortalCaptchaFailure();
+                return;
+            }
+            document.getElementById("portalCaptchaToken").value = token;
+            document.getElementById("portalCaptchaForm").submit();
+        }, showPortalCaptchaFailure);
+    });
+}
+
+runPortalCaptcha();
+
+</script>
+</body>
+</html>

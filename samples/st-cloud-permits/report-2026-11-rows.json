@@ -1,0 +1,39 @@
+{
+  "source": "GET https://ci.stcloud.mn.us/DocumentCenter/View/33323/November-2026 (application/pdf, 3,232,713 bytes)",
+  "fetched_at": "2026-12-06T18:22:00Z",
+  "note": "Rows transcribed from the rendered pages of the November 2026 report: pages 1 to 3 are the 'Building Permits - Summary, Issued Between 11/1/2026 and 11/30/2026' (GRAND TOTAL 457 permits, $33,372,691.00 valuation, $1,091,589.12 fees); from page 4 on, one detail table per permit type. Building tables have Project Scope, BUSINESS NAME and Project Valuation; trade tables have Contractor Name and no valuation. Permit numbers are links to Accela. Long cells are clipped in the PDF.",
+  "summary": [
+    { "group": "Commercial Building Permit", "item": "Multi-Family-New Building", "qty": 3, "valuation": "$23,500,000.00", "fees": "$814,158.36" },
+    { "group": "Residential Electrical Permit", "item": "Residential Dwelling Remodel", "qty": 106, "valuation": "$0.00", "fees": "$4,193.00" },
+    { "group": "GRAND TOTAL", "qty": 457, "valuation": "$33,372,691.00", "fees": "$1,091,589.12" }
+  ],
+  "tables": {
+    "Commercial Building Permits": {
+      "columns": ["Permit Number", "Site Address", "Permit Type", "Project Type", "Project Scope", "Permit Description", "BUSINESS NAME", "Applied Date", "Issued Date", "Project Valuation"],
+      "rows": [
+        ["CBLD26-0146", "1615 15 AVE SE, ST CLOUD, MN 56304", "Commercial Building Permit", "Commercial/Industrial", "Accessory Structure", "Garage repairs due to fire damage", "PERFECTION PROPERTY RESTORATION, INC.", "10/21/2026", "11/4/2026", "$31,743.59"],
+        ["CBLD26-0120", "3000 7 ST N, ST CLOUD, MN 56303", "Commercial Building Permit", "Commercial/Industrial", "Alteration/Tenant Finish", "Remodeling of the existing office/warehouse spaces. ...", "NEGEN & ASSOCIATES, INC.", "9/2/2026", "11/18/2026", "$500,000.00"],
+        ["CBLD26-0156", "1201 7 ST S, ST CLOUD, MN 56301", "Commercial Building Permit", "Commercial/Industrial", "Alteration/Tenant Finish", "Remodel Basement bathroom, new flooring, new ceiling, new plumbing fixtures in existing locations, removal of door and infill, removal of wall.", "KUE CONTRACTORS, INC.", "11/19/2026", "11/30/2026", "$27,113.00"]
+      ]
+    },
+    "Commercial Demolition Permit": {
+      "columns": ["Permit Number", "Site Address", "Permit Type", "Project Type", "Description", "Contractor Name", "Applied Date", "Issued Date"],
+      "rows": [
+        ["DEMO26-0039", "6250 RIDGEWOOD RD, ST CLOUD, MN 56303", "Commercial Demolition Permit", "Interior Finish Demolition", "Demolition of Interior Finishes DEMO PERMIT ONLY: SEPERATE BUILDING PERMIT REQUIRED FOR REBUILD", "K CUSTOM LLC", "11/5/2026", "11/5/2026"]
+      ]
+    },
+    "Commercial Electrical Permits": {
+      "columns": ["Permit Number", "Site Address", "Permit Type", "Project Type", "Description", "Contractor Name", "Applied Date", "Issued Date"],
+      "rows": [
+        ["ELEC26-1873", "3133 COUNTY RD 74, ST CLOUD, MN 56301", "Commercial Electrical Permit", "New", "52 Unit Apartment Building.", "KMI MECHANICAL INC", "11/23/2026", "11/23/2026"],
+        ["ELEC26-1789", "8 MC LELAND RD, ST CLOUD, MN 56303", "Commercial Electrical Permit", "Remodel", "Wire new machinery, middle room remodel + wire air compressor", "KLEIN ELECTRIC INC", "11/5/2026", "11/5/2026"]
+      ]
+    },
+    "Residential Plumbing Permits": {
+      "columns": ["Permit Number", "Site Address", "Permit Type", "Project Type", "Description", "Contractor Name", "Applied Date", "Issued Date"],
+      "rows": [
+        ["PLMB26-1208", "3433 21 AVE S, ST CLOUD, MN 56301", "Residential Plumbing Permit", "Other", "GAS WATER HEATER REPLACEMENT", "(clipped in the PDF)", "11/25/2026", "11/30/2026"]
+      ]
+    }
+  }
+}

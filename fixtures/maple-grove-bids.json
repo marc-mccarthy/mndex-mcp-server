@@ -1,0 +1,46 @@
+{
+  "list": [
+    {
+      "bid_id": 901,
+      "title": "99-17 - Example Technology Center Phase 2",
+      "summary": "",
+      "status": "Open",
+      "closes": "Upon Contract"
+    },
+    {
+      "bid_id": 902,
+      "title": "99-01 - Example Lake Road Rehab",
+      "summary": "At their March 2, 2099 meeting, council awarded a contract to Example Paving Company.  Bid opening was January 22, 2099. The apparent low bid results were:  1 Example...",
+      "status": "Awarded",
+      "closes": "Upon Contract"
+    }
+  ],
+  "details": [
+    {
+      "bid_id": 901,
+      "bid_title": "99-17 - Example Technology Center Phase 2",
+      "category": "General bid opportunities",
+      "status": "Open",
+      "description_html": null,
+      "publication": "4/22/2099 12:00 AM",
+      "closing": "Open Until Contracted",
+      "bid_opening": "May 21, 2099, 10 a.m.",
+      "contact": "Example Engineers<BR>555-555-0100",
+      "plan_and_spec": "Quest CDN<BR>www.questcdn.com",
+      "plan_holders": "Quest CDN<BR>www.questcdn.com"
+    },
+    {
+      "bid_id": 902,
+      "bid_title": "99-01 - Example Lake Road Rehab",
+      "category": "General bid opportunities",
+      "status": "Awarded",
+      "description_html": "<p>At their March 2, 2099 meeting, council awarded a contract to Example Paving Company.</p><p>Bid opening was January 22, 2099. The apparent low bid results were:</p><p>1 Example Paving Company &nbsp; &nbsp; &nbsp; &nbsp;$1,075,483.76</p><p>2 Sample Asphalt, Inc. &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;$1,184,184.00</p>",
+      "publication": "12/2/2098 12:00 AM",
+      "closing": "2/1/2100 11:59 PM",
+      "bid_opening": "January 22, 2099, 10 a.m.",
+      "contact": "Example Engineers<BR>555-555-0100",
+      "plan_and_spec": "Quest CDN<BR>www.questcdn.com",
+      "plan_holders": "Quest CDN<BR>www.questcdn.com"
+    }
+  ]
+}

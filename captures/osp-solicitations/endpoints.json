@@ -1,0 +1,125 @@
+{
+  "source": "osp-solicitations",
+  "updatedAt": "2026-12-06T11:13:01.079Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://validate.perfdrive.com/d5bd5333eafe8b0ccd6023ba818d1aa6/",
+      "query": [
+        "ssa",
+        "ssb",
+        "ssc",
+        "ssi",
+        "ssk",
+        "ssm",
+        "ssn",
+        "sso",
+        "ssp",
+        "ssq",
+        "ssr",
+        "sst",
+        "ssu",
+        "ssv",
+        "ssw",
+        "ssx"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://cas.avalon.perfdrive.com/jsdata",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://mn.gov/c99a4269-161c-4242-a3f0-28d44fa6ce24",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/construction-virtual-plan-room/"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://mn.gov/rb_bf57141ecg",
+      "query": [
+        "app",
+        "bp",
+        "crc",
+        "en",
+        "end",
+        "flavor",
+        "modifiedSince",
+        "sn",
+        "svrid",
+        "type",
+        "vi"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/construction-virtual-plan-room/"
+      ],
+      "status": 200,
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/api/embed/error-page/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://newassets.hcaptcha.com/captcha/v1/5709b5d202568c64611af441c4b884400a142a07/static",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://newassets.hcaptcha.com/captcha/v1/5709b5d202568c64611af441c4b884400a142a07/static/i18n",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://mn.gov/admin/osp/vendors/solicitations-and-contract-opportunities/"
+      ],
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "on_sale_liquor": {
+    "objectIdFieldName": "OBJECTID",
+    "geometryType": "esriGeometryPoint",
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "apn": "9902824220001",
+          "OBJECTID": 1,
+          "licenseNumber": "LIC900001",
+          "licenseType": "BLWine",
+          "licenseStatus": "Approved",
+          "liquorType": "On Sale",
+          "issueDate": 1780324188000,
+          "expirationYear": 2027,
+          "expirationDate": 1806623999000,
+          "licenseName": "Example Bistro",
+          "address": "100 EXAMPLE AVE S",
+          "endorsements": " Wine, On Sale, Add Strong Beer; Wine, On Sale, No Entertainment",
+          "ward": "8",
+          "neighborhood": "Sample Field",
+          "lat": 44.9301,
+          "long": -93.2801,
+          "xWebMercator": -10384000.0,
+          "yWebMercator": 5611000.0,
+          "lastUpdateDate": 1780424126000
+        }
+      },
+      {
+        "attributes": {
+          "apn": "9902824340002",
+          "OBJECTID": 2,
+          "licenseNumber": "LIC900002",
+          "licenseType": "BLLiquor",
+          "licenseStatus": "Pending",
+          "liquorType": "On Sale",
+          "issueDate": null,
+          "expirationYear": null,
+          "expirationDate": null,
+          "licenseName": "Sample Taproom",
+          "address": "200 38TH ST W",
+          "endorsements": null,
+          "ward": "8",
+          "neighborhood": "Sample Field",
+          "lat": 44.9302,
+          "long": -93.2802,
+          "xWebMercator": -10383600.0,
+          "yWebMercator": 5611200.0,
+          "lastUpdateDate": 1790705719000
+        }
+      }
+    ]
+  },
+  "off_sale_liquor": {
+    "objectIdFieldName": "OBJECTID",
+    "geometryType": "esriGeometryPoint",
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 1,
+          "apn": "9902924120003",
+          "licenseNumber": "LIC900003",
+          "licenseType": "BLLiqOff",
+          "licenseStatus": "Inactive",
+          "liquorType": "Off Sale",
+          "issueDate": 1475539200000,
+          "expirationYear": 2021,
+          "expirationDate": 1633046400000,
+          "licenseName": "Example Wine & Spirits",
+          "address": "300 5TH ST SE",
+          "endorsements": null,
+          "ward": "2",
+          "neighborhood": "Sample Holmes",
+          "lat": 44.9803,
+          "long": -93.2303,
+          "xWebMercator": -10378800.0,
+          "yWebMercator": 5618500.0,
+          "lastUpdateDate": 1748542667000
+        }
+      }
+    ]
+  },
+  "active_rental_licenses": {
+    "objectIdFieldName": "OBJECTID",
+    "geometryType": "esriGeometryPoint",
+    "exceededTransferLimit": false,
+    "features": [
+      {
+        "attributes": {
+          "OBJECTID": 1,
+          "apn": "9902924310004",
+          "rentalID": "900004",
+          "licenseNumber": "LIC900004",
+          "category": "CHOWN",
+          "milestone": "Active",
+          "tier": "Tier 1",
+          "status": "Active",
+          "issueDate": "2025-03-30 14:06:20",
+          "expirationDate": "2027-03-01 00:00:00",
+          "address": "400 4TH ST NE",
+          "ownerName": "JANE Q EXAMPLE",
+          "ownerAddress1": "400 4TH ST NE #1",
+          "ownerAddress2": null,
+          "ownerCity": "MINNEAPOLIS",
+          "ownerState": "MN",
+          "ownerZip": "55413",
+          "applicantName": "JANE Q EXAMPLE",
+          "applicantAddress1": "400 4TH ST NE #1",
+          "applicantAddress2": null,
+          "applicantCity": "MINNEAPOLIS",
+          "applicantState": "MN",
+          "applicantZip": "55413",
+          "licensedUnits": "1",
+          "ward": "3",
+          "neighborhoodDesc": "Sample West",
+          "communityDesc": "Northeast",
+          "policePrecinct": "2",
+          "shortTermRental": "No",
+          "latitude": 44.9976,
+          "longitude": -93.2608
+        }
+      },
+      {
+        "attributes": {
+          "OBJECTID": 2,
+          "apn": "9911821240005",
+          "rentalID": "900005",
+          "licenseNumber": "LIC900005",
+          "category": "CONV",
+          "milestone": "Active",
+          "tier": "Tier 2",
+          "status": "Active",
+          "issueDate": "2019-01-07 08:11:35",
+          "expirationDate": "2027-03-01 00:00:00",
+          "address": "500 ALDRICH AVE N",
+          "ownerName": "EXAMPLE RENTALS LLC",
+          "ownerAddress1": "600 Sample Hwy N",
+          "ownerAddress2": "Ste 100",
+          "ownerCity": "Plymouth",
+          "ownerState": "MN",
+          "ownerZip": "55441",
+          "applicantName": "John Sample",
+          "applicantAddress1": "600 Sample Hwy N",
+          "applicantAddress2": "Ste 100",
+          "applicantCity": "Plymouth",
+          "applicantState": "MN",
+          "applicantZip": "55441",
+          "licensedUnits": "4",
+          "ward": "4",
+          "neighborhoodDesc": "Sample - Bohanon",
+          "communityDesc": "Camden",
+          "policePrecinct": "4",
+          "shortTermRental": "No",
+          "latitude": 45.0462,
+          "longitude": -93.2905
+        }
+      }
+    ]
+  }
+}

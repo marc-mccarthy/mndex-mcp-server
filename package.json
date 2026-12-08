@@ -1,0 +1,54 @@
+{
+  "name": "mndex-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "MNdex: Minnesota public records MCP server",
+  "author": "marc-mccarthy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marc-mccarthy/mndex.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "lint": "biome check",
+    "typecheck": "tsc -p tsconfig.json",
+    "typecheck:tests": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "tracker": "node scripts/tracker/build.mjs && open docs/endpoint-tracker.html",
+    "capture": "node scripts/capture/capture.mjs",
+    "discover": "node scripts/discover.mjs",
+    "local:smoke": "node scripts/local-smoke.mjs",
+    "local:live": "node scripts/local-live.mjs",
+    "local:serve": "node scripts/local-serve.mjs",
+    "local:prod": "op run --env-file=app.env -- node scripts/wrangler.mjs prod-data",
+    "prod:smoke": "node scripts/prod-smoke.mjs",
+    "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
+    "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy",
+    "worker:tail": "op run --env-file=app.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.2.4",
+    "@modelcontextprotocol/server": "^2.4.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@cloudflare/workers-types": "^5.20261109.1",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "^5.0.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5",
+    "wrangler": "^4.159.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
+  }
+}

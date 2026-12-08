@@ -1,0 +1,31 @@
+{
+  "list": [
+    {
+      "category": "Washington County Public Works",
+      "bidID": "9901",
+      "title": "Bid for Example Road Resurfacing",
+      "summary": "Requests for bids are being solicited for mill and overlay on an example county road in the City of Example...",
+      "status": "Open",
+      "closes": "1/12/2027 2:00 PM"
+    },
+    {
+      "category": "Vendor Information",
+      "bidID": "9902",
+      "title": "Example Policy Notice",
+      "summary": "",
+      "status": "Closed",
+      "closes": "Upon Contract"
+    }
+  ],
+  "detail": {
+    "bidID": "9901",
+    "Bid Title": "Bid for Example Road Resurfacing",
+    "Category": "Washington County Public Works",
+    "Status": "Open",
+    "Description": "<p>Requests for bids are being solicited for mill and overlay on an example county road in the City of Example.</p>",
+    "Publication Date/Time": "12/7/2026 8:00 AM",
+    "Publication Information": "Example Gazette",
+    "Closing Date/Time": "1/12/2027 2:00 PM",
+    "Related Documents": [{ "title": "Bid for Example Road Resurfacing (PDF)", "href": "/DocumentCenter/View/99999" }]
+  }
+}

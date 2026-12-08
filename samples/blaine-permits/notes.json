@@ -1,0 +1,22 @@
+{
+  "fetched_at": "2026-12-06T18:21:00Z",
+  "export": {
+    "file": "export-2026-11-rows.csv",
+    "source": "POST https://blaine.ims16.com/ims/Find3?cat=Permits (guest session; Issued Date, DateRange Custom, 2026-11-01 to 2026-11-30), GET /ims/Find3/Results?cat=Permits, POST /ims/Find3/Find3Export?cat=Permits, then the 302 to GET /ims/SearchExport.csv?cat=Permits&CurrentUserId=<guest id>",
+    "note": "First 8 of 433 rows (66,262 bytes): BLDG - Residential 353, BLDG - Commercial 46, Fire 20, Sign Permit 13, Hydrant Use Permit 1; milestones Issued 343, Finaled 84, Cancelled 5, Returned 1. SearchDateAndTime is the export time, not the issue date. County is often blank. Applicant is usually the contractor company, sometimes a person."
+  },
+  "detail": {
+    "source": "GET https://blaine.ims16.com/ims/Base/Details?EncrID=714231809 (guest session)",
+    "text": {
+      "record": "PL26-0133",
+      "type": "Sign Permit | Permanent",
+      "milestone": "Issued 11/06/2026",
+      "location": "10909 Austin St NE # 180, Blaine, MN 55449",
+      "title": "Paris Baguette",
+      "charges": { "total": "$176.17", "payments": "($176.17)", "balance_due": "$0.00" },
+      "contacts": { "Applicant": "Leroy Signs Inc", "Business Owner": "North Meadows LLC", "Contractor": "Leroy Signs Inc" },
+      "reviews": ["Address Review Approved 11/05/2026", "Permanent Sign Permit Rev Approved 11/05/2026"],
+      "permit_data": { "Digital Display": "No", "Existing Wall Signs": "No", "Illumination Type:": "LED", "Illumination:": "Yes" }
+    }
+  }
+}

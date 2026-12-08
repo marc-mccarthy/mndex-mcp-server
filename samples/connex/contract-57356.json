@@ -1,0 +1,62 @@
+{
+  "data": {
+    "id": 57356,
+    "appUid": 208,
+    "bidvaultContractId": null,
+    "appSite": {
+      "id": 18,
+      "fqdn": "mn-ci-bloomington.app.rtvision.com",
+      "name": "City of Bloomington"
+    },
+    "agency": {
+      "id": 100,
+      "name": "City of Bloomington",
+      "state": {
+        "id": 23,
+        "name": "Minnesota"
+      }
+    },
+    "number": "2026-803",
+    "name": "W. 90th Street Retaining Wall",
+    "projects": "2026-803",
+    "bidOpening": "2026-08-17T16:00:00.000Z",
+    "award": null,
+    "description": "90th St Retaining Wall Construction",
+    "constructionLocation": null,
+    "city": null,
+    "geometry": null,
+    "highestFunding": null,
+    "otherProjects": null,
+    "type": null,
+    "start": null,
+    "constructionStart": "2026-06-30",
+    "constructionEnd": "2026-11-15",
+    "ownerName": null,
+    "ownerAddress": null,
+    "ownerPhone": null,
+    "ownerFax": null,
+    "ownerEmail": null,
+    "ownerOther": null,
+    "engineerName": null,
+    "engineerAddress": null,
+    "engineerPhone": null,
+    "engineerFax": null,
+    "engineerEmail": null,
+    "engineerOther": null,
+    "dbe": false,
+    "abbreviatedText": null,
+    "fullAdUrl": null,
+    "approved": null,
+    "majorItems": [],
+    "workTypes": [],
+    "afterApprovalDiff": null,
+    "deletedReason": null,
+    "abbrevAdJson": "null",
+    "public": true,
+    "contractorId": 245,
+    "releaseToPublic": "2026-07-23"
+  },
+  "meta": {
+    "messages": []
+  }
+}

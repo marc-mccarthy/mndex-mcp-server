@@ -1,0 +1,114 @@
+{
+  "impaired_lakes": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPolygon",
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "auid": "99-0001-00",
+          "cat": "5",
+          "cat_desc": "Impaired and a TMDL study is required.",
+          "name": "Example",
+          "reach_desc": "2 MI N OF TESTVILLE",
+          "use_class": "2B",
+          "area_acres": 120.5,
+          "affected_u": "AQC,AQR",
+          "like_meet": "None",
+          "non_poll": "None",
+          "nat_back": "None",
+          "add_mon": "None",
+          "approved": "None",
+          "needs_pln": "Hg-F; Nutrients",
+          "imp_param": "Hg-F; Nutrients",
+          "new_impair": "Nutrients",
+          "huc_8": "07999999",
+          "huc_8_name": "Sample River",
+          "huc_4": "0799",
+          "basin": "Sample River Basin",
+          "county": "Testville",
+          "tribal_intersect_extent": "None",
+          "indian_reservation": "None",
+          "hg_f": 2018.0,
+          "hg_f_du": "AQC",
+          "nutrients": 2024.0,
+          "nutri_du": "AQR",
+          "Shape__Area": 487650.1,
+          "Shape__Length": 3010.2
+        }
+      },
+      {
+        "attributes": {
+          "objectid": 2,
+          "auid": "99-0002-00",
+          "cat": "4A",
+          "cat_desc": "Impaired but a TMDL study has been approved by USEPA.",
+          "name": "Sample",
+          "reach_desc": "SAMPLETON",
+          "use_class": "2B",
+          "area_acres": 45.25,
+          "affected_u": "AQR",
+          "like_meet": "None",
+          "non_poll": "None",
+          "nat_back": "None",
+          "add_mon": "None",
+          "approved": "Nutrients",
+          "needs_pln": "None",
+          "imp_param": "Nutrients",
+          "new_impair": "None",
+          "huc_8": "07999999",
+          "huc_8_name": "Sample River",
+          "huc_4": "0799",
+          "basin": "Sample River Basin",
+          "county": "Testville",
+          "tribal_intersect_extent": "None",
+          "indian_reservation": "None",
+          "hg_f": null,
+          "hg_f_du": null,
+          "nutrients": 2012.0,
+          "nutri_du": "AQR",
+          "Shape__Area": 183120.4,
+          "Shape__Length": 1702.9
+        }
+      }
+    ]
+  },
+  "impaired_streams": {
+    "objectIdFieldName": "objectid",
+    "geometryType": "esriGeometryPolyline",
+    "features": [
+      {
+        "attributes": {
+          "objectid": 1,
+          "auid": "07999999-501",
+          "cat": "5",
+          "cat_desc": "Impaired and a TMDL study is required.",
+          "name": "Example Creek",
+          "reach_desc": "Headwaters to Sample R",
+          "use_class": "1B, 2Bg, 3C",
+          "length_miles": 6.4,
+          "affected_u": "AQL,AQR",
+          "like_meet": "None",
+          "non_poll": "None",
+          "nat_back": "None",
+          "add_mon": "None",
+          "approved": "None",
+          "needs_pln": "E. coli",
+          "imp_param": "E. coli",
+          "new_impair": "E. coli",
+          "huc_8": "07999999",
+          "huc_8_name": "Sample River",
+          "huc_4": "0799",
+          "basin": "Sample River Basin",
+          "county": "Testville",
+          "tribal_intersect_extent": "None",
+          "indian_reservation": "None",
+          "e_coli": 2024.0,
+          "e_coli_du": "AQR",
+          "Shape__Length": 10300.7
+        }
+      }
+    ]
+  },
+  "count": { "count": 2 }
+}

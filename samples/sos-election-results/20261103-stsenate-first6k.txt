@@ -1,0 +1,70 @@
+MN;;;0121;State Senator District 1;1;0301;Mark Johnson;;;R;315;315;24014;68.01;35311
+MN;;;0121;State Senator District 1;1;0402;Bjorn Solberg;;;DFL;315;315;11278;31.94;35311
+MN;;;0121;State Senator District 1;1;9901;WRITE-IN;;;WI;315;315;19;0.05;35311
+MN;;;0122;State Senator District 2;2;0401;Dan R. Rogers;;;DFL;189;189;16695;44.17;37799
+MN;;;0122;State Senator District 2;2;0302;Steve Green;;;R;189;189;20443;54.08;37799
+MN;;;0122;State Senator District 2;2;1203;Calvin Larson Jr;;;UNI;189;189;649;1.72;37799
+MN;;;0122;State Senator District 2;2;9901;WRITE-IN;;;WI;189;189;12;0.03;37799
+MN;;;0123;State Senator District 3;3;0401;Grant Hauschild;;;DFL;132;132;24883;54.30;45823
+MN;;;0123;State Senator District 3;3;0302;Andrea Zupancich;;;R;132;132;20865;45.53;45823
+MN;;;0123;State Senator District 3;3;9901;WRITE-IN;;;WI;132;132;75;0.16;45823
+MN;;;0124;State Senator District 4;4;0401;Rob Kupec;;;DFL;68;68;18103;49.94;36252
+MN;;;0124;State Senator District 4;4;0302;Austin Peterson;;;R;68;68;18107;49.95;36252
+MN;;;0124;State Senator District 4;4;9901;WRITE-IN;;;WI;68;68;42;0.12;36252
+MN;;;0125;State Senator District 5;5;0301;Mike Wiener;;;R;143;143;30380;71.19;42676
+MN;;;0125;State Senator District 5;5;0402;Skylar Fynboh;;;DFL;143;143;12197;28.58;42676
+MN;;;0125;State Senator District 5;5;9901;WRITE-IN;;;WI;143;143;99;0.23;42676
+MN;;;0126;State Senator District 6;6;0301;Keri Heintzeman;;;R;80;80;27503;62.02;44342
+MN;;;0126;State Senator District 6;6;0402;Denise Slipy;;;DFL;80;80;16799;37.89;44342
+MN;;;0126;State Senator District 6;6;9901;WRITE-IN;;;WI;80;80;40;0.09;44342
+MN;;;0127;State Senator District 7;7;0401;Kim (Kotonias) McLaughlin;;;DFL;127;127;18222;45.54;40017
+MN;;;0127;State Senator District 7;7;0302;Robert Farnsworth;;;R;127;127;21772;54.41;40017
+MN;;;0127;State Senator District 7;7;9901;WRITE-IN;;;WI;127;127;23;0.06;40017
+MN;;;0128;State Senator District 8;8;0301;Darrick Law;;;R;33;33;9951;23.89;41652
+MN;;;0128;State Senator District 8;8;0402;Jen McEwen;;;DFL;33;33;31668;76.03;41652
+MN;;;0128;State Senator District 8;8;9901;WRITE-IN;;;WI;33;33;33;0.08;41652
+MN;;;0129;State Senator District 9;9;0301;Jordan Rasmusson;;;R;183;183;30083;69.59;43227
+MN;;;0129;State Senator District 9;9;0402;Krystyne M. Knutson;;;DFL;183;183;13113;30.34;43227
+MN;;;0129;State Senator District 9;9;9901;WRITE-IN;;;WI;183;183;31;0.07;43227
+MN;;;0130;State Senator District 10;10;0301;Nathan Wesenberg;;;R;123;123;30651;72.38;42346
+MN;;;0130;State Senator District 10;10;0402;Tara Killen;;;DFL;123;123;11635;27.48;42346
+MN;;;0130;State Senator District 10;10;9901;WRITE-IN;;;WI;123;123;60;0.14;42346
+MN;;;0131;State Senator District 11;11;0301;Jason Rarick;;;R;106;106;22240;55.33;40197
+MN;;;0131;State Senator District 11;11;0402;Mary Carlson;;;DFL;106;106;16936;42.13;40197
+MN;;;0131;State Senator District 11;11;0803;Monique Doward;;;FI;106;106;996;2.48;40197
+MN;;;0131;State Senator District 11;11;9901;WRITE-IN;;;WI;106;106;25;0.06;40197
+MN;;;0132;State Senator District 12;12;0401;Kari Dorry;;;DFL;157;157;12814;30.66;41798
+MN;;;0132;State Senator District 12;12;0302;Torrey Westrom;;;R;157;157;28960;69.29;41798
+MN;;;0132;State Senator District 12;12;9901;WRITE-IN;;;WI;157;157;24;0.06;41798
+MN;;;0133;State Senator District 13;13;0301;Jared J. Gapinski;;;R;49;49;28814;66.84;43107
+MN;;;0133;State Senator District 13;13;0402;Trent C Dilks;;;DFL;49;49;14169;32.87;43107
+MN;;;0133;State Senator District 13;13;9901;WRITE-IN;;;WI;49;49;124;0.29;43107
+MN;;;0134;State Senator District 14;14;0401;Aric Putnam;;;DFL;38;38;19678;55.94;35175
+MN;;;0134;State Senator District 14;14;0302;Bernie Perryman;;;R;38;38;15448;43.92;35175
+MN;;;0134;State Senator District 14;14;9901;WRITE-IN;;;WI;38;38;49;0.14;35175
+MN;;;0135;State Senator District 15;15;0301;Braxton John Seifert;;;R;171;171;25173;66.74;37717
+MN;;;0135;State Senator District 15;15;0402;Andrea Boettger;;;DFL;171;171;12518;33.19;37717
+MN;;;0135;State Senator District 15;15;9901;WRITE-IN;;;WI;171;171;26;0.07;37717
+MN;;;0136;State Senator District 16;16;0401;Kathy Jorgenson;;;DFL;129;129;12261;32.96;37194
+MN;;;0136;State Senator District 16;16;0302;Andrew R. Lang;;;R;129;129;24917;66.99;37194
+MN;;;0136;State Senator District 16;16;9901;WRITE-IN;;;WI;129;129;16;0.04;37194
+MN;;;0137;State Senator District 17;17;0401;Julie Kelzer;;;DFL;76;76;13859;32.76;42299
+MN;;;0137;State Senator District 17;17;0302;Glenn H Gruenhagen;;;R;76;76;28401;67.14;42299
+MN;;;0137;State Senator District 17;17;9901;WRITE-IN;;;WI;76;76;39;0.09;42299
+MN;;;0138;State Senator District 18;18;0301;Jackie Henry;;;R;53;53;15021;40.54;37053
+MN;;;0138;State Senator District 18;18;0402;Nick Frentz;;;DFL;53;53;22003;59.38;37053
+MN;;;0138;State Senator District 18;18;9901;WRITE-IN;;;WI;53;53;29;0.08;37053
+MN;;;0139;State Senator District 19;19;0401;Sam Powell;;;DFL;53;53;14924;39.73;37563
+MN;;;0139;State Senator District 19;19;0302;John R. Jasinski;;;R;53;53;22608;60.19;37563
+MN;;;0139;State Senator District 19;19;9901;WRITE-IN;;;WI;53;53;31;0.08;37563
+MN;;;0140;State Senator District 20;20;0301;Steven E Jacob;;;R;91;91;24874;57.40;43337
+MN;;;0140;State Senator District 20;20;0402;Jason Lohmann;;;DFL;91;91;18431;42.53;43337
+MN;;;0140;State Senator District 20;20;9901;WRITE-IN;;;WI;91;91;32;0.07;43337
+MN;;;0141;State Senator District 21;21;0301;Chris Knoll;;;R;209;209;23002;67.10;34278
+MN;;;0141;State Senator District 21;21;0402;Caitlyn Sanow-Minett;;;DFL;209;209;11257;32.84;34278
+MN;;;0141;State Senator District 21;21;9901;WRITE-IN;;;WI;209;209;19;0.06;34278
+MN;;;0142;State Senator District 22;22;0301;Jeremy Munson;;;R;110;110;25946;65.13;39839
+MN;;;0142;State Senator District 22;22;0402;Marisa Ulmen;;;DFL;110;110;13867;34.81;39839
+MN;;;0142;State Senator District 22;22;9901;WRITE-IN;;;WI;110;110;26;0.07;39839
+MN;;;0143;State Senator District 23;23;0401;Angie Hanson;;;DFL;113;113;16090;44.94;35803
+MN;;;0143;State Senator District 23;23;0302;Gene Dornink;;;R;1

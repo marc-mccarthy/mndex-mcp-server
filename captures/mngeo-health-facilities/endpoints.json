@@ -1,0 +1,48 @@
+{
+  "source": "mngeo-health-facilities",
+  "updatedAt": "2026-12-07T09:24:11.178Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer/0/query",
+      "query": [
+        "f",
+        "orderByFields",
+        "outFields",
+        "resultRecordCount",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_hospitals/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=3&orderByFields=OBJECTID&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0/query",
+      "query": [
+        "f",
+        "orderByFields",
+        "outFields",
+        "resultRecordCount",
+        "returnGeometry",
+        "where"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/health_facility_nursing_boarding/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=3&orderByFields=OBJECTID&f=json"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    }
+  ]
+}

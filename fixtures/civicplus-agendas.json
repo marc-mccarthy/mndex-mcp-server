@@ -1,0 +1,53 @@
+{
+  "site": { "host": "https://www.example-county-mn.gov", "agency": "Example County", "county": "Example" },
+  "categories": [
+    {
+      "catID": "3",
+      "name": "Board of Commissioners",
+      "years": [2026, 2025],
+      "rows": [
+        {
+          "file_id": "_12012026-9901",
+          "meeting_date": "Dec 1, 2026",
+          "title": "Agenda",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_12012026-9901",
+          "minutes_href": null,
+          "previous_versions_href": "/AgendaCenter/PreviousVersions/9901"
+        },
+        {
+          "file_id": "_11172026-9900",
+          "meeting_date": "Nov 17, 2026",
+          "title": "Full Meeting Packet",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_11172026-9900",
+          "minutes_href": "/AgendaCenter/ViewFile/Minutes/_11172026-9900",
+          "previous_versions_href": null
+        }
+      ]
+    },
+    {
+      "catID": "7",
+      "name": "Library Board",
+      "years": [2026],
+      "rows": [
+        {
+          "file_id": "_11232026-9899",
+          "meeting_date": "Nov 23, 2026",
+          "title": "Library Board Regular Meeting",
+          "agenda_href": "/AgendaCenter/ViewFile/Agenda/_11232026-9899",
+          "minutes_href": null,
+          "previous_versions_href": null
+        }
+      ]
+    }
+  ],
+  "rss_item": {
+    "title": "Agenda",
+    "link": "https://www.example-county-mn.gov/AgendaCenter/PreviousVersions/9901",
+    "pubDate": "Wed, 25 Nov 2026 10:23:51 -0600",
+    "guid": "https://www.example-county-mn.gov/AgendaCenter/PreviousVersions/9901/639311990310000000"
+  },
+  "html": {
+    "agenda_center": "<html><body><h2 id=\"moduleSearchHeader\">Search Agendas by:</h2>\n<div class=\"listing listingCollapse\" id=\"header22\">\n<h2 tabindex=\"0\" class=\"active\" role=\"button\" aria-controls=\"header-panel-22\">Example Boards</h2>\n<div id=\"header-panel-22\">\n<div class=\"category popUpParent\" id=\"cat7\">\n<h3 tabindex=\"0\" role=\"button\" aria-controls=\"category-panel-7\">Library Board Agendas &amp; Minutes</h3>\n<span id=\"section7\">\n<ul class=\"years\">\n<li class=current><button type=\"button\" aria-label=\"Library Board 2026\" onclick=\"changeYear(2026, 7,'a0')\">2026</button></li>\n</ul>\n<div id=\"category-panel-7\">\n<table id=\"table7\"><thead><tr><th scope=\"col\">Agenda</th></tr></thead><tbody>\n<tr id=\"row9899abc\" class=\"catAgendaRow\">\n<td>\n<h3 class=\"noMargin\" id=\"_11232026-9899\">\n<strong aria-label=\"Agenda for November 23, 2026\"><abbr title=\"November\">Nov</abbr> 23, 2026</strong>\n</h3>\n<p>\n<a id=\"11232026-9899\" name=\"9899\" href=\"/AgendaCenter/ViewFile/Agenda/_11232026-9899\" target=\"_blank\" aria-label=\"November 23, 2026, Library Board Regular Meeting (PDF). View Agenda\">\nLibrary Board Regular Meeting (PDF)\n</a></p>\n</td>\n<td class=\"minutes\"></td>\n<td class=\"downloads\"><ol><li><a class=\"pdf\" href=\"/AgendaCenter/ViewFile/Agenda/_11232026-9899\">Agenda</a></li></ol></td>\n</tr>\n</tbody></table></div></span>\n</div></div></div>\n<div class=\"listing listingCollapse noHeader\" id=\"cat3\">\n<h2 tabindex=\"0\" role=\"button\" class=\"active\" aria-controls=\"category-panel-3\">Board of Commissioners</h2>\n<span id=\"section3\">\n<ul class=\"years\">\n<li class=current><button type=\"button\" aria-label=\"Board of Commissioners 2026\" onclick=\"changeYear(2026, 3,'a0')\">2026</button></li>\n<li ><button type=\"button\" aria-label=\"Board of Commissioners 2025\" onclick=\"changeYear(2025, 3, 'a1')\">2025</button></li>\n</ul>\n<div id=\"category-panel-3\">\n<table id=\"table3\"><thead><tr><th scope=\"col\">Agenda</th></tr></thead><tbody>\n<tr id=\"row9901abc\" class=\"catAgendaRow\">\n<td>\n<h3 class=\"noMargin\" id=\"_12012026-9901\">\n<strong aria-label=\"Agenda for December 1, 2026\"><abbr title=\"December\">Dec</abbr> 1, 2026</strong>\n&thinsp;&mdash;&thinsp;Amended <abbr title=\"November\">Nov</abbr> 24, 2026 3:05 PM\n</h3>\n<p>\n<a id=\"12012026-9901\" name=\"9901\" href=\"/AgendaCenter/ViewFile/Agenda/_12012026-9901\" target=\"_blank\" aria-label=\"December 01, 2026, Agenda. View Agenda\">\nAgenda\n</a></p>\n</td>\n<td class=\"minutes\"></td>\n<td class=\"downloads\"><ol><li><a class=\"pdf\" href=\"/AgendaCenter/ViewFile/Agenda/_12012026-9901\">Agenda</a></li><li><a class=\"previous\" href=\"/AgendaCenter/PreviousVersions/_12012026-9901\">Previous Versions</a></li></ol></td>\n</tr>\n<tr id=\"row9900abc\" class=\"catAgendaRow\">\n<td>\n<h3 class=\"noMargin\" id=\"_11172026-9900\">\n<strong aria-label=\"Agenda for November 17, 2026\"><abbr title=\"November\">Nov</abbr> 17, 2026</strong>\n</h3>\n<p>\n<a id=\"11172026-9900\" name=\"9900\" href=\"/AgendaCenter/ViewFile/Agenda/_11172026-9900\" target=\"_blank\" aria-label=\"November 17, 2026, Full Meeting Packet. View Agenda\">\nFull Meeting Packet\n</a></p>\n</td>\n<td class=\"minutes\"><a href=\"/AgendaCenter/ViewFile/Minutes/_11172026-9900\" target=\"_blank\"><img src=\"/Areas/AgendaCenter/Assets/Images/HomeIconMinutes.png\" alt=\"Minutes\"></a></td>\n<td class=\"downloads\"><ol><li><a class=\"pdf\" href=\"/AgendaCenter/ViewFile/Agenda/_11172026-9900\">Agenda</a></li></ol></td>\n</tr>\n</tbody></table></div></span>\n</div>\n<div class=\"listing listingCollapse noHeader\" id=\"cat9\">\n<h2 tabindex=\"0\" role=\"button\" class=\"active\" aria-controls=\"category-panel-9\">Senior Center Advisory Board</h2>\n<span id=\"section9\">\n<ul class=\"years\">\n<li class=current><button type=\"button\" aria-label=\"Senior Center Advisory Board 2025\" onclick=\"changeYear(2025, 9,'a0')\">2025</button></li>\n<li ><button type=\"button\" aria-label=\"Senior Center Advisory Board 2024\" onclick=\"changeYear(2024, 9, 'a1')\">2024</button></li>\n</ul>\n<div id=\"category-panel-9\">\n<table id=\"table9\"><thead><tr><th scope=\"col\">Agenda</th></tr></thead><tbody>\n<tr id=\"row42abc\" class=\"catAgendaRow\">\n<td>\n<h3 class=\"noMargin\" id=\"_05222025-42\">\n<strong aria-label=\"Agenda for May 22, 2025\"><abbr title=\"May\">May</abbr> 22, 2025</strong>\n&thinsp;&mdash;&thinsp;Posted <abbr title=\"July\">Jul</abbr> 8, 2025 10:02 AM\n</h3>\n<p>\n<a id=\"05222025-42\" name=\"42\" href=\"/AgendaCenter/ViewFile/Agenda/_05222025-42\" target=\"_blank\" aria-label=\"May 22, 2025, Advisory Board Meeting. View Agenda\">\nAdvisory Board Meeting\n</a></p>\n</td>\n<td class=\"minutes\"></td>\n<td class=\"downloads\"></td>\n</tr>\n</tbody></table></div></span>\n</div>\n</body></html>",
+    "empty_agenda_center": "<html><body><h2 id=\"moduleSearchHeader\">Search Agendas by:</h2></body></html>"
+  }
+}

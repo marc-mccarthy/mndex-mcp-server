@@ -1,0 +1,478 @@
+{
+  "source": "roseville-bids",
+  "updatedAt": "2026-12-06T19:31:27.157Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://api.userway.org/api/a11y-data/v0/page/https%3A%2F%2Fwww.cityofroseville.com%2F890%2FBids-RFPs-RFQs/DESKTOP/WIDGET_ON/status",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://api.userway.org/api/br-links/v0/links/3550669",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.userway.org/remediations/consolidated/3550669/i9GbJN7cewfLIO8c.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.userway.org/widgetapp/2026-11-24-13-11-54/locales/en-US.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn77.api.userway.org/api/img-dscr/v2/QbAN9QZ7ZM/3550669/PKaVX2xZiqxo8vPd/alts.json",
+      "query": [
+        "dto"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://docaccess.com/domains/cityofroseville.com/domain.json",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cityofroseville.com/890/Bids-RFPs-RFQs",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cityofroseville.com/antiforgery",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cityofroseville.com/api/v1/SplashModal/Get",
+      "query": [
+        "_",
+        "requestMode",
+        "targetId",
+        "targetType"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cityofroseville.com/Pages/MenuMain/HiddenMainSubMenus",
+      "query": [
+        "_",
+        "menuContainerID",
+        "moduleID",
+        "pageID",
+        "themeID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.cityofroseville.com/Toggle",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "OPTIONS",
+      "url": "https://cdn77.api.userway.org/api/img-dscr/v2/QbAN9QZ7ZM/3550669/PKaVX2xZiqxo8vPd/alts.json",
+      "query": [
+        "dto"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://api.userway.org/api/v1/tunings/QbAN9QZ7ZM",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/a11y-data/v0/page/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/stats/enabled-feature",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api.userway.org/api/v1/tunings/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://breeze.aimon.applicationinsights.io/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc-int.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://dc.services.visualstudio.com/v2/track",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://maps.googleapis.com/maps/api/js",
+      "query": [
+        "callback",
+        "key",
+        "v"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.cityofroseville.com/api/assets/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.cityofroseville.com/api/core/bitstreams/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.cityofroseville.com/api/sharepoint",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.cityofroseville.com/api/v1/SplashModal/Get",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.cityofroseville.com/Services/ValidateEmail.ashx",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.cityofroseville.com/890/Bids-RFPs-RFQs"
+      ],
+      "count": 1
+    }
+  ]
+}

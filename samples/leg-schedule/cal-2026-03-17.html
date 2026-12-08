@@ -1,0 +1,1823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" type="image/x-icon" href="/favicon.ico" /><link rel="shortcut icon" href="/favicon.ico" /><meta property="og:image" content="/img/leg_page_image.png" />
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <!-- added 10/1/2021 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-7669435-2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-7669435-2');
+    </script>
+
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XW6W5FMREP"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-XW6W5FMREP');
+    </script>
+
+    <!-- Required meta tags always come first -->
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, minimal-ui, minimum-scale=1.0" /><meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- ==================================================
+    INSTRUCTIONS:
+
+ 
+    ================================================== -->
+
+    <link href="/js/jquery-ui-1.12.1.custom/jquery-ui.min.css" rel="stylesheet" />
+    <!-- Stylesheet #2: compiled SASS -->
+    <link href="/styles/css/app.css" rel="stylesheet" />
+    <!-- jQuery first, then Bootstrap JS. -->
+
+    <script src="/js/jquery-3.2.1.min.js">
+    </script>
+    <script src="/js/getParameterByName.js">
+    </script>
+    <script src="/js/calendar.js">
+    </script>
+    <script src="/js/navbarhelper.js">
+    </script>
+    <script src="/js/bootstrapWindowHelper.js"></script>
+
+    <script src="/js/jquery.tablesorter.min.js"></script>
+
+
+    <script defer src="https://use.fontawesome.com/releases/v5.2.0/js/all.js"></script>
+    <script type="text/javascript" src="/js/chosen.jquery.min.js"></script>
+    <link href="/styles/css/lrl.css" rel="stylesheet" />
+
+    <!-- USE THIS CSS TO STYLE CHOSEN IN BOOTSTRAP IN STEAD OF THE CSS PROVIDED WITH CHOSEN -->
+    <link href="/styles/css/component-chosen.css" rel="stylesheet" />
+
+
+
+    <!-- RESPONSIVE TABLES   -->
+    <link rel="stylesheet" type="text/css" href="/styles/css/ng_responsive_tables.css" />
+    <script src="/js/ng_responsive_tables.js" type="text/javascript"></script>
+    <!-- END RESPONSIV TABLES-->
+
+    <link rel="stylesheet" type="text/css" href="/styles/css/print.css" media="print" />
+
+
+
+    <script src="/js/lrl.js"></script>
+
+    <title>
+	Combined Calendar - Minnesota Legislature 
+</title>
+    <meta name="Description" content="Minnesota Legislature Calendar. Session times, committee meetings" />
+    <meta name="Keywords" content="Minnesota Legislature Calendar. Session times, committee meetings" />
+    <meta property="og:image" content="https://www.leg.mn.gov/img/cal_for_texting.jpg" />
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            //This code enables the user to follow a link and then hit the back button and return to the same meeting on the page
+            //Becuase the page needs to load each meeting one after another, a normal Back click to the page doesn't usually get the user to the correct page location they left
+            //This piece adds the Anchor to the URL, to be captured by the browser history, before the link is followed
+            // The second piece that is needed is in the showDetails() function in the ajax success
+            $('#cal_main').on('click', 'a', function (e) {
+                // e.preventDefault();
+                //console.log('clicl');
+                var divId = $(this).closest('div.cal_item').prop('id');
+                // console.log(divId);
+                window.history.replaceState(null, null, "#" + divId);
+                //  return false;
+            });
+
+
+            //SEARCH
+            $("#cal-search-input").on("keydown",
+                function (event) {
+                    if (event.which === 13) {
+                        event.preventDefault();
+                        calSearch();
+                    }
+                });
+            $("#cal_search_btn").click(function (event) {
+                calSearch();
+            });
+
+            function calSearch() {
+                var colls = '';
+
+                $('input.leg-search-checkbox:checkbox:checked').each(function () {
+                    colls += $(this).val() + ',';
+                });
+
+                if (colls === '' || colls === 'all') {
+                  //  colls = '103,101,81,82,83,84,85';
+                    $('input.leg-search-checkbox:checkbox').each(function () {
+                        colls += $(this).val() + ',';
+                    });
+                };
+
+                colls = colls.replace('all,', '');
+              //  console.log(colls);
+                window.location.href = "https://www.leg.state.mn.us/search?q=" + $('#cal-search-input').val() + "&c=" + colls;
+            };
+
+
+            //CHECKBOXES ON LOAD
+            $('.form-check-input:checkbox').prop('checked', true);
+            $('.form-check-input:checkbox').prop('disabled', true);
+            $('#search-chk-cal-all').prop('disabled', false);
+            //$('.form-check').addClass('lrl-data-selected');
+
+            //CEHCKBOX ACTIONS
+            $('.form-check-input:checkbox').click(function () {
+                if ($(this).attr('id') === 'search-chk-cal-all') {
+                    //console.log($(this).val().substring(0, 3));
+
+                    if ($(this).is(':checked')) {
+                        //removeAllChecked();
+                        $(":checkbox[value=full]").prop("checked", false);
+                        $(":checkbox[value=full]").parent().removeClass('lrl-data-selected');
+
+                        $(this).parent().parent().parent().parent().find('input:checkbox').prop('checked', true);
+                        $(this).parent().parent().parent().parent().find('input:checkbox').prop('disabled', true);
+                        // $(this).parent().parent().parent().parent().find('.form-check').addClass('lrl-data-selected');
+                        $(this).prop('checked', true);
+                        $(this).prop('disabled', false);
+
+                    } else {
+                        $(this).parent().parent().parent().parent().find('input:checkbox').prop('checked', false);
+                        $(this).parent().parent().parent().parent().find('input:checkbox').prop('disabled', false);
+                        $(this).parent().parent().parent().parent().find('.form-check')
+                            .removeClass('lrl-data-selected');
+                    };
+                } else {
+
+                    if ($(this).is(':checked')) {
+                        $(":checkbox[value=full]").prop("checked", false);
+                        $(":checkbox[value=full]").parent().removeClass('lrl-data-selected');
+                        //removeAllChecked();
+                        $(this).prop('checked', true);
+                        // $(this).parent().addClass('lrl-data-selected');
+                        $(":checkbox[value=full]").prop("checked", false);
+                        $(":checkbox[value=full]").parent().removeClass('lrl-data-selected');
+                        $(":checkbox[value=71]").prop("checked", false);
+                        $(":checkbox[value=71]").parent().removeClass('lrl-data-selected');
+                        $(":checkbox[value=2]").prop("checked", false);
+                        $(":checkbox[value=2]").parent().removeClass('lrl-data-selected');
+
+                    } else {
+                        $(this).parent().removeClass('lrl-data-selected');
+                    };
+                };
+            }); //checkboxes
+
+            //this is used so I can cancel requests when leaving the page
+            var xhrPool = []; // no need to use **var**
+
+            // $(".cal_cal_datepicker").datepicker();
+
+            $('body').on('click', '.lrl_show_leaving', function () {
+                doLeaving();
+            });
+
+
+            $('body').on('click', '#ctl00_Main_combined_calendar_btn_cal_range', function () {
+                var d = $('#ctl00_Main_combined_calendar_TextBox_Date_1').val();
+                var d2 = $('#ctl00_Main_combined_calendar_TextBox_Date_2').val();
+
+                var diff = new Date(d2) - new Date(d);
+
+                // get days
+                var days = diff / 1000 / 60 / 60 / 24;
+                // console.log(days);
+                if (d !== '' && days < 30) {
+                    doLeaving();
+                };
+            });
+
+            $('#datepicker').on('change', function () {
+                //console.log('k');
+                doLeaving();
+            });
+
+            //shows the user that they have clicked on a calendar link
+            //by changing appearance of the page
+            //and aborting AJAX requests
+            function doLeaving() {
+                $('#cal_main').css('opacity', ".1");
+                $('#div_leaving').show();
+                $.each(xhrPool, function (idx, jqXHR) {
+                    jqXHR.abort();
+                });
+            };
+
+
+
+            //Hide Quick Date
+            $('body').on('click',
+                '#show_quick_date',
+                function () {
+                    if ($(this).text().indexOf("Hide quick calendar") === 0) {
+                        $('#div_quick_date').hide();
+                        $(this).html("<i class='fas fa-calendar-alt fa-2x mr-2'></i>Show quick calendar");
+                    } else {
+                        $('#div_quick_date').show();
+                        $(this).html("<i class='fas fa-calendar-alt fa-2x mr-2'></i>Hide quick calendar");
+                    };
+                });
+
+
+            //SHOW  show_comm_time
+            $('body').on('click', '#show_comm_time', function () {
+
+                // console.log($(this).text());
+                //console.log($(this).text().indexOf("Show quick calendar"));
+                if ($(this).text().indexOf("Show quick calendar") === 0) {
+                    $('#div_comm_time').show();
+                    // $('#div_comm_alpha').hide();
+                    $(this).html("<i class='fas fa-calendar-alt fa-2x mr-2'></i>Hide quick calendar");
+
+                    ////find out how many people open it?!?!
+                    //$.ajax({
+                    //    type: "GET",
+                    //    url: "cal_sendemail",
+                    //    cache: false,
+                    //    context: this,
+                    //  success: function (data) {
+                    //    },
+                    //    error: function () {
+                    //    }
+                    //}); //ajax end
+
+
+                } else {
+                    $(this).html("<i class='fas fa-calendar-alt fa-2x mr-2'></i>Show quick calendar");
+                    $('#div_comm_time').hide();
+                    $('#div_comm_alpha').hide();
+                };
+            }); //show_comm_alpha
+
+
+
+            //$('body').on('click',
+            //    '.cal_sort_name',
+            //    function () {
+            //        $('#div_comm_time').hide();
+            //        $('#div_comm_body').hide();
+            //        $('#div_comm_alpha').show();
+            //    });
+
+            //$('body').on('click',
+            //    '.cal_sort_date',
+            //    function () {
+            //        $('#div_comm_alpha').hide();
+            //        $('#div_comm_body').hide();
+            //        $('#div_comm_time').show();
+            //    });
+
+            //$('body').on('click',
+            //    '.cal_sort_body',
+            //    function () {
+            //        $('#div_comm_alpha').hide();
+            //        $('#div_comm_time').hide();
+            //        $('#div_comm_body').show();
+            //    });
+
+
+            $('.cal_data_table').on('click', 'td', function () {
+                var alink = $(this).parent(0).find('.cal_anchor_link').attr('href');
+                window.location = alink;
+            });
+
+
+
+            $('.house_item').on('click', '.cal_open_bill', function () {
+                //console.log('here');
+                $(this).parent().parent().find('.bill_details').slideToggle();
+                //var isDown = this.src.indexOf('arrowdown.gif') !== -1;
+                //this.src = isDown ? this.src.replace('arrowdown.gif', 'arrowup.gif') : this.src.replace('arrowup.gif', 'arrowdown.gif');
+            }); //SHOW BILL INFO
+
+
+
+            //***************************VARIABLES ********************************
+            var i = 0;
+            var strIDs = [];
+
+            //***************************FUNCTIONS ********************************
+            function showAll() {
+                i = 0;
+                strIDs = [];
+                $(".cal_item").each(function () {
+                    var v = $(this).attr('id');
+                    strIDs.push(v);
+                    //console.log(v);
+                    //showDetails(v);
+                });
+                doNext();
+            };
+
+            function doNext() {
+                if (i < strIDs.length) {
+                    showDetails(strIDs[i]);
+                };
+                if (i > 2) {
+                    $('#cal_link_top').show();
+                }
+                i++;
+            };
+
+
+            function showDetails(vId) {
+                // console.log(vId);
+
+                var strType = $('#ctl00_Main_HiddenField_type').val();
+                var d1 = $('#ctl00_Main_HiddenField_d1').val();
+                var d2 = $('#ctl00_Main_HiddenField_d2').val();
+                var pageformat = $('#ctl00_Main_HiddenField_format').val();
+                var sguid = $('#ctl00_Main_HiddenField_guid').val();
+
+                //get the anchor from the URL
+                var hash = window.location.hash.substr(1);
+
+                //console.log(hash);
+                //$("div[id*='" + vId + "']").hide();
+                //$("div[id*='" + vId + "']").next('.cal_item').show();
+
+                ///shouldn't strType always be SINGLE becuase this is only getting 1 entry details'
+                //no becuase of date or time displaye on the different types
+                //  strType = 'single';
+
+                $.ajax({
+                    type: "GET",
+                    url: "cal_details?id=" + vId + '&type=' + strType + '&d1=' + d1 + '&d2=' + d2 + "&format=" + pageformat + "&guid=" + sguid,
+                    cache: false,
+                    context: this,
+                    beforeSend: function (jqXHR, settings) {
+                        xhrPool.push(jqXHR);
+                    },
+                    success: function (data) {
+                        //console.log('#' + vId);
+                        // alert(data);
+                        if (data !== 'No topic found') {
+                            // alert("got it");
+                            $("div[id*='" + vId + "']").html(data);
+
+                            //This is the second piece of the code that allows a user to use a Back button after following a link
+                            //and return to the correct position
+                            //If there is an anchor in the URL, after each ajax call to get meeting details
+                            //the page scrolls to the correct position
+                            if (!!hash) {
+                                $('#' + hash).get(0).scrollIntoView();
+                            };
+                            doNext();
+                        } else {
+                            //alert("got it");
+                            $("div[id*='" + vId + "']").html(data);
+                            if (!!hash) {
+                                $('#' + hash).get(0).scrollIntoView();
+                            };
+                            doNext();
+
+                        };
+                    },
+                    error: function () {
+                        //alert("mike");
+                        $("div[id*='" + vId + "']").html("<span style='color:red;'>Details Not Loaded.</span>");
+                    }
+                }); //ajax end
+            }; //showDetails
+
+
+            //***************************ONLOAD ********************************
+            //DECIDED TO AUTO SHOW ALL BECUASE THINGS SEEM FASTER
+            //HID THE BUTTON AS WELL
+            showAll();
+
+        });                            //document ready
+
+
+    </script>
+
+    <style>
+        .btn_cal_range {
+            vertical-align: middle;
+        }
+
+        .cal_live_video_senate {
+            margin-top: -20px;
+        }
+
+        .card-header {
+            padding: 0.5rem .75rem;
+        }
+
+            .card-header a {
+                color: white;
+                text-decoration: underline;
+            }
+
+        .card {
+            margin-bottom: 20px;
+        }
+
+        .card-body {
+            padding: 10px 30px;
+        }
+
+        .cal_live_video {
+            margin: 10px 10px 0 0;
+            float: right;
+            /*clear: right;*/
+            background-color: white;
+        }
+
+            .cal_live_video img {
+                height: 30px;
+            }
+
+        .downarrow {
+            margin-left: 8px;
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .bill_details {
+            display: none;
+            background-color: #FFFFFF;
+            border-radius: 5px;
+            /*padding: 2px 10px;
+          width: 50%;*/
+        }
+
+        .cal-mouseover {
+            cursor: pointer;
+        }
+
+            .cal-mouseover:hover {
+                background-color: #e0e0e0;
+            }
+
+        .time_divider {
+            font-weight: bold;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            padding: 2px 0 2px 8px;
+            position: relative;
+            width: 310px;
+            border: 1px solid #343a40;
+            border-radius: 0.25rem;
+        }
+
+        .leg-cal-bg-house {
+            background-color: rgba(102, 102, 51,.8) !important;
+        }
+
+        .leg-cal-bg-senate {
+            background-color: rgba(51, 83, 187,.8) !important;
+        }
+
+        .leg-cal-bg-joint {
+            background-color: rgba(153, 0, 51,.8) !important;
+        }
+
+        .card {
+            page-break-inside: auto;
+        }
+
+        .cal_data_table th {
+            background-color: #f2f2f2;
+        }
+
+        .cal_data_table td {
+            cursor: pointer;
+        }
+
+      
+
+    </style>
+</head>
+<body class="joint">
+
+
+    <form method="post" action="./cal?d1=3%2f17%2f2026" id="aspnetForm">
+<input type="hidden" name="ctl00_ctl14_HiddenField" id="ctl00_ctl14_HiddenField" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJOTA0Nzg0NjQwD2QWAmYPZBYCAgMPZBYOAgMPDxYEHgtOYXZpZ2F0ZVVybAUBLx4EVGV4dAUbTWlubmVzb3RhIFN0YXRlIExlZ2lzbGF0dXJlZGQCBQ8WAh4HVmlzaWJsZWhkAgkPDxYCHwJoZGQCCw8WAh8CaGQCDQ8PFgIfAmhkZAITD2QWEAIBD2QWAgIBDxYCHwEFDCAtIDMvMTcvMjAyNmQCAw9kFgICAQ8PFgIfAWVkZAIFDw8WAh8CZ2QWAgIBDw8WAh8ABRBjYWw/ZDE9My8xOC8yMDI2ZGQCBw8WAh8BBRdUdWVzZGF5LCBNYXJjaCAxNywgMjAyNmQCFQ9kFgICAQ9kFgICAQ8WAh8BBcMfPHRhYmxlIGNsYXNzPSd0YWJsZSAgdGFibGUtaG92ZXIgdGFibGUtc20gY2FsX2RhdGFfdGFibGUgJz48dHI+PHRoZWFkPjx0aCBzY29wZT0nY29sJyBzdHlsZT0nd2lkdGg6MTYwcHg7Jz5UaW1lPC90aD48dGggc2NvcGU9J2NvbCcgICBzdHlsZT0nd2lkdGg6ODBweDsnPkJvZHk8L3RoPjx0aCBzY29wZT0nY29sJyAgPkNvbW1pdHRlZTwvdGg+PC90cj48L3RoZWFkPjx0cj48dGQ+ODoxNSBBTTwvdGQ+PHRkPkhvdXNlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ2Nic+Q29tbWVyY2UgRmluYW5jZSBhbmQgUG9saWN5PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD44OjE1IEFNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDYyJz5IdW1hbiBTZXJ2aWNlcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjg6MTUgQU08L3RkPjx0ZD5Ib3VzZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NTknPlN0YXRlIEdvdmVybm1lbnQgRmluYW5jZSBhbmQgUG9saWN5PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD44OjE1IEFNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDU1Jz5Xb3JrZm9yY2UsIExhYm9yLCBhbmQgRWNvbm9taWMgRGV2ZWxvcG1lbnQgRmluYW5jZSBhbmQgUG9saWN5PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD44OjMwIEFNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3NDgnPkVkdWNhdGlvbiBGaW5hbmNlPC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD44OjMwIEFNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3ODMnPkhlYWx0aCBhbmQgSHVtYW4gU2VydmljZXM8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjEwOjAwIEFNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDgwJz5SdWxlcyBhbmQgTGVnaXNsYXRpdmUgQWRtaW5pc3RyYXRpb248L2E+IDwvdGQ+PC90cj48dHI+PHRkPjEwOjE1IEFNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDE1Jz5DYXBpdGFsIEludmVzdG1lbnQ8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjEwOjE1IEFNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDU0Jz5KdWRpY2lhcnkgRmluYW5jZSBhbmQgQ2l2aWwgTGF3PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4xMDoxNSBBTTwvdGQ+PHRkPkhvdXNlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ2Myc+VGF4ZXM8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjExOjAwIEFNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3OTMnPlNlbmF0ZSBGbG9vciBTZXNzaW9uPC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4xMjozMCBQTTwvdGQ+PHRkPlNlbmF0ZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1zZW5hdGUnIGhyZWY9JyNzXzE5NzYyJz5Db21tZXJjZSBhbmQgQ29uc3VtZXIgUHJvdGVjdGlvbjwvYT4gPC90ZD48L3RyPjx0cj48dGQ+MTI6MzAgUE08L3RkPjx0ZD5TZW5hdGU8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtc2VuYXRlJyBocmVmPScjc18xOTc3OCc+SG91c2luZyBhbmQgSG9tZWxlc3NuZXNzIFByZXZlbnRpb248L2E+IDwvdGQ+PC90cj48dHI+PHRkPjEyOjMwIFBNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3NzcnPlN0YXRlIGFuZCBMb2NhbCBHb3Zlcm5tZW50PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4xOjAwIFBNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDQ2Jz5FZHVjYXRpb24gRmluYW5jZTwvYT4gPC90ZD48L3RyPjx0cj48dGQ+MTowMCBQTTwvdGQ+PHRkPkhvdXNlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ0MSc+RW5lcmd5IEZpbmFuY2UgYW5kIFBvbGljeTwvYT4gPC90ZD48L3RyPjx0cj48dGQ+MTowMCBQTTwvdGQ+PHRkPkhvdXNlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ0OSc+RW52aXJvbm1lbnQgYW5kIE5hdHVyYWwgUmVzb3VyY2VzIEZpbmFuY2UgYW5kIFBvbGljeTwvYT4gPC90ZD48L3RyPjx0cj48dGQ+MTowMCBQTTwvdGQ+PHRkPkhvdXNlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ2Nyc+SGlnaGVyIEVkdWNhdGlvbiBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjM6MDAgUE08L3RkPjx0ZD5Ib3VzZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NTMnPkNoaWxkcmVuIGFuZCBGYW1pbGllcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjM6MDAgUE08L3RkPjx0ZD5Ib3VzZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NDcnPkVkdWNhdGlvbiBQb2xpY3k8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjM6MDAgUE08L3RkPjx0ZD5Ib3VzZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NjgnPkhvdXNpbmcgRmluYW5jZSBhbmQgUG9saWN5PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4zOjAwIFBNPC90ZD48dGQ+SG91c2U8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtaG91c2UnIGhyZWY9JyNoXzM5NDUwJz5QdWJsaWMgU2FmZXR5IEZpbmFuY2UgYW5kIFBvbGljeTwvYT4gPC90ZD48L3RyPjx0cj48dGQ+MzowMCBQTTwvdGQ+PHRkPlNlbmF0ZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1zZW5hdGUnIGhyZWY9JyNzXzE5NzUyJz5DYXBpdGFsIEludmVzdG1lbnQ8L2E+IDwvdGQ+PC90cj48dHI+PHRkPjM6MDAgUE08L3RkPjx0ZD5TZW5hdGU8L3RkPjx0ZD48YSBjbGFzcz0nY2FsX2FuY2hvcl9saW5rIHRleHQtc2VuYXRlJyBocmVmPScjc18xOTc4MSc+RWxlY3Rpb25zPC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4zOjAwIFBNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3NzknPkVudmlyb25tZW50LCBDbGltYXRlLCBhbmQgTGVnYWN5PC9hPiA8L3RkPjwvdHI+PHRyPjx0ZD4zOjAwIFBNPC90ZD48dGQ+U2VuYXRlPC90ZD48dGQ+PGEgY2xhc3M9J2NhbF9hbmNob3JfbGluayB0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3ODgnPkhpZ2hlciBFZHVjYXRpb248L2E+IDwvdGQ+PC90cj48dHI+PHRkPjU6MDAgUE08L3RkPjx0ZD5Ib3VzZTwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0ODInPlRyYW5zcG9ydGF0aW9uIEZpbmFuY2UgYW5kIFBvbGljeTwvYT4gPC90ZD48L3RyPjx0cj48dGQ+NTozMCBQTTwvdGQ+PHRkPjwvdGQ+PHRkPjxhIGNsYXNzPSdjYWxfYW5jaG9yX2xpbmsgdGV4dC1qb2ludCcgaHJlZj0nI2NfMjI1MCc+TGVnaXNsYXRpdmUgQ29tbWlzc2lvbiBvbiBQZW5zaW9ucyBhbmQgUmV0aXJlbWVudDwvYT4gPC90ZD48L3RyPjwvdGFibGU+ZAIXD2QWAgIBDxYCHwEF3SY8dGFibGUgY2xhc3M9J3RhYmxlICB0YWJsZS1zbSBjYWxfZGF0YV90YWJsZSAnPjx0cj48dGhlYWQ+PHRoIHNjb3BlPSdjb2wnIHN0eWxlPSd3aWR0aDoxNjBweDsnIGNsYXNzPScnPkRhdGU8L3RoPjx0aD48ZGl2IGNsYXNzPSdyb3cgbXgtMCc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkJvZHk8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPkNvbW1pdHRlZShzKTwvZGl2PjwvZGl2PjwvdGg+PC90cj48L3RoZWFkPjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NjYnPkNvbW1lcmNlIEZpbmFuY2UgYW5kIFBvbGljeTwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5Ib3VzZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtaG91c2UnIGhyZWY9JyNoXzM5NDYyJz5IdW1hbiBTZXJ2aWNlcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ1OSc+U3RhdGUgR292ZXJubWVudCBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ1NSc+V29ya2ZvcmNlLCBMYWJvciwgYW5kIEVjb25vbWljIERldmVsb3BtZW50IEZpbmFuY2UgYW5kIFBvbGljeTwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5TZW5hdGU8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3NDgnPkVkdWNhdGlvbiBGaW5hbmNlPC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPlNlbmF0ZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtc2VuYXRlJyBocmVmPScjc18xOTc4Myc+SGVhbHRoIGFuZCBIdW1hbiBTZXJ2aWNlczwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5Ib3VzZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtaG91c2UnIGhyZWY9JyNoXzM5NDgwJz5SdWxlcyBhbmQgTGVnaXNsYXRpdmUgQWRtaW5pc3RyYXRpb248L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQxNSc+Q2FwaXRhbCBJbnZlc3RtZW50PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NTQnPkp1ZGljaWFyeSBGaW5hbmNlIGFuZCBDaXZpbCBMYXc8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ2Myc+VGF4ZXM8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+U2VuYXRlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1zZW5hdGUnIGhyZWY9JyNzXzE5NzkzJz5TZW5hdGUgRmxvb3IgU2Vzc2lvbjwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5TZW5hdGU8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LXNlbmF0ZScgaHJlZj0nI3NfMTk3NjInPkNvbW1lcmNlIGFuZCBDb25zdW1lciBQcm90ZWN0aW9uPC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPlNlbmF0ZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtc2VuYXRlJyBocmVmPScjc18xOTc3OCc+SG91c2luZyBhbmQgSG9tZWxlc3NuZXNzIFByZXZlbnRpb248L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+U2VuYXRlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1zZW5hdGUnIGhyZWY9JyNzXzE5Nzc3Jz5TdGF0ZSBhbmQgTG9jYWwgR292ZXJubWVudDwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5Ib3VzZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtaG91c2UnIGhyZWY9JyNoXzM5NDQ2Jz5FZHVjYXRpb24gRmluYW5jZTwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5Ib3VzZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtaG91c2UnIGhyZWY9JyNoXzM5NDQxJz5FbmVyZ3kgRmluYW5jZSBhbmQgUG9saWN5PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NDknPkVudmlyb25tZW50IGFuZCBOYXR1cmFsIFJlc291cmNlcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ2Nyc+SGlnaGVyIEVkdWNhdGlvbiBGaW5hbmNlIGFuZCBQb2xpY3k8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+SG91c2U8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWhvdXNlJyBocmVmPScjaF8zOTQ1Myc+Q2hpbGRyZW4gYW5kIEZhbWlsaWVzIEZpbmFuY2UgYW5kIFBvbGljeTwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz5Ib3VzZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtaG91c2UnIGhyZWY9JyNoXzM5NDQ3Jz5FZHVjYXRpb24gUG9saWN5PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NjgnPkhvdXNpbmcgRmluYW5jZSBhbmQgUG9saWN5PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0NTAnPlB1YmxpYyBTYWZldHkgRmluYW5jZSBhbmQgUG9saWN5PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPlNlbmF0ZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtc2VuYXRlJyBocmVmPScjc18xOTc1Mic+Q2FwaXRhbCBJbnZlc3RtZW50PC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPlNlbmF0ZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtc2VuYXRlJyBocmVmPScjc18xOTc4MSc+RWxlY3Rpb25zPC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPlNlbmF0ZTwvZGl2PjxkaXYgY2xhc3M9J2NvbC1sZy0xMCc+PGEgY2xhc3M9J3RleHQtc2VuYXRlJyBocmVmPScjc18xOTc3OSc+RW52aXJvbm1lbnQsIENsaW1hdGUsIGFuZCBMZWdhY3k8L2E+PC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ncm93IG14LTAgICBwYi0xJz48ZGl2IGNsYXNzPSdjb2wtbGctMic+U2VuYXRlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1zZW5hdGUnIGhyZWY9JyNzXzE5Nzg4Jz5IaWdoZXIgRWR1Y2F0aW9uPC9hPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9J3JvdyBteC0wICAgcGItMSc+PGRpdiBjbGFzcz0nY29sLWxnLTInPkhvdXNlPC9kaXY+PGRpdiBjbGFzcz0nY29sLWxnLTEwJz48YSBjbGFzcz0ndGV4dC1ob3VzZScgaHJlZj0nI2hfMzk0ODInPlRyYW5zcG9ydGF0aW9uIEZpbmFuY2UgYW5kIFBvbGljeTwvYT48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSdyb3cgbXgtMCAgIHBiLTEnPjxkaXYgY2xhc3M9J2NvbC1sZy0yJz4mbmJzcDs8L2Rpdj48ZGl2IGNsYXNzPSdjb2wtbGctMTAnPjxhIGNsYXNzPSd0ZXh0LWpvaW50JyBocmVmPScjY18yMjUwJz5MZWdpc2xhdGl2ZSBDb21taXNzaW9uIG9uIFBlbnNpb25zIGFuZCBSZXRpcmVtZW50PC9hPjwvZGl2PjwvZGl2PjwvdGFibGU+ZAIfDxYCHwEF0WU8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjg6MTUgQU08L2Rpdj48ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NjYnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+Q29tbWVyY2UgRmluYW5jZSBhbmQgUG9saWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NjInPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+SHVtYW4gU2VydmljZXMgRmluYW5jZSBhbmQgUG9saWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NTknPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+U3RhdGUgR292ZXJubWVudCBGaW5hbmNlIGFuZCBQb2xpY3k8L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgaG91c2VfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0naF8zOTQ1NSc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5Ib3VzZTwvc3Bhbj4NCjxoMz5Xb3JrZm9yY2UsIExhYm9yLCBhbmQgRWNvbm9taWMgRGV2ZWxvcG1lbnQgRmluYW5jZSBhbmQgUG9saWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjg6MzAgQU08L2Rpdj48ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIHNlbmF0ZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdzXzE5NzQ4Jz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPlNlbmF0ZTwvc3Bhbj4NCjxoMz5FZHVjYXRpb24gRmluYW5jZTwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBzZW5hdGVfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0nc18xOTc4Myc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5TZW5hdGU8L3NwYW4+DQo8aDM+SGVhbHRoIGFuZCBIdW1hbiBTZXJ2aWNlczwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0ndGltZV9kaXZpZGVyIGJnLWxpZ2h0Jz4xMDowMCBBTTwvZGl2PjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgaG91c2VfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0naF8zOTQ4MCc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5Ib3VzZTwvc3Bhbj4NCjxoMz5SdWxlcyBhbmQgTGVnaXNsYXRpdmUgQWRtaW5pc3RyYXRpb248L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J3RpbWVfZGl2aWRlciBiZy1saWdodCc+MTA6MTUgQU08L2Rpdj48ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0MTUnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+Q2FwaXRhbCBJbnZlc3RtZW50PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NTQnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+SnVkaWNpYXJ5IEZpbmFuY2UgYW5kIENpdmlsIExhdzwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBob3VzZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdoXzM5NDYzJz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPkhvdXNlPC9zcGFuPg0KPGgzPlRheGVzPC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjExOjAwIEFNPC9kaXY+PGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBzZW5hdGVfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0nc18xOTc5Myc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5TZW5hdGU8L3NwYW4+DQo8aDM+U2VuYXRlPC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjEyOjMwIFBNPC9kaXY+PGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBzZW5hdGVfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0nc18xOTc2Mic+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5TZW5hdGU8L3NwYW4+DQo8aDM+Q29tbWVyY2UgYW5kIENvbnN1bWVyIFByb3RlY3Rpb248L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgc2VuYXRlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J3NfMTk3NzgnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+U2VuYXRlPC9zcGFuPg0KPGgzPkhvdXNpbmcgYW5kIEhvbWVsZXNzbmVzcyBQcmV2ZW50aW9uPC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIHNlbmF0ZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdzXzE5Nzc3Jz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPlNlbmF0ZTwvc3Bhbj4NCjxoMz5TdGF0ZSBhbmQgTG9jYWwgR292ZXJubWVudDwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0ndGltZV9kaXZpZGVyIGJnLWxpZ2h0Jz4xOjAwIFBNPC9kaXY+PGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBob3VzZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdoXzM5NDQ2Jz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPkhvdXNlPC9zcGFuPg0KPGgzPkVkdWNhdGlvbiBGaW5hbmNlPC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NDEnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+RW5lcmd5IEZpbmFuY2UgYW5kIFBvbGljeTwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBob3VzZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdoXzM5NDQ5Jz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPkhvdXNlPC9zcGFuPg0KPGgzPkVudmlyb25tZW50IGFuZCBOYXR1cmFsIFJlc291cmNlcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgaG91c2VfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0naF8zOTQ2Nyc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5Ib3VzZTwvc3Bhbj4NCjxoMz5IaWdoZXIgRWR1Y2F0aW9uIEZpbmFuY2UgYW5kIFBvbGljeTwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0ndGltZV9kaXZpZGVyIGJnLWxpZ2h0Jz4zOjAwIFBNPC9kaXY+PGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBob3VzZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdoXzM5NDUzJz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPkhvdXNlPC9zcGFuPg0KPGgzPkNoaWxkcmVuIGFuZCBGYW1pbGllcyBGaW5hbmNlIGFuZCBQb2xpY3k8L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgaG91c2VfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0naF8zOTQ0Nyc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5Ib3VzZTwvc3Bhbj4NCjxoMz5FZHVjYXRpb24gUG9saWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0NjgnPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+SG91c2luZyBGaW5hbmNlIGFuZCBQb2xpY3k8L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgaG91c2VfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0naF8zOTQ1MCc+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5Ib3VzZTwvc3Bhbj4NCjxoMz5QdWJsaWMgU2FmZXR5IEZpbmFuY2UgYW5kIFBvbGljeTwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KPGRpdiBjbGFzcz0nY2FyZCBib3JkZXItZGFyayBzZW5hdGVfaXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0nc18xOTc1Mic+DQogPGRpdiBjbGFzcz0nY2FyZC1oZWFkZXInPg0KPHNwYW4gY2xhc3M9J2Zsb2F0LXJpZ2h0Jz5TZW5hdGU8L3NwYW4+DQo8aDM+Q2FwaXRhbCBJbnZlc3RtZW50PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIHNlbmF0ZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdzXzE5NzgxJz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPlNlbmF0ZTwvc3Bhbj4NCjxoMz5FbGVjdGlvbnM8L2gzPg0KICAgPC9kaXY+IA0KIDxkaXY+PGltZyBzcmM9Jy9pbWcvYWpheC1sb2FkZXIuZ2lmJyB3aWR0aD0nMzBweCcgaGVpZ2h0PSczMHB4JyBjbGFzcz0nbWwtNicgYWx0PSdsb2FkaW5nIG1lZXRpbmcgZGVldGFpbHMgaWNvbicgc3R5bGU9J3ZlcnRpY2FsLWFsaWduOm1pZGRsZTttYXJnaW4tbGVmdDoyMHB4OycvPjxzcGFuIGNsYXNzPSdmb250LXdlaWdodC1ib2xkIG1sLTMgZm9udC1pdGFsaWMnPkxvYWRpbmcgRGV0YWlscy4uLjwvc3Bhbj48L2Rpdj4NCiAgIDwvZGl2PiANCjxkaXYgY2xhc3M9J2NhcmQgYm9yZGVyLWRhcmsgc2VuYXRlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J3NfMTk3NzknPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+U2VuYXRlPC9zcGFuPg0KPGgzPkVudmlyb25tZW50LCBDbGltYXRlLCBhbmQgTGVnYWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIHNlbmF0ZV9pdGVtIGNhbF9pdGVtIG1sLWxnLTMnIGlkPSdzXzE5Nzg4Jz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8c3BhbiBjbGFzcz0nZmxvYXQtcmlnaHQnPlNlbmF0ZTwvc3Bhbj4NCjxoMz5IaWdoZXIgRWR1Y2F0aW9uPC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjU6MDAgUE08L2Rpdj48ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGhvdXNlX2l0ZW0gY2FsX2l0ZW0gbWwtbGctMycgaWQ9J2hfMzk0ODInPg0KIDxkaXYgY2xhc3M9J2NhcmQtaGVhZGVyJz4NCjxzcGFuIGNsYXNzPSdmbG9hdC1yaWdodCc+SG91c2U8L3NwYW4+DQo8aDM+VHJhbnNwb3J0YXRpb24gRmluYW5jZSBhbmQgUG9saWN5PC9oMz4NCiAgIDwvZGl2PiANCiA8ZGl2PjxpbWcgc3JjPScvaW1nL2FqYXgtbG9hZGVyLmdpZicgd2lkdGg9JzMwcHgnIGhlaWdodD0nMzBweCcgY2xhc3M9J21sLTYnIGFsdD0nbG9hZGluZyBtZWV0aW5nIGRlZXRhaWxzIGljb24nIHN0eWxlPSd2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7bWFyZ2luLWxlZnQ6MjBweDsnLz48c3BhbiBjbGFzcz0nZm9udC13ZWlnaHQtYm9sZCBtbC0zIGZvbnQtaXRhbGljJz5Mb2FkaW5nIERldGFpbHMuLi48L3NwYW4+PC9kaXY+DQogICA8L2Rpdj4gDQo8ZGl2IGNsYXNzPSd0aW1lX2RpdmlkZXIgYmctbGlnaHQnPjU6MzAgUE08L2Rpdj48ZGl2IGNsYXNzPSdjYXJkIGJvcmRlci1kYXJrIGNvbW1faXRlbSBjYWxfaXRlbSBtbC1sZy0zJyBpZD0nY18yMjUwJz4NCiA8ZGl2IGNsYXNzPSdjYXJkLWhlYWRlcic+DQo8aDM+TGVnaXNsYXRpdmUgQ29tbWlzc2lvbiBvbiBQZW5zaW9ucyBhbmQgUmV0aXJlbWVudDwvaDM+DQogICA8L2Rpdj4gDQogPGRpdj48aW1nIHNyYz0nL2ltZy9hamF4LWxvYWRlci5naWYnIHdpZHRoPSczMHB4JyBoZWlnaHQ9JzMwcHgnIGNsYXNzPSdtbC02JyBhbHQ9J2xvYWRpbmcgbWVldGluZyBkZWV0YWlscyBpY29uJyBzdHlsZT0ndmVydGljYWwtYWxpZ246bWlkZGxlO21hcmdpbi1sZWZ0OjIwcHg7Jy8+PHNwYW4gY2xhc3M9J2ZvbnQtd2VpZ2h0LWJvbGQgbWwtMyBmb250LWl0YWxpYyc+TG9hZGluZyBEZXRhaWxzLi4uPC9zcGFuPjwvZGl2Pg0KICAgPC9kaXY+IA0KZAIhD2QWBAIHDw8WAh8ABTNodHRwczovL3d3dy5ob3VzZS5sZWcuc3RhdGUubW4udXMvU2NoZWR1bGVzLzMxNzIwMjZkZAIJDw8WAh8ABSZodHRwczovL3d3dy5zZW5hdGUubW4vc2NoZWR1bGUvc2VuYXRlL2RkAhUPFgIfAQUbTWlubmVzb3RhIFN0YXRlIExlZ2lzbGF0dXJlZBgBBR5fX0NvbnRyb2xzUmVxdWlyZVBvc3RCYWNrS2V5X18WAQUqY3RsMDAkTWFpbiRjb21iaW5lZF9jYWxlbmRhciRidG5fY2FsX3JhbmdlGvPLMNx0cOoAw1zsGAFkZ1XEqAxb2Xq6ilS8Wb6ll6c=" />
+
+
+<script src="/ScriptResource.axd?d=xZPCahygZhWtpRCzthbhN7_NCJ_ULlE24qLlcu6nbk-tQNgy_vrXiRdftaepn1qHPdCHOxqYVnANY9gdb4HV5stxGFmcIQfxjLVPRT-HC394Qsz_dES2voC55IqsIl1H0&amp;t=78f0a2d1" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="0F22FD30" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAqz9AzN0XljDHs9r8n6cAMHhzyobgPcbokRj0pxcgF4p3w/y/Ce+a1jz+I27uHleooj/Uw39NWocgRwwejIhVlT+LEnc8A77hebDMzixXc8ARRkCK5HyLVHCNzq9VKXvAlVL8IYigxDQ3hemr0njIR95qqBOoQzg9lokRjUZqAAgLhaGZTGWx2QS7DbmaBk8om9108kswoH8v1/fPCsDolsxbvOJ11z26xibS1jKigIyrTbi5oJ37yS4IkuXGX+57M=" />
+
+        
+        <!--skip nav for accessibility-->
+        <a href="#legContainerMain" class="skip-navigation">Skip to main content</a>
+        <a href="#sub-nav" class="skip-navigation">Skip to office menu</a>
+        <a href="#legFooter" class="skip-navigation">Skip to footer</a>
+
+
+        <!--NAV-->
+        <div class="container-fluid">
+
+            <div class="leg-brand-container bg-darkgray py-1 pl-0  d-print-none">
+                <div class="container pl-0 pl-md-3">
+                    <a id="ctl00_HyperLink1" class="leg-brand-text text-white" href="https://www.leg.mn.gov/">
+                        <img src="/img/icons/capitol2.svg" style="margin-top: -8px; opacity: 0.95; height: 24px" class="mr-1" alt="Capital Icon">Minnesota Legislature
+                    </a>
+
+
+                    <div class="form-inline float-right ml-auto d-none d-md-block p-0">
+                        <a href="https://www.leg.mn.gov/search.aspx" class="text-white js-search-adv mr-1 text-nowrap  btn btn-darkgray btn-sm" style="display: none;">Advanced Search</a>
+                        <label class="sr-only" for="main-search-top">Search Legislature</label>
+                        <input class="form-control form-control-sm align-top mr-2 js-search" style="display: none;" id="main-search-top" name="search" placeholder="Search..." type="text">
+                        <button class="js-search-btn btn btn-darkgray btn-sm"><i class="fas fa-search"></i><span class="p-1">Search</span></button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- We can change *-dark to *-house, *-senate, *-joint and add that color to variables -->
+            <nav class="navbar navbar-dark bg-dark navbar-expand-lg px-0 py-1 d-block d-print-none">
+                <div class="container">
+                    <div class="w-100 px-auto">
+                        <div class="col-12 position-static pl-sm-0 pl-md-3 pl-lg-0">
+                            <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#top-nav" data-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
+                            <span class="d-lg-none pl-1 text-white leg-menu-text" data-toggle="collapse" data-target="#top-nav">Menu</span>
+
+                            <div class="collapse navbar-collapse py-0" id="top-nav">
+                                <ul class="navbar-nav mt-2 mt-lg-0 px-2 pl-lg-0">
+                                    <!--  <li class="nav-item mr-3">
+                      <a  class="nav-link" data-parent="#top-nav"  href="https://www.leg.state.mn.us/">Legislature</a>
+                    </li> -->
+
+                                    <li class="nav-item">
+                                        <a aria-controls="houseExternalContent" aria-expanded="false" class="nav-link dropdown-toggle pl-0" data-parent="#top-nav" data-toggle="collapse" href="#houseExternalContent">House</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="houseExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header  "><a href="https://www.house.leg.state.mn.us/">Minnesota House of Representatives</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-6 col-md-3 mt-1">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white pb-1">House Members and Staff</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/members/list">House Members</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/members/leadership">Leadership</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/staff.asp">Staff</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/has/employment.asp">Employment</a></dd>
+
+                                                            <dd><a href="https://www.gis.leg.mn/iMaps/districts/">Who Represents Me?</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3 mt-1">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Committees</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/committees">Committee List</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/leginfo/comroster.pdf">Committee Roster</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/Schedules/Info">Upcoming Meetings</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/comgrid.pdf">Standing Committee Schedule</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/Committees/minutes/list">Minutes</a></dd>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/deadlines.aspx">Committee Deadlines</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3 mt-1">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Offices</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/cco.asp">Chief Clerk</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/fiscal/fahome.asp">Fiscal Analysis</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hrd/hrd.aspx">House Research</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/hinfo.asp">Public Information</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/sergeant/sergeant.asp">Sergeant-at-Arms</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/caucuses.asp">Caucuses - DFL/GOP</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3 mt-1">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Other Information</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/journals/journl.asp">House Journal</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/rules/permrule/permrule.asp">House Rules</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/rules/jtrule/jtrule.asp">Joint Rules</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/sergeant/education.asp">Educational Programs</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/members/pronunciation">Pronunciation Guide</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/members/meminfo.xls">Address Spreadsheet</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="senateExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#senateExternalContent">Senate</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="senateExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.senate.mn/">Minnesota Senate</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Senators and Staff</dt>
+                                                            <dd class="text-white"><a href="https://www.senate.mn/members/index.php">Senators</a></dd>
+                                                            <dd><a href="https://www.senate.mn/members?id=leadership">Leadership</a></dd>
+                                                            <dd class="text-muted"><a href="https://www.senate.mn/employees/index.php">Staff</a></dd>
+                                                            <dd class="text-muted"><a href="https://www.senate.mn/jobs/index.php">Employment</a></dd>
+                                                            <dd><a href="https://www.gis.leg.mn/iMaps/districts/">Who Represents Me?</a></dd>
+
+                                                            <!-- <dd class="text-muted">Employment</dd> -->
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Committees</dt>
+                                                            <dd><a href="https://www.senate.mn/committees">Committee List</a></dd>
+                                                            <dd><a href="https://www.senate.mn/committees/display_pdf_cmte_roster.php">Committee Roster</a></dd>
+                                                            <dd><a href="https://www.senate.mn/schedule/senate/upcoming-all">Upcoming Meetings</a></dd>
+                                                            <dd><a href="https://www.senate.mn/committees/cmte_meeting_schedule.php">Standing Committee Schedule</a></dd>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/deadlines.aspx">Committee Deadlines</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Offices</dt>
+                                                            <dd><a href="https://www.senate.mn/departments/secretary/index.php">Secretary of the Senate</a></dd>
+                                                            <dd><a href="https://www.senate.mn/scrfa/home">Senate Counsel, Research &amp; Fiscal Analysis</a></dd>
+                                                            <dd><a href="https://www.senate.mn/caucus/index.php">Caucuses - DFL/GOP</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Other Information</dt>
+                                                            <dd><a href="https://www.senate.mn/journals/journal_list.php">Senate Journal</a></dd>
+                                                            <dd><a href="https://www.senate.mn/rules/rules_senate.php">Senate Rules</a></dd>
+                                                            <dd><a href="https://www.senate.mn/rules/rules_joint.php">Joint Rules</a></dd>
+                                                            <dd><a href="https://www.senate.mn/departments/secretary/info/interns/index.php">Educational Programs</a></dd>
+                                                            <dd><a href="https://www.senate.mn/members/member_labels_page.php">Address Labels</a></dd>
+                                                            <dd><a href="https://www.senate.mn/subscription/index.php">Subscriptions</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="jointExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#jointExternalContent">Joint</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="jointExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header"><a href="https://www.commissions.leg.state.mn.us/">Joint Departments, Offices, and Commissions</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <!-- <div class="col"></div> -->
+                                                    <div class="col-12 col-sm-4">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white">Joint Legislative Offices</dt>
+                                                            <dd><a href="https://www.lbo.mn.gov/">Legislative Budget Office</a></dd>
+
+                                                            <dd><a href="https://www.lcc.mn.gov/">Legislative Coordinating Commission</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/">Legislative Reference Library</a></dd>
+                                                            <dd><a href="https://www.auditor.leg.state.mn.us/">Office of the Legislative Auditor</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/">Office of the Revisor of Statutes</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl class="mb-0">
+                                                            <dt class="text-white">Commissions</dt>
+
+                                                            <dd><a href="https://www.lccmr.mn.gov/">Legislative-Citizen Commission on MN Resources</a></dd>
+                                                            <dd><a href="https://www.lcpr.mn.gov/">Legislative Commission on Pensions & Retirement</a></dd>
+                                                            <dd><a href="https://www.lsohc.mn.gov/">Lessard-Sams Outdoor Heritage Council</a></dd>
+                                                            <dd><a href="https://www.commissions.leg.state.mn.us/directory/">More...</a></dd>
+
+
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white">More Information</dt>
+
+                                                            <dd><a href="https://www.commissions.leg.state.mn.us/directory/#directory">Joint Offices Directory</a></dd>
+                                                            <dd><a href="https://www.commissions.leg.state.mn.us/directory/#staff">Joint Offices Staff</a></dd>
+                                                            <dd><a href="https://www.lcc.mn.gov/diversity-and-inclusion/accessibility/">Accessibility</a></dd>
+                                                            <dd><a href="https://www.legacy.mn.gov/">Legacy Amendment</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <li class="nav-item">
+                                        <a aria-controls="schedulesExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#schedulesExternalContent">Schedules</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="schedulesExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.leg.mn.gov/leg/schedules">Schedules, Calendars, and Legislative Business</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+
+                                                    <div class="col-12 col-sm-4">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white pb-1">House</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/hinfosched.asp">House Schedules</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/orders/orders.htm">Order of Business</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/calendar.asp">Calendar for the Day</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/calendarsup.asp">Supplemental Calendar for the Day</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/fiscal.asp">Fiscal Calendar</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Senate</dt>
+                                                            <dd><a href="https://www.senate.mn/schedule/senate/upcoming-all">Senate Schedules</a></dd>
+                                                            <dd><a href="https://www.senate.mn/orders/index.php">Order of Business</a></dd>
+                                                            <dd><a href="https://www.senate.mn/orders/calendar.html">Senate Calendar</a></dd>
+                                                            <dd><a href="https://www.senate.mn/orders/go.html">General Orders of the Day</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Joint</dt>
+                                                            <dd><a href="https://www.leg.mn.gov/cal?type=all">Combined Upcoming Meetings</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/htv/htv.asp">Broadcast TV Schedule</a></dd>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/deadlines.aspx">Committee Deadlines</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="committeesExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#committeesExternalContent">Committees</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="committeesExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.leg.mn.gov/leg/committees">Legislative Committees</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-4">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white pb-1">House</dt>
+                                                            <dd>
+                                                                <a href="https://www.house.leg.state.mn.us/committees">Committee List</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.house.leg.state.mn.us/hinfo/leginfo/comroster.pdf">Committee Roster</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.house.leg.state.mn.us/Schedules/Info">Upcoming Meetings</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.house.leg.state.mn.us/hinfo/comgrid.pdf">Standing Committee Schedule</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.house.leg.state.mn.us/Committees/minutes/list">Minutes</a>
+                                                            </dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Senate</dt>
+                                                            <dd>
+                                                                <a href="https://www.senate.mn/committees">Committee List</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.senate.mn/committees/display_pdf_cmte_roster.php">Committee Roster</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.senate.mn/schedule/senate/upcoming-all">Upcoming Meetings</a></dd>
+                                                            <dd>
+                                                                <a href="https://www.senate.mn/committees/cmte_meeting_schedule.php?ls=">Standing Committee Schedule</a>
+                                                            </dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Joint</dt>
+                                                            <dd>
+                                                                <a href="https://www.commissions.leg.state.mn.us/">Joint Committees &amp; Task Forces</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.leg.mn.gov/leg/deadlines.aspx">Committee Deadlines</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.leg.mn.gov/leg/cc/">Bills In Conference Committee</a>
+                                                            </dd>
+                                                            <dd>
+                                                                <a href="https://www.revisor.mn.gov/side_by_sides/">Side by Side Comparisons</a>
+                                                            </dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="billsExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#billsExternalContent">Bills</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="billsExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.leg.mn.gov/leg/legis">Bills</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-4">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white pb-1">House</dt>
+                                                            <dd><a href="https://www.revisor.mn.gov/bills/status_search.php?body=House">Bill Search &amp; Status (House)</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/introductions.asp">Bill Introductions</a></dd>
+                                                            <dd class="text-white">Summaries: <a href="https://www.house.leg.state.mn.us/hrd/billsum.aspx">Bill</a> | <a href="https://www.house.leg.state.mn.us/hrd/actsum.aspx">Act</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/fiscal/tracking.asp">Fiscal Tracking Sheets</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Senate</dt>
+                                                            <dd><a href="https://www.revisor.mn.gov/bills/status_search.php?body=Senate">Bill Search &amp; Status (Senate)</a></dd>
+                                                            <dd><a href="https://www.senate.mn/orders/intros/intro_list_from_db.php">Bill Introductions</a></dd>
+                                                            <dd class="text-white">Summaries: <a href="http://www.senate.leg.state.mn.us/departments/scr/billsumm/index.php?summary_type=bill#header">Bill</a> | 
+                                      <a href="https://www.senate.mn/departments/scr/billsumm/act_summaries.html">Act</a></dd>
+                                                            <dd><a href="https://www.senate.mn/departments/fiscalpol/tracking/index.php">Fiscal Tracking Sheets</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white pb-1">Joint</dt>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/legis.aspx">Bill Search &amp; Status</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/leg/billsublogin.asp">MyBills</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/side_by_sides/">Side by Side Comparisons</a></dd>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/cc/">Bills In Conference Committee</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/vetoes/vetodetails.aspx">Vetoes</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/laws/current/">Current Session Laws</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="lawExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#lawExternalContent">Law</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="lawExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.revisor.mn.gov/pubs/">Statutes, Laws, and Rules</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white">Statutes</dt>
+
+                                                            <dd><a href="https://www.revisor.mn.gov/search/?collection=statute">Keyword Search</a>
+                                                            </dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/statutes/">Current Statutes</a>
+                                                            </dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/index/statute/">Statutes by Topic (Index)</a>
+                                                            </dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/statutes/archive">Statutes Archive</a>
+                                                            </dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">Session Laws</dt>
+                                                            <dd><a href="https://www.revisor.mn.gov/search/?collection=law">Keyword Search</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/laws/current/">Current Session Laws</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/index/law/">Session Laws by Topic (Index)</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/laws/">Session Laws Archive</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/laws/table1">Session Laws Changed (Table 1)</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/statutes/table2">Statutes Changed (Table 2)</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">Administrative Rules</dt>
+                                                            <dd><a href="https://www.revisor.mn.gov/search/?collection=rule">Keyword Search</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/rules/">Current Rules</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/index/rule/">Rules by Topic (Index)</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/rules/archive/">Rules Archive</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/rules/status/">Minnesota Rule Status</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/state_register/">State Register</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">Other Legal Materials</dt>
+                                                            <dd><a href="https://www.revisor.mn.gov/constitution/">Minnesota Constitution</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/mngov/constitutionalamendments.aspx">State Constitutional Amendments</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/court_rules/">Court Rules</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="multimediaExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#multimediaExternalContent">Multimedia</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="multimediaExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.leg.mn.gov/leg/multimedia">Multimedia — Audio, Video, Broadcast TV, News, & Photos</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-4">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white">House</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/live/1">Live Video</a> <span class="text-white">/</span><a href="https://www.leg.mn.gov/leg/multimedia">Audio</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/htv/schedule.asp">Webcast Schedule</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/audio/default.asp">Audio &amp; Video Archives</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/sdaily.asp">Session Daily</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/images.asp">Photos</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white">Senate</dt>
+                                                            <dd><a href="https://www.youtube.com/MnSenateMedia">Live Video</a><span class="text-white">/</span><a href="https://www.senate.mn/media/media_coming_up.php#live-audio">Audio</a></dd>
+                                                            <dd><a href="https://www.senate.mn/media/media_coming_up.html">Webcast Schedule</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/media/">Audio & Video Archives</a></dd>
+                                                            <dd><a href="https://www.senate.mn/media/index.php">Senate Media Services</a></dd>
+                                                            <dd><a href="https://www.senate.mn/media-gallery/">Photos</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-4">
+                                                        <dl>
+                                                            <dt class="text-white">Other Multimedia</dt>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/multimedia">Combined Media Page</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/media/">Legislative Media Archive</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/htv/htv.asp">Broadcast TV Schedule</a></dd>
+                                                            <dd><a href="https://www.lcc.leg.mn/meetings-all.htm">Commission Audio/Video</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <li class="nav-item">
+                                        <a aria-controls="publicationsExternalContent" aria-expanded="false" class="nav-link dropdown-toggle" data-parent="#top-nav" data-toggle="collapse" href="#publicationsExternalContent">Publications</a>
+                                    </li>
+                                    <div class="dropdown collapse navbar-nav-collapse" id="publicationsExternalContent">
+                                        <div class="bg-dark">
+                                            <div class="container px-3">
+                                                <div class="row">
+                                                    <div class="col nav-header pb-1"><a href="https://www.leg.mn.gov/leg/publicat">Legislative Research, Reports & Information</a></div>
+                                                </div>
+                                                <hr class="my-1 bg-secondary">
+                                                <div class="row">
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <!-- <h2 class="text-white">Minnesota House of Representatives</h2> -->
+                                                        <dl>
+                                                            <dt class="text-white">Office Research &amp; Reports</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/fiscal/fahome.asp">House Fiscal Analysis</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hrd/publications.aspx">House Research</a></dd>
+                                                            <dd><a href="https://www.senate.mn/scrfa/publications">Senate Counsel Publications</a></dd>
+                                                            <dd><a href="https://www.auditor.leg.state.mn.us/allreports.htm">Legislative Auditor</a></dd>
+                                                            <dd><a href="https://www.revisor.mn.gov/office/publications">Revisor Publications</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/">Legislative Reference Library</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">News</dt>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/sdaily.asp">House Session Daily</a></dd>
+                                                            <dd><a href="https://www.senate.mn/media/">Senate Media Services</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/hinfo/leginfo/memroster.pdf">Legislators Roster</a></dd>
+                                                            <dd><a href="https://www.house.mn.gov/hinfo/leginfo/elecdir.htm">Member Guide</a></dd>
+                                                            <dd><a href="https://www.senate.mn/publications">Senate Information</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">Legislative History</dt>
+                                                            <dd><a href="https://www.leg.mn.gov/leg/leghist/histstep.aspx">Legislative History Guide</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/legdb/">Legislators Past &amp; Present</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/cco/journals/journl.asp">House Journal</a></dd>
+                                                            <dd><a href="https://www.senate.mn/journals/journal_list.php">Senate Journal</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/timecapsule/index.aspx">Legislative Time Capsule</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/vetoes/vetoes.aspx">Vetoes</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                    <div class="col-12 col-sm-6 col-md-3">
+                                                        <dl>
+                                                            <dt class="text-white">Notable Documents</dt>
+                                                            <dd><a href="https://www.senate.mn/departments/scr/report/index.php">Fiscal Review</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/guides/guides">Minnesota Issues Guides</a></dd>
+                                                            <dd><a href="https://www.house.leg.state.mn.us/newlaws/">New Laws</a></dd>
+                                                            <dd><a href="https://www.lrl.mn.gov/booksreports.aspx">Books &amp; reports</a></dd>
+                                                        </dl>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                                <div class="form-inline ml-auto d-block d-md-none p-2">
+                                    <label class="sr-only js-search-sm-label" for="sm-search">Search Legislature</label>
+                                    <div class="input-group mb-2 mr-sm-2">
+
+                                        <input class="form-control form-control-sm js-sm-search" id="sm-search" name="search" aria-label="Search Legislature" aria-describedby="searchButton" placeholder="Search..." type="text">
+
+                                        <div class="input-group-append">
+                                            <button class="js-search-sm-btn btn btn-darkgray btn-sm" type="button" id="searchButton" alt="Search Button"><i class="fa fa-search"></i><span class="sr-only sr-only-focusable">Search</span></button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div id="bannerImage" class="leg-banner img-joint">
+                <div class="position-relative h-100">
+                    <div class="leg-title-container pl-0">
+                        <div class="container">
+
+                            <a id="ctl00_leg_title_text" class="leg-title-text text-white" href="/">Minnesota State Legislature</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav id="sub-nav" class="navbar navbar-expand-md navbar-joint bg-joint">
+                <div class="container">
+                    <div class="d-block ml-0">
+                        <button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-target="#navbarNav" data-toggle="collapse" type="button"><span class="navbar-toggler-icon"></span></button>
+                        
+                    </div>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <div id="ctl00_Panel_leg_nav" style="width: 100%; display: inline; color: rgba(255, 255, 255, 0.875);">
+	
+                            
+<!--The Legislature is adjourned until noon, Tuesday, February 17, 2026. --> 
+The Legislature is adjourned sine die.
+<!--The 2025 Special Session convened on June 9, 2025 at 10am. -->
+<!--The Legislature is in session. -->
+<!-- The 94th legislative session convenes at 12:00 noon, Tuesday, January 14, 2025.-->
+
+</div>
+
+                        
+                        <!--panel_lrl_nav-->
+                        <ul class="navbar-nav ml-auto mr-3">
+                            
+                            <li class="nav-item" data-toggle="tooltip" data-placement="bottom" title="Email">
+                                <a class="nav-link" href="https://www.leg.mn.gov/leg/comments.aspx" aria-label="Email"><i aria-label="Email" class="far fa-lg fa-envelope"></i></a>
+                            </li>
+                            <li class="nav-item" data-toggle="tooltip" data-placement="bottom" title="Print">
+                                <a class="nav-link" href="javascript:window.print();" aria-label="Print"><i aria-label="Print" class="fas fa-lg fa-print"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </nav>
+
+            <!--END NAV-->
+            <!--startindex-->
+
+            <!--MAIN CONTENT-->
+            <div id="legContainerMain" class="container pb-5" tabindex="-1">
+                
+
+                 
+
+                <style>
+                    .horizontal-marked-list {
+                        display: flex;
+                        list-style: none;
+                        padding: 12px 0;
+                        margin: 0;
+                    }
+
+                        .horizontal-marked-list li {
+                            margin-right: 0.5em;
+                            position: relative;
+                        }
+
+                            /* Add marker after each item except the last */
+                            .horizontal-marked-list li::after {
+                                content: ">";
+                                margin-left: 0.5em;
+                            }
+
+                            .horizontal-marked-list li:last-child::after {
+                                content: "";
+                            }
+
+                            
+
+                </style>
+
+              
+                <ol id="ctl00_SiteMapOL" class="horizontal-marked-list"><li><a href="/leg.aspx">Legislature</a></li><li>Calendar</li></ol>
+
+
+                <!--INCLUDE FILE-->
+                
+    <div id="div_leaving" style="position: absolute; left: 40%; top: 400px; width: 100px; height: 100px; background-color: white; opacity: 1; display: none;">
+        <img class="d-none" src="/img/ajax-loader.gif" /></div>
+    <div class="row leg-row-print-full">
+        <div class="col-xl-9 leg-col-print-12">
+            <!-- begin column -->
+
+            <div id="cal_main">
+
+                <h1 id="ctl00_Main_h1_cal">Combined Legislative Meeting Calendar - 3/17/2026</h1>
+                
+
+       <div id="ctl00_Main_panel_tomorrow" class="text-center pb-3 d-lg-none">
+	
+           <a id="ctl00_Main_HyperLink_tomorrow" class="lrl_show_leaving btn border-dark btn-light btn-sm" href="cal?d1=3/18/2026">Next Day</a>
+            <a href="/cal.aspx?type=week" class="lrl_show_leaving btn border-dark btn-light btn-sm">Next Seven Days</a>
+        
+</div>
+
+                <h2 class="mb-4">
+                    Tuesday, March 17, 2026</h2>
+
+                <a id="ctl00_Main_HyperLink1" class="leg_HiddenNonmobile" href="#calendar_anchor" style="display: none;">Jump to calendar</a>
+                <input type="hidden" name="ctl00$Main$HiddenField_type" id="ctl00_Main_HiddenField_type" value="day" />
+                <input type="hidden" name="ctl00$Main$HiddenField_d1" id="ctl00_Main_HiddenField_d1" value="3/17/2026" />
+                <input type="hidden" name="ctl00$Main$HiddenField_d2" id="ctl00_Main_HiddenField_d2" />
+                <input type="hidden" name="ctl00$Main$HiddenField_format" id="ctl00_Main_HiddenField_format" />
+                <input type="hidden" name="ctl00$Main$HiddenField_guid" id="ctl00_Main_HiddenField_guid" value="64ce6150-8458-4a17-a911-3a205b0c35ba" />
+
+                <div id="ctl00_Main_Panel_quick" class="d-print-none">
+	
+                    <h3 id="show_comm_time" class="text-primary" style="cursor: pointer; text-decoration: underline;"><i class="fas fa-calendar-alt fa-2x mr-2"></i>Hide quick calendar</h3>
+
+
+                    <div id="ctl00_Main_Panel_comm_time">
+		
+                        <div id="div_comm_time">
+                            <table class='table  table-hover table-sm cal_data_table '><tr><thead><th scope='col' style='width:160px;'>Time</th><th scope='col'   style='width:80px;'>Body</th><th scope='col'  >Committee</th></tr></thead><tr><td>8:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39466'>Commerce Finance and Policy</a> </td></tr><tr><td>8:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39462'>Human Services Finance and Policy</a> </td></tr><tr><td>8:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39459'>State Government Finance and Policy</a> </td></tr><tr><td>8:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39455'>Workforce, Labor, and Economic Development Finance and Policy</a> </td></tr><tr><td>8:30 AM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19748'>Education Finance</a> </td></tr><tr><td>8:30 AM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19783'>Health and Human Services</a> </td></tr><tr><td>10:00 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39480'>Rules and Legislative Administration</a> </td></tr><tr><td>10:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39415'>Capital Investment</a> </td></tr><tr><td>10:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39454'>Judiciary Finance and Civil Law</a> </td></tr><tr><td>10:15 AM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39463'>Taxes</a> </td></tr><tr><td>11:00 AM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19793'>Senate Floor Session</a> </td></tr><tr><td>12:30 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19762'>Commerce and Consumer Protection</a> </td></tr><tr><td>12:30 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19778'>Housing and Homelessness Prevention</a> </td></tr><tr><td>12:30 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19777'>State and Local Government</a> </td></tr><tr><td>1:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39446'>Education Finance</a> </td></tr><tr><td>1:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39441'>Energy Finance and Policy</a> </td></tr><tr><td>1:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39449'>Environment and Natural Resources Finance and Policy</a> </td></tr><tr><td>1:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39467'>Higher Education Finance and Policy</a> </td></tr><tr><td>3:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39453'>Children and Families Finance and Policy</a> </td></tr><tr><td>3:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39447'>Education Policy</a> </td></tr><tr><td>3:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39468'>Housing Finance and Policy</a> </td></tr><tr><td>3:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39450'>Public Safety Finance and Policy</a> </td></tr><tr><td>3:00 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19752'>Capital Investment</a> </td></tr><tr><td>3:00 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19781'>Elections</a> </td></tr><tr><td>3:00 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19779'>Environment, Climate, and Legacy</a> </td></tr><tr><td>3:00 PM</td><td>Senate</td><td><a class='cal_anchor_link text-senate' href='#s_19788'>Higher Education</a> </td></tr><tr><td>5:00 PM</td><td>House</td><td><a class='cal_anchor_link text-house' href='#h_39482'>Transportation Finance and Policy</a> </td></tr><tr><td>5:30 PM</td><td></td><td><a class='cal_anchor_link text-joint' href='#c_2250'>Legislative Commission on Pensions and Retirement</a> </td></tr></table>
+                        </div>
+                    
+	</div>
+                    <!--Panel_comm_time-->
+
+
+
+
+                
+</div>
+                
+       
+
+                
+                <!--Panel_comm_time-->
+
+
+
+
+
+
+                
+
+
+                
+                
+                <a id="calendar_anchor"></a>
+                <div class='time_divider bg-light'>8:15 AM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39466'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Commerce Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39462'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Human Services Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39459'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>State Government Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39455'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Workforce, Labor, and Economic Development Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>8:30 AM</div><div class='card border-dark senate_item cal_item ml-lg-3' id='s_19748'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Education Finance</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19783'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Health and Human Services</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>10:00 AM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39480'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Rules and Legislative Administration</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>10:15 AM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39415'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Capital Investment</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39454'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Judiciary Finance and Civil Law</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39463'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Taxes</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>11:00 AM</div><div class='card border-dark senate_item cal_item ml-lg-3' id='s_19793'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Senate</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>12:30 PM</div><div class='card border-dark senate_item cal_item ml-lg-3' id='s_19762'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Commerce and Consumer Protection</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19778'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Housing and Homelessness Prevention</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19777'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>State and Local Government</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>1:00 PM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39446'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Education Finance</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39441'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Energy Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39449'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Environment and Natural Resources Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39467'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Higher Education Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>3:00 PM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39453'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Children and Families Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39447'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Education Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39468'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Housing Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark house_item cal_item ml-lg-3' id='h_39450'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Public Safety Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19752'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Capital Investment</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19781'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Elections</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19779'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Environment, Climate, and Legacy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='card border-dark senate_item cal_item ml-lg-3' id='s_19788'>
+ <div class='card-header'>
+<span class='float-right'>Senate</span>
+<h3>Higher Education</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>5:00 PM</div><div class='card border-dark house_item cal_item ml-lg-3' id='h_39482'>
+ <div class='card-header'>
+<span class='float-right'>House</span>
+<h3>Transportation Finance and Policy</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+<div class='time_divider bg-light'>5:30 PM</div><div class='card border-dark comm_item cal_item ml-lg-3' id='c_2250'>
+ <div class='card-header'>
+<h3>Legislative Commission on Pensions and Retirement</h3>
+   </div> 
+ <div><img src='/img/ajax-loader.gif' width='30px' height='30px' class='ml-6' alt='loading meeting deetails icon' style='vertical-align:middle;margin-left:20px;'/><span class='font-weight-bold ml-3 font-italic'>Loading Details...</span></div>
+   </div> 
+
+
+
+            </div>
+            <!--cal_main-->
+
+            <a id="cal_link_top" style="display: none;" href="#cal_main" class="float-right btn btn-outline-joint btn-sm">Top</a>
+
+        </div>
+        <!--end 3/4 column-->
+
+        <div class="col-xl-3 d-print-none">
+            <!-- begin column -->
+
+            <div id="ctl00_Main_calendar_div" class="center hide_in_print d-print-none" todaydaystyle-bordercolor="#009900">
+
+                <input type="hidden" name="ctl00$Main$HiddenField_selecteddate" id="ctl00_Main_HiddenField_selecteddate" value="3/17/2026" />
+
+                
+<script type="text/javascript">
+    //function pageLoad() {
+    //    $(".cal_cal_datepicker").datepicker(); // Will run at every postback/AsyncPostback
+    //}
+
+    $(document).ready(function () {
+
+
+        function doLeaving() {
+            $('#cal_main').addClass('lrl_opacity_inactive');
+            $('#div_leaving').show();
+
+        };
+
+        var strCalDate = getParameterByName('d1');
+        var strCalDate2 = getParameterByName('d2');
+        var strType = getParameterByName('type');
+
+        if (strType === 'range') {
+            $('#ctl00_Main_combined_calendar_TextBox_Date_1').val(strCalDate);
+            $('#ctl00_Main_combined_calendar_TextBox_Date_2').val(strCalDate2);
+        };
+
+        if (strCalDate === '') {
+            strCalDate = $.datepicker.formatDate('mm/dd/yy', new Date());
+
+        };
+
+        $(".cal_cal_datepicker").datepicker();
+
+
+
+        //console.log(strCalDate);
+        $('#datepicker').datepicker('setDate', strCalDate);
+
+
+        $("#datepicker").datepicker({
+            changeMonth: true,
+            changeYear: true,
+            minDate: new Date(2011, 1 - 1, 1),
+            maxDate: "+1y +6m",
+            defaultDate: strCalDate,
+            onSelect: function (date, inst) {
+                //https://stackoverflow.com/questions/6056287/jquery-ui-datepicker-prevent-refresh-onselect
+                //This is the important line.
+                //Setting this to false prevents the redraw.
+                inst.inline = false;
+
+                //The remainder of the function simply preserves the 
+                //highlighting functionality without completely redrawing.
+
+                //This removes any existing selection styling.
+                $(".ui-datepicker-calendar .ui-datepicker-current-day").removeClass("ui-datepicker-current-day").children().removeClass("ui-state-active");
+
+                //This finds the selected link and styles it accordingly.
+                //You can probably change the selectors, depending on your layout.
+                $(".ui-datepicker-calendar TBODY A").each(function () {
+                    if ($(this).text() == inst.selectedDay) {
+                        $(this).addClass("ui-state-active");
+                        $(this).parent().addClass("ui-datepicker-current-day");
+                    }
+                });
+                var the_date = $('#datepicker').val();
+                //console.log(the_date);
+                doLeaving();
+
+                window.location.href = window.location.origin + "/cal?d1=" + the_date;
+            }
+        });
+        //gets rid of todays formatting
+        $('.ui-state-highlight').removeClass('ui-state-highlight');
+
+
+
+        $("#datepicker").datepicker("option", "prevText", "");
+        $("#datepicker").datepicker("option", "nextText", "");
+
+        $("#datepicker").on("change", function (e) {
+            //  var myDate = new Date().toTimeString().replace(/.*(\d{2}:\d{2}:\d{2}).*/, "$1");
+            //e.preventDefault();
+            //e.stopPropagation();
+            //console.log('onchange');
+            e.inline = false;
+
+            var the_date = $('#datepicker').val();
+            //console.log(the_date);
+
+
+            window.location.href = window.location.origin + "/cal?d1=" + the_date;
+        });
+
+
+
+
+
+
+    });                            //document ready
+</script>
+
+
+
+<div id="ctl00_Main_combined_calendar_Panel_cal_links" class=" mb-3  text-center">
+	
+    <div class="">
+        <h2 id="ctl00_Main_combined_calendar_cal_asx_h2">Select a date</h2>
+
+        <div id="datepicker" style="font-size: 1em; display: inline-block;"></div>
+
+        <div class="text-center mt-2">
+            <a href="/cal.aspx" class="lrl_show_leaving btn border-dark btn-light btn-sm">Today</a>
+            <a href="/cal.aspx?type=week" class="lrl_show_leaving btn  border-dark btn-light btn-sm">Next Seven Days</a>
+        </div>
+        <div class="text-center mt-2">
+            <a href="/cal.aspx?type=all" class="lrl_show_leaving btn  border-dark btn-light btn-sm">All Upcoming Meetings</a>
+        </div>
+
+
+        <div id="ctl00_Main_combined_calendar_UpdatePanel1">
+		
+                <div id="div_range_search">
+                    <div style="text-align: left; margin: 16px 0 4px 4px;">
+                        <span id="ctl00_Main_combined_calendar_label_dr"><b>Date Range:</b></span>
+                    </div>
+                    <label class="sr-only" for="ctl00_Main_combined_calendar_TextBox_Date_1">Start Date</label>
+                    <input name="ctl00$Main$combined_calendar$TextBox_Date_1" type="text" id="ctl00_Main_combined_calendar_TextBox_Date_1" class="form-control form-control-sm d-inline cal_cal_datepicker" style="position: relative; z-index: 100000;" />
+                    to 
+                  <label class="sr-only" for="ctl00_Main_combined_calendar_TextBox_Date_2">End Date</label>
+                    <input name="ctl00$Main$combined_calendar$TextBox_Date_2" type="text" id="ctl00_Main_combined_calendar_TextBox_Date_2" class="form-control form-control-sm d-inline cal_cal_datepicker" style="position: relative; z-index: 100000;" />
+                    <input type="image" name="ctl00$Main$combined_calendar$btn_cal_range" id="ctl00_Main_combined_calendar_btn_cal_range" class="btn_cal_range" src="/img/icon_search.png" alt="Search dates" />
+                    
+                </div>
+                <!--date range-->
+            
+	</div>
+
+
+    </div>
+
+
+  
+
+<div class="d-print-none  border border-joint rounded p-3 mt-3">
+    The 2027-2028 session will convene on January 12, 2027. For adjournment information see this <a href='https://www.leg.mn.gov/leg/faq/faq?id=88'>session FAQ</a>.
+    </div>
+
+
+</div>
+<!--Panel_cal_links-->
+
+
+
+
+                <hr />
+                   
+  <div class="d-print-none  border border-joint rounded pt-3 px-3 pb-1 mt-3 d-none">
+   <p>Eid break begins on Thursday, March 19, 2026 at 8:00am. Legislative activities resume on Friday, March 20 at 8:00am (may change based on religious tradition).</p>
+        <p class="pb-0">
+The Easter/Passover break begins on Friday, March 27 at 5:00pm. Legislative activities resume on Tuesday, April 7 at 8:00am.</p>
+    </div>
+
+			   
+                <h3 class="">Search
+                </h3>
+
+                <div class="form-row">
+                    <div class="col-lg-10">
+                        <label class="sr-only" for="cal-search-input">Search</label>
+                        <input type="text" class="form-control form-control-sm mb-2" id="cal-search-input" placeholder="Search">
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="btn btn-sm btn-joint" id="cal_search_btn">GO</div>
+                    </div>
+                </div>
+
+
+                <div id="leg-searchcal-subs" class="ml-4 mt-2">
+                    <div class="row">
+                        <div class="col-lg-6 pr-0">
+                            <!-- begin column -->
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" checked="checked" type="checkbox" value="all" id="search-chk-cal-all">
+                                <label class="form-check-label" for="search-chk-cal-all">
+                                    All
+                                </label>
+                            </div>
+                              <div class="form-check">
+                                    <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2025-2026" type="checkbox" value="138" id="search-chk-cal-2025">
+                                    <label class="form-check-label" for="search-chk-cal-2025">
+                                        2025-2026
+                                    </label>
+                                </div>
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2023-2024" type="checkbox" value="103" id="search-chk-cal-2023">
+                                <label class="form-check-label" for="search-chk-cal-2023">
+                                    2023-2024
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2021-2022" type="checkbox" value="101" id="search-chk-cal-2021">
+                                <label class="form-check-label" for="search-chk-cal-2021">
+                                    2021-2022
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2019-2020" type="checkbox" value="81" id="search-chk-cal-2019">
+                                <label class="form-check-label" for="search-chk-cal-2019">
+                                    2019-2020
+                                </label>
+                            </div>
+                        </div>
+                        <!--col-->
+                        <div class="col-lg-6 pr-0">
+                            <!-- begin column -->
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2017-2018" type="checkbox" value="82" id="search-chk-cal-2017">
+                                <label class="form-check-label" for="search-chk-cal-2017">
+                                    2017-2018
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2015-2016" type="checkbox" value="83" id="search-chk-cal-2015">
+                                <label class="form-check-label" for="search-chk-cal-2015">
+                                    2015-2016
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2013-2014" type="checkbox" value="84" id="search-chk-cal-2013">
+                                <label class="form-check-label" for="search-chk-cal-2013">
+                                    2013-2014
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input leg-search-checkbox" data-checkboxtype="cal" data-years="2011-2012" type="checkbox" value="85" id="search-chk-cal-2011">
+                                <label class="form-check-label" for="search-chk-cal-2011">
+                                    2011-2012
+                                </label>
+                            </div>
+                        </div>
+                        <!--col-->
+                    </div>
+                    <!--row-->
+                </div>
+                <!-- leg-searchcal-subs-->
+
+
+
+
+             
+
+
+                <div class="d-print-none text-center">
+                    This calendar displays meetings that are listed on the House and Senate calendar pages. 
+           This includes meetings from the
+                    <a id="ctl00_Main_HyperLink_House_2" href="https://www.house.leg.state.mn.us/Schedules/3172026" style="font-weight: normal; text-decoration: underline;">House</a>
+                    (2007-present), the
+                    <a id="ctl00_Main_HyperLink_Senate_2" href="https://www.senate.mn/schedule/senate/" style="font-weight: normal; text-decoration: underline;">Senate</a>
+                    (2009-present), and the <a href="http://www.commissions.leg.state.mn.us/depts.htm" style="font-weight: normal; text-decoration: underline;">Commissions, Joint Committees and Task
+               Forces and Working Groups</a> (2011-present). 
+ 
+                </div>
+                <!--cal_info-->
+
+            </div>
+            <!--calendar_div-->
+
+            <div class="d-print-none mt-5 pt-2" style="border-top: 2px solid #E0E0E0;">
+                <img src='/img/widescreen-tv-xxl_38.png' alt="Live Video Icon" style="float: left; margin: 0 6px 0 0;" />
+                <img src='/img/audio.png' alt="Live Audio Icon" style="float: left; margin: 0 6px 0 0;" />
+                The "Live Video" and "Live Audio" links will open a window to 
+             the live broadcast on the correct date and time of the House meeting. For Senate audio and video, visit the <a href="http://www.senate.mn/media/" class="b">Senate Media page</a>.   
+            </div>
+
+
+        </div>
+        <!--end column-->
+
+    </div>
+    <!--row-->
+
+
+
+            </div>
+            <!-- END MAIN CONTENT-->
+            <!--stopindex-->
+            <div id="legFooter" class="leg-footer d-print-none">
+                <footer class="footer bg-light">
+                    <div class="container" style="">
+                        <div class="row pt-3 px-4">
+                            <div class="col-sm-6 col-md-3">
+                                <h5 class="title-widget text-left">About the Legislature</h5>
+                                <ul class="list-unstyled clear-margins">
+                                    <li>
+                                        <a href="https://www.lrl.mn.gov/history/">Historical Information</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.leg.mn.gov/leg/jobs.aspx">Employment/Internships</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.leg.mn.gov/leg/faq/faq.aspx?subject=14">Visiting the Capitol</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="https://www.lcc.mn.gov/diversity-and-inclusion/accessibility/">Accessibility</a>
+                                    </li>
+                                    <li>
+                                        <a href="https://www.leg.mn.gov/leg/faq/faq.aspx">Frequently Asked Questions</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <h5 class="title-widget text-left">Contact Your Legislator</h5>
+                                <ul class="list-unstyled clear-margins">
+                                    <li class="mt-2"><a href="http://www.gis.leg.mn/OpenLayers/districts/">Who Represents Me?</a></li>
+                                    <li><a href="http://www.house.leg.state.mn.us/members/hmem.asp">House Members</a></li>
+                                    <li><a href="http://www.senate.leg.state.mn.us/members/index.php">Senators</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <h5 class="title-widget text-left">General Contact</h5>
+                                <ul class="list-unstyled clear-margins">
+                                    <li class="mt-2">Contact a legislative librarian:</li>
+                                    <li><a href="tel:651-296-8338" class="d-lg-none">(651) 296-8338</a><span class="d-none d-lg-inline">(651) 296-8338</span> or <a href="https://www.lrl.mn.gov/comments.aspx">Email</a></li>
+                                    <li class="mt-2"><a href="https://www.leg.mn.gov/leg/legdir.aspx">Phone Numbers</a></li>
+                                    <li><a href="https://www.lrl.mn.gov/comments.aspx">Submit website comments</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6 col-md-3">
+                                <h5 class="title-widget">Get Connected</h5>
+                                <ul class="list-unstyled clear-margins">
+                                    <li><a href="http://www.house.mn/hinfo/news.asp">House News</a></li>
+                                    <li><a href="http://www.senate.leg.state.mn.us/media/">Senate News</a></li>
+                                    <li><a href="https://www.leg.mn.gov/mybills/">MyBills</a></li>
+                                    <li><a href="https://www.leg.mn.gov/leg/elists.aspx">Email Updates &amp; RSS Feeds</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                <div class="row  mx-0">
+                    <div class="col-12 bg-dark">
+                        <div class="text-center text-light py-1 leg-subfooter">
+                            Minnesota State Legislature</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- container.fluid (from top) -->
+        <script src="/js/jquery-ui-1.12.1.custom/jquery-ui.min.js">
+        </script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js">
+        </script>
+        <script src="/node_modules/bootstrap/dist/js/bootstrap.min.js">
+        </script>
+
+
+
+
+
+        
+        <!--panel_google_leg-->
+
+        
+        <!--panel_google_lrlg-->
+
+
+
+
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("ctl00_ctl14_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();//]]>
+</script>
+</form>
+</body>
+</html>
+
+

@@ -1,0 +1,32 @@
+{
+  "list": [
+    {
+      "bid_id": 901,
+      "category": "Equipment and Vehicles",
+      "title": "Example Fairway Mower",
+      "summary": "ADVERTISEMENT FOR BIDS    CITY OF EXAMPLE VALLEY, MINNESOTA   Sealed bids will be received until 2:00 p.m., (CST) Monday, December 7, 2099, at the office of the City Clerk...",
+      "status": "Open",
+      "closes": "12/7/2099 2:00 PM"
+    },
+    {
+      "bid_id": 902,
+      "category": "Streets, Pathways, & Utilities",
+      "title": "City Project 2099-105 Street Improvements",
+      "summary": "ADVERTISEMENT FOR BIDS  Sealed bids will be received electronically through Quest CDN...",
+      "status": "Closed",
+      "closes": "5/5/2099 10:00 AM"
+    }
+  ],
+  "details": [
+    {
+      "bid_id": 902,
+      "bid_number": "City Project 2099-105",
+      "bid_title": "City Project 2099-105 Street Improvements",
+      "category": "Streets, Pathways, & Utilities",
+      "status": "Closed",
+      "description_html": "<p>ADVERTISEMENT FOR BIDS</p><p>Sealed bids will be received electronically through Quest CDN until 10:00 a.m. on May 5, 2099. The Quest CDN project number is 99999999.</p>",
+      "publication": "4/10/2099 1:00 AM",
+      "closing": "5/5/2099 10:00 AM"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source": "POST https://transport.dot.state.mn.us/PostLetting/Abstract.aspx (ASP.NET postbacks: ctl00$MainContent$drpLettingYear=2026, ctl00$MainContent$drpLettingMonth=All, ctl00$MainContent$btnByLettingYear=Go!), read in a Playwright browser",
+  "fetched_at": "2026-12-06T18:42:08Z",
+  "note": "First 3 of 143 rows ('Total number of record(s) found = 143'), grid ctl00$MainContent$gvabstractMenu, 10 rows a page, paged with __doPostBack('ctl00$MainContent$gvabstractMenu','Page$<n>'). The 11/04/2026 letting alone returned 1 row (260124).",
+  "columns": ["Letting Date", "View Abstract (CSV)", "Contract Id", "S.P Number", "District", "Posted Date", "Job Description"],
+  "rows": [
+    ["01/28/2026", "abstractCSV.aspx?ContractId=260002", "260002", "0416-55", "Bemidji", "02/27/2026", "0416-55 (TH 197=72) RAISE 0426(012) In Beltrami County on TH 197 From 1650' West of TH 71 to 600' East if Hannah Avenue NW Grading, Bituminous & Concrete Surfacing, ADA Improvements, Roundabouts, Signal, Lighting, Signing and Snow Fence 0.860 Miles"],
+    ["01/28/2026", "abstractCSV.aspx?ContractId=260004", "260004", "1305-25", "Metro", "02/24/2026", "1305-25 (TH 95=95) HSIP 1326(063) In Chisago County on TH 95 at TH 243 Grading, Concrete & Bituminous Pavement, Roundabout ADA Improvement and Lighting 0.36 Miles"],
+    ["01/28/2026", "abstractCSV.aspx?ContractId=260014", "260014", "1804-90", "Baxter", "03/02/2026", "1804-90 (TH 169=035) NHPP-PRO 0169(365) In Crow Wing County on T.H. 169 From 0.2 Miles South of C.S.A.H. 26 to Pike Avenue and on T.H. 18 From T.H. 169 to 483 Feet North of Nala Avenue Grading, Bituminous Milling and Surfacing, Full Depth Reclamation, Roundabout, ADA Improvements, Lighting, and Box Culvert 3.282 Miles"]
+  ]
+}

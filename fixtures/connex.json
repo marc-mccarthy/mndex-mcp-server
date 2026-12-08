@@ -1,0 +1,326 @@
+{
+  "listOutForBid": {
+    "data": [
+      {
+        "id": 90001,
+        "name": "CP 099-001-001      Example Road Resurfacing",
+        "appSite": "Example County, MN OneOffice",
+        "agency": "Example County, MN",
+        "state": "Minnesota",
+        "geometry": null,
+        "bidOpening": "2027-01-12T20:00:00.000Z",
+        "workTypes": "Surfacing",
+        "type": "Maintenance",
+        "bidStatus": null,
+        "number": "20271"
+      },
+      {
+        "id": 90009,
+        "name": "Sample Township Road Paving",
+        "appSite": "Sample County, OH",
+        "agency": "Sample, OH",
+        "state": "Ohio",
+        "geometry": null,
+        "bidOpening": "2027-01-14T15:00:00.000Z",
+        "workTypes": "Bituminous",
+        "type": "Road and Street",
+        "bidStatus": null,
+        "number": "OH-1"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 2, "totalRows": 2, "baseRowCount": 2 }
+  },
+  "listUpcoming": {
+    "data": [
+      {
+        "id": 90003,
+        "name": "Example Bridge Replacement",
+        "appSite": "Example County, MN OneOffice",
+        "agency": "Example County, MN",
+        "state": "Minnesota",
+        "bidOpening": "2027-03-02T16:00:00.000Z",
+        "workTypes": null,
+        "number": "SAP 099-599-001"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 1, "totalRows": 1, "baseRowCount": 1 }
+  },
+  "listAwarded": {
+    "data": [
+      {
+        "id": 90002,
+        "name": "Example Street Reconstruction",
+        "appSite": "City of Example",
+        "agency": "City of Example, MN",
+        "state": "Minnesota",
+        "geometry": null,
+        "award": "2026-05-04",
+        "completion": "2026-10-30",
+        "number": "2026-101"
+      },
+      {
+        "id": 90004,
+        "name": "CSAH 99 Safety Improvements",
+        "appSite": null,
+        "agency": "Sample County, MN",
+        "state": "Minnesota",
+        "geometry": null,
+        "award": null,
+        "completion": null,
+        "number": "2299000"
+      }
+    ],
+    "meta": { "messages": [], "resultCount": 2, "totalRows": 2, "baseRowCount": 2 }
+  },
+  "contracts": {
+    "90001": {
+      "data": {
+        "id": 90001,
+        "appUid": 501,
+        "bidvaultContractId": null,
+        "appSite": { "id": 900, "fqdn": "mn-co-example.app.rtvision.com", "name": "Example County, MN OneOffice" },
+        "agency": { "id": 900, "name": "Example County", "state": { "id": 23, "name": "Minnesota" } },
+        "number": "20271",
+        "name": "CP 099-001-001      Example Road Resurfacing",
+        "projects": "CP 099-001-001, SAP 099-601-011",
+        "bidOpening": "2027-01-12T20:00:00.000Z",
+        "award": "2027-01-20",
+        "description": "Example Road Resurfacing",
+        "constructionLocation": "Example Road from Sample Street to Test Avenue",
+        "city": "Example Township",
+        "geometry": null,
+        "highestFunding": "Local",
+        "otherProjects": null,
+        "type": { "id": 8, "name": "Maintenance" },
+        "start": "2027-01-21",
+        "constructionStart": "2027-05-01",
+        "constructionEnd": "2027-08-31",
+        "ownerName": "Engineer, Example",
+        "ownerAddress": {
+          "line1": "100 Example Drive",
+          "city": "Example",
+          "state": "MN",
+          "zipCode": "55000",
+          "country": "U.S.A.",
+          "line2": null
+        },
+        "ownerPhone": "555-555-0100",
+        "ownerFax": null,
+        "ownerEmail": "engineer@example.gov",
+        "ownerOther": null,
+        "engineerName": "Engineer, Example",
+        "engineerAddress": {
+          "line1": "100 Example Drive",
+          "city": "Example",
+          "state": "MN",
+          "zipCode": "55000",
+          "country": "U.S.A.",
+          "line2": null
+        },
+        "engineerPhone": "555-555-0100",
+        "engineerFax": null,
+        "engineerEmail": "engineer@example.gov",
+        "engineerOther": null,
+        "dbe": false,
+        "abbreviatedText": "County Highway Project\nExample, Minnesota\nSealed bids will be received until 2:00 PM on Tuesday, January 12, 2027.",
+        "fullAdUrl": "https://mn-co-example.app.rtvision.com/construction/bidding/contract?contract=501",
+        "approved": "2026-12-15",
+        "majorItems": [
+          { "id": 1, "number": "2360.509/22000", "description": "TYPE SP 9.5 WEARING COURSE MIX", "unit": "TON", "quantity": "1200" }
+        ],
+        "workTypes": [{ "workType": { "id": 11, "name": "Surfacing" } }],
+        "afterApprovalDiff": null,
+        "deletedReason": null,
+        "public": true,
+        "contractorId": null,
+        "releaseToPublic": "2026-12-15"
+      },
+      "meta": { "messages": [] }
+    },
+    "90002": {
+      "data": {
+        "id": 90002,
+        "appUid": 502,
+        "bidvaultContractId": null,
+        "appSite": { "id": 901, "fqdn": "mn-ci-example.app.rtvision.com", "name": "City of Example" },
+        "agency": { "id": 901, "name": "City of Example", "state": { "id": 23, "name": "Minnesota" } },
+        "number": "2026-101",
+        "name": "Example Street Reconstruction",
+        "projects": "2026-101",
+        "bidOpening": "2026-04-14T19:00:00.000Z",
+        "award": "2026-05-04",
+        "description": "Street and utility reconstruction",
+        "constructionLocation": null,
+        "city": null,
+        "geometry": null,
+        "highestFunding": null,
+        "otherProjects": null,
+        "type": null,
+        "start": null,
+        "constructionStart": "2026-05-15",
+        "constructionEnd": "2026-10-30",
+        "ownerName": null,
+        "ownerAddress": null,
+        "ownerPhone": null,
+        "ownerFax": null,
+        "ownerEmail": null,
+        "ownerOther": null,
+        "engineerName": null,
+        "engineerAddress": null,
+        "engineerPhone": null,
+        "engineerFax": null,
+        "engineerEmail": null,
+        "engineerOther": null,
+        "dbe": false,
+        "abbreviatedText": null,
+        "fullAdUrl": null,
+        "approved": null,
+        "majorItems": [],
+        "workTypes": [],
+        "afterApprovalDiff": null,
+        "deletedReason": null,
+        "public": true,
+        "contractorId": 7001,
+        "releaseToPublic": "2026-03-20"
+      },
+      "meta": { "messages": [] }
+    },
+    "90003": {
+      "data": {
+        "id": 90003,
+        "appUid": 503,
+        "bidvaultContractId": null,
+        "appSite": { "id": 900, "fqdn": "mn-co-example.app.rtvision.com", "name": "Example County, MN OneOffice" },
+        "agency": { "id": 900, "name": "Example County", "state": { "id": 23, "name": "Minnesota" } },
+        "number": "SAP 099-599-001",
+        "name": "Example Bridge Replacement",
+        "projects": "SAP 099-599-001",
+        "bidOpening": "2027-03-02T16:00:00.000Z",
+        "award": null,
+        "description": null,
+        "constructionLocation": null,
+        "city": null,
+        "geometry": null,
+        "highestFunding": "State",
+        "otherProjects": null,
+        "type": { "id": 3, "name": "Bridge" },
+        "start": null,
+        "constructionStart": null,
+        "constructionEnd": null,
+        "ownerName": null,
+        "ownerAddress": null,
+        "ownerPhone": null,
+        "ownerFax": null,
+        "ownerEmail": null,
+        "ownerOther": null,
+        "engineerName": null,
+        "engineerAddress": null,
+        "engineerPhone": null,
+        "engineerFax": null,
+        "engineerEmail": null,
+        "engineerOther": null,
+        "dbe": false,
+        "abbreviatedText": null,
+        "fullAdUrl": null,
+        "approved": null,
+        "majorItems": [],
+        "workTypes": [],
+        "afterApprovalDiff": null,
+        "deletedReason": null,
+        "public": true,
+        "contractorId": null,
+        "releaseToPublic": null
+      },
+      "meta": { "messages": [] }
+    },
+    "90004": {
+      "data": {
+        "id": 90004,
+        "appUid": null,
+        "bidvaultContractId": null,
+        "appSite": null,
+        "agency": { "id": 902, "name": "Sample County", "state": { "id": 23, "name": "Minnesota" } },
+        "number": "2299000",
+        "name": "CSAH 99 Safety Improvements",
+        "projects": "SP 099-699-001",
+        "bidOpening": "2026-03-03T05:30:00.000Z",
+        "award": null,
+        "description": null,
+        "constructionLocation": null,
+        "city": null,
+        "geometry": null,
+        "highestFunding": "Federal",
+        "otherProjects": null,
+        "type": { "id": 1, "name": "Road and Street" },
+        "start": null,
+        "constructionStart": null,
+        "constructionEnd": null,
+        "ownerName": null,
+        "ownerAddress": null,
+        "ownerPhone": null,
+        "ownerFax": null,
+        "ownerEmail": null,
+        "ownerOther": null,
+        "engineerName": null,
+        "engineerAddress": null,
+        "engineerPhone": null,
+        "engineerFax": null,
+        "engineerEmail": null,
+        "engineerOther": null,
+        "dbe": false,
+        "abbreviatedText": null,
+        "fullAdUrl": null,
+        "approved": null,
+        "majorItems": [],
+        "workTypes": [],
+        "afterApprovalDiff": null,
+        "deletedReason": null,
+        "public": true,
+        "contractorId": null,
+        "releaseToPublic": "2026-02-10"
+      },
+      "meta": { "messages": [] }
+    }
+  },
+  "oneOfficeContract": {
+    "data": {
+      "id": 502,
+      "number": "2026-101",
+      "name": "Example Street Reconstruction",
+      "public": true,
+      "target_start": "2026-05-15",
+      "target_end": "2026-10-30",
+      "contractor_id": 9001,
+      "connex_id": 90002
+    },
+    "meta": { "model": "construction/contract", "scope": "public" }
+  },
+  "oneOfficeOrganization": {
+    "data": {
+      "id": 9001,
+      "name": "Example Paving, Inc. [1 Sample Road, Example MN 55000]",
+      "valid": true,
+      "address_id": 4,
+      "connex_id": 7001
+    },
+    "meta": { "model": "core/organization", "scope": "formSelect", "resultCount": 1, "messages": [] }
+  },
+  "oneOfficeNotFound": {
+    "data": null,
+    "meta": {
+      "model": "core/organization",
+      "scope": "formSelect",
+      "messages": [{ "content": "Failed to find Organization id 9999", "level": "err" }]
+    }
+  },
+  "oneOfficePlanHolders": {
+    "data": [
+      { "id": 1, "contract_id": 502, "contractor_id": 9001, "valid": true, "contractor": { "id": 9001, "name": "Example Paving, Inc." } },
+      { "id": 2, "contract_id": 502, "contractor_id": 9002, "valid": true, "contractor": { "id": 9002, "name": "Sample Materials LLC" } }
+    ],
+    "meta": { "model": "construction/plan-holder", "resultCount": 2, "totalRows": 2 }
+  },
+  "oneOfficeBidTab": {
+    "data": [{ "contract_id": 502, "completed": null, "publish_bids": "no", "publish_estimate": false, "publish_abstract": false }]
+  }
+}

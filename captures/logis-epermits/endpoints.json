@@ -1,0 +1,151 @@
+{
+  "source": "logis-epermits",
+  "updatedAt": "2026-12-06T18:12:23.663Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://epermits.logis.org/default.aspx",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://epermits.logis.org/default.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://epermits.logis.org/search.aspx",
+      "query": [
+        "city"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://epermits.logis.org/search.aspx?city=mg"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_eu",
+        "_fv",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ir",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://epermits.logis.org/default.aspx",
+        "https://epermits.logis.org/search.aspx?city=ed",
+        "https://epermits.logis.org/search.aspx?city=mg"
+      ],
+      "status": 204,
+      "count": 4,
+      "contentType": "text/plain"
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/j/collect",
+      "query": [
+        "_gid",
+        "_r",
+        "_s",
+        "_slc",
+        "_u",
+        "_v",
+        "a",
+        "cid",
+        "dl",
+        "dt",
+        "gjid",
+        "jid",
+        "sr",
+        "t",
+        "tid",
+        "ul",
+        "v",
+        "vp",
+        "z"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://epermits.logis.org/default.aspx",
+        "https://epermits.logis.org/search.aspx?city=ed",
+        "https://epermits.logis.org/search.aspx?city=mg"
+      ],
+      "status": 200,
+      "count": 4,
+      "contentType": "text/plain"
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "http://www.mozilla.org/newlayout/xml/parsererror.xml",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://epermits.logis.org/default.aspx",
+        "https://epermits.logis.org/search.aspx?city=mg"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://ampcid.google.com/v1/publisher:getClientId",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://epermits.logis.org/default.aspx",
+        "https://epermits.logis.org/search.aspx?city=mg"
+      ],
+      "count": 2
+    }
+  ]
+}

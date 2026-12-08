@@ -1,0 +1,60 @@
+{
+  "openEvents": [
+    {
+      "eventName": "BID-PW-Example Street Resurfacing",
+      "businessUnit": "City of Minneapolis",
+      "eventId": "0000009901",
+      "eventFormat": "Sell",
+      "eventType": "RFx",
+      "comEventType": "Formal Bid",
+      "endsIn": "2 days",
+      "startDate": "01/05/2027 09:00 AM CST",
+      "endDate": "02/02/2027 02:00 PM CST"
+    },
+    {
+      "eventName": "RFP - IT - Example Records System",
+      "businessUnit": "City of Minneapolis",
+      "eventId": "0000009902",
+      "eventFormat": "Sell",
+      "eventType": "RFx",
+      "comEventType": "RFP",
+      "endsIn": "",
+      "startDate": "01/10/2027 08:00 AM CST",
+      "endDate": "02/15/2027 02:00 PM CST"
+    }
+  ],
+  "futureOpportunities": [
+    { "section": "Calls for Bids (CFBs)", "eventName": "Example Bridge Repair and Painting", "releaseDate": "January 2027" },
+    { "section": "Requests for Proposals (RFPs)", "eventName": "RFP for Example Consulting Services", "releaseDate": "February 2027" }
+  ],
+  "bidTabulations": [
+    {
+      "title": "Bid Tab Event 9901 - PW - Example Street Resurfacing",
+      "week": "January 26 - January 30",
+      "href": "/media/-www-content-assets/documents/bid-tabulations/Bid-Tab-Event-9901---PW---Example-Street-Resurfacing.pdf",
+      "pdf": {
+        "project": "PW - Example Street Resurfacing",
+        "event": "9901",
+        "bidOpeningDate": "January 28, 2027",
+        "buyer": "Example Buyer",
+        "lastUpdated": "1/28/2027",
+        "bids": [
+          {
+            "name": "EXAMPLE PAVING, INC.",
+            "description": "Example Street Resurfacing per specification and other project documents.",
+            "uom": "LMP",
+            "quantity": "1.00",
+            "totalCost": "$1,234,567.00"
+          },
+          {
+            "name": "SAMPLE CONSTRUCTION, LLC",
+            "description": "Example Street Resurfacing per specification and other project documents.",
+            "uom": "LMP",
+            "quantity": "1.00",
+            "totalCost": "$1,300,000.50"
+          }
+        ]
+      }
+    }
+  ]
+}

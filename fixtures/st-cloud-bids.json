@@ -1,0 +1,35 @@
+{
+  "list": [
+    {
+      "bid_id": 901,
+      "category": "City Facilities",
+      "title": "Example Building Remodel",
+      "bid_no": "99999999",
+      "status": "Closed",
+      "closes": "7/16/2099 2:00 PM"
+    },
+    {
+      "bid_id": 902,
+      "category": "Requests for Proposals/Qualifications",
+      "title": "Example Mowing Services 2099-2101",
+      "bid_no": null,
+      "status": "Awarded",
+      "closes": "2/28/2099 11:59 PM"
+    }
+  ],
+  "details": [
+    {
+      "bid_id": 901,
+      "bid_number": "99999999",
+      "bid_title": "Example Building Remodel",
+      "category": "City Facilities",
+      "status": "Closed",
+      "description_html": "<p>Digital copies of the Contract Documents can be obtained at QuestCDN.com by inputting QuestCDN project number 99999999.</p>",
+      "publication": "6/26/2099 1:15 PM",
+      "closing": "7/16/2099 2:00 PM",
+      "submittal_information": "Sealed Envelope Only",
+      "contact_person": "Example Planner<BR>Example City<BR>100 Example St.<BR>Example, MN 00000<BR>(555) 555-0100",
+      "related_documents": []
+    }
+  ]
+}

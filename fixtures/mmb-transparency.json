@@ -1,0 +1,4 @@
+{
+  "contractsCsv": "Contract Id,Start Date,End Date,Contract Type,Payee,Total Contract Amount,Drill,Contract Id,Agency\n0000900001,2026-07-01 00:00:00,2027-06-30 00:00:00,PT - Prof/Tech Services Contract,EXAMPLE CONSULTING LLC,25000,Payments,0000000000000000000900001,Example Board\n0000900002,2025-05-26 00:00:00,2027-05-25 00:00:00,ALP - Agency Service Contract,\"SAMPLE BUILDERS, INC\",207033.12,Payments,0000000000000000000900002,Admin - Facilities Management\n0000900003,2026-01-01 00:00:00,2026-12-31 00:00:00,Master Prof/Tech Work Order,DEMO CORPS OF MINNESOTA & IOWA,0,Payments,0000000000000000000900003,Natural Resources Department\n0000900004,2013-04-15 00:00:00,2013-12-31 00:00:00,RECS - Commerical Real Estate Lease,TEST PARKING LLC,1.5,Payments,0000000000000000000900004,Example Board\n",
+  "paymentsByPayeeCsv": "Payee,Payment Amount\n EXAMPLE SENIOR LIVING LLC,1924520.47\n#1 SAMPLE SAFETY INC,8360\n\"DEMO PAVING, INC\",54915.59\nDOE JANE,710\n"
+}

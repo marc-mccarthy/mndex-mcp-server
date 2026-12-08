@@ -1,0 +1,365 @@
+{
+  "source": "ramsey-county-opportunities",
+  "updatedAt": "2026-12-06T11:24:49.083Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://cdn.weglot.com/projects-settings/0dd01dd46e07b593cf78209a175e57e55.json",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://content.ramseycountymn.gov/api/alerts/www",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en.json",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses.json",
+      "query": ["slug"],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county.json",
+      "query": ["slug"],
+      "foundIn": ["network"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/_next/data/fdf715e68fe4d29f7337675503343dde4493246d/en/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence.json",
+      "query": ["slug"],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county"],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": ["network"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ramseycountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.7658049448407306:1796553321:o2oGcDbndVHqzv9zJc57hUH0N2ruE97IVRr1t7c9Zss/a65aecf82df8efcf",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county"],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.ramseycountymn.gov/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.7658049448407306:1796553321:o2oGcDbndVHqzv9zJc57hUH0N2ruE97IVRr1t7c9Zss/a65aed2aafe7e895",
+      "query": [],
+      "foundIn": ["network"],
+      "pages": ["https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://api/",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://assets.us.recollect.net/api/widget.js",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://browser-intake-datadoghq.com/api/v2/logs",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js",
+      "query": ["callback", "features", "version"],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://content.ramseycountymn.gov/api/alerts/www",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://search-api.swiftype.com/api/v1/public/engines/search.json",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.google.com/maps/embed/v1/place",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.google.com/maps/search/",
+      "query": ["api", "query"],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/exit-preview",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/flush-global-data",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/preview",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/revalidate",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/search/archived-documents",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/search/articles",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/search/documents",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/search/events",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.ramseycountymn.gov/api/search/events/date",
+      "query": [],
+      "foundIn": ["script"],
+      "pages": [
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county",
+        "https://www.ramseycountymn.gov/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence"
+      ],
+      "count": 2
+    }
+  ]
+}

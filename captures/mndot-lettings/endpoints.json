@@ -1,0 +1,178 @@
+{
+  "source": "mndot-lettings",
+  "updatedAt": "2026-12-06T18:42:24.400Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.dot.state.mn.us/bidlet/postletting.html",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/dhs/people-we-serve/children-and-families/services/refugee-programs/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mdva/resources/familyassistance/911-service-bonus.jsp",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mnit/search/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://mn.gov/mnit/services/",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://transport.dot.state.mn.us/PostLetting/Abstract.aspx",
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://translate.googleapis.com/element/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.dot.state.mn.us/bidlet/postletting.html"
+      ],
+      "count": 1
+    }
+  ]
+}

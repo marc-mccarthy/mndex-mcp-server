@@ -1,0 +1,31 @@
+{
+  "source": "https://www.ahschools.us/purchasing",
+  "fetched_at": "2026-12-06T19:03:22Z",
+  "method": "playwright-cli snapshot of the Request for bids list (Request for quotes, proposals and information: \"No post to display.\")",
+  "request_for_bids": [
+    {
+      "title": "#27010B MSFBG Bid #1 - Non-Food Items Rebid",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27028b-blaine-high-school-and-anoka-high-school-serving-equipment-1796159436672"
+    },
+    {
+      "title": "#27009B MSFBG Bid #2 Food & Beverage Items",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27009b-msfbg-bid-2-food-beverage-items"
+    },
+    {
+      "title": "#27024B A-H Firewall Appliance & Support - ERATE FY 2027",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27024b-a-h-firewall-appliance-support-erate-fy-2027"
+    },
+    {
+      "title": "#27029B Jackson Middle School Skylight Replacement",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27029b-jackson-ms-skylight-replacement"
+    },
+    {
+      "title": "#27028B Blaine High School and Anoka High School Serving Equipment",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27028b-blaine-high-school-and-anoka-high-school-serving-equipment"
+    },
+    {
+      "title": "#27027B Jackson Middle School 2027 HVAC Replacement",
+      "url": "https://www.ahschools.us/services/purchasing/individual/~board/services-purchasing-request-for-bids/post/27027b-jackson-middle-school-2027-hvac-replacement"
+    }
+  ]
+}

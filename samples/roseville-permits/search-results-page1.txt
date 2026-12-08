@@ -1,0 +1,16 @@
+Roseville Accela Citizen Access, Building module, default search (start 12/06/2024, end 12/06/2026),
+fetched 2026-12-06 in Playwright. "100+ Record results", "Showing 1-10 of 100+".
+Columns: Permit Number | Permit Type | Status | Date | Address | Description | Expiration Date
+
+M26-0816 | Residential Mechanical | Submitted | 12/06/2026 | 534 Lovell Ave W Unit 7 | Replace furnace, air conditioner, water heater | 12/06/2026
+E26-1231 | Residential Electrical | Ready to Issue | 12/05/2026 | 2562 Grotto St N | Ext Electrical - Resided Home | 12/05/2026
+B26-3159 | Residential Fence | Submitted | 12/05/2026 | 1645 Rose Pl W | Request to build fence along back of property ... (long free text) | 12/05/2026
+M26-0815 | Residential Mechanical | Submitted | 12/05/2026 | 1062 Lovell Ave W | Replace AC with Heat Pump | 12/05/2026
+B26-3158 | Residential Alteration | Submitted | 12/05/2026 | 2246 Dellwood St N | Finishing a basement bedroom and walk in closet including the framing of two exterior walls | 12/05/2026
+B26-3157 | Residential Siding | Submitted | 12/04/2026 | 2474 Brenner St W | repair/replace siding | 17SQ | 31K estimate | Res- House and attached garage | 12/04/2026
+E26-1229 | Residential Electrical | Issued | 12/04/2026 | 764 County Road B2 W | Install new lighting in the basement living room. Add 50A 20 space sub panel in the garage | 06/02/2027
+P26-0575 | Residential Plumbing | Issued | 12/04/2026 | 1841 Draper Dr W | Kitchen sink & dishwasher hook up ... | 06/02/2027
+B26-3155 | Residential Siding | Issued | 12/04/2026 | 950 Shryer Ave W | Remove & replace 38 square of siding on house and attached garage | 06/02/2027
+26TMP-009939 | Commercial Alteration | (no status) | 12/04/2026 | 2750 Victoria St N | Level 2 Alteration: Renovations include ... (long scope) |
+
+Detail links: Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=REC26&capID2=00000&capID3=006BQ&agencyCode=ROSEVILLE_MN

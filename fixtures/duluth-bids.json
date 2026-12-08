@@ -1,0 +1,38 @@
+{
+  "current": [
+    {
+      "number": "99-99901",
+      "title": "Example Building Demolition",
+      "due": "1/15",
+      "documents": [
+        { "text": "99 99901 Invitation To Bid", "url": "/media/aaaa1111/99-99901-invitation-to-bid.pdf" },
+        { "text": "Addendum No. 1 To 99 99901", "url": "/media/bbbb2222/addendum-no-1-to-99-99901.pdf" }
+      ]
+    },
+    {
+      "number": "99-AA01",
+      "title": "RFP for Example Planning Study",
+      "due": "1/16",
+      "documents": [
+        { "text": "Planholder'S List", "url": "/media/cccc3333/planholders-list.docx" },
+        { "text": "99 AA01 RFP For Example Planning Study", "url": "/media/dddd4444/99-aa01-rfp-for-example-planning-study.pdf" }
+      ]
+    }
+  ],
+  "archived": [
+    {
+      "year": 2098,
+      "number": "98-AA03",
+      "title": "2099 Example Aggregates",
+      "due": "12/30",
+      "documents": [
+        { "text": "98 AA03 Invitation To Bid 2099 Example Aggregates", "url": "/media/eeee5555/98-aa03-invitation-to-bid.pdf" },
+        { "text": "98 AA03 Bid Summary", "url": "/media/ffff6666/98-aa03-bid-summary.pdf" }
+      ],
+      "bid_summary": {
+        "opened": "Tuesday, December 30, 2098 at 2PM",
+        "bidders": ["Example Paving Co.", "Sample Excavating LLC", "Demo Brothers Inc."]
+      }
+    }
+  ]
+}

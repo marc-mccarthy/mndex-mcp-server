@@ -1,0 +1,46 @@
+{
+  "title": "Bids, Proposals and Solicitations",
+  "lastModifiedDate": 1795190730503,
+  "linklist": {
+    "id": "linklist-8f7d46cf4d",
+    ":type": "mndakotacountywebsite/components/linklist",
+    "items": [
+      {
+        "id": "linklist-8f7d46cf4d-item-fe06b47b69",
+        "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/technical-assistance-school-recycling-program",
+        "link": {
+          "valid": true,
+          "url": "/businesses/bid-proposals-information/technical-assistance-school-recycling-program"
+        },
+        "title": "Technical Assistance for School Recycling Program",
+        "description": "Dako​ta County is seeking proposals from qualified consultants to provide technical assistance to K-12 schools to enhance the county’s recycling and waste reduction efforts. ",
+        "lastModified": 1796230663851,
+        ":type": "mndakotacountywebsite/components/page"
+      },
+      {
+        "id": "linklist-8f7d46cf4d-item-a0af04baed",
+        "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/fiber-locating-services",
+        "link": {
+          "valid": true,
+          "url": "/businesses/bid-proposals-information/fiber-locating-services"
+        },
+        "title": "Fiber Locating Services",
+        "description": "Dako​ta County is seeking proposals from qualified contractors to provide fiber optic locating services.",
+        "lastModified": 1795101109855,
+        ":type": "mndakotacountywebsite/components/page"
+      },
+      {
+        "id": "linklist-8f7d46cf4d-item-4766343176",
+        "path": "/content/mndakotacountywebsite/us/en/main/businesses/bid-proposals-information/spring-lake-park-restoration",
+        "link": {
+          "valid": true,
+          "url": "/businesses/bid-proposals-information/spring-lake-park-restoration"
+        },
+        "title": "Spring Lake Park Reserve Restoration",
+        "description": "Dako​ta County is seeking proposals from qualified contractors to provide ecological management and restoration at Spring Lake Park Reserve. The area surrounds the Fischer Trailhead and River Access Road. ",
+        "lastModified": 1795111058471,
+        ":type": "mndakotacountywebsite/components/page"
+      }
+    ]
+  }
+}

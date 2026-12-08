@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "id": 69335,
+      "name": "CP 001-090-050      2027 Crack Sealing",
+      "appSite": "Aitkin County, MN OneOffice",
+      "agency": "Aitkin County, MN",
+      "state": "Minnesota",
+      "geometry": {
+        "type": "MultiLineString",
+        "note": "coordinates trimmed"
+      },
+      "bidOpening": "2026-12-07T20:00:00.000Z",
+      "workTypes": "Surfacing",
+      "type": "Maintenance",
+      "bidStatus": null,
+      "number": "20272"
+    },
+    {
+      "id": 68609,
+      "name": "2027 Gasoline and Diesel Fuel Supply",
+      "appSite": "Faribault County",
+      "agency": "Faribault County, MN",
+      "state": "Minnesota",
+      "geometry": {
+        "type": "MultiPoint",
+        "note": "coordinates trimmed"
+      },
+      "bidOpening": "2026-12-08T16:00:00.000Z",
+      "workTypes": "Gas/Fuel/Fleet",
+      "type": "Maintenance",
+      "bidStatus": null,
+      "number": "27030"
+    },
+    {
+      "id": 69467,
+      "name": "CSAH 102 (Douglas Drive) Safety Improvements",
+      "appSite": null,
+      "agency": "Hennepin County, MN",
+      "state": "Minnesota",
+      "geometry": {
+        "type": "GeometryCollection",
+        "note": "coordinates trimmed"
+      },
+      "bidOpening": "2026-12-08T20:00:00.000Z",
+      "workTypes": "Bituminous, Concrete, Electrical, Surfacing, Traffic Marking/Striping, Traffic Control, Water Main/Storm Sewer/Sanitary Sewer, Pipe and Culvert, Grading",
+      "type": "Road and Street",
+      "bidStatus": null,
+      "number": "2211300"
+    }
+  ],
+  "meta": {
+    "messages": [],
+    "resultCount": 27,
+    "totalRows": 27,
+    "baseRowCount": 27
+  }
+}

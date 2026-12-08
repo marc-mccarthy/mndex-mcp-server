@@ -1,0 +1,148 @@
+{
+  "search": {
+    "Result": {
+      "EntityResults": [
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000101",
+          "CaseNumber": "ELEC-000101-2026",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000001a1",
+          "CaseType": "Electrical (Commercial) - Permit Over $25,000 Value",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000001b1",
+          "CaseWorkclass": "Commercial Electrical Permit Over $25,000 Value",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000001c1",
+          "CaseStatus": "Issued",
+          "ProjectName": "",
+          "IssueDate": "2026-12-05T00:00:00",
+          "ApplyDate": "2026-11-17T14:29:06.403",
+          "ExpireDate": "2027-06-03T00:00:00",
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "Street",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "100",
+            "AddressLine2": "Example",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "Shakopee",
+            "StateName": "MN",
+            "PostalCode": "55300",
+            "IsMain": true,
+            "FullAddress": "100 Example Street Shakopee MN 55300"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "100 Example Street Shakopee MN 55300",
+          "MainParcel": "270000001",
+          "Description": ""
+        },
+        {
+          "CaseId": "00000000-0000-4000-8000-000000000102",
+          "CaseNumber": "MECR-000102-2026",
+          "CaseTypeId": "00000000-0000-4000-8000-0000000001a2",
+          "CaseType": "Mechanical (Residential) - Fireplace Permit",
+          "CaseWorkclassId": "00000000-0000-4000-8000-0000000001b2",
+          "CaseWorkclass": "Fireplace Permit",
+          "CaseStatusId": "00000000-0000-4000-8000-0000000001c2",
+          "CaseStatus": "Expired",
+          "ProjectName": "",
+          "IssueDate": "2026-12-31T10:35:36",
+          "ApplyDate": "2026-05-29T06:37:56.387",
+          "ExpireDate": "2026-11-25T00:00:00",
+          "CompleteDate": null,
+          "FinalDate": null,
+          "Address": {
+            "StreetTypeName": "Drive",
+            "PreDirection": "",
+            "PostDirection": "",
+            "AddressLine1": "200",
+            "AddressLine2": "Sample Heights",
+            "AddressLine3": "",
+            "UnitOrSuite": "",
+            "City": "Shakopee",
+            "StateName": "MN",
+            "PostalCode": "55300",
+            "IsMain": true,
+            "FullAddress": "200 Sample Heights Drive Shakopee MN 55300"
+          },
+          "ModuleName": 2,
+          "AddressDisplay": "200 Sample Heights Drive Shakopee MN 55300",
+          "MainParcel": "270000002",
+          "Description": ""
+        }
+      ],
+      "TotalPages": 1,
+      "PermitsFound": 2,
+      "TotalFound": 2
+    },
+    "Success": true
+  },
+  "permitdetail": {
+    "Result": {
+      "PermitId": "00000000-0000-4000-8000-000000000101",
+      "PermitNumber": "ELEC-000101-2026",
+      "PermitType": "Electrical (Commercial) - Permit Over $25,000 Value",
+      "PermitStatus": "Issued",
+      "IssueDate": "2026-12-05T06:00:00Z",
+      "ExpireDate": "2027-06-03T05:00:00Z",
+      "FinalizeDate": null,
+      "ApplyDate": "2026-11-17T20:29:06.403Z",
+      "WorkClassName": "Commercial Electrical Permit Over $25,000 Value",
+      "Description": "Example new 200A service with lighting and receptacles.",
+      "MainAddress": "100 Example Street \r\nShakopee, MN 55300",
+      "MainParcelNumber": "270000001",
+      "AssignedTo": "Inspector, Example",
+      "DistrictName": "City of Shakopee",
+      "SquareFeet": 0,
+      "Value": 40000,
+      "ShowSquareFeet": false,
+      "ShowValue": true,
+      "Issued": true
+    },
+    "Success": true
+  },
+  "contacts": {
+    "Result": [
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000101",
+        "ContactTypeName": "Applicant",
+        "GlobalEntityName": "Example Electric LLC",
+        "FirstName": "Jane",
+        "LastName": "Sample",
+        "IsBilling": true,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000001d1",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000001e1"
+      },
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000101",
+        "ContactTypeName": "Electrical Contractor",
+        "GlobalEntityName": "EXAMPLE ELECTRIC LLC",
+        "FirstName": "ELECTRICAL",
+        "LastName": "CONTRACTOR",
+        "IsBilling": false,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000001d2",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000001e2"
+      },
+      {
+        "ModuleId": 1,
+        "EntityId": "00000000-0000-4000-8000-000000000101",
+        "ContactTypeName": "Owner",
+        "GlobalEntityName": "SAMPLE HOLDINGS INC",
+        "FirstName": "",
+        "LastName": "",
+        "IsBilling": false,
+        "Title": "",
+        "ContactStatus": "N/A",
+        "ContactId": "00000000-0000-4000-8000-0000000001d3",
+        "GlobalEntityId": "00000000-0000-4000-8000-0000000001e3"
+      }
+    ],
+    "Success": true
+  }
+}

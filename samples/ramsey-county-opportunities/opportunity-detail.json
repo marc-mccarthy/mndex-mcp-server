@@ -1,0 +1,50 @@
+{
+  "fetched_at": "2026-12-06T11:25:00Z",
+  "url": "https://www.ramseycountymn.gov/_next/data/<buildId>/en/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence.json",
+  "nodeResource": {
+    "__typename": "NodeBasicPage",
+    "id": "5648",
+    "path": "/businesses/doing-business-ramsey-county/physician-services-lake-owasso-residence",
+    "title": "Physician Services for Lake Owasso Residence",
+    "status": true,
+    "summary": "Ramsey County, through its Social Services Department, is seeking onsite physician services for its Lake Owasso Residence, which is a referral-only facility serving approximately 64 individuals with developmental and intellectual disabilities.",
+    "department": "Finance",
+    "content": [
+      {
+        "__typename": "ParagraphRichText",
+        "id": "10427",
+        "body": "<p>Ramsey County, through its Social Services Department, is seeking onsite physician services for its&nbsp;<a href=\"/residents/assistance-support/assistance/people-disabilities/lake-owasso-residential-care\" data-entity-type=\"node\" data-entity-uuid=\"96f41bfe-7c86-4630-83a2-6b208cdb47e4\" data-entity-substitution=\"canonical\" title=\"Lake Owasso Residential Care\">Lake Owasso Residence</a> (LOR), which is a referral-only facility serving approximately 64 individuals with developmental and intellectual disabilities. The LOR is licensed by the Minnesota Department of Health and the Minnesota Departme",
+        "textItems": []
+      },
+      {
+        "__typename": "ParagraphAccordions",
+        "id": "10432",
+        "body": null,
+        "textItems": [
+          {
+            "id": "10428",
+            "title": "Eligibility"
+          },
+          {
+            "id": "10429",
+            "title": "Background and purpose"
+          },
+          {
+            "id": "10430",
+            "title": "Focus and scope of services"
+          },
+          {
+            "id": "10431",
+            "title": "Expectations"
+          }
+        ]
+      },
+      {
+        "__typename": "ParagraphRichText",
+        "id": "10433",
+        "body": "<h2>Evaluation criteria</h2>\n<p>A review team consisting of county staff and/or community members will evaluate and score applications based on the following criteria and points:</p>\n<table>\n<thead>\n<tr>\n<th>Evaluation criteria</th>\n<th>Points</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Service delivery approach and workplan</td>\n<td>30</td>\n</tr>\n<tr>\n<td>Qualifications and experience</td>\n<td>30</td>\n</tr>\n<tr>\n<td>Racial equity, inclusion, and diversity approach</td>\n<td>10</td>\n</tr>\n<tr>\n<td>Community engagement approach</td>\n<td>10</td>\n</tr>\n<tr>\n<td>Rate or unit costs budget</td>\n<td>20</td>\n",
+        "textItems": []
+      }
+    ]
+  }
+}

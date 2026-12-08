@@ -1,0 +1,68 @@
+{
+  "source": "https://www.bloomingtonmn.gov/sites/default/files/2026-12/Building-Permits-Issued-November-2026.xlsx",
+  "fetched_at": "2026-12-06T18:05:00Z",
+  "note": "Rows of xl/worksheets/sheet1.xml keyed by column letter, read in a browser with DecompressionStream('deflate-raw'). 148 rows: 1 header and 147 permits, all PRBD, issued 2026-11-02 to 2026-11-30, total valuation 56,444,132.93. Date Issued is an Excel serial day (46328 = 2026-11-02). Column H has a header and no values.",
+  "rows": [
+    {
+      "A": "Permit Number",
+      "B": "Date Issued",
+      "C": "Tenant Name",
+      "D": "Location",
+      "E": "Description",
+      "F": "Applicant Valuation",
+      "G": "Total Valuation",
+      "H": "calGNContactDescription"
+    },
+    {
+      "A": "PRBD202608448",
+      "B": "46328",
+      "C": "Daves Hot Chicken - MOA",
+      "D": "314 NORTH GARDEN, BLOOMINGTON, MN 55425",
+      "E": "An interior demo to include demoing walls, a few doors, and removing the existing panels and the electrical service",
+      "F": "10000",
+      "G": "10000"
+    },
+    {
+      "A": "PRBD202609179",
+      "B": "46356",
+      "D": "7506 W 111TH ST, BLOOMINGTON, MN 55438",
+      "E": "Install new header for bay window. Window installed by others (separate permit).",
+      "F": "5300",
+      "G": "5300"
+    },
+    {
+      "A": "PRBD202609759",
+      "B": "46342",
+      "D": "8900 CRESTWOOD RD, BLOOMINGTON, MN 55437",
+      "E": "Constructing a 42 x 20 one level addition to existing house with a 36 x 12 deck attached.",
+      "F": "300000",
+      "G": "207708"
+    },
+    {
+      "A": "PRBD202609856",
+      "B": "46344",
+      "C": "Fairfield Inn by Marriott",
+      "D": "2401 AMERICAN BLVD E, BLOOMINGTON, MN 55425",
+      "E": "Building Addition of pool area and renovation of existing hotel building",
+      "F": "6500000",
+      "G": "6500000"
+    },
+    {
+      "A": "PRBD202609880",
+      "B": "46328",
+      "D": "8313 BLAISDELL AVE S, BLOOMINGTON, MN 55420",
+      "E": "Build new single-family home.",
+      "F": "497000",
+      "G": "388907"
+    },
+    {
+      "A": "PRBD202610284",
+      "B": "46349",
+      "C": "Noriteo (Mall of America)",
+      "D": "80 EAST BROADWAY, BLOOMINGTON, MN 55425",
+      "E": "Interior Tenant improvements at E080 Noriteo Express",
+      "F": "15422",
+      "G": "15422"
+    }
+  ]
+}

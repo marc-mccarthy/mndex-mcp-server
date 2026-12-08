@@ -1,0 +1,31 @@
+{
+  "fetched_at": "2026-12-06T11:19:00Z",
+  "request": {
+    "method": "GET",
+    "url": "https://supplier.hennepin.us/psc/fprd/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL"
+  },
+  "note": "Parsed from the HTML grid; keys are the PeopleSoft element ids without the row suffix $<n>. First 3 of 6 rows.",
+  "rows": [
+    {
+      "SCP_PUB_AUC_VW_AUC_NAME": "Administration Deferred Loan Program Roof Replacem",
+      "SCP_PUB_AUC_VW_AUC_ID": "PFP0000558",
+      "HC_AUC_TP_OP_VW_XLATLONGNAME": "Professional Services",
+      "SCP_COSP_WK_FL_SCP_STRT_DATE_CHAR": "11/06/2026 12:00 PM CST",
+      "SCP_COSP_WK_FL_SCP_END_DATE_CHAR": "12/09/2026 03:00 PM CST"
+    },
+    {
+      "SCP_PUB_AUC_VW_AUC_NAME": "Facility Green Roof Maintenance Services",
+      "SCP_PUB_AUC_VW_AUC_ID": "NFB0000416",
+      "HC_AUC_TP_OP_VW_XLATLONGNAME": "General Services",
+      "SCP_COSP_WK_FL_SCP_STRT_DATE_CHAR": "11/03/2026 08:00 AM CST",
+      "SCP_COSP_WK_FL_SCP_END_DATE_CHAR": "12/15/2026 02:00 PM CST"
+    },
+    {
+      "SCP_PUB_AUC_VW_AUC_NAME": "E-rate network equipment",
+      "SCP_PUB_AUC_VW_AUC_ID": "CFB0000381",
+      "HC_AUC_TP_OP_VW_XLATLONGNAME": "Commodities/Goods",
+      "SCP_COSP_WK_FL_SCP_STRT_DATE_CHAR": "11/23/2026 01:28 PM CST",
+      "SCP_COSP_WK_FL_SCP_END_DATE_CHAR": "12/22/2026 02:00 PM CST"
+    }
+  ]
+}

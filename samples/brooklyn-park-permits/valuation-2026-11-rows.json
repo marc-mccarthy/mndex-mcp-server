@@ -1,0 +1,37 @@
+{
+  "source": "https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitValuationReport-2026-12-02T141316.406.pdf",
+  "fetched_at": "2026-12-06T18:10:00Z",
+  "note": "Transcribed from page 1 of the 11-page Permit Valuation Report (SQL Server Reporting Services PDF, FlateDecode streams, WinAnsi and Identity-H fonts with a ToUnicode map). Rows are grouped under 'Permit Type <code> - <name>' headings, each group followed by Totals and Average lines; the last page has 'Grand Totals 181 $43,466.56 91,055.10 $2,884,723.18'. Footer: 'Run by <staff name> on 12/02/2026 02:12:42 PM', 'Page 1 of 11'.",
+  "columns": ["Permit Number", "Status", "Created Date", "Issued To", "Service Address", "Fees Paid", "Square Footage", "Improvement Value"],
+  "groups": [
+    {
+      "permit_type": "BPNPC-R - Building Permit No PC - Res",
+      "rows": [
+        ["2026-00004140", "Permit Issued", "08/28/2026", "MGT INSULATION INC", "2901 86TH LN N BROOKLYN PARK, MN 55443", "117.18", "1.00", "4,000.00"],
+        ["2026-00005260", "Permit Issued", "11/02/2026", "STRUCTIS CONSTRUCTION SOLUTIONS GROUP LLC", "7433 HUMBOLDT AVE N BROOKLYN PARK, MN 55444", "133.09", "1,112.00", "4,100.00"],
+        ["2026-00005359", "Permit Issued", "11/06/2026", "DBS RESIDENTIAL SOLUTIONS INC", "8325 WESTWOOD RD N BROOKLYN PARK, MN 55444", "117.18", "402.00", "4,000.00"],
+        ["2026-00005733", "Permit Issued", "11/30/2026", "FRANEK CONSTRUCTION INC", "6908 IDAHO AVE N BROOKLYN PARK, MN 55428", "117.18", "1.00", "4,000.00"]
+      ],
+      "totals": ["4", "$484.63", "1,516.00", "$16,100.00"]
+    },
+    {
+      "permit_type": "BPPC-C - Building Permit w PC - Com",
+      "rows": [
+        ["2026-00004517", "Permit Issued", "09/21/2026", "PELLA NORTHLAND", "3800 85TH AVE N # 317 Brooklyn Park, MN 55443", "491.36", "1.00", "27,596.00"],
+        ["2026-00005248", "Permit Issued", "11/02/2026", "ZIMMERMAN COMMERCIAL CONST", "9210 WYOMING AVE N SUITE 270 BROOKLYN PARK, MN 55445", "1,499.94", "7,628.00", "70,000.00"],
+        ["2026-00005326", "Permit Issued", "11/04/2026", "RYAN CO", "10800 XYLON AVE N BROOKLYN PARK, MN 55445", "1,853.13", "1,575.00", "96,000.00"],
+        ["2026-00005491", "Permit Issued", "11/16/2026", "TKDA", "9000 BROOKLYN BLVD N BROOKLYN PARK, MN 55445", "5,195.77", "6,680.00", "400,000.00"]
+      ]
+    }
+  ],
+  "event_report": {
+    "source": "https://www.brooklynpark.org/wp-content/uploads/2026/12/November-2026-PermitEventReport-100.pdf",
+    "note": "Transcribed from page 1 of 5. Title 'Permit Event Report', 'Event Date 11/01/26 - 11/30/26', grouped by 'Event Type Permit Issued'. The User column names city staff or 'esuite'; it is not stored.",
+    "columns": ["Event Date", "Permit Type", "Permit/App Number", "Address", "User", "Comments"],
+    "rows": [
+      ["11/2/2026", "Building Permit w PC - Com", "2026-00005248", "9210 WYOMING AVE N SUITE 270", "(staff)", "TENANT IMPROVEMENT"],
+      ["11/2/2026", "Esuite - Roof - Cont", "2026-00005243", "7216 88TH AVE N", "esuite", "Re roof house with impact rated asphalt shingles"],
+      ["11/3/2026", "Building Permit w PC - Com", "2026-00004517", "3800 85TH AVE N # 317", "(staff)", "REPLACE 4 WINDOWS & STEEL DOOR"]
+    ]
+  }
+}

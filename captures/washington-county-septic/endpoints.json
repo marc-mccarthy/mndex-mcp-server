@@ -1,0 +1,20 @@
+{
+  "source": "washington-county-septic",
+  "updatedAt": "2026-12-06T19:02:05.462Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://washingtonseptic.onegov.rtvision.com/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://washingtonseptic.onegov.rtvision.com/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    }
+  ]
+}

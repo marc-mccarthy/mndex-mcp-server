@@ -1,0 +1,24 @@
+{
+  "Result": {
+    "BusinessId": "abe1bb72-98b7-4898-b858-1f0aac382ede",
+    "CompanyName": "Drech Investments LLC",
+    "CompanyType": "Limited Liability Company",
+    "Status": "Active",
+    "Description": "",
+    "DBAName": "Hylyte Bar and Lounge",
+    "District": "Ward 2",
+    "Location": "Business Licensing - Commercial Business Location",
+    "OpenDate": "2025-10-01T05:00:00Z",
+    "ClosedDate": null,
+    "LastAuditDate": null,
+    "ModuleTypeId": 1,
+    "CompanyTypeModuleId": 1,
+    "RiskName": null
+  },
+  "Success": true,
+  "ErrorMessage": "",
+  "ValidationErrorMessage": "",
+  "ConcurrencyErrorMessage": "",
+  "StatusCode": 200,
+  "BrokenRules": []
+}

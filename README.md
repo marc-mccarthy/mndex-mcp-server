@@ -1,0 +1,127 @@
+# MNdex
+
+Created: 2026-11-29 · Last updated: 2026-12-07
+
+Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
+public data into its own database on a schedule and answers questions about it through MCP tools: contractors
+and trades (bids, licenses, permits, parcels, inspections), Minnesota businesses (business licenses, state
+contracts and payments), and all things Minnesota (meetings, roads, schools, transit, water quality).
+
+Production: `https://mndex-mcp-server.theory-of-mars.workers.dev` (home page with plans, sources and their as-of
+dates). Open work is in `TODO.md`; sources that wait on a free key, a form or permission are in
+`docs/access-options.md`.
+
+## Use
+
+### Plans
+
+| Plan     | Price       | Tool calls per day | Watch items | API keys |
+| -------- | ----------- | ------------------ | ----------- | -------- |
+| Free     | $0          | 25                 | 0           | 1        |
+| Pro      | $29 a month | 2,000              | 250         | 1        |
+| Business | $99 a month | 20,000             | 2,500       | 5        |
+
+Get a Free key at `/signup`. Upgrade or manage a plan at `/billing` (paste your key). Over the daily limit a tool
+answers with the limit and the reset time (midnight UTC). `mndex_status` is never counted.
+
+### Connect
+
+| Client                      | How                                                                                                                                                                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
+| Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
+| Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.theory-of-mars.workers.dev/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
+| Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                               |
+
+### Tools
+
+Every record comes with its source name, link and as-of date. Name matches are marked as possible matches.
+
+| Tool                                                                                                                         | Answers                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `mndex_status`                                                                                                               | Version, database health, and each source's last load, next load, skipped records and last error       |
+| `mndex_new_bids`, `mndex_search_bids`                                                                                        | Bids and RFPs: new since a date, or searched by agency, place, category, words, status or due date     |
+| `mndex_contract_awards_for`, `mndex_state_contracts`, `mndex_vendor_payments`                                                | Who won contracts, state agency contracts, and what the state paid each payee                          |
+| `mndex_license_changes`, `mndex_lookup_license`                                                                              | DLI contractor licenses: added, changed, lapsed or disciplined since a date; look up by number or name |
+| `mndex_contractor_profile`, `mndex_business_profile`                                                                         | One contractor or business: licenses, permits, awards, bids, payments, environmental sites             |
+| `mndex_property_profile`, `mndex_new_permits`, `mndex_rental_licenses`                                                       | One property (owner, value, sales, permits, inspections), new building permits, rental licenses        |
+| `mndex_new_business_licenses`, `mndex_search_business_licenses`                                                              | City and state business licenses with their published owners and contacts                              |
+| `mndex_person_records`                                                                                                       | Every record where a name appears in its published role                                                |
+| `mndex_inspection_history`, `mndex_environmental_sites`                                                                      | Minneapolis food inspections; MPCA sites (air, tanks, leaks, cleanups)                                 |
+| `mndex_upcoming_meetings`, `mndex_bill_hearings`                                                                             | Public meetings and agendas; when a bill is heard                                                      |
+| `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures`, `mndex_impaired_waters` | Live: 511 road conditions, MnDOT work zones, schools, Metro Transit departures, impaired waters        |
+
+### Watchlists and alerts (Pro and Business)
+
+`mndex_watch_add` watches a license number, contractor name, parcel PIN, or a saved bid or permit search;
+`mndex_watch_list` and `mndex_watch_remove` manage the list. `mndex_alerts` lists what changed since you last
+asked. `mndex_alert_webhook` sends the same alerts to your HTTPS URL after each hourly load, signed with
+`MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. `mndex_alert_email` sends one email
+digest a day (once the server's email sending is switched on). Billing, metering and alert details are in
+`docs/billing.md`; `/terms` and `/privacy` are on the site.
+
+## Run in production
+
+### Deploy
+
+Push or merge to `main`. CI runs lint, type checks and tests, then the deploy job applies new D1 migrations (a
+failed migration stops the deploy), deploys the Worker with its Stripe secrets, and runs `pnpm prod:smoke`.
+`pnpm worker:deploy` does the same from your Mac (one Touch ID for 1Password).
+
+### Check health
+
+- `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:smoke`: home page, a bad key is a 401,
+  the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
+- `mndex_status` from any client: each source's last successful load, next due time, skipped records and last
+  error. The home page shows each source's as-of date.
+
+### Logs
+
+- Live: `pnpm worker:tail` (streams the Worker's requests and `console.error` lines; Touch ID for 1Password).
+- History: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Logs (Workers Logs are kept).
+
+### The hourly load
+
+A Cron Trigger runs every hour. Each tick loads the sources that are due, oldest first, for at most 10 minutes and
+900 database queries; a big source resumes from its saved cursor on the next tick. Each source then waits its own
+interval (daily to quarterly). A source that fails waits 6 hours (or its interval, if shorter) before
+the next try, and a site that blocks MNdex is never worked around. The bulk-file, parcel-layer, permit-report and
+Accela-search loaders (DLI licenses, both parcel layers, health facilities, Anoka County, Connex, Bloomington,
+Burnsville, Moorhead and Rochester permits, Maplewood, Roseville and Rochester Accela) skip and count a record they
+cannot read, while every other loader still fails its source on one; `mndex_status` shows each source's skip count
+with the first reason, and its last error.
+
+### Settings and secrets
+
+Every setting lives in the `MNdex` item of the `MNdex` 1Password vault; `app.env` only points at it (plus a few
+plain values). To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
+service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
+`MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
+
+## Develop locally
+
+Needs Node 26 and pnpm. 1Password (`op`) is needed only for the commands marked below. Code layout, every command
+and the gotchas are in `CLAUDE.md`.
+
+```sh
+pnpm install
+pnpm test tests/<file>.test.ts   # tests for the files you changed
+pnpm test:coverage               # whole suite, must stay at 100% coverage
+pnpm lint && pnpm typecheck && pnpm typecheck:tests
+```
+
+| Command            | What it does                                                                                                                                                                                                                                                                                                                                                         | Data                                                                                                           | Needs                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `pnpm local:smoke` | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
+| `pnpm local:live`  | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
+| `pnpm local:serve` | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
+| `pnpm local:prod`  | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
+| `pnpm worker:dev`  | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
+
+Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
+`docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
+found (`docs/endpoint-tracker.html`).
+
+## License
+
+MIT

@@ -1,0 +1,40 @@
+{
+  "routes": [
+    { "route_id": "901", "agency_id": 0, "route_label": "Example Line" },
+    { "route_id": "999", "agency_id": 0, "route_label": "Route 999" }
+  ],
+  "departures": {
+    "stops": [{ "stop_id": 90001, "latitude": 44.9, "longitude": -93.1, "description": "Example Station" }],
+    "alerts": [],
+    "departures": [
+      {
+        "actual": true,
+        "trip_id": "900001",
+        "stop_id": 90001,
+        "departure_text": "3 Min",
+        "departure_time": 1796645400,
+        "description": "Sampleton",
+        "route_id": "901",
+        "route_short_name": "Example",
+        "direction_id": 1,
+        "direction_text": "WB",
+        "agency_id": 0,
+        "schedule_relationship": "Scheduled"
+      },
+      {
+        "actual": false,
+        "trip_id": "900002",
+        "stop_id": 90001,
+        "departure_text": "6:30",
+        "departure_time": 1796646600,
+        "description": "Example Transit Center",
+        "route_id": "999",
+        "route_short_name": "999",
+        "direction_id": 0,
+        "direction_text": "EB",
+        "agency_id": 0,
+        "schedule_relationship": "Scheduled"
+      }
+    ]
+  }
+}

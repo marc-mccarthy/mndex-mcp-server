@@ -1,0 +1,50 @@
+{
+  "source": "spps-bids",
+  "updatedAt": "2026-12-06T19:07:44.319Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://erfp.integratise.com/getall/agency_specific_open.asp",
+      "query": [
+        "c"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.spps.org/cdn-cgi/challenge-platform/h/g/fo/809952108:1796582123:npZ0ly0h9hQOuNHO96ijE5iTsV0xIJXn6qLKeWMy8nM/a65d9279dae5502f/CoZOLDcUVBRdOrUHVb4Au15hKK6PMcmnuWEpqQO2YWIIZAWr5gWfZeGXLyqLZ5dfY0Vk_InLYpUH8eMELyTMi8_32fjbHJrQyEIheTt2est3gNbCwTCsURA9l19UTvZ_",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.spps.org/about/departments/business-financial-affairs/purchasing-services/opportunities/advertised-bids-and-rfps"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    }
+  ]
+}

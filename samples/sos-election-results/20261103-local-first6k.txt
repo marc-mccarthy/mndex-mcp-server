@@ -1,0 +1,67 @@
+MN;;;4010;Town Supervisor Seat A (Acoma Township);00136;9001;Jerry J. Eggert;;;NP;1;1;562;98.25;572
+MN;;;4010;Town Supervisor Seat A (Acoma Township);00136;9901;WRITE-IN;;;WI;1;1;10;1.75;572
+MN;;;4012;Special Election for Town Supervisor Seat B (Acoma Township);00136;9001;Gregory H Plath;;;NP;1;1;557;99.46;560
+MN;;;4012;Special Election for Town Supervisor Seat B (Acoma Township);00136;9901;WRITE-IN;;;WI;1;1;3;0.54;560
+MN;;;4013;Special Election for Town Supervisor Seat C (Acoma Township);00136;9001;Rob Cole;;;NP;1;1;554;100.00;554
+MN;;;4013;Special Election for Town Supervisor Seat C (Acoma Township);00136;9901;WRITE-IN;;;WI;1;1;0;0.00;554
+MN;;;4022;Town Treasurer (Acoma Township);00136;9001;Nichole K. Plath;;;NP;1;1;554;100.00;554
+MN;;;4022;Town Treasurer (Acoma Township);00136;9901;WRITE-IN;;;WI;1;1;0;0.00;554
+MN;;;1001;Mayor (Ada);00172;9001;James Austinson;;;NP;2;2;120;17.09;702
+MN;;;1001;Mayor (Ada);00172;9002;Shawn Roux;;;NP;2;2;418;59.54;702
+MN;;;1001;Mayor (Ada);00172;9003;Wayne H. Kroshus;;;NP;2;2;160;22.79;702
+MN;;;1001;Mayor (Ada);00172;9901;WRITE-IN;;;WI;2;2;4;0.57;702
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9001;Jeff Peacock;;;NP;2;2;357;16.64;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9002;Jason Kroshus;;;NP;2;2;246;11.47;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9003;Adam Sip;;;NP;2;2;533;24.85;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9004;Ron Vilmo;;;NP;2;2;265;12.35;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9005;Alex Tuttle;;;NP;2;2;483;22.52;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9006;Mark Brownlee;;;NP;2;2;246;11.47;2145
+MN;;;1010;Council Member (Ada) (Elect 4);00172;9901;WRITE-IN;;;WI;2;2;15;0.70;2145
+MN;;;1010;Council Member (Adams) (Elect 2);00190;9001;Nick Anderson;;;NP;1;1;255;55.56;459
+MN;;;1010;Council Member (Adams) (Elect 2);00190;9002;Michael Cherney;;;NP;1;1;199;43.36;459
+MN;;;1010;Council Member (Adams) (Elect 2);00190;9901;WRITE-IN;;;WI;1;1;5;1.09;459
+MN;;;4012;Town Supervisor Seat B (Adams Township);00208;9001;Steve Golombowski;;;NP;1;1;223;100.00;223
+MN;;;4012;Town Supervisor Seat B (Adams Township);00208;9901;WRITE-IN;;;WI;1;1;0;0.00;223
+MN;;;4013;Town Supervisor Seat C (Adams Township);00208;9001;Eric Wiste;;;NP;1;1;225;100.00;225
+MN;;;4013;Town Supervisor Seat C (Adams Township);00208;9901;WRITE-IN;;;WI;1;1;0;0.00;225
+MN;;;4022;Town Treasurer (Adams Township);00208;9001;Sydnie Smith;;;NP;1;1;217;100.00;217
+MN;;;4022;Town Treasurer (Adams Township);00208;9901;WRITE-IN;;;WI;1;1;0;0.00;217
+MN;;;1001;Mayor (Adrian);00262;9001;Benjamin J Manigold;;;NP;1;1;392;95.15;412
+MN;;;1001;Mayor (Adrian);00262;9901;WRITE-IN;;;WI;1;1;20;4.85;412
+MN;;;1010;Council Member (Adrian) (Elect 2);00262;9001;Dick Kruger;;;NP;1;1;356;44.84;794
+MN;;;1010;Council Member (Adrian) (Elect 2);00262;9002;Kyle Strampe;;;NP;1;1;164;20.65;794
+MN;;;1010;Council Member (Adrian) (Elect 2);00262;9003;Steven Kellen;;;NP;1;1;249;31.36;794
+MN;;;1010;Council Member (Adrian) (Elect 2);00262;9901;WRITE-IN;;;WI;1;1;25;3.15;794
+MN;;;4012;Town Supervisor Seat 2 (Adrian Township);00280;9901;WRITE-IN;;;WI;1;1;13;100.00;13
+MN;;;4013;Town Supervisor Seat 3 (Adrian Township);00280;9901;WRITE-IN;;;WI;1;1;10;100.00;10
+MN;;;1001;Mayor (Afton);00316;9001;Jake Solberg;;;NP;4;4;494;26.78;1845
+MN;;;1001;Mayor (Afton);00316;9002;Bill Palmquist;;;NP;4;4;1339;72.57;1845
+MN;;;1001;Mayor (Afton);00316;9901;WRITE-IN;;;WI;4;4;12;0.65;1845
+MN;;;1022;Council Member Ward 2 (Afton);00316;9001;Lucia Wroblewski;;;NP;1;1;335;91.78;365
+MN;;;1022;Council Member Ward 2 (Afton);00316;9901;WRITE-IN;;;WI;1;1;30;8.22;365
+MN;;;1024;Council Member Ward 3 (Afton);00316;9001;Stan Ross;;;NP;1;1;320;96.39;332
+MN;;;1024;Council Member Ward 3 (Afton);00316;9901;WRITE-IN;;;WI;1;1;12;3.61;332
+MN;;;4010;Town Supervisor Seat 1 (Agassiz Township);00352;9901;WRITE-IN;;;WI;1;1;14;100.00;14
+MN;;;4022;Town Treasurer (Agassiz Township);00352;9901;WRITE-IN;;;WI;1;1;14;100.00;14
+MN;;;4010;Town Supervisor Seat A (Agder Township);00388;9001;Daryl Rupprecht;;;NP;1;1;53;100.00;53
+MN;;;4010;Town Supervisor Seat A (Agder Township);00388;9901;WRITE-IN;;;WI;1;1;0;0.00;53
+MN;;;4012;Special Election for Town Supervisor Seat B (Agder Township);00388;9001;Jordan Nelson;;;NP;1;1;50;98.04;51
+MN;;;4012;Special Election for Town Supervisor Seat B (Agder Township);00388;9901;WRITE-IN;;;WI;1;1;1;1.96;51
+MN;;;4013;Town Supervisor Seat C (Agder Township);00388;9001;Jeremy J. Nelson;;;NP;1;1;46;100.00;46
+MN;;;4013;Town Supervisor Seat C (Agder Township);00388;9901;WRITE-IN;;;WI;1;1;0;0.00;46
+MN;;;1010;Council Member (Aitkin) (Elect 2);00460;9001;Julie Miller;;;NP;1;1;482;34.06;1415
+MN;;;1010;Council Member (Aitkin) (Elect 2);00460;9002;Joshua Gaffaney;;;NP;1;1;232;16.40;1415
+MN;;;1010;Council Member (Aitkin) (Elect 2);00460;9003;Annie Root;;;NP;1;1;282;19.93;1415
+MN;;;1010;Council Member (Aitkin) (Elect 2);00460;9004;Leeann Moriarty;;;NP;1;1;417;29.47;1415
+MN;;;1010;Council Member (Aitkin) (Elect 2);00460;9901;WRITE-IN;;;WI;1;1;2;0.14;1415
+MN;;;4010;Town Supervisor Seat A (Aitkin Township);00478;9001;Terry Betley;;;NP;1;1;368;99.19;371
+MN;;;4010;Town Supervisor Seat A (Aitkin Township);00478;9901;WRITE-IN;;;WI;1;1;3;0.81;371
+MN;;;4013;Town Supervisor Seat C (Aitkin Township);00478;9001;Greg Kullhem;;;NP;1;1;375;98.94;379
+MN;;;4013;Town Supervisor Seat C (Aitkin Township);00478;9901;WRITE-IN;;;WI;1;1;4;1.06;379
+MN;;;1010;Council Member (Akeley) (Elect 3);00496;9001;Dale Nelson;;;NP;1;1;91;28.62;318
+MN;;;1010;Council Member (Akeley) (Elect 3);00496;9002;Michael H. Trudeau;;;NP;1;1;76;23.90;318
+MN;;;1010;Council Member (Akeley) (Elect 3);00496;9003;Dan Riggs;;;NP;1;1;78;24.53;318
+MN;;;1010;Council Member (Akeley) (Elect 3);00496;9901;WRITE-IN;;;WI;1;1;73;22.96;318
+MN;;;4013;Town Supervisor Seat C (Akeley Township);00514;9001;Roger Geimer;;;NP;2;2;253;98.44;257
+MN;;;4013;Town Supervisor Seat C (Akeley Township);00514;9901;WRITE-IN;;;WI;2;2;4;1.56;257
+MN

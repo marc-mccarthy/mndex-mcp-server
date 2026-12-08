@@ -1,0 +1,76 @@
+{
+  "cities": [{ "code": "mg", "name": "Maple Grove", "permitPrefix": "MG" }, { "code": "ed", "name": "Edina", "permitPrefix": "ED" }],
+  "searchPage": {
+    "url": "https://epermits.logis.org/search.aspx?city=mg",
+    "hiddenFields": {
+      "__VIEWSTATE": "SYNTHETIC_VIEWSTATE",
+      "__VIEWSTATEGENERATOR": "00000000",
+      "__EVENTVALIDATION": "SYNTHETIC_EVENTVALIDATION"
+    },
+    "exportForm": {
+      "m$m$b$b$txtPermitNbr": "MG______",
+      "m$m$b$b$dpIssuedDateFrom": "2099-01-01",
+      "m$m$b$b$dpIssuedDateFrom$dateInput": "1/1/2099",
+      "m$m$b$b$dpIssuedDateTo": "2099-01-31",
+      "m$m$b$b$dpIssuedDateTo$dateInput": "1/31/2099",
+      "m$m$b$b$grd$ctl00$ctl02$ctl00$btnExcel.x": "5",
+      "m$m$b$b$grd$ctl00$ctl02$ctl00$btnExcel.y": "5"
+    }
+  },
+  "export": {
+    "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "contentDisposition": "attachment;filename=\"Export.xlsx\"",
+    "rows": [
+      {
+        "A": "Permit #",
+        "B": "Permit Type",
+        "C": "Sub Type",
+        "D": "Work Type",
+        "E": "Description",
+        "F": "Address",
+        "G": "Contractor",
+        "H": " Issued Date",
+        "I": "Applied Date",
+        "J": "Final Date",
+        "K": "Expiration Date",
+        "L": "Cancelled Date",
+        "M": "ePermit"
+      },
+      {
+        "A": "MG900001",
+        "B": "Building",
+        "C": "Deck",
+        "D": "New",
+        "E": "Build new 12x16 deck",
+        "F": "100 Example La N",
+        "G": "EXAMPLE DECKS LLC",
+        "H": "72690",
+        "I": "72686",
+        "M": "Y"
+      },
+      {
+        "A": "MG900002",
+        "B": "Plumbing",
+        "C": "Water Heater",
+        "D": "Replace",
+        "E": "replace gas water heater",
+        "F": "200 Sample Ave N",
+        "G": "SAMPLE PLUMBING CO",
+        "H": "72700",
+        "I": "72700",
+        "J": "72705"
+      },
+      {
+        "A": "MG900003",
+        "B": "Building",
+        "C": "Re-Roof",
+        "D": "New",
+        "E": "Replace roofing",
+        "F": "300 Test Rd N",
+        "H": "72710",
+        "I": "72709",
+        "M": "Y"
+      }
+    ]
+  }
+}

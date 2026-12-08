@@ -1,0 +1,96 @@
+{
+  "source": "richfield-permits",
+  "updatedAt": "2026-12-06T19:19:09.550Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www4.citizenserve.com/Portal/default.html",
+      "query": [
+        "installationID"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "url": "https://www5.citizenserve.com/Portal/",
+      "query": [
+        "installationid"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google.com/recaptcha/api2/clr",
+      "query": [
+        "k"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "application/binary",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "url": "https://www4.citizenserve.com/Portal/PortalAjaxController",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www4.citizenserve.com/Portal/PortalController",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www5.citizenserve.com/Portal/PortalAjaxController",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www5.citizenserve.com/Portal/?installationid=420"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    }
+  ]
+}

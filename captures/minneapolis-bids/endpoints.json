@@ -1,0 +1,391 @@
+{
+  "source": "minneapolis-bids",
+  "updatedAt": "2026-12-06T16:44:30.213Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL"
+      ],
+      "status": 403,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://pixel-config.reddit.com/pixels/a2_fnscvfvd85va/config",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.google.com/pagead/1p-conversion/16461740476/",
+      "query": [
+        "_tu",
+        "async",
+        "auid",
+        "bg",
+        "category",
+        "cerd",
+        "cid",
+        "crd",
+        "ct_cookie_present",
+        "cv",
+        "dma",
+        "eitems",
+        "en",
+        "ept",
+        "fmt",
+        "frm",
+        "fsk",
+        "fst",
+        "gcd",
+        "gcl_ctr",
+        "gtm",
+        "guid",
+        "hn",
+        "is_vtc",
+        "label",
+        "npa",
+        "pscdl",
+        "pscrd",
+        "random",
+        "rcb",
+        "tag_exp",
+        "tiba",
+        "u_h",
+        "u_w",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "url",
+        "value"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.googleadservices.com/pagead/conversion/16461740476/",
+      "query": [
+        "_tu",
+        "async",
+        "auid",
+        "bg",
+        "bttype",
+        "category",
+        "cv",
+        "dma",
+        "en",
+        "ept",
+        "fmt",
+        "frm",
+        "fst",
+        "gcd",
+        "gcl_ctr",
+        "gtm",
+        "guid",
+        "hn",
+        "label",
+        "npa",
+        "pscdl",
+        "random",
+        "rcb",
+        "tag_exp",
+        "tiba",
+        "u_h",
+        "u_w",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "url",
+        "value"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.minneapolismn.gov/media/minneapolismngov/site-assets/javascript/site-wide-notices/emergency-en.json",
+      "query": [
+        "ver"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "application/json",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://ad.doubleclick.net/ccm/s/collect",
+      "query": [
+        "auid",
+        "fmt",
+        "gtm"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 204,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://alb.reddit.com/rp",
+      "query": [
+        "event",
+        "id"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/challenge-platform/h/g/fo/1634017027:1796571312:ECI-EaJiPE7xt06-23mqFOl2flWaHahRauQLmKk8qHM/a65cbff66d9defcf/ClE1ksBMGrJ1MA7tlKlejgTqpXism4snisVX5vMDtz4wtihf-zsG_XlH-yEQiFtq1zXpa_wnWOcEELGAw3HGY5qZbjtiQgQBcQZZM3mknAsCZoZQ1j-cXHsYU6FubBRn",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.8649311044632172:1796571319:8wRtaT7lkM90gW1BR2ijpG0UchFGxOjqteQY_GyTmJI/a65cc03d5acaa200",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.8649311044632172:1796571319:8wRtaT7lkM90gW1BR2ijpG0UchFGxOjqteQY_GyTmJI/a65cc047286da1be",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&"
+      ],
+      "status": 200,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/cdn-cgi/rum",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&"
+      ],
+      "status": 204,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://comet-fs.ci.minneapolis.mn.us/psc/supplier/SUPPLIER/ERP/c/SCP_PUBLIC_MENU_FL.SCP_PUB_BID_CMP_FL.GBL?&"
+      ],
+      "status": 403,
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://px.ads.linkedin.com/wa/",
+      "query": [
+        "fmt",
+        "medium"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 204,
+      "contentType": "",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_eu",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ir",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google.com/ccm/collect",
+      "query": [
+        "ae",
+        "apvc",
+        "auid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "ep.ads_data_redaction",
+        "fmt",
+        "frm",
+        "gcd",
+        "gtm",
+        "navt",
+        "npa",
+        "rcb",
+        "rnd",
+        "scrsrc",
+        "tag_exp",
+        "tfd",
+        "tft"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "status": 200,
+      "contentType": "text/plain",
+      "count": 1
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www2.minneapolismn.gov/search/index.htm",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bid-tabulations/"
+      ],
+      "count": 1
+    }
+  ]
+}

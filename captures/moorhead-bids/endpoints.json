@@ -1,0 +1,185 @@
+{
+  "source": "moorhead-bids",
+  "updatedAt": "2026-12-06T18:46:52.569Z",
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "GET",
+      "url": "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/",
+      "query": [],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "status": 200,
+      "contentType": "text/html",
+      "count": 1
+    },
+    {
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect",
+      "query": [
+        "_ee",
+        "_fv",
+        "_nsi",
+        "_p",
+        "_s",
+        "_ss",
+        "cid",
+        "dl",
+        "dma",
+        "dt",
+        "en",
+        "frm",
+        "gcd",
+        "gtm",
+        "ngs",
+        "npa",
+        "pscdl",
+        "rcb",
+        "sct",
+        "seg",
+        "sid",
+        "sr",
+        "tag_exp",
+        "tfd",
+        "tid",
+        "uaa",
+        "uab",
+        "uafvl",
+        "uam",
+        "uamb",
+        "uap",
+        "uapv",
+        "uaw",
+        "ul",
+        "v"
+      ],
+      "foundIn": [
+        "network"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "status": 204,
+      "contentType": "text/plain",
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://cse.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://csqr-autopush.corp.google.com/cse/element/v1",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://moorheadmn.gov/search",
+      "query": [],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://play.google.com/log",
+      "query": [
+        "format",
+        "hasfast"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 4
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://vimeo.com/api/oembed.json",
+      "query": [
+        "url"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://vine.co/oembed.json",
+      "query": [
+        "url"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    },
+    {
+      "method": "UNKNOWN",
+      "url": "https://www.googleapis.com/youtube/v3/videos",
+      "query": [
+        "id"
+      ],
+      "foundIn": [
+        "script"
+      ],
+      "pages": [
+        "https://www.moorheadmn.gov/business-development/bids-and-procurement/",
+        "https://www.moorheadmn.gov/business-development/construction-projects/bidrfqrfp-documents-results/"
+      ],
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "opportunities": {
+    "url": "https://metrocouncil.org/About-Us/What-We-Do/DoingBusiness/Contracting-Opportunities.aspx",
+    "tables": {
+      "Requests For Proposals (RFP) and Invitations For Bids (IFB)": {
+        "columns": ["Division", "Number", "Number href", "Title/General Description", "Issue Date", "Due Date", "Type"],
+        "rows": [
+          [
+            "Transit",
+            "99P001",
+            "/getdoc/00000000-0000-0000-0000-000000000001/Number.aspx",
+            "Example Station Renovation Construction",
+            "1/5/2099",
+            "2/5/2099",
+            "IFB"
+          ],
+          [
+            "ES",
+            "99P002R",
+            "/getdoc/00000000-0000-0000-0000-000000000002/Number.aspx",
+            "Sample Pump Repair (Rebid)",
+            "1/6/2099",
+            "2/6/2099",
+            "IFB"
+          ],
+          [
+            "MTS",
+            "99P003",
+            "/getdoc/00000000-0000-0000-0000-000000000003/Number.aspx",
+            "NEW Test Transit Services (Contracting - with Small Business Goal)",
+            "1/7/2099",
+            "3/1/2099",
+            "RFP"
+          ]
+        ]
+      },
+      "MCUB Select small business opportunities": { "rows": [] },
+      "Small contract opportunities (under $175,000)": {
+        "rows": [
+          [
+            "RA",
+            "99P004",
+            "/getdoc/00000000-0000-0000-0000-000000000004/Number.aspx",
+            "Example Office Supplies",
+            "1/8/2099",
+            "1/22/2099",
+            "RFQ"
+          ]
+        ]
+      }
+    }
+  },
+  "notice": {
+    "contract_number": "99P001",
+    "title": "00150 Advertisement for Bids",
+    "bid_opening": "February 5, 2099, at 2:00PM",
+    "project_number": "99999",
+    "questcdn_ebiddoc": "99999999",
+    "scope": "The Example Station Renovation project replaces platform furniture at an example station.",
+    "contract_administrator": "Example Administrator",
+    "geographic_area": "Example County",
+    "dated": "5th day of January 2099"
+  }
+}
