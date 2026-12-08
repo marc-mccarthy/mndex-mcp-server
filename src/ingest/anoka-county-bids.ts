@@ -339,10 +339,11 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
     return statements;
   }
 
-  async function markRemoved(context: IngestContext, keys: string[]): Promise<number> {
+  async function markRemoved(context: IngestContext, keys: string[], keepHighway: boolean): Promise<number> {
+    const highway = keepHighway ? ` AND source_record_id NOT LIKE 'SP %'` : '';
     const result = await context.db
       .prepare(`UPDATE opportunities SET removed_at = ?3 WHERE source_id = ?1 AND removed_at IS NULL
-        AND source_record_id NOT IN (SELECT value FROM json_each(?2))`)
+        AND source_record_id NOT IN (SELECT value FROM json_each(?2))${highway}`)
       .bind(SOURCE_ID, JSON.stringify(keys), context.now)
       .run();
     context.budget.queriesLeft -= 1;
@@ -359,7 +360,9 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
     const highway = parseHighwayBids(highwayPage, today, context);
     const opportunities = new Map([...page.opportunities, ...highway]);
     const statements = [...(await opportunityStatements(context, opportunities)), ...(await awardStatements(context, page.awards))];
-    let rowsChanged = await markRemoved(context, [...opportunities.keys(), ...listedHighwayKeys(highwayPage)]);
+    // A highway page with no bid entries may be a changed layout, not an empty letting list, so its stored bids stay.
+    const keepHighway = highwayEntries(highwayPage).length === 0;
+    let rowsChanged = await markRemoved(context, [...opportunities.keys(), ...listedHighwayKeys(highwayPage)], keepHighway);
     for (let start = 0; start < statements.length; start += STATEMENTS_PER_BATCH) {
       const results = await context.db.batch<{ changed_at: string }>(statements.slice(start, start + STATEMENTS_PER_BATCH));
       context.budget.queriesLeft -= 1;

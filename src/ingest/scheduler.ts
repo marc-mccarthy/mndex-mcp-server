@@ -171,20 +171,31 @@ function saveResult(db: D1Database, source: IngestSource, result: IngestResult, 
     .run();
 }
 
-// `cursor` undefined keeps the stored cursor; a string or null replaces it.
-function saveError(db: D1Database, source: IngestSource, message: string, now: Date, cursor?: string | null) {
+// What a run that failed only for too many skips still saves, for a source marked retriesSkippedReports.
+interface KeptRun {
+  cursor: string | null;
+  inPass: number;
+  pass: Skips;
+}
+
+function saveError(db: D1Database, source: IngestSource, message: string, now: Date, kept?: KeptRun) {
+  const keep = (column: string) => `${column} = CASE WHEN ?8 THEN excluded.${column} ELSE ingest_state.${column} END`;
   return db
     .prepare(
-      `INSERT INTO ingest_state (source_id, next_due_at, last_error, cursor) VALUES (?1, ?2, ?3, ?4)
+      `INSERT INTO ingest_state (source_id, next_due_at, last_error, cursor, in_pass, rows_skipped, last_warning)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
        ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error,
-         cursor = CASE WHEN ?5 THEN excluded.cursor ELSE ingest_state.cursor END`,
+         ${['cursor', 'in_pass', 'rows_skipped', 'last_warning'].map(keep).join(', ')}`,
     )
     .bind(
       source.id,
       isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS)),
       message,
-      cursor ?? null,
-      cursor === undefined ? 0 : 1,
+      kept?.cursor ?? null,
+      kept?.inPass ?? 0,
+      kept?.pass.skipped ?? 0,
+      kept === undefined ? null : skipWarning(kept.pass),
+      kept === undefined ? 0 : 1,
     )
     .run();
 }
@@ -207,7 +218,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
     if (!hasBudget(budget)) break;
     const previous = states.get(source.id);
     const skips = newSkips();
-    let cursor: string | null | undefined;
+    let kept: KeptRun | undefined;
     try {
       const result = await source.run({
         db: env.DB,
@@ -220,14 +231,16 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
       });
       if (tooManySkipped(skips)) {
         // Its writes are stored; the saved cursor makes the unreadable report a repeat on the next run, not new forever.
-        if (source.retriesSkippedReports) cursor = result.cursor;
+        if (source.retriesSkippedReports) {
+          kept = { cursor: result.cursor, inPass: result.done ? 0 : 1, pass: passSkips(previous, skips) };
+        }
         throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
       }
       await saveResult(env.DB, source, result, now, previous, skips);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error(`[mndex] ingest ${source.id} failed: ${message}`);
-      await saveError(env.DB, source, message, now, cursor);
+      await saveError(env.DB, source, message, now, kept);
     }
     budget.queriesLeft -= 1;
   }

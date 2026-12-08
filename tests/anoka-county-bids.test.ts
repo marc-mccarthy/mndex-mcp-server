@@ -319,12 +319,21 @@ describe('anoka-county-bids', () => {
   it('marks rows gone from both pages removed and keeps their awards', async () => {
     const { db, site } = await firstLoad();
     site.awarded.shift();
-    site.highway = [];
+    site.highway = [{ ...site.highway[0], project_number: 'SP 002-999-002', title: 'Example Road' }];
     const result = await ingest(context(db, site.fetch, NEXT_DAY));
-    expect(result.rowsChanged).toBe(2);
+    expect(result.rowsChanged).toBe(3);
     expect(await opportunity(db, '2099-02')).toMatchObject({ removed_at: NEXT_DAY });
     expect(await opportunity(db, 'SP 002-999-001')).toMatchObject({ removed_at: NEXT_DAY });
     expect((await awards(db))[0]).toMatchObject({ removed_at: null });
+  });
+
+  it('keeps the stored highway bids when the highway page lists no bid entries, which may be a changed layout', async () => {
+    const { db, site } = await firstLoad();
+    site.awarded.shift();
+    site.highwayRaw = '<ol><li class="InfoAdvanced widgetItem fr-view"> <p>Highway Department</p> </li></ol>';
+    await ingest(context(db, site.fetch, NEXT_DAY));
+    expect(await opportunity(db, 'SP 002-999-001')).toMatchObject({ removed_at: null });
+    expect(await opportunity(db, '2099-02')).toMatchObject({ removed_at: NEXT_DAY });
   });
 
   it('keeps a highway bid that still names its project but lost its link from being marked removed', async () => {

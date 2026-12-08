@@ -305,8 +305,8 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 done) and 0 once it finishes. `rows_skipped` counts the records, files or reports the current or last pass could not
 read and left out, added up over the pass's runs that did not fail, and `last_warning` gives that count with the
 pass's first reason (cut at 200 characters); a finished pass keeps both until the next pass starts. A failed run sets
-only `last_error` and `next_due_at`, plus `cursor` for a source marked `retriesSkippedReports` that failed for too
-many skips. A run that could not read more than half of what it looked at fails
+only `last_error` and `next_due_at`; a source marked `retriesSkippedReports` that failed only for too many skips also
+saves its `cursor`, `in_pass` and pass totals. A run that could not read more than half of what it looked at fails
 (`src/ingest/skips.ts`).
 
 ### live_cache

@@ -288,7 +288,8 @@ async function ingestFile(context: IngestContext, file: string, cursor: Cursor):
     const row = readOne(context, () => toLicenseRow(record));
     if (row !== undefined) chunk.push(row);
     else if (record.Lic_Number.trim() !== '') skippedLicenses.push(record.Lic_Number.trim());
-    if (chunk.length === CHUNK_ROWS) {
+    // Skipped rows count toward the chunk too, so a file of mostly unreadable rows never builds one huge batch.
+    if (chunk.length + skippedLicenses.length === CHUNK_ROWS) {
       if (!hasBudget(context.budget)) return { complete: false, offset: written, etag, skipped: false, rowsChanged };
       rowsChanged += await writeChunk(context, chunk, asOf, skippedLicenses);
       chunk = [];

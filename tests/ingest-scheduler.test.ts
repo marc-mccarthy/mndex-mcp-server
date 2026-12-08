@@ -284,10 +284,11 @@ describe('runIngest', () => {
     ]);
   });
 
-  it('saves the cursor of a source that retries skipped reports when too many were skipped, so the next run sees a repeat', async () => {
+  it('saves the cursor and pass totals of a source that retries skipped reports when too many were skipped', async () => {
     const env = { DB: createTestDb() } as Env;
     await env.DB.prepare(
-      "INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('files', '{\"loaded\":[]}', '2026-12-06T00:00:00Z')",
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, in_pass, rows_skipped, last_warning)
+       VALUES ('files', '{"loaded":[]}', '2026-12-06T00:00:00Z', 1, 2, '2 skipped; the first: files: old')`,
     ).run();
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     const runs: (string | null)[] = [];
@@ -304,12 +305,35 @@ describe('runIngest', () => {
     };
     await runIngest(env, NOW, [files], noFetch);
     expect(await state(env)).toMatchObject([
-      { cursor: '{"loaded":[],"skipped":["bad.xlsx"]}', last_error: expect.stringContaining('1 of 1 records could not be read') },
+      {
+        cursor: '{"loaded":[],"skipped":["bad.xlsx"]}',
+        last_error: expect.stringContaining('1 of 1 records could not be read'),
+        in_pass: 0,
+        rows_skipped: 3,
+        last_warning: '3 skipped; the first: files: old',
+      },
     ]);
     await runIngest(env, new Date('2026-12-06T22:00:00Z'), [files], noFetch);
     log.mockRestore();
     expect(runs).toEqual(['{"loaded":[]}', '{"loaded":[],"skipped":["bad.xlsx"]}']);
     expect(await state(env)).toMatchObject([{ last_error: null, rows_skipped: 1, last_warning: expect.stringContaining('bad.xlsx') }]);
+  });
+
+  it('keeps the pass open when a retrying source fails for too many skips before its pass is done', async () => {
+    const env = { DB: createTestDb() } as Env;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const files: IngestSource = {
+      ...source('files', async (context) => {
+        await readOrRetry(context, {}, 'bad.xlsx', async () => {
+          throw new BadRecord('files: bad.xlsx has an unknown layout');
+        });
+        return { done: false, cursor: 'more', rowsChanged: 0 };
+      }),
+      retriesSkippedReports: true,
+    };
+    await runIngest(env, NOW, [files], noFetch);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([{ cursor: 'more', in_pass: 1, rows_skipped: 1 }]);
   });
 
   it('deletes usage counts older than 2 days and counts the deletes in the budget', async () => {

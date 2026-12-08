@@ -1,5 +1,5 @@
 import { contentHash, httpDateToIso, normalizeAddress, normalizeName } from './normalize.js';
-import { BadRecord, readEach, readOrRetry } from './skips.js';
+import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -185,11 +185,15 @@ async function listReports(context: IngestContext): Promise<ReportFile[]> {
   return files;
 }
 
-async function readReport(context: IngestContext, file: ReportFile): Promise<{ permits: Permit[]; asOf: string | null }> {
+async function readReport(
+  context: IngestContext,
+  file: ReportFile,
+  holder: { skips?: Skips },
+): Promise<{ permits: Permit[]; asOf: string | null }> {
   const response = await context.fetch(file.url);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${file.url} answered HTTP ${response.status}`);
   const rows = await readFirstSheet(new Uint8Array(await response.arrayBuffer()));
-  return { permits: readEach(context, sheetRecords(rows, file.url), toPermit), asOf: httpDateToIso(response.headers.get('last-modified')) };
+  return { permits: readEach(holder, sheetRecords(rows, file.url), toPermit), asOf: httpDateToIso(response.headers.get('last-modified')) };
 }
 
 // Oldest month first, so a permit listed again later keeps its newest row unless the earlier file is dated later
@@ -210,7 +214,9 @@ export async function ingestBloomingtonPermits(context: IngestContext): Promise<
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
     // A file it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
-    const report = await readOrRetry(context, cursor, file.url, () => readReport(context, file));
+    // A file resumed mid-way was counted on its first read, so its unreadable rows are not counted again.
+    const rowSkips = pending.row > 0 ? {} : context;
+    const report = await readOrRetry(context, cursor, file.url, () => readReport(context, file, rowSkips));
     if (report !== undefined) {
       for (let start = pending.row; start < report.permits.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();

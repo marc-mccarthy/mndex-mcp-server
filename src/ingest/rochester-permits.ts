@@ -1,5 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
-import { BadRecord, readEach, readOrRetry } from './skips.js';
+import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
@@ -294,11 +294,11 @@ async function listSpreadsheets(context: IngestContext): Promise<SheetFile[]> {
   return files;
 }
 
-async function readSpreadsheet(context: IngestContext, file: SheetFile): Promise<Permit[]> {
+async function readSpreadsheet(context: IngestContext, file: SheetFile, holder: { skips?: Skips }): Promise<Permit[]> {
   const response = await context.fetch(`${WEBLINK}/ElectronicFile.aspx?docid=${file.entryId}&dbid=0&repo=${REPO}`);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${file.name} answered HTTP ${response.status}`);
   const rows = await readFirstSheet(new Uint8Array(await response.arrayBuffer()));
-  return readEach(context, sheetRecords(rows, file.name), toPermit);
+  return readEach(holder, sheetRecords(rows, file.name), toPermit);
 }
 
 // Oldest month first, so a permit listed again later keeps its newest row unless the earlier file is dated later
@@ -317,7 +317,9 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
     if (!hasBudget(context.budget)) return pause();
     const file = pending.queue[0];
     // A file it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
-    const permits = await readOrRetry(context, cursor, String(file.entryId), () => readSpreadsheet(context, file));
+    // A file resumed mid-way was counted on its first read, so its unreadable rows are not counted again.
+    const rowSkips = pending.row > 0 ? {} : context;
+    const permits = await readOrRetry(context, cursor, String(file.entryId), () => readSpreadsheet(context, file, rowSkips));
     if (permits !== undefined) {
       for (let start = pending.row; start < permits.length; start += CHUNK_ROWS) {
         if (!hasBudget(context.budget)) return pause();

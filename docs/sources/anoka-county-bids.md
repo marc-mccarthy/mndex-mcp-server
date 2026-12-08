@@ -81,4 +81,5 @@ match, and `award_text` keeps both cells. Due times come from the last "no later
 letting day (`Tuesday, January 12, 2027`); other items are the page's widgets and are left out. A bid entry with no
 project number or no advertisement link is skipped and counted in `rows_skipped`; one that still names its project
 number keeps its stored bid from being marked removed. When that is more than half of the highway entries, the run
-fails.
+fails. A highway page with no bid entries at all keeps every stored highway bid (`SP ...`) instead of marking them
+removed, since that may be a changed layout rather than an empty letting list.

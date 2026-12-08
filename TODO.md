@@ -97,8 +97,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
 - [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
-      dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); and no
-      Moorhead test covers a dated report over a permit with no date, or the reverse.
+      dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); no
+      Moorhead test covers a dated report over a permit with no date, or the reverse; and Burnsville rereads a month cut
+      short by the budget from its start, so that month's unreadable rows count twice in the pass total.
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 

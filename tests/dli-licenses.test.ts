@@ -251,6 +251,21 @@ describe('dli-licenses', () => {
     expect(await rows(db, "SELECT removed_at FROM people_index WHERE shared_key = 'BC2'")).toEqual([{ removed_at: null }]);
   });
 
+  it('writes skipped rows in chunks too, so mostly unreadable rows never build one huge batch', async () => {
+    const db = createTestDb();
+    const bad = Array.from({ length: 250 }, (_, n) => license(`BC${n}`, { status: 'Not A Real Status' }));
+    const source = fakeSource({ a: csv(license('OK1'), ...bad) });
+    const sizes: number[] = [];
+    const batch = db.batch.bind(db);
+    db.batch = (async (statements: D1PreparedStatement[]) => {
+      sizes.push(statements.length);
+      return batch(statements);
+    }) as D1Database['batch'];
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-06T15:00:00Z', null, true), ['a']);
+    // At most 100 rows a batch: one readable row's statements plus the skipped rows' updates.
+    expect(Math.max(...sizes)).toBeLessThanOrEqual(110);
+  });
+
   it('writes no removed events on the first load', async () => {
     const db = createTestDb();
     const files = { a: csv(license('BC1'), license('BC2')) };

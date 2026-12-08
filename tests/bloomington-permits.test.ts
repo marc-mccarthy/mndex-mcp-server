@@ -296,6 +296,22 @@ describe('bloomington-permits', () => {
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 150 }]);
   });
 
+  it("counts a resumed file's unreadable rows only on its first read", async () => {
+    const db = createTestDb();
+    const site = await fakeSite();
+    site.html = page([FIXTURE.reportsPage.links[0]]);
+    site.files[JAN_2099] = await sheet([
+      { A: 'PRBD2099BAD', B: 'not a number' },
+      ...Array.from({ length: 150 }, (_, i) => ({ A: `PRBD2099${String(1000 + i).padStart(5, '0')}`, B: '72686' })),
+    ]);
+    const firstRun = context(db, site.fetch, NOW, null, 1);
+    const first = await ingestBloomingtonPermits(firstRun);
+    expect(firstRun.skips).toMatchObject({ skipped: 1 });
+    const secondRun = context(db, site.fetch, NOW, first.cursor);
+    expect(await ingestBloomingtonPermits(secondRun)).toMatchObject({ done: true, rowsChanged: 50 });
+    expect(secondRun.skips?.skipped ?? 0).toBe(0);
+  });
+
   it('pauses before the next file when the budget is spent, with same-month files in URL order', async () => {
     const site = await fakeSite();
     site.html = page(['/files/z.xlsx', '/files/a.xlsx', ...FIXTURE.reportsPage.links]);
