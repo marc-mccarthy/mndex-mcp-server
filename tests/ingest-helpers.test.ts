@@ -216,6 +216,21 @@ describe('createSourceFetch', () => {
     expect(() => createSourceFetch(env('100'))).toThrow('SOURCE_USER_AGENT is empty');
   });
 
+  it("never reads a source from Cloudflare's cache, so a reused export URL gives the site's current answer", async () => {
+    const modes: (RequestCache | undefined)[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit) => {
+        modes.push(init.cache);
+        return new Response('ok');
+      }),
+    );
+    const sourceFetch = createSourceFetch(env('0', 'MNdex/0.1 (+owner)'));
+    await sourceFetch('https://a.example/SearchExport.csv');
+    await sourceFetch('https://a.example/report.pdf', { method: 'POST', cache: 'default' });
+    expect(modes).toEqual(['no-store', 'no-store']);
+  });
+
   it('sends the User-Agent and waits the delay between two requests to one host', async () => {
     vi.useFakeTimers({ now: 0 });
     const calls: { url: string; agent: string | null; at: number }[] = [];

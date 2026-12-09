@@ -1,6 +1,6 @@
 # Blaine Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 The City of Blaine runs permits, planning cases, business and rental licenses and contractor licenses in
 iMS (Intuitive Municipal Solutions, LLC) at <https://blaine.ims16.com/ims>, linked from the city site as
@@ -87,6 +87,18 @@ The first load backfills the 365 days before today the same way. The sign-in pag
 session; the export uses the results page's token. The search POST redirects to the results page, which
 the cookie jar follows, so step 3 is that redirect; a day with no permits answers the search page itself
 with "No Results Found. Please Try Again." and has no export.
+
+The export always redirects to the same `SearchExport.csv` URL within one session (the guest GUID changes only
+with a new sign-in). A Worker's `fetch` reads through Cloudflare's cache even for a site not on Cloudflare, and
+Cloudflare caches `.csv` by default (120 minutes when the origin sends no `Cache-Control`, as iMS does not), so every
+day after the first in a session can get the first day's file back. The source fetch (`src/ingest/fetch.ts`)
+therefore sends every request with `cache: 'no-store'`, which the cookie jar keeps on each redirect hop. Production failed on 2026-12-09 with "the
+export for 2025-12-10 has 19 permits, the search showed 11 on page 1 of 1". Live check on 2026-12-09, one session
+at production pacing, straight from the origin: 2025-12-08 showed 14 links on "Page 1 of 2" and a 15-row CSV,
+2025-12-09 14 links on 2 pages and 19 rows, 2025-12-10 11 links on one page and 11 rows. So 19 is the 2025-12-09
+file: the backfill had resumed at 2025-12-09, and a failed run keeps its saved cursor, so every retry hit the same
+day. A cached file whose size fits the next day's page range passes the count check, so before the fix such a file
+could be stored under the wrong day.
 
 Checks: the export's row count must fit the results page: equal to the permit links on page 1 when there
 is one page, else within the range "Page 1 of N" allows at that page size (14). Live check on 2026-12-06:

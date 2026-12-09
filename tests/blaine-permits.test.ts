@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Env } from '../src/env.js';
 import {
   addDays,
   BASE,
@@ -16,7 +17,7 @@ import {
   verificationToken,
 } from '../src/ingest/blaine-permits.js';
 import { withCookieJar } from '../src/ingest/cookie-jar.js';
-import type { SourceFetch } from '../src/ingest/fetch.js';
+import { createSourceFetch, type SourceFetch } from '../src/ingest/fetch.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -87,6 +88,22 @@ function fakeSite(days: Record<string, string[]>, overrides: { csvType?: string;
   return { fetch, requests };
 }
 
+// A Worker's fetch reads through Cloudflare's cache, which keeps a .csv answer by its URL (120 minutes when the origin
+// sends no Cache-Control), unless the request says cache: 'no-store'.
+function zoneCache(fetch: SourceFetch): SourceFetch {
+  const cached = new Map<string, { body: string; type: string }>();
+  return async (url, init = {}) => {
+    const cacheable = (init.method ?? 'GET') === 'GET' && new URL(url).pathname.endsWith('.csv') && init.cache !== 'no-store';
+    const hit = cacheable ? cached.get(url) : undefined;
+    if (hit) return new Response(hit.body, { headers: { 'Content-Type': hit.type } });
+    const response = await fetch(url, init);
+    if (!cacheable) return response;
+    const entry = { body: await response.text(), type: response.headers.get('Content-Type') ?? '' };
+    cached.set(url, entry);
+    return new Response(entry.body, { headers: { 'Content-Type': entry.type } });
+  };
+}
+
 function context(db: D1Database, fetch: SourceFetch, now: string, extra: Partial<IngestContext> = {}): IngestContext {
   return { db, fetch, now, cursor: null, firstLoad: true, budget: { deadline: Date.now() + 60_000, queriesLeft: 900 }, ...extra };
 }
@@ -100,6 +117,16 @@ const records = (lines: string[]): ExportRecord[] => exportRecords([cells(HEADER
 function manyLines(count: number): string[] {
   return Array.from({ length: count }, (_, n) => LINES[0].replace('B99-00001', `B99-${String(10000 + n)}`));
 }
+
+// The production chain: the loader's requests go through the source fetch, then the Worker's cache-reading fetch.
+function throughSourceFetch(workerFetch: SourceFetch): SourceFetch {
+  vi.stubGlobal('fetch', workerFetch);
+  return createSourceFetch({ SOURCE_REQUEST_DELAY_MS: '0', SOURCE_USER_AGENT: 'MNdex test' } as Env);
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('verificationToken and resultShape', () => {
   it('reads the token whatever the attribute order, or refuses a page without one', () => {
@@ -293,6 +320,39 @@ describe('blainePermits', () => {
     const resumed = await blainePermits.run(context(db, site.fetch, LATER, { firstLoad: false, cursor: paused.cursor }));
     expect(resumed).toEqual({ done: true, cursor: null, rowsChanged: 10 });
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 160 });
+  });
+
+  describe("through the Worker's cache, which keeps the session's one export URL", () => {
+    const lines = (from: string, count: number) => manyLines(count).map((line) => line.replace('B99-1', from));
+    const site = fakeSite({ '2025-12-08': lines('B25-8', 15), '2025-12-09': lines('B25-9', 19), '2025-12-10': lines('B25-0', 11) });
+    const byDay = 'SELECT issued_on, COUNT(*) AS n, MIN(source_record_id) AS first FROM permits GROUP BY issued_on';
+    const resumeAt = (day: string) => JSON.stringify({ day });
+
+    // Production on 2026-12-09: the backfill resumed at 2025-12-09 (19 permits) and got that file again for 2025-12-10.
+    it('reads the export of 2025-12-10, not the 2025-12-09 one', async () => {
+      const db = createTestDb();
+      const result = await blainePermits.run(
+        context(db, throughSourceFetch(zoneCache(site.fetch)), '2025-12-10T18:00:00Z', { cursor: resumeAt('2025-12-09') }),
+      );
+      expect(result).toEqual({ done: true, cursor: null, rowsChanged: 30 });
+      expect((await db.prepare(byDay).all()).results).toEqual([
+        { issued_on: '2025-12-09', n: 19, first: 'B25-90000' },
+        { issued_on: '2025-12-10', n: 11, first: 'B25-00000' },
+      ]);
+    });
+
+    // An earlier day's file whose size fits this day's pages passes the count check.
+    it('stores no permit under the next day', async () => {
+      const db = createTestDb();
+      const result = await blainePermits.run(
+        context(db, throughSourceFetch(zoneCache(site.fetch)), '2025-12-09T18:00:00Z', { cursor: resumeAt('2025-12-08') }),
+      );
+      expect(result).toEqual({ done: true, cursor: null, rowsChanged: 34 });
+      expect((await db.prepare(byDay).all()).results).toEqual([
+        { issued_on: '2025-12-08', n: 15, first: 'B25-80000' },
+        { issued_on: '2025-12-09', n: 19, first: 'B25-90000' },
+      ]);
+    });
   });
 
   it('stores a permit with no applicant without a contact or people_index row', async () => {

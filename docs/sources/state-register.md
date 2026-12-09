@@ -1,6 +1,6 @@
 # Minnesota State Register
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 The official weekly publication of the Executive Branch (Minn. Stat. ch. 14, Minn. R. ch. 1400), published
 every Monday by the Department of Administration's Communications Division. Registry entry:
@@ -50,7 +50,7 @@ photo. The text is real text (not scanned) in compressed object streams (`/Type/
 simple fonts whose ToUnicode maps declare two-byte codes; `src/ingest/pdf.ts` reads it. Page N of the PDF is SR
 page (first page + N - 1). The Contents page (PDF page 3) is set in two columns and is not used.
 
-Font sizes mark the structure, the same in every Volume 51 issue checked (1, 5, 10, 15, 20, 21, 22):
+Font sizes mark the structure, the same in every Volume 51 issue checked (1, 5, 10, 13, 15, 20, 21, 22, 23):
 
 | Size (pt) | Text |
 | --------- | ---- |
@@ -60,10 +60,20 @@ Font sizes mark the structure, the same in every Volume 51 issue checked (1, 5, 
 | 12.5 | Notice title (may wrap) |
 | 10 | Body |
 | 12 | Footer (`(Cite 51 SR 711)...`), below y 60 |
-| about 6 | Superscripts (`14th`) |
+| 0.58 of its line | Superscripts (`14th`): 5.83 pt in body text, 7.29 pt in a title |
+| 1.84 to 4.11 | Page logo (`Minnesota` over `State Register`), above the footer on some pages |
 
 A page with no running heading is an advertisement page: it is skipped and ends the notice before it. A 21 pt
 line inside a section (`Subscribe to the Minnesota State Register`) is an advertisement too and ends the section.
+
+The parser drops all text under 7 pt (body superscripts and the page logo, which would otherwise end the notice above
+it as `... Minnesota State Register`). A superscript sits a few points above the line it belongs to, so it groups as
+a line of its own. The parser also drops a line set at most 0.75 of the size of the line just below it and raised
+above that line by less than its own size, so a title reads `2026 34 Avenue` for `2026 34th Avenue`. The 7 pt cutoff
+alone is not enough: issue 51:13 (PDF page 102, 51 SR 460) has a 7.29 pt `th` in the title `Notice of Call for Bids
+for 2026 34th Avenue Sanitary Sewer Replacement`, which it kept as body text between the agency heading and the title,
+and so failed the whole issue (`has text before any notice title`). On issues 51:1, 5, 10, 13, 15, 20, 21, 22 and 23
+the two rules together change only 51:13, which now gives 20 notices.
 
 Each notice in the two sections:
 

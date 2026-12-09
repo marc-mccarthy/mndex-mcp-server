@@ -111,6 +111,10 @@ async function runPage(db: D1Database, budget: Budget, state: State, now: string
   return true;
 }
 
+export async function renormalizePending(db: D1Database): Promise<boolean> {
+  return (await db.prepare('SELECT 1 FROM normalize_state WHERE id = 1 AND finished_at IS NULL').first()) !== null;
+}
+
 // After the normalization rules change (migration 0020), re-normalizes stored *_norm columns in pages, within what is
 // left of the tick's budget, resuming where the last tick stopped; content_hash, changed_at and events never change.
 export async function renormalizeStored(db: D1Database, budget: Budget, now: string, pageRows = PAGE_ROWS): Promise<void> {

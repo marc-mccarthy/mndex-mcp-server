@@ -193,6 +193,42 @@ describe('parseIssue and toOpportunity', () => {
     expect(parseIssue([item(1, 740, 'Official Notices', 24), item(1, 700, 'Notice text', 10)], ISSUE)).toEqual([]);
   });
 
+  // Issue 51:13, PDF page 102 (51 SR 460): the 7.29 pt "th" of a 12.5 pt title sits 4.2 points above it.
+  it('drops a superscript of any size that rides on the line below it, as in issue 51:13 page 102', () => {
+    const placed = (y: number, x: number, text: string, size: number): TextItem => ({ page: 1, x, y, text, size });
+    const items = [
+      placed(736.3, 55, 'Non-State Public Bids, Contracts & Grants', 24),
+      placed(605.1, 54, 'QuestCDN Online.', 10),
+      placed(533.2, 300, 'st', 9.33),
+      placed(527.9, 54, 'Metropolitan Airports Commission (MAC) District 1', 16),
+      placed(512.5666, 236.1157, 'th', 7.2875),
+      placed(508.4041, 55, 'Notice of Call for Bids for 2026 34', 12.5),
+      placed(508.4041, 242.5955, ' Avenue Sanitary Sewer Replacement', 12.5),
+      placed(475.7, 230.5, 'th', 5.83),
+      placed(472.4, 70, 'Project Name: 2026 34', 10),
+      placed(472.4, 236.3, ' Avenue Sanitary Sewer Replacement', 10),
+      placed(448.4, 70, 'Bids Close At: 2:00 PM on October 13, 2026', 10),
+      placed(420, 70, 'A footnote set small, well apart from the line below.', 7),
+      placed(400, 70, 'Last line.', 10),
+      // Issue 51:10, PDF page 332: a 2.81 pt logo sits above the footer.
+      placed(88.2, 520, 'Minnesota ', 2.81),
+      placed(84.8, 520, 'State Register', 2.81),
+      placed(46.9, 55, 'Page 460 Minnesota State Register, Monday 21 September 2026 (Cite 51 SR 460)', 12),
+    ];
+    expect(parseIssue(items, ISSUE)).toEqual([
+      {
+        section: 'Non-State Public Bids, Contracts & Grants',
+        page: 17,
+        agency: 'Metropolitan Airports Commission (MAC) District 1',
+        division: null,
+        title: 'Notice of Call for Bids for 2026 34 Avenue Sanitary Sewer Replacement',
+        body:
+          'Project Name: 2026 34 Avenue Sanitary Sewer Replacement Bids Close At: 2:00 PM on October 13, 2026 ' +
+          'A footnote set small, well apart from the line below. Last line.',
+      },
+    ]);
+  });
+
   it('stores an empty body as no description, a notice already past due as closed, and only numbers with a digit', () => {
     const notice = { section: 'State Contracts', page: 17, agency: 'Agency', division: null, title: 'Request for Bids', body: '' };
     expect(toOpportunity(notice, ISSUE, PDF_URL, NOW)).toMatchObject({ description: null, status: 'unknown' });

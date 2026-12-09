@@ -16,7 +16,10 @@ const AGENCY_SIZE = 15;
 const DIVISION_SIZE = 13;
 const TITLE_SIZE = 12.25;
 const FOOTER_Y = 60;
-const SUPERSCRIPT_SIZE = 7;
+// Body superscripts (5.83 pt) and the page logo (1.84 to 4.11 pt) are smaller than any text the parser reads.
+const MIN_TEXT_SIZE = 7;
+// The Register sets a superscript at 0.58 of its line's size (5.83 pt in body text, 7.29 pt in a title).
+const SUPERSCRIPT_RATIO = 0.75;
 const LINE_TOLERANCE = 2;
 const QUESTCDN_SUPPORT = 'info@questcdn.com';
 
@@ -122,17 +125,22 @@ export function volumeIssues(html: string, volume: number): Issue[] {
   return issues.sort((a, b) => a.number - b.number);
 }
 
-// Items grouped into lines, top of each page first, each with its largest font size. Superscripts ("14th") are
-// dropped: they sit between two lines and would split the sentence they belong to.
+// A superscript ("14th") is set smaller than the line it rides on, raised above it by less than its own size.
+function isSuperscript(line: Line, below: Line | undefined): boolean {
+  return below !== undefined && below.page === line.page && line.size <= below.size * SUPERSCRIPT_RATIO && line.y - below.y < line.size;
+}
+
+// Items grouped into lines, top of each page first, each with its largest font size. Superscripts are dropped: they
+// sit between two lines and would split the sentence or heading they belong to.
 function textLines(items: TextItem[]): Line[] {
-  const sorted = items.filter((item) => item.size >= SUPERSCRIPT_SIZE).sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
+  const sorted = items.filter((item) => item.size >= MIN_TEXT_SIZE).sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
   const groups: TextItem[][] = [];
   for (const item of sorted) {
     const last = groups[groups.length - 1];
     if (last && last[0].page === item.page && last[0].y - item.y <= LINE_TOLERANCE) last.push(item);
     else groups.push([item]);
   }
-  return groups.map((group) => {
+  const lines = groups.map((group) => {
     const shown = group.filter((item) => item.text.trim() !== '');
     return {
       page: group[0].page,
@@ -146,6 +154,7 @@ function textLines(items: TextItem[]): Line[] {
         .trim(),
     };
   });
+  return lines.filter((line, n) => !isSuperscript(line, lines[n + 1]));
 }
 
 // A line broken after "/", "@" or "-" continues a URL, email or word.

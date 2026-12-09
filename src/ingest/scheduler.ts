@@ -45,7 +45,7 @@ import { mpcaWimn } from './mpca-wimn.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
-import { renormalizeStored } from './renormalize.js';
+import { renormalizePending, renormalizeStored } from './renormalize.js';
 import { rochesterBids } from './rochester-bids.js';
 import { rochesterLicenses } from './rochester-licenses.js';
 import { rochesterPermits } from './rochester-permits.js';
@@ -66,10 +66,17 @@ import { stLouisParkBids } from './st-louis-park-bids.js';
 import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
-// A tick stops well inside its limits: 15 minutes of wall time (the Cron caller's, which the Durable Object call in
-// src/ingest/runner.ts needs to stay connected) and 1,000 D1 queries per invocation.
+// Inside the Cron caller's 15-minute wall limit (src/ingest/runner.ts) and D1's 1,000 queries per invocation, leaving
+// room for the alert steps' uncounted queries (about 92) and a loader's last query past its budget check.
 const TICK_MS = 10 * 60 * 1000;
-const TICK_QUERIES = 900;
+const TICK_QUERIES = 850;
+// Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it.
+const BACKFILL_RESERVE = { ms: 2 * 60 * 1000, queries: 200 };
+const NO_RESERVE = { ms: 0, queries: 0 };
+// A source or the alert steps can run past their share, so an unfinished backfill still gets one page (the state read,
+// a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
+const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
+const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -284,10 +291,11 @@ export async function logTickLocation(fetch: SourceFetch) {
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
 // budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
-// email alert digests and re-normalize stored rows with what is left of the budget. Every D1 call retries an
-// overload (retryingDb).
+// email alert digests and re-normalize stored rows with what is left of the budget, plus BACKFILL_RESERVE, which the
+// sources leave while that backfill is unfinished. Every D1 call retries an overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
-  const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  const start = Date.now();
+  const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
   const db = retryingDb(env.DB, budget);
   const nowIso = isoSeconds(now);
@@ -299,7 +307,9 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   const { results } = await db
     .prepare('SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state')
     .all<StateRow>();
-  budget.queriesLeft -= 3;
+  const reserve = (await renormalizePending(db)) ? BACKFILL_RESERVE : NO_RESERVE;
+  budget.queriesLeft -= 4 + reserve.queries;
+  budget.deadline -= reserve.ms;
   const states = new Map(results.map((row) => [row.source_id, row]));
   const tick: Tick = { db, now, budget, fetch };
   for (const source of dueSources(sources, states, nowIso)) {
@@ -316,5 +326,11 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
   await lastStep('push alerts', () => pushAlerts(db));
   await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  budget.queriesLeft += reserve.queries;
+  budget.deadline += reserve.ms;
+  if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {
+    budget.deadline = Math.max(budget.deadline, Date.now() + BACKFILL_PAGE.ms);
+    budget.queriesLeft = Math.max(budget.queriesLeft, BACKFILL_PAGE.queries);
+  }
   await lastStep('re-normalize stored rows', () => renormalizeStored(db, budget, nowIso));
 }
