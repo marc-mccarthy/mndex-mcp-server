@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
-import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
 
 type PermitStatus = 'applied' | 'issued' | 'finaled' | 'expired' | 'cancelled' | 'other';
 
@@ -36,7 +36,12 @@ export const newPermitsInput = fromJsonSchema<NewPermitsArgs>({
     keyword: { type: 'string', minLength: 1, maxLength: 200, description: 'Words in the description.' },
     status: { type: 'string', enum: ['applied', 'issued', 'finaled', 'expired', 'cancelled', 'other'], description: 'Permit status.' },
     min_valuation_dollars: { type: 'number', minimum: 0, description: 'Only permits valued at least this much.' },
-    contractor: { type: 'string', minLength: 2, maxLength: 200, description: 'Contractor name; matches are possible matches.' },
+    contractor: {
+      type: 'string',
+      minLength: 2,
+      maxLength: 200,
+      description: 'Contractor name. Matches the whole name or its first words; matches are possible matches.',
+    },
     license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number of the contractor, exact.' },
     limit: { type: 'integer', minimum: 1, maximum: 100, default: 25, description: 'Permits per page.' },
     cursor: { type: 'string', maxLength: 100, description: 'next_cursor from the previous page.' },
@@ -70,7 +75,7 @@ function filters(args: NewPermitsArgs, column: string): Query | string {
   if (args.contractor !== undefined) {
     const norm = normalizeName(args.contractor);
     if (norm === null) return 'contractor has no letters or digits';
-    query.add('contractor_name_norm = ?', norm);
+    query.add(startsWithWords('contractor_name_norm'), ...wordPrefix(norm));
   }
   if (args.license_number !== undefined) {
     query.add(

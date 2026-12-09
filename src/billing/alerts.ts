@@ -58,15 +58,18 @@ const AWARDS = (match: string) => `SELECT 'contract_award' AS record, CASE WHEN 
 
 const PLACE = `(?4 IS NULL OR county_fips = ?4) AND (?5 IS NULL OR ${placeSql('city_name')} = ${placeSql('?5')})`;
 
+// The watched name (?3) as a column's whole name or its first words, as startsWithWords matches it in the tools.
+const NAMED = (column: string) => `(${column} = ?3 OR (${column} >= ?3 || ' ' AND ${column} < ?3 || '!'))`;
+
 const QUERIES: Record<WatchKind, string[]> = {
   license_number: [
     LICENSE_EVENTS('e.license_number = ?3'),
     PERMITS('(contractor_license_number = ?3 OR id IN (SELECT permit_id FROM permit_contacts WHERE license_number = ?3))'),
   ],
   contractor_name: [
-    LICENSE_EVENTS('(l.name_norm = ?3 OR l.dba_name_norm = ?3)'),
-    PERMITS('contractor_name_norm = ?3'),
-    AWARDS('awardee_name_norm = ?3'),
+    LICENSE_EVENTS(`(${NAMED('l.name_norm')} OR ${NAMED('l.dba_name_norm')})`),
+    PERMITS(NAMED('contractor_name_norm')),
+    AWARDS(NAMED('awardee_name_norm')),
   ],
   parcel_pin: [PARCELS('state_pin = ?3'), PERMITS('state_pin = ?3')],
   bid_search: [NEW_BIDS(`(?3 = '' OR title LIKE ?6 ESCAPE '\\' OR description LIKE ?6 ESCAPE '\\') AND ${PLACE}`)],

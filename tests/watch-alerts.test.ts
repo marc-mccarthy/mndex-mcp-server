@@ -650,6 +650,15 @@ describe('mndex_alerts', () => {
     expect(await db.prepare('SELECT checked_at FROM watch_items').first('checked_at')).toBeNull();
   });
 
+  it('matches a watched contractor name by its first words, like mndex_contractor_profile', async () => {
+    const pro = await customer();
+    await seedRecords();
+    await watch(pro, 'contractor_name', 'ACME');
+    await recordFinishedTick(db, TICK);
+    const { alerts } = body(await call(pro, 'mndex_alerts'));
+    expect(changesOf(alerts, 'contractor_name')).toEqual(['contract_award:new', 'license:status_changed', 'permit:new']);
+  });
+
   it('matches a saved search city however St., St or Saint is written', async () => {
     const pro = await customer();
     const fresh = { ...PROVENANCE, first_seen_at: TICK, changed_at: TICK, city_name: 'St. Cloud' };

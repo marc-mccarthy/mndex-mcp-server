@@ -237,6 +237,28 @@ describe('mndex_contractor_profile', () => {
     expect(profile.bids_placed.items).toHaveLength(2);
   });
 
+  it('matches a name given by its first words, like the other name tools', async () => {
+    const db = createTestDb();
+    const row = { ...PROVENANCE, source_id: 'dli-licenses', holder_kind: 'business', status: 'issued' };
+    await insert(db, 'licenses', { ...row, source_record_id: 'K1', license_number: 'K1', name_norm: 'KUEPERS CONSTRUCTION' });
+    await insert(db, 'licenses', { ...row, source_record_id: 'K2', license_number: 'K2', name_norm: 'KUEPERSON' });
+    const permit = { ...PROVENANCE, source_id: 'minneapolis-permits', status: 'issued' };
+    await insert(db, 'permits', { ...permit, source_record_id: 'P1', permit_number: 'P1', contractor_name_norm: 'KUEPERS INC OF MN' });
+    await insert(db, 'contract_awards', {
+      ...PROVENANCE,
+      id: 1,
+      source_id: 'connex',
+      source_record_id: 'A1',
+      awardee_name_norm: 'KUEPERS',
+    });
+    await insert(db, 'award_bidders', { source_id: 'connex', award_id: 1, bidder_name: 'Kuepers Inc', bidder_name_norm: 'KUEPERS' });
+    const profile = body(await call(db, { name: 'Kuepers' }));
+    expect(pick(profile.licenses, 'license_number')).toEqual([['K1', 'name']]);
+    expect(pick(profile.permits, 'permit_number')).toEqual([['P1', 'name']]);
+    expect(profile.awards_won.items).toHaveLength(1);
+    expect(profile.bids_placed.items).toHaveLength(1);
+  });
+
   it('marks more rows when a section passes the limit', async () => {
     const profile = body(await call(await seed(), { license_number: 'BC001', limit: 2 }));
     expect(pick(profile.permits, 'permit_number')).toEqual([

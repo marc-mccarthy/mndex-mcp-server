@@ -85,7 +85,9 @@ plan, and Stripe keeps only a fee per payment.
 ## Alerts
 
 - Watch items (`watch_items`): a DLI license number, a contractor name, a parcel by statewide PIN, or a saved bid
-  or permit search by words, county or city. `src/billing/alerts.ts` has one SQL query per kind.
+  or permit search by words, county or city. `src/billing/alerts.ts` has one SQL query per kind. A contractor name
+  matches whole names or their first words, and a search's city matches however St., St or Saint is written, as in the
+  read tools.
 - Ingestion stamps every row with its tick's start but commits over up to 10 minutes, so alerts end at
   `ingest_ticks.finished_tick_at`, the start of the last finished tick.
 - Each item has three cursors: `checked_at` for `mndex_alerts` (pull), `pushed_at` for the webhook (push) and
