@@ -1,5 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
+import { licenseKey } from './licenses.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
 import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
 
@@ -42,7 +43,7 @@ export const newPermitsInput = fromJsonSchema<NewPermitsArgs>({
       maxLength: 200,
       description: 'Contractor name. Matches the whole name or its first words; matches are possible matches.',
     },
-    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number of the contractor, exact.' },
+    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number of the contractor, e.g. "BC123456".' },
     limit: { type: 'integer', minimum: 1, maximum: 100, default: 25, description: 'Permits per page.' },
     cursor: { type: 'string', maxLength: 100, description: 'next_cursor from the previous page.' },
   },
@@ -80,8 +81,8 @@ function filters(args: NewPermitsArgs, column: string): Query | string {
   if (args.license_number !== undefined) {
     query.add(
       '(contractor_license_number = ? OR id IN (SELECT permit_id FROM permit_contacts WHERE license_number = ?))',
-      args.license_number,
-      args.license_number,
+      licenseKey(args.license_number),
+      licenseKey(args.license_number),
     );
   }
   if (args.cursor !== undefined) {

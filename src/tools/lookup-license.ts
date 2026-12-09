@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName, normalizePlace } from '../ingest/normalize.js';
-import { type LicenseRow, licenseFields } from './licenses.js';
+import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
 import { errorResult, failureResult, jsonResult, placeSql, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
@@ -71,7 +71,7 @@ function search(args: LookupLicenseArgs, norm: string | null): Search {
     norm !== null
       ? nameSearch(norm)
       : args.license_number !== undefined
-        ? { where: ['license_number = ?1'], values: [args.license_number.trim().toUpperCase()], matchedBy: "'license_number'" }
+        ? { where: ['license_number = ?1'], values: [licenseKey(args.license_number)], matchedBy: "'license_number'" }
         : { where: [], values: [], matchedBy: "'filters'" };
   const add = (clause: string, value: unknown) => {
     found.values.push(value);

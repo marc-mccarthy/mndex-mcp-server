@@ -103,6 +103,11 @@ describe('mndex_watch_add', () => {
     expect(await refuse({ kind: 'permit_search', value: '  ' })).toBe('a search needs words, a county or a city');
   });
 
+  it('stores a license number upper-cased and trimmed, as DLI writes it', async () => {
+    const result = await call(await customer(), 'mndex_watch_add', { kind: 'license_number', value: ' bc1 ' });
+    expect(body(result).added).toMatchObject({ kind: 'license_number', value: 'BC1' });
+  });
+
   it('refuses a search city with no letters or digits', async () => {
     const result = await call(await customer(), 'mndex_watch_add', { kind: 'bid_search', city: '..' });
     expect(errorText(result)).toBe('city has no letters or digits');
@@ -657,6 +662,15 @@ describe('mndex_alerts', () => {
     await recordFinishedTick(db, TICK);
     const { alerts } = body(await call(pro, 'mndex_alerts'));
     expect(changesOf(alerts, 'contractor_name')).toEqual(['contract_award:new', 'license:status_changed', 'permit:new']);
+  });
+
+  it('alerts on a license number watched before numbers were upper-cased', async () => {
+    const pro = await customer();
+    await seedRecords();
+    await watch(pro, 'license_number', 'bc1');
+    await recordFinishedTick(db, TICK);
+    const { alerts } = body(await call(pro, 'mndex_alerts'));
+    expect(changesOf(alerts, 'license_number')).toEqual(['license:status_changed', 'permit:changed']);
   });
 
   it('matches a saved search city however St., St or Saint is written', async () => {

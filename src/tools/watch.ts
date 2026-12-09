@@ -2,6 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { describeItem, WATCH_KINDS, type WatchItem, type WatchKind } from '../billing/alerts.js';
 import type { Access } from '../billing/metering.js';
 import { isoSeconds, normalizeName, normalizePlace } from '../ingest/normalize.js';
+import { licenseKey } from './licenses.js';
 import { errorResult, failureResult, jsonResult } from './result.js';
 
 export interface WatchAddArgs {
@@ -100,6 +101,7 @@ function newItem(args: WatchAddArgs): NewItem | string {
   if (!search) {
     if (args.county_fips !== undefined || args.city !== undefined) return `county_fips and city apply only to bid_search and permit_search`;
     if (value === '') return `${args.kind} needs a value`;
+    if (args.kind === 'license_number') return { kind: args.kind, value: licenseKey(value), county: null, city: null };
     if (args.kind !== 'contractor_name') return { kind: args.kind, value, county: null, city: null };
     const norm = normalizeName(value);
     return norm === null ? 'the contractor name has no letters or digits' : { kind: args.kind, value: norm, county: null, city: null };

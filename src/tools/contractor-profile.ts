@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
-import { type LicenseRow, licenseFields } from './licenses.js';
+import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
 import { dollars, errorResult, failureResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
@@ -13,7 +13,7 @@ export interface ContractorProfileArgs {
 export const contractorProfileInput = fromJsonSchema<ContractorProfileArgs>({
   type: 'object',
   properties: {
-    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number, exact, e.g. "BC123456".' },
+    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number, e.g. "BC123456".' },
     name: {
       type: 'string',
       minLength: 2,
@@ -246,7 +246,8 @@ export async function contractorProfile(db: D1Database, args: ContractorProfileA
   const norm = args.name === undefined ? null : normalizeName(args.name);
   if (args.name !== undefined && norm === null) return errorResult('name has no letters or digits');
   try {
-    return jsonResult(await profile(db, args, norm, args.limit ?? 10));
+    const given = args.license_number === undefined ? args : { ...args, license_number: licenseKey(args.license_number) };
+    return jsonResult(await profile(db, given, norm, args.limit ?? 10));
   } catch (error) {
     return failureResult('contractor_profile', error);
   }

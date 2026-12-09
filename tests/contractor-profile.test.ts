@@ -259,6 +259,12 @@ describe('mndex_contractor_profile', () => {
     expect(profile.bids_placed.items).toHaveLength(1);
   });
 
+  it('finds a license number in any case, with spaces around it', async () => {
+    const profile = body(await call(await seed(), { license_number: ' bc001 ' }));
+    expect(pick(profile.licenses, 'license_number')).toEqual([['BC001', 'license_number']]);
+    expect(pick(profile.permits, 'permit_number')).toContainEqual(['P1', 'license_number']);
+  });
+
   it('marks more rows when a section passes the limit', async () => {
     const profile = body(await call(await seed(), { license_number: 'BC001', limit: 2 }));
     expect(pick(profile.permits, 'permit_number')).toEqual([

@@ -1,3 +1,4 @@
+import { licenseKey } from '../tools/licenses.js';
 import { likePattern, placeSql } from '../tools/result.js';
 import { type SourceRef, sourceRef } from '../tools/sources.js';
 
@@ -85,7 +86,9 @@ const isSearch = (kind: WatchKind) => kind === 'bid_search' || kind === 'permit_
 
 export function alertStatement(db: D1Database, item: WatchItem, from: string, to: string): D1PreparedStatement {
   const sql = `SELECT * FROM (${QUERIES[item.kind].join(' UNION ALL ')}) ORDER BY at DESC, record, change LIMIT ${CHANGES_PER_ITEM + 1}`;
-  const params = isSearch(item.kind) ? [from, to, item.value, item.county, item.city, likePattern(item.value)] : [from, to, item.value];
+  // Items added before watch_add upper-cased license numbers can hold a lower-case one.
+  const value = item.kind === 'license_number' ? licenseKey(item.value) : item.value;
+  const params = isSearch(item.kind) ? [from, to, value, item.county, item.city, likePattern(value)] : [from, to, value];
   return db.prepare(sql).bind(...params);
 }
 
