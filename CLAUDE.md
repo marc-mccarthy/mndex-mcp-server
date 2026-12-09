@@ -97,8 +97,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   next string; each item has its font size; rotated pages are turned upright) and groups it into lines; `normalize.ts` holds
   `name_norm` (`normalizeName`), place names (`normalizePlace`), `address_norm` (`normalizeAddress`), dates and
   `content_hash`; `renormalize.ts` (`renormalizeStored`, run last in each tick) brings stored `*_norm` columns up to
-  new rules in pages, while the triggers of `migrations/0020_normalize_rules.sql` keep `changed_at` on a rewrite that
-  changes only norms; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
+  new rules in pages; loaders hash their `*_norm` columns, so a normalization change moves `changed_at` once on each
+  row's next rewrite and should ship before customers have watch items, or with a plan for them; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
   with the site's crawl delay, its `Bid Number` row and QuestCDN id, each site's city and county, plus an optional per-site bid number and award
   parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids`);

@@ -34,9 +34,8 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
   (`2ND FL`). Sources that give a street only (LOGIS, Blaine) take the city from the source.
 - When these rules change, `src/ingest/renormalize.ts` brings stored `*_norm` columns (and contractor-name watch items)
   up to date after each ingest tick, in pages, with what is left of the tick's budget (`normalize_state` keeps its
-  place). It sets only the `*_norm` columns. A row's `content_hash` still covers its old norms, so a trigger on each
-  hashed table (`migrations/0020_normalize_rules.sql`) keeps `changed_at` on the first rewrite of a row fetched before
-  `rules_changed_at` when every stored column but the norms (and a looked-up `state_pin`) is the same.
+  place). It sets only the `*_norm` columns. Loaders hash their `*_norm` columns, so a normalization change moves
+  `changed_at` once on each row's next rewrite; ship one before customers have watch items, or with a plan for them.
 - `state_pin` is `<5-digit county FIPS>-<county PIN>` (`27053-1511922120055`), as open-parcels and metrogis-parcels
   publish it. A source that gives only a county PIN gets its county's FIPS prefix.
 - Status values are lowercase enums, with the source's own value kept in `status_raw`.
@@ -52,7 +51,7 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
 | `source_as_of`     | text | The source's own date for the data (export date, issue date, file date)    |
 | `content_hash`     | text | First 16 hex characters of SHA-256 over the normalized row, provenance excluded |
 | `first_seen_at`    | text | Set on insert, never changed                                               |
-| `changed_at`       | text | Set on insert and whenever `content_hash` differs, except a rewrite that changes only norms (see above) |
+| `changed_at`       | text | Set on insert and whenever `content_hash` differs                          |
 | `removed_at`       | text | Set when a full-refresh source drops the row; cleared if it comes back     |
 
 `UNIQUE (source_id, source_record_id)`, an index on `changed_at` and one on `first_seen_at`. Upserts compare
@@ -349,8 +348,8 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
   (`migrations/0009_alerts.sql` adds `pushed_at`, `0015_alert_email.sql` adds `emailed_at`).
 - `ingest_ticks`: one row (`id` 1), `finished_tick_at`: the start time of the last finished ingest tick. Alert
   windows end there, because every row a tick writes carries that tick's start time.
-- `normalize_state`: one row (`id` 1): `rules_changed_at` (rows fetched before it may still hold old norms; null when
-  no rows predated the rules), `step` and `after_id` (where the re-normalization resumes) and `finished_at`.
+- `normalize_state`: one row (`id` 1): `step` and `after_id` (where the re-normalization resumes) and `finished_at`
+  (set at once on a database that held no rows).
 
 ## Size
 

@@ -464,7 +464,7 @@ describe('runIngest', () => {
 
   it('re-normalizes stored rows last, with what is left of the tick budget', async () => {
     const env = { DB: createTestDb() } as Env;
-    await env.DB.exec(`UPDATE normalize_state SET rules_changed_at = '2026-12-06T02:00:00Z', finished_at = NULL;
+    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
       INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
         VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
     await runIngest(env, NOW, [], noFetch);

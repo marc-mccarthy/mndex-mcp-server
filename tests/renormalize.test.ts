@@ -4,7 +4,6 @@ import type { Budget } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
 const NOW = '2026-12-09T15:00:00Z';
-const RULES_CHANGED_AT = '2026-12-08T02:00:00Z';
 const STORED = `'2026-12-01T00:00:00Z', 'h1', '2026-11-01T00:00:00Z', '2026-11-15T00:00:00Z'`;
 const PROVENANCE = 'fetched_at, content_hash, first_seen_at, changed_at';
 
@@ -13,7 +12,7 @@ const budget = (queriesLeft = 900): Budget => ({ deadline: Date.now() + 60_000, 
 // A database whose rows were stored under the old rules, with the backfill not yet run.
 async function storedBeforeTheRules() {
   const db = createTestDb();
-  await db.exec(`UPDATE normalize_state SET rules_changed_at = '${RULES_CHANGED_AT}', finished_at = NULL, step = 0, after_id = 0`);
+  await db.exec('UPDATE normalize_state SET finished_at = NULL, step = 0, after_id = 0');
   return db;
 }
 
@@ -176,13 +175,5 @@ describe('renormalizeStored', () => {
     await renormalizeStored(db, budget(), NOW);
     expect(await rows(db, 'SELECT value FROM watch_items ORDER BY id')).toEqual([{ value: 'THE SNELLING' }, { value: 'SNELLING' }]);
     expect(await db.prepare('SELECT finished_at FROM normalize_state').first('finished_at')).toBe(NOW);
-  });
-
-  it('is already finished on a database that held no rows when the rules changed', async () => {
-    expect(await createTestDb().prepare('SELECT rules_changed_at, step, after_id FROM normalize_state').first()).toEqual({
-      rules_changed_at: null,
-      step: 0,
-      after_id: 0,
-    });
   });
 });

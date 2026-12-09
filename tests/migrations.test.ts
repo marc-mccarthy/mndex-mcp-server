@@ -443,73 +443,15 @@ describe('migrations', () => {
     }
   });
 
-  it('start the re-normalization and its two-hour rewrite window when 0020 finds stored rows', () => {
+  it('leave the re-normalization to do when 0020 finds stored rows, and finished on an empty database', async () => {
     const { db, migrateRest } = migratedBefore('0020_normalize_rules.sql');
     db.exec(`INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
       VALUES ('A', 'A', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
-    const before = Date.now();
     migrateRest();
-    const state = db.prepare('SELECT * FROM normalize_state').get() as Record<string, unknown>;
-    expect(state).toMatchObject({ id: 1, step: 0, after_id: 0, finished_at: null });
-    const window = Date.parse(state.rules_changed_at as string) - before;
-    expect(window).toBeGreaterThan(2 * 60 * 60 * 1000 - 2000);
-    expect(window).toBeLessThanOrEqual(2 * 60 * 60 * 1000 + 2000);
-  });
-
-  it.each(['parcels', 'licenses', 'contract_awards', 'permits', 'inspections', 'business_licenses', 'environmental_sites', 'payments'])(
-    'give %s a trigger that keeps changed_at on a rewrite that changes only norms',
-    async (table) => {
-      const { results } = await createTestDb()
-        .prepare("SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = ?")
-        .bind(table)
-        .all<{ name: string }>();
-      expect(results).toEqual([{ name: `${table}_renormalized` }]);
-    },
-  );
-
-  describe('a rewrite of a row stored before the rules changed', () => {
-    const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
-      category, status, name, name_norm, address_norm, state_pin) VALUES ('minneapolis-licenses', 'L1', ?1, ?2, ?1, ?1, 'food', ?3,
-      'The Kenwood', ?4, ?5, ?6)
-      ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at,
-        changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at
-          ELSE excluded.changed_at END,
-        content_hash = excluded.content_hash, status = excluded.status, name_norm = excluded.name_norm,
-        address_norm = excluded.address_norm, state_pin = excluded.state_pin`;
-    const STORED = '2026-12-01T00:00:00Z';
-
-    async function storedRow(rulesChangedAt: string | null) {
-      const db = createTestDb();
-      await db.prepare('UPDATE normalize_state SET rules_changed_at = ?').bind(rulesChangedAt).run();
-      await db.prepare(UPSERT).bind(STORED, 'old', 'active', 'THE KENWOOD', '1 MAIN ST 2|MINNEAPOLIS', null).run();
-      return db;
-    }
-
-    const changedAt = (db: D1Database) => db.prepare('SELECT changed_at FROM business_licenses').first('changed_at');
-
-    it('keeps changed_at when only norms, a looked-up state_pin and the hash differ', async () => {
-      const db = await storedRow('2026-12-08T02:00:00Z');
-      await db.prepare(UPSERT).bind('2026-12-09T00:00:00Z', 'new', 'active', 'KENWOOD', '1 MAIN ST|MINNEAPOLIS', '27053-1').run();
-      expect(await changedAt(db)).toBe(STORED);
-      expect(await db.prepare('SELECT content_hash, name_norm FROM business_licenses').first()).toEqual({
-        content_hash: 'new',
-        name_norm: 'KENWOOD',
-      });
-    });
-
-    it('moves changed_at when a stored source column changed', async () => {
-      const db = await storedRow('2026-12-08T02:00:00Z');
-      await db.prepare(UPSERT).bind('2026-12-09T00:00:00Z', 'new', 'expired', 'KENWOOD', '1 MAIN ST|MINNEAPOLIS', null).run();
-      expect(await changedAt(db)).toBe('2026-12-09T00:00:00Z');
-    });
-
-    it('moves changed_at for a row written after the rules changed, or when no rows predated them', async () => {
-      for (const rules of ['2026-11-30T00:00:00Z', null]) {
-        const db = await storedRow(rules);
-        await db.prepare(UPSERT).bind('2026-12-09T00:00:00Z', 'new', 'active', 'KENWOOD', '1 MAIN ST|MINNEAPOLIS', null).run();
-        expect(await changedAt(db)).toBe('2026-12-09T00:00:00Z');
-      }
-    });
+    expect({ ...db.prepare('SELECT * FROM normalize_state').get() }).toEqual({ id: 1, step: 0, after_id: 0, finished_at: null });
+    const empty = await createTestDb().prepare('SELECT step, after_id, finished_at FROM normalize_state').first();
+    expect(empty).toEqual({ step: 0, after_id: 0, finished_at: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/) });
+    expect(await createTestDb().prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'trigger'").first('n')).toBe(0);
   });
 
   it('tie each bidder row to exactly one award or opportunity', async () => {
