@@ -88,9 +88,10 @@ export function verificationToken(html: string, page: string): string {
   throw new Error(`${SOURCE_ID}: the ${page} page has no __RequestVerificationToken`);
 }
 
-// Page 1 links each permit shown; a search with more pages says "Page 1 of N".
+// Page 1 links each permit shown; a search with more pages says "Page 1 of N". A search with one permit opens that
+// permit's page, which names its link several times, so distinct ids are counted.
 export function resultShape(html: string, day: string): { shown: number; pages: number } {
-  const shown = html.match(/Base\/Details\?EncrID=/g)?.length ?? 0;
+  const shown = new Set([...html.matchAll(/Base\/Details\?EncrID=([^"'&<>\s]+)/g)].map((match) => match[1])).size;
   if (shown === 0) throw new Error(`${SOURCE_ID}: the search for ${day} returned neither results nor "${NO_RESULTS}"`);
   return { shown, pages: Number(/Page 1 of (\d+)/.exec(html)?.[1] ?? 1) };
 }
