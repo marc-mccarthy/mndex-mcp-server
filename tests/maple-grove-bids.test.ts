@@ -90,11 +90,16 @@ describe('maple-grove-bids', () => {
     expect(result).toEqual({ done: true, cursor: null, rowsChanged: 3 });
     expect(site.requests).toEqual([LIST_URL, `${DETAIL_URL}901`, `${DETAIL_URL}902`]);
     expect(
-      await rows(db, 'SELECT source_record_id, agency_id, agency_number, status, due_at, due_text, contact FROM opportunities ORDER BY 1'),
+      await rows(
+        db,
+        'SELECT source_record_id, agency_id, city_name, county_fips, agency_number, status, due_at, due_text, contact FROM opportunities ORDER BY 1',
+      ),
     ).toEqual([
       {
         source_record_id: '901',
         agency_id: 'city-maple-grove',
+        city_name: 'Maple Grove',
+        county_fips: '27053',
         agency_number: '99-17',
         status: 'open',
         due_at: null,
@@ -104,6 +109,8 @@ describe('maple-grove-bids', () => {
       {
         source_record_id: '902',
         agency_id: 'city-maple-grove',
+        city_name: 'Maple Grove',
+        county_fips: '27053',
         agency_number: '99-01',
         status: 'awarded',
         due_at: '2100-02-02T05:59:00Z',

@@ -101,6 +101,8 @@ describe('blaine-bids', () => {
         source_id: SOURCE_ID,
         source_record_id: '901',
         agency_id: 'city-blaine',
+        city_name: 'Blaine',
+        county_fips: '27003',
         title: 'Example Tree Removal Project',
         description: 'Sealed bids will be received for an example tree removal contract.',
         category: 'Public Works',

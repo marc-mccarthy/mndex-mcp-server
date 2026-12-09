@@ -1,6 +1,6 @@
 # City of Maple Grove Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-08
 
 The City of Maple Grove posts its construction bids and requests for qualifications in the CivicPlus Bids
 module on its own site, and updates each one when the council awards it, often with the bid results: every
@@ -64,7 +64,7 @@ About 20 a year. The list is small enough to reread every detail page daily (see
 `docs/sources/washington-county-bids.md`), runs daily. Unlike Washington County it rereads every listed bid's
 detail page each day (about 20, 10 seconds apart), because an award or bid results can be added to the
 description without changing the list row. The bid number (`YY-NN` before ` - ` in the title) goes to
-`agency_number`. From the detail description it reads the award sentence ("At their <date> meeting, council
+`agency_number`. Each bid is stored with `city_name` Maple Grove and `county_fips` 27053 (Hennepin). From the detail description it reads the award sentence ("At their <date> meeting, council
 awarded a contract to <awardee>[ in the amount of $<amount>].") into contract_awards (`awarded_on` from the
 meeting date, `award_cents`, `award_text`), the bid opening date ("Bid opening was", "bid results of", "Bids
 were opened") into `bid_opened_on`, and each line after the first line mentioning "results" that ends in a

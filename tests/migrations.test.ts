@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
+import { toOpportunity } from '../src/ingest/connex.js';
+import { countyFipsForAgency } from '../src/ingest/counties.js';
 import { createTestDb, MIGRATIONS_DIR, migrationFiles } from './d1.js';
 
 const PROVENANCE = [
@@ -61,6 +63,19 @@ async function indexedColumns(db: D1Database, table: string): Promise<string[][]
     lists.push(info.results.map((row) => row.name));
   }
   return lists;
+}
+
+// A database migrated up to, not including, `file`, and a step that applies `file` and the rest.
+function migratedBefore(file: string) {
+  const db = new DatabaseSync(':memory:');
+  const files = migrationFiles();
+  const at = files.indexOf(file);
+  if (at === -1) throw new Error(`no migration ${file}`);
+  for (const name of files.slice(0, at)) db.exec(readFileSync(join(MIGRATIONS_DIR, name), 'utf8'));
+  const migrateRest = () => {
+    for (const name of files.slice(at)) db.exec(readFileSync(join(MIGRATIONS_DIR, name), 'utf8'));
+  };
+  return { db, migrateRest };
 }
 
 const PROVENANCE_VALUES = "'2026-12-06T00:00:00Z', NULL, 'abcd', '2026-12-06T00:00:00Z', '2026-12-06T00:00:00Z'";
@@ -371,6 +386,60 @@ describe('migrations', () => {
       { record_id: 1, shared_key: null },
       { record_id: 2, shared_key: 'connex:241' },
     ]);
+  });
+
+  it('fill the location of bids stored without one in 0019, and keep a stored one', () => {
+    const { db, migrateRest } = migratedBefore('0019_bid_locations.sql');
+    const bid = (source: string, id: string, agency: string, city: string | null = null, county: string | null = null) =>
+      db
+        .prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+          solicitation_type, status, agency_id, city_name, county_fips) VALUES (?, ?, 'x', 'h', 'x', 'c', 'T', 'bid', 'open', ?, ?, ?)`)
+        .run(source, id, agency, city, county);
+    bid('washington-county-bids', 'w', 'county-washington');
+    bid('maple-grove-bids', 'm', 'city-maple-grove');
+    bid('lakeville-bids', 'l', 'city-lakeville');
+    bid('blaine-bids', 'b', 'city-blaine');
+    bid('st-cloud-bids', 's', 'city-st-cloud');
+    bid('apple-valley-bids', 'a', 'city-apple-valley');
+    bid('connex', 'c1', 'county-st-louis', 'Balkan Township');
+    bid('connex', 'c2', 'city-duluth');
+    bid('connex', 'c3', 'city-example');
+    bid('connex', 'c4', 'wsb-consultant');
+    bid('connex', 'c5', 'county-ramsey', null, '27053');
+    bid('rochester-bids', 'r', 'city-rochester');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, city_name, county_fips, changed_at FROM opportunities ORDER BY id').all()).toEqual([
+      { id: 'a', city_name: 'Apple Valley', county_fips: '27037', changed_at: 'c' },
+      { id: 'b', city_name: 'Blaine', county_fips: '27003', changed_at: 'c' },
+      { id: 'c1', city_name: 'Balkan Township', county_fips: '27137', changed_at: 'c' },
+      { id: 'c2', city_name: 'Duluth', county_fips: '27137', changed_at: 'c' },
+      { id: 'c3', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 'c4', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 'c5', city_name: null, county_fips: '27053', changed_at: 'c' },
+      { id: 'l', city_name: 'Lakeville', county_fips: '27037', changed_at: 'c' },
+      { id: 'm', city_name: 'Maple Grove', county_fips: '27053', changed_at: 'c' },
+      { id: 'r', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 's', city_name: 'St. Cloud', county_fips: '27145', changed_at: 'c' },
+      { id: 'w', city_name: null, county_fips: '27163', changed_at: 'c' },
+    ]);
+  });
+
+  it('give each Connex agency in 0019 the location the Connex loader stores', () => {
+    const sql = readFileSync(join(MIGRATIONS_DIR, '0019_bid_locations.sql'), 'utf8');
+    const counties = [...sql.matchAll(/WHEN '(county-[a-z-]+)' THEN '(\d+)'/g)];
+    expect(counties).toHaveLength(87);
+    for (const [, agency, fips] of counties) expect(countyFipsForAgency(agency)).toBe(fips);
+    const cityNames = new Map([...sql.matchAll(/WHEN '(city-[a-z-]+)' THEN '([A-Z][A-Za-z. ]+)'/g)].map((match) => [match[1], match[2]]));
+    const cityCounties = [...sql.matchAll(/WHEN '(city-[a-z-]+)' THEN '(\d+)'/g)];
+    expect(cityCounties).toHaveLength(cityNames.size);
+    for (const [, agency, fips] of cityCounties) {
+      const row = { id: 1, name: 'T', agency: `City of ${cityNames.get(agency)}, MN`, state: 'Minnesota', number: null };
+      expect(toOpportunity({ row, list: 'awarded' }, null)).toMatchObject({
+        agency_id: agency,
+        city_name: cityNames.get(agency),
+        county_fips: fips,
+      });
+    }
   });
 
   it('tie each bidder row to exactly one award or opportunity', async () => {

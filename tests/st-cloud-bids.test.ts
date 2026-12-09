@@ -91,6 +91,8 @@ describe('st-cloud-bids', () => {
         source_id: SOURCE_ID,
         source_record_id: '901',
         agency_id: 'city-st-cloud',
+        city_name: 'St. Cloud',
+        county_fips: '27145',
         title: 'Example Building Remodel',
         description:
           'Digital copies of the Contract Documents can be obtained at QuestCDN.com by inputting QuestCDN project number 99999999.',

@@ -6,6 +6,9 @@ export interface CivicPlusSite {
   id: string;
   baseUrl: string;
   agencyName: string;
+  // Where the work is: the city (null for a county) and the county it lies in, or mostly lies in.
+  cityName: string | null;
+  countyFips: string;
   crawlDelayMs: number;
   skip: (bid: ListedBid) => boolean;
   // Small sites reread every bid each pass, since an award can edit the description and leave the list row alone.
@@ -82,6 +85,8 @@ const COLUMNS = [
   'posted_at',
   'due_at',
   'due_text',
+  'city_name',
+  'county_fips',
   'contact',
   'detail_url',
   'documents',
@@ -253,6 +258,8 @@ export function toOpportunity(site: CivicPlusSite, bid: ListedBid, detail: Map<s
     posted_at: published === null ? null : usDateTimeToIso(published),
     due_at: dueAt,
     due_text: dueAt === null && closes !== '' ? closes : null,
+    city_name: site.cityName,
+    county_fips: site.countyFips,
     contact: text('Contact Person')?.replace(/\n/g, ', ') ?? null,
     detail_url: `${site.baseUrl}bids.aspx?bidID=${bid.bidId}`,
     documents: documentsOf(detail?.get('Related Documents'), site.baseUrl),

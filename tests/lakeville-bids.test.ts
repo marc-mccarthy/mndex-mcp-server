@@ -80,6 +80,8 @@ describe('lakeville-bids', () => {
         first_seen_at: NOW,
         removed_at: null,
         agency_id: 'city-lakeville',
+        city_name: 'Lakeville',
+        county_fips: '27037',
         title: 'Example Ground Storage Tank Rehabilitation',
         description: 'Sealed bids will be received for an example tank rehabilitation.',
         solicitation_type: 'bid',

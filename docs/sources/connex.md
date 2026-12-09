@@ -98,6 +98,12 @@ own OneOffice (contract 14204 names `oneoffice.wsbeng.com`, WSB's, which resolve
 2026-12-07), or on any other host, is stored with no awardee and counted in `rows_skipped`, and that host is never
 asked. Upcoming contracts are stored with status `unknown` (`status_raw` `upcoming`).
 
+Location: `city_name` is the detail's `city`, else the city of a `City of <name>` agency. `county_fips` is the
+county of a `<name> County` agency (`src/ingest/counties.ts`, all 87 counties), or of a city agency listed in
+`CITY_AGENCY_COUNTY` in `src/ingest/connex.ts` (the 13 cities named under Size and freshness and seen locally,
+each in one county). Other city agencies and consultants (`wsb-consultant`) get no county. Migration
+`0019_bid_locations.sql` filled bids stored before this.
+
 ## Quirks
 
 - The awarded list has no awardee; it needs two OneOffice calls per contract.

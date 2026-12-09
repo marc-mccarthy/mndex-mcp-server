@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-08
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
 defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
@@ -378,8 +378,8 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `ramsey-county-opportunities` | node id | title, `summary` as description, department, due from the "submit ... by" prose (`due_at` with a time, else `due_text`), estimate from the "award ... $" sentence, first email as contact, county file links as documents; status from the open or closed list, closed once past due |
 | `dakota-county-bids` | AEM path | title (prefix `RFP - `, `RFQ - ` or `RFI - ` removed; type from the prefix), description, due from "Proposals due:" (or "Quotes due:") with the year from `lastModifiedDate` (`due_at` with a time, else the day as `due_text`; closed once past), the email paragraph as contact, documents; source_as_of is `lastModifiedDate` |
 | `anoka-county-bids` | `Bid#` (path when `N/A`) | title, description, due `Opening Date`, SP number; award `Awarded To`, `Award Amount` (free text, `award_text` kept) |
-| `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped |
-| `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id (people_index `shared_key` `connex:<id>`); Minnesota rows only |
+| `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped; `city_name` and `county_fips` from the site config (all CivicPlus bid sites) |
+| `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id, positive ids only (people_index `shared_key` `connex:<id>`); `county_fips` from a county agency or a known city agency, `city_name` from `city` or a city agency; Minnesota rows only |
 | `minneapolis-bids` | Event ID | title `Event Name`, category, posted `Start Date`, due `End Date`; tabulation bidders and totals to award_bidders by opportunity |
 | `saint-paul-bids` | event + company | title, `EventReference`, type, posted `OpenDate`, due `CloseDate`, description, buyer; awardee from `AwardedStatus=Yes`; tabulation to award_bidders |
 | `rochester-bids` | accordion title | title (`Request for ...:` prefix removed; type from it), posted from "Opened:", due from the "... Due:" line (`due_at` with a time, else the day as `due_text`; closed once past, as items stay listed), PDF documents; the bidVAULT pointer item skipped |

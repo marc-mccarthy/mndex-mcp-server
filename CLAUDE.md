@@ -95,9 +95,9 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
   per code; glyph widths split one string's table cells at em-wide gaps, give each string's width and advance the
   next string; each item has its font size; rotated pages are turned upright) and groups it into lines; `normalize.ts` holds
-  `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
+  `name_norm`, `address_norm`, dates and `content_hash`; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
-  with the site's crawl delay, its `Bid Number` row and QuestCDN id, plus an optional per-site bid number and award
+  with the site's crawl delay, its `Bid Number` row and QuestCDN id, each site's city and county, plus an optional per-site bid number and award
   parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids`);
   `energov-permits.ts` reads a Tyler EnerGov Self Service permit search, with each permit's detail and contacts, from
   a per-site host, tenant and county (`saint-paul-permits`, `shakopee-permits`, `cottage-grove-permits`);

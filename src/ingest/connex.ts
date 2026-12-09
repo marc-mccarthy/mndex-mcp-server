@@ -1,3 +1,4 @@
+import { countyFipsForAgency } from './counties.js';
 import { agencyId, centralDate, contentHash, httpDateToIso, isBusinessName, normalizeName } from './normalize.js';
 import { countRead, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
@@ -17,6 +18,23 @@ const CONTRACTS_PER_BATCH = 10;
 const AWARDEE_RECHECK_DAYS = 90;
 const STATE_PROJECT = /\b(?:S\.?\s?A\.?\s?P|S\.?\s?P)\.?\s*(\d{2,4}-\d{2,3}(?:-\d{2,3})?)\b/i;
 const BRACKETED_ADDRESS = /\s*\[[^\]]*\]\s*$/;
+const CITY_AGENCY = /^City of\s+(.+?)(?:,\s*MN)?$/i;
+// The county of each city agency with Connex awards in docs/sources/connex.md; each city lies in that one county.
+const CITY_AGENCY_COUNTY: Record<string, string> = {
+  'city-bloomington': '27053',
+  'city-brainerd': '27035',
+  'city-brooklyn-park': '27053',
+  'city-burnsville': '27037',
+  'city-duluth': '27137',
+  'city-eagan': '27037',
+  'city-faribault': '27131',
+  'city-golden-valley': '27053',
+  'city-lakeville': '27037',
+  'city-minneapolis': '27053',
+  'city-rochester': '27109',
+  'city-roseville': '27123',
+  'city-shoreview': '27123',
+};
 
 export interface ListRow {
   id: number;
@@ -84,6 +102,7 @@ const OPPORTUNITY_COLUMNS = [
   'posted_at',
   'due_at',
   'city_name',
+  'county_fips',
   'contact',
   'detail_url',
   'documents',
@@ -201,9 +220,10 @@ export function toOpportunity({ row, list }: Listed, detail: Detail | null): Opp
   const title = cleanText(row.name) ?? cleanText(detail?.name);
   if (title === null) throw new Error(`${SOURCE_ID}: contract ${row.id} has no name`);
   const agencyName = cleanText(detail?.agency?.name) ?? cleanText(row.agency);
+  const agency = agencyName === null ? null : agencyId(agencyName);
   const workTypes = (detail?.workTypes ?? []).map((entry) => cleanText(entry.workType?.name)).filter((name) => name !== null);
   return {
-    agency_id: agencyName === null ? null : agencyId(agencyName),
+    agency_id: agency,
     title,
     description: joinText([detail?.description, detail?.abbreviatedText]),
     solicitation_type: 'bid',
@@ -214,7 +234,8 @@ export function toOpportunity({ row, list }: Listed, detail: Detail | null): Opp
     status_raw: list,
     posted_at: detail?.releaseToPublic ?? null,
     due_at: httpDateToIso(row.bidOpening ?? detail?.bidOpening ?? null),
-    city_name: cleanText(detail?.city),
+    city_name: cleanText(detail?.city) ?? CITY_AGENCY.exec(agencyName ?? '')?.[1] ?? null,
+    county_fips: countyFipsForAgency(agency) ?? CITY_AGENCY_COUNTY[agency ?? ''] ?? null,
     contact: cleanText(detail?.engineerName) ?? cleanText(detail?.ownerName),
     detail_url: `${PAGE_URL}${list}/${row.id}`,
     documents: detail?.fullAdUrl ? JSON.stringify([{ title: 'Advertisement for bids', url: detail.fullAdUrl }]) : null,

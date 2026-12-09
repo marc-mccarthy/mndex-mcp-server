@@ -97,6 +97,8 @@ describe('washington-county-bids', () => {
       changed_at: NOW,
       removed_at: null,
       agency_id: 'county-washington',
+      city_name: null,
+      county_fips: '27163',
       title: 'Bid for Example Road Resurfacing',
       description: 'Requests for bids are being solicited for mill and overlay on an example county road in the City of Example.',
       solicitation_type: 'bid',
@@ -272,7 +274,15 @@ describe('washington-county-bids', () => {
 });
 
 describe('CivicPlus Bids parsing', () => {
-  const site = { id: 'example-bids', baseUrl: 'https://example.gov/', agencyName: 'City of Example', crawlDelayMs: 0, skip: () => false };
+  const site = {
+    id: 'example-bids',
+    baseUrl: 'https://example.gov/',
+    agencyName: 'City of Example',
+    cityName: 'Example',
+    countyFips: '27001',
+    crawlDelayMs: 0,
+    skip: () => false,
+  };
   const bid: ListedBid = { bidId: '7', category: 'General', title: 'Example', summary: null, status: 'Open', closes: '' };
 
   it('turns HTML into text', () => {
