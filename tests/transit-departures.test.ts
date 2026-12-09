@@ -82,6 +82,13 @@ describe('mndex_transit_departures', () => {
     expect(routes(await call(db, { stop_id: 90001, limit: 1 }))).toEqual(['Example']);
   });
 
+  it('matches "Example Line" and "Route 999" to their routes', async () => {
+    mockFetch(json(STOP));
+    const db = createTestDb();
+    expect(routes(await call(db, { stop_id: 90001, route: 'Example Line' }))).toEqual(['Example']);
+    expect(routes(await call(db, { stop_id: 90001, route: 'route 999' }))).toEqual(['999']);
+  });
+
   it('answers a stop with no stop row, alerts or fields', async () => {
     mockFetch(json({ stops: null, alerts: null, departures: [{}] }));
     const db = createTestDb();
