@@ -66,18 +66,17 @@ import { stLouisParkBids } from './st-louis-park-bids.js';
 import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
-// A tick stops well inside its limits: 15 minutes of wall time (the Cron caller's, which the Durable Object call in
-// src/ingest/runner.ts needs to stay connected) and 1,000 D1 queries per invocation, which also has to cover the
-// alert steps' uncounted queries (up to about 92) and a loader's last query past its budget check.
+// Inside the Cron caller's 15-minute wall limit (src/ingest/runner.ts) and D1's 1,000 queries per invocation, leaving
+// room for the alert steps' uncounted queries (about 92) and a loader's last query past its budget check.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 850;
-// Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it: on a
-// full copy it needs about 1,150 queries, so about 6 ticks.
+// Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it.
 const BACKFILL_RESERVE = { ms: 2 * 60 * 1000, queries: 200 };
 const NO_RESERVE = { ms: 0, queries: 0 };
-// A source or the alert steps can run past their share, so an unfinished backfill still gets one page (a SELECT and up
-// to 5 batches) each tick.
-const BACKFILL_PAGE = { ms: 30 * 1000, queries: 6 };
+// A source or the alert steps can run past their share, so an unfinished backfill still gets one page (the state read,
+// a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
+const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
+const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -295,7 +294,8 @@ export async function logTickLocation(fetch: SourceFetch) {
 // email alert digests and re-normalize stored rows with what is left of the budget, plus BACKFILL_RESERVE, which the
 // sources leave while that backfill is unfinished. Every D1 call retries an overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
-  const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  const start = Date.now();
+  const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
   const db = retryingDb(env.DB, budget);
   const nowIso = isoSeconds(now);
@@ -328,7 +328,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
-  if (reserve === BACKFILL_RESERVE) {
+  if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {
     budget.deadline = Math.max(budget.deadline, Date.now() + BACKFILL_PAGE.ms);
     budget.queriesLeft = Math.max(budget.queriesLeft, BACKFILL_PAGE.queries);
   }

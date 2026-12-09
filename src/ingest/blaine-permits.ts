@@ -152,7 +152,6 @@ export function toPermit(record: ExportRecord, issuedOn: string): Permit {
   };
 }
 
-// The export redirects to one .csv URL for the whole session; the source fetch never reads it from Cloudflare's cache.
 async function post(fetch: SourceFetch, url: string, form: Record<string, string>): Promise<Response> {
   const response = await fetch(url, {
     method: 'POST',

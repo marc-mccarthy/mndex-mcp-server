@@ -574,6 +574,21 @@ describe('runIngest', () => {
     expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
   });
 
+  it('runs no backfill page when a source ran so long that the page could pass the 15-minute wall limit', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
+      INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+        VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+    const slow = source('slow', async (context) => {
+      context.budget.queriesLeft = 0;
+      vi.setSystemTime(NOW.getTime() + 14 * MINUTE_MS + 45_000);
+      return { done: false, cursor: 'more', rowsChanged: 0 };
+    });
+    await runIngest(env, NOW, [slow], noFetch);
+    expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('THE SNELLING');
+  });
+
   it('gives the sources the whole tick once the backfill is finished', async () => {
     vi.useFakeTimers({ now: NOW });
     const env = { DB: createTestDb() } as Env;

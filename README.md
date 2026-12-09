@@ -109,7 +109,7 @@ sites); a tick may use up to 5 minutes of CPU. Each tick logs the data center it
 850 database queries; a big source resumes from its saved cursor on the next tick. After a change to how names and
 addresses are normalized, stored rows are brought up to the new rules at the end of each tick; until that is done, the
 sources stop 2 minutes and 200 queries early, and it gets at least one page of rows each tick even when a source runs
-long. Each source then waits its own
+long (unless the tick is already 13 minutes in). Each source then waits its own
 interval (daily to quarterly). A source that fails waits 6 hours (or its interval, if shorter) before
 the next try, and a site that blocks MNdex is never worked around. Each source is set to that wait before it starts,
 so one that crashes a tick, or whose result cannot be saved, also waits instead of blocking every later tick. When
