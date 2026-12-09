@@ -248,5 +248,6 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   named export of the main module as an entrypoint, which a Durable Object class is, and refuses to start on a plain
   constant. Vitest cannot catch this; `pnpm local:smoke` does.
 - `scripts/wrangler.mjs` declares `IngestRunner` through `exports` (`INGEST_RUNNER`), not the legacy `migrations`
-  array; wrangler refuses both together. `wrangler.mjs dev` (`pnpm worker:dev`) keeps the `us` jurisdiction, so a
-  scheduled tick there fails with "Jurisdiction restrictions are not implemented in workerd"; use `pnpm local:live`.
+  array; wrangler refuses both together. workerd refuses jurisdictions ("Jurisdiction restrictions are not implemented
+  in workerd"), so every local config (`localConfig`, and `devConfig` for `pnpm worker:dev`) sets the var
+  `INGEST_JURISDICTION=none`; production never sets it, so the deployed ingest always runs in the `us` jurisdiction.

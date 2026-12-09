@@ -227,13 +227,18 @@ function deploy(configPath) {
   });
 }
 
+// workerd refuses jurisdictions, so a local scheduled tick runs the object without one; deploys keep the US.
+export function devConfig(config) {
+  return { ...config, vars: { ...config.vars, INGEST_JURISDICTION: 'none' } };
+}
+
 function main() {
   const mode = process.argv[2];
   if (mode !== 'deploy' && mode !== 'dev' && mode !== 'prod-data') {
     throw new Error('usage: node scripts/wrangler.mjs deploy|dev|prod-data');
   }
   const built = buildConfig(process.env);
-  const config = mode === 'prod-data' ? prodDataConfig(built) : built;
+  const config = mode === 'prod-data' ? prodDataConfig(built) : mode === 'dev' ? devConfig(built) : built;
   const configPath = join(ROOT, mode === 'prod-data' ? '.wrangler/prod-data.wrangler.json' : '.wrangler/app.wrangler.json');
   mkdirSync(dirname(configPath), { recursive: true });
   writeFileSync(configPath, JSON.stringify(config, null, 2));

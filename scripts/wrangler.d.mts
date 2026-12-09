@@ -19,6 +19,8 @@ export function migrationsArgs(configPath: string): string[];
 
 export function devMigrationsArgs(configPath: string): string[];
 
+export function devConfig<T extends { vars: Record<string, string> }>(config: T): T;
+
 export function deployArgs(configPath: string, secretsPath?: string): string[];
 
 export const PROD_DATA_PORT: number;

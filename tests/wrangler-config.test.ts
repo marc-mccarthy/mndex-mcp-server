@@ -4,6 +4,7 @@ import {
   CLOUDFLARE_SETTINGS,
   childEnv,
   deployArgs,
+  devConfig,
   devMigrationsArgs,
   INGEST_RUNNER,
   migrationsArgs,
@@ -164,6 +165,16 @@ describe('deployArgs', () => {
   it('adds the secrets file only when there is one', () => {
     expect(deployArgs('/c.json', '/s.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json', '--secrets-file', '/s.json']);
     expect(deployArgs('/c.json')).toEqual(['exec', 'wrangler', 'deploy', '--config', '/c.json']);
+  });
+});
+
+describe('devConfig', () => {
+  it('lets worker:dev run the ingest object without a jurisdiction, which workerd refuses, and keeps the US for deploys', () => {
+    const built = buildConfig(ENV, '/repo') as { vars: Record<string, string> };
+    const config = devConfig(built);
+    expect(config.vars.INGEST_JURISDICTION).toBe('none');
+    expect(built.vars).not.toHaveProperty('INGEST_JURISDICTION');
+    expect({ ...config, vars: built.vars }).toEqual(built);
   });
 });
 
