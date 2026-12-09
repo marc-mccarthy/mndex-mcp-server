@@ -88,8 +88,10 @@ export function verificationToken(html: string, page: string): string {
   throw new Error(`${SOURCE_ID}: the ${page} page has no __RequestVerificationToken`);
 }
 
-// Page 1 links each permit shown; a search with more pages says "Page 1 of N".
+// Page 1 links each permit shown; a search with more pages says "Page 1 of N". A search with one permit opens that
+// permit's page instead, which names its own link several times; its form posts back to that permit.
 export function resultShape(html: string, day: string): { shown: number; pages: number } {
+  if (/<form action="\/ims\/Base\/Details\?EncrID=/.test(html)) return { shown: 1, pages: 1 };
   const shown = html.match(/Base\/Details\?EncrID=/g)?.length ?? 0;
   if (shown === 0) throw new Error(`${SOURCE_ID}: the search for ${day} returned neither results nor "${NO_RESULTS}"`);
   return { shown, pages: Number(/Page 1 of (\d+)/.exec(html)?.[1] ?? 1) };

@@ -143,6 +143,19 @@ describe('verificationToken and resultShape', () => {
       `${SOURCE_ID}: the search for 2099-01-05 returned neither results nor "No Results Found"`,
     );
   });
+
+  // 2025-12-21: a search with one permit opens that permit's page, which names its link five times.
+  it('counts a search that opens its only permit as one permit', () => {
+    const details = [
+      `<form action="/ims/Base/Details?EncrID=714128055" id="__AjaxAntiForgeryForm" method="post">${tokenInput(RESULTS_TOKEN)}</form>`,
+      `<input type="hidden" name="BasicInfo.ReturnToUrl" value="${BASE}/Base/Details?EncrID=714128055" />`,
+      `var returnUrl = '${BASE}/Base/Details?EncrID=714128055';`,
+      `ping('${BASE}/Base/Details?EncrID=714128055');`,
+      `ping('${BASE}/Base/Details?EncrID=714128055');`,
+      `<a href="${BASE}/Base/Details?EncrID=711716254">Location</a>`,
+    ].join('\n');
+    expect(resultShape(details, '2025-12-21')).toEqual({ shown: 1, pages: 1 });
+  });
 });
 
 describe('exportRecords and toPermit', () => {
