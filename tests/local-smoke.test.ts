@@ -81,14 +81,14 @@ describe('seedSql', () => {
     expect(await DB.prepare('SELECT source_id FROM ingest_state').first('source_id')).toBe("it's");
   });
 
-  it('makes a tick fetch nothing and record it finished', async () => {
+  it('makes a tick fetch no source, only its own location, and record it finished', async () => {
     const now = new Date();
     const env = await seededEnv(now);
-    const noFetch = vi.fn(async () => {
+    const noFetch = vi.fn(async (_url: string) => {
       throw new Error('no network in tests');
     });
     await runIngest(env, new Date(now.getTime() + 2 * HOUR_MS), SOURCES, noFetch);
-    expect(noFetch).not.toHaveBeenCalled();
+    expect(noFetch.mock.calls.map(([url]) => url)).toEqual(['https://www.cloudflare.com/cdn-cgi/trace']);
     const { results } = await env.DB.prepare('SELECT DISTINCT next_due_at, last_success_at FROM ingest_state').all();
     expect(results).toEqual([{ next_due_at: NEVER_DUE, last_success_at: null }]);
     expect(await env.DB.prepare('SELECT count(*) AS n FROM ingest_ticks').first('n')).toBe(1);

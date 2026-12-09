@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import type { Env } from '../src/env.js';
-import { runIngest, SOURCES } from '../src/ingest/scheduler.js';
+import { logTickLocation, runIngest, SOURCES } from '../src/ingest/scheduler.js';
 import { BadRecord, readEach, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
 import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
 import { createOverloadableDb, createTestDb, D1_OVERLOAD } from './d1.js';
@@ -23,6 +23,19 @@ async function state(env: Env) {
   const { results } = await env.DB.prepare('SELECT * FROM ingest_state ORDER BY source_id').all();
   return results;
 }
+
+describe('logTickLocation', () => {
+  it('logs the Cloudflare data center and country the tick runs in', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await logTickLocation(async () => new Response('fl=1\nh=www.cloudflare.com\ncolo=ORD\nloc=US\n'));
+    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in ORD (US)');
+    await logTickLocation(async () => new Response('nothing useful'));
+    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in unknown (unknown)');
+    await logTickLocation(noFetch);
+    expect(log).toHaveBeenCalledWith('[mndex] ingest tick location unknown: no network in tests');
+    log.mockRestore();
+  });
+});
 
 describe('runIngest', () => {
   afterEach(() => {
