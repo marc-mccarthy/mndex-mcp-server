@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-08
 
 Minnesota public records MCP server. A Cloudflare Worker serves MCP over Streamable HTTP at `/mcp`
 and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to this file.
@@ -77,8 +77,12 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
-  interval if shorter, before the next try), then marks the tick finished and
-  runs `pushAlerts` and `emailAlerts` in the remaining query budget; `source.ts` is the source
+  interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
+  failed save also backs it off), then marks the tick finished and
+  runs `pushAlerts` and `emailAlerts` in the remaining query budget; a source whose result or error cannot be saved
+  ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
+  `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
+  20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`

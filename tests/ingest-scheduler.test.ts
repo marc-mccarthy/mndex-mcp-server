@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import type { Env } from '../src/env.js';
 import { runIngest, SOURCES } from '../src/ingest/scheduler.js';
 import { BadRecord, readEach, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
 import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
-import { createTestDb } from './d1.js';
+import { createOverloadableDb, createTestDb, D1_OVERLOAD } from './d1.js';
 
 const NOW = new Date('2026-12-06T15:00:00Z');
 const noFetch = vi.fn(async () => {
@@ -14,12 +14,21 @@ function source(id: string, run: (context: IngestContext) => Promise<IngestResul
   return { id, intervalHours, run: vi.fn(run) };
 }
 
+// What a tick logged, without the D1 overload retries (tests/ingest-d1-retry.test.ts checks those).
+function failures(log: MockInstance<typeof console.error>): unknown[] {
+  return log.mock.calls.map(([line]) => line).filter((line) => !String(line).startsWith('[mndex] D1 is overloaded;'));
+}
+
 async function state(env: Env) {
   const { results } = await env.DB.prepare('SELECT * FROM ingest_state ORDER BY source_id').all();
   return results;
 }
 
 describe('runIngest', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('registers every stored source', () => {
     expect(SOURCES.map((s) => s.id)).toEqual([
       'dli-licenses',
@@ -355,7 +364,7 @@ describe('runIngest', () => {
     );
     const { results } = await env.DB.prepare('SELECT day FROM usage ORDER BY day').all();
     expect(results).toEqual([{ day: '2026-12-04' }, { day: '2026-12-05' }, { day: '2026-12-06' }]);
-    expect(queriesLeft).toBe(900 - 3);
+    expect(queriesLeft).toBe(900 - 4);
   });
 
   it('stops starting sources once the tick budget is spent', async () => {
@@ -396,5 +405,118 @@ describe('runIngest', () => {
     expect(await mark()).toBe('2026-12-06T15:00:00Z');
     await runIngest(env, new Date('2026-12-06T14:00:00Z'), [], noFetch);
     expect(await mark()).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('claims each source before its run with the error back-off, which the saved result replaces', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare("INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('big', 'keep', '2026-12-06T00:00:00Z')").run();
+    const claims: unknown[] = [];
+    const claimed = (id: string, intervalHours: number) =>
+      source(
+        id,
+        async (context) => {
+          claims.push(
+            await context.db.prepare('SELECT source_id, cursor, next_due_at FROM ingest_state WHERE source_id = ?').bind(id).first(),
+          );
+          return { done: false, cursor: 'more', rowsChanged: 0 };
+        },
+        intervalHours,
+      );
+    await runIngest(env, NOW, [claimed('big', 24), claimed('hourly', 1)], noFetch);
+    expect(claims).toEqual([
+      { source_id: 'hourly', cursor: null, next_due_at: '2026-12-06T16:00:00Z' },
+      { source_id: 'big', cursor: 'keep', next_due_at: '2026-12-06T21:00:00Z' },
+    ]);
+    expect(await state(env)).toMatchObject([
+      { source_id: 'big', cursor: 'more', next_due_at: '2026-12-06T00:00:00Z' },
+      { source_id: 'hourly', cursor: 'more', next_due_at: '2026-12-06T15:00:00Z' },
+    ]);
+  });
+
+  it('backs off a source whose failure cannot be saved while D1 is overloaded, and still ends the tick', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let overloaded = false;
+    const env = { DB: createOverloadableDb(() => overloaded) } as Env;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const heavy = source('heavy', async () => {
+      overloaded = true;
+      throw new Error(D1_OVERLOAD);
+    });
+    const next = source('next', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await Promise.all([runIngest(env, NOW, [heavy, next], noFetch), vi.runAllTimersAsync()]);
+    expect(next.run).not.toHaveBeenCalled();
+    expect(failures(log)).toEqual([
+      `[mndex] ingest heavy failed: ${D1_OVERLOAD}`,
+      `[mndex] ingest stopped: the state of heavy could not be saved: ${D1_OVERLOAD}`,
+      `[mndex] ingest could not mark the tick finished: ${D1_OVERLOAD}`,
+      `[mndex] ingest could not push alerts: ${D1_OVERLOAD}`,
+    ]);
+    log.mockRestore();
+    overloaded = false;
+    expect(await state(env)).toMatchObject([{ source_id: 'heavy', cursor: null, next_due_at: '2026-12-06T21:00:00Z', last_error: null }]);
+    expect(await env.DB.prepare('SELECT * FROM ingest_ticks').all()).toMatchObject({ results: [] });
+
+    await runIngest(env, new Date('2026-12-06T16:00:00Z'), [heavy, next], noFetch);
+    expect(heavy.run).toHaveBeenCalledOnce();
+    expect(next.run).toHaveBeenCalledOnce();
+  });
+
+  it('still emails alerts when marking the tick finished and pushing alerts fail', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const send = vi.fn(async () => ({ messageId: 'm1' }));
+    const env = {
+      DB: createOverloadableDb((sql) => sql.includes('INSERT INTO ingest_ticks') || sql.includes('webhook_url, webhook_secret')),
+      EMAIL: { send } as unknown as SendEmail,
+      EMAIL_FROM: 'alerts@mndex.example',
+    } as Env;
+    await env.DB.exec(
+      `INSERT INTO ingest_ticks (id, finished_tick_at) VALUES (1, '2026-12-06T15:00:00Z');
+       INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
+       INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
+       INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
+         VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
+    );
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await Promise.all([runIngest(env, NOW, [], noFetch), vi.runAllTimersAsync()]);
+    expect(failures(log)).toEqual([
+      `[mndex] ingest could not mark the tick finished: ${D1_OVERLOAD}`,
+      `[mndex] ingest could not push alerts: ${D1_OVERLOAD}`,
+    ]);
+    log.mockRestore();
+    expect(send).toHaveBeenCalledOnce();
+  });
+
+  it('waits out a D1 overload and finishes the source', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let overloads = 1;
+    const env = { DB: createOverloadableDb((sql) => sql.includes('INSERT INTO live_cache') && overloads-- > 0) } as Env;
+    const writer = source('writer', async (context) => {
+      await context.db.batch([context.db.prepare("INSERT INTO live_cache VALUES ('k', '{}', '2026-12-07T00:00:00Z')")]);
+      return { done: true, cursor: null, rowsChanged: 1 };
+    });
+    await Promise.all([runIngest(env, NOW, [writer], noFetch), vi.runAllTimersAsync()]);
+    expect(await state(env)).toMatchObject([{ source_id: 'writer', last_error: null, rows_changed: 1 }]);
+    expect(Date.now()).toBe(NOW.getTime() + 10_000);
+  });
+
+  it('fails only the source whose writes stay overloaded', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let tries = 0;
+    const env = { DB: createOverloadableDb((sql) => sql.includes('INSERT INTO live_cache') && ++tries > 0) } as Env;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const stuck = source('stuck', async (context) => {
+      await context.db.prepare("INSERT INTO live_cache VALUES ('k', '{}', '2026-12-07T00:00:00Z')").run();
+      return { done: true, cursor: null, rowsChanged: 1 };
+    });
+    const next = source('next', async () => ({ done: true, cursor: null, rowsChanged: 0 }));
+    await Promise.all([runIngest(env, NOW, [stuck, next], noFetch), vi.runAllTimersAsync()]);
+    expect(failures(log)).toEqual([`[mndex] ingest stuck failed: ${D1_OVERLOAD}`]);
+    log.mockRestore();
+    expect(tries).toBe(4);
+    expect(await state(env)).toMatchObject([
+      { source_id: 'next', last_error: null },
+      { source_id: 'stuck', last_error: D1_OVERLOAD, next_due_at: '2026-12-06T21:00:00Z' },
+    ]);
+    expect(await env.DB.prepare('SELECT finished_tick_at FROM ingest_ticks').first('finished_tick_at')).toBe('2026-12-06T15:00:00Z');
   });
 });
