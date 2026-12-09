@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Env } from '../src/env.js';
 import {
   addDays,
   BASE,
@@ -16,7 +17,7 @@ import {
   verificationToken,
 } from '../src/ingest/blaine-permits.js';
 import { withCookieJar } from '../src/ingest/cookie-jar.js';
-import type { SourceFetch } from '../src/ingest/fetch.js';
+import { createSourceFetch, type SourceFetch } from '../src/ingest/fetch.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 
@@ -116,6 +117,16 @@ const records = (lines: string[]): ExportRecord[] => exportRecords([cells(HEADER
 function manyLines(count: number): string[] {
   return Array.from({ length: count }, (_, n) => LINES[0].replace('B99-00001', `B99-${String(10000 + n)}`));
 }
+
+// The production chain: the loader's requests go through the source fetch, then the Worker's cache-reading fetch.
+function throughSourceFetch(workerFetch: SourceFetch): SourceFetch {
+  vi.stubGlobal('fetch', workerFetch);
+  return createSourceFetch({ SOURCE_REQUEST_DELAY_MS: '0', SOURCE_USER_AGENT: 'MNdex test' } as Env);
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('verificationToken and resultShape', () => {
   it('reads the token whatever the attribute order, or refuses a page without one', () => {
@@ -321,7 +332,7 @@ describe('blainePermits', () => {
     it('reads the export of 2025-12-10, not the 2025-12-09 one', async () => {
       const db = createTestDb();
       const result = await blainePermits.run(
-        context(db, zoneCache(site.fetch), '2025-12-10T18:00:00Z', { cursor: resumeAt('2025-12-09') }),
+        context(db, throughSourceFetch(zoneCache(site.fetch)), '2025-12-10T18:00:00Z', { cursor: resumeAt('2025-12-09') }),
       );
       expect(result).toEqual({ done: true, cursor: null, rowsChanged: 30 });
       expect((await db.prepare(byDay).all()).results).toEqual([
@@ -334,7 +345,7 @@ describe('blainePermits', () => {
     it('stores no permit under the next day', async () => {
       const db = createTestDb();
       const result = await blainePermits.run(
-        context(db, zoneCache(site.fetch), '2025-12-09T18:00:00Z', { cursor: resumeAt('2025-12-08') }),
+        context(db, throughSourceFetch(zoneCache(site.fetch)), '2025-12-09T18:00:00Z', { cursor: resumeAt('2025-12-08') }),
       );
       expect(result).toEqual({ done: true, cursor: null, rowsChanged: 34 });
       expect((await db.prepare(byDay).all()).results).toEqual([

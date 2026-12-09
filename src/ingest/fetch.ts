@@ -39,7 +39,9 @@ export function createSourceFetch(env: Env): SourceFetch {
     lastRequestAt.set(host, Date.now());
     const headers = new Headers(init.headers);
     headers.set('User-Agent', agentFor(host, userAgent));
-    const send = () => fetch(url, { ...init, headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    // A Worker's fetch reads through Cloudflare's cache, which keeps .csv, .pdf and similar answers for hours, and some
+    // sites reuse one export URL for every query; a source must always read what the site serves now.
+    const send = () => fetch(url, { ...init, headers, cache: 'no-store', signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     try {
       return await send();
     } catch (error) {
