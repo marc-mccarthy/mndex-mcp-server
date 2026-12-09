@@ -45,7 +45,7 @@ import { mpcaWimn } from './mpca-wimn.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
-import { renormalizeStored } from './renormalize.js';
+import { renormalizePending, renormalizeStored } from './renormalize.js';
 import { rochesterBids } from './rochester-bids.js';
 import { rochesterLicenses } from './rochester-licenses.js';
 import { rochesterPermits } from './rochester-permits.js';
@@ -70,6 +70,10 @@ import { washingtonCountyBids } from './washington-county-bids.js';
 // src/ingest/runner.ts needs to stay connected) and 1,000 D1 queries per invocation.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 900;
+// Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it: on a
+// full copy it needs about 1,150 queries, so about 6 ticks.
+const BACKFILL_RESERVE = { ms: 2 * 60 * 1000, queries: 200 };
+const NO_RESERVE = { ms: 0, queries: 0 };
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -284,8 +288,8 @@ export async function logTickLocation(fetch: SourceFetch) {
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
 // budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
-// email alert digests and re-normalize stored rows with what is left of the budget. Every D1 call retries an
-// overload (retryingDb).
+// email alert digests and re-normalize stored rows with what is left of the budget, plus BACKFILL_RESERVE, which the
+// sources leave while that backfill is unfinished. Every D1 call retries an overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
@@ -299,7 +303,9 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   const { results } = await db
     .prepare('SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state')
     .all<StateRow>();
-  budget.queriesLeft -= 3;
+  const reserve = (await renormalizePending(db)) ? BACKFILL_RESERVE : NO_RESERVE;
+  budget.queriesLeft -= 4 + reserve.queries;
+  budget.deadline -= reserve.ms;
   const states = new Map(results.map((row) => [row.source_id, row]));
   const tick: Tick = { db, now, budget, fetch };
   for (const source of dueSources(sources, states, nowIso)) {
@@ -316,5 +322,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
   await lastStep('push alerts', () => pushAlerts(db));
   await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  budget.queriesLeft += reserve.queries;
+  budget.deadline += reserve.ms;
   await lastStep('re-normalize stored rows', () => renormalizeStored(db, budget, nowIso));
 }

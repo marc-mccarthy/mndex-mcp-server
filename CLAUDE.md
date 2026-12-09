@@ -87,7 +87,9 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
   failed save also backs it off), then marks the tick finished and
-  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; a source whose result or error cannot be saved
+  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
+  unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
+  `renormalizeStored` gets back, so a long first load cannot starve it; a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
   20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source

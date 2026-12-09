@@ -2,10 +2,11 @@ import { afterEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import type { Env } from '../src/env.js';
 import { logTickLocation, runIngest, SOURCES } from '../src/ingest/scheduler.js';
 import { BadRecord, readEach, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
-import type { IngestContext, IngestResult, IngestSource } from '../src/ingest/source.js';
+import { type Budget, hasBudget, type IngestContext, type IngestResult, type IngestSource } from '../src/ingest/source.js';
 import { createOverloadableDb, createTestDb, D1_OVERLOAD } from './d1.js';
 
 const NOW = new Date('2026-12-06T15:00:00Z');
+const MINUTE_MS = 60 * 1000;
 const noFetch = vi.fn(async () => {
   throw new Error('no network in tests');
 });
@@ -22,6 +23,60 @@ function failures(log: MockInstance<typeof console.error>): unknown[] {
 async function state(env: Env) {
   const { results } = await env.DB.prepare('SELECT * FROM ingest_state ORDER BY source_id').all();
   return results;
+}
+
+// A test D1 that counts each query (a statement call or a batch) and moves the fake clock on by msEach for each one.
+function createCountingDb(msEach: number) {
+  const db = createTestDb();
+  const counter = { queries: 0 };
+  const query = () => {
+    counter.queries += 1;
+    vi.setSystemTime(Date.now() + msEach);
+  };
+  const counted = (statement: D1PreparedStatement): D1PreparedStatement =>
+    new Proxy(statement, {
+      get(target, key) {
+        if (key === 'bind') return (...values: unknown[]) => counted(target.bind(...values));
+        const value = Reflect.get(target, key);
+        if (typeof value !== 'function') return value;
+        if (key === 'execute') return value.bind(target);
+        return (...args: unknown[]) => {
+          query();
+          return value.apply(target, args);
+        };
+      },
+    });
+  const counting = {
+    prepare: (sql: string) => counted(db.prepare(sql)),
+    batch: (statements: D1PreparedStatement[]) => {
+      query();
+      return db.batch(statements);
+    },
+    exec: (sql: string) => db.exec(sql),
+  } as unknown as D1Database;
+  return { db: counting, counter };
+}
+
+// Stored rows the normalization backfill still has to redo: every one changes, so each page of 2,000 costs 6 queries.
+async function backlog(db: D1Database, rows: number) {
+  await db.exec(`UPDATE normalize_state SET finished_at = NULL, step = 0, after_id = 0;
+    WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < ${rows})
+    INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+      SELECT 'The Name ' || i, 'OLD', 'unknown', 'permit_contractor', 'permits', i, 'blaine-permits', 'x' FROM n`);
+}
+
+// A source that keeps querying until its budget says stop, as a first full load does.
+const greedy = () =>
+  source('greedy', async (context) => {
+    while (hasBudget(context.budget)) {
+      await context.db.prepare('SELECT 1').first();
+      context.budget.queriesLeft -= 1;
+    }
+    return { done: false, cursor: 'more', rowsChanged: 0 };
+  });
+
+async function backfillState(db: D1Database) {
+  return db.prepare('SELECT step, after_id, finished_at FROM normalize_state').first();
 }
 
 describe('logTickLocation', () => {
@@ -377,7 +432,7 @@ describe('runIngest', () => {
     );
     const { results } = await env.DB.prepare('SELECT day FROM usage ORDER BY day').all();
     expect(results).toEqual([{ day: '2026-12-04' }, { day: '2026-12-05' }, { day: '2026-12-06' }]);
-    expect(queriesLeft).toBe(900 - 4);
+    expect(queriesLeft).toBe(900 - 5);
   });
 
   it('stops starting sources once the tick budget is spent', async () => {
@@ -483,6 +538,56 @@ describe('runIngest', () => {
     await runIngest(env, NOW, [], noFetch);
     expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
     expect(await env.DB.prepare('SELECT finished_at FROM normalize_state').first('finished_at')).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('keeps 2 minutes and 200 queries of each tick for an unfinished backfill, even when the sources would use them all', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
+      INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+        VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+    let seen: Budget | undefined;
+    const everything = source('everything', async (context) => {
+      seen = { ...context.budget };
+      context.budget.queriesLeft = 0;
+      vi.setSystemTime(context.budget.deadline);
+      return { done: false, cursor: 'more', rowsChanged: 0 };
+    });
+    await runIngest(env, NOW, [everything], noFetch);
+    expect(seen).toEqual({ deadline: NOW.getTime() + 8 * MINUTE_MS, queriesLeft: 900 - 5 - 200 });
+    expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
+    expect(await env.DB.prepare('SELECT finished_at FROM normalize_state').first('finished_at')).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('gives the sources the whole tick once the backfill is finished', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const env = { DB: createTestDb() } as Env;
+    let seen: Budget | undefined;
+    const only = source('only', async (context) => {
+      seen = { ...context.budget };
+      return { done: true, cursor: null, rowsChanged: 0 };
+    });
+    await runIngest(env, NOW, [only], noFetch);
+    expect(seen).toEqual({ deadline: NOW.getTime() + 10 * MINUTE_MS, queriesLeft: 900 - 5 });
+  });
+
+  it('keeps sources and backfill together within 900 counted queries and under D1 1,000 per tick', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const { db, counter } = createCountingDb(0);
+    await backlog(db, 80_000);
+    await runIngest({ DB: db } as Env, NOW, [greedy()], noFetch);
+    expect(counter.queries).toBeGreaterThanOrEqual(900);
+    expect(counter.queries).toBeLessThanOrEqual(1000);
+    expect(await backfillState(db)).toEqual({ step: 0, after_id: 66_000, finished_at: null });
+  });
+
+  it('keeps sources and backfill together within the 10-minute tick, past it by at most one backfill page', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const { db } = createCountingDb(2000);
+    await backlog(db, 80_000);
+    await runIngest({ DB: db } as Env, NOW, [greedy()], noFetch);
+    expect(Date.now() - NOW.getTime()).toBeLessThanOrEqual(10 * MINUTE_MS + 6 * 2000);
+    expect(await backfillState(db)).toEqual({ step: 0, after_id: 20_000, finished_at: null });
   });
 
   it('still emails alerts when marking the tick finished and pushing alerts fail', async () => {
