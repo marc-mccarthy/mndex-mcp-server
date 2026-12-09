@@ -145,6 +145,29 @@ Source discovery tools: `pnpm discover` runs the unattended discovery and build 
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
 found (`docs/endpoint-tracker.html`).
 
+### Eval suite
+
+`evals/questions.json` holds about 220 questions a customer might ask, each with the tool call that answers it and
+what the answer should contain. `pnpm eval` runs them all, one at a time, and writes every answer with a pass or
+fail for its checks to a results file, so a reviewer can read the answers. Against the local copy, start
+`pnpm local:serve`, sign up at `http://127.0.0.1:8787/signup` and copy the key, then make that customer Business
+(the Free plan allows 25 calls a day):
+
+```sh
+pnpm exec wrangler d1 execute DB --local --persist-to .wrangler/local-live --config .wrangler/local-serve.wrangler.json \
+  --command "UPDATE customers SET plan='business' WHERE email='<your email>'"
+MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.json evals/results/local.json
+```
+
+Against production, take the key from the `OWNER_API_KEY` field of the `MNdex` 1Password item:
+
+```sh
+MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp EVAL_API_KEY="$(op read 'op://MNdex/MNdex/OWNER_API_KEY')" \
+  pnpm eval evals/questions.json evals/results/production.json
+```
+
+Results go in `evals/results/`, with a summary (passed and failed, by tool and by kind) at the top.
+
 ## License
 
 MIT

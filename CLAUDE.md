@@ -121,6 +121,12 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   last 3 hours, no source with a `last_error`), written as a report to `<file>`; exit 1 when it finds problems.
   `.github/workflows/production-check.yml` runs it daily and keeps one open `production-check` issue, assigned to the
   owner, while problems last.
+- `scripts/eval.mjs` (`pnpm eval <questions.json> <results.json>`): runs each case in `evals/questions.json`, in
+  order, against `MCP_URL` (https, or http on loopback) with `Authorization: Bearer $EVAL_API_KEY`, and writes a
+  summary plus every answer (up to 20,000 characters) and its checks (`error`, `min_results`, `contains`) to
+  `evals/results/<name>.json`. A case with `"key": false` runs without the key; an arg
+  `{"$from": "<case id>", "path": "<dot path>"}` takes a value from an earlier case's answer (`next_cursor`, `added.id`).
+  A record counts a list's entries and a profile section's `items`; any other JSON object is one record.
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
   `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
   prints each source's result, rows stored and each table's size, and writes `.wrangler/local-live/result.json`.
@@ -183,6 +189,7 @@ pnpm worker:dev                        # local Worker, production settings, migr
 pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
+pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVAL_API_KEY
 ```
 
 ## Gotchas
@@ -211,7 +218,8 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
 - Biome skips `captures/`, `samples/` and Markdown under `docs/` (`biome.json`): the discovery run writes
-  them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
+  them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk. It skips
+  `evals/results/` too, which `pnpm eval` writes.
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.

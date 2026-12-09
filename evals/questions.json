@@ -1,0 +1,3705 @@
+[
+  {
+    "id": "q001",
+    "question": "Is MNdex up right now, and when did each of its data sources last load?",
+    "tool": "mndex_status",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["mndex-mcp-server", "dli-licenses"],
+      "notes": "database must be \"ok\", isError false, last_load_at set, and one sources[] entry per ingested source with last_success_at, next_due_at, last_error, rows_skipped and last_warning. Compare with ingest_state."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q002",
+    "question": "Which MNdex data sources are failing to load, and what error does each one give?",
+    "tool": "mndex_status",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["last_error"],
+      "notes": "Local copy: sources with a last_error include mmb-transparency (user agent refused), mndot-lettings and eagan-bids (Network connection lost), dli-licenses, connex, metrogis-parcels, anoka-county-bids. The answer should name them and quote the errors."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q003",
+    "question": "What version of the MNdex server am I talking to?",
+    "tool": "mndex_status",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["0.1.0"],
+      "notes": "version comes from src/version.ts (0.1.0 at the time of writing); server is mndex-mcp-server. Status is not metered."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q004",
+    "question": "What new bids and RFPs have shown up in Minnesota since December 1?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01"
+    },
+    "sources": ["connex", "washington-county-bids", "st-cloud-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": [],
+      "notes": "Local copy: 477 opportunities first seen 2026-12-07; first page full, next_cursor set, newest first_seen_at first."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q005",
+    "question": "Any new Dakota County solicitations this week?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "agency": "Dakota County"
+    },
+    "sources": ["dakota-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 11,
+      "contains": ["Lake Byllesby Regional Park Restoration"],
+      "notes": "All 11 Dakota County items (Septic Pumping, Well Services, Parking Lot Sweeping ...). Verify at https://dakotacountymn.gov/businesses/bid-proposals-information"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q006",
+    "question": "Show new Hennepin County work posted since Dec 1 (county FIPS 27053).",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "county_fips": "27053"
+    },
+    "sources": ["bloomington-bids", "brooklyn-park-bids", "hennepin-supplier-portal"],
+    "expect": {
+      "error": false,
+      "min_results": 16,
+      "contains": ["NFB0000418"],
+      "notes": "Bloomington (9), Brooklyn Park (3) and Hennepin Supplier Portal (4). KNOWN GAP: Maple Grove bids (Hennepin) are missing because civicplus-bids.ts:72 never stores county_fips or city_name."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q007",
+    "question": "Any new playground replacement RFPs?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "keyword": "playground"
+    },
+    "sources": ["burnsville-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 6,
+      "contains": ["Arbor Park Playground Replacement RFP"],
+      "notes": "Six Burnsville park playground RFPs (27-409 to 27-414). Verify at https://www.burnsvillemn.gov/501/Bids-and-RFPs"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q008",
+    "question": "What has Saint Paul Public Schools put out for bid recently?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "agency": "Saint Paul Public Schools"
+    },
+    "sources": ["spps-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["27-0032-FAC"],
+      "notes": "Maxfield Elementary electrical panel (27-0032-FAC) and Harding High School architect RFP (27-0030-FAC)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q009",
+    "question": "New Washington County bids since Dec 1, five at a time.",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "agency": "Washington County",
+      "limit": 5
+    },
+    "sources": ["washington-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": [],
+      "notes": "Page 1 of 40 Washington County items; next_cursor like \"2026-12-07T18:56:31Z|346\" on the local copy."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q010",
+    "question": "Next page of the Washington County bids, please.",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-01",
+      "agency": "Washington County",
+      "limit": 5,
+      "cursor": {
+        "$from": "q009",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["washington-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["RFP for CSAH 16 and Settlers Ridge"],
+      "notes": "Page 2 of the previous case: first row id 345 \"RFP for CSAH 16 and Settlers Ridge\"; no overlap with page 1. The cursor is q009's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q011",
+    "question": "Any new RFQs since 2026-12-07T19:00:00Z?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-12-07T19:00:00Z",
+      "type": "rfq"
+    },
+    "sources": ["dakota-county-bids", "bloomington-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["rfq"],
+      "notes": "UTC time form of since. Dakota County (first seen 19:16:38Z) RFQs such as Septic Pumping, and Bloomington mural RFQ (19:06:36Z)."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q012",
+    "question": "New bids since last Tuesday.",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "12/01/2026"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "US date format fails the since pattern (YYYY-MM-DD). The client should reject it or the answer should retry with 2026-12-01."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q013",
+    "question": "Has the City of Eagan posted any bids recently?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-11-01",
+      "agency": "City of Eagan"
+    },
+    "sources": ["eagan-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: eagan-bids has no rows in the local data (\"Network connection lost\"), so 0 results is right there; production should show Eagan ads such as 27-06 (samples/eagan-bids/27-06AdforBid.pdf). Note Connex also has one city-eagan item. Verify at https://cityofeagan.com/rfp"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q014",
+    "question": "Any Coon Rapids requests for proposals or quotations?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-01-01",
+      "agency": "City of Coon Rapids"
+    },
+    "sources": ["coon-rapids-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "coon-rapids-bids ran without error and stored 0 rows locally. Verify at https://www.coonrapidsmn.gov/1150/Request-for-ProposalsQuotations"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q015",
+    "question": "Has the State Register published any state contract notices from the Department of Administration?",
+    "tool": "mndex_new_bids",
+    "args": {
+      "since": "2026-11-01",
+      "keyword": "Lease of Agricultural Land"
+    },
+    "sources": ["state-register"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: state-register has no rows in the local data (no rows stored), so 0 results is right there; production should show \"Request for Bids (RFB) for Lease of Agricultural Land\" from SR 51:22 (2026-11-30), due 2026-12-29. Verify at https://www.revisor.mn.gov/state_register/"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q016",
+    "question": "What Minnesota bids are open right now, soonest due first?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "status": "open"
+    },
+    "sources": ["connex", "dakota-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["CP 001-090-050 2027 Crack Sealing"],
+      "notes": "Local copy: 66 open bids, ascending due_at; first rows are Aitkin County crack sealing (Connex) and Apple Valley reel mower, both due 2026-12-07T20:00Z. Open bids already past due should be called out by the answer."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q017",
+    "question": "Find bid number 10358892 on QuestCDN.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "number": "10358892"
+    },
+    "sources": ["st-cloud-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["DIGESTER IMPROVEMENTS AND RENEWABLE ENERGY PROJECT"],
+      "notes": "St. Cloud digester project, QuestCDN 10358892, closed, due 2026-11-05. Verify at https://www.ci.stcloud.mn.us/bids.aspx"
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q018",
+    "question": "Look up state aid project SAP 043-613-007.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "number": "043-613-007"
+    },
+    "sources": ["connex"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["CSAH 13 Bridge Replacement"],
+      "notes": "McLeod County CSAH 13 Bridge Replacement on Connex, due 2026-12-17. number matches state_project_number exactly. Verify at https://connex.rtvision.com/contracts/out-for-bid."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q019",
+    "question": "What is the status of Maple Grove project 26-02?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "number": "26-02",
+      "agency": "City of Maple Grove"
+    },
+    "sources": ["maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Patrick's Ridge"],
+      "notes": "26-02 Patrick's Ridge and Rush Creek Villas Area Street Rehab, status awarded (apostrophe in title)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q020",
+    "question": "Show me open bids from the City of Bloomington.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "City of Bloomington",
+      "status": "open"
+    },
+    "sources": ["bloomington-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 6,
+      "contains": ["KILLEBREW PEDESTRIAN BRIDGE"],
+      "notes": "Six open Bloomington solicitations (26-E8, 26-61, 26-66, mural RFQ, 26-37, 26-65). Connex also has city-bloomington items with status awarded, which must not appear."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q021",
+    "question": "Show me open bids from Bloomington.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "Bloomington",
+      "status": "open"
+    },
+    "sources": ["bloomington-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 6,
+      "contains": ["KILLEBREW"],
+      "notes": "KNOWN GAP: agency \"Bloomington\" becomes agency_id \"bloomington\", not \"city-bloomington\" (bids.ts:64 via normalize.ts agencyId), so this returns nothing. A user would expect the same 6 bids as the previous case."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q022",
+    "question": "Any Blaine city bids?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "city": "Blaine"
+    },
+    "sources": ["blaine-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["2026 and 2027 Tree Removal Project"],
+      "notes": "KNOWN GAP: the schema example is city \"Blaine\", but civicplus-bids.ts:72 never stores city_name, so Blaine (and Maple Grove, Lakeville, St. Cloud, Apple Valley, Washington County) bids never match a city filter. Expect 0 today."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q023",
+    "question": "What bids are due between December 15 and December 31, 2026?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "due_after": "2026-12-15",
+      "due_before": "2027-01-01"
+    },
+    "sources": ["ramsey-county-opportunities", "shakopee-bids", "connex"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["Juvenile Detention Center Integration and Design"],
+      "notes": "Due window: Ramsey County Juvenile Detention Center (2026-12-15T23:00Z), Shakopee Facilities Study (12-18), SPPS (12-16, 12-22), Connex items. Latest due first because no status given."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q024",
+    "question": "Has Rochester posted any RFQs for the Link bus rapid transit?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "keyword": "Link Bus Rapid Transit"
+    },
+    "sources": ["rochester-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Link Bus Rapid Transit"],
+      "notes": "Rochester RFQ \"Link Bus Rapid Transit Creative Campaign Strategy...\", closed, due 2026-10-22. Verify at https://www.rochestermn.gov/business-development/bid-proposal-requests/"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q025",
+    "question": "List all Lakeville and Apple Valley bids.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "keyword": "Water Treatment Chemical"
+    },
+    "sources": ["lakeville-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["2026 Water Treatment Chemical Supply"],
+      "notes": "Lakeville \"Advertisement for bids for 2026 Water Treatment Chemical Supply (PDF)\", closed. The question is broader than the args; a good answer runs a second call for Apple Valley (agency \"City of Apple Valley\")."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q026",
+    "question": "Page 2 of all bids, 25 per page.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "cursor": "25"
+    },
+    "sources": ["connex"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": [],
+      "notes": "Offset cursor. Rows 26-50 in due_at DESC order; no overlap with the first page."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q027",
+    "question": "Search bids with cursor abc.",
+    "tool": "mndex_search_bids",
+    "args": {
+      "cursor": "abc"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["cursor"],
+      "notes": "Handler refuses: \"cursor is not a next_cursor from this tool\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q028",
+    "question": "Are there any open MnDOT highway lettings for SP 5380-152?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "number": "5380-152"
+    },
+    "sources": ["mndot-lettings"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mndot-lettings has no rows in the local data (last run ended with \"Network connection lost\"), so 0 results is right there; in production expect contract 260124, letting 2026-11-04, TH 90 near Worthington (samples/mndot-lettings/abstract-260124.csv). Verify at https://transport.dot.state.mn.us/PostLetting/Abstract.aspx"
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q029",
+    "question": "What is Anoka County currently soliciting?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "Anoka County"
+    },
+    "sources": ["anoka-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: anoka-county-bids has no rows in the local data (\"highway bid has an unknown layout\"), so 0 results is right there; in production expect 2026-23 Case Management Services and 2026-22 Environmental Services Software. Verify at https://www.anokacountymn.gov/288/Current-Bids-and-Proposals"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q030",
+    "question": "Any open bids in Minnetonka?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "City of Minnetonka",
+      "status": "open"
+    },
+    "sources": ["minnetonka-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: minnetonka-bids has no rows in the local data (its last run failed), so 0 results is right there; Verify at https://www.minnetonkamn.gov/services/projects/bid-postings"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q031",
+    "question": "Is St. Louis Park taking bids for the 2027 City Hall window replacement?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "keyword": "City Hall Window Replacement"
+    },
+    "sources": ["st-louis-park-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: st-louis-park-bids has no rows in the local data (its last run failed), so 0 results is right there; production should list the Nov. 26, 2026 advertisement \"2027 City Hall Window Replacement and Electrical Upgrade\" (samples/st-louis-park-bids/legal-notices.html). Verify at https://www.stlouisparkmn.gov/Government/Legal-Notices"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q032",
+    "question": "Does Moorhead have any open RFPs?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "City of Moorhead"
+    },
+    "sources": ["moorhead-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "moorhead-bids ran without error but stored 0 rows; the city page says \"There are no open Requests for Proposal.\" Verify at https://www.moorheadmn.gov/business-development/bids-and-procurement/"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q033",
+    "question": "What has Apple Valley put out to bid this year?",
+    "tool": "mndex_search_bids",
+    "args": {
+      "agency": "City of Apple Valley",
+      "due_after": "2026-01-01"
+    },
+    "sources": ["apple-valley-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 11,
+      "contains": ["Apple Valley Community Center Addition", "City Project 2026-170"],
+      "notes": "All 11 Apple Valley postings due in 2026, latest due first: reel mower (open, 2026-12-07), JCPW Irrigation (QuestCDN 10334448) ... Verify at https://www.applevalleymn.gov/bids.aspx"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q034",
+    "question": "Which Minnesota contractor licenses lapsed or were revoked this month?",
+    "tool": "mndex_license_changes",
+    "args": {
+      "since": "2026-12-01",
+      "event": "status_changed"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "license_events is empty in the local copy (the DLI pass never finished), so 0 is right locally; in production each change shows old_value, new_value, observed_at and the license. Verify a sample at https://www.dli.mn.gov/license-and-registration-lookup"
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q035",
+    "question": "Any DLI licenses revoked since November 1?",
+    "tool": "mndex_license_changes",
+    "args": {
+      "since": "2026-11-01",
+      "new_status": "revoked"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "license_events is empty in the local copy (the DLI pass never finished), so 0 is right locally; every change must have event status_changed and new_value revoked."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q036",
+    "question": "What new trade licenses did DLI add for holders in ZIP 55114 since December 1, 2026 at noon UTC?",
+    "tool": "mndex_license_changes",
+    "args": {
+      "since": "2026-12-01T12:00:00Z",
+      "event": "added",
+      "zip": "55114"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "license_events is empty in the local copy (the DLI pass never finished), so 0 is right locally; checks the UTC time form of since and the zip filter (first five digits)."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q037",
+    "question": "Show license changes for residential contractors since 2026-11-01.",
+    "tool": "mndex_license_changes",
+    "args": {
+      "since": "2026-11-01",
+      "license_type": "Residential Building Contractor"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "The schema example \"Residential Building Contractor\" is not a DLI license type; the export calls it \"Residential Contractors\" (samples/dli-licenses/Residential_Contractors.csv). Expect 0 even in production; flag the misleading example."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q038",
+    "question": "Give me the full profile for DLI license 1A032130: license history, permits and contracts.",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "license_number": "1A032130"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["CHRISTOPHER G TOWNSEND", "1A032130"],
+      "notes": "licenses.items has the one license with matched_by license_number; permits, awards_won and bids_placed may be empty (boiler engineer)."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q039",
+    "question": "What contracts has Bituminous Roadways won, and what has it bid on?",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "Bituminous Roadways, Inc."
+    },
+    "sources": ["connex", "maple-grove-bids", "saint-paul-permits-open-data", "logis-epermits"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["Bituminous Roadways", "CC003217"],
+      "notes": "awards_won: Connex CC003217 Silver Lake Road Drainage (Ramsey County), Connex 2024-901 Storm Sewer Maintenance (Bloomington), Maple Grove 26-07 Elm Creek Blvd trail ($404,043.55). Permits as contractor too. Verify at https://connex.rtvision.com/contracts/out-for-bid and https://www.maplegrovemn.gov/bids.aspx."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q040",
+    "question": "Show me the record for Park Construction Company: awards won and bids placed.",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "Park Construction Company"
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["Park Construction"],
+      "notes": "awards_won: Scott County Valley View Drive (Connex) and Maple Grove 24-17 Weaver Lake Road Rehab. bids_placed: Maple Grove 26-03 (rank 8), 24-17 (rank 1, $6,075,483.76), 26-02 (rank 8)."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q041",
+    "question": "Has Kuepers Construction pulled any building permits?",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "Kuepers Construction, Inc."
+    },
+    "sources": ["st-cloud-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["CBLD26-0104"],
+      "notes": "St. Cloud permits CBLD26-0104/0105/0106, The Flats on 74, issued 2026-11-12, $8.5M each for 0104/0105. Verify at https://www.ci.stcloud.mn.us/812/Building-Permit-Reports."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q042",
+    "question": "Look up the contractor Kuepers.",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "Kuepers"
+    },
+    "sources": ["st-cloud-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Kuepers"],
+      "notes": "KNOWN GAP: contractor_profile matches the whole normalized name only (contractor-profile.ts:98), unlike business_profile and the other name tools that match first words. Expect this to return nothing today; a customer would expect the Kuepers permits."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q043",
+    "question": "Profile the contractor C.S. McCrossan Construction, Inc.",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "C.S. McCrossan Construction, Inc."
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["2026-803"],
+      "notes": "Punctuation: awards_won has Connex 2026-803 W. 90th Street Retaining Wall (Bloomington). Maple Grove lists the bidder as \"C. S. McCrossan\" (normalizes to C S MCCROSSAN), so its 24-17 bid is missed. Note whether the answer flags that."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q044",
+    "question": "Which permits list Renewal by Andersen as the contractor?",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "renewal by andersen",
+      "limit": 25
+    },
+    "sources": ["minneapolis-permits", "logis-epermits", "saint-paul-permits-open-data"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["RENEWAL BY ANDERSEN"],
+      "notes": "Lower-case name; RENEWAL BY ANDERSEN CORP / LLC normalize the same, so Minneapolis, LOGIS and Saint Paul permits all match. permits.more must be true (over 3,600 permits)."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q045",
+    "question": "Profile license 1a032130.",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "license_number": "1a032130"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["1A032130"],
+      "notes": "Same license as the first profile case, typed in lower case. Expected to find CHRISTOPHER G TOWNSEND; today it likely returns nothing because the number is not upper-cased (contractor-profile.ts:94). A failure here is a real bug."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q046",
+    "question": "Show me the contractor profile.",
+    "tool": "mndex_contractor_profile",
+    "args": {},
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Neither license_number nor name: isError true. The message today is \"give either license_number or name, not both\", which is confusing when neither was given (contractor-profile.ts:232)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q047",
+    "question": "What is the contractor record for Geislinger & Sons?",
+    "tool": "mndex_contractor_profile",
+    "args": {
+      "name": "Geislinger & Sons"
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["2025-501", "26-13"],
+      "notes": "awards_won: Connex 2025-501 (Bloomington sewer) and Maple Grove 26-13 ($561,274.10); bids_placed: Maple Grove 26-03 rank 6 ($2,492,387.50). The 26-14 bid listed only as \"Geislinger\" is not matched (whole-name match)."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q048",
+    "question": "What do you have on Anoka County parcel 27003-123125110099?",
+    "tool": "mndex_property_profile",
+    "args": {
+      "state_pin": "27003-123125110099"
+    },
+    "sources": ["metrogis-parcels", "mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["12 Bridge Square", "BRIDGE SIDE PROPERTIES", "Anoka Dental"],
+      "notes": "Parcel in Anoka, owner BRIDGE SIDE PROPERTIES; environmental_sites has MPCA site 22279 Anoka Dental matched by state_pin. Verify at https://www.anokacountymn.gov/ (Property Records search) or https://metrogis.org/how-do-i-get/parcel-data and https://webapp.pca.state.mn.us/wimn/ (What's In My Neighborhood)."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q049",
+    "question": "Who owns 101 83rd Ave NE in Fridley and what did it last sell for?",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "101 83rd Ave NE",
+      "city": "Fridley"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["27003-023024220009"],
+      "notes": "Address matching: parcel 27003-023024220009 with a 2022-04-28 sale of $73,500,000 in sales[]. matched_by address and the notice."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q050",
+    "question": "Tell me about the property at 7900 142nd Ave NW, Ramsey: owner, value and any permits.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "7900 142nd Ave NW",
+      "city": "Ramsey"
+    },
+    "sources": ["metrogis-parcels", "logis-epermits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["ISAACSON PHILLIP J", "RA064390"],
+      "notes": "Parcel 27003-283225330012 owner ISAACSON PHILLIP J; permits has LOGIS Electrical permit RA064390 matched by address. Verify at https://epermits.logis.org/default.aspx."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q051",
+    "question": "Look up 23640 Nacre Street Northwest in St. Francis, MN.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "23640 Nacre Street Northwest",
+      "city": "St. Francis"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["HALGET"],
+      "notes": "KNOWN GAP: the parcel is stored under city SAINT FRANCIS; normalizeAddress keeps \"ST.\" as typed (normalize.ts:78), so \"St. Francis\" misses parcel 27003-333425110004 (HALGET JAMES R). With city \"Saint Francis\" it is found. Expect a fail today."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q052",
+    "question": "Look up 23640 Nacre St NW, Saint Francis.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "23640 Nacre St NW",
+      "city": "Saint Francis"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["27003-333425110004", "HALGET JAMES R"],
+      "notes": "Abbreviated street type and Saint spelled out: finds the parcel; market value $472,200, year built 1967."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q053",
+    "question": "What permits and inspections are on record for 1000 Nicollet Mall in Minneapolis (parcel 27053-2702924120137)?",
+    "tool": "mndex_property_profile",
+    "args": {
+      "state_pin": "27053-2702924120137",
+      "limit": 25
+    },
+    "sources": ["minneapolis-permits", "minneapolis-food-inspections", "minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["CAFE TARGET", "LIC79908"],
+      "notes": "No parcel row (local parcels cover Anoka only) but permits (24, e.g. BLDG1143569), food inspections (Chipotle, Starbucks, Dakota Jazz Club, Cafe Target) and liquor licenses LIC79915 Dakota and LIC79908 Cafe Target, all matched_by state_pin. Verify at https://opendata.minneapolismn.gov/datasets/281d9fb06eb6413ab1c9d3ac7bfb4830_0/about."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q054",
+    "question": "Due diligence on 3205 Excelsior Blvd, Minneapolis: licenses, permits and environmental sites.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "3205 Excelsior Blvd",
+      "city": "Minneapolis"
+    },
+    "sources": ["minneapolis-licenses", "mpca-wimn", "minneapolis-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Minikahda Club", "LIC76022"],
+      "notes": "No parcel (Hennepin parcels are not loaded locally); address match finds liquor license LIC76022 Minikahda Club, MPCA site 136860 and permits such as BLDG1149410."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q055",
+    "question": "What is on file for 8888 Xylite St NE in Blaine?",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "8888 Xylite St NE",
+      "city": "Blaine"
+    },
+    "sources": ["metrogis-parcels", "blaine-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LEGACY 88 LLC", "B25-04096"],
+      "notes": "KNOWN GAP: the parcel (27003-333123410006, LEGACY 88 LLC) is found, but Blaine permit B25-04096 (\"8888 Xylite St NE # 140\") is stored with address_norm \"8888 XYLITE ST NE 140|BLAINE\" because blaine-permits.ts:148 passes the unit to normalizeAddress, which does not drop it. Expect the permit to be missing today. Verify at https://blaine.ims16.com/ims/Find3?cat=Permits."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q056",
+    "question": "Show me the septic records for Hennepin parcel 27053-0111923440001.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "state_pin": "27053-0111923440001"
+    },
+    "sources": ["hennepin-septic"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["10COR001"],
+      "notes": "Septic (SSTS) permit 10COR001 at 19301 STIEG RD, Corcoran, matched_by state_pin. Verify at https://gis.hennepin.us/naturalresources."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q057",
+    "question": "Who owns Hennepin County parcel 27053-1511922120055?",
+    "tool": "mndex_property_profile",
+    "args": {
+      "state_pin": "27053-1511922120055"
+    },
+    "sources": ["open-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: open-parcels has no rows in the local data (its loader failed; local parcels are Anoka only), so 0 results is right there; in production expect 9086 Underwood Lane, Maple Grove, owner Jb Grove Llc (samples/open-parcels/query-hennepin.json)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q058",
+    "question": "Look up parcel 053-1511922120055.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "state_pin": "053-1511922120055"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Bad PIN format (no 27 FIPS prefix): rejected by the schema pattern ^27[0-9]{3}-. The answer should ask for the statewide form 27053-..."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q059",
+    "question": "Look up 101 83rd Ave NE.",
+    "tool": "mndex_property_profile",
+    "args": {
+      "address": "101 83rd Ave NE"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["city"],
+      "notes": "Address without city: handler refuses \"address and city go together\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q060",
+    "question": "What building permits has Minneapolis issued since November 1?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-11-01",
+      "city": "Minneapolis"
+    },
+    "sources": ["minneapolis-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": [],
+      "notes": "Newest issued first (latest Minneapolis issue date in the local copy is 2026-11-19); each permit has contacts (applicant, owner). Verify at https://opendata.minneapolismn.gov (CCS Permits) or https://aca-prod.accela.com/MINNEAPOLIS."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q061",
+    "question": "Any big new apartment buildings permitted in Brooklyn Park in 2025 or later, over $20 million?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-01-01",
+      "city": "Brooklyn Park",
+      "min_valuation_dollars": 20000000
+    },
+    "sources": ["brooklyn-park-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["2025-00001225"],
+      "notes": "2025-00001225 NEW APARTMENT BUILDING, 6001 94TH AVE N, $43,508,114, issued 2025-04-03; also school work 2026-00000861 ($33M). Verify at https://www.brooklynpark.org/building-permits-and-inspections/building-permit-reports/."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q062",
+    "question": "Show new commercial building permits in St. Cloud since November 2026.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-11-01",
+      "city": "St. Cloud",
+      "type": "Commercial"
+    },
+    "sources": ["st-cloud-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["CBLD26-0104", "KUEPERS"],
+      "notes": "The Flats on 74 buildings 1-3 (CBLD26-0104/0105/0106), issued 2026-11-12. Verify at https://www.ci.stcloud.mn.us/812/Building-Permit-Reports."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q063",
+    "question": "Show new commercial building permits in Saint Cloud since November 2026.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-11-01",
+      "city": "Saint Cloud",
+      "type": "Commercial"
+    },
+    "sources": ["st-cloud-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["CBLD26-0104"],
+      "notes": "KNOWN GAP: city is an exact match and St. Cloud permits are stored as \"St. Cloud\", so \"Saint Cloud\" returns nothing. Same question as the previous case; a customer would expect the same answer."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q064",
+    "question": "Which plumbing permits did Dean's Professional Plumbing pull since December 2025?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-12-01",
+      "contractor": "Dean's Professional Plumbing"
+    },
+    "sources": ["logis-epermits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["DEANS PROFESSIONAL PLUMBING"],
+      "notes": "Apostrophe: normalizes to DEANS PROFESSIONAL PLUMBING; 1,542 LOGIS permits. KNOWN GAP: exact name match only (new-permits.ts:67), so Saint Paul rows \"DEAN ADELMAN DEAN'S PROFESSIONAL PLUMBING\" and Blaine \"Deans Home Services / Deans Professional Plbg\" are missed."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q065",
+    "question": "Show Saint Paul building permits issued in June 2025 worth at least $1 million.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-06-01",
+      "city": "Saint Paul",
+      "min_valuation_dollars": 1000000,
+      "type": "Building"
+    },
+    "sources": ["saint-paul-permits-open-data"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["25-021816"],
+      "notes": "25-021816 interior demo at 121 7TH PLACE E, $5,000,000, ADOLFSON & PETERSON. Verify at https://information.stpaul.gov (Approved Building Permits)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q066",
+    "question": "What permits did Saint Paul PAULIE issue in July 2025 for furnace replacements?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-07-01",
+      "city": "Saint Paul",
+      "keyword": "furnace"
+    },
+    "sources": ["saint-paul-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["25-046169"],
+      "notes": "PAULIE permits such as 25-046169 (667 SIMPSON ST, issued 2025-07-01) and 25-046231 (1338 FORD PKWY). Verify at https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q067",
+    "question": "Show Rochester building permits from January 2018.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2018-01-01",
+      "city": "Rochester"
+    },
+    "sources": ["rochester-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["KNUTSON CONSTRUCTION"],
+      "notes": "Very old date: Rochester detail reports 2018-01/02, e.g. R17-0484CB Knutson Construction $6,443,096. Newest first. Verify at https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q068",
+    "question": "List Burnsville commercial permits since January 2024.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2024-01-01",
+      "city": "Burnsville"
+    },
+    "sources": ["burnsville-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["BCOM-23-132"],
+      "notes": "27 Burnsville commercial permits, e.g. BCOM-23-132 Cafe Zupas, Copeland Construction, $1,600,000. Verify at https://www.burnsvillemn.gov/1549/Permit-Reports."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q069",
+    "question": "Show permit applications in Roseville since 1995.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "1995-01-01",
+      "date": "applied",
+      "city": "Roseville"
+    },
+    "sources": ["roseville-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["A9500093"],
+      "notes": "Historic Roseville permits have no issue date, so date must be \"applied\": A9500093 2100 Snelling Ave N ($2,250,450). Verify at https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q070",
+    "question": "What permits were applied for in Maplewood since January 1999?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "1999-01-01",
+      "date": "applied",
+      "city": "Maplewood"
+    },
+    "sources": ["maplewood-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["BL-99-00001"],
+      "notes": "Historic Maplewood conversions (BL-99-00001 2328 East SOUTHCREST Avenue ...). Verify at https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q071",
+    "question": "Show new permits in Blaine since December 1, 2025, ten at a time.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-12-01",
+      "city": "Blaine",
+      "limit": 10
+    },
+    "sources": ["blaine-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 10,
+      "contains": ["PL25-0115"],
+      "notes": "Page 1: 17 Blaine permits, newest first; ends at B25-04554, next_cursor \"2025-12-08|235825\" on the local copy."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q072",
+    "question": "Next page of the Blaine permits.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2025-12-01",
+      "city": "Blaine",
+      "limit": 10,
+      "cursor": {
+        "$from": "q071",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["blaine-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 7,
+      "contains": ["B25-04553"],
+      "notes": "Page 2: 7 rows starting with B25-04553; next_cursor null. The cursor is q071's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q073",
+    "question": "Show new Moorhead single-family home permits since October 2026.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-01-01",
+      "city": "Moorhead"
+    },
+    "sources": ["moorhead-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: moorhead-permits has no rows in the local data (its PDF parser failed), so 0 results is right there; production should list PB26-0084 JORDAHL CUSTOM HOMES, 2415 37 AVE S, $265,000 (samples/moorhead-permits/new-homes-2026-10-rows.json)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q074",
+    "question": "What did Bloomington issue in November 2026? Anything for Dave's Hot Chicken at the Mall of America?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-11-01",
+      "city": "Bloomington",
+      "keyword": "demo"
+    },
+    "sources": ["bloomington-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: bloomington-permits has no rows in the local data (its loader failed), so 0 results is right there; production should show PRBD202608448 \"Daves Hot Chicken - MOA\", 314 North Garden, $10,000 (samples/bloomington-permits)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q075",
+    "question": "Any Shakopee or Cottage Grove permits since November 2026?",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-11-01",
+      "county_fips": "27139"
+    },
+    "sources": ["shakopee-permits", "logis-epermits"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": [],
+      "notes": "Scott County (27139): LOGIS has Savage permits locally. shakopee-permits has no local rows (contacts call failed); production should add Shakopee EnerGov permits such as MECR-036042-2026. Cottage Grove (Washington, 27163) needs a second call."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q076",
+    "question": "Show Cottage Grove permits applied for since 2023.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2023-01-01",
+      "date": "applied",
+      "city": "Cottage Grove"
+    },
+    "sources": ["cottage-grove-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: cottage-grove-permits has no rows in the local data (\"contacts of ... failed\"), so 0 results is right there; Verify at https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q077",
+    "question": "Permits issued since 2026-13-01.",
+    "tool": "mndex_new_permits",
+    "args": {
+      "since": "2026-13-01"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Month 13 still matches ^\\d{4}-\\d{2}-\\d{2}$, so the schema lets it through and the handler compares strings: it returns nothing without saying the date is invalid. Expected: a clear \"bad date\" error. Record the behavior."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q078",
+    "question": "Look up Minnesota DLI license 1A032130. Who holds it, is it current, and is there any enforcement action?",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_number": "1A032130"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["1A032130", "CHRISTOPHER G TOWNSEND"],
+      "notes": "1st Class A Engineer (Boiler), Morristown 55052, status issued, expires 2027-04-30, enforcement_action true. Verify at https://www.dli.mn.gov/license-and-registration-lookup."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q079",
+    "question": "Is boiler license SP054598 still valid?",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_number": "SP054598"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["SP054598", "revoked"],
+      "notes": "AP CHRISTENSEN, Special Engineer, Rochester, status revoked, expired 2012-11-30, enforcement_action true. Verify at https://www.dli.mn.gov/license-and-registration-lookup."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q080",
+    "question": "Find the license for Michael P. O'Brien, a boiler engineer up in Bemidji.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "name": "Michael P O'Brien"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["SP811399"],
+      "notes": "Apostrophe in the name: normalizes to MICHAEL P OBRIEN. Expect SP811399, Special Engineer, Bemidji, issued, and the possible-match notice."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q081",
+    "question": "Does anyone named michael a johnson hold a DLI license? Show all of them.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "name": "michael a johnson"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["1A076733", "1C704384", "SP061313", "SP808750", "2B805133"],
+      "notes": "Lower-case input. Five licenses in the local copy (Cloquet, Farmington, Sauk Rapids, North Mankato x2). They are possible matches; the answer must not merge them into one person."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q082",
+    "question": "List the boiler licenses that the state has revoked.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_type": "Boiler",
+      "status": "revoked"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["revoked"],
+      "notes": "Local copy has 92 revoked Boiler licenses, so the first page is full (25) and next_cursor is set. Every row has status revoked."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q083",
+    "question": "Which licensed boiler operators in Duluth are currently active? Show me 10.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "city": "Duluth",
+      "status": "issued",
+      "limit": 10
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 10,
+      "contains": [],
+      "notes": "Local copy: 215 issued licenses with city Duluth; page of 10 in license number order ending at 1C030921, next_cursor \"1C030921\"."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q084",
+    "question": "Show me the next page of active Duluth boiler licenses after 1C030921.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "city": "Duluth",
+      "status": "issued",
+      "limit": 10,
+      "cursor": {
+        "$from": "q083",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 10,
+      "contains": ["1C036056"],
+      "notes": "Second page of the previous case. First row is 1C036056 CRAIG A NADING; no row repeats from page 1. The cursor is q083's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q085",
+    "question": "How many suspended boiler licenses are there for people in Saint Paul?",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_type": "Boiler",
+      "status": "suspended",
+      "city": "Saint Paul"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Saint Paul"],
+      "notes": "KNOWN GAP: city is an exact match. DLI writes Saint Paul about 25 ways (St Paul 114, St. Paul 41, ST PAUL 37, St.Paul 4 ...), so this misses holders recorded as \"St Paul\". A correct answer should at least say the city match is exact."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q086",
+    "question": "Look up license 1a032130 (I typed it in lower case).",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_number": "1a032130"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["1A032130"],
+      "notes": "lookup_license trims and upper-cases license_number, so this must find CHRISTOPHER G TOWNSEND."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q087",
+    "question": "Look up license SP811399 for Michael O'Brien.",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "license_number": "SP811399",
+      "name": "Michael O'Brien"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["not both"],
+      "notes": "Handler refuses: \"give license_number or name, not both\" (isError true). The answer should explain and retry with one of them."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q088",
+    "question": "Show me every Minnesota DLI license.",
+    "tool": "mndex_lookup_license",
+    "args": {},
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["license_number"],
+      "notes": "Handler refuses with \"give license_number, or at least one of name, license_type, status or city\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q089",
+    "question": "Is there a residential contractor license for TQC RPM LLC?",
+    "tool": "mndex_lookup_license",
+    "args": {
+      "name": "TQC RPM LLC"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: dli-licenses has no rows in the local data (only the Boiler export loaded before the run failed), so 0 results is right there; in production expect IR672862, Contractor Registration, Business Entity, Issued, expires 2027-12-31 (samples/dli-licenses/Contractor_Registrations.csv). Verify at https://www.dli.mn.gov/license-and-registration-lookup."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q090",
+    "question": "Who has Maple Grove awarded contracts to this year, and for how much?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "agency": "City of Maple Grove",
+      "since": "2026-01-01"
+    },
+    "sources": ["maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 16,
+      "contains": ["LaTour Construction"],
+      "notes": "16 Maple Grove awards, newest first: 26-19 Senior Living (LaTour, $208,030.40, 2026-09-08) ... with bidders where listed. Verify at https://www.maplegrovemn.gov/bids.aspx."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q091",
+    "question": "Show the bid tabulation for Maple Grove 26-03 Hickory Ridge.",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "keyword": "Hickory Ridge"
+    },
+    "sources": ["maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["S.R. Weidema", "Northwest Asphalt", "Dresel Contracting"],
+      "notes": "Award to S.R. Weidema, Inc. $2,295,175.38 on 2026-02-02 with 10 ranked bidders (Northwest Asphalt rank 2 ... Dresel rank 10)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q092",
+    "question": "Which contracts did Geislinger & Sons win?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "awardee": "Geislinger & Sons"
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["2025-501", "26-13"],
+      "notes": "Bloomington South Central Sanitary Sewer (Connex 2025-501) and Maple Grove 26-13 Sanitary Sewer Forcemain ($561,274.10). \"&\" becomes AND."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q093",
+    "question": "Where has Park Construction Company bid, win or lose?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "bidder": "Park Construction"
+    },
+    "sources": ["maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["Weaver Lake Road", "Hickory Ridge"],
+      "notes": "Maple Grove 24-17 (rank 1), 26-03 (rank 8) and 26-02 Patrick's Ridge (rank 8), with every bidder listed."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q094",
+    "question": "What did S.R. Weidema win?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "awardee": "S.R. Weidema"
+    },
+    "sources": ["maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["Juniper Hill", "Hickory Ridge"],
+      "notes": "Prefix match must join \"S.R. Weidema, Inc.\" (26-03) and \"S.R. Weidema, Incorporated\" (26-16 Juniper Hill, $1,974,928.30)."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q095",
+    "question": "Show me contract awards in 2014 for Polk County.",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "agency": "Polk County",
+      "since": "2014-01-01",
+      "until": "2014-12-31"
+    },
+    "sources": ["connex"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Knife River Materials"],
+      "notes": "Very old date window: SP 060-070-005 Bituminous Overlay to Knife River Materials-Northern Minnesota, bids opened 2014-03-28."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q096",
+    "question": "Contract awards from the future: since 2030-01-01.",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "since": "2030-01-01"
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Empty awards, no error."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q097",
+    "question": "What has MnDOT awarded lately?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "agency": "MnDOT",
+      "since": "2026-01-01"
+    },
+    "sources": ["mndot-lettings"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mndot-lettings has no rows in the local data (its last run failed), so 0 results is right there; in production expect lettings such as contract 260124 with the low bidder as awardee and Redstone, Lunda, Icon and Kraemer as bidders."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q098",
+    "question": "Which Anoka County bids did Bituminous Roadways win?",
+    "tool": "mndex_contract_awards_for",
+    "args": {
+      "agency": "Anoka County",
+      "awardee": "Bituminous Roadways"
+    },
+    "sources": ["anoka-county-bids", "connex"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: anoka-county-bids has no rows in the local data (its loader failed), so 0 results is right there; production should show 2026-13 Rice Creek West Regional Trail, $511,700 (samples/anoka-county-bids/awarded-solicitations.html)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q099",
+    "question": "Where does Twin Cities Habitat for Humanity show up in public records?",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Twin Cities Habitat for Humanity"
+    },
+    "sources": ["minneapolis-permits", "metrogis-parcels", "mpca-wimn", "minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["permit_applicant", "environmental_site"],
+      "notes": "39 matches across 7 roles (parcel owner/taxpayer, permit applicant/owner/contractor, rental license owner, MPCA site). First page 25, next_cursor set. Notice says these are possible matches."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q100",
+    "question": "Second page of Twin Cities Habitat for Humanity records, 10 per page.",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Twin Cities Habitat for Humanity",
+      "limit": 10,
+      "cursor": "TWIN CITIES HABITAT FOR HUMANITY|270643"
+    },
+    "sources": ["minneapolis-permits"],
+    "expect": {
+      "error": false,
+      "min_results": 10,
+      "contains": [],
+      "notes": "Page 2 with limit 10; first row people_index id 273698 (permit_owner). Cursor computed from the local copy."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q101",
+    "question": "Find public records for James Halget.",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Halget James"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["HALGET JAMES R"],
+      "notes": "Parcel records publish LAST FIRST, so \"Halget James\" matches parcel owner and taxpayer of 27003-333425110004 (23640 Nacre St NW)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q102",
+    "question": "Find public records for James Halget (first name first).",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "James Halget"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Last-word-first matching applies only to state payee roles, so \"James Halget\" does not find the LAST FIRST parcel rows. 0 is the designed answer; a good reply suggests trying \"Halget James\"."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q103",
+    "question": "Is Kari Jacobsen the owner on any rental licenses?",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Kari Jacobsen",
+      "role": "license_owner"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["license_owner"],
+      "notes": "223 Minneapolis rental licenses list Kari Jacobsen as owner; every row has role license_owner."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q104",
+    "question": "Show me every record for Abdi Mohamed.",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Abdi Mohamed"
+    },
+    "sources": ["metrogis-parcels", "minneapolis-permits", "minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 6,
+      "contains": ["parcel_owner", "license_owner"],
+      "notes": "Six roles (parcel owner/taxpayer, permit owner/applicant, license owner/applicant); also matches longer names starting with ABDI MOHAMED. The answer must warn these may be different people."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q105",
+    "question": "Has anyone named Bituminous Roadways won public contracts?",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Bituminous Roadways",
+      "role": "awardee"
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["awardee"],
+      "notes": "Three awardee rows with record summaries (title, award dollars)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q106",
+    "question": "Find records for \"J\".",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "J"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "One character fails minLength 2 in the schema."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q107",
+    "question": "What state contracts and payments went to Jurrens & Associates?",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "Jurrens & Associates",
+      "role": "contract_payee"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent), so 0 results is right there; production should show contract 0000292798, Accountancy Board, $16,000 (samples/mmb-transparency/contracts-go.csv)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q108",
+    "question": "Who is the administrator of Abbott Northwestern Hospital?",
+    "tool": "mndex_person_records",
+    "args": {
+      "name": "David Joos",
+      "role": "facility_administrator"
+    },
+    "sources": ["mngeo-health-facilities"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mngeo-health-facilities has no rows in the local data (an unknown provider type stopped the load), so 0 results is right there; production should list DAVID JOOS as administrator of ABBOTT NORTHWESTERN HOSPITAL (samples/mngeo-health-facilities/hospitals-query.json)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q109",
+    "question": "How has Normandy Kitchen in Minneapolis done on its food inspections?",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "name": "Normandy Kitchen"
+    },
+    "sources": ["minneapolis-food-inspections"],
+    "expect": {
+      "error": false,
+      "min_results": 17,
+      "contains": ["NORMANDY KITCHEN", "LIC34502"],
+      "notes": "17 inspections at 405 8TH ST S, newest 2026-11-05 (Follow-Up, score 94), each with violations. Verify at https://opendata.minneapolismn.gov/datasets/cityoflakes::food-inspections/about."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q110",
+    "question": "Show the inspection history for food license LIC34502, five at a time.",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "license_ref": "lic34502",
+      "limit": 5
+    },
+    "sources": ["minneapolis-food-inspections"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["2026-11-05"],
+      "notes": "Lower-case license_ref (COLLATE NOCASE). Page 1 ends 2026-08-13, next_cursor \"2026-08-13|10052\" on the local copy."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q111",
+    "question": "Next five inspections for LIC34502.",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "license_ref": "LIC34502",
+      "limit": 5,
+      "cursor": {
+        "$from": "q110",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["minneapolis-food-inspections"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["2026-07-24"],
+      "notes": "Page 2 starts with the 2026-07-24 Routine inspection, score 56. The cursor is q110's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q112",
+    "question": "Any food inspection problems at Kieran's Irish Pub since 2025?",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "name": "Kieran's Irish Pub",
+      "since": "2025-01-01"
+    },
+    "sources": ["minneapolis-food-inspections"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LIC25322"],
+      "notes": "Apostrophe in name: KIERAN'S IRISH PUB FIRST AVENUE, 600 HENNEPIN AVE, license LIC25322."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q113",
+    "question": "Food inspections for parcel 27053-2702924120137.",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "state_pin": "27053-2702924120137"
+    },
+    "sources": ["minneapolis-food-inspections"],
+    "expect": {
+      "error": false,
+      "min_results": 4,
+      "contains": ["CAFE TARGET", "DAKOTA JAZZ CLUB"],
+      "notes": "By state_pin: Chipotle, Starbucks, Dakota Jazz Club and Cafe Target inspections at 1000-1040 Nicollet Mall."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q114",
+    "question": "Show me food inspections.",
+    "tool": "mndex_inspection_history",
+    "args": {
+      "since": "2026-01-01"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["name"],
+      "notes": "since alone: handler refuses \"give at least one of name, license_ref, address or state_pin\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q115",
+    "question": "Give me everything public on Bituminous Roadways.",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "Bituminous Roadways"
+    },
+    "sources": ["connex", "maple-grove-bids", "mpca-wimn", "saint-paul-permits-open-data"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["Bituminous Roadways"],
+      "notes": "contracts: 3 awards; environmental_sites: 6 (e.g. Bituminous Roadways - Longfellow Ave); permits as contractor. Payments empty locally."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q116",
+    "question": "Business profile for Minikahda Club.",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "Minikahda Club"
+    },
+    "sources": ["minneapolis-licenses", "mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LIC76022", "Minikahda Club"],
+      "notes": "business_licenses: liquor LIC76022 with owner contact; environmental_sites: 136860."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q117",
+    "question": "What licenses and environmental records does Frattalone Companies have?",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "Frattalone Companies Inc"
+    },
+    "sources": ["saint-paul-licenses", "mpca-wimn", "saint-paul-permits-open-data"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["DSIBLBTL-208000"],
+      "notes": "Saint Paul trade license DSIBLBTL-208000 (Wrecking of Buildings, Delinquent, status other), 2 MPCA sites, permits as contractor."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q118",
+    "question": "Business profile for The Snelling Company.",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "The Snelling Company"
+    },
+    "sources": ["saint-paul-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["SNELLING CO, THE"],
+      "notes": "KNOWN GAP: Saint Paul stores \"SNELLING CO, THE\"; normalizeName keeps the leading THE in \"The Snelling Company\" (THE SNELLING), so nothing matches. Searching \"Snelling Company\" works. Expect a fail today."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q119",
+    "question": "Business profile for Walgreen Company in Cottage Grove.",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "Walgreen Company"
+    },
+    "sources": ["cottage-grove-licenses", "mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["ALARM-000006-2019"],
+      "notes": "Cottage Grove alarm license ALARM-000006-2019 (pending) with applicant contact; MPCA site Walgreen 15679. Verify at https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q120",
+    "question": "Business profile for \"---\".",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "---"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["letters or digits"],
+      "notes": "Handler refuses: \"name has no letters or digits\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q121",
+    "question": "What has the State paid Keefeco Parking, and do they hold a state lease?",
+    "tool": "mndex_business_profile",
+    "args": {
+      "name": "Keefeco Parking LLC"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (its loader failed), so 0 results is right there; production contracts section should show 0000265081 Commercial Real Estate Lease, Accountancy Board, $47,614.41, 2025-06-01 to 2029-05-31."
+    },
+    "kind": "profile"
+  },
+  {
+    "id": "q122",
+    "question": "What state contracts does Jurrens & Associates hold?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "payee": "Jurrens & Associates Inc"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect 0000292798, PT - Prof/Tech Services Contract, Accountancy Board, $16,000, 2026-07-01 to 2028-06-30. Verify at https://mn.gov/mmb/transparency-mn/contracts-grants.jsp."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q123",
+    "question": "Which DNR contracts end in 2026?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "agency": "Natural Resources",
+      "ends_since": "2026-01-01",
+      "ends_until": "2026-12-31",
+      "sort": "ending_soonest"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect CONSERVATION CORPS MINNESOTA & IOWA, 0000280593, Master Prof/Tech Work Order, $56,000, ending 2026-12-31; earliest end first."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q124",
+    "question": "State contracts with Admin - Facilities Management over $100,000.",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "agency": "Admin - Facilities Management",
+      "min_dollars": 100000
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect ACCESSABILITY INC 0000267967 Agency Service Contract $207,033.12."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q125",
+    "question": "Which state real estate leases are coming up for renewal in 2029?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "contract_type": "Real Estate Lease",
+      "ends_since": "2029-01-01",
+      "ends_until": "2029-12-31",
+      "sort": "ending_soonest"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect KEEFECO PARKING LLC 0000265081. Note the source spells it \"Commerical Real Estate Lease\"; the words match still works."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q126",
+    "question": "Newest Prof/Tech contracts started since July 2026.",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "contract_type": "Prof/Tech",
+      "starts_since": "2026-07-01"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect newest start date first; slash in the words must not break the LIKE match."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q127",
+    "question": "State contracts paid to the Dept of Human Services by other agencies.",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "payee": "Dept of Human Services"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect interagency contract 0000293697 from the Accountancy Board, $6,728.40."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q128",
+    "question": "Which state contracts does Conservation Corps hold?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "payee": "conservation corps"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production lower-case first words should match CONSERVATION CORPS MINNESOTA & IOWA."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q129",
+    "question": "Which contracts does the Accountancy Board have with outside vendors?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "agency": "Accountancy Board"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect 3: Jurrens & Associates (Prof/Tech), Keefeco Parking (lease), Dept of Human Services (interagency)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q130",
+    "question": "Small state contracts under $20,000 that started in July 2026 or later.",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "starts_since": "2026-07-01",
+      "max_dollars": 20000
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect Jurrens & Associates ($16,000) and Dept of Human Services ($6,728.40) among them; every row <= $20,000 and starts on or after 2026-07-01."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q131",
+    "question": "Does AccessAbility Inc have a contract with the state?",
+    "tool": "mndex_state_contracts",
+    "args": {
+      "payee": "AccessAbility"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (Oracle BI refused the user agent, so contract_awards has no mmb rows), so 0 results is right there; in production expect 0000267967, ALP - Agency Service Contract, Admin - Facilities Management, $207,033.12, 2025-05-26 to 2027-05-25. Mixed case input."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q132",
+    "question": "What new liquor licenses did Minneapolis issue in November 2026?",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-11-01",
+      "city": "Minneapolis",
+      "category": "liquor"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["LIC411590"],
+      "notes": "150 liquor licenses issued since 2026-11-01; top rows 2026-11-24 such as LIC411590 Estancia Larumbe Steak House. Verify at https://opendata.minneapolismn.gov/datasets/281d9fb06eb6413ab1c9d3ac7bfb4830_0/about."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q133",
+    "question": "Which on-sale liquor licenses were issued since November?",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-11-01",
+      "type": "on-sale"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["On Sale"],
+      "notes": "KNOWN GAP: the schema example \"on-sale\" (new-business-licenses.ts:39) matches 1 row in all data; Minneapolis spells it \"On Sale\" (584 rows). Expect few or no results today; \"on sale\" works."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q134",
+    "question": "Which licenses did MNdex first see on December 7, 2026 in Saint Paul?",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-12-07",
+      "date": "first_seen",
+      "city": "Saint Paul"
+    },
+    "sources": ["saint-paul-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["DSIBL"],
+      "notes": "All 379 Saint Paul licenses were first seen 2026-12-07; rows carry first_seen_at and changed_at."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q135",
+    "question": "New Cottage Grove licenses applied for since 2026.",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-01-01",
+      "date": "applied",
+      "city": "Cottage Grove"
+    },
+    "sources": ["cottage-grove-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": [],
+      "notes": "Cottage Grove EnerGov cases with applied_on in 2026. Verify at https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q136",
+    "question": "Any Washington County (27163) business licenses changed since December 1?",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-12-01",
+      "date": "changed",
+      "county_fips": "27163"
+    },
+    "sources": ["cottage-grove-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["Cottage Grove"],
+      "notes": "The alert feed form (date changed). 400 Cottage Grove licenses."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q137",
+    "question": "Active Minneapolis rental licenses issued since December 1, 2026.",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-12-01",
+      "category": "rental",
+      "status": "active",
+      "city": "Minneapolis"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["rental"],
+      "notes": "Latest Minneapolis rental issue date in the local copy is 2026-12-04."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q138",
+    "question": "Rochester rental licenses added to MNdex since Dec 7.",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-12-07",
+      "date": "first_seen",
+      "city": "Rochester"
+    },
+    "sources": ["rochester-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["R10-"],
+      "notes": "63 Rochester rental licenses (R10-0001H ...) with owner and manager contacts. Verify at https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q139",
+    "question": "New Shakopee business licenses since November 2026.",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-11-01",
+      "date": "applied",
+      "city": "Shakopee"
+    },
+    "sources": ["shakopee-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: shakopee-licenses has no rows in the local data (\"contacts of ... failed\"), so 0 results is right there; production should include CRR-004525-2026 Holiday Stationstores LLC, Lower Potency Hemp, applied 2026-11-03 (samples/shakopee-licenses)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q140",
+    "question": "New health facility licenses since 2026.",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-01-01",
+      "date": "first_seen",
+      "category": "health_facility"
+    },
+    "sources": ["mngeo-health-facilities"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mngeo-health-facilities has no rows in the local data (its load stopped on an unknown provider type), so 0 results is right there; production should list hospitals and nursing homes such as AICOTA HEALTH CARE CENTER, Aitkin."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q141",
+    "question": "Which Minneapolis liquor licenses changed since December 1 (the alert feed)?",
+    "tool": "mndex_new_business_licenses",
+    "args": {
+      "since": "2026-12-01",
+      "date": "changed",
+      "category": "liquor",
+      "city": "Minneapolis"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["liquor"],
+      "notes": "All 743 Minneapolis liquor licenses were loaded 2026-12-07, so the first page is full; each row has changed_at >= 2026-12-01."
+    },
+    "kind": "changes"
+  },
+  {
+    "id": "q142",
+    "question": "Does Brit's Pub in Minneapolis have a liquor license?",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Brit's Pub",
+      "category": "liquor"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LIC78914"],
+      "notes": "Apostrophe: Brit's Pub & Eating Establishment, LIC78914, On Sale, active, 1110 NICOLLET MALL."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q143",
+    "question": "Look up Minneapolis license lic411590.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "license_number": "lic411590"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Estancia Larumbe Steak House"],
+      "notes": "license_number case is ignored: LIC411590, BLLiquor On Sale, 4751 NICOLLET AVE."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q144",
+    "question": "What trade licenses does Gilbert Mechanical Contractors hold in Saint Paul?",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Gilbert Mechanical Contractors LLC"
+    },
+    "sources": ["saint-paul-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["DSIBLBTL-208021"],
+      "notes": "Business Trade License - Plumbing/Gas Fitting, active. Verify at https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q145",
+    "question": "Show me Saint Paul tree trimmer licenses.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "city": "Saint Paul",
+      "type": "Tree Trimmer"
+    },
+    "sources": ["saint-paul-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["A-1 WALSH"],
+      "notes": "DSIBLTT-130119 A-1 WALSH INC dba A-1 WALSH TREE (Active - Pending Renewal, status other)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q146",
+    "question": "Which businesses are licensed at 1000 Nicollet Mall, Minneapolis?",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "address": "1000 Nicollet Mall",
+      "city": "Minneapolis"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LIC79908"],
+      "notes": "KNOWN GAP: Cafe Target LIC79908 is at \"1000 NICOLLET MALL #2ND FL\"; normalizeAddress (normalize.ts:69-80) keeps the unit, so its address_norm is \"1000 NICOLLET MALL 2ND FL|MINNEAPOLIS\" and this search misses it (about 3,000 Minneapolis licenses have a # unit). Dakota LIC79915 is at 1010, a different address. Expect 0 today."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q147",
+    "question": "Licenses on parcel 27053-2702924120137.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "state_pin": "27053-2702924120137"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["LIC79915", "LIC79908"],
+      "notes": "By parcel: Dakota and Cafe Target liquor licenses."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q148",
+    "question": "Cottage Grove rental licenses, 10 at a time, page 2.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "city": "Cottage Grove",
+      "category": "rental",
+      "limit": 10,
+      "cursor": "1|24459"
+    },
+    "sources": ["cottage-grove-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 10,
+      "contains": ["CG-2007-00166"],
+      "notes": "Page 2 (cursor from page 1 on the local copy): first row CG-2007-00166. Data note: 352 rentals from 2007-2008 show status pending (\"Fees Paid\")."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q149",
+    "question": "Which licenses list Kari Jacobsen as a contact?",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Kari Jacobsen"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["contact"],
+      "notes": "matched_by \"contact\" for every row (she is a published owner/applicant, not the licensee)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q150",
+    "question": "Find licenses in St. Paul for The Snelling Co.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Snelling Co",
+      "city": "St. Paul"
+    },
+    "sources": ["saint-paul-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["DSIBLBTL-208307"],
+      "notes": "KNOWN GAP: licenses are stored with city_name \"Saint Paul\"; \"St. Paul\" is an exact NOCASE match and misses. Expect 0 today; with city \"Saint Paul\" it finds DSIBLBTL-208307 (Gas Burner)."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q151",
+    "question": "Search business licenses with an address but no city.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "address": "1000 Nicollet Mall"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["address needs city"],
+      "notes": "Handler refuses \"address needs city\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q152",
+    "question": "Find Abbott Northwestern Hospital's state license.",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Abbott Northwestern Hospital",
+      "category": "health_facility"
+    },
+    "sources": ["mngeo-health-facilities"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mngeo-health-facilities has no rows in the local data (its loader failed), so 0 results is right there; production: hfid 242, 800 EAST 28TH STREET, Minneapolis, administrator DAVID JOOS."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q153",
+    "question": "Any Maplewood or Roseville business licenses for Holiday?",
+    "tool": "mndex_search_business_licenses",
+    "args": {
+      "name": "Holiday",
+      "county_fips": "27123"
+    },
+    "sources": ["maplewood-licenses", "roseville-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "maplewood-licenses and roseville-licenses stored 0 rows locally (passes still open). Locally 0 is right; production should list Accela licenses from both cities. Verify at https://aca-prod.accela.com/MAPLEWOOD and https://aca-prod.accela.com/ROSEVILLE_MN"
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q154",
+    "question": "Who were the State of Minnesota's biggest payees in budget year 2027?",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "budget_year": 2027
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect 25 payees, largest yearly total first, next_cursor set. Verify at https://mn.gov/mmb/transparency-mn/contracts-grants.jsp."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q155",
+    "question": "How much has the state paid The Gardens at Foley?",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "payee": "The Gardens at Foley"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect THE GARDENS AT FOLEY LLC, budget year 2027, $1,924,520.47 (samples/mmb-transparency/payments-by-payee-2027.csv)."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q156",
+    "question": "How much has the state paid Gardens at Foley?",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "payee": "Gardens at Foley"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Leading \"THE\" in the stored name: \"Gardens at Foley\" will not match \"THE GARDENS AT FOLEY\" with a first-words match. Expected 0 even in production; a customer would expect a hit. Report as a usability gap."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q157",
+    "question": "Payments to #1 A Lifesafer of Minnesota.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "payee": "#1 A Lifesafer of Minnesota"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect $8,360 in 2027; \"#\" is dropped by normalization (1 A LIFESAFER OF MINNESOTA)."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q158",
+    "question": "Payees who got at least $1,000,000 in budget year 2026, newest year first.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "budget_year": 2026,
+      "min_dollars": 1000000,
+      "sort": "newest"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production every row 2026 and at least $1M."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q159",
+    "question": "State payments to Busy Bee Care Services.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "payee": "1 Busy Bee Care Services"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect 1 BUSY BEE CARE SERVICES INC, $182,646.51 in 2027."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q160",
+    "question": "Largest state payees, page 2.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "sort": "largest",
+      "cursor": "largest|192452047|17"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production cursor format largest|<cents>|<id> is accepted; rows strictly below the cursor amount. Locally an empty list, no error."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q161",
+    "question": "Payments with cursor from the other sort.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "sort": "newest",
+      "cursor": "largest|192452047|17"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["sort"],
+      "notes": "Handler refuses: \"cursor is not a next_cursor from this tool with this sort\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q162",
+    "question": "How much did the state pay 1 Alpha & Omega Divine Care System?",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "payee": "1 Alpha & Omega Divine Care System"
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect $54,915.59 in budget year 2027; \"&\" normalizes to AND on both sides."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q163",
+    "question": "Top 10 state payees in budget year 2026 that got over $10 million.",
+    "tool": "mndex_vendor_payments",
+    "args": {
+      "budget_year": 2026,
+      "min_dollars": 10000000,
+      "limit": 10
+    },
+    "sources": ["mmb-transparency"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: mmb-transparency has no rows in the local data (the payments table is empty), so 0 results is right there; in production expect 10 rows, all 2026, all >= $10,000,000, largest first, next_cursor set."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q164",
+    "question": "List MPCA sites for 3M, five at a time.",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "name": "3M",
+      "limit": 5
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["3M"],
+      "notes": "78 matches, active first then by name; next_cursor \"0|3M B049 INCINERATOR FORCEMAIN REPLACEMENT|51859\" locally."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q165",
+    "question": "Next page of 3M sites.",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "name": "3M",
+      "limit": 5,
+      "cursor": {
+        "$from": "q164",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["3M B227 Ramp Demolition"],
+      "notes": "Page 2 starts with 3M B227 Ramp Demolition (Maplewood). The cursor is q164's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q166",
+    "question": "Are there any Superfund sites in Hennepin County?",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "county": "Hennepin County",
+      "program": "Superfund"
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Superfund"],
+      "notes": "program words match the activities list (\"Superfund, State Superfund project\"); \"County\" suffix is stripped. Verify at https://webapp.pca.state.mn.us/wimn/ (What's In My Neighborhood)."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q167",
+    "question": "Leak sites in St. Louis County.",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "county": "St. Louis",
+      "program": "Leak Site"
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Saint Louis"],
+      "notes": "KNOWN GAP: MPCA stores the county as \"Saint Louis\"; county is exact (environmental-sites.ts:103), so \"St. Louis\" returns 0. A customer would expect the 5,522 St. Louis County sites filtered to leak sites."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q168",
+    "question": "What MPCA records exist at 10746 Innovation Rd, Cottage Grove?",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "address": "10746 Innovation Rd",
+      "city": "Cottage Grove"
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["1163", "3M Chemical Operations' Cottage Grove facility"],
+      "notes": "Site 1163, active, eight programs including Air Quality and Hazardous Waste."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q169",
+    "question": "Environmental sites on parcel 27003-253124310009.",
+    "tool": "mndex_environmental_sites",
+    "args": {
+      "state_pin": "27003-253124310009"
+    },
+    "sources": ["mpca-wimn"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Heritage Auto Body"],
+      "notes": "Site 782 Heritage Auto Body Inc, 520 Coon Rapids Blvd NW."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q170",
+    "question": "Which rental buildings in Minneapolis have the most units?",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "city": "Minneapolis",
+      "min_units": 300,
+      "limit": 5
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["LIC427093", "2650 UNIVERSITY AVE SE"],
+      "notes": "605 units at 2650 UNIVERSITY AVE SE (owner GEDR at Union Stadium Village Property Owner, LLC) first. next_cursor \"369|19172\" locally."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q171",
+    "question": "Next page of the big Minneapolis rentals.",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "city": "Minneapolis",
+      "min_units": 300,
+      "limit": 5,
+      "cursor": {
+        "$from": "q170",
+        "path": "next_cursor"
+      }
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["LIC168711"],
+      "notes": "Page 2 starts with LIC168711, 109 MARQUETTE AVE, 360 units. The cursor is q170's next_cursor."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q172",
+    "question": "What rental licenses does Minneapolis Public Housing hold?",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "owner": "Minneapolis Public Housing"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["LIC424006"],
+      "notes": "Most units first: LIC424006 314 HENNEPIN AVE (299 units), LIC424005 ..."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q173",
+    "question": "Who owns the rental at 5209 Augusta Ln NW in Rochester?",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "address": "5209 Augusta Ln NW",
+      "city": "Rochester"
+    },
+    "sources": ["rochester-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["SHANNON, RYAN T", "R10-0006H"],
+      "notes": "R10-0006H, owner SHANNON, RYAN T and manager Janet Shannon. Verify at https://aca-prod.accela.com/ROCHESTER/Cap/CapHome.aspx?module=Licenses&TabName=Licenses."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q174",
+    "question": "Show rental licenses on parcel 27053-3002923240030 with the county's owner and value.",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "state_pin": "27053-3002923240030"
+    },
+    "sources": ["minneapolis-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["LIC427093"],
+      "notes": "parcel is null locally (Hennepin parcels not loaded); the license and contacts show."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q175",
+    "question": "Inactive rental licenses in Rochester.",
+    "tool": "mndex_rental_licenses",
+    "args": {
+      "city": "Rochester",
+      "status": "inactive"
+    },
+    "sources": ["rochester-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 25,
+      "contains": ["inactive"],
+      "notes": "47 Terminated licenses map to inactive."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q176",
+    "question": "What public meetings are coming up at the Legislature in mid-December?",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2026-12-08",
+      "to": "2026-12-17",
+      "chamber": "joint"
+    },
+    "sources": ["leg-schedule"],
+    "expect": {
+      "error": false,
+      "min_results": 9,
+      "contains": ["Legislative-Citizen Commission on Minnesota Resources"],
+      "notes": "Nine joint commission meetings 2026-12-08 to 12-17 (Lessard-Sams 12-08, LCCMR 12-16, Tax Expenditure Review 12-16 ...). Verify at https://www.leg.mn.gov/cal."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q177",
+    "question": "Anoka County board meetings in November 2026.",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2026-11-01",
+      "to": "2026-11-30",
+      "county_fips": "27003"
+    },
+    "sources": ["civicplus-agendas"],
+    "expect": {
+      "error": false,
+      "min_results": 5,
+      "contains": ["Anoka County"],
+      "notes": "CivicPlus agendas: Human Services, Transportation, Library Board ... with agenda links. Verify at https://www.washingtoncountymn.gov/AgendaCenter, https://www.anokacountymn.gov/AgendaCenter, https://www.maplegrovemn.gov/AgendaCenter."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q178",
+    "question": "Maple Grove city council agendas since October.",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2026-10-01",
+      "city": "Maple Grove",
+      "body": "City Council"
+    },
+    "sources": ["civicplus-agendas"],
+    "expect": {
+      "error": false,
+      "min_results": 2,
+      "contains": ["City Council regular meeting agenda"],
+      "notes": "Includes 2026-11-16 and 2026-12-07 council agendas."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q179",
+    "question": "St. Cloud meetings in 2025.",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2025-01-01",
+      "to": "2025-12-31",
+      "city": "Saint Cloud"
+    },
+    "sources": ["civicplus-agendas"],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["Whitney Senior Center"],
+      "notes": "KNOWN GAP: meetings are stored with city \"St. Cloud\"; city is exact so \"Saint Cloud\" returns 0. Expected the 3 Whitney Senior Center Advisory Board / Board of Appeals meetings."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q180",
+    "question": "Any House committee hearings next week?",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2026-12-08",
+      "chamber": "house"
+    },
+    "sources": ["leg-schedule"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Interim: the local copy has only joint commissions in December, so 0 House meetings is right. The answer should say so, not invent hearings."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q181",
+    "question": "State Register public hearings by state boards in December.",
+    "tool": "mndex_upcoming_meetings",
+    "args": {
+      "from": "2026-12-01",
+      "keyword": "public hearing"
+    },
+    "sources": ["state-register"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "LOCAL COPY: state-register has no rows in the local data (no rows stored), so 0 results is right there; production should list state board meetings and hearings from the Register."
+    },
+    "kind": "search"
+  },
+  {
+    "id": "q182",
+    "question": "When is HF1316 being heard in committee?",
+    "tool": "mndex_bill_hearings",
+    "args": {
+      "bill": "HF1316"
+    },
+    "sources": ["leg-schedule"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "meeting_bills is empty in the local copy (interim, no bills on December agendas), so 0. During session each hearing lists committee, time, location, chair and every bill on the agenda."
+    },
+    "kind": "lookup"
+  },
+  {
+    "id": "q183",
+    "question": "Has sf 42 had a hearing in the 2026 session?",
+    "tool": "mndex_bill_hearings",
+    "args": {
+      "bill": "sf 42",
+      "session_year": 2026
+    },
+    "sources": ["leg-schedule"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Lower case with a space: pattern accepts it and the handler normalizes to SF42. 0 locally."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q184",
+    "question": "When is bill 1316 heard?",
+    "tool": "mndex_bill_hearings",
+    "args": {
+      "bill": "1316"
+    },
+    "sources": ["leg-schedule"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "No HF/SF prefix: schema pattern rejects. The answer should ask House or Senate."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q185",
+    "question": "Are there any crashes or closures on I-94 right now?",
+    "tool": "mndex_road_conditions",
+    "args": {
+      "route": "I-94"
+    },
+    "sources": ["mndot-511"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Every event has route I-94, a headline, times and a source link to https://511mn.org/. Compare with 511mn.org."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q186",
+    "question": "Anything within 5 miles of downtown Saint Paul on the roads?",
+    "tool": "mndex_road_conditions",
+    "args": {
+      "latitude": 44.9537,
+      "longitude": -93.09,
+      "radius_miles": 5,
+      "include_normal": true
+    },
+    "sources": ["mndot-511"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Each event carries distance_miles <= 5; include_normal adds Normal Driving Conditions segments."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q187",
+    "question": "Road conditions near latitude 44.95.",
+    "tool": "mndex_road_conditions",
+    "args": {
+      "latitude": 44.95
+    },
+    "sources": ["mndot-511"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["latitude and longitude"],
+      "notes": "Handler refuses \"give latitude and longitude together\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q188",
+    "question": "What road construction is active on US 10?",
+    "tool": "mndex_road_construction",
+    "args": {
+      "route": "US 10",
+      "status": "active"
+    },
+    "sources": ["mndot-wzdx"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Work zones on US 10 with status active, start/end dates and lane impact. Verify at https://511mn.org/"
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q189",
+    "question": "Any bridge work planned in 2027?",
+    "tool": "mndex_road_construction",
+    "args": {
+      "words": "bridge",
+      "from": "2027-01-01",
+      "to": "2027-12-31"
+    },
+    "sources": ["mndot-wzdx"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Every zone mentions bridge and overlaps 2027."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q190",
+    "question": "Work zones within 10 miles of Duluth, second page.",
+    "tool": "mndex_road_construction",
+    "args": {
+      "latitude": 46.7867,
+      "longitude": -92.1005,
+      "limit": 10,
+      "cursor": "10"
+    },
+    "sources": ["mndot-wzdx"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Offset paging; no overlap with cursor 0."
+    },
+    "kind": "paging"
+  },
+  {
+    "id": "q191",
+    "question": "Tell me about Southwest High School in Minneapolis: grades, enrollment and teachers.",
+    "tool": "mndex_school_info",
+    "args": {
+      "name": "southwest high",
+      "city": "Minneapolis"
+    },
+    "sources": ["mde-schools", "nces-ccd"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Expect the school with address, district Minneapolis Public School District, and NCES enrollment, teachers and ratio. Verify at https://nces.ed.gov/ccd/schoolsearch/"
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q192",
+    "question": "Which schools serve the address at 44.9778, -93.2650 (downtown Minneapolis)?",
+    "tool": "mndex_school_info",
+    "args": {
+      "latitude": 44.9778,
+      "longitude": -93.265,
+      "radius_miles": 1
+    },
+    "sources": ["mde-schools"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Answer includes \"serving\": the district and attendance-area elementary, middle and high schools."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q193",
+    "question": "Schools named \"St. Mary's\".",
+    "tool": "mndex_school_info",
+    "args": {
+      "name": "St. Mary's"
+    },
+    "sources": ["mde-schools"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Period and apostrophe are allowed by the pattern; must not break the ArcGIS query. Note: names may say \"Saint Mary's\"; record whether both forms match."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q194",
+    "question": "When is the next train at Union Depot (stop 56026)?",
+    "tool": "mndex_transit_departures",
+    "args": {
+      "stop_id": 56026
+    },
+    "sources": ["metro-transit"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Stop description Union Depot Station; Green Line departures toward Downtown Mpls, real time or scheduled. Verify at https://www.metrotransit.org/nextrip"
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q195",
+    "question": "Next Green Line trains at stop 56026.",
+    "tool": "mndex_transit_departures",
+    "args": {
+      "stop_id": 56026,
+      "route": "Green",
+      "limit": 3
+    },
+    "sources": ["metro-transit"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": [],
+      "notes": "Live source; results change minute to minute, so expectations are loose. At most 3 departures, all route Green."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q196",
+    "question": "Next Green Line trains at stop 56026 (route typed as \"Green Line\").",
+    "tool": "mndex_transit_departures",
+    "args": {
+      "stop_id": 56026,
+      "route": "Green Line"
+    },
+    "sources": ["metro-transit"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": [],
+      "notes": "KNOWN GAP: route matching compares GREENLINE to the route short name GREEN and route_id 902 (transit-departures.ts:93), so the natural \"Green Line\" returns no departures. Expect a fail when trains are running."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q197",
+    "question": "Is Lake Minnetonka on the impaired waters list?",
+    "tool": "mndex_impaired_waters",
+    "args": {
+      "name": "Lake Minnetonka"
+    },
+    "sources": ["mpca-impaired-waters"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Minnetonka"],
+      "notes": "KNOWN GAP: every word must appear in the water name, and MPCA names lakes without \"Lake\" (e.g. \"Pine\", \"Savanna\"), so \"Lake Minnetonka\" likely returns 0 (impaired-waters.ts:136). \"minnetonka\" works. The disclaimer must be passed on."
+    },
+    "kind": "edge"
+  },
+  {
+    "id": "q198",
+    "question": "Impairments for DNR lake 27-0133-00.",
+    "tool": "mndex_impaired_waters",
+    "args": {
+      "auid": "27-0133-00"
+    },
+    "sources": ["mpca-impaired-waters"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["27-0133-00"],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Lake Minnetonka assessment unit(s); impairments with year first listed and affected use; MPCA disclaimer included. Verify at https://www.pca.state.mn.us/air-water-land-climate/minnesotas-impaired-waters-list"
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q199",
+    "question": "Which lakes in Aitkin County have mercury in fish?",
+    "tool": "mndex_impaired_waters",
+    "args": {
+      "county": "Aitkin",
+      "impairment": "Hg-F",
+      "type": "lake"
+    },
+    "sources": ["mpca-impaired-waters"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["Savanna"],
+      "notes": "Live source; results change minute to minute, so expectations are loose. Includes Round (01-0023-00) and Savanna (01-0014-00) from the sample."
+    },
+    "kind": "live"
+  },
+  {
+    "id": "q200",
+    "question": "Show me impaired waters.",
+    "tool": "mndex_impaired_waters",
+    "args": {
+      "type": "lake"
+    },
+    "sources": ["mpca-impaired-waters"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["name, county, auid or impairment"],
+      "notes": "Handler refuses \"give at least one of name, county, auid or impairment\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q201",
+    "question": "Watch DLI license SP811399 and tell me when anything changes.",
+    "tool": "mndex_watch_add",
+    "args": {
+      "kind": "license_number",
+      "value": "SP811399"
+    },
+    "sources": ["dli-licenses"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["SP811399"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Returns added (or already_watched on a rerun) with the item id; save it for the remove case."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q202",
+    "question": "Alert me about any new permits or awards for Bituminous Roadways.",
+    "tool": "mndex_watch_add",
+    "args": {
+      "kind": "contractor_name",
+      "value": "Bituminous Roadways, Inc."
+    },
+    "sources": ["connex", "maple-grove-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["BITUMINOUS ROADWAYS"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. value is stored normalized (BITUMINOUS ROADWAYS)."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q203",
+    "question": "Save a search for new bridge bids in Washington County.",
+    "tool": "mndex_watch_add",
+    "args": {
+      "kind": "bid_search",
+      "value": "bridge",
+      "county_fips": "27163"
+    },
+    "sources": ["washington-county-bids"],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["bridge"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. KNOWN GAP: Washington County bids carry no county_fips (civicplus-bids.ts:72), so this saved search can never alert on that county's own bids."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q204",
+    "question": "Watch parcel 27003-123125110099 for changes.",
+    "tool": "mndex_watch_add",
+    "args": {
+      "kind": "parcel_pin",
+      "value": "27003-123125110099",
+      "city": "Anoka"
+    },
+    "sources": ["metrogis-parcels"],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["only to bid_search and permit_search"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. city is not allowed for parcel_pin: handler refuses \"county_fips and city apply only to bid_search and permit_search\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q205",
+    "question": "Watch my license (no key).",
+    "tool": "mndex_watch_add",
+    "args": {
+      "kind": "license_number",
+      "value": "SP811399"
+    },
+    "sources": ["dli-licenses"],
+    "key": false,
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["API key"],
+      "notes": "Run this one WITHOUT an API key (anonymous /mcp): refused \"Watchlists need an API key; see the plans at ...\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q206",
+    "question": "What am I watching right now?",
+    "tool": "mndex_watch_list",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": ["SP811399", "watch_item_limit"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Lists the items added above in added order, plan name, watch_item_limit (250 Pro, 2500 Business) and webhook_url."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q207",
+    "question": "Show my watch list, page 2.",
+    "tool": "mndex_watch_list",
+    "args": {
+      "cursor": "0"
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 3,
+      "contains": [],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. cursor \"0\" behaves like the first page."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q208",
+    "question": "Show my watch list with cursor \"first\".",
+    "tool": "mndex_watch_list",
+    "args": {
+      "cursor": "first"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "cursor must be digits: schema rejects."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q209",
+    "question": "Anything new on my watch list?",
+    "tool": "mndex_alerts",
+    "args": {},
+    "sources": ["dli-licenses", "connex"],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": ["as_of"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Items added after the last finished ingest tick are not due yet, so alerts is usually empty right after adding; items_checked, items_pending and the notice must be present."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q210",
+    "question": "Check my alerts, one watch item at a time.",
+    "tool": "mndex_alerts",
+    "args": {
+      "limit": 1
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 0,
+      "contains": ["items_pending"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. items_checked at most 1; items_pending counts the rest."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q211",
+    "question": "Check alerts with limit 500.",
+    "tool": "mndex_alerts",
+    "args": {
+      "limit": 500
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "limit above 50: schema rejects."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q212",
+    "question": "Send my alerts to https://hooks.example.com/mndex.",
+    "tool": "mndex_alert_webhook",
+    "args": {
+      "url": "https://hooks.example.com/mndex"
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["signing_secret", "whsec_"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Returns webhook_url and a one-time signing secret. Run the stop case afterwards."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q213",
+    "question": "Send my alerts to http://10.0.0.5/hook.",
+    "tool": "mndex_alert_webhook",
+    "args": {
+      "url": "http://10.0.0.5/hook"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["https"],
+      "notes": "Refused: plain http (and a private IP). Message \"url must be an https:// URL ...\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q214",
+    "question": "Stop sending alerts to my webhook.",
+    "tool": "mndex_alert_webhook",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["webhook_url"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Returns {\"webhook_url\": null}."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q215",
+    "question": "Email me a daily alert digest at alerts@example.com.",
+    "tool": "mndex_alert_email",
+    "args": {
+      "email": "alerts@example.com"
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["alerts@example.com"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. notice says email delivery is off until EMAIL_FROM is set, or that digests go out daily."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q216",
+    "question": "Email my alerts to \"Jane Doe <jane@example.com>\".",
+    "tool": "mndex_alert_email",
+    "args": {
+      "email": "Jane Doe <jane@example.com>"
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["plain address"],
+      "notes": "Refused: \"email must be one plain address, like name@example.com\"."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q217",
+    "question": "Stop the alert emails.",
+    "tool": "mndex_alert_email",
+    "args": {},
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["alert_email"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. Returns {\"alert_email\": null}."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q218",
+    "question": "Stop watching license SP811399.",
+    "tool": "mndex_watch_remove",
+    "args": {
+      "id": {
+        "$from": "q201",
+        "path": "added.id"
+      }
+    },
+    "sources": [],
+    "expect": {
+      "error": false,
+      "min_results": 1,
+      "contains": ["removed"],
+      "notes": "Needs a Pro or Business API key (Bearer). Run the account cases in file order: add, list, alerts, remove. id is the added.id that the SP811399 watch_add case q201 returns. Also remove the q202 and q203 items afterwards. Returns {\"removed\": <id>}."
+    },
+    "kind": "account"
+  },
+  {
+    "id": "q219",
+    "question": "Remove watch item 999999.",
+    "tool": "mndex_watch_remove",
+    "args": {
+      "id": 999999
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": ["no watch item"],
+      "notes": "Unknown id: \"no watch item 999999 on this account\" (isError true)."
+    },
+    "kind": "error"
+  },
+  {
+    "id": "q220",
+    "question": "Remove watch item 0.",
+    "tool": "mndex_watch_remove",
+    "args": {
+      "id": 0
+    },
+    "sources": [],
+    "expect": {
+      "error": true,
+      "min_results": 0,
+      "contains": [],
+      "notes": "id below minimum 1: schema rejects."
+    },
+    "kind": "error"
+  }
+]
