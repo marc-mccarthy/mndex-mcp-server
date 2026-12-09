@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-08
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
 defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
@@ -19,11 +19,24 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
   source values are converted to UTC. When a source gives a date only as prose, the parsed value goes in the
   typed column and the original text in a `*_text` column, so a bad parse never loses data.
 - Money is integer cents in `*_cents` columns.
-- `name_norm`: uppercase, `&` to `AND`, punctuation removed, spaces collapsed, and a trailing business suffix
-  (`LLC`, `INC`, `CO`, `CORP`, `COMPANY`, `CORPORATION`, `LTD`, `LLP`) dropped. Used for every name match.
-- `address_norm`: uppercase, unit removed, street type and direction abbreviated to USPS forms (`AVENUE` to `AVE`,
-  `NORTH` to `N`, `LANE`/`LA` to `LN`), then `|` and the city name uppercase (`10390 RANIER LN N|MAPLE GROVE`).
-  Sources that give a street only (LOGIS, Blaine) take the city from the source.
+- `name_norm` (`normalizeName` in `src/ingest/normalize.ts`): uppercase, `&` to `AND`, punctuation removed, spaces
+  collapsed, runs of single letters joined (`C. S.` and `C.S.` both give `CS`), a leading `THE` and a trailing `THE`
+  (from `SNELLING CO, THE`) dropped, and trailing business suffixes (`LLC`, `INC`, `CO`, `CORP`, `COMPANY`,
+  `CORPORATION`, `LTD`, `LLP`, each with an `AND` before it) dropped until none is left. `The Snelling Company` and
+  `SNELLING CO, THE` both give `SNELLING`. Used for every name match.
+- Place names (`normalizePlace`): uppercase, periods and commas removed, spaces collapsed, and the word `ST` as
+  `SAINT`, so `St. Paul`, `St Paul` and `Saint Paul` all give `SAINT PAUL`. For city and county names.
+- `address_norm` (`normalizeAddress`): uppercase, street type and direction abbreviated to USPS forms (`AVENUE` to
+  `AVE`, `NORTH` to `N`, `LANE`/`LA` to `LN`), the unit dropped, then `|` and the city as a place name
+  (`10390 RANIER LN N|MAPLE GROVE`). The unit is everything from a `#` with words before it, or from the third word
+  on: a unit word (`APT`, `APARTMENT`, `UNIT`, `STE`, `SUITE`, `FL`, `FLR`, `FLOOR`, `RM`, `ROOM`, `BLDG`, `LOT`,
+  `SPC`, `TRLR`) followed by a value that is not a street type (`UNIT 2`, not `UNIT ST`), or an ordinal floor
+  (`2ND FL`). Sources that give a street only (LOGIS, Blaine) take the city from the source.
+- When these rules change, `src/ingest/renormalize.ts` brings stored `*_norm` columns (and contractor-name watch items)
+  up to date after each ingest tick, in pages, with what is left of the tick's budget (`normalize_state` keeps its
+  place). It sets only the `*_norm` columns. A row's `content_hash` still covers its old norms, so a trigger on each
+  hashed table (`migrations/0020_normalize_rules.sql`) keeps `changed_at` on the first rewrite of a row fetched before
+  `rules_changed_at` when every stored column but the norms (and a looked-up `state_pin`) is the same.
 - `state_pin` is `<5-digit county FIPS>-<county PIN>` (`27053-1511922120055`), as open-parcels and metrogis-parcels
   publish it. A source that gives only a county PIN gets its county's FIPS prefix.
 - Status values are lowercase enums, with the source's own value kept in `status_raw`.
@@ -39,7 +52,7 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
 | `source_as_of`     | text | The source's own date for the data (export date, issue date, file date)    |
 | `content_hash`     | text | First 16 hex characters of SHA-256 over the normalized row, provenance excluded |
 | `first_seen_at`    | text | Set on insert, never changed                                               |
-| `changed_at`       | text | Set on insert and whenever `content_hash` differs                          |
+| `changed_at`       | text | Set on insert and whenever `content_hash` differs, except a rewrite that changes only norms (see above) |
 | `removed_at`       | text | Set when a full-refresh source drops the row; cleared if it comes back     |
 
 `UNIQUE (source_id, source_record_id)`, an index on `changed_at` and one on `first_seen_at`. Upserts compare
@@ -336,6 +349,8 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
   (`migrations/0009_alerts.sql` adds `pushed_at`, `0015_alert_email.sql` adds `emailed_at`).
 - `ingest_ticks`: one row (`id` 1), `finished_tick_at`: the start time of the last finished ingest tick. Alert
   windows end there, because every row a tick writes carries that tick's start time.
+- `normalize_state`: one row (`id` 1): `rules_changed_at` (rows fetched before it may still hold old norms; null when
+  no rows predated the rules), `step` and `after_id` (where the re-normalization resumes) and `finished_at`.
 
 ## Size
 

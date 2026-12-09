@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-12-06 · Last updated: 2026-12-08
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 Minnesota public records MCP server. A Cloudflare Worker serves MCP over Streamable HTTP at `/mcp`
 and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to this file.
@@ -79,7 +79,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
   failed save also backs it off), then marks the tick finished and
-  runs `pushAlerts` and `emailAlerts` in the remaining query budget; a source whose result or error cannot be saved
+  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
   20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source
@@ -95,7 +95,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
   per code; glyph widths split one string's table cells at em-wide gaps, give each string's width and advance the
   next string; each item has its font size; rotated pages are turned upright) and groups it into lines; `normalize.ts` holds
-  `name_norm`, `address_norm`, dates and `content_hash`; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
+  `name_norm` (`normalizeName`), place names (`normalizePlace`), `address_norm` (`normalizeAddress`), dates and
+  `content_hash`; `renormalize.ts` (`renormalizeStored`, run last in each tick) brings stored `*_norm` columns up to
+  new rules in pages, while the triggers of `migrations/0020_normalize_rules.sql` keep `changed_at` on a rewrite that
+  changes only norms; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
   with the site's crawl delay, its `Bid Number` row and QuestCDN id, each site's city and county, plus an optional per-site bid number and award
   parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids`);

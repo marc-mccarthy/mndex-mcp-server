@@ -236,6 +236,31 @@ describe('dli-licenses', () => {
     expect(await rows(db, "SELECT removed_at FROM people_index WHERE shared_key = 'BC4'")).toEqual([{ removed_at: null }]);
   });
 
+  it('keeps changed_at when the first rewrite after the normalization rules changed differs only in its norms', async () => {
+    const db = createTestDb();
+    const files = { a: csv(license('BC1', { name: 'SNELLING CO, THE' }), license('BC2')) };
+    const source = fakeSource(files);
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-06T15:00:00Z', null, true), ['a']);
+    // As stored by the old rules: the old norm, and a hash that covered it.
+    await db.exec(`UPDATE licenses SET name_norm = 'SNELLING CO THE', content_hash = 'old-rules-hash' WHERE license_number = 'BC1';
+      UPDATE licenses SET content_hash = 'old-rules-hash' WHERE license_number = 'BC2';
+      UPDATE normalize_state SET rules_changed_at = '2026-12-07T02:00:00Z', finished_at = NULL`);
+    files.a = csv(license('BC1', { name: 'SNELLING CO, THE' }), license('BC2', { status: 'SUSPENDED' }));
+    source.version = 'v2';
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-07T15:00:00Z', null, false), ['a']);
+    expect(await rows(db, 'SELECT license_number, name_norm, changed_at, fetched_at FROM licenses ORDER BY license_number')).toEqual([
+      { license_number: 'BC1', name_norm: 'SNELLING', changed_at: '2026-12-06T15:00:00Z', fetched_at: '2026-12-07T15:00:00Z' },
+      { license_number: 'BC2', name_norm: 'BUILDER BC2', changed_at: '2026-12-07T15:00:00Z', fetched_at: '2026-12-07T15:00:00Z' },
+    ]);
+
+    await db.exec("UPDATE licenses SET content_hash = 'old-rules-hash' WHERE license_number = 'BC1'");
+    source.version = 'v3';
+    await ingestDliLicenses(context(db, source.fetch, '2026-12-08T15:00:00Z', null, false), ['a']);
+    expect(await db.prepare("SELECT changed_at FROM licenses WHERE license_number = 'BC1'").first('changed_at')).toBe(
+      '2026-12-08T15:00:00Z',
+    );
+  });
+
   it('never reports a license removed when its row is skipped as unreadable', async () => {
     const db = createTestDb();
     const files = { a: csv(license('BC1'), license('BC2'), license('BC3')) };

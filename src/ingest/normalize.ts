@@ -1,4 +1,4 @@
-const BUSINESS_SUFFIX = /\s+(LLC|INC|CO|CORP|COMPANY|CORPORATION|LTD|LLP)$/;
+const BUSINESS_SUFFIX = /(?:\s+AND)?\s+(LLC|INC|CO|CORP|COMPANY|CORPORATION|LTD|LLP)$/;
 
 export function isoSeconds(date: Date): string {
   return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -18,9 +18,31 @@ function cleanName(name: string): string {
     .trim();
 }
 
+// Runs of single letters ("C S", from "C. S.") become one word ("CS", as from "C.S.").
+function joinInitials(words: string[]): string[] {
+  const joined: string[] = [];
+  for (const [index, word] of words.entries()) {
+    const initial = /^[A-Z]$/.test(word);
+    if (initial && index > 0 && /^[A-Z]+$/.test(joined[joined.length - 1]) && /^[A-Z]$/.test(words[index - 1])) {
+      joined[joined.length - 1] += word;
+    } else {
+      joined.push(word);
+    }
+  }
+  return joined;
+}
+
+// `name_norm`: uppercase words without punctuation, initials joined, a leading or trailing THE and every trailing
+// business suffix dropped, so "SNELLING CO, THE" and "The Snelling Company" both give SNELLING.
 export function normalizeName(name: string | null): string | null {
   if (name === null) return null;
-  const normalized = cleanName(name).replace(BUSINESS_SUFFIX, '');
+  let normalized = joinInitials(cleanName(name).split(' '))
+    .join(' ')
+    .replace(/^THE (?=\S)/, '');
+  for (let previous = ''; previous !== normalized; ) {
+    previous = normalized;
+    normalized = normalized.replace(/\s+THE$/, '').replace(BUSINESS_SUFFIX, '');
+  }
   return normalized === '' ? null : normalized;
 }
 
@@ -29,7 +51,7 @@ export function isBusinessName(name: string): boolean {
 }
 
 // USPS street suffix and direction abbreviations (Publication 28), for the street types Minnesota sources use.
-const USPS: Record<string, string> = {
+const STREET_TYPE: Record<string, string> = {
   ALLEY: 'ALY',
   AVENUE: 'AVE',
   BEND: 'BND',
@@ -56,6 +78,9 @@ const USPS: Record<string, string> = {
   STREET: 'ST',
   TERRACE: 'TER',
   TRAIL: 'TRL',
+};
+const USPS: Record<string, string> = {
+  ...STREET_TYPE,
   NORTH: 'N',
   SOUTH: 'S',
   EAST: 'E',
@@ -66,17 +91,67 @@ const USPS: Record<string, string> = {
   SOUTHWEST: 'SW',
 };
 
-// `address_norm`: a street without its unit, uppercase with USPS abbreviations, then `|` and the city.
-export function normalizeAddress(street: string | null, city: string | null): string | null {
-  if (street === null || city === null) return null;
-  const words = street
+const STREET_TYPES = new Set([...Object.values(STREET_TYPE), 'WAY']);
+// USPS secondary unit designators (Publication 28, C2) that are never a street name's own words.
+const UNIT_WORDS = new Set(['APT', 'APARTMENT', 'UNIT', 'STE', 'SUITE', 'FL', 'FLR', 'FLOOR', 'RM', 'ROOM', 'BLDG', 'LOT', 'SPC', 'TRLR']);
+const FLOOR_WORDS = new Set(['FL', 'FLR', 'FLOOR']);
+
+// Where the unit starts, after at least a number and a street word: a designator with a value that is not a
+// street type ("UNIT 2", not "UNIT ST"), or an ordinal floor ("2ND FL").
+function unitStart(words: string[]): number {
+  return words.findIndex((word, index) => {
+    const next = words[index + 1];
+    if (index < 2 || next === undefined) return false;
+    if (UNIT_WORDS.has(word)) return !STREET_TYPES.has(next);
+    return /^\d+(ST|ND|RD|TH)$/.test(word) && FLOOR_WORDS.has(next);
+  });
+}
+
+function streetWords(street: string): string[] {
+  return street
     .toUpperCase()
     .replace(/[.,#']/g, ' ')
     .split(/\s+/)
     .filter((word) => word !== '')
     .map((word) => USPS[word] ?? word);
-  const cityNorm = city.toUpperCase().replace(/\s+/g, ' ').trim();
-  return words.length === 0 || cityNorm === '' ? null : `${words.join(' ')}|${cityNorm}`;
+}
+
+// A street without its unit: everything from a `#` with words before it, else from a unit designator, is dropped.
+function normalizeStreet(street: string): string {
+  const hash = street.indexOf('#');
+  const before = hash === -1 ? [] : streetWords(street.slice(0, hash));
+  const words = before.length > 0 ? before : streetWords(street);
+  const unit = unitStart(words);
+  return (unit === -1 ? words : words.slice(0, unit)).join(' ');
+}
+
+// A city or county name in one form: uppercase, no periods or commas, single spaces, and ST as SAINT.
+export function normalizePlace(name: string | null): string | null {
+  const words = (name ?? '')
+    .toUpperCase()
+    .replace(/[.,]/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word !== '')
+    .map((word) => (word === 'ST' ? 'SAINT' : word));
+  return words.length === 0 ? null : words.join(' ');
+}
+
+// `address_norm`: a street without its unit, uppercase with USPS abbreviations, then `|` and the city (normalizePlace).
+export function normalizeAddress(street: string | null, city: string | null): string | null {
+  if (street === null) return null;
+  const streetNorm = normalizeStreet(street);
+  const cityNorm = normalizePlace(city);
+  return streetNorm === '' || cityNorm === null ? null : `${streetNorm}|${cityNorm}`;
+}
+
+// A stored address_norm under the current rules. The old rules kept a `#` unit as plain words, so a raw address with a
+// `#` is normalized again when the old rules gave this street from it; otherwise the stored street and city are.
+export function renormalizeAddress(addressNorm: string, raw: string | null): string {
+  const bar = addressNorm.lastIndexOf('|');
+  if (bar <= 0) return addressNorm;
+  const street = addressNorm.slice(0, bar);
+  const fromRaw = raw?.includes('#') && streetWords(raw).join(' ') === street;
+  return normalizeAddress(fromRaw ? raw : street, addressNorm.slice(bar + 1)) ?? addressNorm;
 }
 
 // `agency_id`: `county-<name>` for "<name> County", `city-<name>` for "City of <name>", else the whole name; a trailing ", MN" is dropped.
