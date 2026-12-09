@@ -13,9 +13,7 @@ vi.mock('@modelcontextprotocol/server', async (importOriginal) => ({
 const createMndexServerMock = vi.fn();
 vi.mock('../src/server.js', () => ({ createMndexServer: (...args: unknown[]) => createMndexServerMock(...args) }));
 
-const runIngestMock = vi.fn(async () => {});
-vi.mock('../src/ingest/scheduler.js', () => ({ runIngest: (...args: unknown[]) => runIngestMock(...(args as [])) }));
-
+import { DurableObject } from 'cloudflare:workers';
 import { createApiKey, createCustomer } from '../src/billing/keys.js';
 import { type Access, MCP_PATH, type Meter } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
@@ -42,8 +40,10 @@ function accessOf(handler: (typeof handlers)[number]): Access {
 const meterOf = async (handler: (typeof handlers)[number]): Promise<Meter> => accessOf(handler).meter;
 
 describe('worker', () => {
-  it('exports only the default handler, as workerd rejects other named exports', async () => {
-    expect(Object.keys(await import('../src/worker.js'))).toEqual(['default']);
+  it('exports only the default handler and the ingest Durable Object class, as workerd rejects other named exports', async () => {
+    const module = await import('../src/worker.js');
+    expect(Object.keys(module).sort()).toEqual(['IngestRunner', 'default']);
+    expect(module.IngestRunner.prototype).toBeInstanceOf(DurableObject);
   });
 
   it('hands /mcp to an MCP handler built for this request, metered per IP on the Free plan', async () => {
@@ -81,23 +81,47 @@ describe('worker', () => {
     log.mockRestore();
   });
 
-  it('runs the ingest tick at the scheduled time and keeps the Worker alive for it', async () => {
+  it('runs the ingest tick in the US-only Durable Object at the scheduled time and keeps the Worker alive for it', async () => {
+    const ran = Promise.resolve();
+    const run = vi.fn(() => ran);
+    const getByName = vi.fn(() => ({ run }));
+    const jurisdiction = vi.fn(() => ({ getByName }));
+    ENV.INGEST_RUNNER = { jurisdiction } as unknown as Env['INGEST_RUNNER'];
     const waitUntil = vi.fn();
     const scheduledTime = Date.parse('2026-12-06T15:00:00Z');
     await worker.scheduled({ scheduledTime, cron: '0 * * * *' } as ScheduledController, ENV, { waitUntil } as unknown as ExecutionContext);
-    expect(runIngestMock).toHaveBeenCalledWith(ENV, new Date(scheduledTime));
-    expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
+    expect(jurisdiction).toHaveBeenCalledWith('us');
+    expect(getByName).toHaveBeenCalledWith('ingest');
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(run).toHaveBeenCalledWith(scheduledTime);
+    expect(waitUntil).toHaveBeenCalledWith(ran);
+  });
+
+  it('runs the tick in the object outside any jurisdiction when INGEST_JURISDICTION is none, as workerd has none locally', async () => {
+    const run = vi.fn(async () => {});
+    const getByName = vi.fn(() => ({ run }));
+    const jurisdiction = vi.fn();
+    ENV.INGEST_RUNNER = { jurisdiction, getByName } as unknown as Env['INGEST_RUNNER'];
+    ENV.INGEST_JURISDICTION = 'none';
+    const scheduledTime = Date.parse('2026-12-06T15:00:00Z');
+    await worker.scheduled({ scheduledTime, cron: '0 * * * *' } as ScheduledController, ENV, {
+      waitUntil: vi.fn(),
+    } as unknown as ExecutionContext);
+    expect(jurisdiction).not.toHaveBeenCalled();
+    expect(getByName).toHaveBeenCalledWith('ingest');
+    expect(run).toHaveBeenCalledWith(scheduledTime);
   });
 
   it('runs no ingest and logs one line when MNDEX_INGEST is off (local:prod, local:serve)', async () => {
-    runIngestMock.mockClear();
+    const jurisdiction = vi.fn();
+    ENV.INGEST_RUNNER = { jurisdiction } as unknown as Env['INGEST_RUNNER'];
     const waitUntil = vi.fn();
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     ENV.MNDEX_INGEST = 'off';
     await worker.scheduled({ scheduledTime: Date.parse('2026-12-06T15:00:00Z'), cron: '0 * * * *' } as ScheduledController, ENV, {
       waitUntil,
     } as unknown as ExecutionContext);
-    expect(runIngestMock).not.toHaveBeenCalled();
+    expect(jurisdiction).not.toHaveBeenCalled();
     expect(waitUntil).not.toHaveBeenCalled();
     expect(log).toHaveBeenCalledTimes(1);
     expect(log).toHaveBeenCalledWith('[mndex] scheduled tick skipped: MNDEX_INGEST is off');

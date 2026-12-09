@@ -66,7 +66,8 @@ import { stLouisParkBids } from './st-louis-park-bids.js';
 import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
-// A tick stops well inside the Cron limits: 15 minutes of wall time and 1,000 D1 queries per invocation.
+// A tick stops well inside its limits: 15 minutes of wall time (the Cron caller's, which the Durable Object call in
+// src/ingest/runner.ts needs to stay connected) and 1,000 D1 queries per invocation.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 900;
 const HOUR_MS = 60 * 60 * 1000;
@@ -269,13 +270,13 @@ async function lastStep(what: string, step: () => Promise<unknown>) {
   }
 }
 
-// Cron Triggers run in whichever Cloudflare data center has spare capacity, and some source sites time out from
-// outside the US, so each tick logs where it ran.
+// Each tick logs the data center it ran in, to show it stayed in the US. The trace's loc field is left out: it names
+// the egress IP's country, which reads "US" even in SIN or CDG.
 export async function logTickLocation(fetch: SourceFetch) {
   try {
     const trace = await (await fetch(TRACE_URL)).text();
     const field = (name: string) => new RegExp(`^${name}=(.*)$`, 'm').exec(trace)?.[1] ?? 'unknown';
-    console.log(`[mndex] ingest tick running in ${field('colo')} (${field('loc')})`);
+    console.log(`[mndex] ingest tick running in ${field('colo')}`);
   } catch (error) {
     console.log(`[mndex] ingest tick location unknown: ${errorMessage(error)}`);
   }

@@ -25,12 +25,12 @@ async function state(env: Env) {
 }
 
 describe('logTickLocation', () => {
-  it('logs the Cloudflare data center and country the tick runs in', async () => {
+  it('logs the Cloudflare data center the tick runs in, without the egress country', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     await logTickLocation(async () => new Response('fl=1\nh=www.cloudflare.com\ncolo=ORD\nloc=US\n'));
-    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in ORD (US)');
+    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in ORD');
     await logTickLocation(async () => new Response('nothing useful'));
-    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in unknown (unknown)');
+    expect(log).toHaveBeenCalledWith('[mndex] ingest tick running in unknown');
     await logTickLocation(noFetch);
     expect(log).toHaveBeenCalledWith('[mndex] ingest tick location unknown: no network in tests');
     log.mockRestore();

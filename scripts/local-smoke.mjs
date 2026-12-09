@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { childEnv } from './wrangler.mjs';
+import { childEnv, INGEST_RUNNER } from './wrangler.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,11 +27,13 @@ export function localConfig(root = ROOT) {
     compatibility_flags: ['nodejs_compat', 'global_fetch_strictly_public'],
     d1_databases: [{ binding: 'DB', database_name: 'mndex-local', database_id: 'local', migrations_dir: join(root, 'migrations') }],
     kv_namespaces: [{ binding: 'OAUTH_KV', id: 'local' }],
+    ...INGEST_RUNNER,
     vars: {
       SOURCE_REQUEST_DELAY_MS: '1000',
       SOURCE_USER_AGENT: 'MNdex local smoke test',
       PRO_PAYMENT_LINK: '',
       BUSINESS_PAYMENT_LINK: '',
+      INGEST_JURISDICTION: 'none',
     },
   };
 }

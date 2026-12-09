@@ -32,6 +32,16 @@ export const WORKER_SECRETS = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'];
 // Hourly: each tick runs the sources whose own schedule is due (src/ingest/scheduler.ts).
 export const INGEST_CRON = '0 * * * *';
 
+// The Durable Object each tick runs in (src/ingest/runner.ts). `exports` declares a new SQLite-backed class; wrangler
+// refuses it together with the legacy `migrations` array.
+export const INGEST_RUNNER = {
+  durable_objects: { bindings: [{ name: 'INGEST_RUNNER', class_name: 'IngestRunner' }] },
+  exports: { IngestRunner: { type: 'durable-object', storage: 'sqlite' } },
+};
+
+// A tick hit the default 30 s CPU limit; 5 minutes is the most Durable Objects allow.
+const CPU_MS = 300_000;
+
 const CHILD_ENV =
   /^(PATH|HOME|USER|LOGNAME|SHELL|TMPDIR|TERM|COLORTERM|LANG|LC_\w+|XDG_\w+|NODE_\w+|npm_\w+|PNPM_\w+|MISE_\w+|__MISE_\w+|WRANGLER_\w+|CLOUDFLARE_ACCOUNT_ID|CLOUDFLARE_API_TOKEN|HTTPS?_PROXY|NO_PROXY|CI)$/i;
 
@@ -78,6 +88,8 @@ export function buildConfig(env, root = ROOT) {
       { binding: 'DB', database_name: env.D1_DATABASE_NAME, database_id: env.D1_DATABASE_ID, migrations_dir: join(root, 'migrations') },
     ],
     kv_namespaces: [{ binding: 'OAUTH_KV', id: env.OAUTH_KV_NAMESPACE_ID }],
+    ...INGEST_RUNNER,
+    limits: { cpu_ms: CPU_MS },
     triggers: { crons: [INGEST_CRON] },
     vars: {
       SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'),
@@ -112,9 +124,10 @@ export const PROD_DATA_PORT = 8788;
 
 // Local Worker code on the production D1 (a remote binding); email stays off so a local run never mails customers.
 // wrangler dev always serves /cdn-cgi/local/scheduled, so the ingest is switched off in the Worker itself, not only
-// by dropping the Cron Trigger: local loader code must never write production rows or push customer webhooks.
+// by dropping the Cron Trigger: local loader code must never write production rows or push customer webhooks. The
+// ingest runner binding goes too, so even a scheduled tick that got past the switch would have nothing to call.
 export function prodDataConfig(config) {
-  const { send_email: _email, triggers: _triggers, ...rest } = config;
+  const { send_email: _email, triggers: _triggers, durable_objects: _runner, ...rest } = config;
   const { EMAIL_FROM: _from, ...vars } = config.vars;
   return { ...rest, vars: { ...vars, MNDEX_INGEST: 'off' }, d1_databases: config.d1_databases.map((db) => ({ ...db, remote: true })) };
 }
@@ -214,13 +227,18 @@ function deploy(configPath) {
   });
 }
 
+// workerd refuses jurisdictions, so a local scheduled tick runs the object without one; deploys keep the US.
+export function devConfig(config) {
+  return { ...config, vars: { ...config.vars, INGEST_JURISDICTION: 'none' } };
+}
+
 function main() {
   const mode = process.argv[2];
   if (mode !== 'deploy' && mode !== 'dev' && mode !== 'prod-data') {
     throw new Error('usage: node scripts/wrangler.mjs deploy|dev|prod-data');
   }
   const built = buildConfig(process.env);
-  const config = mode === 'prod-data' ? prodDataConfig(built) : built;
+  const config = mode === 'prod-data' ? prodDataConfig(built) : mode === 'dev' ? devConfig(built) : built;
   const configPath = join(ROOT, mode === 'prod-data' ? '.wrangler/prod-data.wrangler.json' : '.wrangler/app.wrangler.json');
   mkdirSync(dirname(configPath), { recursive: true });
   writeFileSync(configPath, JSON.stringify(config, null, 2));

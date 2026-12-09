@@ -20,7 +20,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/worker.ts`: the Worker entry; `/oauth/*` and `/.well-known/oauth-*` go to `src/billing/oauth.ts`; `/mcp` and
   `/mcp/k/<key>` resolve the caller and go to a per-request MCP
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
-  `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
+  `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger hands the tick to the `IngestRunner` Durable Object
+  (`src/ingest/runner.ts`, binding `INGEST_RUNNER`) in the `us` jurisdiction, by RPC, so the ingest runs only in US data
+  centers with a 5-minute CPU limit (`limits.cpu_ms`); it skips a tick while the last one still runs, and the local
+  configs set `INGEST_JURISDICTION=none` because workerd has no jurisdictions.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports when the
   last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, whether a pass is in progress, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
@@ -145,7 +148,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `MNDEX_INGEST=off`.
   `scripts/wrangler.mjs prod-data` (`pnpm local:prod`): the production config with the D1 binding `remote: true`,
   email off, no Cron Trigger and `MNDEX_INGEST=off`, served on `127.0.0.1:8788`, so local code reads and writes
-  production rows but the ingest cannot run. `wrangler dev` always serves `/cdn-cgi/local/scheduled`, with or without
+  production rows but the ingest cannot run (the `INGEST_RUNNER` binding is dropped too). `wrangler dev` always serves `/cdn-cgi/local/scheduled`, with or without
   `--test-scheduled`; with `MNDEX_INGEST=off` the `scheduled` handler in `src/worker.ts` logs one line and loads
   nothing.
 - `scripts/local-smoke.mjs` (`pnpm local:smoke`): writes `.wrangler/local-smoke.wrangler.json` (no account, D1 id
@@ -241,5 +244,10 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   when one is unset. Tests mock `fetch` and never call Stripe.
 - Live tools cache answers in `live_cache` for up to 24 hours under a key with no code version, so a change to how a
   live tool matches or shapes its answer ships with a migration that empties `live_cache` (as `0021_clear_live_cache.sql` does).
-- `src/worker.ts` exports only its default handler: workerd treats every named export of the main module as an
-  entrypoint and refuses to start on a plain constant. Vitest cannot catch this; `pnpm local:smoke` does.
+- `src/worker.ts` exports only its default handler and the `IngestRunner` Durable Object class: workerd treats every
+  named export of the main module as an entrypoint, which a Durable Object class is, and refuses to start on a plain
+  constant. Vitest cannot catch this; `pnpm local:smoke` does.
+- `scripts/wrangler.mjs` declares `IngestRunner` through `exports` (`INGEST_RUNNER`), not the legacy `migrations`
+  array; wrangler refuses both together. workerd refuses jurisdictions ("Jurisdiction restrictions are not implemented
+  in workerd"), so every local config (`localConfig`, and `devConfig` for `pnpm worker:dev`) sets the var
+  `INGEST_JURISDICTION=none`; production never sets it, so the deployed ingest always runs in the `us` jurisdiction.

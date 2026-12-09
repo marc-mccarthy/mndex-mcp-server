@@ -4,7 +4,9 @@ import {
   CLOUDFLARE_SETTINGS,
   childEnv,
   deployArgs,
+  devConfig,
   devMigrationsArgs,
+  INGEST_RUNNER,
   migrationsArgs,
   PROD_DATA_PORT,
   PROD_DATA_WARNING,
@@ -34,7 +36,7 @@ const ENV = {
 };
 
 describe('buildConfig', () => {
-  it('builds the Worker config with the D1 and OAuth KV bindings', () => {
+  it('builds the Worker config with the D1, OAuth KV and ingest Durable Object bindings and a 5-minute CPU limit', () => {
     expect(buildConfig(ENV, '/repo')).toEqual({
       name: 'mndex',
       account_id: 'acct',
@@ -43,6 +45,9 @@ describe('buildConfig', () => {
       compatibility_flags: ['nodejs_compat'],
       d1_databases: [{ binding: 'DB', database_name: 'mndex', database_id: 'db-id', migrations_dir: '/repo/migrations' }],
       kv_namespaces: [{ binding: 'OAUTH_KV', id: 'kv-id' }],
+      durable_objects: { bindings: [{ name: 'INGEST_RUNNER', class_name: 'IngestRunner' }] },
+      exports: { IngestRunner: { type: 'durable-object', storage: 'sqlite' } },
+      limits: { cpu_ms: 300000 },
       triggers: { crons: ['0 * * * *'] },
       vars: { SOURCE_REQUEST_DELAY_MS: '1000', SOURCE_USER_AGENT: 'MNdex/0.1 (+owner)', PRO_PAYMENT_LINK: '', BUSINESS_PAYMENT_LINK: '' },
       workers_dev: true,
@@ -163,6 +168,16 @@ describe('deployArgs', () => {
   });
 });
 
+describe('devConfig', () => {
+  it('lets worker:dev run the ingest object without a jurisdiction, which workerd refuses, and keeps the US for deploys', () => {
+    const built = buildConfig(ENV, '/repo') as { vars: Record<string, string> };
+    const config = devConfig(built);
+    expect(config.vars.INGEST_JURISDICTION).toBe('none');
+    expect(built.vars).not.toHaveProperty('INGEST_JURISDICTION');
+    expect({ ...config, vars: built.vars }).toEqual(built);
+  });
+});
+
 describe('prodDataConfig', () => {
   it('points the D1 binding at production, keeps everything else, and leaves the input untouched', () => {
     type Shape = { d1_databases: Record<string, unknown>[]; kv_namespaces: unknown };
@@ -173,11 +188,14 @@ describe('prodDataConfig', () => {
     expect(config.kv_namespaces).toEqual(built.kv_namespaces);
   });
 
-  it('drops the Cron Trigger and switches the ingest off, so local code never loads sources into production', () => {
+  it('drops the Cron Trigger and the ingest runner binding and switches the ingest off, so local code never loads sources into production', () => {
     const built = buildConfig(ENV, '/repo') as { triggers?: unknown; vars: Record<string, string> };
     const config = prodDataConfig(built) as { triggers?: unknown; vars: Record<string, string> };
     expect(built.triggers).toEqual({ crons: ['0 * * * *'] });
     expect(config).not.toHaveProperty('triggers');
+    expect(built).toHaveProperty('durable_objects', INGEST_RUNNER.durable_objects);
+    expect(config).not.toHaveProperty('durable_objects');
+    expect(config).toHaveProperty('exports', INGEST_RUNNER.exports);
     expect(config.vars.MNDEX_INGEST).toBe('off');
     expect(built.vars).not.toHaveProperty('MNDEX_INGEST');
     expect(PROD_DATA_WARNING).toMatch(/MNDEX_INGEST=off/);
