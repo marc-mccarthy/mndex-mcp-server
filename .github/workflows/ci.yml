@@ -1,20 +1,25 @@
 name: CI
 
+# Every push to main is checked, then deployed to production; pull requests are only checked. "Run workflow" on main
+# redeploys main, for example after a value in the MNdex 1Password item changes.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# Pull requests cancel their older runs; main never does, since that would cancel a deploy midway.
+# Main runs one at a time and are never cancelled midway, so a deploy always finishes; a newer pending run replaces an
+# older pending one, and it deploys everything that one would have. Pull requests cancel their older runs.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    name: Lint, types, tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,21 +36,17 @@ jobs:
       - run: pnpm test
 
   deploy:
+    name: Deploy to production
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-    concurrency:
-      group: deploy-main
-      cancel-in-progress: false
     env:
       MCP_URL: ${{ vars.MCP_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Require MCP_URL so the smoke test hits production
-        run: test -n "$MCP_URL" || { echo "MCP_URL repo variable is empty" >&2; exit 1; }
+        run: test -n "$MCP_URL" || { echo "::error::MCP_URL repo variable is empty" >&2; exit 1; }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -58,4 +59,13 @@ jobs:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
         run: op run --env-file=app.env -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/wrangler.mjs deploy
       - name: Smoke test production
-        run: sleep 15 && pnpm prod:smoke
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            pnpm --silent prod:smoke && exit 0
+            echo "smoke attempt $i failed; retrying in 10 seconds" >&2
+            sleep 10
+          done
+          echo "::error::production smoke test failed 12 times" >&2
+          exit 1
