@@ -90,3 +90,34 @@ export function createTestDb(): D1Database {
   }
   return new TestD1(db) as unknown as D1Database;
 }
+
+export const D1_OVERLOAD = 'D1_ERROR: D1 DB is overloaded. Too many resources consumed within a 10 second window.';
+
+// A test D1 where each statement or batch whose SQL `overloaded` picks fails as an overloaded D1 does, before it runs.
+export function createOverloadableDb(overloaded: (sql: string) => boolean): D1Database {
+  const db = createTestDb() as unknown as TestD1;
+  const check = (...statements: TestStatement[]) => {
+    if (overloaded(statements.map((statement) => statement.sql).join(';\n'))) throw new Error(D1_OVERLOAD);
+  };
+  const failing = (statement: TestStatement): TestStatement =>
+    new Proxy(statement, {
+      get(target, key) {
+        if (key === 'bind') return (...values: unknown[]) => failing(target.bind(...values));
+        const value = Reflect.get(target, key);
+        if (typeof value !== 'function') return value;
+        if (key === 'execute') return value.bind(target);
+        return async (...args: unknown[]) => {
+          check(target);
+          return value.apply(target, args);
+        };
+      },
+    });
+  return {
+    prepare: (sql: string) => failing(db.prepare(sql)),
+    batch: async (statements: TestStatement[]) => {
+      check(...statements);
+      return db.batch(statements);
+    },
+    exec: (sql: string) => db.exec(sql),
+  } as unknown as D1Database;
+}

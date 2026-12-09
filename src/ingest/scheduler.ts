@@ -2,6 +2,7 @@ import { emailAlerts } from '../billing/alert-email.js';
 import { pushAlerts } from '../billing/alert-webhook.js';
 import { recordFinishedTick } from '../billing/alerts.js';
 import type { Env } from '../env.js';
+import { errorMessage } from '../tools/result.js';
 import { anokaCountyBids } from './anoka-county-bids.js';
 import { appleValleyBids } from './apple-valley-bids.js';
 import { blaineBids } from './blaine-bids.js';
@@ -17,6 +18,7 @@ import { connex } from './connex.js';
 import { coonRapidsBids } from './coon-rapids-bids.js';
 import { cottageGroveLicenses } from './cottage-grove-licenses.js';
 import { cottageGrovePermits } from './cottage-grove-permits.js';
+import { retryingDb } from './d1-retry.js';
 import { dakotaCountyBids } from './dakota-county-bids.js';
 import { dliLicenses } from './dli-licenses.js';
 import { eaganBids } from './eagan-bids.js';
@@ -178,6 +180,21 @@ interface KeptRun {
   pass: Skips;
 }
 
+function retryAt(source: IngestSource, now: Date): string {
+  return isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS));
+}
+
+// Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one.
+function claim(db: D1Database, source: IngestSource, now: Date) {
+  return db
+    .prepare(
+      `INSERT INTO ingest_state (source_id, next_due_at) VALUES (?1, ?2)
+       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at`,
+    )
+    .bind(source.id, retryAt(source, now))
+    .run();
+}
+
 function saveError(db: D1Database, source: IngestSource, message: string, now: Date, kept?: KeptRun) {
   const keep = (column: string) => `${column} = CASE WHEN ?8 THEN excluded.${column} ELSE ingest_state.${column} END`;
   return db
@@ -189,7 +206,7 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
     )
     .bind(
       source.id,
-      isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS)),
+      retryAt(source, now),
       message,
       kept?.cursor ?? null,
       kept?.inPass ?? 0,
@@ -200,51 +217,85 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
     .run();
 }
 
+interface Tick {
+  db: D1Database;
+  now: Date;
+  budget: Budget;
+  fetch: SourceFetch;
+}
+
+// Claims, runs and saves one source; throws only when its claim or its outcome cannot be written.
+async function runSource(tick: Tick, source: IngestSource, previous: StateRow | undefined) {
+  const { db, now, budget } = tick;
+  await claim(db, source, now);
+  budget.queriesLeft -= 1;
+  const skips = newSkips();
+  let kept: KeptRun | undefined;
+  try {
+    const result = await source.run({
+      db,
+      fetch: tick.fetch,
+      now: isoSeconds(now),
+      cursor: previous?.cursor ?? null,
+      firstLoad: previous?.last_success_at == null,
+      budget,
+      skips,
+    });
+    if (tooManySkipped(skips)) {
+      // Its writes are stored; the saved cursor makes the unreadable report a repeat on the next run, not new forever.
+      if (source.retriesSkippedReports) {
+        kept = { cursor: result.cursor, inPass: result.done ? 0 : 1, pass: passSkips(previous, skips) };
+      }
+      throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
+    }
+    await saveResult(db, source, result, now, previous, skips);
+  } catch (error) {
+    const message = errorMessage(error);
+    console.error(`[mndex] ingest ${source.id} failed: ${message}`);
+    await saveError(db, source, message, now, kept);
+  }
+  budget.queriesLeft -= 1;
+}
+
+// A last step that fails is logged, so the steps after it still run.
+async function lastStep(what: string, step: () => Promise<unknown>) {
+  try {
+    await step();
+  } catch (error) {
+    console.error(`[mndex] ingest could not ${what}: ${errorMessage(error)}`);
+  }
+}
+
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
-// budget is spent, then mark the tick finished, push alerts to customer webhooks and email alert digests.
+// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks
+// and email alert digests. Every D1 call retries an overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  const db = retryingDb(env.DB, budget);
   const nowIso = isoSeconds(now);
-  await env.DB.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
-  await env.DB.prepare('DELETE FROM usage WHERE day < ?')
+  await db.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
+  await db
+    .prepare('DELETE FROM usage WHERE day < ?')
     .bind(new Date(now.getTime() - USAGE_KEEP_MS).toISOString().slice(0, 10))
     .run();
-  const { results } = await env.DB.prepare(
-    'SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state',
-  ).all<StateRow>();
+  const { results } = await db
+    .prepare('SELECT source_id, cursor, next_due_at, last_success_at, rows_skipped, last_warning, in_pass FROM ingest_state')
+    .all<StateRow>();
   budget.queriesLeft -= 3;
   const states = new Map(results.map((row) => [row.source_id, row]));
+  const tick: Tick = { db, now, budget, fetch };
   for (const source of dueSources(sources, states, nowIso)) {
     if (!hasBudget(budget)) break;
-    const previous = states.get(source.id);
-    const skips = newSkips();
-    let kept: KeptRun | undefined;
     try {
-      const result = await source.run({
-        db: env.DB,
-        fetch,
-        now: nowIso,
-        cursor: previous?.cursor ?? null,
-        firstLoad: previous?.last_success_at == null,
-        budget,
-        skips,
-      });
-      if (tooManySkipped(skips)) {
-        // Its writes are stored; the saved cursor makes the unreadable report a repeat on the next run, not new forever.
-        if (source.retriesSkippedReports) {
-          kept = { cursor: result.cursor, inPass: result.done ? 0 : 1, pass: passSkips(previous, skips) };
-        }
-        throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
-      }
-      await saveResult(env.DB, source, result, now, previous, skips);
+      await runSource(tick, source, states.get(source.id));
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      console.error(`[mndex] ingest ${source.id} failed: ${message}`);
-      await saveError(env.DB, source, message, now, kept);
+      // D1 is likely overloaded; the claim already backs this source off, and the next tick tries the rest.
+      console.error(`[mndex] ingest stopped: the state of ${source.id} could not be saved: ${errorMessage(error)}`);
+      break;
     }
-    budget.queriesLeft -= 1;
   }
-  await recordFinishedTick(env.DB, nowIso);
-  await pushAlerts(env.DB);
-  await emailAlerts(env);
+  // Rows of sources cut short are stamped with this tick's start and already stored, so the alerts watermark holds.
+  await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
+  await lastStep('push alerts', () => pushAlerts(db));
+  await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
 }
