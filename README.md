@@ -64,8 +64,10 @@ digest a day (once the server's email sending is switched on). Billing, metering
 
 ### Deploy
 
-Push or merge to `main`. CI runs lint, type checks and tests, then the deploy job applies new D1 migrations (a
-failed migration stops the deploy), deploys the Worker with its Stripe secrets, and runs `pnpm prod:smoke`.
+Merge a pull request into `main` (pull requests run lint, type checks and tests). The Deploy workflow runs the same
+checks again, applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
+secrets, and runs `pnpm prod:smoke`. Pushes that change only Markdown or `docs/` do not deploy. To redeploy a commit,
+run the Deploy workflow by hand (Actions → Deploy → Run workflow) with its full SHA on `main`.
 `pnpm worker:deploy` does the same from your Mac (one Touch ID for 1Password).
 
 ### Check health

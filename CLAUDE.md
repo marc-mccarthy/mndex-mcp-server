@@ -13,7 +13,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   as `OAUTH_KV`.
 - pnpm, Node 26 (`.node-version`), Biome (`biome.json`), vitest with v8 coverage, wrangler. No build step: wrangler bundles
   `src/worker.ts` on deploy.
-- Releases: release-please on `main` bumps `package.json`, `src/version.ts` and `CHANGELOG.md`.
+- Version: bump `package.json` and `src/version.ts` together by hand (`tests/version-sync.test.ts` checks they match).
 
 ## Layout
 
@@ -179,11 +179,14 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
 
 ## Gotchas
 
-- Pushing to `main` deploys through CI (`deploy` job in `.github/workflows/ci.yml`): `op run` with the repo secret
+- `.github/workflows/ci.yml` checks pull requests; `.github/workflows/deploy.yml` runs on each push to `main` (and by
+  hand with a commit SHA on `main`), calls CI, then deploys: `op run` with the repo secret
   `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex` vault; token
-  kept in `Secrets/MNdex 1Pass SA Token`), then `pnpm prod:smoke` against the repo variable `MCP_URL`
+  kept in `Secrets/MNdex 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
   (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
-  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`.
+  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Changes only to
+  Markdown or `docs/` neither check nor deploy. GitHub Actions may not open pull requests in this repo, so no workflow
+  does; Dependabot updates the pinned actions weekly.
 - `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
   field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses. Discovery
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
