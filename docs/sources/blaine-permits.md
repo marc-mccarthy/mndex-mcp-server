@@ -103,10 +103,12 @@ could be stored under the wrong day.
 Checks: the export's row count must fit the results page: equal to the permit links on page 1 when there
 is one page, else within the range "Page 1 of N" allows at that page size (14). Live check on 2026-12-06:
 2026-11-24 had 12 links and a 12-row CSV (1,800 bytes); 2026-11-03 showed "Page 1 of 2"; Sunday
-2026-11-29 answered "No Results Found". Links are counted by distinct `EncrID`: a search that finds one permit
-opens that permit's page instead of a list, and that page names its own link five times. Live check on 2026-12-09:
-2025-12-21 opened B25-04629's page (5 links, 1 id) with a 1-row CSV; 2025-12-10 listed 11 ids with an 11-row CSV.
-Before this, every one-permit day failed the whole run ("the export for 2025-12-21 has 1 permits, the search showed 5").
+2026-11-29 answered "No Results Found". A search that finds one permit opens that permit's page instead of a
+list (its `<form action>` is `/ims/Base/Details?EncrID=...`, where a list's is `/ims/Find3/Results`); that page
+counts as one permit, since it names its own link five times and also links its location record. Live check on
+2026-12-09: 2025-12-21 opened B25-04629's page with a 1-row CSV; 2025-12-10 listed 11 links with an 11-row CSV.
+Before this, the one-permit day 2025-12-21 failed the whole run ("the export for 2025-12-21 has 1 permits, the search
+showed 5").
 
 Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case; Returned and others are
 `other`), with the raw value in `status_raw`; County `Anoka` to 27003, `Ramsey` to 27123, blank to null;

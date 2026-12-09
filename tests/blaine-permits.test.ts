@@ -152,6 +152,7 @@ describe('verificationToken and resultShape', () => {
       `var returnUrl = '${BASE}/Base/Details?EncrID=714128055';`,
       `ping('${BASE}/Base/Details?EncrID=714128055');`,
       `ping('${BASE}/Base/Details?EncrID=714128055');`,
+      `<a href="${BASE}/Base/Details?EncrID=711716254">Location</a>`,
     ].join('\n');
     expect(resultShape(details, '2025-12-21')).toEqual({ shown: 1, pages: 1 });
   });
