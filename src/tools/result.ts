@@ -1,4 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
+import { normalizePlace } from '../ingest/normalize.js';
 
 export function jsonResult(body: unknown): CallToolResult {
   return { content: [{ type: 'text', text: JSON.stringify(body) }] };
@@ -64,3 +65,20 @@ export function wordPrefix(norm: string): string[] {
 }
 
 export const startsWithWords = (column: string) => `(${column} = ? OR (${column} >= ? AND ${column} < ?))`;
+
+// normalizePlace in SQL, so stored display forms ("St. Cloud", "ST PAUL") compare in the same form as the caller's place.
+// Runs of spaces collapse through a char(1) marker, which plain place names never hold.
+export function placeSql(column: string): string {
+  let text = `upper(${column})`;
+  for (const char of ["'.'", "','", 'char(9)', 'char(10)', 'char(13)', 'char(160)']) text = `replace(${text}, ${char}, ' ')`;
+  const single = `replace(replace(replace(trim(${text}), ' ', ' ' || char(1)), char(1) || ' ', ''), char(1), '')`;
+  // Twice, since one pass cannot change two ST words in a row ("ST ST").
+  const saint = (words: string) => `replace(${words}, ' ST ', ' SAINT ')`;
+  return `trim(${saint(saint(`' ' || ${single} || ' '`))})`;
+}
+
+// A filter on a city or county column, as a clause and its value, or the refusal for a place with no letters or digits.
+export function samePlace(column: string, label: string, place: string): [string, string] | string {
+  const norm = normalizePlace(place);
+  return norm === null ? `${label} has no letters or digits` : [`${placeSql(column)} = ?`, norm];
+}

@@ -27,6 +27,7 @@ export async function newBids(db: D1Database, args: NewBidsArgs): Promise<CallTo
   if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
   const query = bidFilters(args);
+  if (typeof query === 'string') return errorResult(query);
   query.add('first_seen_at >= ?', args.since);
   if (args.cursor !== undefined) {
     const match = CURSOR.exec(args.cursor);

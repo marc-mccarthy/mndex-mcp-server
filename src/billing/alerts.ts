@@ -1,4 +1,4 @@
-import { likePattern } from '../tools/result.js';
+import { likePattern, placeSql } from '../tools/result.js';
 import { type SourceRef, sourceRef } from '../tools/sources.js';
 
 export const WATCH_KINDS = ['license_number', 'contractor_name', 'parcel_pin', 'bid_search', 'permit_search'] as const;
@@ -56,7 +56,7 @@ const AWARDS = (match: string) => `SELECT 'contract_award' AS record, CASE WHEN 
   'agency_id', agency_id, 'awardee_name', awardee_name, 'award_dollars', award_cents / 100.0, 'awarded_on', awarded_on) AS data
   FROM contract_awards WHERE removed_at IS NULL AND changed_at > ?1 AND changed_at <= ?2 AND ${match}`;
 
-const PLACE = '(?4 IS NULL OR county_fips = ?4) AND (?5 IS NULL OR city_name = ?5 COLLATE NOCASE)';
+const PLACE = `(?4 IS NULL OR county_fips = ?4) AND (?5 IS NULL OR ${placeSql('city_name')} = ${placeSql('?5')})`;
 
 const QUERIES: Record<WatchKind, string[]> = {
   license_number: [

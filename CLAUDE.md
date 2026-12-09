@@ -33,8 +33,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   holds the business license row shape and its contacts lookup; `meetings.ts` holds the meeting row shape, its bills
   lookup and the `(meeting_date, id)` paging both meeting tools share; `result.ts`
   builds results and errors (`failureResult` logs a failure and shows the caller only a `ToolError`'s message, else a
-  generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars` and the whole-words name match
-  (`wordPrefix`, `startsWithWords`); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
+  generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars`, the whole-words name match
+  (`wordPrefix`, `startsWithWords`), the date check every date input goes through (`dateError`: 2026-13-01 is refused)
+  and the city and county match (`samePlace`: `placeSql` is `normalizePlace` in SQL, so "St. Cloud" in a stored
+  column matches "Saint Cloud"); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
   must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `live.ts` holds the live
   tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
   `live_cache` answers (`cachedAnswer`), the point-and-radius and paging inputs, distance, route and words matching

@@ -30,6 +30,7 @@ const OFFSET = /^\d{1,9}$/;
 
 function searchQuery(args: SearchBidsArgs) {
   const query = bidFilters(args);
+  if (typeof query === 'string') return query;
   if (args.status !== undefined) query.add('status = ?', args.status);
   if (args.number !== undefined) {
     query.add('(agency_number = ? OR questcdn_id = ? OR state_project_number = ?)', args.number, args.number, args.number);
@@ -46,6 +47,7 @@ export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<
   if (args.cursor !== undefined && !OFFSET.test(args.cursor)) return errorResult('cursor is not a next_cursor from this tool');
   const offset = Number(args.cursor ?? 0);
   const query = searchQuery(args);
+  if (typeof query === 'string') return errorResult(query);
   const direction = args.status === 'open' ? 'ASC' : 'DESC';
   try {
     const { results } = await db

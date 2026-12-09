@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
-import { errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface EnvironmentalSitesArgs {
@@ -31,7 +31,7 @@ export const environmentalSitesInput = fromJsonSchema<EnvironmentalSitesArgs>({
       description: 'Street address without unit or city, e.g. "100 Example Ave S"; needs city.',
     },
     city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the site, e.g. "Saint Paul".' },
-    county: { type: 'string', minLength: 1, maxLength: 100, description: 'County name without "County", e.g. "Hennepin".' },
+    county: { type: 'string', minLength: 1, maxLength: 100, description: 'County name, e.g. "Hennepin" or "St. Louis".' },
     state_pin: {
       type: 'string',
       pattern: '^27[0-9]{3}-[^\\s]+$',
@@ -98,9 +98,15 @@ function filters(args: EnvironmentalSitesArgs): Query | string {
     if (addressNorm === null) return 'address or city has no letters or digits';
     query.add('address_norm = ?', addressNorm);
   } else if (args.city !== undefined) {
-    query.add('city_name = ? COLLATE NOCASE', args.city);
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
   }
-  if (args.county !== undefined) query.add('county_name = ? COLLATE NOCASE', args.county.replace(/\s+county$/i, '').trim());
+  if (args.county !== undefined) {
+    const place = samePlace('county_name', 'county', args.county.replace(/\s+county\s*$/i, ''));
+    if (typeof place === 'string') return place;
+    query.add(...place);
+  }
   if (args.state_pin !== undefined) query.add('state_pin = ?', args.state_pin);
   if (args.program !== undefined) {
     const pattern = likePattern(args.program);

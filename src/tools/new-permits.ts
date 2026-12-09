@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
-import { dateError, errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace } from './result.js';
 
 type PermitStatus = 'applied' | 'issued' | 'finaled' | 'expired' | 'cancelled' | 'other';
 
@@ -30,7 +30,7 @@ export const newPermitsInput = fromJsonSchema<NewPermitsArgs>({
       default: 'issued',
       description: 'Which date since applies to: the issue date or the application date.',
     },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the permit, exact name, e.g. "Blaine".' },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the permit, e.g. "Blaine" or "St. Cloud".' },
     county_fips: { type: 'string', pattern: '^27\\d{3}$', description: 'Minnesota county FIPS code, e.g. 27053 for Hennepin.' },
     type: { type: 'string', minLength: 1, maxLength: 100, description: 'Words in the permit type, subtype or work type, e.g. "roof".' },
     keyword: { type: 'string', minLength: 1, maxLength: 200, description: 'Words in the description.' },
@@ -54,7 +54,11 @@ function filters(args: NewPermitsArgs, column: string): Query | string {
   if (badDate !== null) return badDate;
   const query = new Query();
   query.add(`${column} >= ?`, args.since);
-  if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) {
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
+  }
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
   if (args.type !== undefined) {
     const pattern = likePattern(args.type);

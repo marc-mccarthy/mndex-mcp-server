@@ -35,7 +35,8 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 
 ### Tools
 
-Every record comes with its source name, link and as-of date. Name matches are marked as possible matches.
+Every record comes with its source name, link and as-of date. Name matches are marked as possible matches. City and
+county names match however they are written (St. Paul, St Paul or Saint Paul).
 
 | Tool                                                                                                                         | Answers                                                                                                |
 | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |

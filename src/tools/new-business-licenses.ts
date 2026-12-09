@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { dateError, errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace } from './result.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -29,7 +29,7 @@ export const newBusinessLicensesInput = fromJsonSchema<NewBusinessLicensesArgs>(
       description:
         'Which date since applies to: issued or applied (the source dates), first_seen (new to MNdex) or changed (new or changed in MNdex, the alert feed).',
     },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the license, exact name, e.g. "Shakopee".' },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the license, e.g. "Shakopee".' },
     county_fips: { type: 'string', pattern: '^27\\d{3}$', description: 'Minnesota county FIPS code, e.g. 27139 for Scott.' },
     category: {
       type: 'string',
@@ -65,7 +65,11 @@ function filters(args: NewBusinessLicensesArgs, kind: DateKind, column: string):
   if (badDate !== null) return badDate;
   const query = new Query();
   query.add(`${column} >= ?`, args.since);
-  if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) {
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
+  }
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
   if (args.category !== undefined) query.add('category = ?', args.category);
   if (args.type !== undefined) {

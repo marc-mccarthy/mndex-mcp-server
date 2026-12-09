@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { dollars, errorResult, failureResult, jsonResult, Query } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, Query, samePlace } from './result.js';
 import { nameSearch, type Search } from './search-business-licenses.js';
 import { sourceRef } from './sources.js';
 
@@ -96,7 +96,9 @@ function search(args: RentalLicensesArgs): Search | string {
     if (addressNorm === null) return 'address or city has no letters or digits';
     query.add('address_norm = ?', addressNorm);
   } else if (args.city !== undefined) {
-    query.add('city_name = ? COLLATE NOCASE', args.city);
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
   }
   if (args.state_pin !== undefined) query.add('state_pin = ?', args.state_pin);
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
