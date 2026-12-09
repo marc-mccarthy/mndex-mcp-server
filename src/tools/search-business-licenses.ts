@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
-import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
+import { addTypeWords, type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
+import { errorResult, failureResult, jsonResult, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -55,7 +55,7 @@ export const searchBusinessLicensesInput = fromJsonSchema<SearchBusinessLicenses
       enum: ['liquor', 'rental', 'food', 'tobacco', 'trade_card', 'health_facility', 'other'],
       description: 'License category.',
     },
-    type: { type: 'string', minLength: 1, maxLength: 100, description: 'Words in the license type or subtype, e.g. "on-sale".' },
+    type: { type: 'string', minLength: 1, maxLength: 100, description: 'Words in the license type or subtype, e.g. "on sale".' },
     status: { type: 'string', enum: ['active', 'pending', 'inactive', 'expired', 'cancelled', 'other'], description: 'License status.' },
     limit: { type: 'integer', minimum: 1, maximum: 100, default: 25, description: 'Licenses per page.' },
     cursor: { type: 'string', maxLength: 50, description: 'next_cursor from the previous page.' },
@@ -129,10 +129,7 @@ function search(args: SearchBusinessLicensesArgs): Search | string {
   if (args.state_pin !== undefined) query.add('state_pin = ?', args.state_pin);
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
   if (args.category !== undefined) query.add('category = ?', args.category);
-  if (args.type !== undefined) {
-    const pattern = likePattern(args.type);
-    query.add("(license_type LIKE ? ESCAPE '\\' OR license_subtype LIKE ? ESCAPE '\\')", pattern, pattern);
-  }
+  if (args.type !== undefined) addTypeWords(query, args.type);
   if (args.status !== undefined) query.add('status = ?', args.status);
   if (args.cursor !== undefined) {
     const match = CURSOR.exec(args.cursor);

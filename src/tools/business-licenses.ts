@@ -1,4 +1,13 @@
+import { likePattern, type Query } from './result.js';
 import { sourceRef } from './sources.js';
+
+const spaced = (column: string) => `replace(replace(${column}, '-', ' '), '/', ' ')`;
+
+// Words in the license type or subtype, hyphens and slashes read as spaces on both sides, so "on-sale" finds "On Sale".
+export function addTypeWords(query: Query, type: string): void {
+  const pattern = likePattern(type.replace(/[-/]/g, ' '));
+  query.add(`(${spaced('license_type')} LIKE ? ESCAPE '\\' OR ${spaced('license_subtype')} LIKE ? ESCAPE '\\')`, pattern, pattern);
+}
 
 export interface BusinessLicenseRow {
   id: number;

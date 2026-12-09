@@ -193,6 +193,12 @@ describe('mndex_new_business_licenses', () => {
     expect(numbers(await call(db, { since, date: 'changed', city: 'Roseville', category: 'trade_card' }))).toEqual(['L4']);
   });
 
+  it('matches type words with hyphens and slashes read as spaces, on both sides', async () => {
+    const db = await dbWith(LICENSES);
+    expect(numbers(await call(db, { since: '2026-01-01', type: 'on sale' }))).toEqual(['L1', 'L3']);
+    expect(numbers(await call(db, { since: '2026-01-01', type: 'Liquor On/Sale' }))).toEqual(['L1']);
+  });
+
   it('pages with next_cursor through same-day licenses and by timestamp', async () => {
     const db = await dbWith(LICENSES);
     const first = await call(db, { since: '2026-01-01', limit: 2 });

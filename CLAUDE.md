@@ -30,7 +30,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
   permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `business-licenses.ts`
-  holds the business license row shape and its contacts lookup; `meetings.ts` holds the meeting row shape, its bills
+  holds the business license row shape, its contacts lookup and the type words filter (`addTypeWords`: "on-sale" finds "On Sale"); `meetings.ts` holds the meeting row shape, its bills
   lookup and the `(meeting_date, id)` paging both meeting tools share; `result.ts`
   builds results and errors (`failureResult` logs a failure and shows the caller only a `ToolError`'s message, else a
   generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars`, the whole-words name match
