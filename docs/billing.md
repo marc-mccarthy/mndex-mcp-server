@@ -93,7 +93,8 @@ plan, and Stripe keeps only a fee per payment.
 - Each item has three cursors: `checked_at` for `mndex_alerts` (pull), `pushed_at` for the webhook (push) and
   `emailed_at` for email, so one never uses up another's alerts. An item lists at most 100 changes per window, newest first; with `more: true`
   its `since` points the caller to the read tools for the rest.
-- `mndex_alerts` checks 25 items a call (up to 50), least recently checked first, and reports `items_pending`.
+- `mndex_alerts` checks 25 items a call (up to 50), least recently checked first, and reports `items_pending` and
+  `items_waiting` (items already checked up to the last finished tick, or added after it, which wait for the next one).
 - `mndex_alert_webhook` sets or clears one HTTPS URL and returns a new `whsec_` secret once. The host must be a
   public domain name: IP literals, `localhost`, single-label names and `.localhost`, `.local` or `.internal` names
   are refused. After each tick,

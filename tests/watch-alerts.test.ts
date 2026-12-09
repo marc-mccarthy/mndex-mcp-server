@@ -655,6 +655,17 @@ describe('mndex_alerts', () => {
     expect(await db.prepare('SELECT checked_at FROM watch_items').first('checked_at')).toBeNull();
   });
 
+  it('counts the items that wait for the next ingest run, and says so', async () => {
+    const pro = await customer();
+    await watch(pro, 'parcel_pin', 'EARLY');
+    await watch(pro, 'parcel_pin', 'LATE', { created_at: '2026-12-07T11:30:00Z' });
+    await recordFinishedTick(db, TICK);
+    const first = body(await call(pro, 'mndex_alerts'));
+    expect(first).toMatchObject({ items_checked: 1, items_pending: 0, items_waiting: 1 });
+    expect(first.notice).toContain('items_waiting');
+    expect(body(await call(pro, 'mndex_alerts'))).toMatchObject({ items_checked: 0, items_pending: 0, items_waiting: 2 });
+  });
+
   it('matches a watched contractor name by its first words, like mndex_contractor_profile', async () => {
     const pro = await customer();
     await seedRecords();
