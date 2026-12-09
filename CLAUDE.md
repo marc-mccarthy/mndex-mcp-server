@@ -83,13 +83,14 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `client_reference_id` when known; it is never shown to a paying customer.
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
-  first, within a 10-minute, 900-query tick (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
+  first, within a 10-minute, 850-query tick (D1 allows 1,000 per invocation; the rest covers the alert steps' uncounted
+  queries) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
   failed save also backs it off), then marks the tick finished and
   runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
   unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
-  `renormalizeStored` gets back, so a long first load cannot starve it; a source whose result or error cannot be saved
+  `renormalizeStored` gets back, plus at least one page (`BACKFILL_PAGE`) when a source or an alert step ran long; a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
   20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source

@@ -432,7 +432,7 @@ describe('runIngest', () => {
     );
     const { results } = await env.DB.prepare('SELECT day FROM usage ORDER BY day').all();
     expect(results).toEqual([{ day: '2026-12-04' }, { day: '2026-12-05' }, { day: '2026-12-06' }]);
-    expect(queriesLeft).toBe(900 - 5);
+    expect(queriesLeft).toBe(850 - 5);
   });
 
   it('stops starting sources once the tick budget is spent', async () => {
@@ -554,9 +554,24 @@ describe('runIngest', () => {
       return { done: false, cursor: 'more', rowsChanged: 0 };
     });
     await runIngest(env, NOW, [everything], noFetch);
-    expect(seen).toEqual({ deadline: NOW.getTime() + 8 * MINUTE_MS, queriesLeft: 900 - 5 - 200 });
+    expect(seen).toEqual({ deadline: NOW.getTime() + 8 * MINUTE_MS, queriesLeft: 850 - 5 - 200 });
     expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
     expect(await env.DB.prepare('SELECT finished_at FROM normalize_state').first('finished_at')).toBe('2026-12-06T15:00:00Z');
+  });
+
+  it('still runs one backfill page when a source runs past the end of the tick', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
+      INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+        VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+    const slow = source('slow', async (context) => {
+      context.budget.queriesLeft = 0;
+      vi.setSystemTime(context.budget.deadline + 2 * MINUTE_MS + 5000);
+      return { done: false, cursor: 'more', rowsChanged: 0 };
+    });
+    await runIngest(env, NOW, [slow], noFetch);
+    expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
   });
 
   it('gives the sources the whole tick once the backfill is finished', async () => {
@@ -568,16 +583,16 @@ describe('runIngest', () => {
       return { done: true, cursor: null, rowsChanged: 0 };
     });
     await runIngest(env, NOW, [only], noFetch);
-    expect(seen).toEqual({ deadline: NOW.getTime() + 10 * MINUTE_MS, queriesLeft: 900 - 5 });
+    expect(seen).toEqual({ deadline: NOW.getTime() + 10 * MINUTE_MS, queriesLeft: 850 - 5 });
   });
 
-  it('keeps sources and backfill together within 900 counted queries and under D1 1,000 per tick', async () => {
+  it('keeps sources and backfill within 850 counted queries, leaving room under D1 1,000 for the alert steps', async () => {
     vi.useFakeTimers({ now: NOW });
     const { db, counter } = createCountingDb(0);
     await backlog(db, 80_000);
     await runIngest({ DB: db } as Env, NOW, [greedy()], noFetch);
-    expect(counter.queries).toBeGreaterThanOrEqual(900);
-    expect(counter.queries).toBeLessThanOrEqual(1000);
+    expect(counter.queries).toBeGreaterThanOrEqual(850);
+    expect(counter.queries).toBeLessThanOrEqual(1000 - 92);
     expect(await backfillState(db)).toEqual({ step: 0, after_id: 66_000, finished_at: null });
   });
 
