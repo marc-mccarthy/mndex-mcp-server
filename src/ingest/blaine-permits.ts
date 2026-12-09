@@ -89,7 +89,7 @@ export function verificationToken(html: string, page: string): string {
 }
 
 // Page 1 links each permit shown; a search with more pages says "Page 1 of N". A search with one permit opens that
-// permit's page instead, whose form posts to it and which also links its location record.
+// permit's page instead, which names its own link several times; its form posts back to that permit.
 export function resultShape(html: string, day: string): { shown: number; pages: number } {
   if (/<form action="\/ims\/Base\/Details\?EncrID=/.test(html)) return { shown: 1, pages: 1 };
   const shown = html.match(/Base\/Details\?EncrID=/g)?.length ?? 0;
