@@ -210,6 +210,10 @@ describe('parseIssue and toOpportunity', () => {
       placed(448.4, 70, 'Bids Close At: 2:00 PM on October 13, 2026', 10),
       placed(420, 70, 'A footnote set small, well apart from the line below.', 7),
       placed(400, 70, 'Last line.', 10),
+      // Issue 51:10, PDF page 332: a 2.81 pt logo sits above the footer.
+      placed(88.2, 520, 'Minnesota ', 2.81),
+      placed(84.8, 520, 'State Register', 2.81),
+      placed(46.9, 55, 'Page 460 Minnesota State Register, Monday 21 September 2026 (Cite 51 SR 460)', 12),
     ];
     expect(parseIssue(items, ISSUE)).toEqual([
       {

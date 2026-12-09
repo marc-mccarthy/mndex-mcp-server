@@ -16,6 +16,8 @@ const AGENCY_SIZE = 15;
 const DIVISION_SIZE = 13;
 const TITLE_SIZE = 12.25;
 const FOOTER_Y = 60;
+// Body superscripts (5.83 pt) and the page logo (1.84 to 4.11 pt) are smaller than any text the parser reads.
+const MIN_TEXT_SIZE = 7;
 // The Register sets a superscript at 0.58 of its line's size (5.83 pt in body text, 7.29 pt in a title).
 const SUPERSCRIPT_RATIO = 0.75;
 const LINE_TOLERANCE = 2;
@@ -131,7 +133,7 @@ function isSuperscript(line: Line, below: Line | undefined): boolean {
 // Items grouped into lines, top of each page first, each with its largest font size. Superscripts are dropped: they
 // sit between two lines and would split the sentence or heading they belong to.
 function textLines(items: TextItem[]): Line[] {
-  const sorted = [...items].sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
+  const sorted = items.filter((item) => item.size >= MIN_TEXT_SIZE).sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
   const groups: TextItem[][] = [];
   for (const item of sorted) {
     const last = groups[groups.length - 1];
