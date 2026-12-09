@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LIVE_USER_AGENT, liveConfig, onlySeedSql, onlySources, shorten, sourceResults, untriedSources } from '../scripts/local-live.mjs';
 import { NEVER_DUE } from '../scripts/local-smoke.mjs';
+import { INGEST_RUNNER } from '../scripts/wrangler.mjs';
 
 describe('liveConfig', () => {
   it('is the local config with a browser-style identifier and a one-second per-host delay', () => {
     const config = liveConfig('/repo');
     expect(config.name).toBe('mndex-live');
+    expect(config).toMatchObject(INGEST_RUNNER);
     expect(config.vars.SOURCE_USER_AGENT).toBe(LIVE_USER_AGENT);
     expect(LIVE_USER_AGENT).toMatch(/^Mozilla\/5\.0 \(compatible; MNdex/);
     expect(LIVE_USER_AGENT).not.toMatch(/@|mailto/);

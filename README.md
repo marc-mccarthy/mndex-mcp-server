@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-08
+Created: 2026-11-29 · Last updated: 2026-12-09
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -103,7 +103,9 @@ By hand:
 
 ### The hourly load
 
-A Cron Trigger runs every hour. Each tick loads the sources that are due, oldest first, for at most 10 minutes and
+A Cron Trigger runs every hour and hands the tick to a Durable Object restricted to the United States, so the sources
+are always fetched from US data centers (a tick that ran in Singapore or Paris was refused or timed out by several city
+sites); a tick may use up to 5 minutes of CPU. Each tick logs the data center it ran in. Each tick loads the sources that are due, oldest first, for at most 10 minutes and
 900 database queries; a big source resumes from its saved cursor on the next tick. Each source then waits its own
 interval (daily to quarterly). A source that fails waits 6 hours (or its interval, if shorter) before
 the next try, and a site that blocks MNdex is never worked around. Each source is set to that wait before it starts,

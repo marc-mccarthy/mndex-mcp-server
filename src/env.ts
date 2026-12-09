@@ -1,7 +1,13 @@
+import type { IngestRunner } from './ingest/runner.js';
+
 export interface Env {
   DB: D1Database;
   // OAuth clients, grants and tokens for /oauth/mcp (@cloudflare/workers-oauth-provider).
   OAUTH_KV: KVNamespace;
+  // Runs each scheduled tick in the US jurisdiction. Not bound in local:prod, where MNDEX_INGEST is off.
+  INGEST_RUNNER: DurableObjectNamespace<IngestRunner>;
+  // "none" only in the local configs (scripts/local-smoke.mjs), as workerd has no jurisdictions.
+  INGEST_JURISDICTION?: string;
   SOURCE_REQUEST_DELAY_MS: string;
   SOURCE_USER_AGENT: string;
   // "off" in local:prod and local:serve: a scheduled tick then loads nothing, even through /cdn-cgi/local/scheduled.

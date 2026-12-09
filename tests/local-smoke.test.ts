@@ -11,6 +11,7 @@ import {
   seedSql,
   sourceIds,
 } from '../scripts/local-smoke.mjs';
+import { INGEST_RUNNER } from '../scripts/wrangler.mjs';
 import { hashApiKey } from '../src/billing/keys.js';
 import { type Caller, meterCall, resolveCaller } from '../src/billing/metering.js';
 import type { Env } from '../src/env.js';
@@ -50,6 +51,11 @@ describe('localConfig', () => {
     ]);
     expect(config.kv_namespaces).toEqual([{ binding: 'OAUTH_KV', id: 'local' }]);
     expect(config.compatibility_flags).toEqual(['nodejs_compat', 'global_fetch_strictly_public']);
+  });
+
+  it('binds the ingest Durable Object as production does, so a local tick runs through it', () => {
+    expect(localConfig('/repo')).toMatchObject(INGEST_RUNNER);
+    expect(localConfig('/repo').vars).toHaveProperty('INGEST_JURISDICTION', 'none');
   });
 
   it('points at the repo by default', () => {
