@@ -24,7 +24,7 @@ jobs:
       MCP_URL: ${{ vars.MCP_URL }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      REPORT: ${{ runner.temp }}/report.md
+      REPORT: production-check.md
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # Assigned, so GitHub emails the owner about the issue and its comments whatever their watch settings.
       OWNER: ${{ github.repository_owner }}
