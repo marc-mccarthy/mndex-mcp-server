@@ -260,8 +260,9 @@ async function fetchAwardee(context: IngestContext, detail: Detail): Promise<Awa
   );
   const name = cleanText(organization?.name?.replace(BRACKETED_ADDRESS, ''));
   if (name === null) return null;
-  const ref = organization?.connex_id ?? detail.contractorId;
-  return { name, ref: ref == null ? null : String(ref) };
+  // OneOffice gives 0 for a contractor it has not linked to Connex; only a positive id names one contractor.
+  const ref = [organization?.connex_id, detail.contractorId].find((id) => id != null && id > 0);
+  return { name, ref: ref === undefined ? null : String(ref) };
 }
 
 async function contractStatements(context: IngestContext, listed: Listed): Promise<D1PreparedStatement[]> {

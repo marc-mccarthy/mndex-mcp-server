@@ -344,6 +344,22 @@ describe('connex', () => {
     expect(await award(db, '90002')).toMatchObject({ awardee_name: 'Example Paving, Inc.', awardee_ref: '7001' });
   });
 
+  it('treats a Connex id of 0 as no id, so unrelated contractors never share the key connex:0', async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    site.organization = { data: { id: 9001, name: 'New Look Contracting', connex_id: 0 } };
+    (site.contracts['90002'] as { data: Detail }).data.contractorId = 0;
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    expect(await award(db, '90002')).toMatchObject({ awardee_name: 'New Look Contracting', awardee_ref: null });
+    expect(await rows(db, 'SELECT shared_key FROM people_index')).toEqual([{ shared_key: null }]);
+
+    (site.contracts['90002'] as { data: Detail }).data.contractorId = 7001;
+    site.lists.awarded[0].award = '2026-05-05';
+    await ingestConnex(context(db, site.fetch, NEXT_DAY, null));
+    expect(await award(db, '90002')).toMatchObject({ awardee_ref: '7001' });
+    expect(await rows(db, 'SELECT shared_key FROM people_index')).toEqual([{ shared_key: 'connex:7001' }]);
+  });
+
   it('pauses after its per-run contract limit and resumes the same pass', async () => {
     const db = createTestDb();
     const site = fakeConnex();

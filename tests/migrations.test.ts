@@ -345,6 +345,34 @@ describe('migrations', () => {
     });
   });
 
+  it('clear the Connex ref 0 from awards and their people_index rows in 0018, and nothing else', () => {
+    const db = new DatabaseSync(':memory:');
+    const files = migrationFiles();
+    const repair = files.indexOf('0018_connex_no_ref.sql');
+    for (const file of files.slice(0, repair)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    const award = (source: string, id: string, ref: string) =>
+      db.exec(`INSERT INTO contract_awards (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        awardee_name, awardee_ref) VALUES ('${source}', '${id}', 'x', 'h', 'x', '2026-12-01T00:00:00Z', 'A', '${ref}')`);
+    const person = (recordId: number, key: string) =>
+      db.exec(`INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id,
+        first_seen_at) VALUES ('A', 'A', 'business', 'awardee', 'contract_awards', ${recordId}, '${key}', 'connex', 'x')`);
+    award('connex', '1', '0');
+    award('connex', '2', '241');
+    award('mndot-lettings', '3', '0');
+    person(1, 'connex:0');
+    person(2, 'connex:241');
+    for (const file of files.slice(repair)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    expect(db.prepare('SELECT source_record_id, awardee_ref, changed_at FROM contract_awards ORDER BY id').all()).toEqual([
+      { source_record_id: '1', awardee_ref: null, changed_at: '2026-12-01T00:00:00Z' },
+      { source_record_id: '2', awardee_ref: '241', changed_at: '2026-12-01T00:00:00Z' },
+      { source_record_id: '3', awardee_ref: '0', changed_at: '2026-12-01T00:00:00Z' },
+    ]);
+    expect(db.prepare('SELECT record_id, shared_key FROM people_index ORDER BY id').all()).toEqual([
+      { record_id: 1, shared_key: null },
+      { record_id: 2, shared_key: 'connex:241' },
+    ]);
+  });
+
   it('tie each bidder row to exactly one award or opportunity', async () => {
     const db = createTestDb();
     await expect(db.prepare("INSERT INTO award_bidders (source_id, bidder_name) VALUES ('mndot-lettings', 'Acme')").run()).rejects.toThrow(
