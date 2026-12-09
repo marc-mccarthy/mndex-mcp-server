@@ -152,11 +152,14 @@ export function toPermit(record: ExportRecord, issuedOn: string): Permit {
   };
 }
 
+// The cookie jar follows each redirect with these options. The export redirects to one .csv URL for the whole session,
+// which a Worker's fetch would otherwise serve from Cloudflare's cache for every later day.
 async function post(fetch: SourceFetch, url: string, form: Record<string, string>): Promise<Response> {
   const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(form).toString(),
+    cache: 'no-store',
   });
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${url} answered HTTP ${response.status}`);
   return response;
