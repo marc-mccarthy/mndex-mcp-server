@@ -1,6 +1,6 @@
 # City of Blaine Bid Postings
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-08
 
 The City of Blaine posts bids and RFPs in a CivicPlus Bids module ("Bid Postings") on its own site: 6 in all
 on 2026-12-06 (bidIDs 74 to 79, Nov 2024 to Jun 2026), none open. Most are service RFPs and EDA programs; the
@@ -45,4 +45,4 @@ awardee.
 `docs/sources/washington-county-bids.md`), runs daily with the 10-second crawl delay. The `Bid Number` row goes to
 `agency_number`, the QuestCDN id (`Bid ID Number` in `Plan & Spec Available`, else `eBidDoc #` or `eBiDoc #` in the
 description) to `questcdn_id`. The description's `document.write` email script and its `<noscript>` warning are
-dropped. No awards are read.
+dropped. Each bid is stored with `city_name` Blaine and `county_fips` 27003 (Anoka); a small part of Blaine lies in Ramsey County. No awards are read.

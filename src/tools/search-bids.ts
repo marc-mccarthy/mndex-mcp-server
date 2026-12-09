@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface SearchBidsArgs extends BidFilterArgs {
   status?: 'open' | 'closed' | 'awarded' | 'cancelled' | 'unknown';
@@ -30,6 +31,7 @@ const OFFSET = /^\d{1,9}$/;
 
 function searchQuery(args: SearchBidsArgs) {
   const query = bidFilters(args);
+  if (typeof query === 'string') return query;
   if (args.status !== undefined) query.add('status = ?', args.status);
   if (args.number !== undefined) {
     query.add('(agency_number = ? OR questcdn_id = ? OR state_project_number = ?)', args.number, args.number, args.number);
@@ -40,10 +42,13 @@ function searchQuery(args: SearchBidsArgs) {
 }
 
 export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<CallToolResult> {
+  const badDate = dateError({ due_after: args.due_after, due_before: args.due_before });
+  if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
   if (args.cursor !== undefined && !OFFSET.test(args.cursor)) return errorResult('cursor is not a next_cursor from this tool');
   const offset = Number(args.cursor ?? 0);
   const query = searchQuery(args);
+  if (typeof query === 'string') return errorResult(query);
   const direction = args.status === 'open' ? 'ASC' : 'DESC';
   try {
     const { results } = await db
@@ -54,7 +59,9 @@ export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<
       .bind(...query.values, limit + 1, offset)
       .all<BidRow>();
     const nextCursor = results.length > limit ? String(offset + limit) : null;
-    return jsonResult({ bids: results.slice(0, limit).map(toBid), next_cursor: nextCursor });
+    const page = results.slice(0, limit);
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('opportunities')));
+    return jsonResult({ bids: page.map(toBid), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('search_bids', error);
   }

@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE_OR_TIME } from './bids.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
-import { sourceRef } from './sources.js';
+import { dateError, errorResult, failureResult, jsonResult, samePlace } from './result.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type LicenseEvent = 'added' | 'status_changed' | 'expiry_changed' | 'enforcement_flagged' | 'removed';
 type LicenseStatus = 'issued' | 'expired' | 'terminated' | 'revoked' | 'suspended';
@@ -43,10 +43,15 @@ export const licenseChangesInput = fromJsonSchema<LicenseChangesArgs>({
       type: 'string',
       minLength: 1,
       maxLength: 200,
-      description: 'License type, exact, e.g. "Residential Building Contractor".',
+      description: 'License type, exact, e.g. "Residential Contractors".',
     },
-    license_subtype: { type: 'string', minLength: 1, maxLength: 200, description: 'License subtype, exact.' },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: "City of the holder's address, exact name." },
+    license_subtype: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 200,
+      description: 'License subtype, exact, e.g. "Residential Building Contractor".',
+    },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the holder\'s address, e.g. "St. Paul".' },
     zip: { type: 'string', pattern: '^\\d{5}$', description: "Five-digit ZIP code of the holder's address." },
     limit: { type: 'integer', minimum: 1, maximum: 100, default: 25, description: 'Changes per page.' },
     cursor: { type: 'string', maxLength: 100, description: 'next_cursor from the previous page.' },
@@ -81,7 +86,7 @@ interface ChangeRow {
 
 const CURSOR = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\|(\d+)$/;
 
-function filters(args: LicenseChangesArgs): { where: string[]; values: unknown[] } {
+function filters(args: LicenseChangesArgs): { where: string[]; values: unknown[] } | string {
   const where = ['e.observed_at >= ?'];
   const values: unknown[] = [args.since];
   const add = (clause: string, ...params: unknown[]) => {
@@ -92,7 +97,11 @@ function filters(args: LicenseChangesArgs): { where: string[]; values: unknown[]
   if (args.new_status !== undefined) add("e.event = 'status_changed' AND e.new_value = ?", args.new_status);
   if (args.license_type !== undefined) add('l.license_type = ? COLLATE NOCASE', args.license_type);
   if (args.license_subtype !== undefined) add('l.license_subtype = ? COLLATE NOCASE', args.license_subtype);
-  if (args.city !== undefined) add('l.city = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) {
+    const place = samePlace('l.city', 'city', args.city);
+    if (typeof place === 'string') return place;
+    add(...place);
+  }
   if (args.zip !== undefined) add('substr(l.zip, 1, 5) = ?', args.zip);
   return { where, values };
 }
@@ -123,8 +132,12 @@ function toChange(row: ChangeRow) {
 }
 
 export async function licenseChanges(db: D1Database, args: LicenseChangesArgs): Promise<CallToolResult> {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
-  const { where, values } = filters(args);
+  const found = filters(args);
+  if (typeof found === 'string') return errorResult(found);
+  const { where, values } = found;
   if (args.cursor !== undefined) {
     const match = CURSOR.exec(args.cursor);
     if (match === null) return errorResult('cursor is not a next_cursor from this tool');
@@ -145,7 +158,8 @@ export async function licenseChanges(db: D1Database, args: LicenseChangesArgs): 
     const page = results.slice(0, limit);
     const last = page[page.length - 1];
     const nextCursor = results.length > limit ? `${last.observed_at}|${last.event_id}` : null;
-    return jsonResult({ changes: page.map(toChange), next_cursor: nextCursor });
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('licenses')));
+    return jsonResult({ changes: page.map(toChange), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('license_changes', error);
   }

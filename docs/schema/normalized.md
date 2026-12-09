@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
 defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
@@ -19,11 +19,23 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
   source values are converted to UTC. When a source gives a date only as prose, the parsed value goes in the
   typed column and the original text in a `*_text` column, so a bad parse never loses data.
 - Money is integer cents in `*_cents` columns.
-- `name_norm`: uppercase, `&` to `AND`, punctuation removed, spaces collapsed, and a trailing business suffix
-  (`LLC`, `INC`, `CO`, `CORP`, `COMPANY`, `CORPORATION`, `LTD`, `LLP`) dropped. Used for every name match.
-- `address_norm`: uppercase, unit removed, street type and direction abbreviated to USPS forms (`AVENUE` to `AVE`,
-  `NORTH` to `N`, `LANE`/`LA` to `LN`), then `|` and the city name uppercase (`10390 RANIER LN N|MAPLE GROVE`).
-  Sources that give a street only (LOGIS, Blaine) take the city from the source.
+- `name_norm` (`normalizeName` in `src/ingest/normalize.ts`): uppercase, `&` to `AND`, punctuation removed, spaces
+  collapsed, single letters that open a name joined (`C. S.` and `C.S.` both give `CS`; a middle initial stays apart), a leading `THE` and a trailing `THE`
+  (from `SNELLING CO, THE`) dropped, and trailing business suffixes (`LLC`, `INC`, `CO`, `CORP`, `COMPANY`,
+  `CORPORATION`, `LTD`, `LLP`, each with an `AND` before it) dropped until none is left. `The Snelling Company` and
+  `SNELLING CO, THE` both give `SNELLING`. Used for every name match.
+- Place names (`normalizePlace`): uppercase, periods and commas removed, spaces collapsed, and the word `ST` as
+  `SAINT`, so `St. Paul`, `St Paul` and `Saint Paul` all give `SAINT PAUL`. For city and county names.
+- `address_norm` (`normalizeAddress`): uppercase, street type and direction abbreviated to USPS forms (`AVENUE` to
+  `AVE`, `NORTH` to `N`, `LANE`/`LA` to `LN`), the unit dropped (`# 140`, `Suite #200`, `Apt 3`, `2nd Fl`), then `|` and the city as a place name
+  (`10390 RANIER LN N|MAPLE GROVE`). The unit is everything from a `#` with words before it, or from the third word
+  on: a unit word (`APT`, `APARTMENT`, `UNIT`, `STE`, `SUITE`, `FL`, `FLR`, `FLOOR`, `RM`, `ROOM`, `BLDG`, `LOT`,
+  `SPC`, `TRLR`) followed by a value that is not a street type (`UNIT 2`, not `UNIT ST`), or an ordinal floor
+  (`2ND FL`). Sources that give a street only (LOGIS, Blaine) take the city from the source.
+- When these rules change, `src/ingest/renormalize.ts` brings stored `*_norm` columns (and contractor-name watch items)
+  up to date after each ingest tick, in pages, with what is left of the tick's budget (`normalize_state` keeps its
+  place). It sets only the `*_norm` columns. Loaders hash their `*_norm` columns, so a normalization change moves
+  `changed_at` once on each row's next rewrite; ship one before customers have watch items, or with a plan for them.
 - `state_pin` is `<5-digit county FIPS>-<county PIN>` (`27053-1511922120055`), as open-parcels and metrogis-parcels
   publish it. A source that gives only a county PIN gets its county's FIPS prefix.
 - Status values are lowercase enums, with the source's own value kept in `status_raw`.
@@ -336,6 +348,8 @@ in `src/billing/plans.ts`, design in `docs/billing.md`).
   (`migrations/0009_alerts.sql` adds `pushed_at`, `0015_alert_email.sql` adds `emailed_at`).
 - `ingest_ticks`: one row (`id` 1), `finished_tick_at`: the start time of the last finished ingest tick. Alert
   windows end there, because every row a tick writes carries that tick's start time.
+- `normalize_state`: one row (`id` 1): `step` and `after_id` (where the re-normalization resumes) and `finished_at`
+  (set at once on a database that held no rows).
 
 ## Size
 
@@ -378,8 +392,8 @@ Record id is `source_record_id`. "parcels" means the target column has the same 
 | `ramsey-county-opportunities` | node id | title, `summary` as description, department, due from the "submit ... by" prose (`due_at` with a time, else `due_text`), estimate from the "award ... $" sentence, first email as contact, county file links as documents; status from the open or closed list, closed once past due |
 | `dakota-county-bids` | AEM path | title (prefix `RFP - `, `RFQ - ` or `RFI - ` removed; type from the prefix), description, due from "Proposals due:" (or "Quotes due:") with the year from `lastModifiedDate` (`due_at` with a time, else the day as `due_text`; closed once past), the email paragraph as contact, documents; source_as_of is `lastModifiedDate` |
 | `anoka-county-bids` | `Bid#` (path when `N/A`) | title, description, due `Opening Date`, SP number; award `Awarded To`, `Award Amount` (free text, `award_text` kept) |
-| `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped |
-| `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id (people_index `shared_key` `connex:<id>`); Minnesota rows only |
+| `washington-county-bids` | `bidID` | CivicPlus Bids parser; auctions and vendor notices skipped; `city_name` and `county_fips` from the site config (all CivicPlus bid sites) |
+| `connex` | contract id | title `name`, `number`, description and ad text, work types, due `bidOpening`, posted `releaseToPublic`, city, engineer contact, SP/SAP number; status `open` (out for bid), `unknown` (upcoming) or `awarded`; award date `award`, bid opened (Central date), awardee organization name and Connex contractor id, positive ids only (people_index `shared_key` `connex:<id>`); `county_fips` from a county agency or a known city agency, `city_name` from `city` or a city agency; Minnesota rows only |
 | `minneapolis-bids` | Event ID | title `Event Name`, category, posted `Start Date`, due `End Date`; tabulation bidders and totals to award_bidders by opportunity |
 | `saint-paul-bids` | event + company | title, `EventReference`, type, posted `OpenDate`, due `CloseDate`, description, buyer; awardee from `AwardedStatus=Yes`; tabulation to award_bidders |
 | `rochester-bids` | accordion title | title (`Request for ...:` prefix removed; type from it), posted from "Opened:", due from the "... Due:" line (`due_at` with a time, else the day as `due_text`; closed once past, as items stay listed), PDF documents; the bidVAULT pointer item skipped |

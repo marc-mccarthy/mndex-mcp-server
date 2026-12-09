@@ -36,12 +36,15 @@ const text = (description: string) => ({ type: 'string', minLength: 1, maxLength
 export const impairedWatersInput = fromJsonSchema<ImpairedWatersArgs>({
   type: 'object',
   properties: {
-    name: text('Words that must all appear in the water\'s name, e.g. "minnetonka" or "minnehaha creek".'),
+    name: text(
+      'Words that must all appear in the water\'s name, e.g. "minnetonka" or "minnehaha creek"; "lake" is ignored beside other words.',
+    ),
     county: text('County the water lies in, e.g. "Hennepin".'),
     auid: {
       type: 'string',
       pattern: '^[0-9A-Za-z-]{2,16}$',
-      description: 'Assessment unit id: a DNR lake id such as "27-0133-00", or a stream reach such as "07010206-539".',
+      description:
+        'Assessment unit id: a DNR lake id such as "27-0133-01" (an id ending in -00, such as "27-0133-00", finds every bay of the lake), or a stream reach such as "07010206-539".',
     },
     impairment: text('Words in the impairment list, e.g. "mercury", "Hg-F", "nutrients", "E. coli", "chloride", "PFOS".'),
     type: { type: 'string', enum: [...TYPES], description: 'Lakes or streams; default both.' },
@@ -131,11 +134,22 @@ const sqlText = (value: string) => value.toUpperCase().replace(/'/g, "''");
 const words = (value: string | undefined) => (value === undefined ? [] : wordsKey(value).split(' '));
 const countyKey = (value: string | undefined) => wordsKey(value).replace(/ county$/, '');
 
+// MPCA names many lake units without the word ("Halsteds Bay" of Lake Minnetonka), so "lake" counts only alone.
+function nameWords(value: string | undefined): string[] {
+  const all = words(value);
+  const rest = all.filter((word) => word !== 'lake');
+  return rest.length > 0 ? rest : all;
+}
+
+// A DNR lake id ending in -00 names the whole lake; MPCA lists a large lake by its bays (27-0133-01 to 27-0133-15).
+const auidClause = (auid: string) =>
+  /-00$/.test(auid) ? `UPPER(auid) LIKE '${sqlText(auid.slice(0, -2))}%'` : `UPPER(auid) = '${sqlText(auid)}'`;
+
 function where(args: ImpairedWatersArgs): string {
   const clauses: string[] = [];
-  for (const word of words(args.name)) clauses.push(`UPPER(name) LIKE '%${sqlText(word)}%'`);
+  for (const word of nameWords(args.name)) clauses.push(`UPPER(name) LIKE '%${sqlText(word)}%'`);
   if (args.county !== undefined) clauses.push(`UPPER(county) LIKE '%${sqlText(countyKey(args.county))}%'`);
-  if (args.auid !== undefined) clauses.push(`UPPER(auid) = '${sqlText(args.auid)}'`);
+  if (args.auid !== undefined) clauses.push(auidClause(args.auid));
   for (const word of words(args.impairment)) clauses.push(`UPPER(imp_param) LIKE '%${sqlText(word)}%'`);
   return clauses.join(' AND ');
 }

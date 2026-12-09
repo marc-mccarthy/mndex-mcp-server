@@ -103,6 +103,16 @@ describe('mndex_watch_add', () => {
     expect(await refuse({ kind: 'permit_search', value: '  ' })).toBe('a search needs words, a county or a city');
   });
 
+  it('stores a license number upper-cased and trimmed, as DLI writes it', async () => {
+    const result = await call(await customer(), 'mndex_watch_add', { kind: 'license_number', value: ' bc1 ' });
+    expect(body(result).added).toMatchObject({ kind: 'license_number', value: 'BC1' });
+  });
+
+  it('refuses a search city with no letters or digits', async () => {
+    const result = await call(await customer(), 'mndex_watch_add', { kind: 'bid_search', city: '..' });
+    expect(errorText(result)).toBe('city has no letters or digits');
+  });
+
   it("stops at the plan's watch item limit", async () => {
     const pro = await customer();
     const other = await customer();
@@ -643,6 +653,48 @@ describe('mndex_alerts', () => {
     await recordFinishedTick(db, TICK);
     expect(body(await call(pro, 'mndex_alerts'))).toMatchObject({ items_checked: 0, items_pending: 0 });
     expect(await db.prepare('SELECT checked_at FROM watch_items').first('checked_at')).toBeNull();
+  });
+
+  it('counts the items that wait for the next ingest run, and says so', async () => {
+    const pro = await customer();
+    await watch(pro, 'parcel_pin', 'EARLY');
+    await watch(pro, 'parcel_pin', 'LATE', { created_at: '2026-12-07T11:30:00Z' });
+    await recordFinishedTick(db, TICK);
+    const first = body(await call(pro, 'mndex_alerts'));
+    expect(first).toMatchObject({ items_checked: 1, items_pending: 0, items_waiting: 1 });
+    expect(first.notice).toContain('items_waiting');
+    expect(body(await call(pro, 'mndex_alerts'))).toMatchObject({ items_checked: 0, items_pending: 0, items_waiting: 2 });
+  });
+
+  it('matches a watched contractor name by its first words, like mndex_contractor_profile', async () => {
+    const pro = await customer();
+    await seedRecords();
+    await watch(pro, 'contractor_name', 'ACME');
+    await recordFinishedTick(db, TICK);
+    const { alerts } = body(await call(pro, 'mndex_alerts'));
+    expect(changesOf(alerts, 'contractor_name')).toEqual(['contract_award:new', 'license:status_changed', 'permit:new']);
+  });
+
+  it('alerts on a license number watched before numbers were upper-cased', async () => {
+    const pro = await customer();
+    await seedRecords();
+    await watch(pro, 'license_number', 'bc1');
+    await recordFinishedTick(db, TICK);
+    const { alerts } = body(await call(pro, 'mndex_alerts'));
+    expect(changesOf(alerts, 'license_number')).toEqual(['license:status_changed', 'permit:changed']);
+  });
+
+  it('matches a saved search city however St., St or Saint is written', async () => {
+    const pro = await customer();
+    const fresh = { ...PROVENANCE, first_seen_at: TICK, changed_at: TICK, city_name: 'St. Cloud' };
+    await insert('permits', { ...fresh, source_id: 'st-cloud-permits', source_record_id: 'S1', permit_number: 'S1', status: 'issued' });
+    await insert('opportunities', { ...fresh, source_id: 'st-cloud-bids', source_record_id: 'O1', title: 'Sweeping', status: 'open' });
+    await watch(pro, 'permit_search', '', { city: 'Saint Cloud' });
+    await watch(pro, 'bid_search', '', { city: 'ST CLOUD' });
+    await recordFinishedTick(db, TICK);
+    const { alerts } = body(await call(pro, 'mndex_alerts'));
+    expect(changesOf(alerts, 'permit_search')).toEqual(['permit:new']);
+    expect(changesOf(alerts, 'bid_search')).toEqual(['bid:new']);
   });
 
   it(`caps each item at ${CHANGES_PER_ITEM} changes and says there are more`, async () => {

@@ -1,3 +1,6 @@
+// A DLI license number as DLI writes it, so " bc001 " finds BC001.
+export const licenseKey = (number: string) => number.trim().toUpperCase();
+
 export interface LicenseRow {
   source_id: string;
   source_as_of: string | null;

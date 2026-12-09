@@ -367,7 +367,7 @@ describe('mndex_property_profile', () => {
     expect(await text({ state_pin: PIN_A, address: '1 Main St', city: 'Blaine' })).toEqual([
       { type: 'text', text: 'give either state_pin or address, not both' },
     ]);
-    expect(await text({})).toEqual([{ type: 'text', text: 'give either state_pin or address, not both' }]);
+    expect(await text({})).toEqual([{ type: 'text', text: 'give state_pin, or address with city' }]);
     expect(await text({ address: '1 Main St' })).toEqual([{ type: 'text', text: 'address and city go together' }]);
     expect(await text({ state_pin: PIN_A, city: 'Blaine' })).toEqual([{ type: 'text', text: 'address and city go together' }]);
     expect(await text({ address: '.,#', city: 'Blaine' })).toEqual([{ type: 'text', text: 'address or city has no letters or digits' }]);

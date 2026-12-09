@@ -7,6 +7,8 @@ export const SITE: CivicPlusSite = {
   id: SOURCE_ID,
   baseUrl: BASE_URL,
   agencyName: 'City of Blaine',
+  cityName: 'Blaine',
+  countyFips: '27003',
   // robots.txt sets Crawl-delay: 10.
   crawlDelayMs: 10_000,
   skip: () => false,

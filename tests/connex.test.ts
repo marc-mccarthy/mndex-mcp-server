@@ -262,6 +262,26 @@ describe('connex', () => {
     expect(await award(db, '90002')).toMatchObject({ awardee_name: null, awarded_on: '2026-05-04', bid_opened_on: null });
   });
 
+  it("stores the county of a county agency, and a city agency's city and its county when known", async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    const agency = (id: string, name: string) => {
+      (site.contracts[id] as { data: Detail }).data.agency = { name };
+    };
+    agency('90001', 'St. Louis County');
+    agency('90003', 'Wsb-consultant');
+    agency('90002', 'City of Bloomington');
+    agency('90004', 'City of Example');
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    const location = 'SELECT source_record_id, agency_id, city_name, county_fips FROM opportunities ORDER BY source_record_id';
+    expect(await rows(db, location)).toEqual([
+      { source_record_id: '90001', agency_id: 'county-st-louis', city_name: 'Example Township', county_fips: '27137' },
+      { source_record_id: '90002', agency_id: 'city-bloomington', city_name: 'Bloomington', county_fips: '27053' },
+      { source_record_id: '90003', agency_id: 'wsb-consultant', city_name: null, county_fips: null },
+      { source_record_id: '90004', agency_id: 'city-example', city_name: 'Example', county_fips: null },
+    ]);
+  });
+
   it('fills what it can from sparse contracts', async () => {
     const db = createTestDb();
     const site = fakeConnex();
@@ -342,6 +362,22 @@ describe('connex', () => {
     site.organization = { data: { id: 9001, name: 'Example Paving, Inc.', connex_id: null } };
     await ingestConnex(context(db, site.fetch, '2026-12-08T15:00:00Z', null));
     expect(await award(db, '90002')).toMatchObject({ awardee_name: 'Example Paving, Inc.', awardee_ref: '7001' });
+  });
+
+  it('treats a Connex id of 0 as no id, so unrelated contractors never share the key connex:0', async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    site.organization = { data: { id: 9001, name: 'New Look Contracting', connex_id: 0 } };
+    (site.contracts['90002'] as { data: Detail }).data.contractorId = 0;
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    expect(await award(db, '90002')).toMatchObject({ awardee_name: 'New Look Contracting', awardee_ref: null });
+    expect(await rows(db, 'SELECT shared_key FROM people_index')).toEqual([{ shared_key: null }]);
+
+    (site.contracts['90002'] as { data: Detail }).data.contractorId = 7001;
+    site.lists.awarded[0].award = '2026-05-05';
+    await ingestConnex(context(db, site.fetch, NEXT_DAY, null));
+    expect(await award(db, '90002')).toMatchObject({ awardee_ref: '7001' });
+    expect(await rows(db, 'SELECT shared_key FROM people_index')).toEqual([{ shared_key: 'connex:7001' }]);
   });
 
   it('pauses after its per-run contract limit and resumes the same pass', async () => {

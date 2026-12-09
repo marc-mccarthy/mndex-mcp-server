@@ -16,7 +16,7 @@ import {
   wordsKey,
 } from './live.js';
 import { DATE } from './meetings.js';
-import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 const STATUSES = ['planned', 'pending', 'active', 'completed', 'cancelled'] as const;
@@ -45,7 +45,12 @@ export const roadConstructionInput = fromJsonSchema<RoadConstructionArgs>({
       maxLength: 100,
       description: 'Words that must all appear in the work zone\'s roads, description or types of work, e.g. "bridge".',
     },
-    status: { type: 'string', enum: [...STATUSES], description: 'Work zone status; default every status.' },
+    status: {
+      type: 'string',
+      enum: [...STATUSES],
+      description:
+        'Work zone status; default every status. A zone the feed gives no status counts as planned before its start, completed after its end, else active.',
+    },
     from: { type: 'string', pattern: DATE, description: 'Only work zones still going on or after this date (YYYY-MM-DD).' },
     to: { type: 'string', pattern: DATE, description: 'Only work zones starting on or before this date (YYYY-MM-DD).' },
     ...NEAR_PROPERTIES,
@@ -135,8 +140,17 @@ function toWorkZone(feature: Feature, asOf: string): WorkZone | null {
   };
 }
 
+// About half the feed's zones carry no event_status; a status filter reads theirs from the dates: completed once the
+// end has passed, planned before the start, else active. A zone with no status and no start matches no status.
+function statusOf(zone: WorkZone, now: number): string | null {
+  if (zone.status !== null) return zone.status;
+  if (zone.ends_at !== null && Date.parse(zone.ends_at) <= now) return 'completed';
+  if (zone.starts_at === null) return null;
+  return Date.parse(zone.starts_at) > now ? 'planned' : 'active';
+}
+
 function matches(zone: WorkZone, args: RoadConstructionArgs): boolean {
-  if (args.status !== undefined && zone.status !== args.status) return false;
+  if (args.status !== undefined && statusOf(zone, Date.now()) !== args.status) return false;
   if (args.route !== undefined && !zone.road_names.some((road) => routeKey(road) === routeKey(args.route as string))) return false;
   if (args.from !== undefined && zone.ends_at !== null && dayOf(zone.ends_at) < args.from) return false;
   if (args.to !== undefined && zone.starts_at !== null && dayOf(zone.starts_at) > args.to) return false;
@@ -174,6 +188,8 @@ async function loadAnswer(env: Env, args: RoadConstructionArgs): Promise<Answer>
 
 export async function roadConstruction(env: Env, args: RoadConstructionArgs): Promise<CallToolResult> {
   if (halfPoint(args)) return errorResult('give latitude and longitude together');
+  const badDate = dateError({ from: args.from, to: args.to });
+  if (badDate !== null) return errorResult(badDate);
   const key = `road_construction|${JSON.stringify([
     args.route === undefined ? '' : routeKey(args.route),
     wordsKey(args.words),

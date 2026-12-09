@@ -1,8 +1,8 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
-import { normalizeName } from '../ingest/normalize.js';
-import { type LicenseRow, licenseFields } from './licenses.js';
-import { errorResult, failureResult, jsonResult, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { normalizeName, normalizePlace } from '../ingest/normalize.js';
+import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
+import { errorResult, failureResult, jsonResult, placeSql, wordPrefix } from './result.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface LookupLicenseArgs {
   license_number?: string;
@@ -33,7 +33,7 @@ export const lookupLicenseInput = fromJsonSchema<LookupLicenseArgs>({
       description: 'License type, exact, e.g. "Residential Contractors" or "Electrical".',
     },
     status: { type: 'string', enum: ['issued', 'expired', 'terminated', 'revoked', 'suspended'], description: 'License status.' },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: "City of the holder's address, exact name." },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the holder\'s address, e.g. "St. Paul".' },
     include_removed: {
       type: 'boolean',
       default: false,
@@ -71,7 +71,7 @@ function search(args: LookupLicenseArgs, norm: string | null): Search {
     norm !== null
       ? nameSearch(norm)
       : args.license_number !== undefined
-        ? { where: ['license_number = ?1'], values: [args.license_number.trim().toUpperCase()], matchedBy: "'license_number'" }
+        ? { where: ['license_number = ?1'], values: [licenseKey(args.license_number)], matchedBy: "'license_number'" }
         : { where: [], values: [], matchedBy: "'filters'" };
   const add = (clause: string, value: unknown) => {
     found.values.push(value);
@@ -79,7 +79,7 @@ function search(args: LookupLicenseArgs, norm: string | null): Search {
   };
   if (args.license_type !== undefined) add('license_type = ? COLLATE NOCASE', args.license_type);
   if (args.status !== undefined) add('status = ?', args.status);
-  if (args.city !== undefined) add('city = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) add(`${placeSql('city')} = ?`, normalizePlace(args.city));
   if (args.cursor !== undefined) add('license_number > ?', args.cursor);
   if (args.license_number === undefined && args.include_removed !== true) found.where.push('removed_at IS NULL');
   return found;
@@ -99,6 +99,7 @@ function refusal(args: LookupLicenseArgs): string | null {
   if (filters.every((value) => value === undefined)) {
     return 'give license_number, or at least one of name, license_type, status or city';
   }
+  if (args.city !== undefined && normalizePlace(args.city) === null) return 'city has no letters or digits';
   return null;
 }
 
@@ -122,6 +123,7 @@ export async function lookupLicense(db: D1Database, args: LookupLicenseArgs): Pr
     return jsonResult({
       ...(norm === null ? {} : { notice: NOTICE }),
       licenses: page.map(toLicense),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('licenses')))),
       next_cursor: nextCursor,
     });
   } catch (error) {

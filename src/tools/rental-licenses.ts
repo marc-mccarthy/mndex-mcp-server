@@ -1,9 +1,9 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { dollars, errorResult, failureResult, jsonResult, Query } from './result.js';
+import { dollars, errorResult, failureResult, jsonResult, Query, samePlace } from './result.js';
 import { nameSearch, type Search } from './search-business-licenses.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
 
@@ -51,6 +51,7 @@ export const rentalLicensesInput = fromJsonSchema<RentalLicensesArgs>({
   additionalProperties: false,
 });
 
+const RENTAL_SOURCES = sourcesOf('business_licenses').filter((id) => id !== 'mngeo-health-facilities');
 const NOTICE =
   'Licenses matched by name or address are possible matches, not proof of the same person or business; units are dropped from addresses.';
 // Most units first, licenses with no unit count last; units DESC puts NULL last and can read the (category, units, id) index.
@@ -96,7 +97,9 @@ function search(args: RentalLicensesArgs): Search | string {
     if (addressNorm === null) return 'address or city has no letters or digits';
     query.add('address_norm = ?', addressNorm);
   } else if (args.city !== undefined) {
-    query.add('city_name = ? COLLATE NOCASE', args.city);
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
   }
   if (args.state_pin !== undefined) query.add('state_pin = ?', args.state_pin);
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
@@ -158,6 +161,7 @@ export async function rentalLicenses(db: D1Database, args: RentalLicensesArgs): 
         ...toBusinessLicense(row, contacts),
         parcel: row.state_pin === null ? null : toParcel(parcelsByPin.get(row.state_pin)),
       })),
+      ...(await sourceStatus(db, whenEmpty(page, RENTAL_SOURCES))),
       next_cursor: results.length > limit ? `${last.units ?? ''}|${last.id}` : null,
     });
   } catch (error) {

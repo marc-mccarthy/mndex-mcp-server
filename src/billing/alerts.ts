@@ -1,4 +1,5 @@
-import { likePattern } from '../tools/result.js';
+import { licenseKey } from '../tools/licenses.js';
+import { likePattern, placeSql } from '../tools/result.js';
 import { type SourceRef, sourceRef } from '../tools/sources.js';
 
 export const WATCH_KINDS = ['license_number', 'contractor_name', 'parcel_pin', 'bid_search', 'permit_search'] as const;
@@ -56,7 +57,10 @@ const AWARDS = (match: string) => `SELECT 'contract_award' AS record, CASE WHEN 
   'agency_id', agency_id, 'awardee_name', awardee_name, 'award_dollars', award_cents / 100.0, 'awarded_on', awarded_on) AS data
   FROM contract_awards WHERE removed_at IS NULL AND changed_at > ?1 AND changed_at <= ?2 AND ${match}`;
 
-const PLACE = '(?4 IS NULL OR county_fips = ?4) AND (?5 IS NULL OR city_name = ?5 COLLATE NOCASE)';
+const PLACE = `(?4 IS NULL OR county_fips = ?4) AND (?5 IS NULL OR ${placeSql('city_name')} = ${placeSql('?5')})`;
+
+// The watched name (?3) as a column's whole name or its first words, as startsWithWords matches it in the tools.
+const NAMED = (column: string) => `(${column} = ?3 OR (${column} >= ?3 || ' ' AND ${column} < ?3 || '!'))`;
 
 const QUERIES: Record<WatchKind, string[]> = {
   license_number: [
@@ -64,9 +68,9 @@ const QUERIES: Record<WatchKind, string[]> = {
     PERMITS('(contractor_license_number = ?3 OR id IN (SELECT permit_id FROM permit_contacts WHERE license_number = ?3))'),
   ],
   contractor_name: [
-    LICENSE_EVENTS('(l.name_norm = ?3 OR l.dba_name_norm = ?3)'),
-    PERMITS('contractor_name_norm = ?3'),
-    AWARDS('awardee_name_norm = ?3'),
+    LICENSE_EVENTS(`(${NAMED('l.name_norm')} OR ${NAMED('l.dba_name_norm')})`),
+    PERMITS(NAMED('contractor_name_norm')),
+    AWARDS(NAMED('awardee_name_norm')),
   ],
   parcel_pin: [PARCELS('state_pin = ?3'), PERMITS('state_pin = ?3')],
   bid_search: [NEW_BIDS(`(?3 = '' OR title LIKE ?6 ESCAPE '\\' OR description LIKE ?6 ESCAPE '\\') AND ${PLACE}`)],
@@ -82,7 +86,9 @@ const isSearch = (kind: WatchKind) => kind === 'bid_search' || kind === 'permit_
 
 export function alertStatement(db: D1Database, item: WatchItem, from: string, to: string): D1PreparedStatement {
   const sql = `SELECT * FROM (${QUERIES[item.kind].join(' UNION ALL ')}) ORDER BY at DESC, record, change LIMIT ${CHANGES_PER_ITEM + 1}`;
-  const params = isSearch(item.kind) ? [from, to, item.value, item.county, item.city, likePattern(item.value)] : [from, to, item.value];
+  // Items added before watch_add upper-cased license numbers can hold a lower-case one.
+  const value = item.kind === 'license_number' ? licenseKey(item.value) : item.value;
+  const params = isSearch(item.kind) ? [from, to, value, item.county, item.city, likePattern(value)] : [from, to, value];
   return db.prepare(sql).bind(...params);
 }
 

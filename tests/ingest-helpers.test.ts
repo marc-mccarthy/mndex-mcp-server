@@ -13,6 +13,8 @@ import {
   monthDateToIso,
   normalizeAddress,
   normalizeName,
+  normalizePlace,
+  renormalizeAddress,
   usDateTimeToIso,
   usDateToIso,
 } from '../src/ingest/normalize.js';
@@ -40,6 +42,73 @@ describe('normalize', () => {
     expect(normalizeName('ACME CO')).toBe('ACME');
     expect(normalizeName('...')).toBeNull();
     expect(normalizeName(null)).toBeNull();
+  });
+
+  it('drops a leading or trailing THE and every business suffix', () => {
+    expect(normalizeName('SNELLING CO, THE')).toBe('SNELLING');
+    expect(normalizeName('The Snelling Company')).toBe('SNELLING');
+    expect(normalizeName('THE GARDENS AT FOLEY LLC')).toBe('GARDENS AT FOLEY');
+    expect(normalizeName('Acme Co., Inc.')).toBe('ACME');
+    expect(normalizeName('Veit & Company, Inc.')).toBe('VEIT');
+    expect(normalizeName('Theatre Company')).toBe('THEATRE');
+    expect(normalizeName('Gardens of the West')).toBe('GARDENS OF THE WEST');
+    expect(normalizeName('THE')).toBe('THE');
+    expect(normalizeName('The Company')).toBe('COMPANY');
+  });
+
+  it('joins single-letter initials, so dotted and spaced initials match', () => {
+    expect(normalizeName('C.S. McCrossan Construction, Inc.')).toBe('CS MCCROSSAN CONSTRUCTION');
+    expect(normalizeName('C. S. McCrossan Construction, Inc.')).toBe('CS MCCROSSAN CONSTRUCTION');
+    expect(normalizeName('A B C Electric')).toBe('ABC ELECTRIC');
+    expect(normalizeName('Jane Q Sample')).toBe('JANE Q SAMPLE');
+    expect(normalizeName('Christopher W A Ludens')).toBe('CHRISTOPHER W A LUDENS');
+    expect(normalizeName('A. B. C.')).toBe('ABC');
+    expect(normalizeName('J & J Plumbing')).toBe('J AND J PLUMBING');
+  });
+
+  it('gives place names one form, with ST and ST. as SAINT', () => {
+    for (const city of ['St. Paul', 'St Paul', 'Saint Paul', 'ST. PAUL', ' st.paul ']) expect(normalizePlace(city)).toBe('SAINT PAUL');
+    expect(normalizePlace('ST. LOUIS PARK')).toBe('SAINT LOUIS PARK');
+    expect(normalizePlace('North St. Paul')).toBe('NORTH SAINT PAUL');
+    expect(normalizePlace('Lake St. Croix Beach')).toBe('LAKE SAINT CROIX BEACH');
+    expect(normalizePlace('St. Louis')).toBe('SAINT LOUIS');
+    expect(normalizePlace('Maple  Grove ')).toBe('MAPLE GROVE');
+    expect(normalizePlace(' . ')).toBeNull();
+    expect(normalizePlace(null)).toBeNull();
+  });
+
+  it('drops the unit from an address and folds its city', () => {
+    expect(normalizeAddress('8888 Xylite St NE # 140', 'Blaine')).toBe('8888 XYLITE ST NE|BLAINE');
+    expect(normalizeAddress('1000 Nicollet Mall #2ND FL', 'Minneapolis')).toBe('1000 NICOLLET MALL|MINNEAPOLIS');
+    expect(normalizeAddress('1000 NICOLLET MALL 2ND FL', 'Minneapolis')).toBe('1000 NICOLLET MALL|MINNEAPOLIS');
+    expect(normalizeAddress('7400 Metro Blvd Ste 150', 'Edina')).toBe('7400 METRO BLVD|EDINA');
+    expect(normalizeAddress('3109 Florida Ave S', 'St. Louis Park')).toBe('3109 FLORIDA AVE S|SAINT LOUIS PARK');
+    for (const unit of ['Suite #200', 'Apt #4', 'Unit # 2']) {
+      expect(normalizeAddress(`100 Main St ${unit}`, 'Minneapolis')).toBe('100 MAIN ST|MINNEAPOLIS');
+    }
+    for (const unit of ['Apt 3', 'Unit 2', 'Suite 200', 'Ste. 200', 'Fl 2', 'Floor 3', 'Rm 100', 'Bldg B', 'Lot 12', 'Apartment 4B']) {
+      expect(normalizeAddress(`55 5th St E, ${unit}`, 'Saint Paul')).toBe('55 5TH ST E|SAINT PAUL');
+    }
+  });
+
+  it('keeps street words that only look like a unit', () => {
+    expect(normalizeAddress('100 Unit Ave', 'Example')).toBe('100 UNIT AVE|EXAMPLE');
+    expect(normalizeAddress('100 W Unit St', 'Example')).toBe('100 W UNIT ST|EXAMPLE');
+    expect(normalizeAddress('100 Main St Apt', 'Example')).toBe('100 MAIN ST APT|EXAMPLE');
+    expect(normalizeAddress('12 2nd Fl', 'Example')).toBe('12 2ND FL|EXAMPLE');
+    expect(normalizeAddress('#5 Main St', 'Example')).toBe('5 MAIN ST|EXAMPLE');
+    expect(normalizeAddress('County Road 42 Unit 5', 'Example')).toBe('COUNTY RD 42|EXAMPLE');
+  });
+
+  it('brings a stored address_norm to the current rules, finding a # unit from the raw address', () => {
+    expect(renormalizeAddress('8888 XYLITE ST NE 140|BLAINE', '8888 Xylite St NE # 140')).toBe('8888 XYLITE ST NE|BLAINE');
+    expect(renormalizeAddress('445 MINNESOTA ST STE 1312|SAINT PAUL', '445 MINNESOTA ST STE 1312')).toBe('445 MINNESOTA ST|SAINT PAUL');
+    expect(renormalizeAddress('1900 CENTRACARE CIR|ST CLOUD', '1900 CENTRACARE CIR, #1, ST CLOUD, MN 56303')).toBe(
+      '1900 CENTRACARE CIR|SAINT CLOUD',
+    );
+    expect(renormalizeAddress('10 MAIN ST 4|ST. PAUL', null)).toBe('10 MAIN ST 4|SAINT PAUL');
+    expect(renormalizeAddress('1 MAIN ST', '1 Main St')).toBe('1 MAIN ST');
+    expect(renormalizeAddress('1 MAIN ST|', '1 Main St')).toBe('1 MAIN ST|');
   });
 
   it('tells business names by their suffix', () => {

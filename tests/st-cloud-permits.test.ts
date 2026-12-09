@@ -328,7 +328,7 @@ describe('parseReport', () => {
     expect(toPermit(rows[0])).toMatchObject({ valuation_cents: 0, work_type: 'In Ground', sub_type: 'Pool' });
     expect(toPermit(rows[1])).toMatchObject({
       description: 'Moved from 4200 Example St. (Old School)',
-      address_norm: '315 19 1/2 AVE N|ST CLOUD',
+      address_norm: '315 19 1/2 AVE N|SAINT CLOUD',
     });
   });
 
@@ -393,7 +393,7 @@ describe('toPermit', () => {
       applied_on: '2098-12-15',
       issued_on: '2099-01-05',
       address: '100 EXAMPLE AVE S, ST CLOUD, MN 56301',
-      address_norm: '100 EXAMPLE AVE S|ST CLOUD',
+      address_norm: '100 EXAMPLE AVE S|SAINT CLOUD',
       valuation_cents: 120_000_000,
       contractor_name: 'EXAMPLE BUILDERS INC',
       contractor_name_norm: normalizeName('EXAMPLE BUILDERS INC'),
@@ -405,9 +405,9 @@ describe('toPermit', () => {
       contractor_name: null,
       contractor_name_norm: null,
       valuation_cents: 5_000_000,
-      address_norm: '200 SAMPLE ST N|ST CLOUD',
+      address_norm: '200 SAMPLE ST N|SAINT CLOUD',
     });
-    expect(toPermit(FIXTURE_ROWS[3])).toMatchObject({ address_norm: '400 FAKE LN|ST CLOUD', work_type: null, valuation_cents: null });
+    expect(toPermit(FIXTURE_ROWS[3])).toMatchObject({ address_norm: '400 FAKE LN|SAINT CLOUD', work_type: null, valuation_cents: null });
     expect(toPermit(row({ address: 'PARK ST, ST CLOUD, MN 56301' }))).toMatchObject({ address_norm: null });
     expect(toPermit(row({}))).toMatchObject({ address: null, address_norm: null, applied_on: null, description: null, permit_type: null });
   });

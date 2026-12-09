@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE, meetingPage, meetingQuery } from './meetings.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult } from './result.js';
+import { sourceStatus, whenEmpty } from './sources.js';
 
 export interface BillHearingsArgs {
   bill: string;
@@ -36,6 +37,8 @@ export const billHearingsInput = fromJsonSchema<BillHearingsArgs>({
 });
 
 export async function billHearings(db: D1Database, args: BillHearingsArgs): Promise<CallToolResult> {
+  const badDate = dateError({ from: args.from });
+  if (badDate !== null) return errorResult(badDate);
   const query = meetingQuery(args.cursor);
   if (typeof query === 'string') return errorResult(query);
   const [, chamber, number] = BILL.exec(args.bill) as RegExpExecArray;
@@ -48,7 +51,8 @@ export async function billHearings(db: D1Database, args: BillHearingsArgs): Prom
   query.add(`id IN (SELECT meeting_id FROM meeting_bills WHERE ${bills.join(' AND ')})`, ...values);
   if (args.from !== undefined) query.add('meeting_date >= ?', args.from);
   try {
-    return jsonResult(await meetingPage(db, query, args.limit ?? 25));
+    const answer = await meetingPage(db, query, args.limit ?? 25);
+    return jsonResult({ ...answer, ...(await sourceStatus(db, whenEmpty(answer.meetings, ['leg-schedule']))) });
   } catch (error) {
     return failureResult('bill_hearings', error);
   }

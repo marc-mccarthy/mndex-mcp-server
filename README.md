@@ -35,12 +35,14 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 
 ### Tools
 
-Every record comes with its source name, link and as-of date. Name matches are marked as possible matches.
+Every record comes with its source name, link and as-of date. Name matches are marked as possible matches. City and
+county names match however they are written (St. Paul, St Paul or Saint Paul). An answer with no records says which of
+its sources have not finished loading, are partway through a pass or failed on their last run.
 
 | Tool                                                                                                                         | Answers                                                                                                |
 | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `mndex_status`                                                                                                               | Version, database health, and each source's last load, next load, skipped records and last error       |
-| `mndex_new_bids`, `mndex_search_bids`                                                                                        | Bids and RFPs: new since a date, or searched by agency, place, category, words, status or due date     |
+| `mndex_status`                                                                                                               | Version, database health, and each source's last load, pass, next load, skips and last error           |
+| `mndex_new_bids`, `mndex_search_bids`                                                                                        | Bids and RFPs: new since a date (open ones unless asked), or searched by agency, place, words, status  |
 | `mndex_contract_awards_for`, `mndex_state_contracts`, `mndex_vendor_payments`                                                | Who won contracts, state agency contracts, and what the state paid each payee                          |
 | `mndex_license_changes`, `mndex_lookup_license`                                                                              | DLI contractor licenses: added, changed, lapsed or disciplined since a date; look up by number or name |
 | `mndex_contractor_profile`, `mndex_business_profile`                                                                         | One contractor or business: licenses, permits, awards, bids, payments, environmental sites             |
@@ -91,8 +93,8 @@ By hand:
   report written to `<file>`.
 - `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:smoke`: home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
-- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, next due
-  time, skipped records and last error. The home page shows each source's as-of date.
+- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, whether
+  it is partway through a pass, next due time, skipped records and last error. The home page shows each source's as-of date.
 
 ### Logs
 
@@ -144,6 +146,29 @@ pnpm lint && pnpm typecheck && pnpm typecheck:tests
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
 found (`docs/endpoint-tracker.html`).
+
+### Eval suite
+
+`evals/questions.json` holds about 220 questions a customer might ask, each with the tool call that answers it and
+what the answer should contain. `pnpm eval` runs them all, one at a time, and writes every answer with a pass or
+fail for its checks to a results file, so a reviewer can read the answers. Against the local copy, start
+`pnpm local:serve`, sign up at `http://127.0.0.1:8787/signup` and copy the key, then make that customer Business
+(the Free plan allows 25 calls a day):
+
+```sh
+pnpm exec wrangler d1 execute DB --local --persist-to .wrangler/local-live --config .wrangler/local-serve.wrangler.json \
+  --command "UPDATE customers SET plan='business' WHERE email='<your email>'"
+MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.json evals/results/local.json
+```
+
+Against production, take the key from the `OWNER_API_KEY` field of the `MNdex` 1Password item:
+
+```sh
+MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp EVAL_API_KEY="$(op read 'op://MNdex/MNdex/OWNER_API_KEY')" \
+  pnpm eval evals/questions.json evals/results/production.json
+```
+
+Results go in `evals/results/`, with a summary (passed and failed, by tool and by kind) at the top.
 
 ## License
 

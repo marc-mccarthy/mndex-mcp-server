@@ -95,6 +95,8 @@ describe('apple-valley-bids', () => {
         source_id: SOURCE_ID,
         source_record_id: '901',
         agency_id: 'city-apple-valley',
+        city_name: 'Apple Valley',
+        county_fips: '27037',
         title: 'Example Fairway Mower',
         description:
           'ADVERTISEMENT FOR BIDS CITY OF EXAMPLE VALLEY, MINNESOTA Sealed bids will be received until 2:00 p.m., (CST) Monday, December 7, 2099, at the office of the City Clerk...',

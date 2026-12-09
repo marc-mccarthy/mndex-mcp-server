@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { type Bid, bidsBody, callTool, dbWithBids, failingDb, titles } from './bid-rows.js';
 
 const search = (db: D1Database, args: Record<string, unknown>) => callTool(db, 'mndex_search_bids', args);
@@ -58,6 +58,34 @@ describe('mndex_search_bids', () => {
       { source_record_id: 'y', first_seen_at: SEEN, title: 'Other', due_at: '2026-12-11T20:00:00Z' },
     ]);
     expect(titles(await search(db, { agency: 'Anoka County' }))).toEqual(['Anoka tires']);
+  });
+
+  it('finds a city or county agency by its bare name, with St. and Saint alike', async () => {
+    const bid = (title: string, agency_id: string): Bid => ({ source_record_id: title, first_seen_at: SEEN, title, agency_id });
+    const db = await dbWithBids([
+      bid('Bloomington paving', 'city-bloomington'),
+      bid('Dakota salt', 'county-dakota'),
+      bid('St. Cloud sweeping', 'city-st-cloud'),
+      bid('St. Louis plowing', 'county-st-louis'),
+      bid('SPPS roofs', 'saint-paul-public-schools'),
+    ]);
+    expect(titles(await search(db, { agency: 'Bloomington' }))).toEqual(['Bloomington paving']);
+    expect(titles(await search(db, { agency: 'dakota' }))).toEqual(['Dakota salt']);
+    expect(titles(await search(db, { agency: 'City of Saint Cloud' }))).toEqual(['St. Cloud sweeping']);
+    expect(titles(await search(db, { agency: 'Saint Louis County' }))).toEqual(['St. Louis plowing']);
+    expect(titles(await search(db, { agency: 'St. Paul Public Schools' }))).toEqual(['SPPS roofs']);
+  });
+
+  it('flags a bid whose due time has passed, whatever its status says', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-12T00:00:00Z'));
+    const bids = bidsBody(await search(await dbWithBids(SAMPLE), { status: 'open' })).bids;
+    vi.useRealTimers();
+    expect(bids.map((bid) => [bid.title, bid.past_due])).toEqual([
+      ['Sidewalk repair', true],
+      ['Mill and overlay', false],
+      ['Open, date in prose', false],
+    ]);
   });
 
   it('pages with next_cursor', async () => {

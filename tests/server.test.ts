@@ -79,12 +79,13 @@ describe('mndex_status', () => {
     expect(result.content).toEqual(statusText('ok'));
   });
 
-  it("reports when the last hourly load finished, and each source's freshness, last error and skipped records", async () => {
+  it("reports when the last hourly load finished, and each source's freshness, pass, last error and skipped records", async () => {
     const DB = createTestDb();
     await DB.prepare("INSERT INTO ingest_ticks (id, finished_tick_at) VALUES (1, '2026-12-07T10:00:00Z')").run();
     await DB.prepare(
-      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning)
-       VALUES ('dli-licenses', '{}', '2026-12-07T10:00:00Z', '2026-12-06T10:00:00Z', 'HTTP 503', 12, 2, '2 skipped; the first: x')`,
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at, last_error, rows_changed, rows_skipped, last_warning,
+         in_pass)
+       VALUES ('dli-licenses', '{}', '2026-12-07T10:00:00Z', '2026-12-06T10:00:00Z', 'HTTP 503', 12, 2, '2 skipped; the first: x', 1)`,
     ).run();
     const { result } = await callStatus({ DB } as Env);
     expect(result.isError).toBe(false);
@@ -95,6 +96,7 @@ describe('mndex_status', () => {
           {
             source_id: 'dli-licenses',
             last_success_at: '2026-12-06T10:00:00Z',
+            in_pass: true,
             next_due_at: '2026-12-07T10:00:00Z',
             last_error: 'HTTP 503',
             rows_changed: 12,

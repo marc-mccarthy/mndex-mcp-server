@@ -183,6 +183,7 @@ interface Section {
 
 interface Profile {
   notice: string;
+  source_status?: unknown;
   business_licenses: Section;
   contracts: Section;
   payments: Section;
@@ -317,7 +318,8 @@ describe('mndex_business_profile', () => {
 
   it('returns empty sections for a name nothing has', async () => {
     const profile = body(await call(await seed(), { name: 'Nobody Here' }));
-    for (const section of Object.values(profile).filter((value) => typeof value !== 'string') as Section[]) {
+    const { source_status: _, ...rest } = profile;
+    for (const section of Object.values(rest).filter((value) => typeof value !== 'string') as Section[]) {
       expect(section).toEqual({ items: [], more: false });
     }
   });

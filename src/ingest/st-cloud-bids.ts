@@ -7,6 +7,8 @@ export const SITE: CivicPlusSite = {
   id: SOURCE_ID,
   baseUrl: BASE_URL,
   agencyName: 'City of St. Cloud',
+  cityName: 'St. Cloud',
+  countyFips: '27145',
   // robots.txt sets Crawl-delay: 10.
   crawlDelayMs: 10_000,
   skip: () => false,

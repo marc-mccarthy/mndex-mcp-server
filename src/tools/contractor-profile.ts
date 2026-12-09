@@ -1,8 +1,8 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
-import { type LicenseRow, licenseFields } from './licenses.js';
-import { dollars, errorResult, failureResult, jsonResult } from './result.js';
-import { sourceRef } from './sources.js';
+import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
+import { dollars, errorResult, failureResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
+import { emptySectionSources, sourceRef, sourceStatus } from './sources.js';
 
 export interface ContractorProfileArgs {
   license_number?: string;
@@ -13,8 +13,13 @@ export interface ContractorProfileArgs {
 export const contractorProfileInput = fromJsonSchema<ContractorProfileArgs>({
   type: 'object',
   properties: {
-    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number, exact, e.g. "BC123456".' },
-    name: { type: 'string', minLength: 2, maxLength: 200, description: 'Contractor or business name; matches are possible matches.' },
+    license_number: { type: 'string', minLength: 1, maxLength: 50, description: 'DLI license number, e.g. "BC123456".' },
+    name: {
+      type: 'string',
+      minLength: 2,
+      maxLength: 200,
+      description: 'Contractor or business name. Matches the whole name or its first words; matches are possible matches.',
+    },
     limit: { type: 'integer', minimum: 1, maximum: 25, default: 10, description: 'Most rows per section.' },
   },
   additionalProperties: false,
@@ -95,9 +100,9 @@ function findLicenses(db: D1Database, args: ContractorProfileArgs, norm: string 
   }
   return rows<LicenseRow>(
     db,
-    `SELECT * FROM licenses WHERE name_norm = ?1 OR dba_name_norm = ?1
+    `SELECT * FROM licenses WHERE ${startsWithWords('name_norm')} OR ${startsWithWords('dba_name_norm')}
       ORDER BY removed_at IS NOT NULL, status <> 'issued', license_number`,
-    [norm],
+    [...wordPrefix(norm as string), ...wordPrefix(norm as string)],
     limit,
   );
 }
@@ -163,19 +168,26 @@ function toBid(row: BidRow) {
   };
 }
 
+// A name the caller gave matches whole names or their first words; the names of a license found by number match whole.
+function nameMatch(column: string, norm: string | null, licenses: LicenseRow[]): [string, unknown[]] {
+  if (norm !== null) return [startsWithWords(column), wordPrefix(norm)];
+  const names = new Set<string>();
+  for (const license of licenses) {
+    if (license.name_norm !== null) names.add(license.name_norm);
+    if (license.dba_name_norm !== null) names.add(license.dba_name_norm);
+  }
+  return [inList(column), [JSON.stringify([...names])]];
+}
+
 async function profile(db: D1Database, args: ContractorProfileArgs, norm: string | null, limit: number) {
   const licenses = await findLicenses(db, args, norm, limit);
   const numbers = JSON.stringify(
     args.license_number !== undefined ? [args.license_number] : licenses.items.map((license) => license.license_number),
   );
-  const names = new Set<string>(norm === null ? [] : [norm]);
-  if (args.license_number !== undefined) {
-    for (const license of licenses.items) {
-      if (license.name_norm !== null) names.add(license.name_norm);
-      if (license.dba_name_norm !== null) names.add(license.dba_name_norm);
-    }
-  }
-  const nameList = JSON.stringify([...names]);
+  const named = (column: string) => nameMatch(column, norm, licenses.items);
+  const [permitName, permitNames] = named('contractor_name_norm');
+  const [awardName, awardNames] = named('awardee_name_norm');
+  const [bidName, bidNames] = named('b.bidder_name_norm');
   const [events, permits, awards, bids] = await Promise.all([
     db
       .prepare(`SELECT * FROM license_events WHERE ${inList('license_number')} ORDER BY observed_at DESC, id DESC`)
@@ -187,16 +199,16 @@ async function profile(db: D1Database, args: ContractorProfileArgs, norm: string
           OR id IN (SELECT permit_id FROM permit_contacts WHERE ${inList('license_number')})) AS by_license
         FROM permits WHERE removed_at IS NULL AND (${inList('contractor_license_number')}
           OR id IN (SELECT permit_id FROM permit_contacts WHERE ${inList('license_number')})
-          OR ${inList('contractor_name_norm')})
+          OR ${permitName})
         ORDER BY COALESCE(issued_on, applied_on) DESC, id DESC`,
-      [numbers, numbers, numbers, numbers, nameList],
+      [numbers, numbers, numbers, numbers, ...permitNames],
       limit,
     ),
     rows<AwardRow>(
       db,
-      `SELECT * FROM contract_awards WHERE removed_at IS NULL AND ${inList('awardee_name_norm')}
+      `SELECT * FROM contract_awards WHERE removed_at IS NULL AND ${awardName}
         ORDER BY COALESCE(awarded_on, bid_opened_on) DESC, id DESC`,
-      [nameList],
+      awardNames,
       limit,
     ),
     rows<BidRow>(
@@ -207,16 +219,26 @@ async function profile(db: D1Database, args: ContractorProfileArgs, norm: string
           COALESCE(a.source_as_of, o.source_as_of) AS source_as_of, COALESCE(a.fetched_at, o.fetched_at) AS fetched_at
         FROM award_bidders b LEFT JOIN contract_awards a ON a.id = b.award_id
           LEFT JOIN opportunities o ON o.id = b.opportunity_id
-        WHERE ${inList('b.bidder_name_norm')} AND COALESCE(a.removed_at, o.removed_at) IS NULL
+        WHERE ${bidName} AND COALESCE(a.removed_at, o.removed_at) IS NULL
         ORDER BY bid_on DESC, b.id DESC`,
-      [nameList],
+      bidNames,
       limit,
     ),
   ]);
   const byNumber = args.license_number !== undefined;
   const licenseMatch = byNumber ? 'license_number' : 'license_number_of_possible_match';
+  const status = await sourceStatus(
+    db,
+    emptySectionSources([
+      [licenses, ['licenses']],
+      [permits, ['permits']],
+      [awards, ['contract_awards']],
+      [bids, ['contract_awards', 'opportunities']],
+    ]),
+  );
   return {
     notice: NOTICE,
+    ...status,
     licenses: {
       items: licenses.items.map((row) => toLicense(row, byNumber ? 'license_number' : 'name', events.results)),
       more: licenses.more,
@@ -228,13 +250,15 @@ async function profile(db: D1Database, args: ContractorProfileArgs, norm: string
 }
 
 export async function contractorProfile(db: D1Database, args: ContractorProfileArgs): Promise<CallToolResult> {
-  if ((args.license_number === undefined) === (args.name === undefined)) {
+  if (args.license_number === undefined && args.name === undefined) return errorResult('give license_number or name');
+  if (args.license_number !== undefined && args.name !== undefined) {
     return errorResult('give either license_number or name, not both');
   }
   const norm = args.name === undefined ? null : normalizeName(args.name);
   if (args.name !== undefined && norm === null) return errorResult('name has no letters or digits');
   try {
-    return jsonResult(await profile(db, args, norm, args.limit ?? 10));
+    const given = args.license_number === undefined ? args : { ...args, license_number: licenseKey(args.license_number) };
+    return jsonResult(await profile(db, given, norm, args.limit ?? 10));
   } catch (error) {
     return failureResult('contractor_profile', error);
   }

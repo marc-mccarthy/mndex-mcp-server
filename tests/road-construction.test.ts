@@ -110,6 +110,32 @@ describe('mndex_road_construction', () => {
     expect(ids(await call(db, { latitude: 44.7, longitude: -93.2 }))).toEqual(['CARSx-900002-1']);
   });
 
+  it('matches a status filter by its dates for a work zone the feed gives no status', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-09T12:00:00Z') });
+    const zone = (id: string, start_date: string | null, end_date: string | null) => ({
+      id,
+      type: 'Feature',
+      properties: { start_date, end_date },
+      geometry: null,
+    });
+    mockFetch(
+      json({
+        features: [
+          zone('NOW', '2026-12-01T06:00:00Z', '2026-12-20T23:00:00Z'),
+          zone('OPEN-ENDED', '2026-12-01T06:00:00Z', null),
+          zone('LATER', '2026-12-15T06:00:00Z', '2026-12-20T23:00:00Z'),
+          zone('DONE', null, '2026-12-01T23:00:00Z'),
+          BARE,
+        ],
+      }),
+    );
+    const db = createTestDb();
+    expect(ids(await call(db, { status: 'active' }))).toEqual(['NOW', 'OPEN-ENDED']);
+    expect(ids(await call(db, { status: 'planned' }))).toEqual(['LATER']);
+    expect(ids(await call(db, { status: 'completed' }))).toEqual(['DONE']);
+    expect(ids(await call(db, { status: 'pending' }))).toEqual([]);
+  });
+
   it('pages with next_cursor', async () => {
     mockFetch(json(FEED));
     const db = createTestDb();

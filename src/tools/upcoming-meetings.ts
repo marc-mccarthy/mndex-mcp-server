@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE, meetingPage, meetingQuery } from './meetings.js';
-import { errorResult, failureResult, jsonResult, likePattern, type Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, type Query, samePlace } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface UpcomingMeetingsArgs {
   from?: string;
@@ -38,6 +39,8 @@ export const upcomingMeetingsInput = fromJsonSchema<UpcomingMeetingsArgs>({
 const minnesotaToday = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
 
 function filters(args: UpcomingMeetingsArgs, today: string): Query | string {
+  const badDate = dateError({ from: args.from, to: args.to });
+  if (badDate !== null) return badDate;
   const query = meetingQuery(args.cursor);
   if (typeof query === 'string') return query;
   query.add('meeting_date >= ?', args.from ?? today);
@@ -49,7 +52,11 @@ function filters(args: UpcomingMeetingsArgs, today: string): Query | string {
   }
   if (args.chamber !== undefined) query.add('chamber = ?', args.chamber);
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
-  if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) {
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
+  }
   return query;
 }
 
@@ -57,7 +64,8 @@ export async function upcomingMeetings(db: D1Database, args: UpcomingMeetingsArg
   const query = filters(args, minnesotaToday());
   if (typeof query === 'string') return errorResult(query);
   try {
-    return jsonResult(await meetingPage(db, query, args.limit ?? 25));
+    const answer = await meetingPage(db, query, args.limit ?? 25);
+    return jsonResult({ ...answer, ...(await sourceStatus(db, whenEmpty(answer.meetings, sourcesOf('meetings')))) });
   } catch (error) {
     return failureResult('upcoming_meetings', error);
   }

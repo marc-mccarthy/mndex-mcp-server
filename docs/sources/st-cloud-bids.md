@@ -1,6 +1,6 @@
 # City of St. Cloud Bid Postings
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-08
 
 The City of St. Cloud posts its bids and RFPs in a CivicPlus Bids module ("Bid Postings") on its own site: 311
 list rows (250 bids) on 2026-12-06 (2012 to 12/4/2026), none open, 1 marked Awarded and the rest Closed. Categories: City
@@ -52,4 +52,4 @@ more than one category and are listed once per category. Incremental: the all-bi
 `docs/sources/washington-county-bids.md`), runs daily with the 10-second crawl delay, so the first load of 250
 bids takes about 7 hourly ticks. A bid listed under several categories is read once, with the category of its
 first listing until its detail page names its own. The `Bid Number` row goes to `agency_number`; the
-`QuestCDN project number` in the description goes to `questcdn_id`. No awards are read.
+`QuestCDN project number` in the description goes to `questcdn_id`. Each bid is stored with `city_name` St. Cloud and `county_fips` 27145 (Stearns), the county most of the city lies in; parts lie in Benton and Sherburne. No awards are read.

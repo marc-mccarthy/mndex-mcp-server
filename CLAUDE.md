@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-12-06 · Last updated: 2026-12-08
+Created: 2026-12-06 · Last updated: 2026-12-09
 
 Minnesota public records MCP server. A Cloudflare Worker serves MCP over Streamable HTTP at `/mcp`
 and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to this file.
@@ -22,7 +22,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports when the
-  last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
+  last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, whether a pass is in progress, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
   `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts`, `mndex_alert_webhook` and `mndex_alert_email`
@@ -30,12 +30,17 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/tools/`: one `<name>.ts` handler per tool (input as JSON Schema through `fromJsonSchema`, paging with
   `next_cursor`); `bids.ts` holds the bid filters and row shape both bid tools share; `permits.ts` holds the
   permit row shape and its contacts lookup; `licenses.ts` holds the license row shape and fields; `business-licenses.ts`
-  holds the business license row shape and its contacts lookup; `meetings.ts` holds the meeting row shape, its bills
+  holds the business license row shape, its contacts lookup and the type words filter (`addTypeWords`: "on-sale" finds "On Sale"); `meetings.ts` holds the meeting row shape, its bills
   lookup and the `(meeting_date, id)` paging both meeting tools share; `result.ts`
   builds results and errors (`failureResult` logs a failure and shows the caller only a `ToolError`'s message, else a
-  generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars` and the whole-words name match
-  (`wordPrefix`, `startsWithWords`); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
-  must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `live.ts` holds the live
+  generic database message, so D1 and SQL text never reach callers) and holds the `Query` filter builder, `dollars`, the whole-words name match
+  (`wordPrefix`, `startsWithWords`), the date check every date input goes through (`dateError`: 2026-13-01 is refused)
+  and the city and county match (`samePlace`: `placeSql` is `normalizePlace` in SQL, so "St. Cloud" in a stored
+  column matches "Saint Cloud"); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
+  must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `TABLE_SOURCES` lists the
+  sources that fill each table (every ingested source is in one), and `sourceStatus` gives an answer, or a profile's
+  empty sections, with no records a `source_status` naming each of its sources that never finished a load, is mid-pass
+  (`in_pass`) or last failed, from `ingest_state`. `live.ts` holds the live
   tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
   `live_cache` answers (`cachedAnswer`), the point-and-radius and paging inputs, distance, route and words matching
   and offset paging (`livePage`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call
@@ -79,7 +84,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
   failed save also backs it off), then marks the tick finished and
-  runs `pushAlerts` and `emailAlerts` in the remaining query budget; a source whose result or error cannot be saved
+  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
   20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source
@@ -95,9 +100,12 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
   per code; glyph widths split one string's table cells at em-wide gaps, give each string's width and advance the
   next string; each item has its font size; rotated pages are turned upright) and groups it into lines; `normalize.ts` holds
-  `name_norm`, `address_norm`, dates and `content_hash`; `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
+  `name_norm` (`normalizeName`), place names (`normalizePlace`), `address_norm` (`normalizeAddress`), dates and
+  `content_hash`; `renormalize.ts` (`renormalizeStored`, run last in each tick) brings stored `*_norm` columns up to
+  new rules in pages; loaders hash their `*_norm` columns, so a normalization change moves `changed_at` once on each
+  row's next rewrite and should ship before customers have watch items, or with a plan for them; `counties.ts` holds Minnesota's 87 county FIPS codes (`countyFipsForAgency`); `parcel-layer.ts` reads any ArcGIS parcel layer in the GAC
   standard (`metrogis-parcels`, `open-parcels`); `civicplus-bids.ts` reads a CivicPlus Bids module (`bids.aspx`)
-  with the site's crawl delay, its `Bid Number` row and QuestCDN id, plus an optional per-site bid number and award
+  with the site's crawl delay, its `Bid Number` row and QuestCDN id, each site's city and county, plus an optional per-site bid number and award
   parser (`washington-county-bids`, `maple-grove-bids`, `lakeville-bids`, `blaine-bids`, `st-cloud-bids`, `apple-valley-bids`);
   `energov-permits.ts` reads a Tyler EnerGov Self Service permit search, with each permit's detail and contacts, from
   a per-site host, tenant and county (`saint-paul-permits`, `shakopee-permits`, `cottage-grove-permits`);
@@ -121,6 +129,12 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   last 3 hours, no source with a `last_error`), written as a report to `<file>`; exit 1 when it finds problems.
   `.github/workflows/production-check.yml` runs it daily and keeps one open `production-check` issue, assigned to the
   owner, while problems last.
+- `scripts/eval.mjs` (`pnpm eval <questions.json> <results.json>`): runs each case in `evals/questions.json`, in
+  order, against `MCP_URL` (https, or http on loopback) with `Authorization: Bearer $EVAL_API_KEY`, and writes a
+  summary plus every answer (up to 20,000 characters) and its checks (`error`, `min_results`, `contains`) to
+  `evals/results/<name>.json`. A case with `"key": false` runs without the key; an arg
+  `{"$from": "<case id>", "path": "<dot path>"}` takes a value from an earlier case's answer (`next_cursor`, `added.id`).
+  A record counts a list's entries and a profile section's `items`; any other JSON object is one record.
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
   `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
   prints each source's result, rows stored and each table's size, and writes `.wrangler/local-live/result.json`.
@@ -183,6 +197,7 @@ pnpm worker:dev                        # local Worker, production settings, migr
 pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
+pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVAL_API_KEY
 ```
 
 ## Gotchas
@@ -211,7 +226,8 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
 - Biome skips `captures/`, `samples/` and Markdown under `docs/` (`biome.json`): the discovery run writes
-  them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk.
+  them, and their raw data and table padding would otherwise fail `pnpm lint` for every build chunk. It skips
+  `evals/results/` too, which `pnpm eval` writes.
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
@@ -223,5 +239,7 @@ pnpm prod:smoke                        # check production at MCP_URL (no API key
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex` item and each
   deploy uploads the non-empty ones through `--secrets-file`; they never enter the built config. Stripe code throws
   when one is unset. Tests mock `fetch` and never call Stripe.
+- Live tools cache answers in `live_cache` for up to 24 hours under a key with no code version, so a change to how a
+  live tool matches or shapes its answer ships with a migration that empties `live_cache` (as `0021_clear_live_cache.sql` does).
 - `src/worker.ts` exports only its default handler: workerd treats every named export of the main module as an
   entrypoint and refuses to start on a plain constant. Vitest cannot catch this; `pnpm local:smoke` does.

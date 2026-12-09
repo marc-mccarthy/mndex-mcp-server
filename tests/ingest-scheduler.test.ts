@@ -463,6 +463,7 @@ describe('runIngest', () => {
       `[mndex] ingest stopped: the state of heavy could not be saved: ${D1_OVERLOAD}`,
       `[mndex] ingest could not mark the tick finished: ${D1_OVERLOAD}`,
       `[mndex] ingest could not push alerts: ${D1_OVERLOAD}`,
+      `[mndex] ingest could not re-normalize stored rows: ${D1_OVERLOAD}`,
     ]);
     log.mockRestore();
     overloaded = false;
@@ -472,6 +473,16 @@ describe('runIngest', () => {
     await runIngest(env, new Date('2026-12-06T16:00:00Z'), [heavy, next], noFetch);
     expect(heavy.run).toHaveBeenCalledOnce();
     expect(next.run).toHaveBeenCalledOnce();
+  });
+
+  it('re-normalizes stored rows last, with what is left of the tick budget', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
+      INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+        VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+    await runIngest(env, NOW, [], noFetch);
+    expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
+    expect(await env.DB.prepare('SELECT finished_at FROM normalize_state').first('finished_at')).toBe('2026-12-06T15:00:00Z');
   });
 
   it('still emails alerts when marking the tick finished and pushing alerts fail', async () => {

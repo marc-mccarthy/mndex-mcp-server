@@ -138,6 +138,18 @@ describe('mndex_new_permits', () => {
     expect(numbers(await call(db, { since: '2026-01-01', license_number: 'PC777' }))).toEqual(['B2']);
   });
 
+  it('matches a contractor by the first words of its name, like the other name tools', async () => {
+    const db = await seed();
+    expect(numbers(await call(db, { since: '2026-01-01', contractor: 'Acme' }))).toEqual(['B1']);
+    expect(numbers(await call(db, { since: '2026-01-01', contractor: 'Acme Roof' }))).toEqual([]);
+  });
+
+  it('matches a license number in any case, with spaces around it', async () => {
+    const db = await seed();
+    expect(numbers(await call(db, { since: '2026-01-01', license_number: ' bc001 ' }))).toEqual(['B1']);
+    expect(numbers(await call(db, { since: '2026-01-01', license_number: 'pc777' }))).toEqual(['B2']);
+  });
+
   it('pages with next_cursor through permits sharing a date', async () => {
     const db = await seed();
     const first = body(await call(db, { since: '2026-09-01', limit: 2 }));

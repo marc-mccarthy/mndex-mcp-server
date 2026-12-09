@@ -200,6 +200,12 @@ describe('mndex_search_business_licenses', () => {
     expect(numbers(await call(db, { name: 'Example Grill', status: 'expired' }))).toEqual(['L1']);
   });
 
+  it('matches type words with hyphens and slashes read as spaces, on both sides', async () => {
+    const db = await dbWith(LICENSES);
+    expect(numbers(await call(db, { type: 'on sale' }))).toEqual(['L3', 'L1']);
+    expect(numbers(await call(db, { type: 'mobile on/sale' }))).toEqual(['L3']);
+  });
+
   it('pages with next_cursor from active to other licenses', async () => {
     const db = await dbWith(LICENSES);
     const first = await call(db, { county_fips: '27123', limit: 1 });

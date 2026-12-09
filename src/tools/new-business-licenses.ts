@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
-import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
+import { addTypeWords, type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
+import { dateError, errorResult, failureResult, jsonResult, Query, samePlace } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -29,14 +30,14 @@ export const newBusinessLicensesInput = fromJsonSchema<NewBusinessLicensesArgs>(
       description:
         'Which date since applies to: issued or applied (the source dates), first_seen (new to MNdex) or changed (new or changed in MNdex, the alert feed).',
     },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the license, exact name, e.g. "Shakopee".' },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the license, e.g. "Shakopee".' },
     county_fips: { type: 'string', pattern: '^27\\d{3}$', description: 'Minnesota county FIPS code, e.g. 27139 for Scott.' },
     category: {
       type: 'string',
       enum: ['liquor', 'rental', 'food', 'tobacco', 'trade_card', 'health_facility', 'other'],
       description: 'License category.',
     },
-    type: { type: 'string', minLength: 1, maxLength: 100, description: 'Words in the license type or subtype, e.g. "on-sale".' },
+    type: { type: 'string', minLength: 1, maxLength: 100, description: 'Words in the license type or subtype, e.g. "on sale".' },
     status: { type: 'string', enum: ['active', 'pending', 'inactive', 'expired', 'cancelled', 'other'], description: 'License status.' },
     limit: { type: 'integer', minimum: 1, maximum: 100, default: 25, description: 'Licenses per page.' },
     cursor: { type: 'string', maxLength: 100, description: 'next_cursor from the previous page, with the same date.' },
@@ -61,15 +62,18 @@ interface DatedRow extends BusinessLicenseRow {
 }
 
 function filters(args: NewBusinessLicensesArgs, kind: DateKind, column: string): Query | string {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return badDate;
   const query = new Query();
   query.add(`${column} >= ?`, args.since);
-  if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);
+  if (args.city !== undefined) {
+    const place = samePlace('city_name', 'city', args.city);
+    if (typeof place === 'string') return place;
+    query.add(...place);
+  }
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
   if (args.category !== undefined) query.add('category = ?', args.category);
-  if (args.type !== undefined) {
-    const pattern = likePattern(args.type);
-    query.add("(license_type LIKE ? ESCAPE '\\' OR license_subtype LIKE ? ESCAPE '\\')", pattern, pattern);
-  }
+  if (args.type !== undefined) addTypeWords(query, args.type);
   if (args.status !== undefined) query.add('status = ?', args.status);
   if (args.cursor !== undefined) {
     const match = CURSOR.exec(args.cursor);
@@ -102,6 +106,7 @@ export async function newBusinessLicenses(db: D1Database, args: NewBusinessLicen
         changed_at: row.changed_at,
         ...toBusinessLicense(row, contacts),
       })),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('business_licenses')))),
       next_cursor: results.length > limit ? `${kind}|${last.sort_date}|${last.id}` : null,
     });
   } catch (error) {

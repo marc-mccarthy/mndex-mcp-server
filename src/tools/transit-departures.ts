@@ -23,7 +23,12 @@ export const transitDeparturesInput = fromJsonSchema<TransitDeparturesArgs>({
       maximum: 99_999_999,
       description: 'NexTrip stop number, shown on the stop sign and on metrotransit.org, e.g. 56026.',
     },
-    route: { type: 'string', minLength: 1, maxLength: 20, description: 'Only this route, by number or name, e.g. "21" or "Green".' },
+    route: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 20,
+      description: 'Only this route, by number or name, e.g. "21", "Green" or "Green Line".',
+    },
     limit: { type: 'integer', minimum: 1, maximum: 50, default: 20, description: "Departures to return, in NexTrip's order." },
   },
   required: ['stop_id'],
@@ -89,8 +94,17 @@ function toDeparture(d: NexTripDeparture): Departure {
   };
 }
 
+// NexTrip names the Green Line "Green", so a trailing "Line" and a leading "Route" are dropped before comparing.
+const transitRouteKey = (route: string) =>
+  routeKey(
+    route
+      .trim()
+      .replace(/^route\s+/i, '')
+      .replace(/\s+line$/i, ''),
+  );
+
 const onRoute = (d: Departure, route: string | undefined) =>
-  route === undefined || [d.route, d.route_id].some((value) => value !== null && routeKey(value) === routeKey(route));
+  route === undefined || [d.route, d.route_id].some((value) => value !== null && transitRouteKey(value) === transitRouteKey(route));
 
 async function loadAnswer(env: Env, args: TransitDeparturesArgs): Promise<Answer> {
   const name = LIVE_SOURCE_INFO[SOURCE_ID].name;
@@ -122,7 +136,7 @@ async function loadAnswer(env: Env, args: TransitDeparturesArgs): Promise<Answer
 }
 
 export async function transitDepartures(env: Env, args: TransitDeparturesArgs): Promise<CallToolResult> {
-  const key = `transit_departures|${JSON.stringify([args.stop_id, args.route === undefined ? '' : routeKey(args.route), args.limit ?? 20])}`;
+  const key = `transit_departures|${JSON.stringify([args.stop_id, args.route === undefined ? '' : transitRouteKey(args.route), args.limit ?? 20])}`;
   try {
     return jsonResult(await cachedAnswer(env.DB, key, CACHE_SECONDS, () => loadAnswer(env, args)));
   } catch (error) {

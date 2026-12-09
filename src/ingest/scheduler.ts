@@ -45,6 +45,7 @@ import { mpcaWimn } from './mpca-wimn.js';
 import { isoSeconds } from './normalize.js';
 import { openParcels } from './open-parcels.js';
 import { ramseyCountyOpportunities } from './ramsey-county-opportunities.js';
+import { renormalizeStored } from './renormalize.js';
 import { rochesterBids } from './rochester-bids.js';
 import { rochesterLicenses } from './rochester-licenses.js';
 import { rochesterPermits } from './rochester-permits.js';
@@ -268,9 +269,6 @@ async function lastStep(what: string, step: () => Promise<unknown>) {
   }
 }
 
-// One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
-// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks
-// and email alert digests. Every D1 call retries an overload (retryingDb).
 // Cron Triggers run in whichever Cloudflare data center has spare capacity, and some source sites time out from
 // outside the US, so each tick logs where it ran.
 export async function logTickLocation(fetch: SourceFetch) {
@@ -283,6 +281,10 @@ export async function logTickLocation(fetch: SourceFetch) {
   }
 }
 
+// One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
+// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
+// email alert digests and re-normalize stored rows with what is left of the budget. Every D1 call retries an
+// overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
@@ -313,4 +315,5 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
   await lastStep('push alerts', () => pushAlerts(db));
   await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  await lastStep('re-normalize stored rows', () => renormalizeStored(db, budget, nowIso));
 }

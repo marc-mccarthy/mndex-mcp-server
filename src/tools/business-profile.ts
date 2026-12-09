@@ -3,7 +3,7 @@ import { normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { type LicenseRow, licenseFields } from './licenses.js';
 import { dollars, errorResult, failureResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { emptySectionSources, sourceRef, sourceStatus } from './sources.js';
 
 export interface BusinessProfileArgs {
   name: string;
@@ -217,8 +217,20 @@ async function profile(db: D1Database, words: string[], limit: number) {
     ),
   ]);
   const contacts = await businessLicenseContacts(db, licenses.items);
+  const status = await sourceStatus(
+    db,
+    emptySectionSources([
+      [licenses, ['business_licenses']],
+      [contracts, ['contract_awards']],
+      [payments, ['payments']],
+      [dli, ['licenses']],
+      [sites, ['environmental_sites']],
+      [permits, ['permits']],
+    ]),
+  );
   return {
     notice: NOTICE,
+    ...status,
     business_licenses: {
       items: licenses.items.map((row) => ({ matched_by: row.matched_by, ...toBusinessLicense(row, contacts) })),
       more: licenses.more,

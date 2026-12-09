@@ -134,7 +134,7 @@ describe('exportRecords and toPermit', () => {
       status_raw: 'Issued',
       issued_on: '2099-01-05',
       address: '200 Sample St NE # 110',
-      address_norm: '200 SAMPLE ST NE 110|BLAINE',
+      address_norm: '200 SAMPLE ST NE|BLAINE',
       contractor_name: 'Sample Builders, LLC',
       contractor_name_norm: 'SAMPLE BUILDERS',
     });

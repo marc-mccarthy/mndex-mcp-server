@@ -19,6 +19,7 @@ export interface Bid {
   agency_number?: string | null;
   questcdn_id?: string | null;
   state_project_number?: string | null;
+  posted_at?: string | null;
   due_at?: string | null;
   city_name?: string | null;
   county_fips?: string | null;
@@ -47,6 +48,7 @@ const COLUMNS = [
   'questcdn_id',
   'state_project_number',
   'status',
+  'posted_at',
   'due_at',
   'city_name',
   'county_fips',

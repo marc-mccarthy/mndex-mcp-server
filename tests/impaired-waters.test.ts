@@ -118,13 +118,22 @@ describe('mndex_impaired_waters', () => {
     expect(params(urls(fetchMock)[0]).where).toBe(
       [
         "UPPER(name) LIKE '%O''NEIL%'",
-        "UPPER(name) LIKE '%LAKE%'",
         "UPPER(county) LIKE '%SAMPLE%'",
-        "UPPER(auid) = '27-0133-00'",
+        "UPPER(auid) LIKE '27-0133-%'",
         "UPPER(imp_param) LIKE '%E.%'",
         "UPPER(imp_param) LIKE '%COLI%'",
       ].join(' AND '),
     );
+  });
+
+  it('ignores the word lake beside other name words, and matches a reach or bay id exactly', async () => {
+    const fetchMock = mockLayers();
+    await call(createTestDb(), { name: 'Lake Minnetonka', auid: '07010206-539', type: 'lake' });
+    await call(createTestDb(), { name: 'lake', type: 'lake' });
+    expect(urls(fetchMock).map((url) => params(url).where)).toEqual([
+      "UPPER(name) LIKE '%MINNETONKA%' AND UPPER(auid) = '07010206-539'",
+      "UPPER(name) LIKE '%LAKE%'",
+    ]);
   });
 
   it('asks only the lake layer for lakes', async () => {

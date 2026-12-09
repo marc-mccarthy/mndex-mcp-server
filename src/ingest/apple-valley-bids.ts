@@ -7,6 +7,8 @@ export const SITE: CivicPlusSite = {
   id: SOURCE_ID,
   baseUrl: BASE_URL,
   agencyName: 'City of Apple Valley',
+  cityName: 'Apple Valley',
+  countyFips: '27037',
   // robots.txt sets Crawl-delay: 10.
   crawlDelayMs: 10_000,
   // Yearly notices naming the city website for transportation bids, not bids.

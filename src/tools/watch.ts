@@ -1,7 +1,8 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { describeItem, WATCH_KINDS, type WatchItem, type WatchKind } from '../billing/alerts.js';
 import type { Access } from '../billing/metering.js';
-import { isoSeconds, normalizeName } from '../ingest/normalize.js';
+import { isoSeconds, normalizeName, normalizePlace } from '../ingest/normalize.js';
+import { licenseKey } from './licenses.js';
 import { errorResult, failureResult, jsonResult } from './result.js';
 
 export interface WatchAddArgs {
@@ -27,7 +28,7 @@ export const watchAddInput = fromJsonSchema<WatchAddArgs>({
       description: 'The license number, contractor name or state PIN; for a search, the words to look for (optional).',
     },
     county_fips: { type: 'string', pattern: '^27\\d{3}$', description: 'Searches only: Minnesota county FIPS code, e.g. 27053.' },
-    city: { type: 'string', minLength: 1, maxLength: 100, description: 'Searches only: city, exact name.' },
+    city: { type: 'string', minLength: 1, maxLength: 100, description: 'Searches only: city, e.g. "St. Cloud".' },
   },
   required: ['kind'],
   additionalProperties: false,
@@ -100,11 +101,13 @@ function newItem(args: WatchAddArgs): NewItem | string {
   if (!search) {
     if (args.county_fips !== undefined || args.city !== undefined) return `county_fips and city apply only to bid_search and permit_search`;
     if (value === '') return `${args.kind} needs a value`;
+    if (args.kind === 'license_number') return { kind: args.kind, value: licenseKey(value), county: null, city: null };
     if (args.kind !== 'contractor_name') return { kind: args.kind, value, county: null, city: null };
     const norm = normalizeName(value);
     return norm === null ? 'the contractor name has no letters or digits' : { kind: args.kind, value: norm, county: null, city: null };
   }
   if (value === '' && args.county_fips === undefined && args.city === undefined) return 'a search needs words, a county or a city';
+  if (args.city !== undefined && normalizePlace(args.city) === null) return 'city has no letters or digits';
   return { kind: args.kind, value, county: args.county_fips ?? null, city: args.city?.trim() ?? null };
 }
 

@@ -45,6 +45,7 @@ import { SERVER_NAME, VERSION } from './version.js';
 interface SourceStatus {
   source_id: string;
   last_success_at: string | null;
+  in_pass: boolean;
   next_due_at: string | null;
   last_error: string | null;
   rows_changed: number;
@@ -65,12 +66,13 @@ async function databaseStatus(db: D1Database): Promise<DatabaseStatus> {
       db.prepare('SELECT finished_tick_at FROM ingest_ticks WHERE id = 1').all<{ finished_tick_at: string }>(),
       db
         .prepare(
-          `SELECT source_id, last_success_at, next_due_at, last_error, rows_changed, rows_skipped, last_warning
+          `SELECT source_id, last_success_at, in_pass, next_due_at, last_error, rows_changed, rows_skipped, last_warning
            FROM ingest_state ORDER BY source_id`,
         )
-        .all<SourceStatus>(),
+        .all<Omit<SourceStatus, 'in_pass'> & { in_pass: number }>(),
     ]);
-    return { database: 'ok', last_load_at: ticks.results[0]?.finished_tick_at ?? null, sources: sources.results };
+    const states = sources.results.map((row) => ({ ...row, in_pass: row.in_pass === 1 }));
+    return { database: 'ok', last_load_at: ticks.results[0]?.finished_tick_at ?? null, sources: states };
   } catch (error) {
     console.error(`[mndex] mndex_status failed: ${errorMessage(error)}`);
     return { database: 'error', last_load_at: null, sources: [] };
@@ -166,7 +168,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'MNdex status',
       description:
-        'Reports the server version, whether the records database answers, when the last hourly load finished, and for each source when it last loaded, when it is next due, its last error, and how many records its current or last pass skipped with the first reason.',
+        'Reports the server version, whether the records database answers, when the last hourly load finished, and for each source when it last loaded, whether it is partway through a pass, when it is next due, its last error, and how many records its current or last pass skipped with the first reason.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),
@@ -176,7 +178,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'New bids',
       description:
-        'Bids, RFPs and other solicitations from Minnesota state, county and city sources that MNdex first saw since a date, newest first. Filter by agency, county, city, category, type or keyword. Each bid carries its source name, link and as-of date.',
+        'Bids, RFPs and other solicitations from Minnesota state, county and city sources that MNdex first saw since a date, newest first. Only bids still open for bidding unless include_closed is set. Filter by agency, county, city, category, type or keyword. Each bid carries whether its due time has passed, its source name, link and as-of date.',
       inputSchema: newBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -187,7 +189,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Search bids',
       description:
-        'Search open and past Minnesota bids, RFPs and other solicitations by keyword, agency, status, due-date window, county, city, category, type or bid number (agency, QuestCDN or MnDOT SP). Open bids come soonest due first, others latest due first. Each bid carries its documents, source name, link and as-of date.',
+        'Search open and past Minnesota bids, RFPs and other solicitations by keyword, agency, status, due-date window, county, city, category, type or bid number (agency, QuestCDN or MnDOT SP). Open bids come soonest due first, others latest due first. Each bid carries whether its due time has passed, its documents, source name, link and as-of date.',
       inputSchema: searchBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -396,7 +398,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Road construction',
       description:
-        'MnDOT work zones from its public Work Zone Data Exchange feed, fetched live and kept 15 minutes, soonest start first. Filter by road (I-94, US 10, MN 36), words in the description or type of work, status (planned, pending, active, completed, cancelled), a date window or a point and radius. Each work zone carries its roads, direction, mileposts, start and end dates with their accuracy, lane impact, a point, its source name, link and as-of time.',
+        'MnDOT work zones from its public Work Zone Data Exchange feed, fetched live and kept 15 minutes, soonest start first. Filter by road (I-94, US 10, MN 36), words in the description or type of work, status (planned, pending, active, completed, cancelled; a zone with no status counts by its dates), a date window or a point and radius. Each work zone carries its roads, direction, mileposts, start and end dates with their accuracy, lane impact, a point, its source name, link and as-of time.',
       inputSchema: roadConstructionInput,
       annotations: { readOnlyHint: true, openWorldHint: true },
     },

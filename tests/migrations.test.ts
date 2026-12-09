@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
+import { toOpportunity } from '../src/ingest/connex.js';
+import { countyFipsForAgency } from '../src/ingest/counties.js';
 import { createTestDb, MIGRATIONS_DIR, migrationFiles } from './d1.js';
 
 const PROVENANCE = [
@@ -46,6 +48,7 @@ const ALL_TABLES = [
   'usage',
   'watch_items',
   'ingest_ticks',
+  'normalize_state',
 ].sort();
 
 async function columns(db: D1Database, table: string): Promise<string[]> {
@@ -61,6 +64,19 @@ async function indexedColumns(db: D1Database, table: string): Promise<string[][]
     lists.push(info.results.map((row) => row.name));
   }
   return lists;
+}
+
+// A database migrated up to, not including, `file`, and a step that applies `file` and the rest.
+function migratedBefore(file: string) {
+  const db = new DatabaseSync(':memory:');
+  const files = migrationFiles();
+  const at = files.indexOf(file);
+  if (at === -1) throw new Error(`no migration ${file}`);
+  for (const name of files.slice(0, at)) db.exec(readFileSync(join(MIGRATIONS_DIR, name), 'utf8'));
+  const migrateRest = () => {
+    for (const name of files.slice(at)) db.exec(readFileSync(join(MIGRATIONS_DIR, name), 'utf8'));
+  };
+  return { db, migrateRest };
 }
 
 const PROVENANCE_VALUES = "'2026-12-06T00:00:00Z', NULL, 'abcd', '2026-12-06T00:00:00Z', '2026-12-06T00:00:00Z'";
@@ -343,6 +359,106 @@ describe('migrations', () => {
       first_seen_at: '2026-12-06T00:00:00Z',
       removed_at: null,
     });
+  });
+
+  it('clear the Connex ref 0 from awards and their people_index rows in 0018, and nothing else', () => {
+    const db = new DatabaseSync(':memory:');
+    const files = migrationFiles();
+    const repair = files.indexOf('0018_connex_no_ref.sql');
+    for (const file of files.slice(0, repair)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    const award = (source: string, id: string, ref: string) =>
+      db.exec(`INSERT INTO contract_awards (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at,
+        awardee_name, awardee_ref) VALUES ('${source}', '${id}', 'x', 'h', 'x', '2026-12-01T00:00:00Z', 'A', '${ref}')`);
+    const person = (recordId: number, key: string) =>
+      db.exec(`INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, shared_key, source_id,
+        first_seen_at) VALUES ('A', 'A', 'business', 'awardee', 'contract_awards', ${recordId}, '${key}', 'connex', 'x')`);
+    award('connex', '1', '0');
+    award('connex', '2', '241');
+    award('mndot-lettings', '3', '0');
+    person(1, 'connex:0');
+    person(2, 'connex:241');
+    for (const file of files.slice(repair)) db.exec(readFileSync(join(MIGRATIONS_DIR, file), 'utf8'));
+    expect(db.prepare('SELECT source_record_id, awardee_ref, changed_at FROM contract_awards ORDER BY id').all()).toEqual([
+      { source_record_id: '1', awardee_ref: null, changed_at: '2026-12-01T00:00:00Z' },
+      { source_record_id: '2', awardee_ref: '241', changed_at: '2026-12-01T00:00:00Z' },
+      { source_record_id: '3', awardee_ref: '0', changed_at: '2026-12-01T00:00:00Z' },
+    ]);
+    expect(db.prepare('SELECT record_id, shared_key FROM people_index ORDER BY id').all()).toEqual([
+      { record_id: 1, shared_key: null },
+      { record_id: 2, shared_key: 'connex:241' },
+    ]);
+  });
+
+  it('drop every cached live answer in 0021, since the live tools match differently', () => {
+    const { db, migrateRest } = migratedBefore('0021_clear_live_cache.sql');
+    db.exec("INSERT INTO live_cache (key, body, expires_at) VALUES ('impaired:LAKE MINNETONKA', '{}', '2026-12-10T00:00:00Z')");
+    migrateRest();
+    expect(db.prepare('SELECT COUNT(*) AS n FROM live_cache').get()).toEqual({ n: 0 });
+  });
+
+  it('fill the location of bids stored without one in 0019, and keep a stored one', () => {
+    const { db, migrateRest } = migratedBefore('0019_bid_locations.sql');
+    const bid = (source: string, id: string, agency: string, city: string | null = null, county: string | null = null) =>
+      db
+        .prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+          solicitation_type, status, agency_id, city_name, county_fips) VALUES (?, ?, 'x', 'h', 'x', 'c', 'T', 'bid', 'open', ?, ?, ?)`)
+        .run(source, id, agency, city, county);
+    bid('washington-county-bids', 'w', 'county-washington');
+    bid('maple-grove-bids', 'm', 'city-maple-grove');
+    bid('lakeville-bids', 'l', 'city-lakeville');
+    bid('blaine-bids', 'b', 'city-blaine');
+    bid('st-cloud-bids', 's', 'city-st-cloud');
+    bid('apple-valley-bids', 'a', 'city-apple-valley');
+    bid('connex', 'c1', 'county-st-louis', 'Balkan Township');
+    bid('connex', 'c2', 'city-duluth');
+    bid('connex', 'c3', 'city-example');
+    bid('connex', 'c4', 'wsb-consultant');
+    bid('connex', 'c5', 'county-ramsey', null, '27053');
+    bid('rochester-bids', 'r', 'city-rochester');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, city_name, county_fips, changed_at FROM opportunities ORDER BY id').all()).toEqual([
+      { id: 'a', city_name: 'Apple Valley', county_fips: '27037', changed_at: 'c' },
+      { id: 'b', city_name: 'Blaine', county_fips: '27003', changed_at: 'c' },
+      { id: 'c1', city_name: 'Balkan Township', county_fips: '27137', changed_at: 'c' },
+      { id: 'c2', city_name: 'Duluth', county_fips: '27137', changed_at: 'c' },
+      { id: 'c3', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 'c4', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 'c5', city_name: null, county_fips: '27053', changed_at: 'c' },
+      { id: 'l', city_name: 'Lakeville', county_fips: '27037', changed_at: 'c' },
+      { id: 'm', city_name: 'Maple Grove', county_fips: '27053', changed_at: 'c' },
+      { id: 'r', city_name: null, county_fips: null, changed_at: 'c' },
+      { id: 's', city_name: 'St. Cloud', county_fips: '27145', changed_at: 'c' },
+      { id: 'w', city_name: null, county_fips: '27163', changed_at: 'c' },
+    ]);
+  });
+
+  it('give each Connex agency in 0019 the location the Connex loader stores', () => {
+    const sql = readFileSync(join(MIGRATIONS_DIR, '0019_bid_locations.sql'), 'utf8');
+    const counties = [...sql.matchAll(/WHEN '(county-[a-z-]+)' THEN '(\d+)'/g)];
+    expect(counties).toHaveLength(87);
+    for (const [, agency, fips] of counties) expect(countyFipsForAgency(agency)).toBe(fips);
+    const cityNames = new Map([...sql.matchAll(/WHEN '(city-[a-z-]+)' THEN '([A-Z][A-Za-z. ]+)'/g)].map((match) => [match[1], match[2]]));
+    const cityCounties = [...sql.matchAll(/WHEN '(city-[a-z-]+)' THEN '(\d+)'/g)];
+    expect(cityCounties).toHaveLength(cityNames.size);
+    for (const [, agency, fips] of cityCounties) {
+      const row = { id: 1, name: 'T', agency: `City of ${cityNames.get(agency)}, MN`, state: 'Minnesota', number: null };
+      expect(toOpportunity({ row, list: 'awarded' }, null)).toMatchObject({
+        agency_id: agency,
+        city_name: cityNames.get(agency),
+        county_fips: fips,
+      });
+    }
+  });
+
+  it('leave the re-normalization to do when 0020 finds stored rows, and finished on an empty database', async () => {
+    const { db, migrateRest } = migratedBefore('0020_normalize_rules.sql');
+    db.exec(`INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+      VALUES ('A', 'A', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+    migrateRest();
+    expect({ ...db.prepare('SELECT * FROM normalize_state').get() }).toEqual({ id: 1, step: 0, after_id: 0, finished_at: null });
+    const empty = await createTestDb().prepare('SELECT step, after_id, finished_at FROM normalize_state').first();
+    expect(empty).toEqual({ step: 0, after_id: 0, finished_at: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/) });
+    expect(await createTestDb().prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'trigger'").first('n')).toBe(0);
   });
 
   it('tie each bidder row to exactly one award or opportunity', async () => {
