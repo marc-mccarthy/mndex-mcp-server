@@ -315,6 +315,10 @@ describe('mndex_contractor_profile', () => {
     expect((await call(db, { name: 'Acme', limit: 26 })).isError).toBe(true);
   });
 
+  it('asks for one of license number and name when neither is given', async () => {
+    expect((await call(createTestDb(), {})).content).toEqual([{ type: 'text', text: 'give license_number or name' }]);
+  });
+
   it('reports a database error as a tool error', async () => {
     const result = await call(failingDb(new Error('D1 unavailable')), { license_number: 'BC001' });
     expect(result.isError).toBe(true);

@@ -240,7 +240,8 @@ async function profile(db: D1Database, args: ContractorProfileArgs, norm: string
 }
 
 export async function contractorProfile(db: D1Database, args: ContractorProfileArgs): Promise<CallToolResult> {
-  if ((args.license_number === undefined) === (args.name === undefined)) {
+  if (args.license_number === undefined && args.name === undefined) return errorResult('give license_number or name');
+  if (args.license_number !== undefined && args.name !== undefined) {
     return errorResult('give either license_number or name, not both');
   }
   const norm = args.name === undefined ? null : normalizeName(args.name);

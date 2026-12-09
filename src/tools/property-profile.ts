@@ -251,9 +251,8 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
 }
 
 export async function propertyProfile(db: D1Database, args: PropertyProfileArgs): Promise<CallToolResult> {
-  if ((args.state_pin === undefined) === (args.address === undefined)) {
-    return errorResult('give either state_pin or address, not both');
-  }
+  if (args.state_pin === undefined && args.address === undefined) return errorResult('give state_pin, or address with city');
+  if (args.state_pin !== undefined && args.address !== undefined) return errorResult('give either state_pin or address, not both');
   if ((args.address === undefined) !== (args.city === undefined)) return errorResult('address and city go together');
   const addressNorm = args.address === undefined || args.city === undefined ? null : normalizeAddress(args.address, args.city);
   if (args.address !== undefined && addressNorm === null) return errorResult('address or city has no letters or digits');
