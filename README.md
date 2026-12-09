@@ -64,11 +64,15 @@ digest a day (once the server's email sending is switched on). Billing, metering
 
 ### Deploy
 
-Merge a pull request into `main` (pull requests run lint, type checks and tests). The Deploy workflow runs the same
-checks again, applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
-secrets, and runs `pnpm prod:smoke`. Pushes that change only Markdown or `docs/` do not deploy. To redeploy a commit,
-run the Deploy workflow by hand (Actions → Deploy → Run workflow) with its full SHA on `main`.
-`pnpm worker:deploy` does the same from your Mac (one Touch ID for 1Password).
+Everything merged to `main` goes to production. Pull requests run lint, type checks and tests. Each push to `main` runs
+them again, then applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
+secrets, and runs `pnpm prod:smoke` (up to 12 tries). A failed run emails whoever merged. `pnpm worker:deploy` does
+the same from your Mac (one Touch ID for 1Password).
+
+- Redeploy `main` (for example after changing a value in 1Password): Actions → CI → Run workflow on `main`, or re-run
+  the last run.
+- Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
+  changes the code only, never the D1 schema, so migrations must only add tables and columns.
 
 ### Check health
 
