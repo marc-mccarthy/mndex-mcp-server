@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { type Bid, bidsBody, callTool, dbWithBids, failingDb, titles } from './bid-rows.js';
 
 const search = (db: D1Database, args: Record<string, unknown>) => callTool(db, 'mndex_search_bids', args);
@@ -74,6 +74,18 @@ describe('mndex_search_bids', () => {
     expect(titles(await search(db, { agency: 'City of Saint Cloud' }))).toEqual(['St. Cloud sweeping']);
     expect(titles(await search(db, { agency: 'Saint Louis County' }))).toEqual(['St. Louis plowing']);
     expect(titles(await search(db, { agency: 'St. Paul Public Schools' }))).toEqual(['SPPS roofs']);
+  });
+
+  it('flags a bid whose due time has passed, whatever its status says', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-12T00:00:00Z'));
+    const bids = bidsBody(await search(await dbWithBids(SAMPLE), { status: 'open' })).bids;
+    vi.useRealTimers();
+    expect(bids.map((bid) => [bid.title, bid.past_due])).toEqual([
+      ['Sidewalk repair', true],
+      ['Mill and overlay', false],
+      ['Open, date in prose', false],
+    ]);
   });
 
   it('pages with next_cursor', async () => {

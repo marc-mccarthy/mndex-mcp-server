@@ -176,7 +176,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'New bids',
       description:
-        'Bids, RFPs and other solicitations from Minnesota state, county and city sources that MNdex first saw since a date, newest first. Filter by agency, county, city, category, type or keyword. Each bid carries its source name, link and as-of date.',
+        'Bids, RFPs and other solicitations from Minnesota state, county and city sources that MNdex first saw since a date, newest first. Only bids still open for bidding unless include_closed is set. Filter by agency, county, city, category, type or keyword. Each bid carries whether its due time has passed, its source name, link and as-of date.',
       inputSchema: newBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -187,7 +187,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Search bids',
       description:
-        'Search open and past Minnesota bids, RFPs and other solicitations by keyword, agency, status, due-date window, county, city, category, type or bid number (agency, QuestCDN or MnDOT SP). Open bids come soonest due first, others latest due first. Each bid carries its documents, source name, link and as-of date.',
+        'Search open and past Minnesota bids, RFPs and other solicitations by keyword, agency, status, due-date window, county, city, category, type or bid number (agency, QuestCDN or MnDOT SP). Open bids come soonest due first, others latest due first. Each bid carries whether its due time has passed, its documents, source name, link and as-of date.',
       inputSchema: searchBidsInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

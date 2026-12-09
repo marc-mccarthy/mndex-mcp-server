@@ -1,4 +1,4 @@
-import { agencyId } from '../ingest/normalize.js';
+import { agencyId, isoSeconds } from '../ingest/normalize.js';
 import { likePattern, Query, samePlace } from './result.js';
 import { sourceRef } from './sources.js';
 
@@ -105,6 +105,8 @@ export function toBid(row: BidRow) {
     posted_at: row.posted_at,
     due_at: row.due_at,
     due_text: row.due_text,
+    // A source can leave a bid open after its due time, so the answer says so.
+    past_due: row.due_at !== null && row.due_at < isoSeconds(new Date()),
     prebid_at: row.prebid_at,
     agency_number: row.agency_number,
     questcdn_id: row.questcdn_id,

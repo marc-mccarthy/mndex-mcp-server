@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SOURCES } from '../src/ingest/scheduler.js';
 import { SOURCE_INFO, sourceRef } from '../src/tools/sources.js';
 import { type Bid, bidsBody as body, callTool, dbWithBids as dbWith, failingDb, titles } from './bid-rows.js';
@@ -100,10 +100,46 @@ describe('mndex_new_bids', () => {
     const first = await callNewBids(db, { since: '2026-12-01', limit: 2 });
     expect(titles(first)).toEqual(['Three', 'Two']);
     const cursor = body(first).next_cursor;
-    expect(cursor).toBe('2026-12-03T08:00:00Z|2');
+    expect(cursor).toBe('2026-12-03T08:00:00Z||2');
     const second = await callNewBids(db, { since: '2026-12-01', limit: 2, cursor });
     expect(titles(second)).toEqual(['One']);
     expect(body(second).next_cursor).toBeNull();
+  });
+
+  describe('after a first load, when a whole backlog is first seen at once', () => {
+    afterEach(() => vi.useRealTimers());
+    const SEEN = '2026-12-07T19:00:00Z';
+    const BACKLOG: Bid[] = [
+      { source_record_id: 'o1', first_seen_at: SEEN, title: 'Open, due ahead', due_at: '2026-12-20T20:00:00Z', posted_at: '2026-12-01' },
+      { source_record_id: 'o2', first_seen_at: SEEN, title: 'Open, past due', due_at: '2026-12-07T20:00:00Z', posted_at: '2026-11-20' },
+      { source_record_id: 'u1', first_seen_at: SEEN, title: 'Unknown, no due date', status: 'unknown', posted_at: '2026-12-05T15:00:00Z' },
+      { source_record_id: 'c1', first_seen_at: SEEN, title: 'Closed', status: 'closed', posted_at: '2025-08-20' },
+      { source_record_id: 'a1', first_seen_at: SEEN, title: 'Awarded', status: 'awarded', posted_at: '2025-07-01' },
+      { source_record_id: 'x1', first_seen_at: SEEN, title: 'Cancelled', status: 'cancelled' },
+    ];
+
+    it('lists only bids still open for bidding, newest posted first', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-09T12:00:00Z'));
+      const result = await callNewBids(await dbWith(BACKLOG), { since: '2026-12-01' });
+      expect(titles(result)).toEqual(['Unknown, no due date', 'Open, due ahead']);
+      expect(body(result).bids.map((bid) => bid.past_due)).toEqual([false, false]);
+    });
+
+    it('lists every bid with include_closed, flagging the past-due one, and pages through them', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-09T12:00:00Z'));
+      const db = await dbWith(BACKLOG);
+      const first = body(await callNewBids(db, { since: '2026-12-01', include_closed: true, limit: 3 }));
+      expect(first.bids.map((bid) => [bid.title, bid.past_due])).toEqual([
+        ['Unknown, no due date', false],
+        ['Open, due ahead', false],
+        ['Open, past due', true],
+      ]);
+      expect(first.next_cursor).toBe(`${SEEN}|2026-11-20|2`);
+      const second = await callNewBids(db, { since: '2026-12-01', include_closed: true, cursor: first.next_cursor });
+      expect(titles(second)).toEqual(['Closed', 'Awarded', 'Cancelled']);
+    });
   });
 
   it('refuses a cursor it did not give', async () => {
