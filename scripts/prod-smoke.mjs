@@ -41,7 +41,7 @@ async function oauthChecks({ oauthMcp, oauthMetadata }) {
   );
 }
 
-async function runChecks(urls) {
+export async function runChecks(urls) {
   const { home, mcp } = urls;
   const page = await fetch(home);
   check('GET / serves the home page', page.status === 200 && (await page.text()).includes('MNdex'), `status ${page.status}`);

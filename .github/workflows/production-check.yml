@@ -1,0 +1,69 @@
+name: Production check
+
+# Once a day: the production smoke test, the hourly load and every source's last load. While anything is wrong, one
+# issue labelled production-check stays open; it is updated (and emails you) only when the list of problems changes,
+# and closed when every check passes again.
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: production-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MCP_URL: ${{ vars.MCP_URL }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REPORT: ${{ runner.temp }}/report.md
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      # Assigned, so GitHub emails the owner about the issue and its comments whatever their watch settings.
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check production
+        id: check
+        timeout-minutes: 5
+        run: |
+          set +e
+          pnpm --silent prod:health "$REPORT"
+          echo "code=$?" >>"$GITHUB_OUTPUT"
+      - name: Open, update or close the production-check issue
+        env:
+          CODE: ${{ steps.check.outputs.code }}
+        run: |
+          set -euo pipefail
+          label=production-check
+          gh label create "$label" --color B60205 --description "Opened by the daily production check" --force >/dev/null
+          number=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          if [ "$CODE" = 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body "Every check passes again ($RUN_URL)."
+              gh issue close "$number"
+            fi
+            exit 0
+          fi
+          if [ "$CODE" != 1 ] || [ ! -s "$REPORT" ]; then
+            printf 'The production check could not run (exit %s). See %s.\n' "$CODE" "$RUN_URL" >"$REPORT"
+          fi
+          if [ -z "$number" ]; then
+            gh issue create --title "Production check: problems found" --label "$label" --assignee "$OWNER" --body-file "$REPORT"
+          elif [ "$(gh issue view "$number" --json body --jq .body)" != "$(cat "$REPORT")" ]; then
+            gh issue edit "$number" --body-file "$REPORT"
+            gh issue comment "$number" --body "The problems changed; the issue now lists the current ones ($RUN_URL)."
+          fi

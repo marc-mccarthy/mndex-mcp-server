@@ -76,10 +76,23 @@ the same from your Mac (one Touch ID for 1Password).
 
 ### Check health
 
+You hear about problems by email, through GitHub:
+
+- A merge that fails its checks, deploy or smoke test: GitHub emails whoever merged.
+- Everything else: the Production check workflow runs every morning (13:17 UTC). It runs the smoke test, checks that
+  the hourly load finished in the last 3 hours, and reads every source's last load. While anything is wrong, one issue
+  labelled `production-check` stays open and assigned to you; it is updated, and emails you, only when the list of
+  problems changes, and it closes itself when every check passes again. Actions → Production check → Run workflow
+  runs it now.
+
+By hand:
+
+- `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:health <file>`: the daily check, with its
+  report written to `<file>`.
 - `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:smoke`: home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
-- `mndex_status` from any client: each source's last successful load, next due time, skipped records and last
-  error. The home page shows each source's as-of date.
+- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, next due
+  time, skipped records and last error. The home page shows each source's as-of date.
 
 ### Logs
 
