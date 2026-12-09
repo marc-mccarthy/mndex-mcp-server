@@ -1,5 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
-import { agencyId, normalizeName } from '../ingest/normalize.js';
+import { normalizeName } from '../ingest/normalize.js';
+import { agencyIds, IN_AGENCIES } from './bids.js';
 import { dateError, dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
@@ -20,7 +21,12 @@ const NAME_HELP = 'Matches the whole name or its first words; matches are possib
 export const contractAwardsForInput = fromJsonSchema<ContractAwardsForArgs>({
   type: 'object',
   properties: {
-    agency: { type: 'string', minLength: 1, maxLength: 200, description: 'Awarding agency, e.g. "MnDOT" or "City of Maple Grove".' },
+    agency: {
+      type: 'string',
+      minLength: 1,
+      maxLength: 200,
+      description: 'Awarding agency, e.g. "MnDOT", "City of Maple Grove" or just "Maple Grove".',
+    },
     awardee: { type: 'string', minLength: 2, maxLength: 200, description: `Name of the winning bidder. ${NAME_HELP}` },
     bidder: { type: 'string', minLength: 2, maxLength: 200, description: `Name of any bidder, winning or not. ${NAME_HELP}` },
     keyword: { type: 'string', minLength: 1, maxLength: 200, description: 'Words in the title or award text.' },
@@ -68,7 +74,7 @@ interface BidderRow {
 
 function filters(args: ContractAwardsForArgs, awardee: string | null, bidder: string | null): Query {
   const query = new Query('a');
-  if (args.agency !== undefined) query.add('a.agency_id = ?', agencyId(args.agency));
+  if (args.agency !== undefined) query.add(`a.${IN_AGENCIES}`, JSON.stringify(agencyIds(args.agency)));
   if (awardee !== null) query.add(startsWithWords('a.awardee_name_norm'), ...wordPrefix(awardee));
   if (bidder !== null) {
     query.add(`a.id IN (SELECT award_id FROM award_bidders WHERE ${startsWithWords('bidder_name_norm')})`, ...wordPrefix(bidder));

@@ -60,6 +60,22 @@ describe('mndex_search_bids', () => {
     expect(titles(await search(db, { agency: 'Anoka County' }))).toEqual(['Anoka tires']);
   });
 
+  it('finds a city or county agency by its bare name, with St. and Saint alike', async () => {
+    const bid = (title: string, agency_id: string): Bid => ({ source_record_id: title, first_seen_at: SEEN, title, agency_id });
+    const db = await dbWithBids([
+      bid('Bloomington paving', 'city-bloomington'),
+      bid('Dakota salt', 'county-dakota'),
+      bid('St. Cloud sweeping', 'city-st-cloud'),
+      bid('St. Louis plowing', 'county-st-louis'),
+      bid('SPPS roofs', 'saint-paul-public-schools'),
+    ]);
+    expect(titles(await search(db, { agency: 'Bloomington' }))).toEqual(['Bloomington paving']);
+    expect(titles(await search(db, { agency: 'dakota' }))).toEqual(['Dakota salt']);
+    expect(titles(await search(db, { agency: 'City of Saint Cloud' }))).toEqual(['St. Cloud sweeping']);
+    expect(titles(await search(db, { agency: 'Saint Louis County' }))).toEqual(['St. Louis plowing']);
+    expect(titles(await search(db, { agency: 'St. Paul Public Schools' }))).toEqual(['SPPS roofs']);
+  });
+
   it('pages with next_cursor', async () => {
     const db = await dbWithBids(SAMPLE);
     const first = await search(db, { status: 'open', limit: 2 });

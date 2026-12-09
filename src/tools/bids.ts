@@ -18,7 +18,12 @@ export interface BidFilterArgs {
 export const DATE_OR_TIME = '^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}Z)?$';
 
 export const BID_FILTER_PROPERTIES = {
-  agency: { type: 'string', minLength: 1, maxLength: 200, description: 'Agency name, e.g. "Anoka County" or "City of Bloomington".' },
+  agency: {
+    type: 'string',
+    minLength: 1,
+    maxLength: 200,
+    description: 'Agency name, e.g. "Anoka County", "City of Bloomington" or just "Bloomington".',
+  },
   county_fips: { type: 'string', pattern: '^27\\d{3}$', description: 'Minnesota county FIPS code of the work, e.g. 27053 for Hennepin.' },
   city: { type: 'string', minLength: 1, maxLength: 100, description: 'City of the work, e.g. "Blaine" or "St. Cloud".' },
   category: { type: 'string', minLength: 1, maxLength: 200, description: 'Words in the category the agency gives.' },
@@ -59,9 +64,20 @@ export interface BidRow {
   documents: string | null;
 }
 
+// The agency ids a name can mean: its own id and, for a bare name ("Bloomington"), the city- and county- ids, each also
+// with SAINT as ST and ST as SAINT, since sources write both ("city-st-cloud", "saint-paul-public-schools").
+export function agencyIds(name: string): string[] {
+  const id = agencyId(name);
+  const forms = /^(city|county)-/.test(id) ? [id] : [id, `city-${id}`, `county-${id}`];
+  const saints = forms.flatMap((form) => [form, form.replace(/(^|-)saint(?=-|$)/g, '$1st'), form.replace(/(^|-)st(?=-|$)/g, '$1saint')]);
+  return [...new Set(saints)];
+}
+
+export const IN_AGENCIES = 'agency_id IN (SELECT value FROM json_each(?))';
+
 export function bidFilters(args: BidFilterArgs): Query | string {
   const query = new Query();
-  if (args.agency !== undefined) query.add('agency_id = ?', agencyId(args.agency));
+  if (args.agency !== undefined) query.add(IN_AGENCIES, JSON.stringify(agencyIds(args.agency)));
   if (args.county_fips !== undefined) query.add('county_fips = ?', args.county_fips);
   if (args.city !== undefined) {
     const place = samePlace('city_name', 'city', args.city);

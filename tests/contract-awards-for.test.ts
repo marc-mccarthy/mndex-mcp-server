@@ -186,6 +186,11 @@ describe('mndex_contract_awards_for', () => {
     });
   });
 
+  it('finds a city agency by its bare name', async () => {
+    const titles = body(await call(await dbWith(AWARDS, BIDDERS), { agency: 'Maple Grove' })).awards.map((award) => award.title);
+    expect(titles).toEqual(['Park shelter']);
+  });
+
   it('finds awards by awardee or bidder name, whole or by first words, with a notice', async () => {
     const db = await dbWith(AWARDS, BIDDERS);
     const byAwardee = await call(db, { awardee: 'Acme Builders, LLC' });
