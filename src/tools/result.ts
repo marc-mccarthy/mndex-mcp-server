@@ -25,6 +25,21 @@ export function failureResult(tool: string, error: unknown): CallToolResult {
 
 export const dollars = (cents: number | null) => (cents === null ? null : cents / 100);
 
+// A schema pattern checks only the shape, so 2026-13-01 or 2026-11-31 must also read back as the same date.
+function isRealDate(text: string): boolean {
+  const iso = text.length === 10 ? `${text}T00:00:00Z` : text;
+  const date = new Date(iso);
+  return !Number.isNaN(date.getTime()) && date.toISOString() === iso.replace(/Z$/, '.000Z');
+}
+
+// The first given date (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ) that is not a real one, as an error for the caller.
+export function dateError(dates: Record<string, string | undefined>): string | null {
+  for (const [name, value] of Object.entries(dates)) {
+    if (value !== undefined && !isRealDate(value)) return `${name} is not a real date: ${value}`;
+  }
+  return null;
+}
+
 export class Query {
   readonly where: string[];
   readonly values: unknown[] = [];

@@ -16,7 +16,7 @@ import {
   wordsKey,
 } from './live.js';
 import { DATE } from './meetings.js';
-import { errorResult, failureResult, jsonResult, ToolError } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, ToolError } from './result.js';
 import { LIVE_SOURCE_INFO, type SourceRef, sourceRef } from './sources.js';
 
 const STATUSES = ['planned', 'pending', 'active', 'completed', 'cancelled'] as const;
@@ -174,6 +174,8 @@ async function loadAnswer(env: Env, args: RoadConstructionArgs): Promise<Answer>
 
 export async function roadConstruction(env: Env, args: RoadConstructionArgs): Promise<CallToolResult> {
   if (halfPoint(args)) return errorResult('give latitude and longitude together');
+  const badDate = dateError({ from: args.from, to: args.to });
+  if (badDate !== null) return errorResult(badDate);
   const key = `road_construction|${JSON.stringify([
     args.route === undefined ? '' : routeKey(args.route),
     wordsKey(args.words),

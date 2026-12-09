@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE, meetingPage, meetingQuery } from './meetings.js';
-import { errorResult, failureResult, jsonResult, likePattern, type Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, type Query } from './result.js';
 
 export interface UpcomingMeetingsArgs {
   from?: string;
@@ -38,6 +38,8 @@ export const upcomingMeetingsInput = fromJsonSchema<UpcomingMeetingsArgs>({
 const minnesotaToday = (): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
 
 function filters(args: UpcomingMeetingsArgs, today: string): Query | string {
+  const badDate = dateError({ from: args.from, to: args.to });
+  if (badDate !== null) return badDate;
   const query = meetingQuery(args.cursor);
   if (typeof query === 'string') return query;
   query.add('meeting_date >= ?', args.from ?? today);

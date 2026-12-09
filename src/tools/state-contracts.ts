@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { agencyId, normalizeName } from '../ingest/normalize.js';
-import { dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { dateError, dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface StateContractsArgs {
@@ -124,6 +124,9 @@ function toContract(row: ContractRow) {
 }
 
 export async function stateContracts(db: D1Database, args: StateContractsArgs): Promise<CallToolResult> {
+  const { starts_since, starts_until, ends_since, ends_until } = args;
+  const badDate = dateError({ starts_since, starts_until, ends_since, ends_until });
+  if (badDate !== null) return errorResult(badDate);
   const payee = args.payee === undefined ? null : normalizeName(args.payee);
   if (args.payee !== undefined && payee === null) return errorResult('payee has no letters or digits');
   const order = ORDERS[args.sort ?? 'newest'];

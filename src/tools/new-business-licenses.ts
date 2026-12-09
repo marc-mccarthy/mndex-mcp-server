@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
-import { errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -61,6 +61,8 @@ interface DatedRow extends BusinessLicenseRow {
 }
 
 function filters(args: NewBusinessLicensesArgs, kind: DateKind, column: string): Query | string {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return badDate;
   const query = new Query();
   query.add(`${column} >= ?`, args.since);
   if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);

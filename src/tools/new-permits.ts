@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
-import { errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, likePattern, Query } from './result.js';
 
 type PermitStatus = 'applied' | 'issued' | 'finaled' | 'expired' | 'cancelled' | 'other';
 
@@ -50,6 +50,8 @@ const CURSOR = /^(\d{4}-\d{2}-\d{2})\|(\d+)$/;
 const NAME_NOTICE = 'Permits matched by contractor name are possible matches, not proof of the same contractor.';
 
 function filters(args: NewPermitsArgs, column: string): Query | string {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return badDate;
   const query = new Query();
   query.add(`${column} >= ?`, args.since);
   if (args.city !== undefined) query.add('city_name = ? COLLATE NOCASE', args.city);

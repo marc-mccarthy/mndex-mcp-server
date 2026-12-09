@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { agencyId, normalizeName } from '../ingest/normalize.js';
-import { dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
+import { dateError, dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface ContractAwardsForArgs {
@@ -119,6 +119,8 @@ function names(args: ContractAwardsForArgs): { awardee: string | null; bidder: s
 }
 
 export async function contractAwardsFor(db: D1Database, args: ContractAwardsForArgs): Promise<CallToolResult> {
+  const badDate = dateError({ since: args.since, until: args.until });
+  if (badDate !== null) return errorResult(badDate);
   const named = names(args);
   if (typeof named === 'string') return errorResult(named);
   const query = filters(args, named.awardee, named.bidder);

@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult } from './result.js';
 
 export interface SearchBidsArgs extends BidFilterArgs {
   status?: 'open' | 'closed' | 'awarded' | 'cancelled' | 'unknown';
@@ -40,6 +40,8 @@ function searchQuery(args: SearchBidsArgs) {
 }
 
 export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<CallToolResult> {
+  const badDate = dateError({ due_after: args.due_after, due_before: args.due_before });
+  if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
   if (args.cursor !== undefined && !OFFSET.test(args.cursor)) return errorResult('cursor is not a next_cursor from this tool');
   const offset = Number(args.cursor ?? 0);

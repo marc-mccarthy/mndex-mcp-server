@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult } from './result.js';
 
 export interface NewBidsArgs extends BidFilterArgs {
   since: string;
@@ -23,6 +23,8 @@ export const newBidsInput = fromJsonSchema<NewBidsArgs>({
 const CURSOR = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)\|(\d+)$/;
 
 export async function newBids(db: D1Database, args: NewBidsArgs): Promise<CallToolResult> {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
   const query = bidFilters(args);
   query.add('first_seen_at >= ?', args.since);

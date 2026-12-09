@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE_OR_TIME } from './bids.js';
-import { errorResult, failureResult, jsonResult } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult } from './result.js';
 import { sourceRef } from './sources.js';
 
 type LicenseEvent = 'added' | 'status_changed' | 'expiry_changed' | 'enforcement_flagged' | 'removed';
@@ -123,6 +123,8 @@ function toChange(row: ChangeRow) {
 }
 
 export async function licenseChanges(db: D1Database, args: LicenseChangesArgs): Promise<CallToolResult> {
+  const badDate = dateError({ since: args.since });
+  if (badDate !== null) return errorResult(badDate);
   const limit = args.limit ?? 25;
   const { where, values } = filters(args);
   if (args.cursor !== undefined) {

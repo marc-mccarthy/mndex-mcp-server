@@ -1,6 +1,6 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
-import { errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
+import { dateError, errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
 import { sourceRef } from './sources.js';
 
 export interface InspectionHistoryArgs {
@@ -82,7 +82,7 @@ function refusal(args: InspectionHistoryArgs): string | null {
     return 'give at least one of name, license_ref, address or state_pin';
   }
   if ((args.address === undefined) !== (args.city === undefined)) return 'address and city go together';
-  return null;
+  return dateError({ since: args.since });
 }
 
 function filters(args: InspectionHistoryArgs): Query | string {
