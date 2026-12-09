@@ -239,5 +239,7 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex` item and each
   deploy uploads the non-empty ones through `--secrets-file`; they never enter the built config. Stripe code throws
   when one is unset. Tests mock `fetch` and never call Stripe.
+- Live tools cache answers in `live_cache` for up to 24 hours under a key with no code version, so a change to how a
+  live tool matches or shapes its answer ships with a migration that empties `live_cache` (as `0021_clear_live_cache.sql` does).
 - `src/worker.ts` exports only its default handler: workerd treats every named export of the main module as an
   entrypoint and refuses to start on a plain constant. Vitest cannot catch this; `pnpm local:smoke` does.

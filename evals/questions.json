@@ -63,14 +63,15 @@
     "tool": "mndex_new_bids",
     "args": {
       "since": "2026-12-01",
-      "agency": "Dakota County"
+      "agency": "Dakota County",
+      "include_closed": true
     },
     "sources": ["dakota-county-bids"],
     "expect": {
       "error": false,
       "min_results": 11,
       "contains": ["Lake Byllesby Regional Park Restoration"],
-      "notes": "All 11 Dakota County items (Septic Pumping, Well Services, Parking Lot Sweeping ...). Verify at https://dakotacountymn.gov/businesses/bid-proposals-information"
+      "notes": "All 11 Dakota County items (Septic Pumping, Well Services, Parking Lot Sweeping ...). Verify at https://dakotacountymn.gov/businesses/bid-proposals-information include_closed: new_bids lists only bids still open for bidding by default, and one of the 11 was due 2026-12-08."
     },
     "kind": "search"
   },
@@ -132,7 +133,8 @@
     "args": {
       "since": "2026-12-01",
       "agency": "Washington County",
-      "limit": 5
+      "limit": 5,
+      "include_closed": true
     },
     "sources": ["washington-county-bids"],
     "expect": {
@@ -154,14 +156,15 @@
       "cursor": {
         "$from": "q009",
         "path": "next_cursor"
-      }
+      },
+      "include_closed": true
     },
     "sources": ["washington-county-bids"],
     "expect": {
       "error": false,
       "min_results": 5,
       "contains": ["RFP for CSAH 16 and Settlers Ridge"],
-      "notes": "Page 2 of the previous case: first row id 345 \"RFP for CSAH 16 and Settlers Ridge\"; no overlap with page 1. The cursor is q009's next_cursor."
+      "notes": "Page 2 of the previous case: first row id 345 \"RFP for CSAH 16 and Settlers Ridge\"; no overlap with page 1. The cursor is q009's next_cursor. Both pages use include_closed, since only 5 Washington County bids are still open."
     },
     "kind": "paging"
   },
@@ -1025,19 +1028,19 @@
   },
   {
     "id": "q063",
-    "question": "Show new commercial building permits in Saint Cloud since November 2026.",
+    "question": "Show new commercial building permits in Saint Cloud since November 12, 2026.",
     "tool": "mndex_new_permits",
     "args": {
-      "since": "2026-11-01",
+      "since": "2026-11-12",
       "city": "Saint Cloud",
-      "type": "Commercial"
+      "type": "Commercial Building"
     },
     "sources": ["st-cloud-permits"],
     "expect": {
       "error": false,
       "min_results": 3,
       "contains": ["CBLD26-0104"],
-      "notes": "KNOWN GAP: city is an exact match and St. Cloud permits are stored as \"St. Cloud\", so \"Saint Cloud\" returns nothing. Same question as the previous case; a customer would expect the same answer."
+      "notes": "KNOWN GAP (fixed): the city filter folds \"Saint Cloud\" and \"St. Cloud\" to one form, so this returns the same rows as q062."
     },
     "kind": "edge"
   },

@@ -389,6 +389,13 @@ describe('migrations', () => {
     ]);
   });
 
+  it('drop every cached live answer in 0021, since the live tools match differently', () => {
+    const { db, migrateRest } = migratedBefore('0021_clear_live_cache.sql');
+    db.exec("INSERT INTO live_cache (key, body, expires_at) VALUES ('impaired:LAKE MINNETONKA', '{}', '2026-12-10T00:00:00Z')");
+    migrateRest();
+    expect(db.prepare('SELECT COUNT(*) AS n FROM live_cache').get()).toEqual({ n: 0 });
+  });
+
   it('fill the location of bids stored without one in 0019, and keep a stored one', () => {
     const { db, migrateRest } = migratedBefore('0019_bid_locations.sql');
     const bid = (source: string, id: string, agency: string, city: string | null = null, county: string | null = null) =>
