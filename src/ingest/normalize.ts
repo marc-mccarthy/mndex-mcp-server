@@ -18,21 +18,15 @@ function cleanName(name: string): string {
     .trim();
 }
 
-// Runs of single letters ("C S", from "C. S.") become one word ("CS", as from "C.S.").
+// Single letters that open a name ("C S", from "C. S.") become one word ("CS", as from "C.S."); a person's middle
+// initials ("CHRISTOPHER W A LUDENS") stay apart.
 function joinInitials(words: string[]): string[] {
-  const joined: string[] = [];
-  for (const [index, word] of words.entries()) {
-    const initial = /^[A-Z]$/.test(word);
-    if (initial && index > 0 && /^[A-Z]+$/.test(joined[joined.length - 1]) && /^[A-Z]$/.test(words[index - 1])) {
-      joined[joined.length - 1] += word;
-    } else {
-      joined.push(word);
-    }
-  }
-  return joined;
+  const lead = words.findIndex((word) => !/^[A-Z]$/.test(word));
+  const initials = lead === -1 ? words.length : lead;
+  return initials < 2 ? words : [words.slice(0, initials).join(''), ...words.slice(initials)];
 }
 
-// `name_norm`: uppercase words without punctuation, initials joined, a leading or trailing THE and every trailing
+// `name_norm`: uppercase words without punctuation, leading initials joined, a leading or trailing THE and every trailing
 // business suffix dropped, so "SNELLING CO, THE" and "The Snelling Company" both give SNELLING.
 export function normalizeName(name: string | null): string | null {
   if (name === null) return null;
@@ -119,7 +113,9 @@ function streetWords(street: string): string[] {
 // A street without its unit: everything from a `#` with words before it, else from a unit designator, is dropped.
 function normalizeStreet(street: string): string {
   const hash = street.indexOf('#');
-  const before = hash === -1 ? [] : streetWords(street.slice(0, hash));
+  const cut = hash === -1 ? [] : streetWords(street.slice(0, hash));
+  // "Suite #200" leaves its designator before the `#`.
+  const before = cut.length > 2 && UNIT_WORDS.has(cut[cut.length - 1]) ? cut.slice(0, -1) : cut;
   const words = before.length > 0 ? before : streetWords(street);
   const unit = unitStart(words);
   return (unit === -1 ? words : words.slice(0, unit)).join(' ');

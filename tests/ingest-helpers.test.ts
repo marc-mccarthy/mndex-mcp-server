@@ -61,6 +61,8 @@ describe('normalize', () => {
     expect(normalizeName('C. S. McCrossan Construction, Inc.')).toBe('CS MCCROSSAN CONSTRUCTION');
     expect(normalizeName('A B C Electric')).toBe('ABC ELECTRIC');
     expect(normalizeName('Jane Q Sample')).toBe('JANE Q SAMPLE');
+    expect(normalizeName('Christopher W A Ludens')).toBe('CHRISTOPHER W A LUDENS');
+    expect(normalizeName('A. B. C.')).toBe('ABC');
     expect(normalizeName('J & J Plumbing')).toBe('J AND J PLUMBING');
   });
 
@@ -81,6 +83,9 @@ describe('normalize', () => {
     expect(normalizeAddress('1000 NICOLLET MALL 2ND FL', 'Minneapolis')).toBe('1000 NICOLLET MALL|MINNEAPOLIS');
     expect(normalizeAddress('7400 Metro Blvd Ste 150', 'Edina')).toBe('7400 METRO BLVD|EDINA');
     expect(normalizeAddress('3109 Florida Ave S', 'St. Louis Park')).toBe('3109 FLORIDA AVE S|SAINT LOUIS PARK');
+    for (const unit of ['Suite #200', 'Apt #4', 'Unit # 2']) {
+      expect(normalizeAddress(`100 Main St ${unit}`, 'Minneapolis')).toBe('100 MAIN ST|MINNEAPOLIS');
+    }
     for (const unit of ['Apt 3', 'Unit 2', 'Suite 200', 'Ste. 200', 'Fl 2', 'Floor 3', 'Rm 100', 'Bldg B', 'Lot 12', 'Apartment 4B']) {
       expect(normalizeAddress(`55 5th St E, ${unit}`, 'Saint Paul')).toBe('55 5TH ST E|SAINT PAUL');
     }

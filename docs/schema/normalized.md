@@ -20,14 +20,14 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
   typed column and the original text in a `*_text` column, so a bad parse never loses data.
 - Money is integer cents in `*_cents` columns.
 - `name_norm` (`normalizeName` in `src/ingest/normalize.ts`): uppercase, `&` to `AND`, punctuation removed, spaces
-  collapsed, runs of single letters joined (`C. S.` and `C.S.` both give `CS`), a leading `THE` and a trailing `THE`
+  collapsed, single letters that open a name joined (`C. S.` and `C.S.` both give `CS`; a middle initial stays apart), a leading `THE` and a trailing `THE`
   (from `SNELLING CO, THE`) dropped, and trailing business suffixes (`LLC`, `INC`, `CO`, `CORP`, `COMPANY`,
   `CORPORATION`, `LTD`, `LLP`, each with an `AND` before it) dropped until none is left. `The Snelling Company` and
   `SNELLING CO, THE` both give `SNELLING`. Used for every name match.
 - Place names (`normalizePlace`): uppercase, periods and commas removed, spaces collapsed, and the word `ST` as
   `SAINT`, so `St. Paul`, `St Paul` and `Saint Paul` all give `SAINT PAUL`. For city and county names.
 - `address_norm` (`normalizeAddress`): uppercase, street type and direction abbreviated to USPS forms (`AVENUE` to
-  `AVE`, `NORTH` to `N`, `LANE`/`LA` to `LN`), the unit dropped, then `|` and the city as a place name
+  `AVE`, `NORTH` to `N`, `LANE`/`LA` to `LN`), the unit dropped (`# 140`, `Suite #200`, `Apt 3`, `2nd Fl`), then `|` and the city as a place name
   (`10390 RANIER LN N|MAPLE GROVE`). The unit is everything from a `#` with words before it, or from the third word
   on: a unit word (`APT`, `APARTMENT`, `UNIT`, `STE`, `SUITE`, `FL`, `FLR`, `FLOOR`, `RM`, `ROOM`, `BLDG`, `LOT`,
   `SPC`, `TRLR`) followed by a value that is not a street type (`UNIT 2`, not `UNIT ST`), or an ordinal floor
