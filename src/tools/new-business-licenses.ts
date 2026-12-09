@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { addTypeWords, type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { dateError, errorResult, failureResult, jsonResult, Query, samePlace } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -105,6 +106,7 @@ export async function newBusinessLicenses(db: D1Database, args: NewBusinessLicen
         changed_at: row.changed_at,
         ...toBusinessLicense(row, contacts),
       })),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('business_licenses')))),
       next_cursor: results.length > limit ? `${kind}|${last.sort_date}|${last.id}` : null,
     });
   } catch (error) {

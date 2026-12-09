@@ -201,3 +201,112 @@ export function sourceRef(sourceId: string, link: string | null, asOf: string): 
   if (info === undefined) throw new Error(`no name for source ${sourceId}`);
   return { id: sourceId, name: info.name, link: link ?? info.url, as_of: asOf };
 }
+
+// The ingested sources that fill each table the tools read, so an answer with no records can name the ones that are
+// not fully loaded. Every SOURCE_INFO source is in at least one list.
+export const TABLE_SOURCES = {
+  opportunities: [
+    'anoka-county-bids',
+    'apple-valley-bids',
+    'blaine-bids',
+    'bloomington-bids',
+    'brooklyn-park-bids',
+    'burnsville-bids',
+    'connex',
+    'coon-rapids-bids',
+    'dakota-county-bids',
+    'eagan-bids',
+    'hennepin-supplier-portal',
+    'lakeville-bids',
+    'maple-grove-bids',
+    'minnetonka-bids',
+    'mndot-lettings',
+    'moorhead-bids',
+    'ramsey-county-opportunities',
+    'rochester-bids',
+    'shakopee-bids',
+    'spps-bids',
+    'st-cloud-bids',
+    'st-louis-park-bids',
+    'state-register',
+    'washington-county-bids',
+  ],
+  contract_awards: ['anoka-county-bids', 'connex', 'eagan-bids', 'maple-grove-bids', 'mmb-transparency', 'mndot-lettings'],
+  permits: [
+    'blaine-permits',
+    'bloomington-permits',
+    'brooklyn-park-permits',
+    'burnsville-permits',
+    'cottage-grove-permits',
+    'hennepin-septic',
+    'logis-epermits',
+    'maplewood-permits',
+    'minneapolis-permits',
+    'moorhead-permits',
+    'rochester-permits',
+    'roseville-permits',
+    'saint-paul-permits',
+    'saint-paul-permits-open-data',
+    'shakopee-permits',
+    'st-cloud-permits',
+  ],
+  licenses: ['dli-licenses'],
+  business_licenses: [
+    'cottage-grove-licenses',
+    'maplewood-licenses',
+    'minneapolis-licenses',
+    'mngeo-health-facilities',
+    'rochester-licenses',
+    'roseville-licenses',
+    'saint-paul-licenses',
+    'shakopee-licenses',
+  ],
+  payments: ['mmb-transparency'],
+  environmental_sites: ['mpca-wimn'],
+  inspections: ['minneapolis-food-inspections'],
+  parcels: ['metrogis-parcels', 'open-parcels'],
+  meetings: ['civicplus-agendas', 'leg-schedule', 'state-register'],
+};
+
+export type SourceTable = keyof typeof TABLE_SOURCES;
+
+export const sourcesOf = (...tables: SourceTable[]): string[] => [...new Set(tables.flatMap((table) => TABLE_SOURCES[table]))];
+
+// The sources of a profile's empty sections: each section with no items names the sources of its tables.
+export const emptySectionSources = (sections: [{ items: unknown[] }, SourceTable[]][]): string[] =>
+  sourcesOf(...sections.flatMap(([section, tables]) => (section.items.length === 0 ? tables : [])));
+
+export const whenEmpty = (rows: unknown[], sourceIds: string[]): string[] => (rows.length === 0 ? sourceIds : []);
+
+interface StateRow {
+  source_id: string;
+  last_success_at: string | null;
+  in_pass: number;
+  last_error: string | null;
+}
+
+export const SOURCE_STATUS_NOTE =
+  'These sources of this answer have not finished loading, are partway through a pass, or failed on their last run, so records may be missing: an empty list does not prove there are none.';
+
+// For an answer, or a section, with no records: the sources it reads that never finished a load, are mid-pass or
+// last failed, from ingest_state. Nothing when none are, or when no source ids are given.
+export async function sourceStatus(db: D1Database, sourceIds: string[]) {
+  if (sourceIds.length === 0) return {};
+  const { results } = await db
+    .prepare(
+      `SELECT j.value AS source_id, s.last_success_at, coalesce(s.in_pass, 0) AS in_pass, s.last_error
+        FROM json_each(?) j LEFT JOIN ingest_state s ON s.source_id = j.value
+        WHERE s.last_success_at IS NULL OR s.in_pass = 1 OR s.last_error IS NOT NULL ORDER BY j.value`,
+    )
+    .bind(JSON.stringify([...new Set(sourceIds)]))
+    .all<StateRow>();
+  if (results.length === 0) return {};
+  const sources = results.map((row) => ({
+    source_id: row.source_id,
+    name: SOURCE_INFO[row.source_id].name,
+    last_success_at: row.last_success_at,
+    in_pass: row.in_pass === 1,
+    last_error: row.last_error,
+  }));
+  return { source_status: { note: SOURCE_STATUS_NOTE, sources } };
+}

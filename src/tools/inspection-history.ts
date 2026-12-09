@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { dateError, errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface InspectionHistoryArgs {
   name?: string;
@@ -158,7 +158,8 @@ export async function inspectionHistory(db: D1Database, args: InspectionHistoryA
     const last = page[page.length - 1];
     const nextCursor = results.length > limit ? `${last.inspected_on ?? ''}|${last.id}` : null;
     const notice = args.name === undefined && args.address === undefined ? {} : { notice: NOTICE };
-    return jsonResult({ ...notice, inspections: page.map((row) => toInspection(row, found)), next_cursor: nextCursor });
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('inspections')));
+    return jsonResult({ ...notice, inspections: page.map((row) => toInspection(row, found)), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('inspection_history', error);
   }

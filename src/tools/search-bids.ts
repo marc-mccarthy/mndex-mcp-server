@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { BID_FILTER_PROPERTIES, type BidFilterArgs, type BidRow, bidFilters, DATE_OR_TIME, toBid } from './bids.js';
 import { dateError, errorResult, failureResult, jsonResult } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface SearchBidsArgs extends BidFilterArgs {
   status?: 'open' | 'closed' | 'awarded' | 'cancelled' | 'unknown';
@@ -58,7 +59,9 @@ export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<
       .bind(...query.values, limit + 1, offset)
       .all<BidRow>();
     const nextCursor = results.length > limit ? String(offset + limit) : null;
-    return jsonResult({ bids: results.slice(0, limit).map(toBid), next_cursor: nextCursor });
+    const page = results.slice(0, limit);
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('opportunities')));
+    return jsonResult({ bids: page.map(toBid), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('search_bids', error);
   }

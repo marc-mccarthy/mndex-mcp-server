@@ -22,7 +22,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
 - `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports when the
-  last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
+  last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, whether a pass is in progress, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
   `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts`, `mndex_alert_webhook` and `mndex_alert_email`
@@ -37,7 +37,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   (`wordPrefix`, `startsWithWords`), the date check every date input goes through (`dateError`: 2026-13-01 is refused)
   and the city and county match (`samePlace`: `placeSql` is `normalizePlace` in SQL, so "St. Cloud" in a stored
   column matches "Saint Cloud"); `sources.ts` names each ingested source and its link (`sourceRef`), and every source in `SOURCES`
-  must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `live.ts` holds the live
+  must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `TABLE_SOURCES` lists the
+  sources that fill each table (every ingested source is in one), and `sourceStatus` gives an answer, or a profile's
+  empty sections, with no records a `source_status` naming each of its sources that never finished a load, is mid-pass
+  (`in_pass`) or last failed, from `ingest_state`. `live.ts` holds the live
   tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
   `live_cache` answers (`cachedAnswer`), the point-and-radius and paging inputs, distance, route and words matching
   and offset paging (`livePage`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call

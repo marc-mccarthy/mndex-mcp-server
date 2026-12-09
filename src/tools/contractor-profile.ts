@@ -2,7 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { normalizeName } from '../ingest/normalize.js';
 import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
 import { dollars, errorResult, failureResult, jsonResult, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { emptySectionSources, sourceRef, sourceStatus } from './sources.js';
 
 export interface ContractorProfileArgs {
   license_number?: string;
@@ -227,8 +227,18 @@ async function profile(db: D1Database, args: ContractorProfileArgs, norm: string
   ]);
   const byNumber = args.license_number !== undefined;
   const licenseMatch = byNumber ? 'license_number' : 'license_number_of_possible_match';
+  const status = await sourceStatus(
+    db,
+    emptySectionSources([
+      [licenses, ['licenses']],
+      [permits, ['permits']],
+      [awards, ['contract_awards']],
+      [bids, ['contract_awards', 'opportunities']],
+    ]),
+  );
   return {
     notice: NOTICE,
+    ...status,
     licenses: {
       items: licenses.items.map((row) => toLicense(row, byNumber ? 'license_number' : 'name', events.results)),
       more: licenses.more,

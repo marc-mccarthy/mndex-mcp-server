@@ -1,6 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE, meetingPage, meetingQuery } from './meetings.js';
 import { dateError, errorResult, failureResult, jsonResult, likePattern, type Query, samePlace } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface UpcomingMeetingsArgs {
   from?: string;
@@ -63,7 +64,8 @@ export async function upcomingMeetings(db: D1Database, args: UpcomingMeetingsArg
   const query = filters(args, minnesotaToday());
   if (typeof query === 'string') return errorResult(query);
   try {
-    return jsonResult(await meetingPage(db, query, args.limit ?? 25));
+    const answer = await meetingPage(db, query, args.limit ?? 25);
+    return jsonResult({ ...answer, ...(await sourceStatus(db, whenEmpty(answer.meetings, sourcesOf('meetings')))) });
   } catch (error) {
     return failureResult('upcoming_meetings', error);
   }

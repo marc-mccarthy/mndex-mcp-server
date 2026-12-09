@@ -2,7 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { normalizeName, normalizePlace } from '../ingest/normalize.js';
 import { type LicenseRow, licenseFields, licenseKey } from './licenses.js';
 import { errorResult, failureResult, jsonResult, placeSql, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface LookupLicenseArgs {
   license_number?: string;
@@ -123,6 +123,7 @@ export async function lookupLicense(db: D1Database, args: LookupLicenseArgs): Pr
     return jsonResult({
       ...(norm === null ? {} : { notice: NOTICE }),
       licenses: page.map(toLicense),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('licenses')))),
       next_cursor: nextCursor,
     });
   } catch (error) {

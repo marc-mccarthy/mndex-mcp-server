@@ -2,7 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { normalizeName } from '../ingest/normalize.js';
 import { agencyIds, IN_AGENCIES } from './bids.js';
 import { dateError, dollars, errorResult, failureResult, jsonResult, likePattern, Query, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface ContractAwardsForArgs {
   agency?: string;
@@ -160,6 +160,7 @@ export async function contractAwardsFor(db: D1Database, args: ContractAwardsForA
     return jsonResult({
       ...(named.awardee === null && named.bidder === null ? {} : { notice: NOTICE }),
       awards: page.map((row) => toAward(row, bidders)),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('contract_awards')))),
       next_cursor: results.length > limit ? `${last.award_date}|${last.id}` : null,
     });
   } catch (error) {

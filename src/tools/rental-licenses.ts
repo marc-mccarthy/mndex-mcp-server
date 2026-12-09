@@ -3,7 +3,7 @@ import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { dollars, errorResult, failureResult, jsonResult, Query, samePlace } from './result.js';
 import { nameSearch, type Search } from './search-business-licenses.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
 
@@ -51,6 +51,7 @@ export const rentalLicensesInput = fromJsonSchema<RentalLicensesArgs>({
   additionalProperties: false,
 });
 
+const RENTAL_SOURCES = sourcesOf('business_licenses').filter((id) => id !== 'mngeo-health-facilities');
 const NOTICE =
   'Licenses matched by name or address are possible matches, not proof of the same person or business; units are dropped from addresses.';
 // Most units first, licenses with no unit count last; units DESC puts NULL last and can read the (category, units, id) index.
@@ -160,6 +161,7 @@ export async function rentalLicenses(db: D1Database, args: RentalLicensesArgs): 
         ...toBusinessLicense(row, contacts),
         parcel: row.state_pin === null ? null : toParcel(parcelsByPin.get(row.state_pin)),
       })),
+      ...(await sourceStatus(db, whenEmpty(page, RENTAL_SOURCES))),
       next_cursor: results.length > limit ? `${last.units ?? ''}|${last.id}` : null,
     });
   } catch (error) {

@@ -2,6 +2,7 @@ import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/serve
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { addTypeWords, type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } from './business-licenses.js';
 import { errorResult, failureResult, jsonResult, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Category = 'liquor' | 'rental' | 'food' | 'tobacco' | 'trade_card' | 'health_facility' | 'other';
 type Status = 'active' | 'pending' | 'inactive' | 'expired' | 'cancelled' | 'other';
@@ -165,6 +166,7 @@ export async function searchBusinessLicenses(db: D1Database, args: SearchBusines
         ...(args.name === undefined ? {} : { matched_by: row.matched_by }),
         ...toBusinessLicense(row, contacts),
       })),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('business_licenses')))),
       next_cursor: results.length > limit ? `${last.inactive}|${last.id}` : null,
     });
   } catch (error) {

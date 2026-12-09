@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { DATE_OR_TIME } from './bids.js';
 import { dateError, errorResult, failureResult, jsonResult, samePlace } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type LicenseEvent = 'added' | 'status_changed' | 'expiry_changed' | 'enforcement_flagged' | 'removed';
 type LicenseStatus = 'issued' | 'expired' | 'terminated' | 'revoked' | 'suspended';
@@ -158,7 +158,8 @@ export async function licenseChanges(db: D1Database, args: LicenseChangesArgs): 
     const page = results.slice(0, limit);
     const last = page[page.length - 1];
     const nextCursor = results.length > limit ? `${last.observed_at}|${last.event_id}` : null;
-    return jsonResult({ changes: page.map(toChange), next_cursor: nextCursor });
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('licenses')));
+    return jsonResult({ changes: page.map(toChange), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('license_changes', error);
   }

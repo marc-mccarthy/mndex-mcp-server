@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 const ROLES = [
   'parcel_owner',
@@ -51,6 +51,17 @@ export const personRecordsInput = fromJsonSchema<PersonRecordsArgs>({
   additionalProperties: false,
 });
 
+// people_index holds names from these record tables.
+const PEOPLE_SOURCES = sourcesOf(
+  'parcels',
+  'licenses',
+  'permits',
+  'contract_awards',
+  'inspections',
+  'business_licenses',
+  'payments',
+  'environmental_sites',
+);
 const NOTICE =
   'These are possible matches on a published name, not proof of the same person or business. Only records with the same shared_key (a license number, parcel PIN, vendor id or business id) name the same license, parcel, vendor or business.';
 const CURSOR = /^([A-Z0-9 ]+)\|(\d+)$/;
@@ -175,6 +186,7 @@ export async function personRecords(db: D1Database, args: PersonRecordsArgs): Pr
     return jsonResult({
       notice: NOTICE,
       matches: page.map((match) => toMatch(match, found.get(`${match.record_table}:${match.record_id}`), norm)),
+      ...(await sourceStatus(db, whenEmpty(page, PEOPLE_SOURCES))),
       next_cursor: results.length > limit ? `${last.name_norm}|${last.id}` : null,
     });
   } catch (error) {

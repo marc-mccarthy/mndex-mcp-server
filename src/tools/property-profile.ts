@@ -4,7 +4,7 @@ import { type BusinessLicenseRow, businessLicenseContacts, toBusinessLicense } f
 import { type SiteRow, toSite } from './environmental-sites.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
 import { dollars, errorResult, failureResult, jsonResult } from './result.js';
-import { sourceRef } from './sources.js';
+import { emptySectionSources, sourceRef, sourceStatus } from './sources.js';
 
 export interface PropertyProfileArgs {
   state_pin?: string;
@@ -231,8 +231,19 @@ async function profile(db: D1Database, args: PropertyProfileArgs, addressNorm: s
   ]);
   const [contacts, holders] = await Promise.all([permitContacts(db, permits.items), businessLicenseContacts(db, licenses.items)]);
   const pinMatch = byPin ? 'state_pin' : 'state_pin_of_possible_match';
+  const status = await sourceStatus(
+    db,
+    emptySectionSources([
+      [parcels, ['parcels']],
+      [permits, ['permits']],
+      [inspections, ['inspections']],
+      [licenses, ['business_licenses']],
+      [sites, ['environmental_sites']],
+    ]),
+  );
   return {
     notice: NOTICE,
+    ...status,
     parcels: { items: parcels.items.map((row) => toParcel(row, byPin ? 'state_pin' : 'address', sales.results)), more: parcels.more },
     permits: {
       items: permits.items.map((row) => ({ matched_by: matchedBy(row, pinMatch), ...toPermit(row, contacts) })),

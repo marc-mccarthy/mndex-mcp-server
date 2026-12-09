@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeAddress, normalizeName } from '../ingest/normalize.js';
 import { errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 export interface EnvironmentalSitesArgs {
   name?: string;
@@ -159,6 +159,7 @@ export async function environmentalSites(db: D1Database, args: EnvironmentalSite
     return jsonResult({
       ...(possible ? { notice: NOTICE } : {}),
       sites: page.map(toSite),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('environmental_sites')))),
       next_cursor: results.length > limit ? `${1 - last.active}|${last.name_norm ?? ''}|${last.id}` : null,
     });
   } catch (error) {

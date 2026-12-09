@@ -36,11 +36,12 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 ### Tools
 
 Every record comes with its source name, link and as-of date. Name matches are marked as possible matches. City and
-county names match however they are written (St. Paul, St Paul or Saint Paul).
+county names match however they are written (St. Paul, St Paul or Saint Paul). An answer with no records says which of
+its sources have not finished loading, are partway through a pass or failed on their last run.
 
 | Tool                                                                                                                         | Answers                                                                                                |
 | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `mndex_status`                                                                                                               | Version, database health, and each source's last load, next load, skipped records and last error       |
+| `mndex_status`                                                                                                               | Version, database health, and each source's last load, pass, next load, skips and last error           |
 | `mndex_new_bids`, `mndex_search_bids`                                                                                        | Bids and RFPs: new since a date (open ones unless asked), or searched by agency, place, words, status  |
 | `mndex_contract_awards_for`, `mndex_state_contracts`, `mndex_vendor_payments`                                                | Who won contracts, state agency contracts, and what the state paid each payee                          |
 | `mndex_license_changes`, `mndex_lookup_license`                                                                              | DLI contractor licenses: added, changed, lapsed or disciplined since a date; look up by number or name |
@@ -92,8 +93,8 @@ By hand:
   report written to `<file>`.
 - `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:smoke`: home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
-- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, next due
-  time, skipped records and last error. The home page shows each source's as-of date.
+- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, whether
+  it is partway through a pass, next due time, skipped records and last error. The home page shows each source's as-of date.
 
 ### Logs
 

@@ -3,6 +3,7 @@ import { normalizeName } from '../ingest/normalize.js';
 import { licenseKey } from './licenses.js';
 import { type PermitRow, permitContacts, toPermit } from './permits.js';
 import { dateError, errorResult, failureResult, jsonResult, likePattern, Query, samePlace, startsWithWords, wordPrefix } from './result.js';
+import { sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type PermitStatus = 'applied' | 'issued' | 'finaled' | 'expired' | 'cancelled' | 'other';
 
@@ -108,7 +109,8 @@ export async function newPermits(db: D1Database, args: NewPermitsArgs): Promise<
     const last = page[page.length - 1];
     const nextCursor = results.length > limit ? `${args.date === 'applied' ? last.applied_on : last.issued_on}|${last.id}` : null;
     const notice = args.contractor === undefined ? {} : { notice: NAME_NOTICE };
-    return jsonResult({ ...notice, permits: page.map((row) => toPermit(row, contacts)), next_cursor: nextCursor });
+    const status = await sourceStatus(db, whenEmpty(page, sourcesOf('permits')));
+    return jsonResult({ ...notice, permits: page.map((row) => toPermit(row, contacts)), ...status, next_cursor: nextCursor });
   } catch (error) {
     return failureResult('new_permits', error);
   }

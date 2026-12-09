@@ -1,7 +1,7 @@
 import { type CallToolResult, fromJsonSchema } from '@modelcontextprotocol/server';
 import { normalizeName } from '../ingest/normalize.js';
 import { dollars, errorResult, failureResult, jsonResult, Query, startsWithWords, wordPrefix } from './result.js';
-import { sourceRef } from './sources.js';
+import { sourceRef, sourceStatus, sourcesOf, whenEmpty } from './sources.js';
 
 type Sort = 'largest' | 'newest';
 
@@ -108,6 +108,7 @@ export async function vendorPayments(db: D1Database, args: VendorPaymentsArgs): 
     return jsonResult({
       ...(args.payee === undefined ? {} : { notice: NOTICE }),
       payments: page.map(toPayment),
+      ...(await sourceStatus(db, whenEmpty(page, sourcesOf('payments')))),
       next_cursor: results.length > limit ? nextCursor(sort, page[page.length - 1]) : null,
     });
   } catch (error) {
