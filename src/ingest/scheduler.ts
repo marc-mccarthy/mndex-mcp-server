@@ -85,6 +85,8 @@ interface StateRow {
   in_pass: number;
 }
 
+const TRACE_URL = 'https://www.cloudflare.com/cdn-cgi/trace';
+
 export const SOURCES: IngestSource[] = [
   dliLicenses,
   metrogisParcels,
@@ -267,12 +269,25 @@ async function lastStep(what: string, step: () => Promise<unknown>) {
   }
 }
 
+// Cron Triggers run in whichever Cloudflare data center has spare capacity, and some source sites time out from
+// outside the US, so each tick logs where it ran.
+export async function logTickLocation(fetch: SourceFetch) {
+  try {
+    const trace = await (await fetch(TRACE_URL)).text();
+    const field = (name: string) => new RegExp(`^${name}=(.*)$`, 'm').exec(trace)?.[1] ?? 'unknown';
+    console.log(`[mndex] ingest tick running in ${field('colo')} (${field('loc')})`);
+  } catch (error) {
+    console.log(`[mndex] ingest tick location unknown: ${errorMessage(error)}`);
+  }
+}
+
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
 // budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
 // email alert digests and re-normalize stored rows with what is left of the budget. Every D1 call retries an
 // overload (retryingDb).
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const budget: Budget = { deadline: Date.now() + TICK_MS, queriesLeft: TICK_QUERIES };
+  await logTickLocation(fetch);
   const db = retryingDb(env.DB, budget);
   const nowIso = isoSeconds(now);
   await db.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
