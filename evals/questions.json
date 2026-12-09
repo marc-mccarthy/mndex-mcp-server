@@ -211,7 +211,7 @@
       "error": false,
       "min_results": 0,
       "contains": [],
-      "notes": "LOCAL COPY: eagan-bids has no rows in the local data (\"Network connection lost\"), so 0 results is right there; production should show Eagan ads such as 27-06 (samples/eagan-bids/27-06AdforBid.pdf). Note Connex also has one city-eagan item. Verify at https://cityofeagan.com/rfp"
+      "notes": "LOCAL COPY: eagan-bids has no rows in the local data (\"Network connection lost\"), so the local answer holds only the one Connex city-eagan item (\"2025 Street Revitalization\", status unknown, status_raw upcoming); production should show Eagan ads such as 27-06 (samples/eagan-bids/27-06AdforBid.pdf). Verify at https://cityofeagan.com/rfp"
     },
     "kind": "search"
   },
@@ -473,7 +473,7 @@
       "error": false,
       "min_results": 0,
       "contains": [],
-      "notes": "LOCAL COPY: anoka-county-bids has no rows in the local data (\"highway bid has an unknown layout\"), so 0 results is right there; in production expect 2026-23 Case Management Services and 2026-22 Environmental Services Software. Verify at https://www.anokacountymn.gov/288/Current-Bids-and-Proposals"
+      "notes": "LOCAL COPY: anoka-county-bids has no rows in the local data (\"highway bid has an unknown layout\"), so the local answer holds only one 2018 awarded Connex Anoka County contract (SP 002-678-021 CSAH 78 Traffic Control Interconnect); in production expect 2026-23 Case Management Services and 2026-22 Environmental Services Software. Verify at https://www.anokacountymn.gov/288/Current-Bids-and-Proposals"
     },
     "kind": "search"
   },
@@ -981,9 +981,9 @@
     "sources": ["minneapolis-permits"],
     "expect": {
       "error": false,
-      "min_results": 25,
+      "min_results": 1,
       "contains": [],
-      "notes": "Newest issued first (latest Minneapolis issue date in the local copy is 2026-11-19); each permit has contacts (applicant, owner). Verify at https://opendata.minneapolismn.gov (CCS Permits) or https://aca-prod.accela.com/MINNEAPOLIS."
+      "notes": "LOCAL COPY: the Minneapolis full pass stopped mid-pass (cursor afterNumber BLDG1152230), so the local copy holds only 6 permits issued since Nov 1, while the source lists 3,799; production should fill a page of 25. Newest issued first (latest Minneapolis issue date in the local copy is 2026-11-19); each permit has contacts (applicant, owner). Verify at https://opendata.minneapolismn.gov (CCS Permits) or https://aca-prod.accela.com/MINNEAPOLIS."
     },
     "kind": "changes"
   },
@@ -1007,19 +1007,19 @@
   },
   {
     "id": "q062",
-    "question": "Show new commercial building permits in St. Cloud since November 2026.",
+    "question": "Show new commercial building permits in St. Cloud since November 12, 2026.",
     "tool": "mndex_new_permits",
     "args": {
-      "since": "2026-11-01",
+      "since": "2026-11-12",
       "city": "St. Cloud",
-      "type": "Commercial"
+      "type": "Commercial Building"
     },
     "sources": ["st-cloud-permits"],
     "expect": {
       "error": false,
       "min_results": 3,
       "contains": ["CBLD26-0104", "KUEPERS"],
-      "notes": "The Flats on 74 buildings 1-3 (CBLD26-0104/0105/0106), issued 2026-11-12. Verify at https://www.ci.stcloud.mn.us/812/Building-Permit-Reports."
+      "notes": "The Flats on 74 buildings 1-3 (CBLD26-0104/0105/0106), issued 2026-11-12; 8 Commercial Building permits in the local copy. Plain \"Commercial\" also matches Commercial Electrical and Plumbing permits, which push the Flats off page 1. Verify at https://www.ci.stcloud.mn.us/812/Building-Permit-Reports."
     },
     "kind": "search"
   },
@@ -1107,8 +1107,8 @@
     "expect": {
       "error": false,
       "min_results": 25,
-      "contains": ["KNUTSON CONSTRUCTION"],
-      "notes": "Very old date: Rochester detail reports 2018-01/02, e.g. R17-0484CB Knutson Construction $6,443,096. Newest first. Verify at https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER."
+      "contains": ["R18-0952RM"],
+      "notes": "Very old date: Rochester detail reports 2018-01/02. Newest first, so page 1 starts with February 2018 permits such as R18-0952RM (issued 2018-02-28); January ones like R17-0484CB Knutson Construction $6,443,096 are on later pages, since the tool has no end date. Verify at https://lf.rochestermn.gov/WebLink/Browse.aspx?id=3001428&dbid=0&repo=ROCHESTER."
     },
     "kind": "edge"
   },
@@ -1142,8 +1142,8 @@
     "expect": {
       "error": false,
       "min_results": 25,
-      "contains": ["A9500093"],
-      "notes": "Historic Roseville permits have no issue date, so date must be \"applied\": A9500093 2100 Snelling Ave N ($2,250,450). Verify at https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building."
+      "contains": ["B9500037"],
+      "notes": "Historic Roseville permits have no issue date, so date must be \"applied\". Newest applied first (local data ends 1995-03-24), so page 1 holds B9500037; A9500093 2100 Snelling Ave N ($2,250,450, applied 1995-02-24) is 123rd. Verify at https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building."
     },
     "kind": "edge"
   },
@@ -1160,8 +1160,8 @@
     "expect": {
       "error": false,
       "min_results": 25,
-      "contains": ["BL-99-00001"],
-      "notes": "Historic Maplewood conversions (BL-99-00001 2328 East SOUTHCREST Avenue ...). Verify at https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building."
+      "contains": ["BL-99-00315"],
+      "notes": "Historic Maplewood conversions, newest applied first (local data runs 1999-01-04 to 1999-02-25), so page 1 starts with BL-99-00315; the oldest, BL-99-00001 2328 East SOUTHCREST Avenue, is on the last page. Verify at https://aca-prod.accela.com/MAPLEWOOD/Cap/CapHome.aspx?module=Building&TabName=Building."
     },
     "kind": "search"
   },
@@ -3340,8 +3340,8 @@
     "expect": {
       "error": false,
       "min_results": 1,
-      "contains": ["27-0133-00"],
-      "notes": "Live source; results change minute to minute, so expectations are loose. Lake Minnetonka assessment unit(s); impairments with year first listed and affected use; MPCA disclaimer included. Verify at https://www.pca.state.mn.us/air-water-land-climate/minnesotas-impaired-waters-list"
+      "contains": ["27-0133-01"],
+      "notes": "Live source; results change minute to minute, so expectations are loose. MPCA lists Lake Minnetonka as 15 bay units, 27-0133-01 to 27-0133-15, and none ending -00; a -00 id matches every unit of the lake. Lake Minnetonka assessment units; impairments with year first listed and affected use; MPCA disclaimer included. Verify at https://www.pca.state.mn.us/air-water-land-climate/minnesotas-impaired-waters-list"
     },
     "kind": "live"
   },
@@ -3358,8 +3358,8 @@
     "expect": {
       "error": false,
       "min_results": 1,
-      "contains": ["Savanna"],
-      "notes": "Live source; results change minute to minute, so expectations are loose. Includes Round (01-0023-00) and Savanna (01-0014-00) from the sample."
+      "contains": ["Ball Bluff"],
+      "notes": "Live source; results change minute to minute, so expectations are loose. 38 lakes sorted by name; page 1 holds Ball Bluff (01-0046-00) and Big Pine (01-0157-00), while Round (01-0023-00) and Savanna (01-0014-00) from the sample are on page 2."
     },
     "kind": "live"
   },
@@ -3483,7 +3483,7 @@
   },
   {
     "id": "q207",
-    "question": "Show my watch list, page 2.",
+    "question": "Show the first page of my watch list, with cursor 0.",
     "tool": "mndex_watch_list",
     "args": {
       "cursor": "0"
