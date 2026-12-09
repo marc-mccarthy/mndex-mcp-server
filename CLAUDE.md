@@ -21,8 +21,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `/mcp/k/<key>` resolve the caller and go to a per-request MCP
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
   `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger runs `runIngest`.
-- `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports each
-  source's `ingest_state` (last success, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
+- `src/server.ts`: `createMndexServer(env, access)` registers the tools: `mndex_status`, which also reports when the
+  last hourly load finished (`last_load_at`) and each source's `ingest_state` (last success, next due, last error, records skipped and the first reason), `mndex_new_bids`, `mndex_search_bids`,
   `mndex_license_changes`, `mndex_contractor_profile`, `mndex_property_profile`, `mndex_new_permits`,
   `mndex_lookup_license`, `mndex_contract_awards_for`, `mndex_person_records`, `mndex_inspection_history`,
   `mndex_business_profile`, `mndex_state_contracts`, `mndex_new_business_licenses`, `mndex_search_business_licenses`, `mndex_vendor_payments`, `mndex_environmental_sites`, `mndex_rental_licenses`, `mndex_upcoming_meetings`, `mndex_bill_hearings`, `mndex_road_conditions`, `mndex_road_construction`, `mndex_school_info`, `mndex_transit_departures` and `mndex_impaired_waters` (live), and the account tools `mndex_watch_add`, `mndex_watch_list`, `mndex_watch_remove`, `mndex_alerts`, `mndex_alert_webhook` and `mndex_alert_email`
@@ -113,6 +113,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `STRIPE_WEBHOOK_SECRET` as Worker secrets through a temporary 0600 secrets file (empty ones skipped); `dev` first
   applies `migrations/` to its local D1.
   `scripts/prod-smoke.mjs` (`pnpm prod:smoke`): checks production at `MCP_URL` after a deploy, with no API key.
+  `scripts/prod-health.mjs` (`pnpm prod:health <file>`): the smoke checks plus `mndex_status` (a load finished in the
+  last 3 hours, no source with a `last_error`), written as a report to `<file>`; exit 1 when it finds problems.
+  `.github/workflows/production-check.yml` runs it daily and keeps one open `production-check` issue, assigned to the
+  owner, while problems last.
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
   `.wrangler/local-live/`) and fires ingest ticks against the live sources until every source has run once, then
   prints each source's result, rows stored and each table's size, and writes `.wrangler/local-live/result.json`.

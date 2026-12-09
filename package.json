@@ -29,6 +29,7 @@
     "local:serve": "node scripts/local-serve.mjs",
     "local:prod": "op run --env-file=app.env -- node scripts/wrangler.mjs prod-data",
     "prod:smoke": "node scripts/prod-smoke.mjs",
+    "prod:health": "node scripts/prod-health.mjs",
     "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
     "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy",
     "worker:tail": "op run --env-file=app.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"

@@ -52,18 +52,28 @@ interface SourceStatus {
   last_warning: string | null;
 }
 
-async function databaseStatus(db: D1Database): Promise<{ database: string; sources: SourceStatus[] }> {
+interface DatabaseStatus {
+  database: string;
+  last_load_at: string | null;
+  sources: SourceStatus[];
+}
+
+// `last_load_at` is when the last finished hourly load started, so a stopped Cron Trigger shows as an old time.
+async function databaseStatus(db: D1Database): Promise<DatabaseStatus> {
   try {
-    const { results } = await db
-      .prepare(
-        `SELECT source_id, last_success_at, next_due_at, last_error, rows_changed, rows_skipped, last_warning
-         FROM ingest_state ORDER BY source_id`,
-      )
-      .all<SourceStatus>();
-    return { database: 'ok', sources: results };
+    const [ticks, sources] = await Promise.all([
+      db.prepare('SELECT finished_tick_at FROM ingest_ticks WHERE id = 1').all<{ finished_tick_at: string }>(),
+      db
+        .prepare(
+          `SELECT source_id, last_success_at, next_due_at, last_error, rows_changed, rows_skipped, last_warning
+           FROM ingest_state ORDER BY source_id`,
+        )
+        .all<SourceStatus>(),
+    ]);
+    return { database: 'ok', last_load_at: ticks.results[0]?.finished_tick_at ?? null, sources: sources.results };
   } catch (error) {
     console.error(`[mndex] mndex_status failed: ${errorMessage(error)}`);
-    return { database: 'error', sources: [] };
+    return { database: 'error', last_load_at: null, sources: [] };
   }
 }
 
@@ -156,7 +166,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'MNdex status',
       description:
-        'Reports the server version, whether the records database answers, and for each source when it last loaded, when it is next due, its last error, and how many records its current or last pass skipped with the first reason.',
+        'Reports the server version, whether the records database answers, when the last hourly load finished, and for each source when it last loaded, when it is next due, its last error, and how many records its current or last pass skipped with the first reason.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     () => statusResult(env),
