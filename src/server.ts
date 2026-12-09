@@ -396,7 +396,7 @@ export function createMndexServer(env: Env, access: Access): McpServer {
     {
       title: 'Road construction',
       description:
-        'MnDOT work zones from its public Work Zone Data Exchange feed, fetched live and kept 15 minutes, soonest start first. Filter by road (I-94, US 10, MN 36), words in the description or type of work, status (planned, pending, active, completed, cancelled), a date window or a point and radius. Each work zone carries its roads, direction, mileposts, start and end dates with their accuracy, lane impact, a point, its source name, link and as-of time.',
+        'MnDOT work zones from its public Work Zone Data Exchange feed, fetched live and kept 15 minutes, soonest start first. Filter by road (I-94, US 10, MN 36), words in the description or type of work, status (planned, pending, active, completed, cancelled; a zone with no status counts by its dates), a date window or a point and radius. Each work zone carries its roads, direction, mileposts, start and end dates with their accuracy, lane impact, a point, its source name, link and as-of time.',
       inputSchema: roadConstructionInput,
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
