@@ -111,7 +111,7 @@ Before this, the one-permit day 2025-12-21 failed the whole run ("the export for
 showed 5"). Every record number page 1 shows (`<i class="fas fa-building "></i>&nbsp;B26-04884` in each row's link,
 `shownNumbers`) must also be in the export, so a file from another day whose size happens to fit the range fails
 the day; a one-permit page is not checked this way. `samples/blaine-permits/results-2026-12-08-page-1.html` is a real
-page 1 of 3 (14 permits, B26-04884 to B26-04901), its session tokens replaced with `session-token`.
+page 1 of 3 (14 permits, B26-04884 to B26-04901), its session tokens replaced with `session-token` and its guest key with zeros.
 
 The export does not escape quotes inside unquoted fields: 2026-12-08 has nine descriptions ending `1" Water Meter`.
 `src/ingest/csv.ts` opens a quoted field only at a field's first character, so the inch mark stays text. Before this,
