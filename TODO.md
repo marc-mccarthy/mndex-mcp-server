@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-066
+Next ID: T-067
 
 ## Launch (owner)
 
@@ -78,17 +78,22 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-020 @ai Retry Legistar (Saint Paul, Hennepin, Ramsey, Dakota) for public meetings: its API answered 500
-      (an outage) on the last try, and the calendar pages 403. Use only what answers without getting past a bot check.
-- [ ] T-021 @ai Re-check `saint-paul-bids`: since 2026-12-06 every portal URL returns 200 with an empty body. Find
-      whether the city moved its bids, and update the source or mark it skipped.
+- [ ] T-020 @ai Build a Legistar meetings loader for Saint Paul and Dakota County: on 2026-12-10
+      `webapi.legistar.com/v1/stpaul/events` and `/v1/dakota/events` answered 200 with JSON; Hennepin and Ramsey
+      still answer 403 (Akamai), so leave them out.
+- [ ] T-021 @ai Build the `saint-paul-bids` loader (docs/sources/saint-paul-bids.md). On 2026-12-10 the portal still
+      runs at stpaulbids.com: `stpaulbids.com` now lands on `land/99-2` with an empty body and the list calls stay
+      empty, but a session opened first through `sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.
+      SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD&_ssoOrigUrl=<land/99-2 URL>` gets the JSON lists (event 1786 open).
 
 ## Issues
 
-- [ ] T-024 @ai `minneapolis-bids` sits behind a Cloudflare managed challenge (403), so it is blocked. Look for the
-      city's bids in a feed or open-data source that does not challenge, or mark it skipped.
-- [ ] T-025 @ai The Minneapolis LIMS meeting calendar returns a Cloudflare challenge. Look for the city's open-data
-      meeting feed instead.
+- [ ] T-024 @owner `minneapolis-bids`: eSupplier sits behind a Cloudflare challenge; the city's own pages (upcoming
+      RFPs, bid tabulation PDFs) answer, but its terms forbid reuse without written consent. Ask the city (311) for
+      consent or a feed, or mark it skipped.
+- [ ] T-025 @owner Register for a Minneapolis LIMS API key (lims.minneapolismn.gov/v2/api/registration; free, sent by
+      email) and put it in the `MNdex MCP Server` 1Password item; its `search/meetingCalendar` gives council and board
+      meetings. Then an @ai item builds the loader.
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
@@ -128,6 +133,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
+- [ ] T-066 @ai Dropped e-mail leftovers no sample shows yet: "Contact <address> or <address>." reads "Contact .",
+      "a@x, b@x." leaves "Contact,.", a bracketed address leaves "[ ]", and a Shakopee line holding only an address
+      leaves an empty line (`closeDroppedAddresses` in src/ingest/civicplus-bids.ts).
 
 ## Ideas
 
