@@ -1,6 +1,6 @@
 # Moorhead Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 New-home permits and monthly permit totals from the City of Moorhead Building Codes Division, published as
 PDFs in a monthly "Building & Housing Update" news post. Registry entry: `moorhead-permits`, status
@@ -91,7 +91,9 @@ apply to MNdex's derived Moorhead data, so `docs/access-options.md` asks for a w
   of a year has no later post that repeats its permits); a permit with an unreadable date is skipped and counted.
   The cursor lists such a post under `skipped`. When it fails again on a later pass, it also counts as read, so it
   alone never fails the run. A report that fails for the first time counts in full, so a changed layout still fails
-  the run. That failed run still saves the cursor, so the next pass counts the report as a repeat. A report read
+  the run. That failed run still saves the cursor, so the next pass counts the report as a repeat. A post cut short
+  by the budget is kept as the cursor's `partial` and read again from its start, without counting its unreadable rows
+  again. A report read
   late never replaces a permit, its contacts or its people_index rows written from a report
   with a later memo date; when either memo has no date, the later load wins.
 - BPV: optional; store month totals if a tool needs city-level trends.

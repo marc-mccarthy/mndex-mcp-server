@@ -128,6 +128,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
+
+## Ideas
+
 - [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
       docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage). The partial local load measured 785 MB:
       permits 517 bytes a row, parcels 534, people_index 163, environmental sites 452. A full load should be about

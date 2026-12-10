@@ -98,8 +98,9 @@ Detail (`Result`): `PermitNumber`, `PermitType`, `PermitStatus`, `WorkClassName`
 
 Contacts (`Result[]`): `ContactTypeName` (`Applicant`, `Contractor/Contracting Company`, `Stated Property
 Owner` and others), `GlobalEntityName` (company), `FirstName`, `LastName`, `GlobalEntityId` (stable contact ID
-across permits). Some `Legacy Contact` names are the site's mask `*******`; a name of only asterisks is dropped (`toContact` in `src/ingest/energov-permits.ts`), and `migrations/0024_masked_permit_contacts.sql` deleted the
-12 stored before.
+across permits). Some `Legacy Contact` names are the site's mask `*******`; a name of only asterisks is dropped
+(`toContact` in `src/ingest/energov-permits.ts`), and `migrations/0024_masked_permit_contacts.sql` deleted the 12
+stored before.
 
 ## Join keys
 

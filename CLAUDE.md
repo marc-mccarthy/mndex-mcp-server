@@ -101,8 +101,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   so a source's last write lands and it pauses with its place, and saved results and errors and the tick's finish use
   a D1 that also retries up to 12 minutes, on 24 queries of their own (`STATE_RETRY`); `source.ts` is the source
   interface and budget (a loader calls `context.checkpoint(cursor)` wherever it could pause; a run that then fails
-  saves the last checkpoint as an unfinished pass instead of losing its progress: `blaine-permits`,
-  `rochester-permits`); `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
+  saves the last checkpoint as an unfinished pass instead of losing its progress, unless more than half its records
+  were skipped: `blaine-permits`, `rochester-permits`); `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`
   leaves an unreadable report unloaded, so the next pass retries it, and keeps its key on the cursor's `skipped` list,
