@@ -240,12 +240,12 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
-  `COMPATIBILITY_FLAGS` in the `MNdex` item is `nodejs_compat,global_fetch_strictly_public`, and `localConfig`
+  `COMPATIBILITY_FLAGS` in the `MNdex MCP Server` item is `nodejs_compat,global_fetch_strictly_public`, and `localConfig`
   matches; the
   second flag turns on Client ID Metadata Documents and makes every outbound `fetch` go to the public internet.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
-- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex` item and each
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex MCP Server` item and each
   deploy uploads the non-empty ones through `--secrets-file`; they never enter the built config. Stripe code throws
   when one is unset. Tests mock `fetch` and never call Stripe.
 - Live tools cache answers in `live_cache` for up to 24 hours under a key with no code version, so a change to how a
