@@ -1,6 +1,6 @@
 # Burnsville Commercial Building Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Commercial building permits issued by the City of Burnsville, from the monthly PDF reports on the
 [Permit Reports](https://www.burnsvillemn.gov/1549/Permit-Reports) page. Registry entry: `burnsville-permits`.
@@ -27,7 +27,15 @@ month from the link text (`November 2026`). Slugs have typos (`August-2026-Comme
 
 One landscape page per month in the samples: November 2026 is 30,829 bytes with 14 rows, January 2024 is
 53,208 bytes with 11 rows. Text PDF (the text extracts cleanly). Title "Commercial Building Report", then
-the month, then one table:
+the month, then one table.
+
+July 2025 (`/DocumentCenter/View/32167`, checked 2026-12-10) is the exception: 15,349,801 bytes over 26,215 pages
+for 13 permits. Reading it takes about 490 MB, past a Worker's 128 MB, so each run that reached it died
+(production, 2026-12-09 07:00 UTC, with no result or error saved). The loader skips a report over 2,000,000 bytes
+(`MAX_REPORT_BYTES`), from its Content-Length before downloading it or from its size after: the month counts as
+skipped, stays on the cursor's `skipped` list and is tried again each pass.
+
+The table:
 
 | Field | Type | Notes |
 | ----- | ---- | ----- |
