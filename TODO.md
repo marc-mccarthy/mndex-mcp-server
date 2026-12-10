@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-067
+Next ID: T-069
 
 ## Launch (owner)
 
@@ -78,13 +78,10 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-020 @ai Build a Legistar meetings loader for Saint Paul and Dakota County: on 2026-12-10
-      `webapi.legistar.com/v1/stpaul/events` and `/v1/dakota/events` answered 200 with JSON; Hennepin and Ramsey
-      still answer 403 (Akamai), so leave them out.
-- [ ] T-021 @ai Build the `saint-paul-bids` loader (docs/sources/saint-paul-bids.md). On 2026-12-10 the portal still
-      runs at stpaulbids.com: `stpaulbids.com` now lands on `land/99-2` with an empty body and the list calls stay
-      empty, but a session opened first through `sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.
-      SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD&_ssoOrigUrl=<land/99-2 URL>` gets the JSON lists (event 1786 open).
+- [ ] T-020 @ai `legistar-meetings` (Saint Paul and Dakota County meetings from the Legistar Web API) is built and
+      checked on branch `feat/legistar-meetings`, held unmerged: on 2026-12-10 the API's Akamai edge started answering
+      403 to every request after about a dozen. Retry one request on a later day; merge if it answers, else wait for
+      a token (the branch adds T-067 for that).
 
 ## Issues
 
@@ -128,6 +125,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
+- [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
+      and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
 
 ## Ideas
 
@@ -143,6 +142,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-021 (2026-12-10) `saint-paul-bids` loads every Supplier Portal event (City, Library and SPRWS) into opportunities, with
+      open events' descriptions; the portal needs its SSO servlet called first since about 2026-12-06. Awards and
+      tabulations are T-068.
 - [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any
       case) as one at a line's end or before punctuation (mid-sentence, "Contact <a>, <b> for help" still reads
       "Contact, for help"; no saved page has one), drops a comma left before an address at a line's end (Blaine bid 78), leaves no space inside

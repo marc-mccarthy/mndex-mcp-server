@@ -1,6 +1,6 @@
 # Endpoint Catalog
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Every endpoint, bulk file or page MNdex calls or has documented, what it costs to reach, where the
 knowledge comes from, and which MCP tool reads its data. Discovery (`docs/discovery-prompt.md`) adds a
@@ -315,14 +315,15 @@ postback for sorting and "Go to Event", which returned 403. The PDF row stands f
 
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
-| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD` | `unclear` | sample | `mndex_new_bids`, `mndex_search_bids` |
+| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | not fetched (the link shown with each bid) |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/land/99-2` | `unclear` | sample, capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/menu/XiSupplierHome` | `unclear` | sample, capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid` | `unclear` | sample | not built |
-| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents` | `unclear` | sample, capture | `mndex_new_bids`, `mndex_search_bids` |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiEventPlanHolders` | `unclear` | capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.EventsForBidTabulation` | `unclear` | sample, capture | not built |
-| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%29.XiSupplierPortalSummary` | `unclear` | sample, capture | not built |
+| GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%29.XiSupplierPortalSummary` | `unclear` | sample, capture | `mndex_new_bids`, `mndex_search_bids` |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent.XiSupplierPortalSummary` | `unclear` | capture | not built |
 | POST   | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/form/SourcingEvent%5BByCompany%5D%281%2C1778%7CNotificationStatus%3D2%29` | `unclear` | capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEventAttachment.ListAttachmentCardList` | `unclear` | sample, capture | not built |
