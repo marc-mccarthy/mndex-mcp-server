@@ -126,8 +126,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
-- [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
-      (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
+- [ ] T-063 @ai Removing an e-mail address leaves "or ." in some bid descriptions: Apple Valley 159, 160, 164
+      (CivicPlus writes the address with a `document.write` script that `htmlToText` drops) and Shakopee 14, 15, 25
+      (`adText` strips it). Closed CivicPlus bids are not re-read, so stored rows need a fix too.
 
 ## Ideas
 
@@ -143,6 +144,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-063b (2026-12-10) EnerGov permit contacts named only by a mask ("*******", 12 Saint Paul rows, q066) are
+      dropped; migration 0024 deleted the stored ones.
 - [x] T-057 (2026-12-10) A loader may checkpoint a cursor it could pause on; a run that then fails saves the last
       checkpoint as an unfinished pass (`blaine-permits` after each day, `rochester-permits` after each chunk and file),
       so a failure no longer sends it back to where the run started. Other loaders can adopt it the same way.

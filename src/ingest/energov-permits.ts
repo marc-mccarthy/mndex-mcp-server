@@ -235,8 +235,11 @@ function contactRole(type: string | null): [ContactRole, PeopleRole | null] {
   return ['other', null];
 }
 
+// Saint Paul masks some names as "*******": a name with no letter or digit names nobody.
+const named = (value: string | null) => (value !== null && /[\p{L}\p{N}]/u.test(value) ? value : null);
+
 export function toContact(contact: Contact): PermitContact | null {
-  const company = text(contact.GlobalEntityName);
+  const company = named(text(contact.GlobalEntityName));
   const roleRaw = text(contact.ContactTypeName);
   const fullName = text(
     [contact.FirstName, contact.LastName]
@@ -245,7 +248,7 @@ export function toContact(contact: Contact): PermitContact | null {
       .join(' '),
   );
   // Some sites fill a contractor's person name with its contact type (ELECTRICAL CONTRACTOR), which names nobody.
-  const person = fullName !== null && fullName.toUpperCase() === roleRaw?.toUpperCase() ? null : fullName;
+  const person = fullName !== null && fullName.toUpperCase() === roleRaw?.toUpperCase() ? null : named(fullName);
   const name = company ?? person;
   if (name === null) return null;
   const [role, peopleRole] = contactRole(roleRaw);

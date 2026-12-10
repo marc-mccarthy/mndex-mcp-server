@@ -478,6 +478,31 @@ describe('migrations', () => {
     ]);
   });
 
+  it('delete only the masked Saint Paul permit contacts in 0024', () => {
+    const { db, migrateRest } = migratedBefore('0024_masked_permit_contacts.sql');
+    const permit = (source: string) =>
+      db
+        .prepare(`INSERT INTO permits (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, permit_number,
+          status) VALUES (?, ?, 'x', 'h', 'x', 'c', ?, 'issued')`)
+        .run(source, source, source).lastInsertRowid;
+    const contact = (source: string, permitId: number | bigint, name: string, norm: string | null) =>
+      db
+        .prepare('INSERT INTO permit_contacts (source_id, permit_id, role, name, name_norm) VALUES (?, ?, ?, ?, ?)')
+        .run(source, permitId, 'other', name, norm);
+    const stPaul = permit('saint-paul-permits');
+    const shakopee = permit('shakopee-permits');
+    contact('saint-paul-permits', stPaul, '*******', null);
+    contact('saint-paul-permits', stPaul, 'Pat Example', 'PAT EXAMPLE');
+    contact('saint-paul-permits', stPaul, 'LLC', null);
+    contact('shakopee-permits', shakopee, '*******', null);
+    migrateRest();
+    expect(db.prepare('SELECT source_id, name FROM permit_contacts ORDER BY id').all()).toEqual([
+      { source_id: 'saint-paul-permits', name: 'Pat Example' },
+      { source_id: 'saint-paul-permits', name: 'LLC' },
+      { source_id: 'shakopee-permits', name: '*******' },
+    ]);
+  });
+
   it('give each Connex agency in 0019 the location the Connex loader stores', () => {
     const sql = readFileSync(join(MIGRATIONS_DIR, '0019_bid_locations.sql'), 'utf8');
     const counties = [...sql.matchAll(/WHEN '(county-[a-z-]+)' THEN '(\d+)'/g)];
