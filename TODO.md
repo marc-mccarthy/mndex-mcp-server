@@ -29,7 +29,7 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
       `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
       URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`. Not needed for the Free plan to go live.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
-      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex` 1Password item (they exist, empty); the next deploy uploads them.
+      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server` 1Password item (they exist, empty); the next deploy uploads them.
       after T-001
 - [ ] T-004 @owner Merge `feat/docs` into `main` (type `/ship`); CI applies the migrations, deploys and smoke-tests
       production. Works before Stripe exists: the Free plan needs nothing else.
@@ -128,7 +128,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [x] T-037 (2026-12-07) `moorhead-permits` leaves a skipped post unloaded, so the next pass retries it.
 - [x] T-036 (2026-12-07) The Accela search runner counts each window searched, so one one-record window no longer
       fails the whole source.
-- [x] T-034 Production `COMPATIBILITY_FLAGS` in the `MNdex` item is `nodejs_compat,global_fetch_strictly_public`
+- [x] T-034 Production `COMPATIBILITY_FLAGS` in the `MNdex MCP Server` item is `nodejs_compat,global_fetch_strictly_public`
       (2026-12-07).
 - [x] T-023 Email alert digests (`mndex_alert_email`, at most one a day, Cloudflare Email Service binding `EMAIL`),
       off until `EMAIL_FROM` is set (T-029) (2026-12-07, 9f65348).
@@ -140,11 +140,11 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       d31fb5a and 033f1b9).
 - [x] T-033 A failing source now waits 6 hours, or its own interval if shorter, before the next try, instead of
       being retried every hourly tick (2026-12-07).
-- [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
+- [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex MCP Server` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
       naming MNdex's home page instead of a personal contact (2026-12-07).
 - [x] Deploy setup (2026-12-07): D1 `mndex-mcp-server`, KV `mndex-mcp-server-oauth`, Cloudflare token
-      `Secrets/MNdex Cloudflare API Token`, `MNdex` item with every `app.env` field, service account "MNdex MCP
-      Server" (`Secrets/MNdex 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
+      `Secrets/MNdex Cloudflare API Token`, `MNdex MCP Server` item with every `app.env` field, service account "MNdex MCP
+      Server" (`Private/MNdex MCP Server 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
       and the CI deploy job.
 
 - [x] Discovery and build of Parts 1 to 3 and the paid launch: 30 tools, 1,111 tests at 100% coverage, local smoke

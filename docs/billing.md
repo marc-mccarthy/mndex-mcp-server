@@ -31,7 +31,7 @@ plan, and Stripe keeps only a fee per payment.
   active key, the call is refused and its grant revoked, so the client's next refresh fails and it signs in again.
   Access tokens last an hour. A refresh token lasts 30 days, and each refresh moves that 30 days out, but never past a
   year after sign-in. Everything lives in the `OAUTH_KV` namespace. Client ID Metadata Documents work because
-  `COMPATIBILITY_FLAGS` includes `global_fetch_strictly_public` (locally and in the `MNdex` item); clients can also
+  `COMPATIBILITY_FLAGS` includes `global_fetch_strictly_public` (locally and in the `MNdex MCP Server` item); clients can also
   sign in through `/oauth/register`.
 - `/signup` takes an email and shows a Free key on the page, at most 3 signups per hashed IP per UTC day. No email
   is sent, so ownership of the email is not checked.
@@ -141,13 +141,13 @@ item and its alert.
 ## Launch steps (owner)
 
 Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp-server` D1 and OAuth KV, the
-`MNdex` item with every `app.env` field, the "MNdex MCP Server" service account and its GitHub secret, and the
+`MNdex MCP Server` item with every `app.env` field, the "MNdex MCP Server" service account and its GitHub secret, and the
 `MCP_URL` variable. `SOURCE_USER_AGENT` names MNdex and its home page, not a personal contact.
 
 1. Create the Stripe account, the Pro and Business products (each monthly price with lookup key `pro` or
    `business`), and their Payment Links (success URL
    `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
-   key and webhook secret in the `MNdex` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
+   key and webhook secret in the `MNdex MCP Server` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
    URLs in `app.env`; each deploy uploads the two secrets.
 2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
    worker:deploy` does the same from your Mac.)
