@@ -110,6 +110,11 @@ counts as one permit, since it names its own link five times and also links its 
 Before this, the one-permit day 2025-12-21 failed the whole run ("the export for 2025-12-21 has 1 permits, the search
 showed 5").
 
+The export does not escape quotes inside unquoted fields: 2026-12-08 has nine descriptions ending `1" Water Meter`.
+`src/ingest/csv.ts` opens a quoted field only at a field's first character, so the inch mark stays text. Before this,
+each `1"` swallowed the next rows: 2026-10-30 and 2026-11-13 stored ten permits with the next row inside their
+description and dropped the permits after them, and 2026-12-08 read 10 of its 33 rows and failed the run.
+
 Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case; Returned and others are
 `other`), with the raw value in `status_raw`; County `Anoka` to 27003, `Ramsey` to 27123, blank to null;
 Applicant to `contractor_name` and an `applicant` contact with a `permit_applicant` people_index row.

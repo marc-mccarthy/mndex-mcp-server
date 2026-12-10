@@ -154,9 +154,11 @@ export const SOURCES: IngestSource[] = [
   civicplusAgendas,
 ];
 
+// Sources not mid-load go before unfinished loads, so a long first load cannot hold back their refreshes and retries.
 function dueSources(sources: IngestSource[], states: Map<string, StateRow>, now: string): IngestSource[] {
   const dueAt = (source: IngestSource) => states.get(source.id)?.next_due_at ?? '';
-  return sources.filter((source) => dueAt(source) <= now).sort((a, b) => dueAt(a).localeCompare(dueAt(b)));
+  const inPass = (source: IngestSource) => states.get(source.id)?.in_pass ?? 0;
+  return sources.filter((source) => dueAt(source) <= now).sort((a, b) => inPass(a) - inPass(b) || dueAt(a).localeCompare(dueAt(b)));
 }
 
 // A pass is open from a tick that returns not done until the tick that finishes it; its skips add up over its ticks,
@@ -168,7 +170,8 @@ function passSkips(previous: StateRow | undefined, skips: Skips): Skips {
 
 function saveResult(db: D1Database, source: IngestSource, result: IngestResult, now: Date, previous: StateRow | undefined, skips: Skips) {
   const nowIso = isoSeconds(now);
-  const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : (previous?.next_due_at ?? nowIso);
+  // An unfinished load stays due, behind the loads that waited longer.
+  const nextDue = result.done ? isoSeconds(new Date(now.getTime() + source.intervalHours * HOUR_MS)) : nowIso;
   const lastSuccess = result.done ? nowIso : (previous?.last_success_at ?? null);
   const pass = passSkips(previous, skips);
   return db

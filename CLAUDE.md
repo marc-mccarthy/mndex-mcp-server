@@ -83,7 +83,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   `client_reference_id` when known; it is never shown to a paying customer.
 - `src/env.ts`: the Worker bindings, vars and secrets. `src/version.ts`: name and version.
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
-  first, within a 10-minute, 850-query tick (D1 allows 1,000 per invocation; the rest covers the alert steps' uncounted
+  first, sources not mid-pass before unfinished loads (a paused load saves the tick's start as its due time, so loads
+  take turns), within a 10-minute, 850-query tick (D1 allows 1,000 per invocation; the rest covers the alert steps' uncounted
   queries) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
@@ -103,7 +104,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   Moorhead and Rochester permit loaders) saves that cursor even when its run fails for too many skips; `fetch.ts`
   adds the User-Agent, timeout, per-host delay, `cache: 'no-store'` (a Worker's fetch otherwise reads through
   Cloudflare's cache, which served Blaine's reused export URL stale) and one more try, at least 2 seconds later, after a dropped connection; `cookie-jar.ts` wraps it to keep session
-  cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
+  cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV (a `"` opens quotes only as a field's first character);
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
   per code; glyph widths split one string's table cells at em-wide gaps, give each string's width and advance the

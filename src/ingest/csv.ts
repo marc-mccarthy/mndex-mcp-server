@@ -24,7 +24,8 @@ export async function* parseCsv(body: ReadableStream<BufferSource>): AsyncGenera
             continue;
           }
         }
-        if (char === '"') inQuotes = true;
+        // Only a field's first character opens quotes: Blaine writes inch marks (`1" Water Meter`) unescaped.
+        if (char === '"' && field === '') inQuotes = true;
         else if (char === ',') {
           record.push(field);
           field = '';

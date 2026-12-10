@@ -180,6 +180,17 @@ describe('parseCsv', () => {
     ]);
   });
 
+  // Blaine's export, 2026-12-08: an inch mark inside an unquoted field.
+  it('keeps a quote inside an unquoted field as text', async () => {
+    expect(
+      await records(['B26-04862,Plumbing - 1" Water Meter\r\nB26-04863,Plumbing - 1" Water Meter\r\nB26-04864,"Sink, Faucet"\r\n']),
+    ).toEqual([
+      ['B26-04862', 'Plumbing - 1" Water Meter'],
+      ['B26-04863', 'Plumbing - 1" Water Meter'],
+      ['B26-04864', 'Sink, Faucet'],
+    ]);
+  });
+
   it('ends a quoted field at the end of the stream', async () => {
     expect(await records(['"a",""'])).toEqual([['a', '']]);
     expect(await records(['a,'])).toEqual([['a', '']]);
