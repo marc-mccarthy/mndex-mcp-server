@@ -5,8 +5,8 @@ Created: 2026-12-06 · Last updated: 2026-12-10
 The City of Saint Paul runs every bid, RFP, RFQ and RFI in its Supplier Portal at
 [stpaulbids.com](https://www.stpaulbids.com/), an Infor CloudSuite Financials (FSM) Supply Management Supplier app
 at `sms-stpaul-prd.inforcloudsuite.com`. Anyone can browse open events, search all events, see plan holders and
-download bid tabulations without an account; responding needs one. Saint Paul Regional Water Services (SPRWS) posts
-its events in the same portal. Registry entry: `saint-paul-bids`.
+download bid tabulations without an account; responding needs one. Saint Paul Regional Water Services (SPRWS) and the
+Saint Paul Public Library post their events in the same portal. Registry entry: `saint-paul-bids`.
 
 ## Terms
 
@@ -35,7 +35,7 @@ All paths are under `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManage
 | `GET land/99-2` | Landing page (HTML app shell) |
 | `GET menu/XiSupplierHome?output=spec&allLevels=true` | Menu: Browse Open Events, Search All Events, Events With Plan Holders, Bid Tabulations |
 | `GET list/SourcingEvent.XiOpenForBid?pageop=load&pagesize=10&menu=SPEvents.BrowseOpenEvents` | Open events |
-| `GET list/SourcingEvent.XiAllEvents?pageop=load&pagesize=50&menu=SPEvents.SearchAllEvents` | All events, newest first (`pagesize` 50 works; then `pagingUrls.nextPageUrl`) |
+| `GET list/SourcingEvent.XiAllEvents?pageop=load&pagesize=50&menu=SPEvents.SearchAllEvents` | All events, sorted by company (8, 3, then 1) and event number, not by date (`pagesize` 50 works; then `pagingUrls.nextPageUrl`) |
 | `GET list/SourcingEvent.XiEventPlanHolders?...&menu=SPEvents.EventsWithPlanHolders` | Events with plan holders |
 | `GET list/SourcingEvent.EventsForBidTabulation?sortOrderName=SourcingEvent.ByFinalizedDate&pageop=load&pagesize=20&menu=SPEvents.BidTabulations` | Events with a bid tabulation, by finalized date |
 | `GET form/SourcingEvent[ByCompany](<company>,<event>).XiSupplierPortalSummary?pageop=load&pagesize=1` | Event summary: description, dates, rules (no `pk` needed) |
@@ -48,15 +48,15 @@ All paths are under `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManage
 | `GET list/SourcingEventQuestion.SupplierQuestionsCardList?...` | Questions bidders must answer |
 | `GET navigation/SourcingEvent[ByCompany](<c>,<e>).BidTabulation?fromlist=SourcingEvent[ByCompany](<c>,<e>)` | Bid tabulation PDF, generated on request |
 
-Brackets, parentheses, commas and `|` are percent-encoded in real requests. `<company>` is 1 for the City and 8
-for SPRWS.
+Brackets, parentheses, commas and `|` are percent-encoded in real requests. `<company>` is 1 for the City, 3 for the
+Library and 8 for SPRWS.
 
 Paging: each list response has `pagingInfo` (`hasNext`, `fk` first key, `lk` last key) and `pagingUrls`
 (`nextPageUrl`, `lastPageUrl`); follow `nextPageUrl` (`pageop=next` with `fk`/`lk`). `pagesize` sets the page size.
 
 ## Fields
 
-List row (`data[].fields`, each `{value}`): `SourcingEvent` (event number), `Company` (1 City, 8 SPRWS),
+List row (`data[].fields`, each `{value}`): `SourcingEvent` (event number), `Company` (1 City, 3 Library, 8 SPRWS),
 `_op_EventVersionString_spc_translation_cp_` (`<event>-<version>`; the version counts amendments), `Name` and
 `EventReference` (60 characters, prefix `RFB-`, `RFP-`, `RFQ-`, `RFI-` then the department: `PW`, `PARKS`, `SPRWS`,
 `SPPD`, `OFS`, `CAO`, `FED`), `SourcingEventType` (`REQUEST FOR BID`, `REQUEST FOR PROPOSALS`, `REQUEST FOR
@@ -83,7 +83,7 @@ and extended amount. Header: "\" As Read \" Bid Totals May Contain Errors; Value
 5 open events on 2026-12-06; event numbers reach 1788, so about 1,800 events since the portal began (the
 tabulation list's last page holds events with no finalized date). About 20 tabulations were finalized from
 2026-10-02 to 2026-12-01, roughly 7 a month. New events weekly. Incremental: open list daily (new or changed
-version strings); all-events list newest first, stop at a known unchanged event; tabulation list daily, fetch the
+version strings); all-events list, every page each run (it is sorted by company, not date; see Ingestion); tabulation list daily, fetch the
 PDF for each new finalized event; plan holders for open events daily (awarded status changes after close).
 
 ## Ingestion
@@ -110,8 +110,8 @@ checkpoints it, so a failed run resumes there.
 
 Event number plus company joins the list, summary, plan holders and tabulation. Supplier names and addresses in
 tabulations, and plan-holder company names, join to `dli-licenses` and businesses by normalized name.
-`NotifiedSupplier` is a stable supplier id within the portal. Agency is City of Saint Paul or SPRWS; the name
-prefix gives the department.
+`NotifiedSupplier` is a stable supplier id within the portal. Agency is the City of Saint Paul, the Library or
+SPRWS; the name prefix gives the department.
 
 ## Quirks
 

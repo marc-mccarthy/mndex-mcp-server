@@ -447,7 +447,7 @@
   notes: Tabulation PDFs list every bidder and total cost, not the award. Event names are cut at 50 characters. The Worker cannot pass the eSupplier Cloudflare challenge; the city pages work over plain HTTP. Road and utility contracts with awardees are also in connex.
 - id: saint-paul-bids
   name: Saint Paul Supplier Portal (stpaulbids.com, Infor CloudSuite) open events, all events, plan holders and bid tabulations
-  agency: City of Saint Paul (Procurement and Contract Analysis Services) and Saint Paul Regional Water Services
+  agency: City of Saint Paul (Procurement and Contract Analysis Services), Saint Paul Public Library and Saint Paul Regional Water Services
   part: 1
   audience: contractors, subcontractors, service providers, suppliers
   level: city
@@ -463,9 +463,9 @@
   cost: free
   cost_model: free
   update_frequency: daily
-  incremental_strategy: open list daily (new event numbers or version strings); all-events list newest first until a known unchanged event; tabulation list daily, PDF for each newly finalized event; plan holders of open and recently closed events daily for awarded status
+  incremental_strategy: open list daily (new event numbers or version strings); all-events list, every page each run (sorted by company, not date); tabulation list daily, PDF for each newly finalized event; plan holders of open and recently closed events daily for awarded status
   est_records: 5 open events; about 1,800 event numbers since the portal began; about 7 tabulations a month
-  join_keys: event number plus company (1 City, 8 SPRWS), NotifiedSupplier id, bidder and plan-holder company names and addresses (to licenses and businesses), department prefix in the event name
+  join_keys: event number plus company (1 City, 3 Library, 8 SPRWS), NotifiedSupplier id, bidder and plan-holder company names and addresses (to licenses and businesses), department prefix in the event name
   sample_path: samples/saint-paul-bids/
   fixture_path: fixtures/saint-paul-bids.json
   status: verified

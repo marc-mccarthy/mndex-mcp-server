@@ -49,6 +49,7 @@ function fakePortal() {
       const event = /%2C(\d+)%29/.exec(url)?.[1];
       return Response.json({ ...state.summary, fields: { ...state.summary.fields, Description: { value: `Description of ${event}.` } } });
     }
+    if (url.endsWith('&gone=1')) return new Response('gone', { status: 500 });
     throw new Error(`unexpected fetch ${url}`);
   };
   return Object.assign(state, { fetch });
@@ -225,6 +226,18 @@ describe('saint-paul-bids', () => {
       rowsChanged: 2,
     });
     expect(portal.requests).toEqual([SIGN_IN_URL, NEXT_URL, summaryUrl(1, 9799)]);
+  });
+
+  // A saved next-page URL the portal no longer answers must not be retried every six hours forever.
+  it('starts over from the first page when the page it resumes at fails', async () => {
+    const db = createTestDb();
+    const portal = fakePortal();
+    const stale = `${NEXT_URL}&gone=1`;
+    expect(await saintPaulBids.run(context(db, portal.fetch, NOW, { cursor: JSON.stringify({ next: stale }) }))).toMatchObject({
+      done: true,
+    });
+    expect(portal.requests.slice(0, 3)).toEqual([SIGN_IN_URL, stale, FIRST_PAGE_URL]);
+    expect(await rows(db)).toHaveLength(5);
   });
 
   it('fails clearly when the sign-in, a page or a summary fails, or the session did not open', async () => {

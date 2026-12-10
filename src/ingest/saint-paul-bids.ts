@@ -1,3 +1,4 @@
+import { errorMessage } from '../tools/result.js';
 import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash } from './normalize.js';
@@ -100,7 +101,7 @@ export function toListedEvent(row: EventRow): ListedEvent {
 
 // `YYYYMMDD` to a day; `YYYYMMDDhhmmss00` (UTC) to an ISO timestamp.
 export function portalDay(value: string | null): string | null {
-  // Test and training events carry 00000000.
+  // Two training events and one cancelled RFP carry 00000000.
   const match = value === null || value === '00000000' ? null : /^(\d{4})(\d{2})(\d{2})$/.exec(value);
   return match === null ? null : `${match[1]}-${match[2]}-${match[3]}`;
 }
@@ -203,9 +204,21 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const cursor: Cursor | null = context.cursor === null ? null : JSON.parse(context.cursor);
   let url: string | undefined = cursor?.next ?? FIRST_PAGE_URL;
   let rowsChanged = 0;
+  let resuming = cursor !== null;
   while (url !== undefined) {
     if (!hasBudget(context.budget)) return { done: false, cursor: JSON.stringify({ next: url } satisfies Cursor), rowsChanged };
-    const page = (await getJson(fetch, url)) as ListPage;
+    let page: ListPage;
+    try {
+      page = (await getJson(fetch, url)) as ListPage;
+    } catch (error) {
+      // A saved next-page URL the portal no longer answers would otherwise be retried forever; start the walk over.
+      if (!resuming) throw error;
+      console.log(`[mndex] ${SOURCE_ID}: resuming at ${url} failed (${errorMessage(error)}); starting over from the first page`);
+      resuming = false;
+      url = FIRST_PAGE_URL;
+      continue;
+    }
+    resuming = false;
     const rows = page.dataViewSet?.data;
     if (!Array.isArray(rows)) throw new Error(`${SOURCE_ID}: ${url} has no event list`);
     const events = rows.map(toListedEvent);
