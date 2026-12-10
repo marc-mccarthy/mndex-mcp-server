@@ -12,7 +12,7 @@ source's registry entry (`sources/registry.yaml`) gives its schedule and increme
 - Every Part 1 and Part 2 source is `access_mode: stored`: each one is a bulk file, a page, or feeds a join,
   people_index or an alert (the Part 2 ArcGIS layers, `mpca-wimn`, `minneapolis-licenses` and
   `mngeo-health-facilities`, have query APIs but feed name and parcel joins).
-- Part 3 stores only meetings (`civicplus-agendas`, `leg-schedule`, `state-register` Official Notices). Its other
+- Part 3 stores only meetings (`civicplus-agendas`, `leg-schedule`, `legistar-meetings`, `state-register` Official Notices). Its other
   verified sources are `access_mode: live` (ArcGIS `/query`, the 511 and WZDx feeds, NexTrip, AirNow's file): no
   table, the tool fetches at call time and keeps the answer in live_cache (DATA DESIGN 8).
 - Timestamps are ISO 8601 text in UTC (`2026-12-06T15:00:00Z`); date-only values are `YYYY-MM-DD`. Central-time
@@ -464,6 +464,7 @@ as an `osp-solicitations` event (same SWIFT `Contract Id`).
 | Source | Record id | Mapping |
 | ------ | --------- | ------- |
 | `civicplus-agendas` | `<site host>:<numeric id from _MMDDYYYY-id>` | meetings: category `h2` as `body`, date from the `strong` text (and `file_id`), link text as `title`, `ViewFile/Agenda` and `ViewFile/Minutes` links as `agenda_url` and `minutes_url`; `agency_id`, `county_fips` and `city_name` from the site config |
+| `legistar-meetings` | `<client>/<EventId>` (`stpaul/7839`) | meetings: `EventBodyName` as `body`, `EventDate` as `meeting_date`, `EventTime` as `meeting_time_text`, `EventComment` (`CANCELED`) as `title`, `EventLocation`, agenda and minutes PDFs, the InSite page as `detail_url`, video as `media_url`, `EventLastModifiedUtc` as `source_as_of`; `agency_id`, `county_fips` and `city_name` from the client config |
 | `leg-schedule` | item id (`h_39455`, `s_19748`) | meetings: chamber from the id prefix and card, committee `h3` as `body` and `title`, `d1` as `meeting_date`, the time divider as `meeting_time_text`, `Location`, `Chair`, agenda text, the permalink as `detail_url`, `lrl.mn.gov/media` link as `media_url`; `agency_id` `state-legislature`; each bill link to meeting_bills (number, `session_year` from the link, author, title) |
 | `state-register` Official Notices | `recordId` as for its bid notices (`<agency id>:<division>:<title lowercased>`), plus the meeting date, since a board reuses the same title every meeting | meetings (when the title names a meeting or hearing): agency heading as `agency_id` and `body`, title, body as `agenda_text`, meeting date and time (`meeting_time_text`) parsed from the body (`will meet on Thursday, December 10, 2026, at 12:00 p.m.`); a notice with no date is skipped; the issue PDF page as `detail_url` |
 

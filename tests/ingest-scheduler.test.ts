@@ -155,6 +155,7 @@ describe('runIngest', () => {
       'mngeo-health-facilities',
       'leg-schedule',
       'civicplus-agendas',
+      'legistar-meetings',
     ]);
     expect(SOURCES.filter((s) => s.retriesSkippedReports).map((s) => s.id)).toEqual([
       'rochester-permits',

@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-067
+Next ID: T-068
 
 ## Launch (owner)
 
@@ -78,9 +78,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-020 @ai Build a Legistar meetings loader for Saint Paul and Dakota County: on 2026-12-10
-      `webapi.legistar.com/v1/stpaul/events` and `/v1/dakota/events` answered 200 with JSON; Hennepin and Ramsey
-      still answer 403 (Akamai), so leave them out.
 - [ ] T-021 @ai Build the `saint-paul-bids` loader (docs/sources/saint-paul-bids.md). On 2026-12-10 the portal still
       runs at stpaulbids.com: `stpaulbids.com` now lands on `land/99-2` with an empty body and the list calls stay
       empty, but a session opened first through `sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.
@@ -128,6 +125,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
+- [ ] T-067 @owner Ask Hennepin and Ramsey counties for a Legistar Web API token (their `webapi.legistar.com` clients
+      `hennepin` and `ramseycounty` answer 403), so `legistar-meetings` can add their boards' meetings.
 
 ## Ideas
 
@@ -143,6 +142,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-020 (2026-12-10) `legistar-meetings` loads Saint Paul's and Dakota County's meetings from the Legistar Web API
+      (30 days back, 180 ahead, daily); Hennepin and Ramsey still answer 403 (T-067).
 - [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any
       case) as one at a line's end or before punctuation (mid-sentence, "Contact <a>, <b> for help" still reads
       "Contact, for help"; no saved page has one), drops a comma left before an address at a line's end (Blaine bid 78), leaves no space inside

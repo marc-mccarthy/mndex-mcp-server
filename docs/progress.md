@@ -1,6 +1,6 @@
 # Progress
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Append-only log of discovery work (`docs/discovery-prompt.md`): timestamp, part, what was done, what's next.
 
@@ -2406,3 +2406,6 @@ ALL PARTS COMPLETE
   aelslagid-licenses, bosw-licenses, maple-grove-permits, mdh-facilities and nursing-licenses, and the samples
   mmb-transparency/{contracts-go-head.xml,contracts-since-293600.csv,index.html} and
   sos-business-data/{minnesota-business-snapshot-data,new-business-filings-2026}.html.
+- 2026-12-10, Part 3 build: `legistar-meetings` (Saint Paul and Dakota County) from the Legistar Web API, which now
+  answers 200 for `stpaul` and `dakota` events (`hennepin` and `ramseycounty` still 403). Source doc, registry,
+  samples, synthetic fixture, loader and tests; meetings show in `mndex_upcoming_meetings`.

@@ -1,6 +1,6 @@
 # Endpoint Catalog
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Every endpoint, bulk file or page MNdex calls or has documented, what it costs to reach, where the
 knowledge comes from, and which MCP tool reads its data. Discovery (`docs/discovery-prompt.md`) adds a
@@ -1563,6 +1563,19 @@ other MPCA water layers sit in the same folder.
 Every CivicPlus site serves the same Agenda Center paths; only the landing pages read are listed for the other
 sites. `Search/` answered 404 with the parameters the page script builds. The last two rows are site chrome
 (splash modal, chat agent config) with no meeting data.
+
+### legistar-meetings
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://webapi.legistar.com/v1/stpaul/events?$filter=...&$orderby=EventDate,EventId` | `open` | sample | `mndex_upcoming_meetings` |
+| GET    | `https://webapi.legistar.com/v1/dakota/events?$filter=...&$orderby=EventDate,EventId` | `open` | sample | `mndex_upcoming_meetings` |
+| GET    | `https://webapi.legistar.com/v1/stpaul/bodies` | `open` | probe | not used |
+| GET    | `https://webapi.legistar.com/v1/dakota/bodies` | `blocked` | probe (403) | not used |
+| GET    | `https://webapi.legistar.com/v1/hennepin/bodies` | `blocked` | probe (403) | not used |
+| GET    | `https://webapi.legistar.com/v1/ramseycounty/bodies` | `blocked` | probe (403) | not used |
+
+Probed 2026-12-10. The filter is an OData `EventDate` window (docs/sources/legistar-meetings.md).
 
 ### leg-schedule
 

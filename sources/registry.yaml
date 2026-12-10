@@ -2837,6 +2837,32 @@
   status: verified
   priority: 2
   notes: "One reader for every CivicPlus Agenda Center; per-site config is host, agency and county. Row fields - file_id _MMDDYYYY-id, meeting date, title, agenda PDF, minutes PDF (empty until approved), body. Agenda text only in the PDF (packets up to 12 MB), so store the row and link. Apple Valley, Blaine, Burnsville and Lakeville have empty Agenda Centers; Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth have none; Minnetonka, Plymouth, Eden Prairie and Carver County answer a Cloudflare challenge. Stored, not live - no query API, and alerts can diff new agendas by body. Honor Crawl-delay 10."
+- id: legistar-meetings
+  name: Legistar meetings - City of Saint Paul and Dakota County public bodies
+  agency: City of Saint Paul, Dakota County (Granicus Legistar)
+  part: 3
+  audience: residents, journalists, local government watchers, developers and contractors tracking council and board items
+  level: city
+  record_type: meeting
+  access_method: api
+  url: https://webapi.legistar.com/v1/stpaul/events
+  auth: none
+  terms_summary: 'Legistar Web API Examples page - "Some clients require use of an API Token." "Items returned to GET requests are limited to those items marked as public and available for view on InSite." "Limiting queries by paging and filtering will reduce both the load on the server..." No terms of use, no bot or reuse clause, no fee. webapi.legistar.com/robots.txt is 404. stpaul and dakota answer GETs with no token; hennepin and ramseycounty answer 403 (Akamai).'
+  terms_url: https://webapi.legistar.com/Home/Examples
+  automation_allowed: yes
+  better_route: none
+  access_mode: stored
+  cost: free
+  cost_model: free
+  update_frequency: daily (agendas posted days before each meeting; minutes added to the same event weeks later)
+  incremental_strategy: daily GET /v1/<client>/events with an OData EventDate window (30 days back, 180 ahead; 365 back on the first load); upsert by client and EventId; events gone from the window marked removed
+  est_records: about 240 a year (Saint Paul about 170, Dakota County about 70)
+  join_keys: client plus EventId, body, meeting date, county
+  sample_path: samples/legistar-meetings/
+  fixture_path: fixtures/legistar-meetings.json
+  status: verified
+  priority: 2
+  notes: "Hennepin and Ramsey counties run Legistar too but their API and InSite pages answer 403 (Akamai); left out. The InSite Calendar.aspx answers 403 on every client. Dakota's /bodies answers 403, but each event carries EventBodyName. A reply holds at most 1,000 events."
 - id: leg-schedule
   name: Minnesota Legislature combined meeting calendar (House, Senate and joint committee meetings and floor sessions)
   agency: Minnesota Legislature, Legislative Reference Library
