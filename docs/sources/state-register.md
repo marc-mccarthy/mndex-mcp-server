@@ -1,6 +1,6 @@
 # Minnesota State Register
 
-Created: 2026-12-06 · Last updated: 2026-12-09
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The official weekly publication of the Executive Branch (Minn. Stat. ch. 14, Minn. R. ch. 1400), published
 every Monday by the Department of Administration's Communications Division. Registry entry:
@@ -74,6 +74,13 @@ alone is not enough: issue 51:13 (PDF page 102, 51 SR 460) has a 7.29 pt `th` in
 for 2026 34th Avenue Sanitary Sewer Replacement`, which it kept as body text between the agency heading and the title,
 and so failed the whole issue (`has text before any notice title`). On issues 51:1, 5, 10, 13, 15, 20, 21, 22 and 23
 the two rules together change only 51:13, which now gives 20 notices.
+
+An ordinal superscript (`st`, `nd`, `rd`, `th`) that starts within 1 pt of where a number ends (by its glyph widths),
+at most 0.75 of its size and raised less than its own size, is first moved onto that number's line, so a body reads
+`704 S 2nd Street` and a due date `December 14th` (51-5 page 14, 51-20 page 13); `DATE` accepts the suffix. Any other
+superscript (the `TM` of `eBidDoc`, which `eBidDoc(TM)? #` also reads when printed as plain text) is still dropped.
+On issues 51:1, 5, 10, 15, 20, 21 and 22 this changes no notice count, title or record id; one 51-5 notice gained its
+due date and one its QuestCDN id. Items with no glyph widths are never joined.
 
 Each notice in the two sections:
 

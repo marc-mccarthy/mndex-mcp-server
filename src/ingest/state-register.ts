@@ -130,10 +130,30 @@ function isSuperscript(line: Line, below: Line | undefined): boolean {
   return below !== undefined && below.page === line.page && line.size <= below.size * SUPERSCRIPT_RATIO && line.y - below.y < line.size;
 }
 
-// Items grouped into lines, top of each page first, each with its largest font size. Superscripts are dropped: they
-// sit between two lines and would split the sentence or heading they belong to.
+// An ordinal superscript ("2nd", "14th") that starts where a number ends, raised less than its own size, moved onto
+// that number's line; any other superscript (the TM of "eBidDoc", a logo) is still dropped.
+function joinOrdinal(item: TextItem, items: TextItem[]): TextItem {
+  if (!/^(st|nd|rd|th)$/.test(item.text)) return item;
+  const host = items.find(
+    (other) =>
+      other.page === item.page &&
+      other.width !== undefined &&
+      /\d$/.test(other.text) &&
+      other.size * SUPERSCRIPT_RATIO >= item.size &&
+      item.y - other.y > 0 &&
+      item.y - other.y < item.size &&
+      Math.abs(other.x + other.width - item.x) <= 1,
+  );
+  return host === undefined ? item : { ...item, y: host.y, size: host.size };
+}
+
+// Items grouped into lines, top of each page first, each with its largest font size. Other superscripts are dropped:
+// they sit between two lines and would split the sentence or heading they belong to.
 function textLines(items: TextItem[]): Line[] {
-  const sorted = items.filter((item) => item.size >= MIN_TEXT_SIZE).sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
+  const sorted = items
+    .map((item) => joinOrdinal(item, items))
+    .filter((item) => item.size >= MIN_TEXT_SIZE)
+    .sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
   const groups: TextItem[][] = [];
   for (const item of sorted) {
     const last = groups[groups.length - 1];
@@ -250,7 +270,7 @@ export function solicitationType(title: string): string {
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const DATE = new RegExp(`\\b(${MONTHS.join('|')}) (\\d{1,2})(?:, (\\d{4}))?\\b`, 'gi');
+const DATE = new RegExp(`\\b(${MONTHS.join('|')}) (\\d{1,2})(?:st|nd|rd|th)?(?:, (\\d{4}))?\\b`, 'gi');
 const TIME = /\b(?:(\d{1,2})(?::(\d{2}))? ?([ap])\.? ?m\b\.?|(?:12:00 )?noon\b)/gi;
 const DUE_WORDS =
   /\b(due|deadline|no(?:t)? later than|on or before|extended through|close[sd]?|closing|submit(?:ted)?|received|delivered)\b/i;
@@ -339,7 +359,7 @@ export function toOpportunity(notice: Notice, issue: Issue, pdfUrl: string, now:
     description: notice.body === '' ? null : notice.body,
     solicitation_type: solicitationType(notice.title),
     agency_number: agencyNumber(`${notice.title} ${notice.body}`),
-    questcdn_id: /\beBidDoc\s*#\s*(\d+)/i.exec(notice.body)?.[1] ?? null,
+    questcdn_id: /\beBidDoc(?:TM|™)?\s*#\s*(\d+)/i.exec(notice.body)?.[1] ?? null,
     due_at: due.due_at,
     due_text: due.due_text,
     contact: contact(notice.body),

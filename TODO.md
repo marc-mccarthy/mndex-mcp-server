@@ -124,8 +124,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-060 @owner Licenses kept `active` past the expiry the source publishes: all 297 Saint Paul `active` rows and 856
       Minneapolis ones. Recommended: add a read-time `past_expiry` flag to every business license answer (as bids show
       `past_due`); decide also whether `status: "active"` should leave those rows out.
-- [ ] T-061 @ai State Register text: a dropped superscript leaves "2026 34 Avenue" for "34th", and large logo digits on
-      51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
+- [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
+      `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
 - [ ] T-063 @ai Removing an e-mail address leaves "or ." in some bid descriptions: Apple Valley 159, 160, 164
@@ -146,6 +146,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-061a (2026-12-10) State Register joins an ordinal superscript to its number ("704 S 2nd Street",
+      "December 14th", which `DATE` now reads) and reads `eBidDocTM #` as a QuestCDN id; checked on 7 real issues.
 - [x] T-038a (2026-12-10) Burnsville and Moorhead keep the month or post cut short by the budget on the cursor
       (`partial`), so its unreadable rows are not counted again when it is reread (`rows_skipped` was too high).
 - [x] T-059a (2026-12-10) A Blaine permit with a blank County takes the one county of the parcels at its address
