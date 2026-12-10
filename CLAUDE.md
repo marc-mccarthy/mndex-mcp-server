@@ -107,7 +107,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`
   leaves an unreadable report unloaded, so the next pass retries it, and keeps its key on the cursor's `skipped` list,
   so a repeat failure alone never fails a run; a source marked `retriesSkippedReports` (the Bloomington, Burnsville,
-  Moorhead and Rochester permit loaders) saves that cursor even when its run fails for too many skips; `fetch.ts`
+  Moorhead and Rochester permit loaders) saves that cursor even when its run fails for too many skips; `report-permits.ts` holds `notNewerThan`, which keeps
+  the Bloomington, Moorhead and Rochester permit loaders from letting a report read late replace a newer one; `fetch.ts`
   adds the User-Agent, timeout, per-host delay, `cache: 'no-store'` (a Worker's fetch otherwise reads through
   Cloudflare's cache, which served Blaine's reused export URL stale) and one more try, at least 2 seconds later, after a dropped connection; `cookie-jar.ts` wraps it to keep session
   cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV (a `"` opens quotes only as a field's first character);

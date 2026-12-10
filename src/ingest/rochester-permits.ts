@@ -1,4 +1,5 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
+import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
@@ -79,9 +80,6 @@ interface Cursor {
   skipped?: string[];
   pending?: { queue: SheetFile[]; row: number };
 }
-
-// A file never replaces a permit a file modified later wrote, so a file read late cannot undo a newer one.
-const notNewerThan = (asOf: string) => `(${asOf} IS NULL OR permits.source_as_of IS NULL OR permits.source_as_of <= ${asOf})`;
 
 interface ListingEntry {
   name: string;

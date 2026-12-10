@@ -167,11 +167,19 @@ function decodeEntities(text: string): string {
 // "2426.").
 export const DROPPED_ADDRESS = '\uE000';
 
+// A run of dropped addresses, joined by spaces, commas, "or" or "and" (", and" too), counts as one.
+const DROPPED_RUN = '\uE000(?:[ \\t]*,?[ \\t]*(?:\\bor\\b|\\band\\b)?[ \\t]*\uE000)*';
+
 export function closeDroppedAddresses(text: string): string {
+  if (!text.includes(DROPPED_ADDRESS)) return text;
+  // A quote closes a run only right after it and not before a word: "<address>" closes, <address> "RFP" opens.
+  const closes = `(?:[ \\t]*(?=[.,;)\\]]|$)|(?=["'](?![A-Za-z])))`;
   return text
-    .replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '')
-    .replace(/(?:[ \t]*\uE000)+[ \t]*/g, ' ')
-    .replace(/^ | $/gm, '');
+    .replace(new RegExp(`[ \\t]*,?[ \\t]*(?:\\b(?:or|at|to)[ \\t]+)?${DROPPED_RUN}${closes}`, 'gim'), '')
+    .replace(new RegExp(`[ \\t]*${DROPPED_RUN}[ \\t]*`, 'gi'), ' ')
+    .replace(/^ | $/gm, '')
+    .replace(/\n{2,}/g, '\n')
+    .replace(/^\n|\n$/g, '');
 }
 
 export function htmlToText(html: string): string | null {
