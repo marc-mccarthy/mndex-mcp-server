@@ -170,7 +170,7 @@ export const DROPPED_ADDRESS = '\uE000';
 export function closeDroppedAddresses(text: string): string {
   return text
     .replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '')
-    .replace(/[ \t]*\uE000[ \t]*/g, ' ')
+    .replace(/(?:[ \t]*\uE000)+[ \t]*/g, ' ')
     .replace(/^ | $/gm, '');
 }
 

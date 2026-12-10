@@ -107,6 +107,15 @@ describe('shakopee-bids', () => {
     });
   });
 
+  // The real T5_R25 detail page links one address twice, as this does; mid-sentence, the pair leaves one space.
+  it('leaves one space where two dropped addresses sat mid-sentence', () => {
+    const link = '<a href="mailto:jo@example.gov">jo@example.gov</a><a rel="noopener" href="mailto:al@example.gov"></a>';
+    const body = `Email ${link} or call 952-555-0100. Ask jo@example.gov al@example.gov now.`;
+    const [posting] = parseList(FIXTURE.page_html) ?? [];
+    if (posting === undefined) throw new Error('fixture has no posting');
+    expect(toOpportunity(posting, body, NOW).description).toBe('Email or call 952-555-0100. Ask now.');
+  });
+
   it('registers a daily source', () => {
     expect(shakopeeBids).toMatchObject({ id: SOURCE_ID, intervalHours: 24 });
   });
