@@ -89,7 +89,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
   failed save also backs it off), then marks the tick finished and
-  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
+  runs `pushAlerts`, `emailAlerts` (neither starts a send that could end past 14.5 minutes, `ALERTS_STOP_MS`) and
+  `renormalizeStored` in the remaining query budget; while the backfill is
   unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
   `renormalizeStored` gets back, plus at least one page (`BACKFILL_PAGE`) when a source or an alert step ran long, unless the tick is already 13
   minutes in (`LAST_BACKFILL_PAGE_MS`); a source whose result or error cannot be saved

@@ -459,6 +459,23 @@ describe('emailAlerts', () => {
     expect(await sentAt(pro)).toBe('2026-12-08T10:00:00Z');
   });
 
+  it('starts no email that could end past the stop time it is given, and leaves its items to the next tick', async () => {
+    const pro = await optedIn();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const email = fakeEmail();
+    const env = { DB: db, ...EMAIL_ENV(email) } as Env;
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await emailAlerts(env, Date.now() + 5_000);
+    expect(log).toHaveBeenCalledWith('[mndex] alert emails left to the next tick: 1 customer');
+    log.mockRestore();
+    expect(email.send).not.toHaveBeenCalled();
+    expect(await marks()).toEqual([[pro.customerId, null]]);
+    await emailAlerts(env, Date.now() + 60_000);
+    expect(email.send).toHaveBeenCalledOnce();
+  });
+
   it('logs a failed send without the address, keeps the cursor and retries next tick', async () => {
     const pro = await optedIn();
     await seedRecords();
@@ -788,6 +805,23 @@ describe('pushAlerts', () => {
     expect(await db.prepare('SELECT pushed_at FROM watch_items').first('pushed_at')).toBeNull();
     const fetcher = vi.fn<typeof fetch>(async () => new Response('ok'));
     await pushAlerts(db, fetcher);
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+
+  // A webhook may take its full 10 s timeout, so none starts when it could end past the tick's stop time.
+  it('starts no webhook that could end past the stop time it is given, and leaves its items to the next tick', async () => {
+    const pro = await hooked();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const fetcher = vi.fn<typeof fetch>(async () => new Response('ok'));
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await pushAlerts(db, fetcher, Date.now() + 5_000);
+    expect(log).toHaveBeenCalledWith('[mndex] alert webhooks left to the next tick: 1 customer');
+    log.mockRestore();
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(await db.prepare('SELECT pushed_at FROM watch_items').first('pushed_at')).toBeNull();
+    await pushAlerts(db, fetcher, Date.now() + 60_000);
     expect(fetcher).toHaveBeenCalledOnce();
   });
 

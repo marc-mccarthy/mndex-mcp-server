@@ -81,6 +81,8 @@ const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
 // place; saved states and the tick's finish get their own (STATE_RETRY), and alerts still start by about 12 minutes.
 const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
 const STATE_RETRY = { ms: 12 * 60 * 1000, queries: 24 };
+// No webhook or email starts if it could end past this, inside the Cron caller's 15-minute wall limit.
+const ALERTS_STOP_MS = 14.5 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -335,8 +337,8 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   await lastStep('mark the tick finished', () => recordFinishedTick(stateDb, nowIso));
   // Alerts retry only within the budget, as before the late retries, so they cannot stretch the tick further.
   const alertsDb = retryingDb(env.DB, budget);
-  await lastStep('push alerts', () => pushAlerts(alertsDb));
-  await lastStep('email alerts', () => emailAlerts({ ...env, DB: alertsDb }));
+  await lastStep('push alerts', () => pushAlerts(alertsDb, undefined, start + ALERTS_STOP_MS));
+  await lastStep('email alerts', () => emailAlerts({ ...env, DB: alertsDb }, start + ALERTS_STOP_MS));
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
   if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {

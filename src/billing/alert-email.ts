@@ -9,6 +9,8 @@ import { type Alert, alertsWatermark, collectAlerts, type WatchItem } from './al
 // 96 emails a day, inside the 3,000 a month Cloudflare Email Service includes.
 const CUSTOMERS_PER_TICK = 4;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// The EMAIL binding's send has no timeout of its own; allow this much per customer before the stop time.
+const SEND_ALLOWANCE_MS = 10_000;
 
 interface EmailCustomer {
   id: number;
@@ -99,8 +101,8 @@ async function emailCustomer(db: D1Database, email: SendEmail, from: string, cus
 }
 
 // After an ingest tick: email each paid customer who set an address one digest of new alerts, at most once a day.
-// A failed send is retried next tick.
-export async function emailAlerts(env: Env): Promise<void> {
+// A failed send is retried next tick, and so is a customer whose send could end past stopAt (the tick's wall limit).
+export async function emailAlerts(env: Env, stopAt = Number.POSITIVE_INFINITY): Promise<void> {
   if (!emailEnabled(env)) return;
   const email = env.EMAIL as SendEmail;
   const from = (env.EMAIL_FROM as string).trim();
@@ -114,7 +116,12 @@ export async function emailAlerts(env: Env): Promise<void> {
   )
     .bind(to, isoSeconds(new Date(Date.now() - DAY_MS)), CUSTOMERS_PER_TICK)
     .all<EmailCustomer>();
-  for (const customer of customers) {
+  for (const [index, customer] of customers.entries()) {
+    if (Date.now() + SEND_ALLOWANCE_MS > stopAt) {
+      const left = customers.length - index;
+      console.log(`[mndex] alert emails left to the next tick: ${left} customer${left === 1 ? '' : 's'}`);
+      return;
+    }
     try {
       await emailCustomer(env.DB, email, from, customer, to);
     } catch (error) {

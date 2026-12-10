@@ -104,9 +104,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
       the run on 2026-12-09, but the same old code read it fine on 2026-12-10 09:00, so the cause is unconfirmed.
       Recommended: keep it as a safety guard; its 13 permits are stored and are only skipped on a full reload.
-- [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
-      4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
-      starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
 - [ ] T-047 @owner Decide whether an answer that has records should still name sources that never finished a load
       (today only empty answers do). State contracts, for example, hold only 1995–2013 start dates so far.
 - [ ] T-048 @owner Decide what `mndex_new_bids` "new" means: first seen by MNdex (today; a source's first load shows
@@ -153,6 +150,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-041 (2026-12-10) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
+      customers wait for the next tick. The EMAIL binding's send still has no timeout of its own (10 s allowed).
 - [x] T-055 (2026-12-10) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
       show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
 - [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
