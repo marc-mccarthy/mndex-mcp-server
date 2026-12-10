@@ -1,6 +1,6 @@
 # Billing and Alerts
 
-Created: 2026-12-07 · Last updated: 2026-12-07
+Created: 2026-12-07 · Last updated: 2026-12-10
 
 How MNdex charges, meters and alerts. The plans and prices are in `README.md` (Use), and live in one place in code:
 `src/billing/plans.ts`. MNdex has no upfront cost: every data source is free, hosting is the $5 Cloudflare Workers
@@ -88,7 +88,7 @@ plan, and Stripe keeps only a fee per payment.
   or permit search by words, county or city. `src/billing/alerts.ts` has one SQL query per kind. A contractor name
   matches whole names or their first words, and a search's city matches however St., St or Saint is written, as in the
   read tools.
-- Ingestion stamps every row with its tick's start but commits over up to 10 minutes, so alerts end at
+- Ingestion stamps every row with its tick's start but commits over up to about 12 minutes, so alerts end at
   `ingest_ticks.finished_tick_at`, the start of the last finished tick.
 - Each item has three cursors: `checked_at` for `mndex_alerts` (pull), `pushed_at` for the webhook (push) and
   `emailed_at` for email, so one never uses up another's alerts. An item lists at most 100 changes per window, newest first; with `more: true`

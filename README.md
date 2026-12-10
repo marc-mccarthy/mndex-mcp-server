@@ -116,7 +116,7 @@ interval (daily to quarterly). A source that fails waits 6 hours (or its interva
 the next try, and a site that blocks MNdex is never worked around. Each source is set to that wait before it starts,
 so one that crashes a tick, or whose result cannot be saved, also waits instead of blocking every later tick. When
 the database says it is overloaded, the load waits 10, 20, then 40 seconds and tries again (a source's last write may
-still start a retry up to 12 minutes into the tick, and its saved status up to 14); if it is still overloaded, that
+still start a retry up to 12 minutes into the tick, and so may its saved status); if it is still overloaded, that
 source fails. If a source's result or error cannot be saved, the tick starts no more sources but
 still marks itself finished and sends alerts. The bulk-file, parcel-layer, permit-report and
 Accela-search loaders (DLI licenses, both parcel layers, health facilities, Anoka County, Connex, Bloomington,

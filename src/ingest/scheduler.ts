@@ -78,9 +78,9 @@ const NO_RESERVE = { ms: 0, queries: 0 };
 const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
 const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
 // Under a heavy load D1 refuses writes for minutes: a late write still gets its retries, so a source pauses with its
-// place; saved states and the tick's finish get retries of their own (STATE_RETRY).
+// place; saved states and the tick's finish get their own (STATE_RETRY), and alerts still start by about 12 minutes.
 const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
-const STATE_RETRY = { ms: 14 * 60 * 1000, queries: 24 };
+const STATE_RETRY = { ms: 12 * 60 * 1000, queries: 24 };
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;

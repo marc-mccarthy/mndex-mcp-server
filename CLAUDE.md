@@ -95,10 +95,10 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   minutes in (`LAST_BACKFILL_PAGE_MS`); a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
-  20 and 40 seconds, each retry counted in the budget; past the deadline and budget, a source's query (not the alert steps', which
-  keep the budget's limits) may still start a retry up to 12 minutes in and 3 queries over (`SOURCE_RETRY`), so a
-  source's last write lands and it pauses with its place, and saved results and errors and the tick's finish use a D1 that retries up to 14 minutes on 24 queries of their
-  own (`STATE_RETRY`); `source.ts` is the source
+  20 and 40 seconds, each retry counted in the budget; past the deadline and budget, every query of the tick but the alert steps'
+  (which keep the budget's limits) may still start a retry up to 12 minutes in and 3 queries over (`SOURCE_RETRY`),
+  so a source's last write lands and it pauses with its place, and saved results and errors and the tick's finish use
+  a D1 that also retries up to 12 minutes, on 24 queries of their own (`STATE_RETRY`); `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`
