@@ -58,7 +58,7 @@ import { shakopeeBids } from './shakopee-bids.js';
 import { shakopeeLicenses } from './shakopee-licenses.js';
 import { shakopeePermits } from './shakopee-permits.js';
 import { addEarlierSkips, newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
-import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
+import { type Budget, hasBudget, type IngestResult, type IngestSource, runUnfinished } from './source.js';
 import { sppsBids } from './spps-bids.js';
 import { stCloudBids } from './st-cloud-bids.js';
 import { stCloudPermits } from './st-cloud-permits.js';
@@ -67,7 +67,8 @@ import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
 // Inside the Cron caller's 15-minute wall limit (src/ingest/runner.ts) and D1's 1,000 queries per invocation, leaving
-// room for the alert steps' uncounted queries (about 92) and a loader's last query past its budget check.
+// room for the alert steps' uncounted queries (about 92), a loader's last query past its budget check and the late
+// retries below (SOURCE_RETRY, STATE_RETRY): 850 + 92 + 1 + 3 + 24 = 970.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 850;
 // Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it.
@@ -77,10 +78,12 @@ const NO_RESERVE = { ms: 0, queries: 0 };
 // a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
 const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
 const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
-// D1 can refuse writes for minutes under a heavy first load: a source's write near the deadline still retries until
-// 12 minutes, and its saved state and the tick's finish until 14, inside the 15-minute wall limit.
-const SOURCE_RETRY_MS = 12 * 60 * 1000;
-const STATE_RETRY_MS = 14 * 60 * 1000;
+// D1 can refuse writes for minutes under a heavy first load. A source's write near its deadline may still start its
+// retries (10, 20, 40 s) up to 12 minutes in, 3 queries past the budget; the claims, saved states and the tick's
+// finish up to 14 minutes, with 24 queries of their own. Alerts start only before 13 minutes (webhooks take 10 s each).
+const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
+const STATE_RETRY = { ms: 14 * 60 * 1000, queries: 24 };
+const LAST_ALERTS_MS = 13 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -203,14 +206,14 @@ function retryAt(source: IngestSource, now: Date): string {
 }
 
 // Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one and
-// shows that its run did not finish; the saved result or error replaces both.
+// shows its run has not finished; the saved result or error replaces both.
 function claim(db: D1Database, source: IngestSource, now: Date) {
   return db
     .prepare(
       `INSERT INTO ingest_state (source_id, next_due_at, last_error) VALUES (?1, ?2, ?3)
        ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error`,
     )
-    .bind(source.id, retryAt(source, now), `the run that started at ${isoSeconds(now)} did not finish`)
+    .bind(source.id, retryAt(source, now), runUnfinished(isoSeconds(now)))
     .run();
 }
 
@@ -306,8 +309,8 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   const start = Date.now();
   const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
-  const db = retryingDb(env.DB, budget, start + SOURCE_RETRY_MS);
-  const stateDb = retryingDb(env.DB, { deadline: start + STATE_RETRY_MS, queriesLeft: Number.POSITIVE_INFINITY });
+  const db = retryingDb(env.DB, budget, { until: start + SOURCE_RETRY.ms, extraQueries: SOURCE_RETRY.extraQueries });
+  const stateDb = retryingDb(env.DB, { deadline: start + STATE_RETRY.ms, queriesLeft: STATE_RETRY.queries });
   const nowIso = isoSeconds(now);
   await db.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
   await db
@@ -334,8 +337,10 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   }
   // Rows of sources cut short are stamped with this tick's start and already stored, so the alerts watermark holds.
   await lastStep('mark the tick finished', () => recordFinishedTick(stateDb, nowIso));
-  await lastStep('push alerts', () => pushAlerts(db));
-  await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  if (Date.now() < start + LAST_ALERTS_MS) {
+    await lastStep('push alerts', () => pushAlerts(db));
+    await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  } else console.log('[mndex] ingest left alerts to the next tick: the tick is past 13 minutes');
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
   if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {

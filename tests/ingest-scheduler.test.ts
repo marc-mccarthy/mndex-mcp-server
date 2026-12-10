@@ -550,7 +550,7 @@ describe('runIngest', () => {
         source_id: 'heavy',
         cursor: null,
         next_due_at: '2026-12-06T21:00:00Z',
-        last_error: 'the run that started at 2026-12-06T15:00:00Z did not finish',
+        last_error: 'a run started at 2026-12-06T15:00:00Z and has not finished',
       },
     ]);
     expect(await env.DB.prepare('SELECT * FROM ingest_ticks').all()).toMatchObject({ results: [] });
@@ -568,7 +568,7 @@ describe('runIngest', () => {
       return { done: true, cursor: null, rowsChanged: 0 };
     });
     await runIngest(env, NOW, [watched], noFetch);
-    expect(during).toBe('the run that started at 2026-12-06T15:00:00Z did not finish');
+    expect(during).toBe('a run started at 2026-12-06T15:00:00Z and has not finished');
     expect(await state(env)).toMatchObject([{ source_id: 'watched', last_error: null }]);
   });
 
@@ -722,6 +722,29 @@ describe('runIngest', () => {
     ]);
     log.mockRestore();
     expect(send).toHaveBeenCalledOnce();
+  });
+
+  // Webhooks can take 10 s each, so alerts started late could pass the Cron caller's 15-minute wall limit.
+  it('leaves alerts to the next tick when the sources ran past 13 minutes', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const send = vi.fn(async () => ({ messageId: 'm1' }));
+    const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
+    await env.DB.exec(
+      `INSERT INTO ingest_ticks (id, finished_tick_at) VALUES (1, '2026-12-06T15:00:00Z');
+       INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
+       INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
+       INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
+         VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
+    );
+    const slow = source('slow', async () => {
+      vi.setSystemTime(NOW.getTime() + 13 * MINUTE_MS + 30_000);
+      return { done: true, cursor: null, rowsChanged: 0 };
+    });
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await runIngest(env, NOW, [slow], noFetch);
+    expect(log.mock.calls.map(([line]) => line)).toContain('[mndex] ingest left alerts to the next tick: the tick is past 13 minutes');
+    log.mockRestore();
+    expect(send).not.toHaveBeenCalled();
   });
 
   it('waits out a D1 overload and finishes the source', async () => {

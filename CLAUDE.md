@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-12-06 · Last updated: 2026-12-09
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Minnesota public records MCP server. A Cloudflare Worker serves MCP over Streamable HTTP at `/mcp`
 and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to this file.
@@ -43,7 +43,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   must have an entry; live sources, queried at call time, go in `LIVE_SOURCE_INFO` instead. `TABLE_SOURCES` lists the
   sources that fill each table (every ingested source is in one), and `sourceStatus` gives an answer, or a profile's
   empty sections, with no records a `source_status` naming each of its sources that never finished a load, is mid-pass
-  (`in_pass`) or last failed, from `ingest_state`. `live.ts` holds the live
+  (`in_pass`) or last failed, from `ingest_state` (not a loaded source whose only error is `runUnfinished`). `live.ts` holds the live
   tools' fetch (`fetchLiveJson`: User-Agent, 20-second timeout, a clear error when the source fails), their
   `live_cache` answers (`cachedAnswer`), the point-and-radius and paging inputs, distance, route and words matching
   and offset paging (`livePage`). Tool tests share `tests/bid-rows.ts` (seeded opportunities, an MCP client call
@@ -85,20 +85,20 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/ingest/`: nightly ingestion. `scheduler.ts` (`runIngest`, the `SOURCES` list) runs each due source, oldest
   first, sources not mid-pass before unfinished loads (a paused load saves the tick's start as its due time, so loads
   take turns), within a 10-minute, 850-query tick (D1 allows 1,000 per invocation; the rest covers the alert steps' uncounted
-  queries) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
+  queries and the late retries below) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
-  interval if shorter, before the next try; each source is claimed with that wait and the `last_error` "the run that
-  started at <time> did not finish" before it runs, so a crash or a failed save also backs it off and shows), then
-  marks the tick finished and
-  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
+  interval if shorter, before the next try; each source is claimed with that wait and the `last_error` "a run started at
+  <time> and has not finished" (`runUnfinished`) before it runs, so a crash or a failed save also backs it off and
+  shows), then marks the tick finished and, only before 13 minutes (`LAST_ALERTS_MS`), runs `pushAlerts` and
+  `emailAlerts`, then `renormalizeStored` in the remaining query budget; while the backfill is
   unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
   `renormalizeStored` gets back, plus at least one page (`BACKFILL_PAGE`) when a source or an alert step ran long, unless the tick is already 13
   minutes in (`LAST_BACKFILL_PAGE_MS`); a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
-  20 and 40 seconds, each retry counted in the budget, a source's write until 12 minutes into the tick (past the
-  deadline, so it can still pause with its place) and the source's claim, saved state and the tick's finish until 14
-  minutes whatever the budget; `source.ts` is the source
+  20 and 40 seconds, each retry counted in the budget; past the budget, a source's write may still start a retry up to 12
+  minutes into the tick and 3 queries over (`SOURCE_RETRY`), so it can pause with its place, and the claims, saved
+  states and the tick's finish up to 14 minutes on 24 queries of their own (`STATE_RETRY`); `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`

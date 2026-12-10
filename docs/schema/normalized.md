@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-09
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
 defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
@@ -316,8 +316,9 @@ FIRST` (`DOE JANE`), so a person search also tries the words in the other order 
 `last_warning`, `in_pass`. One row per source. `in_pass` is 1 while a pass spans ticks (the last run returned not
 done) and 0 once it finishes. `rows_skipped` counts the records, files or reports the current or last pass could not
 read and left out, added up over the pass's runs that did not fail, and `last_warning` gives that count with the
-pass's first reason (cut at 200 characters); a finished pass keeps both until the next pass starts. A failed run sets
-only `last_error` and `next_due_at`; a source marked `retriesSkippedReports` that failed only for too many skips also
+pass's first reason (cut at 200 characters); a finished pass keeps both until the next pass starts. Before each run the scheduler sets `next_due_at` to the
+failure wait and `last_error` to "a run started at <time> and has not finished", which the run's saved result (NULL)
+or error replaces, so a run that dies stays visible. A failed run sets only `last_error` and `next_due_at`; a source marked `retriesSkippedReports` that failed only for too many skips also
 saves its `cursor`, `in_pass` and pass totals. A run that could not read more than half of what it looked at fails
 (`src/ingest/skips.ts`).
 

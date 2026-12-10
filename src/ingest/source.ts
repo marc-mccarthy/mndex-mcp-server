@@ -30,6 +30,14 @@ export interface IngestSource {
   retriesSkippedReports?: true;
 }
 
+// A source's last_error from its claim until its run saves a result or an error: true while it runs, and left behind
+// when the run dies.
+export const RUN_UNFINISHED = 'a run started at';
+
+export function runUnfinished(startedAt: string): string {
+  return `${RUN_UNFINISHED} ${startedAt} and has not finished`;
+}
+
 export function hasBudget(budget: Budget): boolean {
   return budget.queriesLeft > 0 && Date.now() < budget.deadline;
 }
