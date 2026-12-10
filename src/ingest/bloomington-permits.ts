@@ -1,4 +1,5 @@
 import { contentHash, httpDateToIso, normalizeAddress, normalizeName } from './normalize.js';
+import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
@@ -54,10 +55,6 @@ interface Cursor {
   skipped?: string[];
   pending?: { queue: ReportFile[]; row: number };
 }
-
-// A file never replaces a permit a newer file wrote, so a file read late cannot undo a later one; without a
-// Last-Modified date on either side the later load wins.
-const notNewerThan = (asOf: string) => `(${asOf} IS NULL OR permits.source_as_of IS NULL OR permits.source_as_of <= ${asOf})`;
 
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)

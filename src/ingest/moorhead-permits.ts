@@ -1,6 +1,7 @@
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, monthDateToIso, normalizeAddress, normalizeName } from './normalize.js';
 import { readPdfText, type TextLine, textLines } from './pdf.js';
+import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
@@ -79,10 +80,6 @@ export interface Cursor {
   // A post cut short by the budget: its unreadable rows were counted on that read, so its reread does not count them.
   partial?: string;
 }
-
-// A report never replaces a permit a newer report wrote, so a report read late cannot undo a later one; without a memo
-// date on either side the later load wins.
-const notNewerThan = (asOf: string) => `(${asOf} IS NULL OR permits.source_as_of IS NULL OR permits.source_as_of <= ${asOf})`;
 
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)

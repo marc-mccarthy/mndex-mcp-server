@@ -97,9 +97,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
-- [ ] T-038 @ai Tidy-ups in the report-file permit loaders (no wrong data): `notNewerThan` is copied in three
-      loaders (export it once); a key on a cursor's `skipped` list stays after its report leaves the listing (harmless);
-      no Moorhead test covers a dated report over a permit with no date, or the reverse.
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 - [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
@@ -149,6 +146,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-038 (2026-12-10) `notNewerThan` lives once in `src/ingest/report-permits.ts`, with a test of the dated and undated
+      cases. Dropped: a key left on a cursor's `skipped` list after its report leaves the listing changes nothing
+      (`readOrRetry` only acts on the key it reads).
 - [x] T-062 (2026-12-10) Blaine: every record number page 1 of the search shows must be in the day's export, so a
       file from another day that fits the page range fails the day (checked on a real page 1 of 3, saved as a sample).
 - [x] T-063a (2026-12-10) A dropped e-mail address no longer leaves "or ." in bid descriptions (CivicPlus
