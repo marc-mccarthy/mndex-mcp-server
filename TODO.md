@@ -125,7 +125,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       by the first words ("The Snelling Company" also matches "Snelling Ave ..." sites and payments).
 - [ ] T-050 @owner Decide how `mndex_bill_hearings` should describe its history: the calendar is read 14 days ahead
       from 2026-12-09, so past hearings are not known; an empty answer says nothing about that.
-- [ ] T-051 @ai Remove the two watch items the 2026-12-10 production eval left on the owner's account (ids 2 and 3).
 - [ ] T-052 @ai Confirm the Blaine repair after Blaine's next run: the 10 permits with another CSV row in their
       description are rewritten, the swallowed ones (B26-04321 ...) are stored, and the load passes 2026-12-08.
 - [ ] T-053 @owner Decide whether a bare trailing unit word ("... N SUITE") and "SUITES" should be dropped from
@@ -168,6 +167,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-051 (2026-12-10) Removed the eval's watch items 2 and 3 with `mndex_watch_remove`; the owner's account has no
+      watch items, webhook or alert email again (checked independently in production).
 - [x] T-042 (2026-12-10) `mndex_search_bids` uses a due day with no time (an ISO `due_text`, as that day's end) in
       its due window and its order.
 - [x] T-004 (2026-12-08) `feat/docs` merged into `main` (PR #1); CI deploys every push to `main`.
