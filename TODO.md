@@ -144,7 +144,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       naming MNdex's home page instead of a personal contact (2026-12-07).
 - [x] Deploy setup (2026-12-07): D1 `mndex-mcp-server`, KV `mndex-mcp-server-oauth`, Cloudflare token
       `Secrets/MNdex Cloudflare API Token`, `MNdex` item with every `app.env` field, service account "MNdex MCP
-      Server" (`Secrets/MNdex 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
+      Server" (`Private/MNdex MCP Server 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
       and the CI deploy job.
 
 - [x] Discovery and build of Parts 1 to 3 and the paid launch: 30 tools, 1,111 tests at 100% coverage, local smoke

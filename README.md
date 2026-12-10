@@ -171,7 +171,7 @@ MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.j
 Against production, take the key from the `OWNER_API_KEY` field of the `MNdex` 1Password item:
 
 ```sh
-MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp EVAL_API_KEY="$(op read 'op://MNdex/MNdex/OWNER_API_KEY')" \
+MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server/OWNER_API_KEY')" \
   pnpm eval evals/questions.json evals/results/production.json
 ```
 

@@ -213,8 +213,8 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 
 - `.github/workflows/ci.yml` checks every pull request and every push to `main`, and each push to `main` (or "Run
   workflow" on `main`) then deploys: `op run` with the repo secret
-  `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex` vault; token
-  kept in `Secrets/MNdex 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
+  `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex MCP Server` vault;
+  token kept in `Private/MNdex MCP Server 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
   (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
   `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Migrations run before
   the new code and a rollback changes code only, so a migration must only add to the schema. GitHub Actions may not open
