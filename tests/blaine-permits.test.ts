@@ -12,6 +12,7 @@ import {
   readDay,
   resultShape,
   SOURCE_ID,
+  shownNumbers,
   signIn,
   toPermit,
   verificationToken,
@@ -54,7 +55,10 @@ interface Site {
 }
 
 // The live flow: a guest sign-in, a search that redirects to its results, an export that redirects to the CSV.
-function fakeSite(days: Record<string, string[]>, overrides: { csvType?: string; csvLines?: string[]; searchStatus?: number } = {}): Site {
+function fakeSite(
+  days: Record<string, string[]>,
+  overrides: { csvType?: string; csvLines?: string[]; searchStatus?: number; resultsHtml?: string } = {},
+): Site {
   const requests: Site['requests'] = [];
   let searched: string[] = [];
   const fetch: SourceFetch = async (url, init = {}) => {
@@ -76,7 +80,7 @@ function fakeSite(days: Record<string, string[]>, overrides: { csvType?: string;
       if (searched.length === 0) return new Response('<strong>No Results Found. Please Try Again.</strong>');
       return new Response(null, { status: 302, headers: { Location: '/ims/Find3/Results?cat=Permits' } });
     }
-    if (url === `${BASE}/Find3/Results?cat=Permits`) return new Response(resultsPage(searched));
+    if (url === `${BASE}/Find3/Results?cat=Permits`) return new Response(overrides.resultsHtml ?? resultsPage(searched));
     if (url === `${BASE}/Find3/Find3Export?cat=Permits`) {
       expect(Object.fromEntries(form)).toEqual({ __RequestVerificationToken: RESULTS_TOKEN, ...FIXTURE.searchPage.exportForm });
       return new Response(null, { status: 302, headers: { Location: FIXTURE.searchPage.exportRedirect } });
@@ -155,6 +159,7 @@ describe('verificationToken and resultShape', () => {
       `<a href="${BASE}/Base/Details?EncrID=711716254">Location</a>`,
     ].join('\n');
     expect(resultShape(details, '2025-12-21')).toEqual({ shown: 1, pages: 1 });
+    expect(shownNumbers(`${details}<a href=${BASE}/Base/Details?EncrID=1><i class="fa fa-x"></i>&nbsp;B25-1</a>`)).toEqual([]);
   });
 });
 
@@ -254,6 +259,39 @@ describe('signIn and readDay', () => {
     await expect(readDay(paged, await signIn(paged), '2099-01-05')).rejects.toThrow('has 28 permits, the search showed 14 on page 1 of 3');
     const over = withCookieJar(fakeSite({ '2099-01-05': manyLines(30) }, { csvLines: manyLines(43) }).fetch);
     await expect(readDay(over, await signIn(over), '2099-01-05')).rejects.toThrow('has 43 permits');
+  });
+
+  // samples/blaine-permits/results-2026-12-08-page-1.html: 14 permits on page 1 of 3. An export of the right size
+  // from another day would pass the count check alone.
+  it('refuses an export that lacks a permit page 1 of the results shows', async () => {
+    const saved = readFileSync(join(import.meta.dirname, '..', 'samples', 'blaine-permits', 'results-2026-12-08-page-1.html'), 'utf8');
+    // The saved page's session tokens were replaced with "session-token".
+    const page = saved.replaceAll('session-token', RESULTS_TOKEN);
+    const shown = [
+      '04901',
+      '04900',
+      '04899',
+      '04898',
+      '04897',
+      '04895',
+      '04894',
+      '04893',
+      '04892',
+      '04891',
+      '04890',
+      '04889',
+      '04886',
+      '04884',
+    ].map((n) => `B26-${n}`);
+    const line = (number: string) => LINES[0].replace('B99-00001', number);
+    const others = Array.from({ length: 19 }, (_, n) => line(`B26-047${String(10 + n)}`));
+    const whole = withCookieJar(fakeSite({ '2026-12-08': ['x'] }, { resultsHtml: page, csvLines: [...shown.map(line), ...others] }).fetch);
+    expect(await readDay(whole, await signIn(whole), '2026-12-08')).toHaveLength(33);
+    const wrongDay = [...shown.slice(1).map(line), ...others, line('B26-04700')];
+    const stale = withCookieJar(fakeSite({ '2026-12-08': ['x'] }, { resultsHtml: page, csvLines: wrongDay }).fetch);
+    await expect(readDay(stale, await signIn(stale), '2026-12-08')).rejects.toThrow(
+      `${SOURCE_ID}: the export for 2026-12-08 lacks B26-04901, which page 1 of the search shows`,
+    );
   });
 
   it('refuses an export that is not CSV, a failed search and a failed sign-in', async () => {

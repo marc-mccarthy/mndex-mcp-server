@@ -131,8 +131,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
-- [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
-      the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
 - [ ] T-066 @ai Dropped e-mail leftovers no sample shows yet: "Contact <address> or <address>." reads "Contact .",
       "a@x, b@x." leaves "Contact,.", a bracketed address leaves "[ ]", and a Shakopee line holding only an address
       leaves an empty line (`closeDroppedAddresses` in src/ingest/civicplus-bids.ts).
@@ -151,6 +149,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-062 (2026-12-10) Blaine: every record number page 1 of the search shows must be in the day's export, so a
+      file from another day that fits the page range fails the day (checked on a real page 1 of 3, saved as a sample).
 - [x] T-063a (2026-12-10) A dropped e-mail address no longer leaves "or ." in bid descriptions (CivicPlus
       `document.write` scripts and Shakopee mailto links); migration 0027 fixed the 6 stored rows.
 - [x] T-061a (2026-12-10) State Register joins an ordinal superscript to its number ("704 S 2nd Street",

@@ -1,0 +1,2610 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-603117-6"></script>
+        <script>
+                window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'UA-603117-6');
+        </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" type="image/x-icon" href="/ims/favicon.ico" />
+    <title>Permit Search Results - iMS</title>
+
+    
+    
+            <link rel="stylesheet" href="/ims/lib/bootstrap/dist/css/bootstrap.min.css?v=916EbMg70RQy9LHiGkXzG8hSg9EdNy97GazNG_aiY1w" />
+        <link rel="stylesheet" href="/ims/lib/font-awesome-6.7.1/css/all.min.css?v=pXEMfyBge9sgEPC48Mo9UnL9zztzzuUfErm8aBA7MTk" />
+        <link rel="stylesheet" href="/ims/lib/font-awesome-5.10.0/css/all.min.css?v=PPzvfWzxrZnO5-PjUJCrf94aEWdcqDhOogSIrfvVmdE" />
+        <link rel="stylesheet" href="/ims/lib/font-awesome-4.7.0/css/font-awesome.min.css?v=eZrrJcwDc_3uDhsdt61sL2oOBY362qM3lon1gyExkL0" />
+        <link rel="stylesheet" href="/ims/lib/font-awesome-animation/font-awesome-animation.min.css?v=C4J6NW3obn7eEgdECI2D1pMBTve41JFWQs0UTboJSTg" />
+            <link rel="stylesheet" href="/ims/lib/offline-master/themes/offline-theme-slide.css?v=vBj7JFnoWKz77SohvOZq7s5u3VnWExR1dvw1W8Xga7c" />
+            <link rel="stylesheet" href="/ims/lib/offline-master/themes/offline-language-english.css?v=vOFhCHgrTMK532-WFrvxEaseRcYHDcKEXhtd09mf8HI" />
+        <link rel="stylesheet" href="/ims/lib/jquery-ui-1.12.1.DatePicker/jquery-ui.min.css?v=9r1187cggCDji9S3zZ2qsBEkCVOVmWOWWQufZ_tXIFc" />
+        <link rel="stylesheet" href="/ims/lib/jquery-ui-1.12.1.AutoComplete/jquery-ui.min.css?v=1JIZWPIXk4QrHR4uH1qGMQK9HOnYHeusxixH1zd2b1Y" />
+        <link rel="stylesheet" href="/ims/lib/fullcalendar-3.8.0/fullcalendar.min.css?v=kRo-76XOLNY0UCUL8DQjTPc8zFYVdzyqsVZe8sf3oW8" />
+        <link rel="stylesheet" href="/ims/lib/fullcalendar-scheduler-1.9.4/scheduler.min.css?v=Q-1wmNxEFwFGUEPMOacFkcN6ySL3ERaUVG6rQZ4v0b4" />
+        <link rel="stylesheet" href="/ims/css/site.min.css?v=0qoXjwtNKDBEAT1vyXkKCOqBU6NKAVI6WpdLqjnsukg" />
+        <link rel="stylesheet" href="/ims/css/custom.css" />
+    
+
+
+
+
+</head>
+
+<body ondragstart="return false">
+<form action="/ims/Find3/Results?cat=Permits" id="__AjaxAntiForgeryForm" method="post"><input name="__RequestVerificationToken" type="hidden" value="session-token" /></form>
+        <div id="Loading" class="iMSloading iMSunselectable">
+                <p class="iMSspinnercontainer">
+                    <img id="iMSSpinner" alt="Loading gif" src="https://blaine.ims16.com/ims/css/SpinningiMS.gif" />
+                </p>
+        </div>
+        <a id="scrolltobottomanchor" data-toggle="tooltip" data-placement="bottom" title="Go To Bottom" class="scrolltobottom imsnogif clickable mousetooltip"><i class="fa fa-chevron-down"></i></a>
+        <a id="scrolltotopanchor" data-toggle="tooltip" data-placement="top" title="Go To Top" class="scrolltotop imsnogif clickable mousetooltip"><i class="fa fa-chevron-up"></i></a>
+        <div id="header" class="navbar navbar-inverse navbar-fixed-top iMSnavbarHeader ">
+            <div class="container">
+                <div class="navbar-header">
+                        <button type="button" class="navbar-toggle imsnogif" data-toggle="collapse" data-target=".navbar-collapse">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                            <a class="navbar-brand navbar-brand-imageanchor mousetooltip" aria-label="Home" data-toggle="tooltip" data-placement="bottom" title="Home" href="/ims">
+                                <img class="navbar-brand-image" src="https://blaine.ims16.com/ims/HomeLogo.png" />
+                            </a>
+                                <div class="input-group littlesearch hidden-md hidden-lg">
+                                    <input id="littlesearch"
+                                           type="search"
+                                           aria-label="SM Search"
+                                           class="form-control"
+                                           onkeydown="checkEnterSearch(event, this);"
+                                           onkeypress="checkEnterSearch(event, this);"
+                                           onsubmit="goSearchNow();"
+                                           placeholder="Goto Record #" />
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default mousetooltip btnlastsearch"
+                                                type="button"
+                                                data-toggle="tooltip"
+                                                data-placement="bottom"
+                                                title="Last Search Results" style=display:block>
+                                            <i class="fa fa-step-backward"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                                <div class="input-group bigsearch hidden-sm hidden-xs">
+                                    <input id="bigsearch"
+                                           type="search"
+                                           aria-label="LG Search"
+                                           class="form-control"
+                                           onkeydown="checkEnterSearch(event, this);"
+                                           onkeypress="checkEnterSearch(event, this);"
+                                           onsubmit="goSearchNow();"
+                                           placeholder="Goto Record #" />
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default mousetooltip btnlastsearch"
+                                                type="button"
+                                                data-toggle="tooltip"
+                                                data-placement="bottom"
+                                                title="Last Search Results" style=display:block>
+                                            <i class="fa fa-step-backward"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                </div>
+                    <div class="navbar-collapse collapse">
+                        
+
+
+    <form method="post" id="logoutForm" class="navbar-right" action="/ims/Account/LogOff">
+        <ul class="nav navbar-nav navbar-right">
+            <li>
+                <div class="dropdown mousetooltip"
+                     data-toggle="tooltip" 
+                     data-placement="bottom" 
+                     title="Profile"
+                     aria-label="Profile">
+                    <button class="btn btn-link navbar-btn dropdown-toggle"
+                            type="button"
+                            id="dropdownMenu1"
+                            data-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="true">
+                            <span>Guest</span>
+                        <span class="caret"></span>
+                    </button>
+                        <ul class="dropdown-menu sh" aria-label="Options">
+                            <li class="centernotxs" aria-label="About">
+                                <a href="/ims/Home/About?ReturnUrl=https%3A%2F%2Fblaine.ims16.com%2Fims%2FFind3%2FResults%3Fcat%3DPermits">
+                                    <i class="fa fa-info-circle"></i>&nbsp;About
+                                </a>
+                            </li>
+                            <li role="separator" class="divider"></li>
+
+                            <li class="centernotxs" aria-label="Log In">
+                                <a href="#" onclick="document.getElementById('logoutForm').submit();">
+                                    <span class="fa fa-sign-out"></span>
+                                    <span>&nbsp;Log In</span>
+                                </a>
+                            </li>
+                        </ul>
+                </div>
+            </li>
+        </ul>
+    <input name="__RequestVerificationToken" type="hidden" value="session-token" /></form>
+
+<script>
+    if ('False' == 'True') {
+        setTimeout(function () {
+            var scrollToBottom = document.getElementById('scrolltobottomanchor');
+            if (scrollToBottom != null) {
+                scrollToBottom.style.top = '130px';
+            }
+        }, 100);
+    }
+
+    if ('False' == 'True') {
+        var Menu = document.getElementById('UserMenuDropdown');
+        if (Menu != null) {
+            Menu.style.display = 'none';
+        }
+        var MenuHidden = document.getElementById('UserMenuDropdownHidden');
+        if (MenuHidden != null) {
+            MenuHidden.style.display = 'block';
+        }
+    }
+</script>
+
+                    </div>
+            </div>
+        </div>
+        <div id="body" class="container body-content">
+            
+<div class="modal fade" id="mdlSaveSearch" tabindex="-1" role="dialog" aria-label="Save Search">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header well alert-darkgrey text-center">
+                <h2><i class="fa fa-save"></i>&nbsp;Save Permits Search</h2>
+            </div>
+            <div class="modal-body" style="padding:0px;padding-right:3px;padding-left:3px">
+                <div class="row tilecontainer">
+                    <div class="well sectionheader">
+                        <div class="well info container-fluid iMSResponsive text-center" style="padding:5px">
+                            <div class="form-group">
+                                <input id="inputSaveSearch"
+                                        class="form-control center-block"
+                                        maxlength="100"
+                                        oninput="inputSaveSearchChanged();"
+                                        placeholder="Enter Search Name" />
+                            </div>
+                        </div>
+                        <div id="divSearchWarning" class="well alert-warning container-fluid iMSResponsive text-center" style="padding:5px;display:none">
+                            <strong id="txtSearchWarning"></strong>
+                        </div>
+                        <div id="divSearchExists" class="well alert-warning container-fluid iMSResponsive text-center" style="padding:5px;display:none">
+                            <strong>Search Already Exists</strong>
+                        </div>
+                        <div id="divSearchSuccess" class="well alert-success container-fluid iMSResponsive text-center" style="padding:5px;display:none">
+                            <strong id="txtSearchSuccess"></strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group text-center">
+                <button type="button" class="btnmodalclose btn btn-default imsnogif" data-dismiss="modal">
+    <i class="fa fa-step-backward"></i>&nbsp;Close
+</button>
+                <span id="btnSaveSearch" class="clickable" onclick="saveSearch()">
+                    <button type="submit" value="Save" class="btn btn-warning">
+    <i class="fa fa-save"></i>&nbsp;Save
+</button>
+                </span>
+                <span id="btnOverwiteSearch" class="clickable" onclick="overwriteSearch()" style="display:none">
+                    <button class="btn btn-warning">
+                        <i class="fa fa-save"></i>&nbsp;Overwrite
+                    </button>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<h2 class="container-fluid iMSResponsive">
+    <i class="fa fa-search"></i> Permit Search Results
+    <span class='pull-right text-warning'>
+    </span>
+</h2>
+
+<div class="modal fade" id="criteria" tabindex="-1" role="dialog" aria-label="Criteria">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="row tilecontainer">
+                <div class="col-md-12 tile">
+                    <div class="well sectionheader">
+                        <div class="row alert alert-darkgrey text-center">
+                            <span style="font-size:125%">
+                                <strong>
+                                    <span>Search Criteria</span>
+                                </strong>
+                            </span>
+                        </div>
+                        <div id="searchcontainer" class="well container-fluid iMSResponsive text-warning text-center">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="form-group preserve">
+                    <div class="text-center">
+                        <button type="button" class="btnmodalclose btn btn-default imsnogif" data-dismiss="modal">
+    <i class="fa fa-step-backward"></i>&nbsp;Close
+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="template" class="form-group" style="margin-bottom:0px;display:none;">
+    <div class="col-md-3 col-sm-3 col-xs-5 col1"></div>
+    <div class="col-md-4 col-sm-4 col-xs-7 col2"></div>
+    <div class="col-md-5 col-sm-5 hidden-xs col3"></div>
+</div>
+
+<form>
+    <div class="col-md-12 tile">
+        <div class="well sectionheader">
+
+<div class="row alert alert-darkgrey">
+    <div class="row">
+        <div class="col-md-2 col-sm-3 col-xs-6 text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=baseno&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Record No
+                <i class="fa fa-sort-amount-asc fa-rotate-180"></i>
+            </a>
+
+        </div>
+        
+        <strong class="col-md-2 col-sm-3 col-xs-6 text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=address&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Address
+                
+            </a>
+        </strong>
+        <strong class="col-md-2 col-sm-3 hidden-xs text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=recordtype&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Type
+                
+            </a>
+        </strong>
+        <strong class="col-md-2 col-sm-3 hidden-xs text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=milestone&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Milestone
+                
+            </a>
+        </strong>
+        <strong class="col-md-2 hidden-sm hidden-xs text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=description&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Description
+                
+            </a>
+        </strong>
+        <strong class="col-md-2 hidden-sm hidden-xs text-left">
+            <a class="link-inverse" href="/ims/Find3/Results?sortOrder=applicant&amp;cat=Permits&amp;bNewSearch=false&amp;bShowAll=false">
+                Applicant
+                
+            </a>
+        </strong>
+
+    </div>
+</div>
+
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714247020><i class="fas fa-building "></i>&nbsp;B26-04901</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Dishwasher Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    12054 3rd St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Dishwasher Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    D&amp;D PLUMBING AND CONSTRUCTION LLC
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714247013><i class="fas fa-building "></i>&nbsp;B26-04900</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Dishwasher Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    11778 Hastings St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Dishwasher Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    D&amp;D PLUMBING AND CONSTRUCTION LLC
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714247006><i class="fas fa-building "></i>&nbsp;B26-04899</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Dishwasher Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    1130 116th Ave Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Dishwasher Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    D&amp;D PLUMBING AND CONSTRUCTION LLC
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246971><i class="fas fa-building "></i>&nbsp;B26-04898</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Front Exterior Door 1FF Replcmnt ERO"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    8745 Davenport St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Front Exterior Door 1FF Replcmnt ERO
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    CREW2 INC 
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246950><i class="fas fa-building "></i>&nbsp;B26-04897</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Entry Door 2FF Replcmnt ERO"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    11658 Quincy St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Entry Door 2FF Replcmnt ERO
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Summit Installations
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246838><i class="fas fa-building "></i>&nbsp;B26-04895</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Water Softener Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    4244 Ball Rd Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Water Softener Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    LARSON PLUMBING AND HEATING
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246831><i class="fas fa-building "></i>&nbsp;B26-04894</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Water Heater &amp; Water Softener Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    12414 Flanders Ct Ne # I
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Water Heater &amp; Water Softener Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    BONFES PLUMBING HEATING &amp; AIR SERVICE INC
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246810><i class="fas fa-building "></i>&nbsp;B26-04893</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Window 2FF, Patio Door 1FF Replcmnt ERO"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    3308 126th Ln Ne # D
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Window 2FF, Patio Door 1FF Replcmnt ERO
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Renewal By Andersen LLC
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246803><i class="fas fa-building "></i>&nbsp;B26-04892</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Boiler Installation "><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    11932 Jamestown St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Boiler Installation 
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    RICCAR HEATING AND AIR CONDITIONING
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246726><i class="fas fa-building "></i>&nbsp;B26-04891</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Plumbing Permit - Bathroom Remodel"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    12711 Polk St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Plumbing Permit - Bathroom Remodel
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Roelson Plumbing Services Inc
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246670><i class="fas fa-building "></i>&nbsp;B26-04890</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Shower Install - Plumbing Permit"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    10732 Fillmore St Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Shower Install - Plumbing Permit
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Bartylla Plumbing &amp; Heating Inc
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246649><i class="fas fa-building "></i>&nbsp;B26-04889</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Water Softener Install"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    4353 132ND AVE NE
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Water Softener Install
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Culligan Water
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246572><i class="fas fa-building "></i>&nbsp;B26-04886</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Furnace Replcmnt"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    3332 128th Ln Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Furnace Replcmnt
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Standard Heating &amp; Air Conditioning Inc
+                </strong>
+        </div>
+    </div>
+    <div class="container-fluid iMSResponsive container-fluid-striped recordrow">
+        <div class="row slimrow">
+            <div class="col-md-2 col-sm-3 col-xs-6 colWithiMSButton">
+                <a href=https://blaine.ims16.com/ims/Base/Details?EncrID=714246222><i class="fas fa-building "></i>&nbsp;B26-04884</a>
+                    <a data-toggle="tooltip" data-placement="top" title="Trench gasline from meter to fireplace in living room"><i class="fa fa-info-circle"></i></a>
+            </div>
+
+                <strong class="col-md-2 col-sm-3 col-xs-6" style="overflow-wrap:break-word">
+                    2876 Rodeo Dr Ne
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    BLDG - Residential
+                </strong>
+                <strong class="col-md-2 col-sm-3 hidden-xs" style="overflow-wrap:break-word">
+                    Issued
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Trench gasline from meter to fireplace in living room
+                </strong>
+                <strong class="col-md-2 hidden-sm hidden-xs" style="overflow-wrap:break-word">
+                    Craigs Heating &amp; Air Conditioning LLC
+                </strong>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="form-group">
+            <div class="col-md-12 text-center" style="font-size:75%;">
+                <span class="btn btn-default iMSbtn mousetooltip disabled" data-toggle="tooltip" data-placement="top" title="First"
+                      onclick="this.disabled=true;">
+                    <i class="fa fa-fast-backward"></i>
+                </span>
+                <span class="btn btn-default iMSbtn mousetooltip disabled" data-toggle="tooltip" data-placement="top" title="Previous"
+                      onclick="this.disabled=true;">
+                    <i class="fa fa-step-backward"></i>
+                </span>
+                <span style="font-size:small">
+                    Page 1 of 3
+                </span>
+                <span class="btn btn-default iMSbtn mousetooltip " data-toggle="tooltip" data-placement="top" title="Next"
+                      onclick="showLoading();changePages(2)">
+                    <i class="fa fa-step-forward"></i>
+                </span>
+                <span class="btn btn-default iMSbtn mousetooltip " data-toggle="tooltip" data-placement="top" title="Last"
+                      onclick="showLoading();changePages(3)">
+                    <i class="fa fa-fast-forward"></i>
+                </span>
+            </div>
+        </div>
+    </div>
+        </div>
+            <div class="container-fluid">
+                <div class="form-group">
+                    <div class="col-md-12 text-center">
+                            <a href="/ims/Find3?cat=Permits">
+                                <span class="btn btn-default">
+                                    <i class="fa fa-search"></i>&nbsp;New Search
+                                </span>
+                            </a>
+                            <a id="exportbutton" onclick="doExport();"
+                               class="btn btn-default imsnogif">
+                                <i class="fa fa-download"></i>&nbsp;Download
+                            </a>
+                    </div>
+                </div>
+            </div>
+    </div>
+</form>
+
+
+        </div>
+            <div class="iMSfootercontainer">
+                <hr />
+
+    <div class="container body-content">
+        <div class="pull-right">
+            <div id="google_translate_element"></div>
+            <script type="text/javascript">
+                function googleTranslateElementInit() {
+                    if (isMobile()) {
+                        new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, includedLanguages: 'es,zh-CN,zh-TW,tl,vi,ar,fr,ko' }, 'google_translate_element');
+                    }
+                    else {
+                        new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.VERTICAL }, 'google_translate_element');
+                    }
+                }
+            </script>
+            <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        </div>
+    </div>
+<footer id="footer">
+    <div id="iMSFooterLinks" class="container-fluid">
+        <a href="/ims"><span class="fa fa-home font-125pct"></span>&nbsp;Home</a>
+        &nbsp;|&nbsp;
+        <a href="https://BlaineMN.gov" target="_blank" rel="noopener noreferrer nofollow" class="imsnogif"><span class="fa fa-university"></span>&nbsp;City of Blaine</a>
+            <span class="hidden-sm hidden-xs">&nbsp;|&nbsp;</span>
+            <a href="https://blainemn.gov/3033/iMS-Help" target="_blank" rel="noopener noreferrer nofollow" class="imsnogif hidden-xs hidden-sm">
+                <span class="fa fa-question-circle"></span>&nbsp;iMS Help Videos
+            </a>
+
+        <a href="http://www.ims16.com" target="_blank" rel="noopener noreferrer nofollow" class="imsnogif imsfooterwebsitelink">
+            &copy; 2026 - Intuitive Municipal Solutions, LLC
+        </a>
+    </div>
+</footer>
+<br />
+            </div>
+        
+        
+                <script src="/ims/lib/jquery/dist/jquery.min.js?v=_JqT3SQfawRcv_BIHPThkBvs0OEvtFFmqPF_lYI_Cxo"></script>
+                <script src="/ims/lib/bootstrap/dist/js/bootstrap.min.js?v=gvW3v15q5pBX6k6I6iNIgQAoRKBB3YkjB1NmvSul6fU"></script>
+            <script src="/ims/js/site.min.js?v=HUvBMhO6xvKpRRxPbw8y0-TTmytFAcZ7weRDboTzyK4"></script>
+            <script src="/ims/lib/autoNumeric.min.js?v=rP7nPVdrUXQvwPRS7-Bosqp8exXcYvfmhKQ2SJLAheE"></script>
+            <script src="/ims/lib/jquery.inputmask/dist/min/jquery.inputmask.bundle.min.js?v=Xgxej13C5S0GKR12Sol7VHKAcKRkiLY0RwKZ1ZAys80"></script>
+            <script src="/ims/lib/jquery-ui-1.12.1.DatePicker/jquery-ui.min.js?v=Gw8nPHL_oVxkNurgg7r0_NrjxbCxLrdVujmrHe7yGuU"></script>
+            <script src="/ims/lib/jquery-ui-1.12.1.AutoComplete/jquery-ui.min.js?v=pyk3CA74tgAcHbdAIU8HYwKm9DY4Lo3D1q648HxTfXk"></script>
+            <script src="/ims/lib/offline-master/offline.min.js?v=I1Q_m0q1FKIKNoe1PIV2GuwvrJ1ODYduJon4c0TQa8A"></script>
+            <script src="/ims/lib/Chart.min.js?v=ng_5QxPapWvENYU9saibCFkjuiTGRvmaQFKRZi-pJIQ"></script>
+            <script src="/ims/lib/moment/min/moment.min.js?v=q926ACGMafbvqEQgST7qKP20W9EKZNgJ2XcseIq8pxY"></script>
+            <script src="/ims/lib/fullcalendar-3.8.0/fullcalendar.min.js?v=Dtt-SIj5eAKs1gkR6ZyfvowiEhWZ4JUZBJW4it4Jcgk"></script>
+            <script src="/ims/lib/fullcalendar-scheduler-1.9.4/scheduler.min.js?v=kKat-1eC5s3mpILXlwTNBFqShxLQN8kqLGuUgReqywg"></script>
+        
+            <script src="https://cdn.userway.org/widget.js" data-account="5IjeEbKTln"></script>
+        <script>
+            showLoading();
+
+            var maskedEncryptedField = '********';
+
+            var jsUseOffline = ('True' == 'True');
+            if (jsUseOffline)
+            {
+                // set url to favicon to full qualified url
+                Offline.options = { checks: { xhr: { url: "https://blaine.ims16.com/ims" + "/favicon.ico?_=" + Math.floor(1e9 * Math.random()) } } };
+            }
+
+            // accessibility tweak for spans with an onclick
+            $onclickspans = $('span[onclick]');
+            $onclickspans.each(function(){
+                $this = $(this);
+                var onclick = $this.attr('onclick');
+                var text = $this.text().trim();
+
+                $this
+                    .attr('onkeypress', onclick)
+                    .attr('aria-label', text)
+                    .attr("tabindex", "0")
+                    .click(function(){
+                        // clicked -- deselect it to lose outlining
+                        document.activeElement.blur();
+                    });
+
+                // look for active parent
+                $activeParent = $this.parent().filter('a[href]');
+                if ($activeParent.length){
+                    $this.attr('onkeypress', 'clickParent(this)');
+                }
+            })
+
+            function clickParent(e){
+                $(e).parent()[0].click();
+            }
+
+            // Search variables
+            var bLastSearch = ("True" === "True");
+            var find3SortOrder = '';
+
+            var find3LastPage = '0';
+            if (bLastSearch) {
+                var url = "https://blaine.ims16.com/ims"
+                    + "/Find3/Results?cat=" + 'Permits'
+                    + "&page=" + find3LastPage
+                    + "&bNewSearch=False"
+                    + "&sortOrder=" + find3SortOrder;
+
+                $('.btnlastsearch').click(function () {
+                    window.location.href = url;
+                }).keypress(function () {
+                    window.location.href = url;
+                }).attr('tabindex', '0');
+            }
+
+            // load Javascript antiforgerytoken for posting
+            var antiforgeryform = $('#__AjaxAntiForgeryForm');
+            var antiforgerytoken = $('input[name="__RequestVerificationToken"]', antiforgeryform).val();
+
+            // check for a force profile update
+            if ('False' === 'True') {
+
+                var returnUrl = 'https://blaine.ims16.com/ims/Find3/Results?cat=Permits';
+                var profileUrl = 'https://blaine.ims16.com/ims' + '/Manage';
+
+                // make sure we aren't already on this page
+                if (returnUrl.startsWith(profileUrl) === false)
+                    window.location = profileUrl + '?ReturnUrl=' + returnUrl;
+            }
+
+            // ping server
+            // 9/24/2020 -- on one failure stop trying...really not critical
+            // also changed timeout to 50ms instead of 2s
+            var bKeepPinging = true;
+            function ping(myUrl) {
+                if (bKeepPinging) {
+                    var req = new XMLHttpRequest();
+                    req.open('GET', 'https://blaine.ims16.com/ims' + '/Home/Ping?url=' + myUrl, true);
+                    req.timeout = 500;
+
+                    req.onreadystatechange = function () {
+                        if (this.readyState == 4) {
+                            if (this.status != 200) {
+                                // failed - stop trying
+                                bKeepPinging = false;
+                            }
+                        }
+                    };
+                    req.send();
+                }
+            }
+
+            $(function () {
+                // avoid double-quotes in help input fields
+                $('input#UsrHelp').each(function () {
+                    preventDoubleQuotes($(this));
+                })
+                $('input#CitHelp').each(function () {
+                    preventDoubleQuotes($(this));
+                })
+                $('input#AnoHelp').each(function () {
+                    preventDoubleQuotes($(this));
+                })
+                $('input#ProHelp').each(function () {
+                    preventDoubleQuotes($(this));
+                })
+
+                // fix badges
+                $('.badge').each(function () {
+                    var count = $(this).text();
+                    var countInt = parseInt(count);
+                    if (countInt != null) {
+                        if (countInt > 999) {
+                            $(this).addClass('largebadge');
+                            $(this).text('999+');
+                        }
+                        else if (countInt > 99) {
+                            $(this).addClass('largebadge');
+                        }
+                    }
+                });
+
+                function preventDoubleQuotes($e) {
+                    // Prevent Double Quotes
+                    $e.on('keyup', function (e) {
+                        if (e.keyCode == 222) {
+                            var replaced = $e.val().replace('"', '');
+                            $e.val(replaced);
+                        }
+                    });
+                }
+
+                SetSpecialFields();
+
+                // attempt to resize to take up more of the screen on PCs...problem with this in the headers
+                //if ($(document).width() > 1500) {
+                //    $body = $('#body');
+                //    $body.css('-moz-transform', 'scale(1.5, 1.5)'); /* Moz-browsers */
+                //    $body.css('zoom','1.5'); /* Other non-webkit browsers */
+                //    $body.css('zoom', '150%'); /* Webkit browsers */
+                //}
+
+                // disable any undo buttons until something is changed
+                $('input').on('input', function () {
+                    ActivateUndoButton();
+                });
+                $('select').on('input', function () {
+                    ActivateUndoButton();
+                });
+                $('textarea').on('input', function () {
+                    ActivateUndoButton();
+                });
+
+                // decrease button width on mobile
+                if (isMobile()) {
+                    $('.headerbtn').width('60px')
+                    $('.icondropdown').width('56px');
+                    $('.fa-upload').each(function () {
+                        $(this).removeClass('fa-upload').addClass('fa-camera');
+                        if ($(this).parent().hasClass('iMSbtn')) {
+                            $(this).css('font-size', '15px');
+                        }
+                    });
+                    // search display property
+                    $('#littlesearch').css('display', 'inherit');
+                    // hide export buttons
+                    $('#exportbutton').hide();
+                    // set default value to clear for date fields (iPad issue)
+                    // iOS Safari's "Clear" resets a date input to its defaultValue, not to empty.
+                    // Delegated (focusin bubbles, focus does not) so date inputs rendered later
+                    // (modals, dynamically added rows) are covered too.
+                    $(document).on('focusin', 'input[type="date"]', function (evt) {
+                        evt.currentTarget.defaultValue = '';
+                    });
+                }
+
+                // re-set any toggles that are visually wrong
+                $('i[class*=fa-toggle]:not([class*=disabled])').each(function () {
+                    $source = $(this).parent().parent().children('input');
+                    if ($source.length) {
+                        if ($source.val() == "True" && this.className.indexOf('toggle-off') != -1) {
+                            checkon(this.parentNode);
+                        }
+                        else if ($source.val() == "False" && this.className.indexOf('toggle-on') != -1) {
+                            checkoff(this.parentNode);
+                        }
+                    }
+                })
+
+                // keep animation from being too annoying
+                LimitAnimation();
+
+                // Add ShowLoading to anchor tags and buttons
+                $("a").not(".imsnogif,.fa-info-circle,.fa-asterisk,.lb-next,.lb-prev,.lb-close").each(function () {
+                    if (!$(this).children().first().hasClass('fa-info-circle')
+                        && !$(this).children().first().hasClass('fa-asterisk')) {
+                        addShowLoading(this, false);
+                    }
+                })
+                $buttons = $("button").not(".btn-link, .imsnogif, .fa-info-circle, .disabled, :disabled");
+                $buttons.each(function () {
+                    $button = $(this);
+                    if ($button.attr('type') == 'submit') {
+                        // submit buttons have some special handling
+                        addShowLoading(this, true);
+                    }
+                    else {
+                        addShowLoading(this, false);
+                    }
+                })
+
+
+
+                $("#Loading").fadeOut("fast");
+
+                // navigation carats
+                setTimeout(function () {
+                    var root = document.compatMode == 'BackCompat' ? document.body : document.documentElement;
+                    var isVerticalScrollbar = root.scrollHeight > root.clientHeight;
+                    var isHorizontalScrollbar = root.scrollWidth > root.clientWidth;
+                    if (isVerticalScrollbar) {
+                        // There is a scrollbar -- show scroll to bottom
+                        windowScrolled();
+                    }
+                }, 10)
+            })
+
+            $(window).scroll(function () {
+                windowScrolled();
+            });
+
+            // Click events to scroll to top/bottom
+            $('.scrolltotop').click(function () {
+                $("html, body").animate({ scrollTop: 0 }, 100);
+            });
+            $('.scrolltobottom').click(function () {
+                $("html, body").animate({ scrollTop: $(document).height() }, 100);
+            });
+
+            function windowScrolled() {
+                if ($(this).scrollTop() > 150) {
+                    $('.scrolltotop').css('display', 'block');
+                } else {
+                    $('.scrolltotop').css('display', 'none');
+                }
+                if ($(this).scrollTop() + $(this).outerHeight() > ($(document).innerHeight() - 150)) {
+                    $('.scrolltobottom').css('display', 'none');
+                } else {
+                    $('.scrolltobottom').css('display', 'block');
+                }
+            }
+
+            function goSearchNow(element) {
+                showLoading();
+                var url = "https://blaine.ims16.com/ims" + "/Find?bNewSearch=true&cat=System";
+                //window.location.href = url;
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                var $form = $('<form action="' + url + '" method="post">' +
+                    '<input type="hidden" name="cat" value="System" />' +
+                    '<input type="hidden" name="SearchText" value="' + element.value + '" />' +
+                    '<input type="hidden" name="__RequestVerificationToken" value="' + token + '" />' +
+                    '</form>');
+                $('body').append($form);
+                $form.submit();
+            }
+
+            function checkon(chk) {
+                ActivateUndoButton();
+                // switch toggle
+                chk.innerHTML = chk.innerHTML.replace('toggle-off', 'toggle-on');
+                // update standard text, if present
+                if (chk.innerHTML.indexOf("No thanks") != 0) {
+                    chk.innerHTML = chk.innerHTML.replace("No thanks", "Yes please!");
+                    chk.innerHTML = chk.innerHTML.replace("No", "Yes");
+                }
+                // set hidden field to true
+                var hiddenChk = chk.parentNode.childNodes[1];
+                hiddenChk.value = "True";
+                $(hiddenChk).change();
+                //var event = new Event('input');
+                //hiddenChk.dispatchEvent(event);
+            }
+
+            function checkoff(chk) {
+                ActivateUndoButton();
+                // switch toggle
+                chk.innerHTML = chk.innerHTML.replace('toggle-on', 'toggle-off');
+                // update standard text, if present
+                if (chk.innerHTML.indexOf("Yes please!") != 0) {
+                    chk.innerHTML = chk.innerHTML.replace("Yes please!", "No thanks");
+                    chk.innerHTML = chk.innerHTML.replace("Yes", "No");
+                }
+                // set hidden field to false
+                var hiddenChk = chk.parentNode.childNodes[1];
+                hiddenChk.value = "False";
+                $(hiddenChk).change();
+                //var event = new Event('input');
+                //hiddenChk.dispatchEvent(event);
+            }
+
+            // filter clicked -- modal to open must be passed in
+            function iMSfilterButtonClicked(modalName){
+                $('#' + modalName).modal('show');
+            };
+
+            // multisort button clicked -- modal to open must be passed in
+            function iMSmultisortButtonClicked(modalName) {
+                $('#' + modalName).modal('show');
+            };
+
+            // sanitize any target=_blank links
+            sanitizeTargetBlank();
+
+            $('#chatModal').on('shown.bs.modal', function () {
+                // set focus on the input
+                $('#chatInput').focus().select();
+                if (window.iMSChatLoadConversations) {
+                    window.iMSChatLoadConversations();
+                }
+                if (window.iMSChatLoadModels) {
+                    window.iMSChatLoadModels();
+                }
+                if (window.iMSChatLoadTools) {
+                    window.iMSChatLoadTools();
+                }
+            });
+
+            $('#chatModal').on('hide.bs.modal', function () {
+                // show the chat button
+                $('#chatButton').show();
+                $('#chatInput').blur();
+            });
+
+            $('#sendChatButton').prop("disabled", true);
+
+            $('#chatInput').on('input', function(e) {
+                if (window.iMSChatUpdateSendButton) {
+                    window.iMSChatUpdateSendButton();
+                } else {
+                    const hasText = ($(this).val() || '').trim().length > 0;
+                    $('#sendChatButton').prop("disabled", !hasText);
+                }
+            });
+
+            function launchChat() {
+                $('#chatModal').modal('show');
+                $('#chatButton').hide();
+                if (window.iMSChatLoadConversations) {
+                    window.iMSChatLoadConversations();
+                }
+            };
+
+            $(document).ready(function () {
+                const placeholder = '__id__';
+                const apiBase = '/ims/api/Chat';
+                const enableConversations = false;
+                const endpoints = {
+                    stream: `${apiBase}/SendMessageStream`,
+                    conversations: `${apiBase}/Conversations`,
+                    createConversation: `${apiBase}/Conversations`,
+                    renameConversation: `${apiBase}/Conversations/${placeholder}`,
+                    deleteConversation: `${apiBase}/Conversations/${placeholder}`,
+                    conversationHistory: `${apiBase}/Conversations/${placeholder}/History`
+                };
+                const chatExtraEndpoints = {
+                    models: '/ims/api/Chat/Models',
+                    tools: '/ims/api/Chat/Tools',
+                    toolsConfig: '/ims/api/Chat/Tools/Config'
+                };
+                const configMode = false;
+                const modelStorageKey = 'imsChatModel';
+                // Scopes the sticky transcript to the signed-in user on shared machines.
+                const chatUserKey = '00000000-0000-0000-0000-000000000000';
+
+                let threadId = null;
+                let preferredConversationId = null; // conversation reselected after a refresh
+                let conversations = [];
+                let currentConversation = null;
+                let availableModels = [];
+                let availableTools = [];
+                let selectedToolIds = [];
+
+                function applyId(template, id) {
+                    if (typeof template !== 'string') {
+                        return '';
+                    }
+                    return template.indexOf(placeholder) >= 0
+                        ? template.replace(placeholder, encodeURIComponent(id))
+                        : template;
+                }
+
+                function setCurrentConversation(conversation) {
+                    if (conversation) {
+                        currentConversation = {
+                            id: conversation.id,
+                            name: conversation.name,
+                            conversationId: conversation.conversationId,
+                            model: conversation.model,
+                            updated: conversation.updated
+                        };
+                        threadId = currentConversation.conversationId || null;
+                        applyConversationModel(currentConversation);
+                    } else {
+                        currentConversation = null;
+                        threadId = null;
+                    }
+                    if (typeof saveTranscript === 'function') {
+                        saveTranscript();
+                    }
+                }
+
+                function escapeHtml(str) {
+                    if (!str) return '';
+                    return str
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#39;');
+                }
+
+                function getSelectedModel() {
+                    return $('#chatModelSelect').val() || '';
+                }
+
+                function renderModelOptions() {
+                    const select = $('#chatModelSelect');
+                    const previous = select.val();
+                    select.empty();
+                    if (!availableModels.length) {
+                        select.append('<option value="">No model available</option>');
+                        select.prop('disabled', true);
+                        return;
+                    }
+                    select.prop('disabled', false);
+                    availableModels.forEach(m => {
+                        if (!m || !m.id) return;
+                        $('<option></option>').attr('value', m.id).text(m.displayName || m.id).appendTo(select);
+                    });
+                    let target = previous;
+                    if (!target || !availableModels.some(m => m.id === target)) {
+                        target = localStorage.getItem(modelStorageKey);
+                    }
+                    if (!target || !availableModels.some(m => m.id === target)) {
+                        target = availableModels[0].id;
+                    }
+                    select.val(target);
+                }
+
+                async function loadModels() {
+                    if (!$('#chatModelSelect').length) return; // single model: selector not rendered, server picks it
+                    try {
+                        const response = await fetch(chatExtraEndpoints.models, { cache: 'no-cache', credentials: 'same-origin' });
+                        if (!response.ok) throw new Error('Failed to load models');
+                        const data = await response.json();
+                        availableModels = Array.isArray(data) ? data : [];
+                    } catch (err) {
+                        console.warn('Unable to load chat models', err);
+                        availableModels = [];
+                    } finally {
+                        renderModelOptions();
+                        if (currentConversation) {
+                            applyConversationModel(currentConversation);
+                        }
+                    }
+                }
+
+                function applyConversationModel(conv) {
+                    if (!conv || !conv.model) return;
+                    if (availableModels.some(m => m.id === conv.model)) {
+                        $('#chatModelSelect').val(conv.model);
+                    }
+                }
+
+                function updateToolsLabel() {
+                    const count = selectedToolIds.length;
+                    $('#chatToolsLabel').text(count ? ('Tools (' + count + ')') : 'Tools');
+                }
+
+                function renderToolOptions() {
+                    const menu = $('#chatToolsMenu');
+                    menu.empty();
+                    if (!availableTools.length) {
+                        menu.append('<li class="text-muted">No tools available</li>');
+                        updateToolsLabel();
+                        return;
+                    }
+                    availableTools.forEach(t => {
+                        if (!t || t.id == null) return;
+                        const li = $('<li></li>');
+                        const label = $('<label style="font-weight:normal; margin:0; display:block; cursor:pointer;"></label>');
+                        const cb = $('<input type="checkbox" class="chat-tool-option" />').val(t.id).prop('checked', selectedToolIds.indexOf(t.id) >= 0);
+                        label.append(cb).append(' ').append(document.createTextNode(t.name || ('Tool ' + t.id)));
+                        if (t.description) {
+                            label.append($('<small class="text-muted" style="display:block; margin-left:18px;"></small>').text(t.description));
+                        }
+                        li.append(label);
+                        menu.append(li);
+                    });
+                    updateToolsLabel();
+                }
+
+                async function loadTools() {
+                    if (!$('#chatToolsMenu').length) return; // tools control not rendered (no tools, not config mode)
+                    try {
+                        const response = await fetch(chatExtraEndpoints.tools, { cache: 'no-cache', credentials: 'same-origin' });
+                        if (!response.ok) throw new Error('Failed to load tools');
+                        const data = await response.json();
+                        availableTools = Array.isArray(data) ? data : [];
+                        selectedToolIds = selectedToolIds.filter(id => availableTools.some(t => t.id === id));
+                    } catch (err) {
+                        console.warn('Unable to load chat tools', err);
+                        availableTools = [];
+                    } finally {
+                        renderToolOptions();
+                    }
+                }
+
+                function linkifyPlainText(text) {
+                    if (!text) return '';
+                    const urlPattern = /(https?:\/\/[^\s<>"']+)/g;
+                    let result = '';
+                    let lastIndex = 0;
+                    let match;
+
+                    while ((match = urlPattern.exec(text)) !== null) {
+                        const url = match[0];
+                        const preceding = text.slice(lastIndex, match.index);
+                        result += escapeHtml(preceding);
+
+                        let displayUrl = url;
+                        let trailing = '';
+                        const trailingMatch = displayUrl.match(/[.,!?)]*$/);
+                        if (trailingMatch && trailingMatch[0].length) {
+                            trailing = trailingMatch[0];
+                            displayUrl = displayUrl.slice(0, -trailing.length);
+                        }
+
+                        if (displayUrl.length) {
+                            const safeHref = escapeHtml(encodeURI(displayUrl));
+                            const safeText = escapeHtml(displayUrl);
+                            result += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${safeText}</a>`;
+                        } else {
+                            result += escapeHtml(url);
+                        }
+
+                        result += escapeHtml(trailing);
+                        lastIndex = match.index + match[0].length;
+                    }
+
+                    result += escapeHtml(text.slice(lastIndex));
+                    return result;
+                }
+
+                // Renders a bot/user message: markdown links [text](url), the reversed form
+                // (text)[url] that models sometimes emit, <url> autolinks, and bare URLs all
+                // become clickable. Everything else is escaped.
+                function buildChatHtml(raw) {
+                    if (!raw) return '';
+                    const linkPattern = /\[([^\]]+)\]\(\s*([^)\s]+)\s*\)|\(([^)]+)\)\[\s*([^\]\s]+)\s*\]|<(https?:\/\/[^>\s]+)>/g;
+                    let result = '';
+                    let lastIndex = 0;
+                    let match;
+
+                    while ((match = linkPattern.exec(raw)) !== null) {
+                        const preceding = raw.slice(lastIndex, match.index);
+                        result += linkifyPlainText(preceding);
+
+                        const text = match[1] || match[3] || match[5] || '';
+                        const hrefRaw = (match[2] || match[4] || match[5] || '').trim();
+                        if (/^(https?:\/\/|\/|\.\/|\.\.\/|mailto:|tel:)/i.test(hrefRaw)) {
+                            const safeHref = escapeHtml(encodeURI(hrefRaw));
+                            result += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`;
+                        } else {
+                            result += escapeHtml(match[0]);
+                        }
+
+                        lastIndex = match.index + match[0].length;
+                    }
+
+                    result += linkifyPlainText(raw.slice(lastIndex));
+                    return result.replace(/\r\n|\n|\r/g, '<br>');
+                }
+
+                function renderThinking(raw) {
+                    if (!raw) return '';
+                    return escapeHtml(raw).replace(/\r\n|\n|\r/g, '<br>');
+                }
+
+                function renderConversations(selectedId) {
+                    if (!enableConversations) {
+                        return null;
+                    }
+                    const select = $('#chatConversationSelect');
+                    select.empty();
+
+                    if (!conversations.length) {
+                        select.append('<option value="">No conversations</option>');
+                        select.prop('disabled', true);
+                        $('#renameConversationButton').prop('disabled', true);
+                        $('#deleteConversationButton').prop('disabled', true);
+                        setCurrentConversation(null);
+                        return null;
+                    }
+
+                    select.prop('disabled', false);
+
+                    conversations.forEach(conv => {
+                        const option = $('<option></option>')
+                            .attr('value', conv.id)
+                            .text(conv.name || `Conversation ${conv.id}`);
+                        select.append(option);
+                    });
+
+                    if (selectedId) {
+                        select.val(String(selectedId));
+                    } else if (currentConversation) {
+                        select.val(String(currentConversation.id));
+                    } else if (preferredConversationId && conversations.some(c => String(c.id) === String(preferredConversationId))) {
+                        select.val(String(preferredConversationId));
+                    } else if (conversations.length) {
+                        select.val(String(conversations[0].id));
+                    }
+
+                    const selectedValue = select.val();
+                    const selectedConversation = conversations.find(c => String(c.id) === String(selectedValue)) || null;
+                    setCurrentConversation(selectedConversation);
+                    $('#renameConversationButton').prop('disabled', !currentConversation);
+                    $('#deleteConversationButton').prop('disabled', !currentConversation);
+                    return currentConversation;
+                }
+
+                async function loadConversationHistory(conversationId) {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    if (!conversationId) {
+                        $('#chatMessages').empty();
+                        return;
+                    }
+
+                    try {
+                        const url = applyId(endpoints.conversationHistory, conversationId);
+                        const response = await fetch(url, { cache: 'no-cache', credentials: 'same-origin' });
+                        if (!response.ok) {
+                            throw new Error('Failed to load history');
+                        }
+                        const data = await response.json();
+                        $('#chatMessages').empty();
+                        if (Array.isArray(data)) {
+                            data.forEach(entry => {
+                                if (entry.userMessage) {
+                                    $('#chatMessages').append($('<div class="message user-message alert-darkblue"></div>').html(buildChatHtml(entry.userMessage)));
+                                }
+                                if (entry.botMessage) {
+                                    $('#chatMessages').append($('<div class="message bot-message"></div>').html(buildChatHtml(entry.botMessage)));
+                                }
+                            });
+                            $('#chatMessages').scrollTop($('#chatMessages')[0].scrollHeight);
+                        }
+                    } catch (err) {
+                        console.error('Unable to load conversation history', err);
+                    }
+                }
+
+                async function loadConversations(selectedId, allowAutoCreate = true) {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    try {
+                        const response = await fetch(endpoints.conversations, { cache: 'no-cache', credentials: 'same-origin' });
+                        if (!response.ok) {
+                            throw new Error('Failed to load conversations');
+                        }
+                        const data = await response.json();
+                        conversations = Array.isArray(data) ? data : [];
+                        if (!conversations.length && allowAutoCreate) {
+                            const created = await startNewConversation(false);
+                            if (!created) {
+                                renderConversations(null);
+                                $('#chatMessages').empty();
+                            }
+                            return;
+                        }
+
+                        renderConversations(selectedId);
+
+                        if (currentConversation) {
+                            await loadConversationHistory(currentConversation.id);
+                        } else {
+                            $('#chatMessages').empty();
+                        }
+                    } catch (err) {
+                        console.error('Unable to load conversations', err);
+                    }
+                }
+
+                async function startNewConversation(promptForName) {
+                    if (!enableConversations) {
+                        return null;
+                    }
+                    let nameInput = '';
+                    if (promptForName) {
+                        const entered = prompt('Conversation name', '');
+                        if (entered === null) {
+                            return null;
+                        }
+                        nameInput = entered.trim();
+                    }
+
+                    try {
+                        const response = await fetch(endpoints.createConversation, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name: nameInput }),
+                            credentials: 'same-origin'
+                        });
+                        if (!response.ok) {
+                            throw new Error('Failed to create conversation');
+                        }
+                        const created = await response.json();
+                        await loadConversations(created.id, false);
+                        $('#chatMessages').empty();
+                        return created;
+                    } catch (err) {
+                        console.error('Unable to create conversation', err);
+                        alert('Unable to create conversation.');
+                        return null;
+                    }
+                }
+
+                async function renameExistingConversation() {
+                    if (!enableConversations || !currentConversation) return;
+                    const proposed = prompt('Conversation name', currentConversation.name || '');
+                    if (proposed === null) {
+                        return;
+                    }
+                    const trimmed = proposed.trim();
+                    if (!trimmed) {
+                        alert('Conversation name cannot be empty.');
+                        return;
+                    }
+
+                    try {
+                        const url = applyId(endpoints.renameConversation, currentConversation.id);
+                        const response = await fetch(url, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name: trimmed }),
+                            credentials: 'same-origin'
+                        });
+                        if (!response.ok) {
+                            if (response.status === 404) {
+                                await loadConversations(null, false);
+                                alert('Conversation is no longer available.');
+                                return;
+                            }
+                            throw new Error('Failed to rename conversation');
+                        }
+                        const updated = await response.json();
+                        upsertConversation(updated);
+                    } catch (err) {
+                        console.error('Unable to rename conversation', err);
+                        alert('Unable to rename conversation.');
+                    }
+                }
+
+                async function deleteCurrentConversation() {
+                    if (!enableConversations || !currentConversation) {
+                        return;
+                    }
+
+                    const confirmed = confirm('Delete this conversation? It will no longer appear in your list.');
+                    if (!confirmed) {
+                        return;
+                    }
+
+                    try {
+                        const deletedId = currentConversation.id;
+                        const deletedIndex = conversations.findIndex(c => c.id === deletedId);
+                        let fallbackId = null;
+                        if (deletedIndex >= 0) {
+                            if (deletedIndex + 1 < conversations.length) {
+                                fallbackId = conversations[deletedIndex + 1].id;
+                            } else if (deletedIndex - 1 >= 0) {
+                                fallbackId = conversations[deletedIndex - 1].id;
+                            }
+                        }
+
+                        const url = applyId(endpoints.deleteConversation, deletedId);
+                        const response = await fetch(url, {
+                            method: 'DELETE',
+                            credentials: 'same-origin'
+                        });
+                        if (!response.ok && response.status !== 204 && response.status !== 404) {
+                            throw new Error('Failed to delete conversation');
+                        }
+                        await loadConversations(fallbackId, false);
+                    } catch (err) {
+                        console.error('Unable to delete conversation', err);
+                        alert('Unable to delete conversation.');
+                    }
+                }
+
+                function upsertConversation(summary) {
+                    if (!summary || summary.id == null) {
+                        if (!enableConversations) {
+                            setCurrentConversation(null);
+                        }
+                        return;
+                    }
+
+                    if (!enableConversations) {
+                        setCurrentConversation(summary);
+                        return;
+                    }
+                    const existingIndex = conversations.findIndex(c => c.id === summary.id);
+                    if (existingIndex >= 0) {
+                        conversations[existingIndex] = Object.assign({}, conversations[existingIndex], summary);
+                    } else {
+                        conversations.push(summary);
+                    }
+                    conversations.sort((a, b) => new Date(b.updated || 0) - new Date(a.updated || 0));
+                    renderConversations(summary.id);
+                }
+
+                $('#clearChatButton').click(async function () {
+                    abortActiveRequest();
+                    clearStoredTranscript();
+                    preferredConversationId = null;
+                    $('#chatMessages').empty();
+                    $('#chatInput').val('');
+                    updateSendButton();
+                    if (enableConversations) {
+                        const created = await startNewConversation(false);
+                        if (!created && !conversations.length) {
+                            renderConversations(null);
+                        }
+                    } else {
+                        setCurrentConversation(null);
+                        threadId = null;
+                    }
+                    $('#chatInput').focus().select();
+                });
+
+                $('#newConversationButton').on('click', function () {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    startNewConversation(true);
+                });
+
+                $('#renameConversationButton').on('click', function () {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    renameExistingConversation();
+                });
+
+                $('#deleteConversationButton').on('click', function () {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    deleteCurrentConversation();
+                });
+
+                $('#chatConversationSelect').on('change', async function () {
+                    if (!enableConversations) {
+                        return;
+                    }
+                    const selectedId = parseInt($(this).val(), 10);
+                    const selectedConversation = conversations.find(c => c.id === selectedId) || null;
+                    setCurrentConversation(selectedConversation);
+                    const hasConversation = !!currentConversation;
+                    $('#renameConversationButton').prop('disabled', !hasConversation);
+                    $('#deleteConversationButton').prop('disabled', !hasConversation);
+                    if (hasConversation) {
+                        await loadConversationHistory(currentConversation.id);
+                    } else {
+                        $('#chatMessages').empty();
+                    }
+                });
+
+                $('#sendChatButton').click(function () {
+                    if (activeRequest) {
+                        // The button is a Stop button while a reply is streaming.
+                        abortActiveRequest();
+                        return;
+                    }
+                    sendMessage();
+                });
+
+                $('#chatInput').keypress(function (e) {
+                    if (e.which === 13) {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+
+                async function ensureConversation() {
+                    if (!enableConversations) {
+                        return null;
+                    }
+                    if (currentConversation) {
+                        return currentConversation;
+                    }
+                    const created = await startNewConversation(false);
+                    return created;
+                }
+
+                // ----- streaming reply -------------------------------------------------------
+                // One in-flight request at a time. Sending a new message (or pressing Stop)
+                // aborts the previous fetch; the server sees the cancellation and stops the
+                // upstream model call. Every bot bubble owns its own DOM, so an aborted reply
+                // can never write into the next reply's bubble.
+                let activeRequest = null;
+
+                const statusLabels = {
+                    db: 'Consulting database…',
+                    db_query: 'Running SQL…',
+                    thinking: 'Thinking…',
+                    knowledge: 'Viewing knowledge base…',
+                    tools: 'Running tools…'
+                };
+
+                function updateSendButton() {
+                    const button = $('#sendChatButton');
+                    if (activeRequest) {
+                        button.prop('disabled', false)
+                            .removeClass('btn-success').addClass('btn-danger')
+                            .attr('title', 'Stop the current reply')
+                            .html('<i class="fas fa-stop"></i><span class="chat-send-text">&nbsp;Stop</span>');
+                        return;
+                    }
+                    const hasText = ($('#chatInput').val() || '').trim().length > 0;
+                    button.prop('disabled', !hasText)
+                        .removeClass('btn-danger').addClass('btn-success')
+                        .attr('title', '')
+                        .html('<i class="fas fa-comment-plus"></i><span class="chat-send-text">&nbsp;Send</span>');
+                }
+
+                function scrollMessagesToBottom() {
+                    const container = $('#chatMessages')[0];
+                    if (container) {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                }
+
+                function appendUserBubble(text) {
+                    $('#chatMessages').append($('<div class="message user-message alert-darkblue"></div>').html(buildChatHtml(text)));
+                }
+
+                // Builds a bot bubble: collapsible thinking block, status line, answer text.
+                function createBotBubble() {
+                    const el = $(
+                        '<div class="message bot-message streaming">' +
+                            '<details class="chat-thinking-block" open><summary><i class="fas fa-caret-right chat-thinking-caret"></i><span class="chat-thinking-label">Thinking…</span></summary><div class="chat-thinking-body"></div></details>' +
+                            '<div class="chat-status-line"><div class="loader"></div><span class="chat-status">Thinking…</span></div>' +
+                            '<div class="chat-bot-text"></div>' +
+                        '</div>');
+                    el.find('.chat-thinking-block').hide();
+                    $('#chatMessages').append(el);
+                    scrollMessagesToBottom();
+
+                    const bubble = {
+                        el: el,
+                        thinkingBlock: el.find('.chat-thinking-block'),
+                        thinkingBody: el.find('.chat-thinking-body'),
+                        statusLine: el.find('.chat-status-line'),
+                        statusText: el.find('.chat-status'),
+                        textEl: el.find('.chat-bot-text'),
+                        raw: '',
+                        thinkingRaw: '',
+                        thinkingCollapsed: false,
+                        textDirty: false,
+                        thinkingDirty: false,
+                        frame: null,
+                        spinner: null
+                    };
+
+                    let degree = 0;
+                    const loader = el.find('.loader')[0];
+                    bubble.spinner = setInterval(function () {
+                        degree = (degree + 10) % 360;
+                        if (loader) loader.style.transform = 'rotate(' + degree + 'deg)';
+                    }, 100);
+
+                    return bubble;
+                }
+
+                // Coalesces deltas into one DOM update per animation frame so a fast stream
+                // never queues up behind rendering.
+                function scheduleRender(bubble) {
+                    if (bubble.frame) return;
+                    bubble.frame = requestAnimationFrame(function () {
+                        bubble.frame = null;
+                        if (bubble.thinkingDirty) {
+                            bubble.thinkingDirty = false;
+                            if (bubble.thinkingRaw) {
+                                bubble.thinkingBody.html(renderThinking(bubble.thinkingRaw));
+                                bubble.thinkingBlock.show();
+                                const body = bubble.thinkingBody[0];
+                                if (body && bubble.thinkingBlock.prop('open')) {
+                                    body.scrollTop = body.scrollHeight;
+                                }
+                            } else {
+                                bubble.thinkingBody.html('');
+                                bubble.thinkingBlock.hide();
+                            }
+                        }
+                        if (bubble.textDirty) {
+                            bubble.textDirty = false;
+                            bubble.textEl.html(buildChatHtml(bubble.raw));
+                        }
+                        scrollMessagesToBottom();
+                    });
+                }
+
+                function setBubbleStatus(bubble, label) {
+                    bubble.statusText.text(label || '');
+                }
+
+                function appendThinking(bubble, text, replace) {
+                    if (replace) {
+                        bubble.thinkingRaw = text || '';
+                    } else {
+                        bubble.thinkingRaw += (text || '');
+                    }
+                    bubble.thinkingDirty = true;
+                    scheduleRender(bubble);
+                }
+
+                function appendText(bubble, text) {
+                    if (!text) return;
+                    const first = bubble.raw.length === 0;
+                    bubble.raw += text;
+                    bubble.textDirty = true;
+                    if (first) {
+                        // Answer has started: drop the spinner and fold the reasoning away.
+                        stopBubbleSpinner(bubble);
+                        bubble.statusLine.remove();
+                        if (!bubble.thinkingCollapsed) {
+                            bubble.thinkingCollapsed = true;
+                            bubble.thinkingBlock.prop('open', false);
+                            bubble.thinkingBlock.find('.chat-thinking-label').text('Thought process');
+                        }
+                    }
+                    scheduleRender(bubble);
+                }
+
+                function stopBubbleSpinner(bubble) {
+                    if (bubble.spinner) {
+                        clearInterval(bubble.spinner);
+                        bubble.spinner = null;
+                    }
+                }
+
+                // Final flush + cleanup. `outcome` is 'done', 'stopped' or 'error'.
+                function finalizeBubble(bubble, outcome, errorMessage) {
+                    stopBubbleSpinner(bubble);
+                    if (bubble.frame) {
+                        cancelAnimationFrame(bubble.frame);
+                        bubble.frame = null;
+                    }
+                    bubble.statusLine.remove();
+                    bubble.el.removeClass('streaming');
+
+                    if (bubble.thinkingRaw) {
+                        bubble.thinkingBody.html(renderThinking(bubble.thinkingRaw));
+                        bubble.thinkingBlock.show().prop('open', false);
+                        bubble.thinkingBlock.find('.chat-thinking-label').text('Thought process');
+                    } else {
+                        bubble.thinkingBlock.remove();
+                    }
+                    bubble.textEl.html(buildChatHtml(bubble.raw));
+
+                    if (outcome === 'error') {
+                        bubble.el.append($('<div class="chat-bubble-note text-danger"></div>').text(errorMessage || 'Error from server'));
+                    } else if (outcome === 'stopped') {
+                        if (!bubble.raw && !bubble.thinkingRaw) {
+                            bubble.el.remove();
+                        } else {
+                            bubble.el.append('<div class="chat-bubble-note text-muted"><i class="fas fa-stop-circle"></i>&nbsp;Stopped</div>');
+                        }
+                    }
+                    scrollMessagesToBottom();
+                }
+
+                function abortActiveRequest() {
+                    const request = activeRequest;
+                    if (!request) return;
+                    activeRequest = null;
+                    request.controller.abort();
+                    finalizeBubble(request.bubble, 'stopped');
+                    saveTranscript();
+                    updateSendButton();
+                }
+
+                async function sendMessage() {
+                    const message = $('#chatInput').val();
+                    if (!message || message.trim() === '') return;
+
+                    // A new message interrupts whatever is still streaming.
+                    abortActiveRequest();
+
+                    if (enableConversations) {
+                        await ensureConversation();
+                        if (!currentConversation) return;
+                    }
+
+                    appendUserBubble(message);
+                    $('#chatInput').val('');
+                    scrollMessagesToBottom();
+
+                    const bubble = createBotBubble();
+                    const controller = new AbortController();
+                    const request = { controller: controller, bubble: bubble };
+                    activeRequest = request;
+                    updateSendButton();
+                    saveTranscript();
+
+                    const isCurrent = () => activeRequest === request;
+
+                    try {
+                        const response = await fetch(endpoints.stream, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                threadId: threadId,
+                                message: message,
+                                conversationKey: currentConversation ? currentConversation.id : null,
+                                conversationName: currentConversation ? currentConversation.name : null,
+                                conversationId: currentConversation ? currentConversation.conversationId : null,
+                                model: getSelectedModel(),
+                                toolIds: selectedToolIds.slice()
+                            }),
+                            credentials: 'same-origin',
+                            signal: controller.signal
+                        });
+
+                        if (!response.ok || !response.body) {
+                            throw new Error('Network error (' + response.status + ')');
+                        }
+
+                        const reader = response.body.getReader();
+                        const decoder = new TextDecoder();
+                        let buffer = '';
+                        let finished = false;
+
+                        const handleEvent = (evt) => {
+                            switch (evt.type) {
+                                case 'status':
+                                    setBubbleStatus(bubble, statusLabels[evt.value] || '');
+                                    break;
+                                case 'thread':
+                                    threadId = evt.value;
+                                    if (currentConversation) {
+                                        currentConversation.conversationId = evt.value;
+                                    }
+                                    break;
+                                case 'conversation':
+                                    upsertConversation(evt.value);
+                                    break;
+                                case 'thinking_reset':
+                                    appendThinking(bubble, '', true);
+                                    break;
+                                case 'thinking_delta':
+                                    appendThinking(bubble, evt.value || '', false);
+                                    break;
+                                case 'thinking_replace':
+                                    appendThinking(bubble, evt.value || '', true);
+                                    break;
+                                case 'delta':
+                                    appendText(bubble, evt.value || '');
+                                    break;
+                                case 'error':
+                                    finished = true;
+                                    finalizeBubble(bubble, 'error', evt.value);
+                                    break;
+                                case 'done':
+                                    finished = true;
+                                    finalizeBubble(bubble, 'done');
+                                    if (currentConversation) {
+                                        currentConversation.conversationId = threadId;
+                                    }
+                                    break;
+                            }
+                        };
+
+                        while (isCurrent()) {
+                            const { value, done } = await reader.read();
+                            if (done) break;
+                            buffer += decoder.decode(value, { stream: true });
+                            let idx;
+                            while ((idx = buffer.indexOf('\n')) >= 0 && isCurrent()) {
+                                const line = buffer.slice(0, idx).trim();
+                                buffer = buffer.slice(idx + 1);
+                                if (!line) continue;
+                                let evt;
+                                try {
+                                    evt = JSON.parse(line);
+                                } catch (e) {
+                                    continue; // malformed chunk
+                                }
+                                handleEvent(evt);
+                                if (finished) break;
+                            }
+                            if (finished) break;
+                        }
+
+                        if (isCurrent() && !finished) {
+                            // Stream ended without a terminal event: keep whatever arrived.
+                            finalizeBubble(bubble, 'done');
+                        }
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') {
+                            return; // interrupted on purpose; abortActiveRequest already cleaned up
+                        }
+                        if (isCurrent()) {
+                            finalizeBubble(bubble, 'error', 'Error sending request.');
+                        }
+                    } finally {
+                        if (isCurrent()) {
+                            activeRequest = null;
+                            updateSendButton();
+                            saveTranscript();
+                        }
+                    }
+                }
+
+                // ----- transcript persistence ------------------------------------------------
+                // The chat survives page refreshes until the user presses Clear. With
+                // conversations enabled the messages come back from the server, so only the
+                // selected conversation is remembered; otherwise the bubbles themselves are.
+                const transcriptStorageKey = 'imsChatTranscript:' + chatUserKey;
+                const transcriptMessageCap = 80;
+
+                function readStoredTranscript() {
+                    try {
+                        const raw = localStorage.getItem(transcriptStorageKey);
+                        return raw ? JSON.parse(raw) : null;
+                    } catch (e) {
+                        return null;
+                    }
+                }
+
+                function saveTranscript() {
+                    try {
+                        const state = {
+                            conversationId: currentConversation ? currentConversation.id : null,
+                            conversation: currentConversation,
+                            threadId: threadId,
+                            messages: []
+                        };
+                        if (!enableConversations) {
+                            $('#chatMessages .message').each(function () {
+                                const el = $(this);
+                                if (el.hasClass('user-message')) {
+                                    state.messages.push({ role: 'user', html: el.html() });
+                                } else if (el.hasClass('bot-message') && !el.hasClass('streaming')) {
+                                    const thinking = el.find('.chat-thinking-body').html() || '';
+                                    const text = el.find('.chat-bot-text').length ? el.find('.chat-bot-text').html() : el.html();
+                                    if (text || thinking) {
+                                        state.messages.push({ role: 'bot', html: text, thinking: thinking });
+                                    }
+                                }
+                            });
+                            if (state.messages.length > transcriptMessageCap) {
+                                state.messages = state.messages.slice(state.messages.length - transcriptMessageCap);
+                            }
+                        }
+                        localStorage.setItem(transcriptStorageKey, JSON.stringify(state));
+                    } catch (e) {
+                        // storage unavailable (private mode / quota) — chat still works, just not sticky
+                    }
+                }
+
+                function clearStoredTranscript() {
+                    try { localStorage.removeItem(transcriptStorageKey); } catch (e) { }
+                }
+
+                function restoreTranscript() {
+                    const state = readStoredTranscript();
+                    if (!state) return;
+                    if (enableConversations) {
+                        preferredConversationId = state.conversationId || null;
+                        return;
+                    }
+                    if (state.conversation && state.conversation.id != null) {
+                        setCurrentConversation(state.conversation);
+                    }
+                    if (state.threadId) {
+                        threadId = state.threadId;
+                    }
+                    const container = $('#chatMessages');
+                    container.empty();
+                    (state.messages || []).forEach(m => {
+                        if (m.role === 'user') {
+                            container.append($('<div class="message user-message alert-darkblue"></div>').html(m.html || ''));
+                        } else {
+                            const el = $('<div class="message bot-message"></div>');
+                            if (m.thinking) {
+                                el.append($('<details class="chat-thinking-block"><summary><i class="fas fa-caret-right chat-thinking-caret"></i><span class="chat-thinking-label">Thought process</span></summary></details>')
+                                    .append($('<div class="chat-thinking-body"></div>').html(m.thinking)));
+                            }
+                            el.append($('<div class="chat-bot-text"></div>').html(m.html || ''));
+                            container.append(el);
+                        }
+                    });
+                    scrollMessagesToBottom();
+                }
+
+                restoreTranscript();
+                updateSendButton();
+
+                // Keep the tools dropdown open while toggling checkboxes; track selection.
+                $('#chatToolsMenu').on('click', function (e) { e.stopPropagation(); });
+                $('#chatToolsMenu').on('change', '.chat-tool-option', function () {
+                    const id = parseInt($(this).val(), 10);
+                    if (this.checked) {
+                        if (selectedToolIds.indexOf(id) < 0) selectedToolIds.push(id);
+                    } else {
+                        selectedToolIds = selectedToolIds.filter(x => x !== id);
+                    }
+                    updateToolsLabel();
+                });
+
+                $('#chatModelSelect').on('change', function () {
+                    const val = $(this).val();
+                    if (val) { try { localStorage.setItem(modelStorageKey, val); } catch (e) { } }
+                });
+
+                window.iMSChatLoadModels = loadModels;
+                window.iMSChatLoadTools = loadTools;
+                window.iMSChatUpdateSendButton = updateSendButton;
+                window.iMSChatLoadConversations = enableConversations
+                    ? loadConversations
+                    : async () => { return; };
+
+                // ----- tool configuration (config mode, admins) -----
+                if (configMode) {
+                    const toolConfigEndpoint = chatExtraEndpoints.toolsConfig;
+
+                    const resetToolForm = function () {
+                        $('#chatToolEditId').val('');
+                        $('#chatToolName').val('');
+                        $('#chatToolDesc').val('');
+                        $('#chatToolSp').val('');
+                        $('#chatToolSort').val('0');
+                        $('#chatToolFormTitle').text('Add a tool');
+                    };
+
+                    const loadToolConfig = async function () {
+                        try {
+                            const response = await fetch(toolConfigEndpoint, { cache: 'no-cache', credentials: 'same-origin' });
+                            if (!response.ok) throw new Error('Failed to load tool config');
+                            const data = await response.json();
+                            const list = $('#chatToolsConfigList');
+                            list.empty();
+                            if (!Array.isArray(data) || !data.length) {
+                                list.append('<div class="chat-tools-empty">No tools yet — add one below.</div>');
+                                return;
+                            }
+                            data.forEach(t => {
+                                const row = $('<div class="chat-tool-row"></div>');
+                                const info = $('<div class="chat-tool-info"></div>');
+                                info.append($('<div class="chat-tool-name"></div>').text(t.name || ('Tool ' + t.id)));
+                                if (t.storedProcedure) {
+                                    info.append($('<code class="chat-tool-sp"></code>').text(t.storedProcedure));
+                                }
+                                if (t.description) {
+                                    info.append($('<div class="chat-tool-desc"></div>').text(t.description));
+                                }
+                                const actions = $('<div class="chat-tool-actions"></div>');
+                                const edit = $('<button type="button" class="btn btn-default btn-sm imsnogif" title="Edit"><i class="fa fa-edit"></i></button>');
+                                const del = $('<button type="button" class="btn btn-danger btn-sm imsnogif" title="Delete"><i class="fa fa-trash"></i></button>');
+                                edit.on('click', function () {
+                                    $('#chatToolEditId').val(t.id);
+                                    $('#chatToolName').val(t.name || '');
+                                    $('#chatToolDesc').val(t.description || '');
+                                    $('#chatToolSp').val(t.storedProcedure || '');
+                                    $('#chatToolSort').val(t.sortOrder || 0);
+                                    $('#chatToolFormTitle').text('Edit tool');
+                                    $('#chatToolName').focus();
+                                });
+                                del.on('click', async function () {
+                                    if (!confirm('Delete this tool?')) return;
+                                    const resp = await fetch(toolConfigEndpoint + '/' + t.id, { method: 'DELETE', credentials: 'same-origin' });
+                                    if (resp.ok || resp.status === 204) { await loadToolConfig(); await loadTools(); }
+                                    else { alert('Unable to delete tool.'); }
+                                });
+                                actions.append(edit).append(del);
+                                row.append(info).append(actions);
+                                list.append(row);
+                            });
+                        } catch (err) {
+                            console.error('Unable to load tool config', err);
+                        }
+                    };
+
+                    $('#chatToolsConfigButton').on('click', function () {
+                        resetToolForm();
+                        loadToolConfig();
+                        $('#chatToolsConfigModal').modal('show');
+                    });
+
+                    $('#chatToolResetButton').on('click', resetToolForm);
+
+                    $('#chatToolSaveButton').on('click', async function () {
+                        const id = $('#chatToolEditId').val();
+                        const payload = {
+                            name: ($('#chatToolName').val() || '').trim(),
+                            description: ($('#chatToolDesc').val() || '').trim(),
+                            storedProcedure: ($('#chatToolSp').val() || '').trim(),
+                            sortOrder: parseInt($('#chatToolSort').val(), 10) || 0
+                        };
+                        if (!payload.name || !payload.storedProcedure) {
+                            alert('Name and stored procedure are required.');
+                            return;
+                        }
+                        const url = id ? (toolConfigEndpoint + '/' + id) : toolConfigEndpoint;
+                        const method = id ? 'PUT' : 'POST';
+                        try {
+                            const resp = await fetch(url, {
+                                method: method,
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(payload),
+                                credentials: 'same-origin'
+                            });
+                            if (!resp.ok) {
+                                const msg = await resp.text();
+                                alert('Unable to save tool. ' + (msg || ''));
+                                return;
+                            }
+                            resetToolForm();
+                            await loadToolConfig();
+                            await loadTools();
+                        } catch (err) {
+                            console.error('Unable to save tool', err);
+                            alert('Unable to save tool.');
+                        }
+                    });
+                }
+            });
+            $(function(){
+                // very last - ping and offline -- wait 3s before trying either of these
+                if ('False' === 'True') {
+                    // should be loaded but wait a tic
+                    setTimeout(function () {
+                        // first ping and set ping interval
+                        ping('https://blaine.ims16.com/ims/Find3/Results?cat=Permits');
+                        setInterval(function () {
+                            ping('https://blaine.ims16.com/ims/Find3/Results?cat=Permits');
+                        }, 3000);
+                    }, 6000);
+                }
+                else {
+                    if (jsUseOffline){
+                        // test connection for non-pinging situations
+                        setTimeout(function () {
+                            setInterval(function () {
+                                Offline.check()
+                            }, 3000);
+                        }, 3000);
+                    }
+                }
+            });
+        </script>
+    <div id="imstriggerredirectnotice" class="alert alert-warning" role="alert" style="display:none; margin:8px 0;">
+    <button type="button" class="close imsnogif" aria-label="Close" onclick="document.getElementById('imstriggerredirectnotice').style.display='none';"><span aria-hidden="true">&times;</span></button>
+    <i class="fa fa-external-link"></i>&nbsp;<strong>Your browser blocked a new tab from opening.</strong>
+    Click to open:
+    <span id="imstriggerredirectlinks"></span>
+</div>
+<script>
+    (function () {
+        var blockedKey = 'iMSBlockedTriggerTabs';
+        // a blocked tab that isn't shown soon after the action ran is stale
+        var blockedLifetimeMs = 5 * 60 * 1000;
+
+        function readBlocked() {
+            try {
+                var stored = JSON.parse(window.sessionStorage.getItem(blockedKey) || '[]');
+                window.sessionStorage.removeItem(blockedKey);
+                var now = Date.now();
+                return stored.filter(function (x) { return x && x.url && (now - (x.at || 0)) < blockedLifetimeMs; });
+            }
+            catch (e) {
+                return [];
+            }
+        }
+
+        function saveBlocked(links) {
+            try {
+                var now = Date.now();
+                var stored = JSON.parse(window.sessionStorage.getItem(blockedKey) || '[]');
+                links.forEach(function (x) { stored.push({ url: x.url, text: x.text, at: now }); });
+                window.sessionStorage.setItem(blockedKey, JSON.stringify(stored));
+            }
+            catch (e) {
+                // storage unavailable -- nothing more we can do
+            }
+        }
+
+        function showBlocked(links) {
+            var notice = document.getElementById('imstriggerredirectnotice');
+            var list = document.getElementById('imstriggerredirectlinks');
+            if (!notice || !list || !links.length) {
+                return;
+            }
+            links.forEach(function (x) {
+                // server only ever hands out http(s) urls; double-check before rendering a link
+                if (!/^https?:\/\//i.test(x.url)) {
+                    return;
+                }
+                var a = document.createElement('a');
+                a.href = x.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.className = 'btn btn-sm btn-default imsnogif';
+                a.style.marginLeft = '6px';
+                a.textContent = x.text || x.url;
+                list.appendChild(a);
+            });
+            // keep it at the top of the page content
+            var body = document.getElementById('body');
+            if (body && notice.parentNode !== body) {
+                body.insertBefore(notice, body.firstChild);
+            }
+            notice.style.display = '';
+        }
+
+        // Open Redirect To URL new-tab links. Returns the ones the browser blocked.
+        // bDeferNotice: the page is about to navigate/reload, so park blocked links for the next page.
+        window.imsOpenTriggerTabs = function (links, bDeferNotice) {
+            var blocked = [];
+            (links || []).forEach(function (x) {
+                if (!x || !x.url || !/^https?:\/\//i.test(x.url)) {
+                    return;
+                }
+                var w = null;
+                try {
+                    w = window.open(x.url, '_blank');
+                }
+                catch (e) {
+                    w = null;
+                }
+                if (w) {
+                    try { w.opener = null; } catch (e) { }
+                }
+                else {
+                    blocked.push(x);
+                }
+            });
+            if (blocked.length) {
+                if (bDeferNotice) {
+                    saveBlocked(blocked);
+                }
+                else {
+                    showBlocked(blocked);
+                }
+            }
+            return blocked;
+        };
+
+        var sameWindowUrl = null;
+        var newTabLinks = [];
+
+        if (sameWindowUrl && /^https?:\/\//i.test(sameWindowUrl)) {
+            window.imsOpenTriggerTabs(newTabLinks, true);
+            window.location.href = sameWindowUrl;
+            return;
+        }
+
+        function onReady() {
+            // tabs blocked while the previous page was navigating away
+            showBlocked(readBlocked());
+            window.imsOpenTriggerTabs(newTabLinks, false);
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', onReady);
+        }
+        else {
+            onReady();
+        }
+    })();
+</script>
+
+    
+    <script>
+        // refresh filter color
+        var filtered = false;
+        // check for any that are true
+        $("[id^='bAddrSearchExclude']").not('.unlicensed').each(function () {
+            if (this.parentNode.childNodes[1].value != "False") {
+                filtered = true;
+            };
+        })
+
+        // adjust filtered color
+        $("[id^='bAddrSearchExclude']").each(function () {
+            if (this.parentNode.childNodes[1].value != "False") {
+                // green doesn't look right
+                this.childNodes[1].style.color = "#dd6b31";
+            };
+        })
+
+        ProcessFilter($('#filter'), filtered);
+
+        function ProcessFilter($f, filtered) {
+            $i = $f.children().first();
+            if (filtered == true) {
+                $f.find('.iMSbtn').removeClass('btn-info').addClass('btn-warning');
+                if (!$i.hasClass('faa-tada')) {
+                    $i.addClass('faa-tada');
+                    $i.addClass('animated');
+                    LimitAnimation();
+                }
+
+                $("#clearfilters").prop("disabled", false);
+            }
+            else {
+                $f.find('.iMSbtn').removeClass('btn-warning').addClass('btn-info');
+                if ($i.hasClass('faa-tada')) {
+                    $i.removeClass('faa-tada');
+                    $i.removeClass('animated');
+                }
+
+                $("#clearfilters").prop("disabled", true);
+            }
+        }
+
+        function FilterChanged(e) {
+            var sFilter = e.id;
+            var bFilterActive = false;
+
+            if (e.parentNode.childNodes[1].value != "False") {
+                bFilterActive = true;
+                // green doesn't look right
+                e.childNodes[1].style.color = "#dd6b31";
+            }
+            else{
+                e.childNodes[1].style.color = "#31a3dd";
+            }
+
+            // POST to server
+            $.ajax({
+                url: "https://blaine.ims16.com/ims/Find3/AddressFilter",
+                type: "POST",
+                datatype: "html",
+                data: {
+                    __RequestVerificationToken: antiforgerytoken,
+                    sFilter: sFilter,
+                    bFilterActive: bFilterActive
+                }
+            });
+        }
+
+        function filterreset() {
+            showLoading();
+
+            // POST to server
+            $.ajax({
+                url: "https://blaine.ims16.com/ims/Find3/ClearAddressFilters",
+                type: "POST",
+                datatype: "html",
+                data: {
+                    __RequestVerificationToken: antiforgerytoken
+                },
+                success: function () {
+                    reloadPage();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    alert('Error clearing filters: ' + xhr.status);
+                    reloadPage();
+                }
+            });
+        }
+
+        $(function () {
+            $('.btnlastsearch').css('display', 'none');
+
+            // sync up column heights
+            var maxheight = 10;
+            $('*[class*="col-md-"]').not('.tile').each(function(){
+                if ($(this).outerHeight() > maxheight){
+                    maxheight = $(this).height;
+                }
+            })
+            $('*[class*="col-md-"]').not('.tile').each(function(){
+                if ($(this).outerHeight() != maxheight){
+                    $(this).outerHeight(maxheight);
+                }
+            })
+            $('input:visible').first().focus();
+        })
+        
+        function showSearchCriteria(){
+            $('#criteria').modal("show");
+        }
+        $('#criteria').on('shown.bs.modal', function () {
+            $('button.btn-default:visible').focus();
+        });
+
+        function doExport(){
+            var url = "https://blaine.ims16.com/ims" + "/Find3/Find3Export?cat=Permits";
+            var $form = $('<form action="' + url + '" method="post">' +
+                '<input type="hidden" name="cat" value="Permits" />' +
+                '<input type="hidden" name="sortOrder" value="baseno_desc" />' +
+                '<input type="hidden" name="AddrSearchEncrID" value="" />' +
+                '<input type="hidden" name="__RequestVerificationToken" value="' + antiforgerytoken + '" />' +
+                '</form>');
+            $('body').append($form);
+            $form.submit();
+        }
+
+        function changePages(page) {
+            var url = "https://blaine.ims16.com/ims" + "/Find3/Results?cat=Permits";
+            var $form = $('<form action="' + url + '" method="post">' +
+                '<input type="hidden" name="cat" value="Permits" />' +
+                '<input type="hidden" name="page" value="' + page + '" />' +
+                '<input type="hidden" name="sortOrder" value="baseno_desc" />' +
+                '<input type="hidden" name="AddrSearchEncrID" value="" />' +
+                '<input type="hidden" name="__RequestVerificationToken" value="' + antiforgerytoken + '" />' +
+                '</form>');
+            $('body').append($form);
+            $form.submit();
+        }
+
+        function overwriteSearch(){
+            saveSearch(true);
+        }
+
+        function saveSearch(overwrite){
+            var bOverwrite = false;
+            if (overwrite != null && overwrite === true){
+                bOverwrite = overwrite;
+            }
+
+            resetSearchSaveResult();
+            var searchName = $('#inputSaveSearch').val();
+            var roleId = null;
+            if ($('#roleSaveSearch').length){
+                roleId = $('#roleSaveSearch').val();
+            }
+            url = "https://blaine.ims16.com/ims" + "/Find3/SaveSearch";
+            $.ajax({
+                url: url,
+                type: "POST",
+                async: true,
+                datatype: "html",
+                data: {
+                    __RequestVerificationToken: antiforgerytoken,
+                    cat: "Permits",
+                    SearchName: searchName,
+                    SearchRoleId: roleId,
+                    Overwrite: bOverwrite
+                },
+                success: function (data) {
+                    if (data.result != "Error Encountered") {
+                        if (data.message.endsWith("Already Exists")){
+                            searchSaveExists();
+                        }
+                        else{
+                            saveSearchEndedWell(data);
+                        }
+                    }
+                    else {
+                        saveSearchEndedPoorly(data);
+                    }
+                }
+                ,error: function () {
+                    saveSearchEndedPoorly("Connection Error Saving Search");
+                },
+            });
+        }
+        $('#mdlSaveSearch').on('show.bs.modal', function () {
+            // reset stuff
+            $('#inputSaveSearch').val('');
+            if ($('#roleSaveSearch'.length)){
+                $('#roleSaveSearch option[value="me"]').prop('selected', true)
+            }
+            $('#btnSaveSearch').show();
+            $('#btnOverwiteSearch').hide();
+            resetSearchSaveResult();
+        });
+        $('#mdlSaveSearch').on('shown.bs.modal', function () {
+            $('#inputSaveSearch').attr('disabled', false);
+            $('#roleSaveSearch').attr('disabled', false);
+            $('#inputSaveSearch').focus();
+        });
+
+        // enter key should save
+        $("#inputSaveSearch").keyup(function (event) {
+            if (event.keyCode === 13) {
+                showLoading();
+                saveSearch();
+            }
+        });
+
+        function saveSearchEndedWell(data){
+            var text = 'Saved Successfully';
+            if (data != null && data.message != null){
+                text = data.message;
+            }
+            $('#inputSaveSearch').attr('disabled', true);
+            $('#roleSaveSearch').attr('disabled', true);
+            $('.btn-default:visible').focus();
+            $('#btnSaveSearch').hide();
+            $('#btnOverwiteSearch').hide();
+            searchSaveSuccess(text);
+            HideLoading();
+
+            $('#mdlSaveSearch').modal('hide');
+        }
+        function saveSearchEndedPoorly(data) {
+            if (data != null && data.error != null) {
+                searchSaveError(data.error);
+            }
+            else {
+                searchSaveError("Issue Encountered with Save");
+            }
+            $('#inputSaveSearch').focus();
+            HideLoading();
+        }
+        function searchSaveExists(){
+            $('#divSearchExists').show();
+            $('#btnSaveSearch').hide();
+            $('#btnOverwiteSearch').show();
+            HideLoading();
+        }
+
+        function inputSaveSearchChanged(){
+            // if we are in overwrite mode, change back to save mode
+            if ($('#btnOverwiteSearch:visible').length){
+                $('#divSearchExists').hide();
+                $('#btnSaveSearch').show();
+                $('#btnOverwiteSearch').hide();
+            }
+        };
+
+        function resetSearchSaveResult(){
+            $('#divSearchWarning').hide();
+            $('#txtSearchWarning').text('');
+            $('#divSearchSuccess').hide();
+            $('#txtSearchSuccess').text('');
+            $('#divSearchExists').hide();
+        }
+        function searchSaveError(warning){
+            $('#txtSearchWarning').text(warning);
+            $('#divSearchWarning').show();
+        }
+        function searchSaveSuccess(message){
+            $('#txtSearchSuccess').text(message);
+            $('#divSearchSuccess').show();
+        }
+
+    </script>
+
+
+</body>
+</html>
