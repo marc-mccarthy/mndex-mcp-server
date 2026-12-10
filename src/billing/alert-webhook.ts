@@ -48,8 +48,9 @@ async function pushCustomer(db: D1Database, customer: WebhookCustomer, to: strin
     .run();
 }
 
-// After an ingest tick: POST each paid customer's new alerts to their webhook. A failed POST is retried next tick.
-export async function pushAlerts(db: D1Database, fetcher: typeof fetch = fetch): Promise<void> {
+// After an ingest tick: POST each paid customer's new alerts to their webhook. A failed POST is retried next tick, and
+// so is a customer whose POST could end past stopAt (the tick's wall limit).
+export async function pushAlerts(db: D1Database, fetcher: typeof fetch = fetch, stopAt = Number.POSITIVE_INFINITY): Promise<void> {
   const to = await alertsWatermark(db);
   if (to === null) return;
   // Random order, so customers whose webhooks keep failing cannot hold every slot.
@@ -61,7 +62,12 @@ export async function pushAlerts(db: D1Database, fetcher: typeof fetch = fetch):
     )
     .bind(to, CUSTOMERS_PER_TICK)
     .all<WebhookCustomer>();
-  for (const customer of customers) {
+  for (const [index, customer] of customers.entries()) {
+    if (Date.now() + TIMEOUT_MS > stopAt) {
+      const left = customers.length - index;
+      console.log(`[mndex] alert webhooks left to the next tick: ${left} customer${left === 1 ? '' : 's'}`);
+      return;
+    }
     try {
       await pushCustomer(db, customer, to, fetcher);
     } catch (error) {

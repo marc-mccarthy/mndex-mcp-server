@@ -1,3 +1,4 @@
+import { errorMessage } from '../tools/result.js';
 import { htmlToText } from './civicplus-bids.js';
 import { agencyId, contentHash, usDateTimeToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
@@ -49,6 +50,48 @@ export function solicitationType(title: string): Opportunity['solicitation_type'
   if (/\bRFI\b|Request for (Information|Developer Interest)\b/i.test(title)) return 'rfi';
   if (/\bbids?\b/i.test(title)) return 'bid';
   return 'other';
+}
+
+// A bid's own page names its type under Request Type ("Request for Quotes"); the list does not.
+export function requestType(html: string): Opportunity['solicitation_type'] {
+  const type = /class="field field-request-type[^"]*">([^<]*)</.exec(html)?.[1];
+  return solicitationType(type ?? '');
+}
+
+async function storedTypes(context: IngestContext, keys: string[]): Promise<Map<string, Opportunity['solicitation_type']>> {
+  const { results } = await context.db
+    .prepare(`SELECT source_record_id, solicitation_type FROM opportunities WHERE source_id = ?1
+      AND source_record_id IN (SELECT value FROM json_each(?2)) AND solicitation_type != 'other'`)
+    .bind(SOURCE_ID, JSON.stringify(keys))
+    .all<{ source_record_id: string; solicitation_type: Opportunity['solicitation_type'] }>();
+  context.budget.queriesLeft -= 1;
+  return new Map(results.map((row) => [row.source_record_id, row.solicitation_type]));
+}
+
+async function pageType(context: IngestContext, url: string): Promise<Opportunity['solicitation_type']> {
+  try {
+    const page = await context.fetch(url);
+    if (page.ok) return requestType(await page.text());
+    console.log(`[mndex] ${SOURCE_ID}: ${url} answered HTTP ${page.status}; its type stays other`);
+  } catch (error) {
+    console.log(`[mndex] ${SOURCE_ID}: ${url} could not be read (${errorMessage(error)}); its type stays other`);
+  }
+  return 'other';
+}
+
+// A row whose title names no type keeps the type already stored; an open one with none stored reads its own page.
+async function fillTypes(context: IngestContext, opportunities: Map<string, Opportunity>): Promise<void> {
+  const untyped = [...opportunities].filter(([, row]) => row.solicitation_type === 'other');
+  if (untyped.length === 0) return;
+  const stored = await storedTypes(
+    context,
+    untyped.map(([key]) => key),
+  );
+  for (const [key, row] of untyped) {
+    const known = stored.get(key);
+    if (known !== undefined) row.solicitation_type = known;
+    else if (row.status_raw === 'Open' && row.detail_url !== null) row.solicitation_type = await pageType(context, row.detail_url);
+  }
 }
 
 // The page marks `2026-12-22T11:00:00Z`, but the value is Central wall-clock time.
@@ -136,6 +179,7 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const response = await context.fetch(LIST_URL);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${LIST_URL} answered HTTP ${response.status}`);
   const opportunities = parseBidPage(await response.text(), context.now);
+  await fillTypes(context, opportunities);
   const statements: D1PreparedStatement[] = [];
   for (const [key, row] of opportunities) {
     const values = COLUMNS.map((column) => row[column]);

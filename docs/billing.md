@@ -100,7 +100,9 @@ plan, and Stripe keeps only a fee per payment.
   are refused. After each tick,
   `pushAlerts` POSTs new alerts to at most 25 customers (picked at random, so failing webhooks cannot hold every
   slot), 100 items each, with `MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. A failed
-  POST (non-2xx, redirect or 10-second timeout) is logged and retried next tick.
+  POST (non-2xx, redirect or 10-second timeout) is logged and retried next tick. No POST starts if its timeout could
+  end past 14.5 minutes into the tick (`ALERTS_STOP_MS` in `src/ingest/scheduler.ts`, inside the 15-minute wall
+  limit); those customers wait for the next tick, as do emails that could end past it (10 seconds allowed each).
 - `mndex_alert_email` sets or clears one plain address (at most 254 characters) in `customers.alert_email`; setting
   one needs a paid plan. Email is off unless the Worker has the `EMAIL` `send_email` binding and a non-empty
   `EMAIL_FROM`, which `scripts/wrangler.mjs` adds only when `EMAIL_FROM` in `app.env` is set; while it is off the

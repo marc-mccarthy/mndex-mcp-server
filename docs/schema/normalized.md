@@ -1,6 +1,6 @@
 # Normalized Schema
 
-Created: 2026-12-06 · Last updated: 2026-12-09
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The D1 tables that ingestion (`src/ingest/<id>.ts`) writes and the MCP tools read. Part 1 and Part 2 tables are
 defined here, and Part 3's meetings and live sources. Source details are in `docs/sources/<id>.md`, and each
@@ -273,7 +273,7 @@ One row per public meeting or posted agenda. Stored, so alerts can report new ag
 | `chamber` | `house`, `senate`, `joint` for `leg-schedule`; null elsewhere |
 | `meeting_date`, `meeting_time_text` | Date; time as published (`8:15 AM`, "Upon adjournment"); the Register's date and time come from the body text, kept in `meeting_time_text` when no date parses |
 | `title` | Agenda, Full Meeting Packet, Official Meeting Notice, the committee name |
-| `location`, `chair` | `leg-schedule` only |
+| `location`, `chair` | `leg-schedule` only: `Location:` on House and Senate pages, `Room:` on joint commissions |
 | `agenda_text` | `leg-schedule` agenda text and the Register notice body; null for CivicPlus (text only in the PDF) |
 | `agenda_url`, `minutes_url`, `detail_url`, `media_url` | Links as published; `minutes_url` fills in weeks later, which changes the hash |
 | `county_fips`, `city_name` | From the site config; null for state bodies |

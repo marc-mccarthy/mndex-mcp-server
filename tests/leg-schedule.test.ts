@@ -117,6 +117,18 @@ describe('leg-schedule parsing', () => {
     });
   });
 
+  // https://www.leg.mn.gov/cal_details?id=c_2347&type=day&d1=12/10/2026 as read on 2026-12-10: a joint commission
+  // writes "Room:" and a bold "Agenda:" where House committees write "Location:" and an h4 heading.
+  it('reads a joint commission page, its room and agenda', () => {
+    const html = readFileSync(join(import.meta.dirname, '..', 'samples', 'leg-schedule', 'cal-details-c_2347.html'), 'utf8');
+    const detail = parseDetail(html);
+    expect(detail.location).toBe('G-3 State Capitol');
+    expect(detail.agenda?.startsWith('Update from the Co-Chairs')).toBe(true);
+    expect(detail.agenda).toContain('Adjourn');
+    expect(detail.agenda).not.toContain('INTERPRETATION');
+    expect(detail.permalink).toBe('https://www.leg.mn.gov/cal?type=single&mtgid=c_2347&d1=12/10/2026');
+  });
+
   it('skips a card with no committee heading and a bill block with no bill row', () => {
     const day = `<a id="calendar_anchor"></a><div class='card border-dark house_item cal_item' id='h_1'>
       <div class='card-header'><span class='float-right'>House</span></div></div>`;

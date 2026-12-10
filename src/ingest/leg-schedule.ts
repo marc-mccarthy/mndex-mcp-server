@@ -131,13 +131,17 @@ function parseBills(html: string): MeetingBill[] {
 
 // The `cal_details` fragment: header time, location, chair, free-text agenda, the bills block, media and permalink.
 export function parseDetail(html: string): MeetingDetail {
-  const agenda = /<h4[^>]*>Agenda:<\/h4>([\s\S]*?)(?:<h4>Bills Added<\/h4>|<div class='cal_house_docs'>|<hr\s*\/?>|$)/i.exec(html);
+  // House committees head the agenda with an h4; joint commissions write a bold "Agenda:".
+  const agenda =
+    /(?:<h4[^>]*>Agenda:<\/h4>|<b>Agenda:\s*<\/b>)([\s\S]*?)(?:<h4>Bills Added<\/h4>|<div class='cal_house_docs'>|<hr\s*\/?>|$)/i.exec(
+      html,
+    );
   const media = /<a href='(https?:\/\/www\.lrl\.mn\.gov\/media\/[^']+)'/.exec(html);
   const permalink = /<a href='(cal\?type=single[^']+)'/.exec(html);
   const time = /<span class='float-right'>[^<]*<\/span><b>([^<]+)<\/b>/.exec(html);
   return {
     time: time === null ? null : oneLine(time[1]),
-    location: labelled(html, 'Location'),
+    location: labelled(html, 'Location') ?? labelled(html, 'Room'),
     chair: labelled(html, 'Chair'),
     agenda: agenda === null ? null : text(agenda[1]),
     mediaUrl: media === null ? null : absolute(media[1]),

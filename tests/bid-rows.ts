@@ -21,6 +21,7 @@ export interface Bid {
   state_project_number?: string | null;
   posted_at?: string | null;
   due_at?: string | null;
+  due_text?: string | null;
   city_name?: string | null;
   county_fips?: string | null;
   estimate_cents?: number | null;
@@ -50,6 +51,7 @@ const COLUMNS = [
   'status',
   'posted_at',
   'due_at',
+  'due_text',
   'city_name',
   'county_fips',
   'estimate_cents',

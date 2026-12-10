@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { bloomingtonBids, deadlineToIso, LIST_URL, parseBidPage, SOURCE_ID, solicitationType } from '../src/ingest/bloomington-bids.js';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  bloomingtonBids,
+  deadlineToIso,
+  LIST_URL,
+  parseBidPage,
+  requestType,
+  SOURCE_ID,
+  solicitationType,
+} from '../src/ingest/bloomington-bids.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
@@ -19,6 +27,10 @@ interface ClosedBid {
   path: string;
 }
 
+const SAMPLE_DETAIL = readFileSync(
+  join(import.meta.dirname, '..', 'samples', 'bloomington-bids', '26-56-it-ticketing-system.html'),
+  'utf8',
+);
 const FIXTURE = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'fixtures', 'bloomington-bids.json'), 'utf8'));
 const NOW = '2026-12-06T15:00:00Z';
 const NEXT_DAY = '2026-12-07T15:00:00Z';
@@ -61,10 +73,15 @@ function fakeSite() {
     closed: structuredClone(FIXTURE.recently_closed) as ClosedBid[],
     raw: null as string | null,
     status: 200,
+    details: {} as Record<string, string | number>,
     requests: [] as string[],
   };
   const fetch: SourceFetch = async (url) => {
     state.requests.push(url);
+    const detail = state.details[new URL(url).pathname];
+    if (detail === 0) throw new Error('connection reset');
+    if (typeof detail === 'number') return new Response('error', { status: detail });
+    if (detail !== undefined) return new Response(detail);
     if (url !== LIST_URL) throw new Error(`unexpected request ${url}`);
     if (state.status !== 200) return new Response('error', { status: state.status });
     return new Response(state.raw ?? pageHtml(state.open, state.closed));
@@ -132,6 +149,71 @@ describe('bloomington-bids', () => {
       detail_url: 'https://www.bloomingtonmn.gov/fin/bids/99-56-example-ticketing-system',
     });
     expect(await opportunity(db, '/node/99999')).toMatchObject({ title: 'Request for Qualifications Example Panel', agency_number: null });
+  });
+
+  // 26-65 "Request for Quotes" (2026-12-10) has no type in its title; its page says it under Request Type.
+  it("reads an open bid's type from its page when the title has none, and keeps it once the bid closes", async () => {
+    const db = createTestDb();
+    const site = fakeSite();
+    const plow = { title: '99-65 Example Plow Service', path: '/pur/bids/99-65-example-plow' };
+    site.open.push({
+      ...plow,
+      body: 'Plow work.',
+      deadline_datetime: '2099-01-22T11:00:00Z',
+      deadline_text: 'Jan 22',
+      project_number: null,
+    });
+    site.details[plow.path] = SAMPLE_DETAIL;
+    await bloomingtonBids.run(context(db, site.fetch, NOW));
+    expect(site.requests).toEqual([LIST_URL, `https://www.bloomingtonmn.gov${plow.path}`]);
+    expect(await opportunity(db, '99-65')).toMatchObject({ status: 'open', solicitation_type: 'rfp', changed_at: NOW });
+    site.requests.length = 0;
+    expect((await bloomingtonBids.run(context(db, site.fetch, NEXT_DAY))).rowsChanged).toBe(0);
+    expect(site.requests).toEqual([LIST_URL]);
+    site.open.pop();
+    site.closed.push(plow);
+    await bloomingtonBids.run(context(db, site.fetch, '2026-12-08T15:00:00Z'));
+    expect(await opportunity(db, '99-65')).toMatchObject({ status: 'closed', solicitation_type: 'rfp' });
+  });
+
+  // samples/bloomington-bids/26-56-it-ticketing-system.html: a wrapper div names the field first, then the value's div.
+  it('reads the request type of a real bid page', () => {
+    expect(requestType(SAMPLE_DETAIL)).toBe('rfp');
+    expect(requestType('<p>none</p>')).toBe('other');
+  });
+
+  it("keeps the title's type when a bid page fails or names no type", async () => {
+    const db = createTestDb();
+    const site = fakeSite();
+    site.open.push(
+      {
+        title: '99-71 Example Fence',
+        path: '/pur/bids/99-71',
+        body: 'Fence.',
+        deadline_datetime: null,
+        deadline_text: null,
+        project_number: null,
+      },
+      {
+        title: '99-72 Example Gate',
+        path: '/pur/bids/99-72',
+        body: 'Gate.',
+        deadline_datetime: null,
+        deadline_text: null,
+        project_number: null,
+      },
+    );
+    site.details['/pur/bids/99-71'] = 503;
+    site.details['/pur/bids/99-72'] = 0;
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    await bloomingtonBids.run(context(db, site.fetch, NOW));
+    expect(log.mock.calls.map(([line]) => line)).toEqual([
+      `[mndex] ${SOURCE_ID}: https://www.bloomingtonmn.gov/pur/bids/99-71 answered HTTP 503; its type stays other`,
+      `[mndex] ${SOURCE_ID}: https://www.bloomingtonmn.gov/pur/bids/99-72 could not be read (connection reset); its type stays other`,
+    ]);
+    log.mockRestore();
+    expect(await opportunity(db, '99-71')).toMatchObject({ solicitation_type: 'other' });
+    expect(await opportunity(db, '99-72')).toMatchObject({ solicitation_type: 'other' });
   });
 
   it('registers a daily source', () => {

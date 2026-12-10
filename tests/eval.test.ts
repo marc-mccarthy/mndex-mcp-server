@@ -187,4 +187,9 @@ describe('scrub', () => {
     expect(scrub('Bearer mndex_k and mndex_k', 'mndex_k')).toBe('Bearer [api key] and [api key]');
     expect(scrub('text', undefined)).toBe('text');
   });
+
+  // mndex_alert_webhook shows a new signing secret once (q212); results files are committed.
+  it('replaces a webhook signing secret', () => {
+    expect(scrub('{"signing_secret":"whsec_0a1b2c3d"}', 'mndex_k')).toBe('{"signing_secret":"[signing secret]"}');
+  });
 });

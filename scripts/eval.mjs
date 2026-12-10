@@ -136,8 +136,10 @@ export function summarize(records, target, date) {
   };
 }
 
+// Results files are committed: hide the API key and any webhook signing secret an answer shows (mndex_alert_webhook).
 export function scrub(text, key) {
-  return key ? text.split(key).join('[api key]') : text;
+  const withoutKey = key ? text.split(key).join('[api key]') : text;
+  return withoutKey.replace(/whsec_[0-9a-f]+/g, '[signing secret]');
 }
 
 async function connect(url, key) {

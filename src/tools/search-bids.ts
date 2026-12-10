@@ -28,6 +28,9 @@ export const searchBidsInput = fromJsonSchema<SearchBidsArgs>({
 });
 
 const OFFSET = /^\d{1,9}$/;
+// A bid due on a day with no time keeps the day in due_text (Dakota, Brooklyn Park, Eagan, Rochester, Minnetonka); it
+// counts as 23:59:59 UTC that day.
+const DUE = `coalesce(due_at, CASE WHEN due_text GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN due_text || 'T23:59:59Z' END)`;
 
 function searchQuery(args: SearchBidsArgs) {
   const query = bidFilters(args);
@@ -36,8 +39,8 @@ function searchQuery(args: SearchBidsArgs) {
   if (args.number !== undefined) {
     query.add('(agency_number = ? OR questcdn_id = ? OR state_project_number = ?)', args.number, args.number, args.number);
   }
-  if (args.due_after !== undefined) query.add('due_at >= ?', args.due_after);
-  if (args.due_before !== undefined) query.add('due_at < ?', args.due_before);
+  if (args.due_after !== undefined) query.add(`${DUE} >= ?`, args.due_after);
+  if (args.due_before !== undefined) query.add(`${DUE} < ?`, args.due_before);
   return query;
 }
 
@@ -54,7 +57,7 @@ export async function searchBids(db: D1Database, args: SearchBidsArgs): Promise<
     const { results } = await db
       .prepare(
         `SELECT * FROM opportunities WHERE ${query.where.join(' AND ')}
-         ORDER BY due_at IS NULL, due_at ${direction}, id ${direction} LIMIT ? OFFSET ?`,
+         ORDER BY ${DUE} IS NULL, ${DUE} ${direction}, id ${direction} LIMIT ? OFFSET ?`,
       )
       .bind(...query.values, limit + 1, offset)
       .all<BidRow>();

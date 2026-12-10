@@ -1,6 +1,6 @@
 # City of Bloomington Bids and Requests for Proposals
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The City of Bloomington posts its open bids, requests for proposals, quotes and qualifications on a Drupal 8
 page, with a short "Recently Closed" list below. Registry entry: `bloomington-bids`.
@@ -68,8 +68,11 @@ closed, one gone from both lists gets `removed_at`.
 
 ## Ingestion
 
-`src/ingest/bloomington-bids.ts` reads the list page daily (one request) into opportunities; detail pages are not
-read, since the list carries the body. Record id: the project number, else the `NN-NN` prefix of the title, else
+`src/ingest/bloomington-bids.ts` reads the list page daily into opportunities; the list carries the body. When a
+title names no type (RFP, RFQ, bid), the row keeps the type already stored; an open bid with none stored reads its
+own page on each run until a type is stored, where `<div class="field field-request-type ...">` gives it ("Request for Proposals" in
+`samples/bloomington-bids/26-56-it-ticketing-system.html`, after a wrapper div that only names the field). A page
+that fails is logged and leaves `other`, to be read again next run. Record id: the project number, else the `NN-NN` prefix of the title, else
 the detail path. The prefix is cut from the stored title. Open rows are `open` until their deadline passes, then
 `closed`; Recently Closed rows are `closed` and keep the description, deadline and documents stored from their
 open row. A deadline that is not a date goes to `due_text`. Body links are the documents. Rows gone from both

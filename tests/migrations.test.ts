@@ -432,6 +432,24 @@ describe('migrations', () => {
     ]);
   });
 
+  it('drop "City of" from a stored Connex city and give St. Louis Park its county in 0022', () => {
+    const { db, migrateRest } = migratedBefore('0022_connex_city_names.sql');
+    const bid = (id: string, agency: string, city: string | null, county: string | null = null) =>
+      db
+        .prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+          solicitation_type, status, agency_id, city_name, county_fips) VALUES (?, ?, 'x', 'h', 'x', 'c', 'T', 'bid', 'open', ?, ?, ?)`)
+        .run('connex', id, agency, city, county);
+    bid('71612', 'city-st-louis-park', 'City of St. Louis Park');
+    bid('29695', 'city-st-louis-park', null);
+    bid('t', 'county-st-louis', 'Clinton Township', '27137');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, city_name, county_fips, changed_at FROM opportunities ORDER BY id').all()).toEqual([
+      { id: '29695', city_name: null, county_fips: '27053', changed_at: 'c' },
+      { id: '71612', city_name: 'St. Louis Park', county_fips: '27053', changed_at: 'c' },
+      { id: 't', city_name: 'Clinton Township', county_fips: '27137', changed_at: 'c' },
+    ]);
+  });
+
   it('give each Connex agency in 0019 the location the Connex loader stores', () => {
     const sql = readFileSync(join(MIGRATIONS_DIR, '0019_bid_locations.sql'), 'utf8');
     const counties = [...sql.matchAll(/WHEN '(county-[a-z-]+)' THEN '(\d+)'/g)];
