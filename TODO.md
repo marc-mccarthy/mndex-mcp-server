@@ -143,8 +143,10 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
-- [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" as one, leaves no space
-      inside brackets or quotes, and drops a line that held only an address.
+- [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any
+      case) as one, drops a comma left before an address at a line's end (Blaine bid 78), leaves no space inside
+      brackets or quotes but keeps it before a quote that opens the next words, drops a line that held only an
+      address, and leaves text with no dropped address untouched.
 - [x] T-038 (2026-12-10) `notNewerThan` lives once in `src/ingest/report-permits.ts`, with a test of the dated and undated
       cases. Dropped: a key left on a cursor's `skipped` list after its report leaves the listing changes nothing
       (`readOrRetry` only acts on the key it reads).
