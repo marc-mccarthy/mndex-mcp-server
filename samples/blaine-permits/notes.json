@@ -13,10 +13,32 @@
       "milestone": "Issued 11/06/2026",
       "location": "10909 Austin St NE # 180, Blaine, MN 55449",
       "title": "Paris Baguette",
-      "charges": { "total": "$176.17", "payments": "($176.17)", "balance_due": "$0.00" },
-      "contacts": { "Applicant": "Leroy Signs Inc", "Business Owner": "North Meadows LLC", "Contractor": "Leroy Signs Inc" },
-      "reviews": ["Address Review Approved 11/05/2026", "Permanent Sign Permit Rev Approved 11/05/2026"],
-      "permit_data": { "Digital Display": "No", "Existing Wall Signs": "No", "Illumination Type:": "LED", "Illumination:": "Yes" }
+      "charges": {
+        "total": "$176.17",
+        "payments": "($176.17)",
+        "balance_due": "$0.00"
+      },
+      "contacts": {
+        "Applicant": "Leroy Signs Inc",
+        "Business Owner": "North Meadows LLC",
+        "Contractor": "Leroy Signs Inc"
+      },
+      "reviews": [
+        "Address Review Approved 11/05/2026",
+        "Permanent Sign Permit Rev Approved 11/05/2026"
+      ],
+      "permit_data": {
+        "Digital Display": "No",
+        "Existing Wall Signs": "No",
+        "Illumination Type:": "LED",
+        "Illumination:": "Yes"
+      }
     }
+  },
+  "results_page": {
+    "file": "results-2026-12-08-page-1.html",
+    "fetched_at": "2026-12-10T17:53:26Z",
+    "source": "POST https://blaine.ims16.com/ims/Find3?cat=Permits (guest session; Issued Date, DateRange Custom, 2026-12-08 to 2026-12-08), then the 302 to GET /ims/Find3/Results?cat=Permits",
+    "note": "Page 1 of 3, 14 permits (B26-04884 to B26-04901), each row a link with an icon and the record number. The __RequestVerificationToken values were replaced with session-token."
   }
 }

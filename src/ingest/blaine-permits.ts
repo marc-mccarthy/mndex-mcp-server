@@ -91,13 +91,22 @@ export function verificationToken(html: string, page: string): string {
   throw new Error(`${SOURCE_ID}: the ${page} page has no __RequestVerificationToken`);
 }
 
+const DETAILS_PAGE = /<form action="\/ims\/Base\/Details\?EncrID=/;
+
 // Page 1 links each permit shown; a search with more pages says "Page 1 of N". A search with one permit opens that
 // permit's page instead, which names its own link several times; its form posts back to that permit.
 export function resultShape(html: string, day: string): { shown: number; pages: number } {
-  if (/<form action="\/ims\/Base\/Details\?EncrID=/.test(html)) return { shown: 1, pages: 1 };
+  if (DETAILS_PAGE.test(html)) return { shown: 1, pages: 1 };
   const shown = html.match(/Base\/Details\?EncrID=/g)?.length ?? 0;
   if (shown === 0) throw new Error(`${SOURCE_ID}: the search for ${day} returned neither results nor "${NO_RESULTS}"`);
   return { shown, pages: Number(/Page 1 of (\d+)/.exec(html)?.[1] ?? 1) };
+}
+
+// Each row of page 1 links its record number after an icon: `<i class="fas fa-building "></i>&nbsp;B26-04884</a>`.
+// A one-permit search opens the permit's own page instead, whose links are not results.
+export function shownNumbers(html: string): string[] {
+  if (DETAILS_PAGE.test(html)) return [];
+  return [...html.matchAll(/EncrID=\d+><i class="[^"]*"><\/i>&nbsp;([^<]+)<\/a>/g)].map((match) => match[1].trim());
 }
 
 function countMatches(count: number, shape: { shown: number; pages: number }): boolean {
@@ -206,6 +215,10 @@ export async function readDay(fetch: SourceFetch, token: string, day: string): P
     throw new Error(
       `${SOURCE_ID}: the export for ${day} has ${records.length} permits, the search showed ${shape.shown} on page 1 of ${shape.pages}`,
     );
+  // On a day with several pages the count check allows a range, so an export from another day could pass it.
+  const exported = new Set(records.map((record) => text(record.id)));
+  const missing = shownNumbers(results).find((number) => !exported.has(number));
+  if (missing !== undefined) throw new Error(`${SOURCE_ID}: the export for ${day} lacks ${missing}, which page 1 of the search shows`);
   return records;
 }
 

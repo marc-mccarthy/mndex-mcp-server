@@ -108,7 +108,10 @@ list (its `<form action>` is `/ims/Base/Details?EncrID=...`, where a list's is `
 counts as one permit, since it names its own link five times and also links its location record. Live check on
 2026-12-09: 2025-12-21 opened B25-04629's page with a 1-row CSV; 2025-12-10 listed 11 links with an 11-row CSV.
 Before this, the one-permit day 2025-12-21 failed the whole run ("the export for 2025-12-21 has 1 permits, the search
-showed 5").
+showed 5"). Every record number page 1 shows (`<i class="fas fa-building "></i>&nbsp;B26-04884` in each row's link,
+`shownNumbers`) must also be in the export, so a file from another day whose size happens to fit the range fails
+the day; a one-permit page is not checked this way. `samples/blaine-permits/results-2026-12-08-page-1.html` is a real
+page 1 of 3 (14 permits, B26-04884 to B26-04901), its session tokens replaced with `session-token`.
 
 The export does not escape quotes inside unquoted fields: 2026-12-08 has nine descriptions ending `1" Water Meter`.
 `src/ingest/csv.ts` opens a quoted field only at a field's first character, so the inch mark stays text. Before this,
