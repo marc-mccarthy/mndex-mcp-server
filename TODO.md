@@ -128,9 +128,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
-- [ ] T-066 @ai Dropped e-mail leftovers no sample shows yet: "Contact <address> or <address>." reads "Contact .",
-      "a@x, b@x." leaves "Contact,.", a bracketed address leaves "[ ]", and a Shakopee line holding only an address
-      leaves an empty line (`closeDroppedAddresses` in src/ingest/civicplus-bids.ts).
 
 ## Ideas
 
@@ -146,6 +143,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" as one, leaves no space
+      inside brackets or quotes, and drops a line that held only an address.
 - [x] T-038 (2026-12-10) `notNewerThan` lives once in `src/ingest/report-permits.ts`, with a test of the dated and undated
       cases. Dropped: a key left on a cursor's `skipped` list after its report leaves the listing changes nothing
       (`readOrRetry` only acts on the key it reads).

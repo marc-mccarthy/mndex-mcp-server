@@ -167,11 +167,16 @@ function decodeEntities(text: string): string {
 // "2426.").
 export const DROPPED_ADDRESS = '\uE000';
 
+// A run of dropped addresses, joined by spaces, commas, "or" or "and", counts as one.
+const DROPPED_RUN = '\uE000(?:[ \\t]*(?:,|\\bor\\b|\\band\\b)?[ \\t]*\uE000)*';
+
 export function closeDroppedAddresses(text: string): string {
   return text
-    .replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '')
-    .replace(/(?:[ \t]*\uE000)+[ \t]*/g, ' ')
-    .replace(/^ | $/gm, '');
+    .replace(new RegExp(`[ \\t]*(?:\\b(?:or|at|to)[ \\t]+)?${DROPPED_RUN}[ \\t]*(?=[.,;)\\]"']|$)`, 'gim'), '')
+    .replace(new RegExp(`[ \\t]*${DROPPED_RUN}[ \\t]*`, 'g'), ' ')
+    .replace(/^ | $/gm, '')
+    .replace(/\n{2,}/g, '\n')
+    .replace(/^\n|\n$/g, '');
 }
 
 export function htmlToText(html: string): string | null {
