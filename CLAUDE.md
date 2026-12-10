@@ -87,15 +87,18 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   take turns), within a 10-minute, 850-query tick (D1 allows 1,000 per invocation; the rest covers the alert steps' uncounted
   queries) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
-  interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
-  failed save also backs it off), then marks the tick finished and
+  interval if shorter, before the next try; each source is claimed with that wait and the `last_error` "the run that
+  started at <time> did not finish" before it runs, so a crash or a failed save also backs it off and shows), then
+  marks the tick finished and
   runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
   unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
   `renormalizeStored` gets back, plus at least one page (`BACKFILL_PAGE`) when a source or an alert step ran long, unless the tick is already 13
   minutes in (`LAST_BACKFILL_PAGE_MS`); a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
-  20 and 40 seconds, each retry counted in the budget and only before the deadline; `source.ts` is the source
+  20 and 40 seconds, each retry counted in the budget, a source's write until 12 minutes into the tick (past the
+  deadline, so it can still pause with its place) and the source's claim, saved state and the tick's finish until 14
+  minutes whatever the budget; `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
   and fails a listing, page or file, or a whole run, when more than half of its records cannot be read; `readOrRetry`

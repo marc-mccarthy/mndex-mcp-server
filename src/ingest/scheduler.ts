@@ -77,6 +77,10 @@ const NO_RESERVE = { ms: 0, queries: 0 };
 // a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
 const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
 const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
+// D1 can refuse writes for minutes under a heavy first load: a source's write near the deadline still retries until
+// 12 minutes, and its saved state and the tick's finish until 14, inside the 15-minute wall limit.
+const SOURCE_RETRY_MS = 12 * 60 * 1000;
+const STATE_RETRY_MS = 14 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -198,14 +202,15 @@ function retryAt(source: IngestSource, now: Date): string {
   return isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS));
 }
 
-// Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one.
+// Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one and
+// shows that its run did not finish; the saved result or error replaces both.
 function claim(db: D1Database, source: IngestSource, now: Date) {
   return db
     .prepare(
-      `INSERT INTO ingest_state (source_id, next_due_at) VALUES (?1, ?2)
-       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at`,
+      `INSERT INTO ingest_state (source_id, next_due_at, last_error) VALUES (?1, ?2, ?3)
+       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error`,
     )
-    .bind(source.id, retryAt(source, now))
+    .bind(source.id, retryAt(source, now), `the run that started at ${isoSeconds(now)} did not finish`)
     .run();
 }
 
@@ -233,6 +238,7 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
 
 interface Tick {
   db: D1Database;
+  stateDb: D1Database;
   now: Date;
   budget: Budget;
   fetch: SourceFetch;
@@ -240,8 +246,8 @@ interface Tick {
 
 // Claims, runs and saves one source; throws only when its claim or its outcome cannot be written.
 async function runSource(tick: Tick, source: IngestSource, previous: StateRow | undefined) {
-  const { db, now, budget } = tick;
-  await claim(db, source, now);
+  const { db, stateDb, now, budget } = tick;
+  await claim(stateDb, source, now);
   budget.queriesLeft -= 1;
   const skips = newSkips();
   let kept: KeptRun | undefined;
@@ -262,11 +268,11 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
       }
       throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
     }
-    await saveResult(db, source, result, now, previous, skips);
+    await saveResult(stateDb, source, result, now, previous, skips);
   } catch (error) {
     const message = errorMessage(error);
     console.error(`[mndex] ingest ${source.id} failed: ${message}`);
-    await saveError(db, source, message, now, kept);
+    await saveError(stateDb, source, message, now, kept);
   }
   budget.queriesLeft -= 1;
 }
@@ -300,7 +306,8 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   const start = Date.now();
   const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
-  const db = retryingDb(env.DB, budget);
+  const db = retryingDb(env.DB, budget, start + SOURCE_RETRY_MS);
+  const stateDb = retryingDb(env.DB, { deadline: start + STATE_RETRY_MS, queriesLeft: Number.POSITIVE_INFINITY });
   const nowIso = isoSeconds(now);
   await db.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
   await db
@@ -314,7 +321,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   budget.queriesLeft -= 4 + reserve.queries;
   budget.deadline -= reserve.ms;
   const states = new Map(results.map((row) => [row.source_id, row]));
-  const tick: Tick = { db, now, budget, fetch };
+  const tick: Tick = { db, stateDb, now, budget, fetch };
   for (const source of dueSources(sources, states, nowIso)) {
     if (!hasBudget(budget)) break;
     try {
@@ -326,7 +333,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
     }
   }
   // Rows of sources cut short are stamped with this tick's start and already stored, so the alerts watermark holds.
-  await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
+  await lastStep('mark the tick finished', () => recordFinishedTick(stateDb, nowIso));
   await lastStep('push alerts', () => pushAlerts(db));
   await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
   budget.queriesLeft += reserve.queries;
