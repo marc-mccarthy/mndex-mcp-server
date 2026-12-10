@@ -32,8 +32,13 @@ from every client ("establishing a connection to SQL Server"); the InSite pages 
   clause on bots, reuse or commercial use, and no fee or plan.
 - `stpaul` and `dakota` answer read-only GETs with no token.
 
-Result: `automation_allowed: yes` (a public read API, no token for these clients, no restriction stated),
-`cost_model: free`, `status: verified`. Meeting agendas and minutes are public under Minn. Stat. § 13D.01, subd. 6.
+- The API sits behind an Akamai edge. Hennepin and Ramsey always get its "Access Denied" 403; on 2026-12-10, after
+  about a dozen requests from this machine in an hour (each a few seconds apart), every request got it, `stpaul`
+  and `dakota` included, so it limits or blocks repeat clients. HARD RULE 2: no workaround.
+
+Result: `automation_allowed: unclear` (a public read API with no restriction stated, but an edge that blocks repeat
+clients), `better_route`: an API token or allowlist for MNdex from each client, `cost_model: free`,
+`status: verified`. Meeting agendas and minutes are public under Minn. Stat. § 13D.01, subd. 6.
 
 ## Endpoints
 
@@ -53,8 +58,9 @@ Event: `EventId` (integer, unique per client), `EventLastModifiedUtc`, `EventBod
 
 Mapping to `meetings`: record id `<client>/<EventId>`; `agency_id` `city-saint-paul` or `county-dakota`; `body`
 from `EventBodyName`; `meeting_date` from `EventDate`; `meeting_time_text` from `EventTime`; `title` from
-`EventComment`; `location`, `agenda_url`, `minutes_url`, `detail_url` (InSite page) and `media_url` (video);
-`county_fips` and `city_name` (Saint Paul) per client; `source_as_of` from `EventLastModifiedUtc`.
+`EventComment` (`CANCELED`, a hearing name, or a note such as "Councilmembers may be participating remotely."); `location`, `agenda_url`, `minutes_url`, `detail_url` (InSite page) and `media_url` (video);
+`county_fips` and `city_name` (Saint Paul) per client; `source_as_of` from `EventLastModifiedUtc`, which carries no zone
+but is UTC, so a `Z` is added.
 
 ## Size and freshness (2026-12-10)
 
@@ -69,7 +75,8 @@ from `EventBodyName`; `meeting_date` from `EventDate`; `meeting_time_text` from 
 load) to 180 days ahead, upserted by record id (`content_hash` over the stored columns, so added minutes or a
 `CANCELED` comment move `changed_at`). A stored event of that window the reply no longer lists is marked removed,
 and restored if it comes back; events outside the window are left alone. A reply of 1,000 events, the API's limit,
-fails the run rather than miss events. The cursor names the next client when the budget runs out.
+fails the run rather than miss events, and so does an empty reply: both clients meet weekly, so an empty 210-day
+window means a bad answer, and removing on it would hide every meeting. A 403 fails the run, which waits 6 hours. The cursor names the next client when the budget runs out.
 
 ## Join keys
 

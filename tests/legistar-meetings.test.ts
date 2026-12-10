@@ -105,7 +105,7 @@ describe('legistar-meetings', () => {
     expect(rows.map((row) => row.source_record_id)).toEqual(['dakota/801', 'dakota/802', 'stpaul/9001', 'stpaul/9002']);
     expect(rows[2]).toMatchObject({
       source_id: SOURCE_ID,
-      source_as_of: '2099-01-02T15:00:00.123',
+      source_as_of: '2099-01-02T15:00:00.123Z',
       agency_id: 'city-saint-paul',
       body: 'City Council',
       meeting_date: '2099-01-07',
@@ -127,11 +127,18 @@ describe('legistar-meetings', () => {
     const db = createTestDb();
     const api = fakeApi();
     await legistarMeetings.run(context(db, api.fetch, NOW));
-    api.events.stpaul[0] = { ...api.events.stpaul[0], EventMinutesFile: 'https://legistar1.granicus.com/StPaul/minutes.pdf' };
+    api.events.stpaul[0] = {
+      ...api.events.stpaul[0],
+      EventMinutesFile: 'https://legistar.example.com/meetings/minutes.pdf',
+      EventLastModifiedUtc: '2099-01-05T10:00:00Z',
+    };
     const dropped = api.events.dakota.pop();
     expect(await legistarMeetings.run(context(db, api.fetch, LATER))).toEqual({ done: true, cursor: null, rowsChanged: 2 });
     const rows = await meetings(db);
-    expect(rows.find((row) => row.source_record_id === 'stpaul/9001')).toMatchObject({ changed_at: LATER });
+    expect(rows.find((row) => row.source_record_id === 'stpaul/9001')).toMatchObject({
+      changed_at: LATER,
+      source_as_of: '2099-01-05T10:00:00Z',
+    });
     expect(rows.find((row) => row.source_record_id === 'dakota/802')).toMatchObject({ removed_at: LATER });
     api.events.dakota.push(dropped as LegistarEvent);
     await legistarMeetings.run(context(db, api.fetch, '2099-01-07T15:00:00Z'));
@@ -142,7 +149,8 @@ describe('legistar-meetings', () => {
     const db = createTestDb();
     const api = fakeApi();
     await legistarMeetings.run(context(db, api.fetch, NOW));
-    api.events = { stpaul: [], dakota: [] };
+    const later = (event: LegistarEvent): LegistarEvent => ({ ...event, EventId: event.EventId + 100, EventDate: '2099-09-02T00:00:00' });
+    api.events = { stpaul: [later(FIXTURE.stpaul[0])], dakota: [later(FIXTURE.dakota[0])] };
     await legistarMeetings.run(context(db, api.fetch, '2099-09-01T15:00:00Z'));
     expect((await meetings(db)).every((row) => row.removed_at === null)).toBe(true);
   });
@@ -159,6 +167,18 @@ describe('legistar-meetings', () => {
     await expect(legistarMeetings.run(context(db, notList, LATER))).rejects.toThrow('did not answer a list of events');
     const full: SourceFetch = async () => Response.json(Array.from({ length: 1000 }, (_, n) => ({ ...FIXTURE.stpaul[0], EventId: n })));
     await expect(legistarMeetings.run(context(db, full, LATER))).rejects.toThrow("answered 1000 events, the API's limit");
+    expect((await meetings(db)).every((row) => row.removed_at === null)).toBe(true);
+  });
+
+  // An empty list for a 210-day window of a weekly council is never real; removing on it would hide every meeting.
+  it('refuses an empty reply and removes nothing', async () => {
+    const db = createTestDb();
+    const api = fakeApi();
+    await legistarMeetings.run(context(db, api.fetch, NOW));
+    api.events.stpaul = [];
+    await expect(legistarMeetings.run(context(db, api.fetch, LATER))).rejects.toThrow(
+      `${SOURCE_ID}: ${eventsUrl('stpaul', '2098-12-07', '2099-07-05')} answered no events; refusing to mark the window's meetings removed`,
+    );
     expect((await meetings(db)).every((row) => row.removed_at === null)).toBe(true);
   });
 

@@ -125,8 +125,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
-- [ ] T-067 @owner Ask Hennepin and Ramsey counties for a Legistar Web API token (their `webapi.legistar.com` clients
-      `hennepin` and `ramseycounty` answer 403), so `legistar-meetings` can add their boards' meetings.
+- [ ] T-067 @owner Ask the Legistar clerks of Saint Paul, Dakota, Hennepin and Ramsey counties for a Legistar Web API
+      token or to allow MNdex's User-Agent: the API's Akamai edge answers 403 to Hennepin and Ramsey always, and on
+      2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 
 ## Ideas
 
@@ -143,7 +144,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 ## Done
 
 - [x] T-020 (2026-12-10) `legistar-meetings` loads Saint Paul's and Dakota County's meetings from the Legistar Web API
-      (30 days back, 180 ahead, daily); Hennepin and Ramsey still answer 403 (T-067).
+      (30 days back, 180 ahead, daily); Hennepin and Ramsey answer 403, and the edge blocks repeat clients (T-067).
 - [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any
       case) as one at a line's end or before punctuation (mid-sentence, "Contact <a>, <b> for help" still reads
       "Contact, for help"; no saved page has one), drops a comma left before an address at a line's end (Blaine bid 78), leaves no space inside

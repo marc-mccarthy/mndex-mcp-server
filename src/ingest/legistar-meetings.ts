@@ -74,6 +74,12 @@ const text = (value: string | null | undefined): string | null => {
   return trimmed === '' ? null : trimmed;
 };
 
+// Legistar's UTC timestamps carry no zone ("2026-12-08T14:29:41.867"); stored timestamps end in Z.
+const utc = (value: string | null): string | null => {
+  const stamp = text(value);
+  return stamp === null || /(Z|[+-]\d{2}:\d{2})$/.test(stamp) ? stamp : `${stamp}Z`;
+};
+
 export function addDays(day: string, days: number): string {
   return new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 }
@@ -115,6 +121,8 @@ async function readEvents(context: IngestContext, client: LegistarClient, from: 
   const events: unknown = await response.json();
   if (!Array.isArray(events)) throw new Error(`${SOURCE_ID}: ${url} did not answer a list of events`);
   if (events.length >= PAGE_LIMIT) throw new Error(`${SOURCE_ID}: ${url} answered ${events.length} events, the API's limit`);
+  // Both clients meet weekly, so an empty 210-day window means a bad reply, not a cleared calendar.
+  if (events.length === 0) throw new Error(`${SOURCE_ID}: ${url} answered no events; refusing to mark the window's meetings removed`);
   return events as LegistarEvent[];
 }
 
@@ -133,7 +141,7 @@ async function ingestClient(context: IngestContext, client: LegistarClient): Pro
     const meeting = toMeeting(client, event);
     const values = COLUMNS.map((column) => meeting[column]);
     const hash = await contentHash(values);
-    statements.push(db.prepare(UPSERT).bind(SOURCE_ID, recordId, now, text(event.EventLastModifiedUtc), hash, now, now, ...values));
+    statements.push(db.prepare(UPSERT).bind(SOURCE_ID, recordId, now, utc(event.EventLastModifiedUtc), hash, now, now, ...values));
   }
   let rowsChanged = 0;
   for (let start = 0; start < statements.length; start += CHUNK_ROWS) {

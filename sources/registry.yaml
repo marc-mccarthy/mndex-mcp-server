@@ -2849,8 +2849,8 @@
   auth: none
   terms_summary: 'Legistar Web API Examples page - "Some clients require use of an API Token." "Items returned to GET requests are limited to those items marked as public and available for view on InSite." "Limiting queries by paging and filtering will reduce both the load on the server..." No terms of use, no bot or reuse clause, no fee. webapi.legistar.com/robots.txt is 404. stpaul and dakota answer GETs with no token; hennepin and ramseycounty answer 403 (Akamai).'
   terms_url: https://webapi.legistar.com/Home/Examples
-  automation_allowed: yes
-  better_route: none
+  automation_allowed: unclear
+  better_route: an API token or allowlist for MNdex from each client (Saint Paul, Dakota, Hennepin, Ramsey counties); Akamai blocks repeated requests
   access_mode: stored
   cost: free
   cost_model: free
@@ -2862,7 +2862,7 @@
   fixture_path: fixtures/legistar-meetings.json
   status: verified
   priority: 2
-  notes: "Hennepin and Ramsey counties run Legistar too but their API and InSite pages answer 403 (Akamai); left out. The InSite Calendar.aspx answers 403 on every client. Dakota's /bodies answers 403, but each event carries EventBodyName. A reply holds at most 1,000 events."
+  notes: "Hennepin and Ramsey counties run Legistar too but their API and InSite pages answer 403 (Akamai); left out. The InSite Calendar.aspx answers 403 on every client. Dakota's /bodies answers 403, but each event carries EventBodyName. A reply holds at most 1,000 events. On 2026-12-10, after about a dozen requests in an hour, every request (stpaul and dakota too) answered the Akamai 403, so the source may fail and back off often."
 - id: leg-schedule
   name: Minnesota Legislature combined meeting calendar (House, Senate and joint committee meetings and floor sessions)
   agency: Minnesota Legislature, Legislative Reference Library
