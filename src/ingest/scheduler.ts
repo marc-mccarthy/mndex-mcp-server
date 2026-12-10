@@ -81,8 +81,6 @@ const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
 // place; saved states and the tick's finish get retries of their own (STATE_RETRY).
 const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
 const STATE_RETRY = { ms: 14 * 60 * 1000, queries: 24 };
-// Up to 25 webhooks of 10 s each must end inside the wall limit; a later tick leaves alerts to the next one.
-const LAST_ALERTS_MS = 10.5 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -301,7 +299,7 @@ export async function logTickLocation(fetch: SourceFetch) {
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
 // budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks
-// and email alert digests (only before 10.5 minutes), and re-normalize stored rows with what is left of the budget,
+// and email alert digests, and re-normalize stored rows with what is left of the budget,
 // plus BACKFILL_RESERVE, which the sources leave while that backfill is unfinished. Every D1 call retries an overload.
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const start = Date.now();
@@ -335,10 +333,10 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   }
   // Rows of sources cut short are stamped with this tick's start and already stored, so the alerts watermark holds.
   await lastStep('mark the tick finished', () => recordFinishedTick(stateDb, nowIso));
-  if (Date.now() < start + LAST_ALERTS_MS) {
-    await lastStep('push alerts', () => pushAlerts(db));
-    await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
-  } else console.log('[mndex] ingest left alerts to the next tick: the tick is past 10.5 minutes');
+  // Alerts retry only within the budget, as before the late retries, so they cannot stretch the tick further.
+  const alertsDb = retryingDb(env.DB, budget);
+  await lastStep('push alerts', () => pushAlerts(alertsDb));
+  await lastStep('email alerts', () => emailAlerts({ ...env, DB: alertsDb }));
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
   if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {

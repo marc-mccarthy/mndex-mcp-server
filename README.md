@@ -117,9 +117,8 @@ the next try, and a site that blocks MNdex is never worked around. Each source i
 so one that crashes a tick, or whose result cannot be saved, also waits instead of blocking every later tick. When
 the database says it is overloaded, the load waits 10, 20, then 40 seconds and tries again (a source's last write may
 still start a retry up to 12 minutes into the tick, and its saved status up to 14); if it is still overloaded, that
-source fails. Alerts are sent only when a tick is under 10.5 minutes in; otherwise the next tick sends them. If a
-source's result or error cannot be saved, the tick starts no more sources but
-still marks itself finished and sends alerts (when under 10.5 minutes). The bulk-file, parcel-layer, permit-report and
+source fails. If a source's result or error cannot be saved, the tick starts no more sources but
+still marks itself finished and sends alerts. The bulk-file, parcel-layer, permit-report and
 Accela-search loaders (DLI licenses, both parcel layers, health facilities, Anoka County, Connex, Bloomington,
 Burnsville, Moorhead and Rochester permits, Maplewood, Roseville and Rochester Accela) skip and count a record they
 cannot read, while every other loader still fails its source on one; `mndex_status` shows each source's skip count

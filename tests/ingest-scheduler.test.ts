@@ -705,27 +705,22 @@ describe('runIngest', () => {
     expect(send).toHaveBeenCalledOnce();
   });
 
-  // Webhooks can take 10 s each, so alerts started late could pass the Cron caller's 15-minute wall limit.
-  it('leaves alerts to the next tick when the sources ran past 10.5 minutes', async () => {
+  // Webhooks take up to 10 s each, so alerts must not also wait on D1 retries past the deadline.
+  it('gives the alert steps no retries past the deadline', async () => {
     vi.useFakeTimers({ now: NOW });
-    const send = vi.fn(async () => ({ messageId: 'm1' }));
-    const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
-    await env.DB.exec(
-      `INSERT INTO ingest_ticks (id, finished_tick_at) VALUES (1, '2026-12-06T15:00:00Z');
-       INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
-       INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
-       INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
-         VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
-    );
-    const slow = source('slow', async () => {
-      vi.setSystemTime(NOW.getTime() + 10 * MINUTE_MS + 45_000);
+    let webhookQueries = 0;
+    const env = {
+      DB: createOverloadableDb((sql) => sql.includes('webhook_url, webhook_secret') && ++webhookQueries > 0),
+    } as Env;
+    const slow = source('slow', async (context) => {
+      vi.setSystemTime(context.budget.deadline + 30_000);
       return { done: true, cursor: null, rowsChanged: 0 };
     });
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    await runIngest(env, NOW, [slow], noFetch);
-    expect(log.mock.calls.map(([line]) => line)).toContain('[mndex] ingest left alerts to the next tick: the tick is past 10.5 minutes');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await Promise.all([runIngest(env, NOW, [slow], noFetch), vi.runAllTimersAsync()]);
+    expect(failures(log)).toEqual([`[mndex] ingest could not push alerts: ${D1_OVERLOAD}`]);
     log.mockRestore();
-    expect(send).not.toHaveBeenCalled();
+    expect(webhookQueries).toBe(1);
   });
 
   it('waits out a D1 overload and finishes the source', async () => {

@@ -88,16 +88,16 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   queries and the late retries below) (after deleting expired `live_cache` rows and `usage` counts older than 2 days) and
   saves its cursor, `rows_skipped` and `last_warning` in `ingest_state` (a failing source waits 6 hours, or its own
   interval if shorter, before the next try; each source is claimed with that wait before it runs, so a crash or a
-  failed save also backs it off), then marks the tick finished and, only before 10.5 minutes (`LAST_ALERTS_MS`), runs
-  `pushAlerts` and `emailAlerts`, then `renormalizeStored` in the remaining query budget; while the backfill is
+  failed save also backs it off), then marks the tick finished and
+  runs `pushAlerts`, `emailAlerts` and `renormalizeStored` in the remaining query budget; while the backfill is
   unfinished (`renormalizePending`), the sources stop 2 minutes and 200 queries early (`BACKFILL_RESERVE`), which
   `renormalizeStored` gets back, plus at least one page (`BACKFILL_PAGE`) when a source or an alert step ran long, unless the tick is already 13
   minutes in (`LAST_BACKFILL_PAGE_MS`); a source whose result or error cannot be saved
   ends the tick's sources, and each of those last steps that fails is logged without stopping the next;
   `d1-retry.ts` (`retryingDb`) gives the tick a D1 whose statements and batches retry `D1 DB is overloaded` after 10,
-  20 and 40 seconds, each retry counted in the budget; past the deadline and budget, any query of the tick may still start a retry up to
-  12 minutes in and 3 queries over (`SOURCE_RETRY`), so a source's last write lands and it pauses with its place,
-  and saved results and errors and the tick's finish use a D1 that retries up to 14 minutes on 24 queries of their
+  20 and 40 seconds, each retry counted in the budget; past the deadline and budget, a source's query (not the alert steps', which
+  keep the budget's limits) may still start a retry up to 12 minutes in and 3 queries over (`SOURCE_RETRY`), so a
+  source's last write lands and it pauses with its place, and saved results and errors and the tick's finish use a D1 that retries up to 14 minutes on 24 queries of their
   own (`STATE_RETRY`); `source.ts` is the source
   interface and budget; `skips.ts` lets a loader skip and count a record, file or report it cannot read (a parser
   throws `BadRecord`; `readOne`, `readOneAsync` and `readEach` count it) while any other error still fails the source,
