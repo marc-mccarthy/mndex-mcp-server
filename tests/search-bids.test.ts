@@ -52,6 +52,23 @@ describe('mndex_search_bids', () => {
     expect(titles(await search(db, { due_after: '2026-12-20T20:00:00Z' }))).toEqual(['Mill and overlay']);
   });
 
+  // Dakota County, 2026-12-10: "Quotes due Dec. 22" with no time is stored as due_text '2026-12-22' and due_at null.
+  it('uses a due day with no time in the due window and in the order', async () => {
+    const dayOnly: Bid = { source_record_id: 'g', first_seen_at: SEEN, title: 'X-ray inspection', due_at: null, due_text: '2026-12-15' };
+    const db = await dbWithBids([...SAMPLE, dayOnly]);
+    expect(titles(await search(db, { due_after: '2026-12-15', due_before: '2027-01-01' }))).toEqual([
+      'Mill and overlay',
+      'X-ray inspection',
+    ]);
+    expect(titles(await search(db, { due_after: '2026-12-15T18:00:00Z', due_before: '2026-12-16' }))).toEqual(['X-ray inspection']);
+    expect(titles(await search(db, { status: 'open' }))).toEqual([
+      'Sidewalk repair',
+      'X-ray inspection',
+      'Mill and overlay',
+      'Open, date in prose',
+    ]);
+  });
+
   it('applies the shared filters', async () => {
     const db = await dbWithBids([
       { source_record_id: 'x', first_seen_at: SEEN, title: 'Anoka tires', agency_id: 'county-anoka', due_at: '2026-12-10T20:00:00Z' },

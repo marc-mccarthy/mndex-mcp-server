@@ -107,9 +107,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
       4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
       starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
-- [ ] T-042 @ai `mndex_search_bids` filters and sorts only on `due_at`, so a bid with a due day but no time
-      (`due_text` holds an ISO day: Dakota, Brooklyn Park, Eagan) is left out of due-date searches and sorts last.
-      Use `due_at`, else an ISO-day `due_text`, in both the filter and the sort.
 - [ ] T-043 @ai `leg-schedule` stores no room and no agenda for joint-commission meetings (`c_` ids): their pages say
       `<b>Room: </b>` and `<b>Agenda:</b>`, while the loader reads only `Location:` and `<h4>Agenda:</h4>`. Accept both,
       and replace the made-up `c_9904` test page with a real one.
@@ -171,6 +168,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-042 (2026-12-10) `mndex_search_bids` uses a due day with no time (an ISO `due_text`, as that day's end) in
+      its due window and its order.
 - [x] T-004 (2026-12-08) `feat/docs` merged into `main` (PR #1); CI deploys every push to `main`.
 
 - [x] T-032 (2026-12-07) Live re-run of the 19 sources that failed: 14 now load (6 finished a pass; `connex`,
