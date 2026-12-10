@@ -70,7 +70,7 @@ closed, one gone from both lists gets `removed_at`.
 
 `src/ingest/bloomington-bids.ts` reads the list page daily into opportunities; the list carries the body. When a
 title names no type (RFP, RFQ, bid), the row keeps the type already stored; an open bid with none stored reads its
-own page once, where `<div class="field field-request-type ...">` gives it ("Request for Proposals" in
+own page on each run until a type is stored, where `<div class="field field-request-type ...">` gives it ("Request for Proposals" in
 `samples/bloomington-bids/26-56-it-ticketing-system.html`, after a wrapper div that only names the field). A page
 that fails is logged and leaves `other`, to be read again next run. Record id: the project number, else the `NN-NN` prefix of the title, else
 the detail path. The prefix is cut from the stored title. Open rows are `open` until their deadline passes, then

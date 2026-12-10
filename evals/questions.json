@@ -1204,7 +1204,7 @@
       "error": false,
       "min_results": 7,
       "contains": [],
-      "notes": "Page 2 from q071's next_cursor: no row repeats from page 1. The cursor is q071's next_cursor."
+      "notes": "Page 2 from q071's next_cursor. The eval checks only that the call succeeds with at least 7 rows; a reviewer checks that no row repeats from q071."
     },
     "kind": "paging"
   },
@@ -1411,7 +1411,7 @@
       "error": false,
       "min_results": 10,
       "contains": [],
-      "notes": "Second page of q083 from its next_cursor; no row repeats from page 1. The rows change as dli-licenses loads."
+      "notes": "Second page of q083 from its next_cursor. The eval checks only that the call succeeds with 10 rows; a reviewer checks that no row repeats from q083. The rows change as dli-licenses loads."
     },
     "kind": "paging"
   },
@@ -3312,7 +3312,7 @@
       "error": false,
       "min_results": 0,
       "contains": [],
-      "notes": "\"Green Line\" matches route GREEN (transit-departures.ts drops a trailing \"Line\"). Departures depend on the time of day: none run in the small hours, so this checks only that the call succeeds."
+      "notes": "\"Green Line\" matches route GREEN (transit-departures.ts drops a trailing \"Line\"). Departures depend on the time of day (none run in the small hours), so the eval checks only that the call succeeds; a reviewer checks the route matched when trains are running."
     },
     "kind": "edge"
   },

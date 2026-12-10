@@ -89,8 +89,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       city's bids in a feed or open-data source that does not challenge, or mark it skipped.
 - [ ] T-025 @ai The Minneapolis LIMS meeting calendar returns a Cloudflare challenge. Look for the city's open-data
       meeting feed instead.
-- [ ] T-026 @owner Delete the 7.4 MB browser export `.playwright-cli/Contracts-2-0---Main-Report.csv` (gitignored
-      leftover from discovery) when convenient.
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
@@ -100,7 +98,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       short by the budget from its start, so that month's unreadable rows count twice in the pass total.
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
-
 - [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
       the run on 2026-12-09, but the same old code read it fine on 2026-12-10 09:00, so the cause is unconfirmed.
       Recommended: keep it as a safety guard; its 13 permits are stored and are only skipped on a full reload.
@@ -122,7 +119,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
       ahead of unfinished loads again (`saveError` keeps the previous cursor, which is null). Consider saving a
       loader's progress on failure.
-- [ ] T-058 @ai 43 Connex bids have no county (consultant or unmapped agencies); map the agencies that have one.
+- [ ] T-058 @ai 91 Connex bids had no county on 2026-12-10 (about 86 after migration 0022; consultants and
+      unmapped agencies); map the agencies that have one.
 - [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
       `address_norm` rather than a fixed county.
 - [ ] T-060 @ai Cottage Grove licenses: "Fees Paid" maps to `pending` (358 of 400), and Saint Paul and Cottage Grove
@@ -148,23 +146,24 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
-- [x] T-054 (2026-12-10) Production-check issue #12 re-run: 4 left, down from 19. `blaine-permits` waits for its next
+- [x] T-026 (2026-12-10) The `.playwright-cli/` export it asked to delete is no longer in the checkout.
+- [x] T-054 (2026-12-10, 143f186) Production-check issue #12 re-run: 4 left, down from 19. `blaine-permits` waits for its next
       run (T-052); `dli-licenses` (timeout) and `leg-schedule` (network lost) retry on their own; `minnetonka-bids` is a
       real 403 block (T-009).
-- [x] T-041 (2026-12-10) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
+- [x] T-041 (2026-12-10, b3e606d) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
       customers wait for the next tick. The EMAIL binding's send still has no timeout of its own (10 s allowed).
-- [x] T-055 (2026-12-10) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
+- [x] T-055 (2026-12-10, 2de9a0c) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
       show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
-- [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
-- [x] T-045 (2026-12-10) `bloomington-bids`: a bid whose title names no type keeps its stored type; an open one with
-      none stored reads its page's Request Type once (a failed page is logged and leaves `other`).
-- [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature and finds bills stored
+- [x] T-046 (2026-12-10, 1daf9d7, 9d09a89) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
+- [x] T-045 (2026-12-10, 6abfd54, 4ac372a) `bloomington-bids`: a bid whose title names no type keeps its stored type; an open one with
+      none stored reads its page's Request Type until one is stored (a failed page is logged and leaves `other`).
+- [x] T-044 (2026-12-10, 54470dd, 143f186) `mndex_bill_hearings` takes either year of a two-year Legislature and finds bills stored
       under either year of it (2026 finds the 2025 links).
-- [x] T-043 (2026-12-10) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
+- [x] T-043 (2026-12-10, 9e40776) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
       `samples/leg-schedule/cal-details-c_2347.html`); the next daily run fills the stored meetings.
-- [x] T-051 (2026-12-10) Removed the eval's watch items 2 and 3 with `mndex_watch_remove`; the owner's account has no
+- [x] T-051 (2026-12-10, 8f75dd9) Removed the eval's watch items 2 and 3 with `mndex_watch_remove`; the owner's account has no
       watch items, webhook or alert email again (checked independently in production).
-- [x] T-042 (2026-12-10) `mndex_search_bids` uses a due day with no time (an ISO `due_text`, as that day's end) in
+- [x] T-042 (2026-12-10, a0a2b28) `mndex_search_bids` uses a due day with no time (an ISO `due_text`, as that day's end) in
       its due window and its order.
 - [x] T-004 (2026-12-08) `feat/docs` merged into `main` (PR #1); CI deploys every push to `main`.
 

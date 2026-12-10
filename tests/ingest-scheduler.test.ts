@@ -705,14 +705,15 @@ describe('runIngest', () => {
     expect(send).toHaveBeenCalledOnce();
   });
 
-  // Webhooks take up to 10 s each, so alerts must not also wait on D1 retries past the deadline.
-  it('starts no alert email that could end past 14.5 minutes into the tick', async () => {
+  it('starts no alert webhook or email that could end past 14.5 minutes into the tick', async () => {
     vi.useFakeTimers({ now: NOW });
     const send = vi.fn(async () => ({ messageId: 'm1' }));
+    const post = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('ok'));
     const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
     await env.DB.exec(
       `INSERT INTO ingest_ticks (id, finished_tick_at) VALUES (1, '2026-12-06T15:00:00Z');
-       INSERT INTO customers (email, plan, alert_email, created_at, updated_at) VALUES ('a@example.com', 'pro', 'a@example.com', 'x', 'x');
+       INSERT INTO customers (email, plan, alert_email, webhook_url, webhook_secret, created_at, updated_at)
+         VALUES ('a@example.com', 'pro', 'a@example.com', 'https://hooks.example/a', 'whsec_test', 'x', 'x');
        INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');`,
     );
     const slow = source('slow', async () => {
@@ -721,11 +722,15 @@ describe('runIngest', () => {
     });
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     await runIngest(env, NOW, [slow], noFetch);
+    expect(log).toHaveBeenCalledWith('[mndex] alert webhooks left to the next tick: 1 customer');
     expect(log).toHaveBeenCalledWith('[mndex] alert emails left to the next tick: 1 customer');
     log.mockRestore();
+    expect(post).not.toHaveBeenCalled();
+    post.mockRestore();
     expect(send).not.toHaveBeenCalled();
   });
 
+  // Webhooks take up to 10 s each, so alerts must not also wait on D1 retries past the deadline.
   it('gives the alert steps no retries past the deadline', async () => {
     vi.useFakeTimers({ now: NOW });
     let webhookQueries = 0;
