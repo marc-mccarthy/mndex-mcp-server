@@ -235,8 +235,8 @@ function contactRole(type: string | null): [ContactRole, PeopleRole | null] {
   return ['other', null];
 }
 
-// Saint Paul masks some names as "*******": a name with no letter or digit names nobody.
-const named = (value: string | null) => (value !== null && /[\p{L}\p{N}]/u.test(value) ? value : null);
+// Saint Paul masks some names as "*******", which names nobody.
+const named = (value: string | null) => (value === null || /^\*+$/.test(value) ? null : value);
 
 export function toContact(contact: Contact): PermitContact | null {
   const company = named(text(contact.GlobalEntityName));

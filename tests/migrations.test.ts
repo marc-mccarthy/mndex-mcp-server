@@ -520,11 +520,13 @@ describe('migrations', () => {
     contact('saint-paul-permits', stPaul, '*******', null);
     contact('saint-paul-permits', stPaul, 'Pat Example', 'PAT EXAMPLE');
     contact('saint-paul-permits', stPaul, 'LLC', null);
+    contact('saint-paul-permits', stPaul, '-', null);
     contact('shakopee-permits', shakopee, '*******', null);
     migrateRest();
     expect(db.prepare('SELECT source_id, name FROM permit_contacts ORDER BY id').all()).toEqual([
       { source_id: 'saint-paul-permits', name: 'Pat Example' },
       { source_id: 'saint-paul-permits', name: 'LLC' },
+      { source_id: 'saint-paul-permits', name: '-' },
       { source_id: 'shakopee-permits', name: '*******' },
     ]);
   });
