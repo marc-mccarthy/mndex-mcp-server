@@ -102,9 +102,10 @@ County (27123). Company 1 is `city-saint-paul`, 3 `saint-paul-public-library` an
 as no date. A name prefix of three or four letters (`RFB-`, `RFQU-`) comes before the department. A local run on 2026-12-10 stored 1,596 events (1,351 City, 220 SPRWS, 25 Library; 4 open, 1,010 awarded,
 335 closed, 247 cancelled). An open event's summary
 gives the description; once it closes the stored description is kept. Portal pages open only inside a session, so
-the link shown is `stpaulbids.com`. Plan holders (awards) and bid tabulations are not read yet (TODO). An empty page
+the link shown is `stpaulbids.com`. Plan holders (awards) and bid tabulations are not read yet (T-068). An empty page
 (no session) fails the run. The cursor is the next page URL when the budget runs out, and each stored page
-checkpoints it, so a failed run resumes there.
+checkpoints it, so a failed run resumes there. If that saved page itself fails or holds no event list, the run logs it and starts over
+from the first page (once per run); a failure on any other page fails the run.
 
 ## Join keys
 

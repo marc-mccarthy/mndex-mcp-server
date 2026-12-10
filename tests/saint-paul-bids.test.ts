@@ -50,6 +50,7 @@ function fakePortal() {
       return Response.json({ ...state.summary, fields: { ...state.summary.fields, Description: { value: `Description of ${event}.` } } });
     }
     if (url.endsWith('&gone=1')) return new Response('gone', { status: 500 });
+    if (url.endsWith('&empty=1')) return Response.json({ dataViewSet: {} });
     throw new Error(`unexpected fetch ${url}`);
   };
   return Object.assign(state, { fetch });
@@ -238,6 +239,16 @@ describe('saint-paul-bids', () => {
     });
     expect(portal.requests.slice(0, 3)).toEqual([SIGN_IN_URL, stale, FIRST_PAGE_URL]);
     expect(await rows(db)).toHaveLength(5);
+  });
+
+  it('starts over too when the page it resumes at answers with no event list', async () => {
+    const db = createTestDb();
+    const portal = fakePortal();
+    const stale = `${NEXT_URL}&empty=1`;
+    expect(await saintPaulBids.run(context(db, portal.fetch, NOW, { cursor: JSON.stringify({ next: stale }) }))).toMatchObject({
+      done: true,
+    });
+    expect(portal.requests.slice(0, 3)).toEqual([SIGN_IN_URL, stale, FIRST_PAGE_URL]);
   });
 
   it('fails clearly when the sign-in, a page or a summary fails, or the session did not open', async () => {

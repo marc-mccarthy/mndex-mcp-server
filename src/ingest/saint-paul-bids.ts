@@ -208,8 +208,12 @@ async function run(context: IngestContext): Promise<IngestResult> {
   while (url !== undefined) {
     if (!hasBudget(context.budget)) return { done: false, cursor: JSON.stringify({ next: url } satisfies Cursor), rowsChanged };
     let page: ListPage;
+    let rows: EventRow[];
     try {
       page = (await getJson(fetch, url)) as ListPage;
+      const data = page.dataViewSet?.data;
+      if (!Array.isArray(data)) throw new Error(`${SOURCE_ID}: ${url} has no event list`);
+      rows = data;
     } catch (error) {
       // A saved next-page URL the portal no longer answers would otherwise be retried forever; start the walk over.
       if (!resuming) throw error;
@@ -219,8 +223,6 @@ async function run(context: IngestContext): Promise<IngestResult> {
       continue;
     }
     resuming = false;
-    const rows = page.dataViewSet?.data;
-    if (!Array.isArray(rows)) throw new Error(`${SOURCE_ID}: ${url} has no event list`);
     const events = rows.map(toListedEvent);
     rowsChanged += await writePage(context, fetch, events);
     url = page.dataViewSet?.pagingInfo?.hasNext ? page.dataViewSet.pagingUrls?.nextPageUrl : undefined;
