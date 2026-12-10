@@ -121,7 +121,8 @@ export function exportRecords(rows: string[][]): ExportRecord[] {
 }
 
 function status(milestone: string | null): string {
-  const value = milestone?.toLowerCase();
+  // "Issued - 180 Day Extension" and "Finaled - Pending Escrow" qualify the milestone before the dash.
+  const value = milestone?.toLowerCase().split(' - ')[0];
   if (value === 'issued' || value === 'finaled' || value === 'cancelled' || value === 'expired') return value;
   return 'other';
 }

@@ -191,6 +191,14 @@ describe('exportRecords and toPermit', () => {
       county_fips: '27123',
     });
     expect(toPermit({ ...record, milestone: 'Returned' }, '2099-01-05').row).toMatchObject({ status: 'other', status_raw: 'Returned' });
+    // Production milestones on 2026-12-10: 108 "Issued - 180 Day Extension", 24 "Issued - 90 Day Extension", 10 "Finaled - Pending Escrow".
+    expect(toPermit({ ...record, milestone: 'Issued - 180 Day Extension' }, '2099-01-05').row).toMatchObject({
+      status: 'issued',
+      status_raw: 'Issued - 180 Day Extension',
+    });
+    expect(toPermit({ ...record, milestone: 'ISSUED - 90 DAY EXTENSION' }, '2099-01-05').row.status).toBe('issued');
+    expect(toPermit({ ...record, milestone: 'Finaled - Pending Escrow' }, '2099-01-05').row.status).toBe('finaled');
+    expect(toPermit({ ...record, milestone: 'Closed No Final' }, '2099-01-05').row.status).toBe('other');
     expect(toPermit({ ...record, milestone: '' }, '2099-01-05').row).toMatchObject({ status: 'other', status_raw: null });
   });
 

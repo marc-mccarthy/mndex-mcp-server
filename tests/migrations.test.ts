@@ -454,6 +454,30 @@ describe('migrations', () => {
     ]);
   });
 
+  it('give stored Blaine extension and escrow milestones their status in 0023, and nothing else', () => {
+    const { db, migrateRest } = migratedBefore('0023_blaine_milestones.sql');
+    const permit = (source: string, id: string, status: string, raw: string) =>
+      db
+        .prepare(`INSERT INTO permits (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, permit_number,
+          status, status_raw) VALUES (?, ?, 'x', 'h', 'x', 'c', ?, ?, ?)`)
+        .run(source, id, id, status, raw);
+    permit('blaine-permits', 'a', 'other', 'Issued - 180 Day Extension');
+    permit('blaine-permits', 'b', 'other', 'ISSUED - 90 DAY EXTENSION');
+    permit('blaine-permits', 'c', 'other', 'Finaled - Pending Escrow');
+    permit('blaine-permits', 'd', 'other', 'Closed No Final');
+    permit('blaine-permits', 'e', 'other', 'Returned');
+    permit('logis-epermits', 'f', 'other', 'Issued - 180 Day Extension');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, status, content_hash, changed_at FROM permits ORDER BY id').all()).toEqual([
+      { id: 'a', status: 'issued', content_hash: 'h', changed_at: 'c' },
+      { id: 'b', status: 'issued', content_hash: 'h', changed_at: 'c' },
+      { id: 'c', status: 'finaled', content_hash: 'h', changed_at: 'c' },
+      { id: 'd', status: 'other', content_hash: 'h', changed_at: 'c' },
+      { id: 'e', status: 'other', content_hash: 'h', changed_at: 'c' },
+      { id: 'f', status: 'other', content_hash: 'h', changed_at: 'c' },
+    ]);
+  });
+
   it('give each Connex agency in 0019 the location the Connex loader stores', () => {
     const sql = readFileSync(join(MIGRATIONS_DIR, '0019_bid_locations.sql'), 'utf8');
     const counties = [...sql.matchAll(/WHEN '(county-[a-z-]+)' THEN '(\d+)'/g)];

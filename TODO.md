@@ -128,7 +128,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-061 @ai State Register text: a dropped superscript leaves "2026 34 Avenue" for "34th", and large logo digits on
       51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
-      the export), and the milestone "Issued - 180 Day Extension" maps to `other`.
+      the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
 - [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
       (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
 - [ ] T-064 @ai `emailAlerts` allows 10 seconds per send but the `EMAIL` binding's `send` has no timeout of its own,
@@ -149,6 +149,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-062b (2026-12-10) Blaine milestones qualified after " - " keep their status: "Issued - 180 Day Extension" is
+      `issued`, "Finaled - Pending Escrow" is `finaled`; migration 0023 fixed the 142 stored rows.
 - [x] T-065 (2026-12-10) The Bloomington bids test name no longer claims a "names no type" case, and the migration
       0022 test keeps a non-Connex "City of" row with no county unchanged.
 - [x] T-026 (2026-12-10) The `.playwright-cli/` export it asked to delete is no longer in the checkout.
