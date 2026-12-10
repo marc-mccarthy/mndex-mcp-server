@@ -122,10 +122,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       normalization change.
 - [ ] T-054 @ai Triage the open production-check issue #12: mark each listed source as a temporary outage, a real
       block (T-009) or a bug, and close what has cleared.
-- [ ] T-055 @ai Update the eval cases that cannot pass on production data (q067, q068, q071, q072 expect rows that
-      newer records push off page 1; q196 asks for trains at night) and the stale notes (q055, q084, q196); make
-      `scripts/eval.mjs` hide `signing_secret` like the API key; commit `evals/results/production.json` without the
-      dead q212 secret.
 - [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
       finished" mark was tried in PR #15 and removed: it made running sources look failed).
 - [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
@@ -157,6 +153,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-055 (2026-12-10) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
+      show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
 - [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
 - [x] T-045 (2026-12-10) `bloomington-bids` reads an open bid's Request Type from its page when the title names no
       type, and keeps it once the bid closes.

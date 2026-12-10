@@ -143,8 +143,8 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   owner, while problems last.
 - `scripts/eval.mjs` (`pnpm eval <questions.json> <results.json>`): runs each case in `evals/questions.json`, in
   order, against `MCP_URL` (https, or http on loopback) with `Authorization: Bearer $EVAL_API_KEY`, and writes a
-  summary plus every answer (up to 20,000 characters) and its checks (`error`, `min_results`, `contains`) to
-  `evals/results/<name>.json`. A case with `"key": false` runs without the key; an arg
+  summary plus every answer (up to 20,000 characters, the API key and any `whsec_` webhook signing secret hidden) and
+  its checks (`error`, `min_results`, `contains`) to `evals/results/<name>.json`. A case with `"key": false` runs without the key; an arg
   `{"$from": "<case id>", "path": "<dot path>"}` takes a value from an earlier case's answer (`next_cursor`, `added.id`).
   A record counts a list's entries and a profile section's `items`; any other JSON object is one record.
 - `scripts/local-live.mjs` (`pnpm local:live`): runs the real Worker locally (`wrangler dev --local`, D1 kept in
