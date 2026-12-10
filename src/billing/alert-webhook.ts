@@ -1,7 +1,7 @@
 import { errorMessage } from '../tools/result.js';
 import { alertsWatermark, collectAlerts, type WatchItem } from './alerts.js';
 
-// Bounds per ingest tick: the sources use 900 of the Worker's 1,000 D1 queries, and each customer here costs 3.
+// Bounds per ingest tick: the sources use 850 of the Worker's 1,000 D1 queries, and each customer here costs 3.
 const CUSTOMERS_PER_TICK = 25;
 export const ITEMS_PER_CUSTOMER = 100;
 const TIMEOUT_MS = 10_000;

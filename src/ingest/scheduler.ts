@@ -58,7 +58,7 @@ import { shakopeeBids } from './shakopee-bids.js';
 import { shakopeeLicenses } from './shakopee-licenses.js';
 import { shakopeePermits } from './shakopee-permits.js';
 import { addEarlierSkips, newSkips, type Skips, skipWarning, tooManyMessage, tooManySkipped } from './skips.js';
-import { type Budget, hasBudget, type IngestResult, type IngestSource, runUnfinished } from './source.js';
+import { type Budget, hasBudget, type IngestResult, type IngestSource } from './source.js';
 import { sppsBids } from './spps-bids.js';
 import { stCloudBids } from './st-cloud-bids.js';
 import { stCloudPermits } from './st-cloud-permits.js';
@@ -66,9 +66,8 @@ import { stLouisParkBids } from './st-louis-park-bids.js';
 import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
-// Inside the Cron caller's 15-minute wall limit (src/ingest/runner.ts) and D1's 1,000 queries per invocation, leaving
-// room for the alert steps' uncounted queries (about 92), a loader's last query past its budget check and the late
-// retries below (SOURCE_RETRY, STATE_RETRY): 850 + 92 + 1 + 3 + 24 = 970.
+// Inside the Cron caller's 15-minute wall limit and D1's 1,000 queries per invocation: 850 here, about 92 uncounted
+// alert queries, a few past each budget check and the late retries below (SOURCE_RETRY, STATE_RETRY) stay under 980.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 850;
 // Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it.
@@ -78,12 +77,12 @@ const NO_RESERVE = { ms: 0, queries: 0 };
 // a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
 const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
 const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
-// D1 can refuse writes for minutes under a heavy first load. A source's write near its deadline may still start its
-// retries (10, 20, 40 s) up to 12 minutes in, 3 queries past the budget; the claims, saved states and the tick's
-// finish up to 14 minutes, with 24 queries of their own. Alerts start only before 13 minutes (webhooks take 10 s each).
+// Under a heavy load D1 refuses writes for minutes: a late write still gets its retries, so a source pauses with its
+// place; saved states and the tick's finish get retries of their own (STATE_RETRY).
 const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
 const STATE_RETRY = { ms: 14 * 60 * 1000, queries: 24 };
-const LAST_ALERTS_MS = 13 * 60 * 1000;
+// Up to 25 webhooks of 10 s each must end inside the wall limit; a later tick leaves alerts to the next one.
+const LAST_ALERTS_MS = 10.5 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -205,15 +204,14 @@ function retryAt(source: IngestSource, now: Date): string {
   return isoSeconds(new Date(now.getTime() + Math.min(source.intervalHours, ERROR_RETRY_HOURS) * HOUR_MS));
 }
 
-// Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one and
-// shows its run has not finished; the saved result or error replaces both.
+// Set before each run, so a source that crashes the tick, or whose result cannot be saved, waits like a failed one.
 function claim(db: D1Database, source: IngestSource, now: Date) {
   return db
     .prepare(
-      `INSERT INTO ingest_state (source_id, next_due_at, last_error) VALUES (?1, ?2, ?3)
-       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at, last_error = excluded.last_error`,
+      `INSERT INTO ingest_state (source_id, next_due_at) VALUES (?1, ?2)
+       ON CONFLICT (source_id) DO UPDATE SET next_due_at = excluded.next_due_at`,
     )
-    .bind(source.id, retryAt(source, now), runUnfinished(isoSeconds(now)))
+    .bind(source.id, retryAt(source, now))
     .run();
 }
 
@@ -250,7 +248,7 @@ interface Tick {
 // Claims, runs and saves one source; throws only when its claim or its outcome cannot be written.
 async function runSource(tick: Tick, source: IngestSource, previous: StateRow | undefined) {
   const { db, stateDb, now, budget } = tick;
-  await claim(stateDb, source, now);
+  await claim(db, source, now);
   budget.queriesLeft -= 1;
   const skips = newSkips();
   let kept: KeptRun | undefined;
@@ -302,9 +300,9 @@ export async function logTickLocation(fetch: SourceFetch) {
 }
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
-// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
-// email alert digests and re-normalize stored rows with what is left of the budget, plus BACKFILL_RESERVE, which the
-// sources leave while that backfill is unfinished. Every D1 call retries an overload (retryingDb).
+// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks
+// and email alert digests (only before 10.5 minutes), and re-normalize stored rows with what is left of the budget,
+// plus BACKFILL_RESERVE, which the sources leave while that backfill is unfinished. Every D1 call retries an overload.
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const start = Date.now();
   const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
@@ -340,7 +338,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   if (Date.now() < start + LAST_ALERTS_MS) {
     await lastStep('push alerts', () => pushAlerts(db));
     await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
-  } else console.log('[mndex] ingest left alerts to the next tick: the tick is past 13 minutes');
+  } else console.log('[mndex] ingest left alerts to the next tick: the tick is past 10.5 minutes');
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
   if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {

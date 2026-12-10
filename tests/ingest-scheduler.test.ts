@@ -545,31 +545,12 @@ describe('runIngest', () => {
     ]);
     log.mockRestore();
     overloaded = false;
-    expect(await state(env)).toMatchObject([
-      {
-        source_id: 'heavy',
-        cursor: null,
-        next_due_at: '2026-12-06T21:00:00Z',
-        last_error: 'a run started at 2026-12-06T15:00:00Z and has not finished',
-      },
-    ]);
+    expect(await state(env)).toMatchObject([{ source_id: 'heavy', cursor: null, next_due_at: '2026-12-06T21:00:00Z', last_error: null }]);
     expect(await env.DB.prepare('SELECT * FROM ingest_ticks').all()).toMatchObject({ results: [] });
 
     await runIngest(env, new Date('2026-12-06T16:00:00Z'), [heavy, next], noFetch);
     expect(heavy.run).toHaveBeenCalledOnce();
     expect(next.run).toHaveBeenCalledOnce();
-  });
-
-  it('marks a source as running until its run saves a result or an error', async () => {
-    const env = { DB: createTestDb() } as Env;
-    let during: unknown;
-    const watched = source('watched', async (context) => {
-      during = await context.db.prepare("SELECT last_error FROM ingest_state WHERE source_id = 'watched'").first('last_error');
-      return { done: true, cursor: null, rowsChanged: 0 };
-    });
-    await runIngest(env, NOW, [watched], noFetch);
-    expect(during).toBe('a run started at 2026-12-06T15:00:00Z and has not finished');
-    expect(await state(env)).toMatchObject([{ source_id: 'watched', last_error: null }]);
   });
 
   // Production, 2026-12-10 06:10 UTC: D1 refused rochester-permits' last write and then its state, so the run lost the
@@ -725,7 +706,7 @@ describe('runIngest', () => {
   });
 
   // Webhooks can take 10 s each, so alerts started late could pass the Cron caller's 15-minute wall limit.
-  it('leaves alerts to the next tick when the sources ran past 13 minutes', async () => {
+  it('leaves alerts to the next tick when the sources ran past 10.5 minutes', async () => {
     vi.useFakeTimers({ now: NOW });
     const send = vi.fn(async () => ({ messageId: 'm1' }));
     const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
@@ -737,12 +718,12 @@ describe('runIngest', () => {
          VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
     );
     const slow = source('slow', async () => {
-      vi.setSystemTime(NOW.getTime() + 13 * MINUTE_MS + 30_000);
+      vi.setSystemTime(NOW.getTime() + 10 * MINUTE_MS + 45_000);
       return { done: true, cursor: null, rowsChanged: 0 };
     });
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     await runIngest(env, NOW, [slow], noFetch);
-    expect(log.mock.calls.map(([line]) => line)).toContain('[mndex] ingest left alerts to the next tick: the tick is past 13 minutes');
+    expect(log.mock.calls.map(([line]) => line)).toContain('[mndex] ingest left alerts to the next tick: the tick is past 10.5 minutes');
     log.mockRestore();
     expect(send).not.toHaveBeenCalled();
   });

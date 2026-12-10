@@ -102,16 +102,6 @@ describe('an answer with no records names the sources it reads that are not full
     });
   });
 
-  it('does not call a loaded source failed while a run of it is still going', async () => {
-    const db = createTestDb();
-    await setState(db, 'mpca-wimn', '2026-12-07T10:00:00Z', 0, 'a run started at 2026-12-08T10:00:32Z and has not finished');
-    expect(body(await callTool(db, 'mndex_environmental_sites', { name: 'Nobody' }))).toEqual({
-      notice: expect.any(String),
-      sites: [],
-      next_cursor: null,
-    });
-  });
-
   it('says nothing more when the answer has records', async () => {
     const db = createTestDb();
     await db

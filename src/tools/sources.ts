@@ -1,5 +1,3 @@
-import { RUN_UNFINISHED } from '../ingest/source.js';
-
 export interface SourceInfo {
   name: string;
   url: string;
@@ -291,18 +289,16 @@ export const SOURCE_STATUS_NOTE =
   'These sources of this answer have not finished loading, are partway through a pass, or failed on their last run, so records may be missing: an empty list does not prove there are none.';
 
 // For an answer, or a section, with no records: the sources it reads that never finished a load, are mid-pass or
-// last failed, from ingest_state. Nothing when none are, or when no source ids are given. A loaded source whose only
-// error is the mark of a run still going (or one that died, which mndex_status shows) is left out.
+// last failed, from ingest_state. Nothing when none are, or when no source ids are given.
 export async function sourceStatus(db: D1Database, sourceIds: string[]) {
   if (sourceIds.length === 0) return {};
   const { results } = await db
     .prepare(
       `SELECT j.value AS source_id, s.last_success_at, coalesce(s.in_pass, 0) AS in_pass, s.last_error
-        FROM json_each(?1) j LEFT JOIN ingest_state s ON s.source_id = j.value
-        WHERE s.last_success_at IS NULL OR s.in_pass = 1 OR (s.last_error IS NOT NULL AND s.last_error NOT LIKE ?2)
-        ORDER BY j.value`,
+        FROM json_each(?) j LEFT JOIN ingest_state s ON s.source_id = j.value
+        WHERE s.last_success_at IS NULL OR s.in_pass = 1 OR s.last_error IS NOT NULL ORDER BY j.value`,
     )
-    .bind(JSON.stringify([...new Set(sourceIds)]), `${RUN_UNFINISHED} %`)
+    .bind(JSON.stringify([...new Set(sourceIds)]))
     .all<StateRow>();
   if (results.length === 0) return {};
   const sources = results.map((row) => ({
