@@ -168,7 +168,10 @@ function decodeEntities(text: string): string {
 export const DROPPED_ADDRESS = '\uE000';
 
 export function closeDroppedAddresses(text: string): string {
-  return text.replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '').replace(/\uE000/g, '');
+  return text
+    .replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '')
+    .replace(/[ \t]*\uE000[ \t]*/g, ' ')
+    .replace(/^ | $/gm, '');
 }
 
 export function htmlToText(html: string): string | null {

@@ -132,6 +132,11 @@ describe('apple-valley-bids', () => {
     expect(description).toContain('Direct inquiries to the Project Engineer, Jodie Scheidt, at (952)953-2426. No bidder questions');
     expect(description).not.toMatch(/\b(or|at)\s*\./);
     expect(description).not.toContain('@');
+    // samples/apple-valley-bids/bid-169.html: the address sits mid-sentence, so only the address goes.
+    const midSentence = readFileSync(join(import.meta.dirname, '..', 'samples', 'apple-valley-bids', 'bid-169.html'), 'utf8');
+    const text = htmlToText(parseBidDetail(midSentence).get('Description') ?? '') ?? '';
+    expect(text).toContain('via email at or by phone at (952) 953-2320.');
+    expect(text).not.toMatch(/ {2}/);
   });
 
   it('registers a daily source that honors the 10-second crawl delay and skips only the newspaper notices', () => {
