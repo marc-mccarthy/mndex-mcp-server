@@ -121,8 +121,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       Also: Connex names Saint Paul `city-st-paul`, the Saint Paul loaders `city-saint-paul`.
 - [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
       `address_norm` rather than a fixed county.
-- [ ] T-060 @ai Cottage Grove licenses: "Fees Paid" maps to `pending` (358 of 400), and Saint Paul and Cottage Grove
-      keep `active` past the expiry date the source publishes. Decide the mapping from the source docs.
+- [ ] T-060 @owner Licenses kept `active` past the expiry the source publishes: all 297 Saint Paul `active` rows and 856
+      Minneapolis ones. Recommended: add a read-time `past_expiry` flag to every business license answer (as bids show
+      `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register text: a dropped superscript leaves "2026 34 Avenue" for "34th", and large logo digits on
       51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
@@ -145,6 +146,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-060a (2026-12-10) EnerGov license status `Fees Paid` maps to `other`, not `pending` (Cottage Grove's 2007
+      rentals still read Fees Paid); both loaders reload their whole search each pass, so stored rows follow.
 - [x] T-058a (2026-12-10) Connex maps Coon Rapids, Grand Rapids, Maple Grove, Marshall, New Ulm, Robbinsdale and
       St. Paul to their county; migration 0025 filled the 19 stored bids.
 - [x] T-063b (2026-12-10) EnerGov permit contacts named only by a mask ("*******", 12 Saint Paul rows, q066) are

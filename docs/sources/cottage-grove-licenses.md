@@ -1,6 +1,6 @@
 # Cottage Grove Licenses (Tyler EnerGov Self Service)
 
-Created: 2026-12-07 · Last updated: 2026-12-07
+Created: 2026-12-07 · Last updated: 2026-12-10
 
 The License module of the City of Cottage Grove's EnerGov Self Service site
 (<https://eplcss.cottagegrovemn.gov/energov_prod/selfservice#/search>), the same system and API as
@@ -50,7 +50,8 @@ As `saint-paul-licenses`. Quirks: `CaseNumber` often ends in a bare dash (`LIQ-0
 number is unique only with its type prefix and must be kept as published; `MainParcel` is the 13-digit Washington
 County PIN on rentals and empty on most business licenses; `IssueDate` is often set on unissued (`Submitted`,
 `Fees Paid`) licenses; `ExpireDate` is often empty. `CaseStatus` values seen: `Issued`, `Submitted`, `Fees Due`,
-`Fees Paid`, `Expired`.
+`Fees Paid`, `Expired`. `Fees Paid` maps to `other`, not `pending`: 126 of the first 134 such rows were 2007 rental
+licenses with business status Active, while a recent one had no issue date, so the value says neither.
 
 ## Size and freshness (2026-12-07)
 

@@ -122,7 +122,8 @@ const STATUS: Record<string, string> = {
   Submitted: 'pending',
   'In Review': 'pending',
   'Fees Due': 'pending',
-  'Fees Paid': 'pending',
+  // Cottage Grove's 2007 rental licenses still read Fees Paid, as do licenses not yet issued: it says neither.
+  'Fees Paid': 'other',
   Expired: 'expired',
   Void: 'cancelled',
   Withdrawn: 'cancelled',
