@@ -478,6 +478,39 @@ describe('migrations', () => {
     ]);
   });
 
+  it('give stored Blaine permits with no county the one county of the parcels at their address in 0026', () => {
+    const { db, migrateRest } = migratedBefore('0026_blaine_permit_counties.sql');
+    const parcel = (pin: string, county: string, addressNorm: string, removed: string | null = null) =>
+      db
+        .prepare(`INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, removed_at,
+          state_pin, county_pin, county_fips, address_norm) VALUES ('metrogis-parcels', ?, 'x', 'h', 'x', 'x', ?, ?, ?, ?, ?)`)
+        .run(pin, removed, pin, pin, county, addressNorm);
+    parcel('1', '27003', '1 A ST|BLAINE');
+    parcel('2', '27003', '2 B ST|BLAINE');
+    parcel('3', '27123', '2 B ST|BLAINE');
+    parcel('4', '27003', '4 D ST|BLAINE', '2026-01-01');
+    const permit = (source: string, id: string, addressNorm: string | null, county: string | null = null) =>
+      db
+        .prepare(`INSERT INTO permits (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, permit_number,
+          status, address_norm, county_fips) VALUES (?, ?, 'x', 'h', 'x', 'c', ?, 'issued', ?, ?)`)
+        .run(source, id, id, addressNorm, county);
+    permit('blaine-permits', 'a', '1 A ST|BLAINE');
+    permit('blaine-permits', 'b', '2 B ST|BLAINE');
+    permit('blaine-permits', 'c', '1 A ST|BLAINE', '27123');
+    permit('blaine-permits', 'd', '4 D ST|BLAINE');
+    permit('blaine-permits', 'e', null);
+    permit('st-cloud-permits', 'f', '1 A ST|BLAINE');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, county_fips, content_hash, changed_at FROM permits ORDER BY id').all()).toEqual([
+      { id: 'a', county_fips: '27003', content_hash: 'h', changed_at: 'c' },
+      { id: 'b', county_fips: null, content_hash: 'h', changed_at: 'c' },
+      { id: 'c', county_fips: '27123', content_hash: 'h', changed_at: 'c' },
+      { id: 'd', county_fips: null, content_hash: 'h', changed_at: 'c' },
+      { id: 'e', county_fips: null, content_hash: 'h', changed_at: 'c' },
+      { id: 'f', county_fips: null, content_hash: 'h', changed_at: 'c' },
+    ]);
+  });
+
   it('give stored Connex bids of the newly mapped cities their county in 0025, and nothing else', () => {
     const { db, migrateRest } = migratedBefore('0025_connex_city_counties.sql');
     const bid = (source: string, id: string, agency: string, county: string | null = null) =>

@@ -118,7 +118,9 @@ description and dropped the permits after them, and 2026-12-08 read 10 of its 33
 Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case, also before " - ", so "Issued - 180
 Day Extension" is `issued` and "Finaled - Pending Escrow" is `finaled`; Returned, Approved, Closed No Final and others
 are `other`), with the raw value in `status_raw`; `migrations/0023_blaine_milestones.sql` fixed the rows stored
-before; County `Anoka` to 27003, `Ramsey` to 27123, blank to null;
+before; County `Anoka` to 27003, `Ramsey` to 27123; a blank County (most rows) takes the one county of the
+parcels at the address (`address_norm`), else null, looked up at write time and left out of the hash, and
+`migrations/0026_blaine_permit_counties.sql` filled the rows stored before;
 Applicant to `contractor_name` and an `applicant` contact with a `permit_applicant` people_index row.
 Milestone changes show up only while the 30-day window still covers the issue day. Detail pages
 (contractor role, owner) are not read.

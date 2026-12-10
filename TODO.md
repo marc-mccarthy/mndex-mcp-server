@@ -119,8 +119,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-058 @owner Connex: Northfield lies in Rice and Dakota counties; store Rice (27131, its main county, as
       `blaine-bids` does for Blaine) for its 8 bids, or leave them without a county? Consultants (59 bids) have none.
       Also: Connex names Saint Paul `city-st-paul`, the Saint Paul loaders `city-saint-paul`.
-- [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
-      `address_norm` rather than a fixed county.
+- [ ] T-059 @owner St. Cloud permits (5,527) have no county and St. Cloud spans Stearns, Benton and Sherburne. A
+      parcel match finds 16 of 1,000 today: open-parcels has no city for Sherburne or most of Stearns, so their
+      address_norm is empty. Wait for open-parcels to fill the city from another field (medium work), or leave them?
 - [ ] T-060 @owner Licenses kept `active` past the expiry the source publishes: all 297 Saint Paul `active` rows and 856
       Minneapolis ones. Recommended: add a read-time `past_expiry` flag to every business license answer (as bids show
       `past_due`); decide also whether `status: "active"` should leave those rows out.
@@ -146,6 +147,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-059a (2026-12-10) A Blaine permit with a blank County takes the one county of the parcels at its address
+      (about 4,600 of 4,938 match); migration 0026 fills the stored ones; the export's own County still wins.
 - [x] T-060a (2026-12-10) EnerGov license status `Fees Paid` maps to `other`, not `pending` (Cottage Grove's 2007
       rentals still read Fees Paid); both loaders reload their whole search each pass, so stored rows follow.
 - [x] T-058a (2026-12-10) Connex maps Coon Rapids, Grand Rapids, Maple Grove, Marshall, New Ulm, Robbinsdale and
