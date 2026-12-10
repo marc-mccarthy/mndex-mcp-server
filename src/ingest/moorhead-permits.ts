@@ -76,6 +76,8 @@ export interface Report {
 export interface Cursor {
   loaded: string[];
   skipped?: string[];
+  // A post cut short by the budget: its unreadable rows were counted on that read, so its reread does not count them.
+  partial?: string;
 }
 
 // A report never replaces a permit a newer report wrote, so a report read late cannot undo a later one; without a memo
@@ -306,10 +308,15 @@ async function run(context: IngestContext): Promise<IngestResult> {
     if (!hasBudget(context.budget)) return pause();
     // A report it cannot read is skipped and counted, and left unloaded so the next pass tries it again: the last post
     // of a year has no later post that repeats its permits.
-    const report = await readOrRetry(context, cursor, post, () => readPost(context.fetch, post, context));
+    const rowSkips = cursor.partial === post ? {} : context;
+    const report = await readOrRetry(context, cursor, post, () => readPost(context.fetch, post, rowSkips));
+    if (cursor.partial === post) delete cursor.partial;
     if (report === undefined) continue;
     for (let start = 0; report !== null && start < report.permits.length; start += CHUNK_ROWS) {
-      if (!hasBudget(context.budget)) return pause();
+      if (!hasBudget(context.budget)) {
+        cursor.partial = post;
+        return pause();
+      }
       rowsChanged += await writeChunk(context, report.permits.slice(start, start + CHUNK_ROWS), report.asOf);
     }
     cursor.loaded = [...cursor.loaded, post];

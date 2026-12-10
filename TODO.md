@@ -92,10 +92,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
-- [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
-      dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); no
-      Moorhead test covers a dated report over a permit with no date, or the reverse; and Burnsville rereads a month cut
-      short by the budget from its start, so that month's unreadable rows count twice in the pass total.
+- [ ] T-038 @ai Tidy-ups in the report-file permit loaders (no wrong data): `notNewerThan` is copied in three
+      loaders (export it once); a key on a cursor's `skipped` list stays after its report leaves the listing (harmless);
+      no Moorhead test covers a dated report over a permit with no date, or the reverse.
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 - [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
@@ -147,6 +146,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-038a (2026-12-10) Burnsville and Moorhead keep the month or post cut short by the budget on the cursor
+      (`partial`), so its unreadable rows are not counted again when it is reread (`rows_skipped` was too high).
 - [x] T-059a (2026-12-10) A Blaine permit with a blank County takes the one county of the parcels at its address
       (about 4,600 of 4,938 match); migration 0026 fills the stored ones; the export's own County still wins.
 - [x] T-060a (2026-12-10) EnerGov license status `Fees Paid` maps to `other`, not `pending` (Cottage Grove's 2007
