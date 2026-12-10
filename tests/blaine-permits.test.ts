@@ -343,6 +343,23 @@ describe('blainePermits', () => {
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 160 });
   });
 
+  it('checkpoints each finished day, so a run that fails later resumes at the failed day', async () => {
+    const db = createTestDb();
+    const site = fakeSite({ '2026-12-04': LINES });
+    const failing: SourceFetch = async (url, init) => {
+      const day = new URLSearchParams(typeof init?.body === 'string' ? init.body : '').get('find3SearchCriteria[0].DateStart');
+      if (day === '2026-12-05') throw new Error('connection reset');
+      return site.fetch(url, init);
+    };
+    const checkpoints: string[] = [];
+    const run = blainePermits.run(
+      context(db, failing, NOW, { cursor: JSON.stringify({ day: '2026-12-03' }), checkpoint: (cursor) => checkpoints.push(cursor) }),
+    );
+    await expect(run).rejects.toThrow('connection reset');
+    expect(checkpoints).toEqual([JSON.stringify({ day: '2026-12-04' }), JSON.stringify({ day: '2026-12-05' })]);
+    expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 4 });
+  });
+
   describe("through the Worker's cache, which keeps the session's one export URL", () => {
     const lines = (from: string, count: number) => manyLines(count).map((line) => line.replace('B99-1', from));
     const site = fakeSite({ '2025-12-08': lines('B25-8', 15), '2025-12-09': lines('B25-9', 19), '2025-12-10': lines('B25-0', 11) });

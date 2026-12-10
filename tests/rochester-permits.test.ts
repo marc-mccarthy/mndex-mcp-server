@@ -584,6 +584,23 @@ describe('rochester-permits', () => {
     expect(await rows(db, 'SELECT COUNT(*) AS n FROM permits')).toEqual([{ n: 151 }]);
   });
 
+  it('checkpoints after each stored chunk and file, so a run that fails later resumes at the failed file', async () => {
+    const db = createTestDb();
+    const site = await fakeWebLink();
+    delete site.files[SEPT_2026];
+    const checkpoints: string[] = [];
+    const run = ingestRochesterPermits({ ...context(db, site.fetch, NOW, null), checkpoint: (cursor) => checkpoints.push(cursor) });
+    await expect(run).rejects.toThrow('answered HTTP 404');
+    const last = JSON.parse(checkpoints.at(-1) as string);
+    expect(last.pending).toMatchObject({ row: 0 });
+    expect(last.pending.queue.map((file: { entryId: number }) => file.entryId)).toEqual([SEPT_2026]);
+    expect(Object.keys(last.loaded)).toEqual([String(JAN_2018)]);
+    site.files[SEPT_2026] = await buildXlsx(sheetCells(FIXTURE.detailSheet, [{ F6: 'R26-0010RB', G6: '46266' }]));
+    site.requests.length = 0;
+    expect(await ingestRochesterPermits(context(db, site.fetch, NOW, checkpoints.at(-1) as string))).toMatchObject({ done: true });
+    expect(site.requests.filter((request) => request.startsWith('file '))).toEqual([`file ${SEPT_2026}`]);
+  });
+
   it('keeps a contact whose name normalizes to nothing out of people_index', async () => {
     const db = createTestDb();
     const site = await fakeWebLink();

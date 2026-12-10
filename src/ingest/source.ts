@@ -14,6 +14,8 @@ export interface IngestContext {
   firstLoad: boolean;
   budget: Budget;
   skips?: Skips;
+  // A cursor the loader could pause on now; a run that then fails saves the last one instead of losing its progress.
+  checkpoint?: (cursor: string) => void;
 }
 
 export interface IngestResult {

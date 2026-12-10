@@ -325,11 +325,13 @@ export async function ingestRochesterPermits(context: IngestContext): Promise<In
         if (!hasBudget(context.budget)) return pause();
         rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS), file.asOf);
         pending.row = start + CHUNK_ROWS;
+        context.checkpoint?.(JSON.stringify(cursor));
       }
       cursor.loaded[file.entryId] = file.modified;
     }
     pending.queue.shift();
     pending.row = 0;
+    context.checkpoint?.(JSON.stringify(cursor));
   }
   return { done: true, cursor: JSON.stringify({ loaded: cursor.loaded, skipped: cursor.skipped }), rowsChanged };
 }

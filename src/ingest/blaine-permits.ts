@@ -256,6 +256,7 @@ export async function ingestBlainePermits(context: IngestContext): Promise<Inges
       rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS));
     }
     cursor.day = addDays(cursor.day, 1);
+    context.checkpoint?.(JSON.stringify(cursor));
   }
   return { done: true, cursor: null, rowsChanged };
 }

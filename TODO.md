@@ -116,9 +116,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       normalization change.
 - [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
       finished" mark was tried in PR #15 and removed: it made running sources look failed).
-- [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
-      ahead of unfinished loads again (`saveError` keeps the previous cursor, which is null). Consider saving a
-      loader's progress on failure.
 - [ ] T-058 @ai 91 Connex bids had no county on 2026-12-10 (about 86 after migration 0022; consultants and
       unmapped agencies); map the agencies that have one.
 - [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
@@ -146,6 +143,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-057 (2026-12-10) A loader may checkpoint a cursor it could pause on; a run that then fails saves the last
+      checkpoint as an unfinished pass (`blaine-permits` after each day, `rochester-permits` after each chunk and file),
+      so a failure no longer sends it back to where the run started. Other loaders can adopt it the same way.
 - [x] T-064 (2026-12-10) `emailAlerts` gives up a send after 10 seconds: the customer waits the day (the email may
       still arrive) and the items keep their cursors, so the next digest repeats the changes rather than lose them.
 - [x] T-062b (2026-12-10) Blaine milestones qualified after " - " keep their status: "Issued - 180 Day Extension" is

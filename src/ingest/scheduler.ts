@@ -193,7 +193,8 @@ function saveResult(db: D1Database, source: IngestSource, result: IngestResult, 
     .run();
 }
 
-// What a run that failed only for too many skips still saves, for a source marked retriesSkippedReports.
+// What a failed run still saves: its result when it failed only for too many skips (retriesSkippedReports), else
+// its last checkpoint.
 interface KeptRun {
   cursor: string | null;
   inPass: number;
@@ -252,6 +253,7 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
   budget.queriesLeft -= 1;
   const skips = newSkips();
   let kept: KeptRun | undefined;
+  let checkpoint: string | undefined;
   try {
     const result = await source.run({
       db,
@@ -261,6 +263,9 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
       firstLoad: previous?.last_success_at == null,
       budget,
       skips,
+      checkpoint: (cursor) => {
+        checkpoint = cursor;
+      },
     });
     if (tooManySkipped(skips)) {
       // Its writes are stored; the saved cursor makes the unreadable report a repeat on the next run, not new forever.
@@ -273,6 +278,7 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
   } catch (error) {
     const message = errorMessage(error);
     console.error(`[mndex] ingest ${source.id} failed: ${message}`);
+    if (kept === undefined && checkpoint !== undefined) kept = { cursor: checkpoint, inPass: 1, pass: passSkips(previous, skips) };
     await saveError(stateDb, source, message, now, kept);
   }
   budget.queriesLeft -= 1;
