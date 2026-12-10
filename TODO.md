@@ -1,6 +1,6 @@
 # To Do's
 
-Created: 2026-12-07 · Last updated: 2026-12-07
+Created: 2026-12-07 · Last updated: 2026-12-10
 
 Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
 what is left and who does it.
@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-040
+Next ID: T-064
 
 ## Launch (owner)
 
@@ -31,8 +31,6 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
       `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server` 1Password item (they exist, empty); the next deploy uploads them.
       after T-001
-- [ ] T-004 @owner Merge `feat/docs` into `main` (type `/ship`); CI applies the migrations, deploys and smoke-tests
-      production. Works before Stripe exists: the Free plan needs nothing else.
 - [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
@@ -103,6 +101,62 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 
+- [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
+      the run on 2026-12-09, but the same old code read it fine on 2026-12-10 09:00, so the cause is unconfirmed.
+      Recommended: keep it as a safety guard; its 13 permits are stored and are only skipped on a full reload.
+- [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
+      4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
+      starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
+- [ ] T-042 @ai `mndex_search_bids` filters and sorts only on `due_at`, so a bid with a due day but no time
+      (`due_text` holds an ISO day: Dakota, Brooklyn Park, Eagan) is left out of due-date searches and sorts last.
+      Use `due_at`, else an ISO-day `due_text`, in both the filter and the sort.
+- [ ] T-043 @ai `leg-schedule` stores no room and no agenda for joint-commission meetings (`c_` ids): their pages say
+      `<b>Room: </b>` and `<b>Agenda:</b>`, while the loader reads only `Location:` and `<h4>Agenda:</h4>`. Accept both,
+      and replace the made-up `c_9904` test page with a real one.
+- [ ] T-044 @ai `mndex_bill_hearings` `session_year` 2026 can never match: the loader stores the year of the bill
+      link, which is the first year of the two-year Legislature (2025). Map an even year to the year before and say so
+      in the description.
+- [ ] T-045 @ai `bloomington-bids` sets the type from the title only, so "Request for Quotes" 26-65 is stored as
+      `other`. Read the detail page's Request Type (fall back to the title).
+- [ ] T-046 @ai A Connex bid keeps its city as "City of St. Louis Park" with no county, so a city filter misses it.
+      Strip "City of" from the detail city and add `city-st-louis-park` (27053) to Connex's county map.
+- [ ] T-047 @owner Decide whether an answer that has records should still name sources that never finished a load
+      (today only empty answers do). State contracts, for example, hold only 1995–2013 start dates so far.
+- [ ] T-048 @owner Decide what `mndex_new_bids` "new" means: first seen by MNdex (today; a source's first load shows
+      months-old bids as new) or posted since the date where the source gives a posted date.
+- [ ] T-049 @owner Decide whether business profiles should rank exact name matches first and label rows matched only
+      by the first words ("The Snelling Company" also matches "Snelling Ave ..." sites and payments).
+- [ ] T-050 @owner Decide how `mndex_bill_hearings` should describe its history: the calendar is read 14 days ahead
+      from 2026-12-09, so past hearings are not known; an empty answer says nothing about that.
+- [ ] T-051 @ai Remove the two watch items the 2026-12-10 production eval left on the owner's account (ids 2 and 3).
+- [ ] T-052 @ai Confirm the Blaine repair after Blaine's next run: the 10 permits with another CSV row in their
+      description are rewritten, the swallowed ones (B26-04321 ...) are stored, and the load passes 2026-12-08.
+- [ ] T-053 @owner Decide whether a bare trailing unit word ("... N SUITE") and "SUITES" should be dropped from
+      `address_norm`. Five rows today; fixing stored rows needs a 3.3-million-row backfill, so batch it with the next
+      normalization change.
+- [ ] T-054 @ai Triage the open production-check issue #12: mark each listed source as a temporary outage, a real
+      block (T-009) or a bug, and close what has cleared.
+- [ ] T-055 @ai Update the eval cases that cannot pass on production data (q067, q068, q071, q072 expect rows that
+      newer records push off page 1; q196 asks for trains at night) and the stale notes (q055, q084, q196); make
+      `scripts/eval.mjs` hide `signing_secret` like the API key; commit `evals/results/production.json` without the
+      dead q212 secret.
+- [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
+      finished" mark was tried in PR #15 and removed: it made running sources look failed).
+- [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
+      ahead of unfinished loads again (`saveError` keeps the previous cursor, which is null). Consider saving a
+      loader's progress on failure.
+- [ ] T-058 @ai 43 Connex bids have no county (consultant or unmapped agencies); map the agencies that have one.
+- [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
+      `address_norm` rather than a fixed county.
+- [ ] T-060 @ai Cottage Grove licenses: "Fees Paid" maps to `pending` (358 of 400), and Saint Paul and Cottage Grove
+      keep `active` past the expiry date the source publishes. Decide the mapping from the source docs.
+- [ ] T-061 @ai State Register text: a dropped superscript leaves "2026 34 Avenue" for "34th", and large logo digits on
+      51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
+- [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
+      the export), and the milestone "Issued - 180 Day Extension" maps to `other`.
+- [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
+      (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
+
 ## Ideas
 
 - [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
@@ -116,6 +170,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       it in Cloudflare Email Service and set `EMAIL_FROM` (for example `alerts@<domain>`) in `app.env`.
 
 ## Done
+
+- [x] T-004 (2026-12-08) `feat/docs` merged into `main` (PR #1); CI deploys every push to `main`.
 
 - [x] T-032 (2026-12-07) Live re-run of the 19 sources that failed: 14 now load (6 finished a pass; `connex`,
       `cottage-grove-permits`, `dli-licenses`, `metrogis-parcels`, `mndot-lettings`, `open-parcels`,
