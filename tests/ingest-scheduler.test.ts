@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import type { Env } from '../src/env.js';
 import { logTickLocation, runIngest, SOURCES } from '../src/ingest/scheduler.js';
-import { BadRecord, readEach, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
+import { BadRecord, readEach, readOne, readOneAsync, readOrRetry } from '../src/ingest/skips.js';
 import { type Budget, hasBudget, type IngestContext, type IngestResult, type IngestSource } from '../src/ingest/source.js';
 import { createOverloadableDb, createTestDb, D1_OVERLOAD } from './d1.js';
 
@@ -460,6 +460,22 @@ describe('runIngest', () => {
     await runIngest(env, NOW, [files], noFetch);
     log.mockRestore();
     expect(await state(env)).toMatchObject([{ cursor: 'more', in_pass: 1 }]);
+  });
+
+  it('keeps the cursor before a run that checkpointed past records it skipped and failed for too many skips', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare("INSERT INTO ingest_state (source_id, cursor, next_due_at) VALUES ('rows', 'old', '2026-12-06T00:00:00Z')").run();
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const rows = source('rows', async (context) => {
+      readOne(context, () => {
+        throw new BadRecord('rows: unreadable');
+      });
+      context.checkpoint?.('past the skipped row');
+      return { done: true, cursor: null, rowsChanged: 0 };
+    });
+    await runIngest(env, NOW, [rows], noFetch);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([{ cursor: 'old', in_pass: 0, last_error: expect.stringContaining('could not be read') }]);
   });
 
   it('keeps the pass open when a retrying source fails for too many skips before its pass is done', async () => {
