@@ -112,7 +112,9 @@ plan, and Stripe keeps only a fee per payment.
   change with its source name, link and as-of date, and a footer saying to call `mndex_alert_email` with no email to
   stop. A customer gets at most one digest per 24 hours (`customers.alert_emailed_at`, the last send). Items with no
   new alerts move their cursor without an email. The cursors move only after a successful send; a failed send is
-  logged without the address and retried next tick. 4 a tick keeps the tick inside its D1 query limit and the email
+  logged without the address and retried next tick. A send that has not finished after 10 seconds is given up (the
+  binding takes no abort signal): it may still arrive, so `alert_emailed_at` is set and the customer waits the day,
+  while the items keep their cursors, so the next digest repeats those changes rather than lose them. 4 a tick keeps the tick inside its D1 query limit and the email
   count at most 96 a day, inside the 3,000 a month included.
 
 ## Public pages

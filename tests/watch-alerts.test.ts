@@ -495,6 +495,34 @@ describe('emailAlerts', () => {
     expect(email.send).toHaveBeenCalledOnce();
     expect(await marks()).toEqual([[pro.customerId, TICK]]);
   });
+
+  // The EMAIL binding takes no abort signal; a send that never settles must not hold the tick past its stop time.
+  it('gives up on a send after 10 seconds, waits a day before the next digest and keeps its changes for it', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date(CREATED));
+    const pro = await optedIn();
+    await seedRecords();
+    await watch(pro, 'parcel_pin', '27053-P1');
+    await recordFinishedTick(db, TICK);
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const hung = fakeEmail(() => new Promise(() => {}));
+    const done = emailAlerts({ DB: db, ...EMAIL_ENV(hung) } as Env);
+    await vi.advanceTimersByTimeAsync(10_000);
+    await done;
+    expect(log.mock.calls).toEqual([
+      [`[mndex] alert email for customer ${pro.customerId} did not finish in 10 s; its changes go in the next digest`],
+    ]);
+    log.mockRestore();
+    expect(await marks()).toEqual([[pro.customerId, null]]);
+    expect(await sentAt(pro)).toBe('2026-12-07T10:00:10Z');
+    const email = fakeEmail();
+    await emailAlerts({ DB: db, ...EMAIL_ENV(email) } as Env);
+    expect(email.send).not.toHaveBeenCalled();
+    vi.setSystemTime(new Date('2026-12-08T10:00:11Z'));
+    await emailAlerts({ DB: db, ...EMAIL_ENV(email) } as Env);
+    expect(email.send).toHaveBeenCalledOnce();
+    expect(await marks()).toEqual([[pro.customerId, TICK]]);
+  });
 });
 
 async function seedRecords() {

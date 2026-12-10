@@ -131,9 +131,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
 - [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
       (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
-- [ ] T-064 @ai `emailAlerts` allows 10 seconds per send but the `EMAIL` binding's `send` has no timeout of its own,
-      so a hung send can still run past 14.5 minutes (T-041). Race each send against a timer. Email is off in
-      production until T-029.
 
 ## Ideas
 
@@ -149,6 +146,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-064 (2026-12-10) `emailAlerts` gives up a send after 10 seconds: the customer waits the day (the email may
+      still arrive) and the items keep their cursors, so the next digest repeats the changes rather than lose them.
 - [x] T-062b (2026-12-10) Blaine milestones qualified after " - " keep their status: "Issued - 180 Day Extension" is
       `issued`, "Finaled - Pending Escrow" is `finaled`; migration 0023 fixed the 142 stored rows.
 - [x] T-065 (2026-12-10) The Bloomington bids test name no longer claims a "names no type" case, and the migration
@@ -158,7 +157,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       run (T-052); `dli-licenses` (timeout) and `leg-schedule` (network lost) retry on their own; `minnetonka-bids` is a
       real 403 block (T-009).
 - [x] T-041 (2026-12-10, b3e606d) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
-      customers wait for the next tick. The EMAIL binding's send still has no timeout of its own (10 s allowed).
+      customers wait for the next tick. A send that hangs is given up after 10 s (T-064).
 - [x] T-055 (2026-12-10, 2de9a0c) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
       show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
 - [x] T-046 (2026-12-10, 1daf9d7, 9d09a89) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.

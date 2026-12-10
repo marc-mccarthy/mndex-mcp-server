@@ -9,7 +9,7 @@ import { type Alert, alertsWatermark, collectAlerts, type WatchItem } from './al
 // 96 emails a day, inside the 3,000 a month Cloudflare Email Service includes.
 const CUSTOMERS_PER_TICK = 4;
 const DAY_MS = 24 * 60 * 60 * 1000;
-// The EMAIL binding's send has no timeout of its own; allow this much per customer before the stop time.
+// The EMAIL binding's send takes no abort signal; each send is given up after this long.
 const SEND_ALLOWANCE_MS = 10_000;
 
 interface EmailCustomer {
@@ -78,6 +78,18 @@ export function alertDigest(alerts: ItemAlerts[], asOf: string): Digest {
   return { subject, text: textDigest(alerts, asOf), html: htmlDigest(alerts, asOf) };
 }
 
+async function settlesWithin(work: Promise<unknown>, ms: number): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<false>((resolve) => {
+    timer = setTimeout(() => resolve(false), ms);
+  });
+  try {
+    return await Promise.race([work.then(() => true), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function emailCustomer(db: D1Database, email: SendEmail, from: string, customer: EmailCustomer, to: string): Promise<void> {
   const { results: items } = await db
     .prepare(
@@ -93,7 +105,12 @@ async function emailCustomer(db: D1Database, email: SendEmail, from: string, cus
     await markItems.run();
     return;
   }
-  await email.send({ to: customer.alert_email, from, ...alertDigest(alerts, to) });
+  if (!(await settlesWithin(email.send({ to: customer.alert_email, from, ...alertDigest(alerts, to) }), SEND_ALLOWANCE_MS))) {
+    // It may still arrive, so wait the day; its items keep their cursor, so a lost email loses no change.
+    await db.prepare('UPDATE customers SET alert_emailed_at = ? WHERE id = ?').bind(isoSeconds(new Date()), customer.id).run();
+    console.error(`[mndex] alert email for customer ${customer.id} did not finish in 10 s; its changes go in the next digest`);
+    return;
+  }
   await db.batch([
     markItems,
     db.prepare('UPDATE customers SET alert_emailed_at = ? WHERE id = ?').bind(isoSeconds(new Date()), customer.id),
