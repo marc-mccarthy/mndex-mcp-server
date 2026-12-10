@@ -134,8 +134,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-064 @ai `emailAlerts` allows 10 seconds per send but the `EMAIL` binding's `send` has no timeout of its own,
       so a hung send can still run past 14.5 minutes (T-041). Race each send against a timer. Email is off in
       production until T-029.
-- [ ] T-065 @ai Test leftovers from PR #16's checks: a Bloomington bids test name still describes the old regex,
-      and the migration 0022 test has no non-Connex "City of" row to show other sources are left alone.
 
 ## Ideas
 
@@ -151,6 +149,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-065 (2026-12-10) The Bloomington bids test name no longer claims a "names no type" case, and the migration
+      0022 test keeps a non-Connex "City of" row with no county unchanged.
 - [x] T-026 (2026-12-10) The `.playwright-cli/` export it asked to delete is no longer in the checkout.
 - [x] T-054 (2026-12-10, 143f186) Production-check issue #12 re-run: 4 left, down from 19. `blaine-permits` waits for its next
       run (T-052); `dli-licenses` (timeout) and `leg-schedule` (network lost) retry on their own; `minnetonka-bids` is a

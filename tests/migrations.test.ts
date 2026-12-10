@@ -442,10 +442,14 @@ describe('migrations', () => {
     bid('71612', 'city-st-louis-park', 'City of St. Louis Park');
     bid('29695', 'city-st-louis-park', null);
     bid('t', 'county-st-louis', 'Clinton Township', '27137');
+    db.prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+      solicitation_type, status, agency_id, city_name) VALUES ('blaine-bids', 'b', 'x', 'h', 'x', 'c', 'T', 'bid', 'open',
+      'city-st-louis-park', 'City of Blaine')`).run();
     migrateRest();
     expect(db.prepare('SELECT source_record_id AS id, city_name, county_fips, changed_at FROM opportunities ORDER BY id').all()).toEqual([
       { id: '29695', city_name: null, county_fips: '27053', changed_at: 'c' },
       { id: '71612', city_name: 'St. Louis Park', county_fips: '27053', changed_at: 'c' },
+      { id: 'b', city_name: 'City of Blaine', county_fips: null, changed_at: 'c' },
       { id: 't', city_name: 'Clinton Township', county_fips: '27137', changed_at: 'c' },
     ]);
   });
