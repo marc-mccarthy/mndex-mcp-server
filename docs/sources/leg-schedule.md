@@ -52,7 +52,8 @@ From the day page and `cal_details`:
 - 28 meetings on 3/17/2026, none on 12/7/2026 (interim). About 2,000 meetings a year, most from January to May.
 - Agendas change up to the meeting, so a stored meeting is re-read until its date passes.
 - Bill numbers join the meeting to bill status pages; the session is in the bill links (`ls_year=94`,
-  `session_year=2025`).
+  `session_year=2025`), which name the two-year Legislature by its first year even for a 2026 hearing, so
+  `mndex_bill_hearings` takes either year and looks up the odd one.
 - A canceled meeting stays on its day with `<span class='text-danger'>Canceled</span>` in the card header. The
   first cards of a day can come before any time divider; their time is in the detail header's `<b>` only.
 

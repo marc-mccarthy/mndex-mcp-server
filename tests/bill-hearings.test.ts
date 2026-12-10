@@ -22,7 +22,8 @@ const HEARINGS: Hearing[] = [
       ['HF13', 2099],
     ],
   },
-  { id: 'h_0', date: '2000-02-01', committee: 'Commerce', bills: [['HF12', 2000]] },
+  // Bill links name the two-year Legislature's first year, so a 2000 hearing stores 1999.
+  { id: 'h_0', date: '2000-02-01', committee: 'Commerce', bills: [['HF12', 1999]] },
   { id: 's_1', date: '2099-02-04', committee: 'Finance', bills: [['SF12', 2099]] },
   { id: 'h_9', date: '2099-02-05', committee: 'Withdrawn', bills: [['HF12', 2099]], removed: true },
 ];
@@ -94,6 +95,7 @@ describe('mndex_bill_hearings', () => {
   it('filters by session year and start date, and tells House from Senate files', async () => {
     const db = await dbWith(HEARINGS);
     expect(dates(await call(db, { bill: 'HF12', session_year: 2000 }))).toEqual(['2000-02-01']);
+    expect(dates(await call(db, { bill: 'HF12', session_year: 1999 }))).toEqual(['2000-02-01']);
     expect(dates(await call(db, { bill: 'HF12', from: '2099-02-04' }))).toEqual(['2099-03-02']);
     expect(dates(await call(db, { bill: 'SF12' }))).toEqual(['2099-02-04']);
     expect(dates(await call(db, { bill: 'SF99' }))).toEqual([]);
