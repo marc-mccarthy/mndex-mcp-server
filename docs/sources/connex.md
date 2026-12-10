@@ -102,9 +102,11 @@ Location: `city_name` is the detail's `city` without a leading "City of" (contra
 Park"), else the city of a `City of <name>` agency. `county_fips` is the
 county of a `<name> County` agency (`src/ingest/counties.ts`, all 87 counties), or of a city agency listed in
 `CITY_AGENCY_COUNTY` in `src/ingest/connex.ts` (the 13 cities named under Size and freshness and seen locally,
-plus St. Louis Park, each in one county). Other city agencies and consultants (`wsb-consultant`) get no county. Migration
-`0019_bid_locations.sql` filled bids stored before this, and `0022_connex_city_names.sql` dropped "City of" from
-stored cities and filled St. Louis Park's county (awarded contracts are not re-read).
+plus St. Louis Park, Coon Rapids, Grand Rapids, Maple Grove, Marshall, New Ulm, Robbinsdale and St. Paul, each in one
+county). Other city agencies, Northfield (Rice and Dakota) and consultants (`wsb-consultant`) get no county. Migration
+`0019_bid_locations.sql` filled bids stored before this, `0022_connex_city_names.sql` dropped "City of" from
+stored cities and filled St. Louis Park's county, and `0025_connex_city_counties.sql` filled the seven cities added
+after (awarded contracts are not re-read).
 
 ## Quirks
 

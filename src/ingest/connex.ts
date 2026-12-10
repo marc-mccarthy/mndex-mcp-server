@@ -25,16 +25,23 @@ const CITY_AGENCY_COUNTY: Record<string, string> = {
   'city-brainerd': '27035',
   'city-brooklyn-park': '27053',
   'city-burnsville': '27037',
+  'city-coon-rapids': '27003',
   'city-duluth': '27137',
   'city-eagan': '27037',
   'city-faribault': '27131',
   'city-golden-valley': '27053',
+  'city-grand-rapids': '27061',
   'city-lakeville': '27037',
+  'city-maple-grove': '27053',
+  'city-marshall': '27083',
   'city-minneapolis': '27053',
+  'city-new-ulm': '27015',
+  'city-robbinsdale': '27053',
   'city-rochester': '27109',
   'city-roseville': '27123',
   'city-shoreview': '27123',
   'city-st-louis-park': '27053',
+  'city-st-paul': '27123',
 };
 
 // A contract or agency city as entered, "City of St. Louis Park" or "Example Township", without the "City of".

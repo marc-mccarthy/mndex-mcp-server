@@ -191,6 +191,14 @@ describe('exportRecords and toPermit', () => {
       county_fips: '27123',
     });
     expect(toPermit({ ...record, milestone: 'Returned' }, '2099-01-05').row).toMatchObject({ status: 'other', status_raw: 'Returned' });
+    // Production milestones on 2026-12-10: 108 "Issued - 180 Day Extension", 24 "Issued - 90 Day Extension", 10 "Finaled - Pending Escrow".
+    expect(toPermit({ ...record, milestone: 'Issued - 180 Day Extension' }, '2099-01-05').row).toMatchObject({
+      status: 'issued',
+      status_raw: 'Issued - 180 Day Extension',
+    });
+    expect(toPermit({ ...record, milestone: 'ISSUED - 90 DAY EXTENSION' }, '2099-01-05').row.status).toBe('issued');
+    expect(toPermit({ ...record, milestone: 'Finaled - Pending Escrow' }, '2099-01-05').row.status).toBe('finaled');
+    expect(toPermit({ ...record, milestone: 'Closed No Final' }, '2099-01-05').row.status).toBe('other');
     expect(toPermit({ ...record, milestone: '' }, '2099-01-05').row).toMatchObject({ status: 'other', status_raw: null });
   });
 
@@ -333,6 +341,55 @@ describe('blainePermits', () => {
     const resumed = await blainePermits.run(context(db, site.fetch, LATER, { firstLoad: false, cursor: paused.cursor }));
     expect(resumed).toEqual({ done: true, cursor: null, rowsChanged: 10 });
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 160 });
+  });
+
+  // Production, 2026-12-10: 4,938 of 5,113 permits had no county; the export's County is mostly blank.
+  it("takes a blank county from the one county of the parcels at the address, and keeps the export's own", async () => {
+    const db = createTestDb();
+    const parcel = (pin: string, county: string, addressNorm: string) =>
+      db
+        .prepare(`INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin,
+          county_pin, county_fips, address_norm) VALUES ('metrogis-parcels', ?1, 'x', 'h', 'x', 'x', ?1, ?1, ?2, ?3)`)
+        .bind(pin, county, addressNorm)
+        .run();
+    await parcel('27003-1', '27003', '100 EXAMPLE AVE NE|BLAINE');
+    await parcel('27003-2', '27003', '300 TEST BLVD NE|BLAINE');
+    await parcel('27123-3', '27123', '300 TEST BLVD NE|BLAINE');
+    await parcel('27123-4', '27123', '200 SAMPLE ST NE|BLAINE');
+    const site = fakeSite({ '2026-12-05': LINES });
+    await blainePermits.run(context(db, site.fetch, NOW, { firstLoad: false, cursor: JSON.stringify({ day: '2026-12-05' }) }));
+    const counties = await db.prepare('SELECT source_record_id AS id, county_fips FROM permits ORDER BY id').all();
+    expect(counties.results).toEqual([
+      { id: 'B99-00001', county_fips: '27003' },
+      { id: 'B99-00002', county_fips: '27003' },
+      { id: 'B99-00003', county_fips: null },
+      { id: 'PL99-0001', county_fips: null },
+    ]);
+    const before = await db.prepare("SELECT content_hash, changed_at FROM permits WHERE source_record_id = 'B99-00001'").first();
+    await parcel('27003-5', '27003', '400 FAKE LN NE|BLAINE');
+    await blainePermits.run(context(db, site.fetch, LATER, { firstLoad: false, cursor: JSON.stringify({ day: '2026-12-05' }) }));
+    expect(await db.prepare("SELECT content_hash, changed_at FROM permits WHERE source_record_id = 'B99-00001'").first()).toEqual(before);
+    expect(await db.prepare("SELECT county_fips, changed_at FROM permits WHERE source_record_id = 'B99-00003'").first()).toEqual({
+      county_fips: '27003',
+      changed_at: NOW,
+    });
+  });
+
+  it('checkpoints each finished day, so a run that fails later resumes at the failed day', async () => {
+    const db = createTestDb();
+    const site = fakeSite({ '2026-12-04': LINES });
+    const failing: SourceFetch = async (url, init) => {
+      const day = new URLSearchParams(typeof init?.body === 'string' ? init.body : '').get('find3SearchCriteria[0].DateStart');
+      if (day === '2026-12-05') throw new Error('connection reset');
+      return site.fetch(url, init);
+    };
+    const checkpoints: string[] = [];
+    const run = blainePermits.run(
+      context(db, failing, NOW, { cursor: JSON.stringify({ day: '2026-12-03' }), checkpoint: (cursor) => checkpoints.push(cursor) }),
+    );
+    await expect(run).rejects.toThrow('connection reset');
+    expect(checkpoints).toEqual([JSON.stringify({ day: '2026-12-04' }), JSON.stringify({ day: '2026-12-05' })]);
+    expect(await db.prepare('SELECT COUNT(*) AS n FROM permits').first()).toEqual({ n: 4 });
   });
 
   describe("through the Worker's cache, which keeps the session's one export URL", () => {

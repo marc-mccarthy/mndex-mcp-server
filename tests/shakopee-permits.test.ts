@@ -77,6 +77,21 @@ describe('shakopee-permits', () => {
     expect(toContact({ ...placeholder, FirstName: 'Jane' })).toMatchObject({ name: 'Jane CONTRACTOR', isCompany: false });
   });
 
+  // Saint Paul, 2026-12-10: 12 "Legacy Contact" rows were named "*******", the site's mask.
+  it('drops a masked name and keeps the other one', () => {
+    const contact = { ...FIXTURE.contacts.Result[0], ContactTypeName: 'Legacy Contact', FirstName: null, LastName: null };
+    expect(toContact({ ...contact, GlobalEntityName: '*******' })).toBeNull();
+    expect(toContact({ ...contact, GlobalEntityName: null, FirstName: '*******' })).toBeNull();
+    expect(toContact({ ...contact, GlobalEntityName: '*******', FirstName: 'Pat', LastName: 'Example' })).toMatchObject({
+      name: 'Pat Example',
+      isCompany: false,
+    });
+    expect(toContact({ ...contact, GlobalEntityName: 'A-1 Example', FirstName: '***' })).toMatchObject({
+      name: 'A-1 Example',
+      isCompany: true,
+    });
+  });
+
   it('loads every permit issued since 1985 up to today, skipping future issue dates', async () => {
     const db = createTestDb();
     const eportal = fakeEportal();

@@ -61,7 +61,9 @@ place is skipped and counted in `rows_skipped`, and it is not marked loaded, so 
 counts it again) until it reads; a permit with an unreadable date or valuation is skipped and counted. The cursor
 lists such a month under `skipped`. When it fails again on a later pass, it also counts as read, so it alone never
 fails the run. A report that fails for the first time counts in full, so a changed layout still fails the run. That
-failed run still saves the cursor, so the next pass counts the report as a repeat. Each
+failed run still saves the cursor, so the next pass counts the report as a repeat. A month cut short by the
+budget is kept as the cursor's `partial` and read again from its start, without counting its unreadable rows again.
+Each
 report lists only its own month's permits, so a month read late never overlaps a newer month. A loaded month
 is never read again, so months loaded before this reader keep the title lines the old reader appended to their last
 permit. To reread every month, clear the cursor (`UPDATE ingest_state SET cursor = NULL WHERE source_id =

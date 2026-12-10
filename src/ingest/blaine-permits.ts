@@ -57,10 +57,13 @@ export interface Cursor {
   day: string;
 }
 
+// The export's County is mostly blank; the one county of the parcels at the address fills it, left out of the hash so a
+// parcel load never marks a permit changed.
+const param = (column: (typeof COLUMNS)[number]) => `?${8 + COLUMNS.indexOf(column)}`;
+const COUNTY = `coalesce(${param('county_fips')}, (SELECT CASE WHEN COUNT(DISTINCT county_fips) = 1 THEN MAX(county_fips) END
+  FROM parcels WHERE address_norm = ${param('address_norm')} AND removed_at IS NULL))`;
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
-  ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
-    .fill('?')
-    .join(', ')})
+  ${COLUMNS.join(', ')}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ${COLUMNS.map((column) => (column === 'county_fips' ? COUNTY : param(column))).join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
@@ -121,7 +124,8 @@ export function exportRecords(rows: string[][]): ExportRecord[] {
 }
 
 function status(milestone: string | null): string {
-  const value = milestone?.toLowerCase();
+  // "Issued - 180 Day Extension" and "Finaled - Pending Escrow" qualify the milestone before the dash.
+  const value = milestone?.toLowerCase().split(' - ')[0];
   if (value === 'issued' || value === 'finaled' || value === 'cancelled' || value === 'expired') return value;
   return 'other';
 }
@@ -255,6 +259,7 @@ export async function ingestBlainePermits(context: IngestContext): Promise<Inges
       rowsChanged += await writeChunk(context, permits.slice(start, start + CHUNK_ROWS));
     }
     cursor.day = addDays(cursor.day, 1);
+    context.checkpoint?.(JSON.stringify(cursor));
   }
   return { done: true, cursor: null, rowsChanged };
 }

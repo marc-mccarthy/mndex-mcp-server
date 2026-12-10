@@ -163,17 +163,29 @@ function decodeEntities(text: string): string {
   });
 }
 
+// Marks where an e-mail address was dropped, so an "or", "at" or "to" left in front of it goes too ("2426 or ." reads
+// "2426.").
+export const DROPPED_ADDRESS = '\uE000';
+
+export function closeDroppedAddresses(text: string): string {
+  return text
+    .replace(/[ \t]*(?:\b(?:or|at|to)[ \t]+)?(?:\uE000[ \t]*)+(?=[.,;)]|$)/gim, '')
+    .replace(/(?:[ \t]*\uE000)+[ \t]*/g, ' ')
+    .replace(/^ | $/gm, '');
+}
+
 export function htmlToText(html: string): string | null {
   const text = decodeEntities(
     html
       // CivicPlus hides emails behind a `document.write` script with a `<noscript>` warning.
+      .replace(/<script\b[^>]*>\s*document\.write\([^)]*'@'[^)]*\)\s*<\/script>/gi, DROPPED_ADDRESS)
       .replace(/<(script|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
       .replace(/<br\s*\/?>|<\/(p|div|li|h\d)>/gi, '\n')
       .replace(/<[^>]*>/g, '')
       .replace(/ /g, ' '),
   )
     .split('\n')
-    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .map((line) => closeDroppedAddresses(line.replace(/\s+/g, ' ')).trim())
     .filter((line) => line !== '')
     .join('\n');
   return text === '' ? null : text;

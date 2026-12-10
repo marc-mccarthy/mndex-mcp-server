@@ -1,4 +1,4 @@
-import { htmlToText } from './civicplus-bids.js';
+import { closeDroppedAddresses, DROPPED_ADDRESS, htmlToText } from './civicplus-bids.js';
 import { agencyId, centralDate, contentHash, monthDateToIso } from './normalize.js';
 import { dueDate } from './rochester-bids.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
@@ -79,8 +79,8 @@ export function parseDetail(html: string): string | null {
 
 // The source doc says not to store the contact's email, so mailto links and bare addresses are dropped.
 function adText(body: string): string | null {
-  const text = htmlToText(body.replace(/<a\b[^>]*\bhref="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi, ''));
-  return text === null ? null : text.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '');
+  const text = htmlToText(body.replace(/<a\b[^>]*\bhref="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>/gi, DROPPED_ADDRESS));
+  return text === null ? null : closeDroppedAddresses(text.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, DROPPED_ADDRESS));
 }
 
 function documents(body: string): string | null {

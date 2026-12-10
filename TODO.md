@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-066
+Next ID: T-067
 
 ## Launch (owner)
 
@@ -78,24 +78,28 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-020 @ai Retry Legistar (Saint Paul, Hennepin, Ramsey, Dakota) for public meetings: its API answered 500
-      (an outage) on the last try, and the calendar pages 403. Use only what answers without getting past a bot check.
-- [ ] T-021 @ai Re-check `saint-paul-bids`: since 2026-12-06 every portal URL returns 200 with an empty body. Find
-      whether the city moved its bids, and update the source or mark it skipped.
+- [ ] T-020 @ai Build a Legistar meetings loader for Saint Paul and Dakota County: on 2026-12-10
+      `webapi.legistar.com/v1/stpaul/events` and `/v1/dakota/events` answered 200 with JSON; Hennepin and Ramsey
+      still answer 403 (Akamai), so leave them out.
+- [ ] T-021 @ai Build the `saint-paul-bids` loader (docs/sources/saint-paul-bids.md). On 2026-12-10 the portal still
+      runs at stpaulbids.com: `stpaulbids.com` now lands on `land/99-2` with an empty body and the list calls stay
+      empty, but a session opened first through `sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.
+      SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD&_ssoOrigUrl=<land/99-2 URL>` gets the JSON lists (event 1786 open).
 
 ## Issues
 
-- [ ] T-024 @ai `minneapolis-bids` sits behind a Cloudflare managed challenge (403), so it is blocked. Look for the
-      city's bids in a feed or open-data source that does not challenge, or mark it skipped.
-- [ ] T-025 @ai The Minneapolis LIMS meeting calendar returns a Cloudflare challenge. Look for the city's open-data
-      meeting feed instead.
+- [ ] T-024 @owner `minneapolis-bids`: eSupplier sits behind a Cloudflare challenge; the city's own pages (upcoming
+      RFPs, bid tabulation PDFs) answer, but its terms forbid reuse without written consent. Ask the city (311) for
+      consent or a feed, or mark it skipped.
+- [ ] T-025 @owner Register for a Minneapolis LIMS API key (lims.minneapolismn.gov/v2/api/registration; free, sent by
+      email) and put it in the `MNdex MCP Server` 1Password item; its `search/meetingCalendar` gives council and board
+      meetings. Then an @ai item builds the loader.
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
-- [ ] T-038 @ai Small leftovers in the report-file permit loaders: a key on a cursor's `skipped` list is never
-      dropped when its report leaves the listing; `notNewerThan` is copied in three loaders (export it once); no
-      Moorhead test covers a dated report over a permit with no date, or the reverse; and Burnsville rereads a month cut
-      short by the budget from its start, so that month's unreadable rows count twice in the pass total.
+- [ ] T-038 @ai Tidy-ups in the report-file permit loaders (no wrong data): `notNewerThan` is copied in three
+      loaders (export it once); a key on a cursor's `skipped` list stays after its report leaves the listing (harmless);
+      no Moorhead test covers a dated report over a permit with no date, or the reverse.
 - [ ] T-039 @ai `bloomington-permits` skips its November 2023 file (`Buidling Permits Issued November 2023.xlsx`):
       it has no "Date Issued" column. Read that file's columns and teach the reader its layout.
 - [ ] T-040 @owner Decide whether to keep Burnsville's 2 MB report limit (PR #15). July 2025 (15 MB) seemed to crash
@@ -116,26 +120,22 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       normalization change.
 - [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
       finished" mark was tried in PR #15 and removed: it made running sources look failed).
-- [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
-      ahead of unfinished loads again (`saveError` keeps the previous cursor, which is null). Consider saving a
-      loader's progress on failure.
-- [ ] T-058 @ai 91 Connex bids had no county on 2026-12-10 (about 86 after migration 0022; consultants and
-      unmapped agencies); map the agencies that have one.
-- [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
-      `address_norm` rather than a fixed county.
-- [ ] T-060 @ai Cottage Grove licenses: "Fees Paid" maps to `pending` (358 of 400), and Saint Paul and Cottage Grove
-      keep `active` past the expiry date the source publishes. Decide the mapping from the source docs.
-- [ ] T-061 @ai State Register text: a dropped superscript leaves "2026 34 Avenue" for "34th", and large logo digits on
-      51:23 page 24 are read as headings. Join a superscript to the word before it; ignore the logo.
+- [ ] T-058 @owner Connex: Northfield lies in Rice and Dakota counties; store Rice (27131, its main county, as
+      `blaine-bids` does for Blaine) for its 8 bids, or leave them without a county? Consultants (59 bids) have none.
+      Also: Connex names Saint Paul `city-st-paul`, the Saint Paul loaders `city-saint-paul`.
+- [ ] T-059 @owner St. Cloud permits (5,527) have no county and St. Cloud spans Stearns, Benton and Sherburne. A
+      parcel match finds 16 of 1,000 today: open-parcels has no city for Sherburne or most of Stearns, so their
+      address_norm is empty. Wait for open-parcels to fill the city from another field (medium work), or leave them?
+- [ ] T-060 @owner Licenses kept `active` past the expiry the source publishes: all 297 Saint Paul `active` rows and 856
+      Minneapolis ones. Recommended: add a read-time `past_expiry` flag to every business license answer (as bids show
+      `past_due`); decide also whether `status: "active"` should leave those rows out.
+- [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
+      `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
-      the export), and the milestone "Issued - 180 Day Extension" maps to `other`.
-- [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
-      (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
-- [ ] T-064 @ai `emailAlerts` allows 10 seconds per send but the `EMAIL` binding's `send` has no timeout of its own,
-      so a hung send can still run past 14.5 minutes (T-041). Race each send against a timer. Email is off in
-      production until T-029.
-- [ ] T-065 @ai Test leftovers from PR #16's checks: a Bloomington bids test name still describes the old regex,
-      and the migration 0022 test has no non-Connex "City of" row to show other sources are left alone.
+      the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
+- [ ] T-066 @ai Dropped e-mail leftovers no sample shows yet: "Contact <address> or <address>." reads "Contact .",
+      "a@x, b@x." leaves "Contact,.", a bracketed address leaves "[ ]", and a Shakopee line holding only an address
+      leaves an empty line (`closeDroppedAddresses` in src/ingest/civicplus-bids.ts).
 
 ## Ideas
 
@@ -151,12 +151,35 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-063a (2026-12-10) A dropped e-mail address no longer leaves "or ." in bid descriptions (CivicPlus
+      `document.write` scripts and Shakopee mailto links); migration 0027 fixed the 6 stored rows.
+- [x] T-061a (2026-12-10) State Register joins an ordinal superscript to its number ("704 S 2nd Street",
+      "December 14th", which `DATE` now reads) and reads `eBidDocTM #` as a QuestCDN id; checked on 7 real issues.
+- [x] T-038a (2026-12-10) Burnsville and Moorhead keep the month or post cut short by the budget on the cursor
+      (`partial`), so its unreadable rows are not counted again when it is reread (`rows_skipped` was too high).
+- [x] T-059a (2026-12-10) A Blaine permit with a blank County takes the one county of the parcels at its address
+      (about 4,600 of 4,938 match); migration 0026 fills the stored ones; the export's own County still wins.
+- [x] T-060a (2026-12-10) EnerGov license status `Fees Paid` maps to `other`, not `pending` (Cottage Grove's 2007
+      rentals still read Fees Paid); both loaders reload their whole search each pass, so stored rows follow.
+- [x] T-058a (2026-12-10) Connex maps Coon Rapids, Grand Rapids, Maple Grove, Marshall, New Ulm, Robbinsdale and
+      St. Paul to their county; migration 0025 filled the 19 stored bids.
+- [x] T-063b (2026-12-10) EnerGov permit contacts named only by a mask ("*******", 12 Saint Paul rows, q066) are
+      dropped; migration 0024 deleted the stored ones.
+- [x] T-057 (2026-12-10) A loader may checkpoint a cursor it could pause on; a run that then fails saves the last
+      checkpoint as an unfinished pass (`blaine-permits` after each day, `rochester-permits` after each chunk and file),
+      so a failure no longer sends it back to where the run started. Other loaders can adopt it the same way.
+- [x] T-064 (2026-12-10) `emailAlerts` gives up a send after 10 seconds: the customer waits the day (the email may
+      still arrive) and the items keep their cursors, so the next digest repeats the changes rather than lose them.
+- [x] T-062b (2026-12-10) Blaine milestones qualified after " - " keep their status: "Issued - 180 Day Extension" is
+      `issued`, "Finaled - Pending Escrow" is `finaled`; migration 0023 fixed the 142 stored rows.
+- [x] T-065 (2026-12-10) The Bloomington bids test name no longer claims a "names no type" case, and the migration
+      0022 test keeps a non-Connex "City of" row with no county unchanged.
 - [x] T-026 (2026-12-10) The `.playwright-cli/` export it asked to delete is no longer in the checkout.
 - [x] T-054 (2026-12-10, 143f186) Production-check issue #12 re-run: 4 left, down from 19. `blaine-permits` waits for its next
       run (T-052); `dli-licenses` (timeout) and `leg-schedule` (network lost) retry on their own; `minnetonka-bids` is a
       real 403 block (T-009).
 - [x] T-041 (2026-12-10, b3e606d) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
-      customers wait for the next tick. The EMAIL binding's send still has no timeout of its own (10 s allowed).
+      customers wait for the next tick. A send that hangs is given up after 10 s (T-064).
 - [x] T-055 (2026-12-10, 2de9a0c) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
       show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
 - [x] T-046 (2026-12-10, 1daf9d7, 9d09a89) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.

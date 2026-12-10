@@ -52,6 +52,8 @@ export interface MonthReport {
 export interface Cursor {
   loaded: string[];
   skipped?: string[];
+  // A month cut short by the budget: its unreadable rows were counted on that read, so its reread does not count them.
+  partial?: string;
 }
 
 const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
@@ -260,10 +262,15 @@ export function burnsvillePermitsSource(crawlDelayMs: number): IngestSource {
       await sleep(crawlDelayMs);
       if (!hasBudget(context.budget)) return pause();
       // A month it cannot read is skipped and counted, and left unloaded so the next pass tries it again.
-      const rows = await readOrRetry(context, cursor, report.month, () => readMonth(fetch, report, context));
+      const rowSkips = cursor.partial === report.month ? {} : context;
+      const rows = await readOrRetry(context, cursor, report.month, () => readMonth(fetch, report, rowSkips));
+      if (cursor.partial === report.month) delete cursor.partial;
       if (rows === undefined) continue;
       for (let start = 0; start < rows.length; start += CHUNK_ROWS) {
-        if (!hasBudget(context.budget)) return pause();
+        if (!hasBudget(context.budget)) {
+          cursor.partial = report.month;
+          return pause();
+        }
         rowsChanged += await writeChunk(context, rows.slice(start, start + CHUNK_ROWS));
       }
       cursor.loaded = [...cursor.loaded, report.month].sort();

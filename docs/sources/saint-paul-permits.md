@@ -1,6 +1,6 @@
 # Saint Paul PAULIE Permits (Tyler EnerGov Self Service)
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 PAULIE is the City of Saint Paul's permitting and licensing system since mid-2025, run on Tyler EnerGov Self
 Service: <https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search> (linked from
@@ -98,7 +98,9 @@ Detail (`Result`): `PermitNumber`, `PermitType`, `PermitStatus`, `WorkClassName`
 
 Contacts (`Result[]`): `ContactTypeName` (`Applicant`, `Contractor/Contracting Company`, `Stated Property
 Owner` and others), `GlobalEntityName` (company), `FirstName`, `LastName`, `GlobalEntityId` (stable contact ID
-across permits).
+across permits). Some `Legacy Contact` names are the site's mask `*******`; a name of only asterisks is dropped
+(`toContact` in `src/ingest/energov-permits.ts`), and `migrations/0024_masked_permit_contacts.sql` deleted the 12
+stored before.
 
 ## Join keys
 

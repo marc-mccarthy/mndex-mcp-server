@@ -182,7 +182,7 @@ describe('bloomington-bids', () => {
     expect(requestType('<p>none</p>')).toBe('other');
   });
 
-  it("keeps the title's type when a bid page fails or names no type", async () => {
+  it("keeps the title's type when a bid page fails", async () => {
     const db = createTestDb();
     const site = fakeSite();
     site.open.push(

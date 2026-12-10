@@ -229,6 +229,41 @@ describe('parseIssue and toOpportunity', () => {
     ]);
   });
 
+  // Real items from .cache/state-register/51-5.pdf page 14 and 51-20.pdf page 13 (readPdfText): the 5.83 pt ordinal
+  // starts where the number before it ends.
+  it('joins an ordinal superscript to the number it follows, and reads a due date written "December 14th"', () => {
+    const items: TextItem[] = [
+      { page: 14, x: 55, y: 736.3, text: 'State Contracts', size: 24 },
+      { page: 14, x: 54, y: 727.4, text: 'Example Agency', size: 16 },
+      { page: 14, x: 54, y: 720.5, text: 'Request for Proposals', size: 12.5 },
+      { page: 14, x: 243.0625, y: 716.3964, text: 'nd', size: 5.83, width: 6.48296 },
+      { page: 14, x: 54, y: 713.0664, text: 'Local Time', size: 10, width: 48.249 },
+      { page: 14, x: 102.2422, y: 713.0664, text: ' at the', size: 10, width: 24.44 },
+      { page: 14, x: 126.6758, y: 713.0664, text: ' Mill City Museum, 704 S 2', size: 10, width: 116.39 },
+      { page: 14, x: 249.5472, y: 713.0664, text: ' Street, Minneapolis, MN 55401.', size: 10, width: 137.309 },
+      { page: 14, x: 264.3623, y: 705.6941, text: 'th', size: 5.83, width: 4.53574 },
+      { page: 14, x: 210.79, y: 702.3641, text: 'by December', size: 10, width: 41.09 },
+      { page: 14, x: 254.38, y: 702.3641, text: ' 14', size: 10, width: 10 },
+      { page: 14, x: 271.397, y: 702.3641, text: ' at 11:00 a.m.', size: 10, width: 52.06 },
+      { page: 14, x: 300, y: 690.4, text: 'TM', size: 5.83, width: 6 },
+      { page: 14, x: 54, y: 687.1, text: 'A logo-sized mark that follows no number.', size: 10, width: 200 },
+    ];
+    const [notice] = parseIssue(items, ISSUE);
+    expect(notice.body).toBe(
+      'Local Time at the Mill City Museum, 704 S 2nd Street, Minneapolis, MN 55401. by December 14th at 11:00 a.m. ' +
+        'A logo-sized mark that follows no number.',
+    );
+    // 51-5 "Sump Pump Control" prints the trademark as plain 10 pt text: "eBidDocTM #".
+    const base = { section: 'State Contracts', page: 14, agency: 'Agency', division: null, title: 'Request for Bids' };
+    for (const body of ['QuestCDN eBidDoc #9876543.', 'QuestCDN eBidDocTM #9876543.', 'QuestCDN eBidDoc™ # 9876543.']) {
+      expect(toOpportunity({ ...base, body }, ISSUE, PDF_URL, NOW).questcdn_id).toBe('9876543');
+    }
+    expect(dueDate('All bids must be submitted by December 14th at 11:00 a.m.', '2026-11-09')).toEqual({
+      due_at: '2026-12-14T17:00:00Z',
+      due_text: null,
+    });
+  });
+
   it('stores an empty body as no description, a notice already past due as closed, and only numbers with a digit', () => {
     const notice = { section: 'State Contracts', page: 17, agency: 'Agency', division: null, title: 'Request for Bids', body: '' };
     expect(toOpportunity(notice, ISSUE, PDF_URL, NOW)).toMatchObject({ description: null, status: 'unknown' });

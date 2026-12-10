@@ -483,6 +483,19 @@ describe('burnsvillePermits', () => {
     expect(await db.prepare('SELECT COUNT(*) AS n FROM people_index').first()).toEqual({ n: 0 });
   });
 
+  it("counts a resumed month's unreadable rows only on its first read", async () => {
+    const db = createTestDb();
+    const badDate = [...permits(1)[0].slice(0, 1), 'someday', ...permits(1)[0].slice(2)];
+    const big = fakeSite(FEBRUARY_LINK, { [FEBRUARY.url]: [badDate, ...permits(160)] });
+    const firstRun = context(db, big.fetch, NOW, { budget: { deadline: Date.now() + 60_000, queriesLeft: 1 } });
+    const first = await ingest(firstRun);
+    expect(first).toMatchObject({ done: false, rowsChanged: 150 });
+    expect(firstRun.skips).toMatchObject({ skipped: 1 });
+    const secondRun = context(db, big.fetch, LATER, { firstLoad: false, cursor: first.cursor });
+    expect(await ingest(secondRun)).toEqual({ done: true, cursor: JSON.stringify({ loaded: ['2099-02'] }), rowsChanged: 10 });
+    expect(secondRun.skips?.skipped ?? 0).toBe(0);
+  });
+
   it('pauses before the page, between months and inside a month, and resumes', async () => {
     const db = createTestDb();
     const none = fakeSite(PAGE_HTML, standardFiles());
@@ -497,7 +510,7 @@ describe('burnsvillePermits', () => {
     const fresh = createTestDb();
     const big = fakeSite(FEBRUARY_LINK, { [FEBRUARY.url]: permits(160) });
     const partial = await ingest(context(fresh, big.fetch, NOW, { budget: { deadline: Date.now() + 60_000, queriesLeft: 1 } }));
-    expect(partial).toEqual({ done: false, cursor: JSON.stringify({ loaded: [] }), rowsChanged: 150 });
+    expect(partial).toEqual({ done: false, cursor: JSON.stringify({ loaded: [], partial: '2099-02' }), rowsChanged: 150 });
     const resumed = await ingest(context(fresh, big.fetch, LATER, { firstLoad: false, cursor: partial.cursor }));
     expect(resumed).toEqual({ done: true, cursor: JSON.stringify({ loaded: ['2099-02'] }), rowsChanged: 10 });
     expect(await fresh.prepare("SELECT COUNT(*) AS n FROM permits WHERE address LIKE '% MANY ST'").first()).toEqual({ n: 160 });

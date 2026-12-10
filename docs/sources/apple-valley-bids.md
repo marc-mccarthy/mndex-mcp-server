@@ -1,6 +1,6 @@
 # City of Apple Valley Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-08
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The City of Apple Valley posts its bids in the CivicPlus Bids module: street, utility and building
 construction, equipment and professional services. The city designates its website for soliciting
@@ -71,6 +71,7 @@ Valley). Apple Valley is not among the agencies `connex` lists by count.
 ## Quirks
 
 - Emails in the description are written by JavaScript (`arrEmail1`), so plain HTML has no address; keep the
-  description as published.
+  description as published, less the dropped address and an "or", "at" or "to" left dangling before it (bid 160:
+  "at (952)953-2426."). `migrations/0027_dropped_address_leftovers.sql` fixed bids 159, 160 and 164 stored before.
 - The `Bid Postings in Official Newspaper` category holds notices, not bids; flag them by category.
 - Honor `Crawl-delay: 10` in production.

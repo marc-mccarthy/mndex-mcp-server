@@ -505,6 +505,31 @@ describe('moorheadPermits', () => {
     expect(await db.prepare('SELECT COUNT(*) AS n FROM permit_contacts').first()).toEqual({ n: 0 });
   });
 
+  it("counts a resumed report's unreadable rows only on its first read", async () => {
+    const db = createTestDb();
+    const rows = Array.from({ length: 130 }, (_, n) => [
+      `${n + 1}`,
+      n === 0 ? '1/2/2099' : '01/05/99',
+      `PB99-${1000 + n}`,
+      'MANY HOMES LLC',
+      `${n + 1} MANY ST`,
+      '58.900.0010',
+      'LOT',
+      '$1.00',
+    ]);
+    const site = fakeSite(
+      { [NEWS_LIST]: listHtml([JANUARY_POST]), [JANUARY_POST]: postHtml(FIXTURE.post.links) },
+      { [JANUARY_PDF]: report({ DUPLEX: rows }) },
+    );
+    const firstRun = context(db, site.fetch, NOW, { budget: { deadline: Date.now() + 60_000, queriesLeft: 1 } });
+    const first = await ingest(firstRun);
+    expect(first).toMatchObject({ done: false });
+    expect(firstRun.skips).toMatchObject({ skipped: 1 });
+    const secondRun = context(db, site.fetch, LATER, { cursor: first.cursor });
+    expect(await ingest(secondRun)).toMatchObject({ done: true, cursor: JSON.stringify({ loaded: [JANUARY_POST] }) });
+    expect(secondRun.skips?.skipped ?? 0).toBe(0);
+  });
+
   it('pauses before the list, between posts and inside a report, and resumes', async () => {
     const db = createTestDb();
     const none = standardSite();
@@ -531,7 +556,7 @@ describe('moorheadPermits', () => {
       { [JANUARY_PDF]: report({ DUPLEX: many }), [FEBRUARY_PDF]: report() },
     );
     const partial = await ingest(context(db, big.fetch, NOW, { budget: { deadline: Date.now() + 60_000, queriesLeft: 1 } }));
-    expect(partial).toEqual({ done: false, cursor: JSON.stringify({ loaded: [] }), rowsChanged: 100 });
+    expect(partial).toEqual({ done: false, cursor: JSON.stringify({ loaded: [], partial: JANUARY_POST }), rowsChanged: 100 });
     // The first 100 rows are unchanged, so only the last 30 count.
     const oneMore = await ingest(
       context(db, big.fetch, LATER, { cursor: partial.cursor, budget: { deadline: Date.now() + 60_000, queriesLeft: 2 } }),

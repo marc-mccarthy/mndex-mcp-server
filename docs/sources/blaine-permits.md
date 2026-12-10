@@ -1,6 +1,6 @@
 # Blaine Permits
 
-Created: 2026-12-06 · Last updated: 2026-12-09
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The City of Blaine runs permits, planning cases, business and rental licenses and contractor licenses in
 iMS (Intuitive Municipal Solutions, LLC) at <https://blaine.ims16.com/ims>, linked from the city site as
@@ -115,8 +115,12 @@ The export does not escape quotes inside unquoted fields: 2026-12-08 has nine de
 each `1"` swallowed the next rows: 2026-10-30 and 2026-11-13 stored ten permits with the next row inside their
 description and dropped the permits after them, and 2026-12-08 read 10 of its 33 rows and failed the run.
 
-Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case; Returned and others are
-`other`), with the raw value in `status_raw`; County `Anoka` to 27003, `Ramsey` to 27123, blank to null;
+Mapping: Milestone to status (Issued, Finaled, Cancelled, Expired, in any case, also before " - ", so "Issued - 180
+Day Extension" is `issued` and "Finaled - Pending Escrow" is `finaled`; Returned, Approved, Closed No Final and others
+are `other`), with the raw value in `status_raw`; `migrations/0023_blaine_milestones.sql` fixed the rows stored
+before; County `Anoka` to 27003, `Ramsey` to 27123; a blank County (most rows) takes the one county of the
+parcels at the address (`address_norm`), else null, looked up at write time and left out of the hash, and
+`migrations/0026_blaine_permit_counties.sql` filled the rows stored before;
 Applicant to `contractor_name` and an `applicant` contact with a `permit_applicant` people_index row.
 Milestone changes show up only while the 30-day window still covers the issue day. Detail pages
 (contractor role, owner) are not read.

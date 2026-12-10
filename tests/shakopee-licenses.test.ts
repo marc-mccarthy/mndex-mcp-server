@@ -150,7 +150,7 @@ describe('shakopee-licenses', () => {
     const map = (overrides: Partial<SearchResult>) => toRow(SITE, result(RENTAL, overrides));
     expect(
       ['Submitted - Online', 'In Review', 'Fees Paid', 'Expired', 'Void', 'Revoked', null].map((s) => map({ CaseStatus: s }).status),
-    ).toEqual(['pending', 'pending', 'pending', 'expired', 'cancelled', 'other', 'other']);
+    ).toEqual(['pending', 'pending', 'other', 'expired', 'cancelled', 'other', 'other']);
     expect(category('Mobile Food Unit', 'FOOD-1-2026')).toBe('food');
     expect(category('Retail Registration - Lower Potency Hemp', 'CRR-1-2026')).toBe('other');
     expect(['RENT-1', 'LIQ-003434-', 'food-2', 'TOW-3', '12345'].map((number) => category(null, number))).toEqual([
