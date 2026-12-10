@@ -196,7 +196,7 @@ describe('runIngest', () => {
     expect(results).toEqual([{ key: 'new' }]);
   });
 
-  it('skips sources not yet due, runs due ones oldest first, and keeps an unfinished one due', async () => {
+  it('skips sources not yet due, runs due ones oldest first, and keeps an unfinished one due from this tick', async () => {
     const env = { DB: createTestDb() } as Env;
     await env.DB.prepare(
       `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_success_at) VALUES
@@ -226,7 +226,7 @@ describe('runIngest', () => {
     expect((await state(env)).find((row) => row.source_id === 'older')).toEqual({
       source_id: 'older',
       cursor: 'c2',
-      next_due_at: '2026-12-05T00:00:00Z',
+      next_due_at: '2026-12-06T15:00:00Z',
       last_success_at: '2026-12-04T00:00:00Z',
       last_error: null,
       rows_changed: 3,
@@ -234,6 +234,29 @@ describe('runIngest', () => {
       last_warning: null,
       in_pass: 1,
     });
+  });
+
+  // Production, 2026-12-09: first loads paused since midnight held every tick, so sources failed at noon never retried.
+  it('runs retries and refreshes before unfinished loads, and unfinished loads least recently run first', async () => {
+    const env = { DB: createTestDb() } as Env;
+    await env.DB.prepare(
+      `INSERT INTO ingest_state (source_id, cursor, next_due_at, last_error, in_pass) VALUES
+       ('parcels', 'p', '2026-12-06T00:00:00Z', NULL, 1),
+       ('permits', 'q', '2026-12-06T01:00:00Z', NULL, 1),
+       ('failed', NULL, '2026-12-06T12:00:00Z', 'HTTP 522', 0)`,
+    ).run();
+    const order: string[] = [];
+    const ran = (id: string) =>
+      source(id, async (context) => {
+        order.push(id);
+        context.budget.queriesLeft = 0;
+        return { done: false, cursor: 'more', rowsChanged: 0 };
+      });
+    const sources = [ran('parcels'), ran('permits'), ran('failed')];
+    await runIngest(env, NOW, sources, noFetch);
+    await runIngest(env, new Date('2026-12-06T16:00:00Z'), sources, noFetch);
+    await runIngest(env, new Date('2026-12-06T17:00:00Z'), sources, noFetch);
+    expect(order).toEqual(['failed', 'parcels', 'permits']);
   });
 
   it('keeps a new unfinished source due now', async () => {
@@ -496,7 +519,7 @@ describe('runIngest', () => {
       { source_id: 'big', cursor: 'keep', next_due_at: '2026-12-06T21:00:00Z' },
     ]);
     expect(await state(env)).toMatchObject([
-      { source_id: 'big', cursor: 'more', next_due_at: '2026-12-06T00:00:00Z' },
+      { source_id: 'big', cursor: 'more', next_due_at: '2026-12-06T15:00:00Z' },
       { source_id: 'hourly', cursor: 'more', next_due_at: '2026-12-06T15:00:00Z' },
     ]);
   });
