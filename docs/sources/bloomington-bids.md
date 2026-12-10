@@ -68,11 +68,11 @@ closed, one gone from both lists gets `removed_at`.
 
 ## Ingestion
 
-`src/ingest/bloomington-bids.ts` reads the list page daily into opportunities; the list carries the body, so a
-detail page is read only for an open bid whose title names no type (RFP, RFQ, bid): its `field-request-type`
-("Request for Quotes" for 26-65, checked 2026-12-10) sets the type, and a page that fails or names none leaves
-`other`. A row whose title names no type keeps the type already stored, so a bid that moves to Recently Closed
-stays an RFQ. Record id: the project number, else the `NN-NN` prefix of the title, else
+`src/ingest/bloomington-bids.ts` reads the list page daily into opportunities; the list carries the body. When a
+title names no type (RFP, RFQ, bid), the row keeps the type already stored; an open bid with none stored reads its
+own page once, where `<div class="field field-request-type ...">` gives it ("Request for Proposals" in
+`samples/bloomington-bids/26-56-it-ticketing-system.html`, after a wrapper div that only names the field). A page
+that fails is logged and leaves `other`, to be read again next run. Record id: the project number, else the `NN-NN` prefix of the title, else
 the detail path. The prefix is cut from the stored title. Open rows are `open` until their deadline passes, then
 `closed`; Recently Closed rows are `closed` and keep the description, deadline and documents stored from their
 open row. A deadline that is not a date goes to `due_text`. Body links are the documents. Rows gone from both

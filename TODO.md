@@ -155,8 +155,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [x] T-055 (2026-12-10) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
       show; `scripts/eval.mjs` hides webhook signing secrets; `evals/results/production.json` committed without one.
 - [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
-- [x] T-045 (2026-12-10) `bloomington-bids` reads an open bid's Request Type from its page when the title names no
-      type, and keeps it once the bid closes.
+- [x] T-045 (2026-12-10) `bloomington-bids`: a bid whose title names no type keeps its stored type; an open one with
+      none stored reads its page's Request Type once (a failed page is logged and leaves `other`).
 - [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature (2026 finds the bills
       stored as 2025).
 - [x] T-043 (2026-12-10) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
