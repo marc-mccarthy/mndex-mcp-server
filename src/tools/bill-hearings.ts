@@ -45,9 +45,10 @@ export async function billHearings(db: D1Database, args: BillHearingsArgs): Prom
   const bills = ['bill = ?'];
   const values: unknown[] = [`${chamber.toUpperCase()}F${number}`];
   if (args.session_year !== undefined) {
-    // Bill links name the two-year Legislature by its first, odd year (2025 for 2025-2026).
-    bills.push('session_year = ?');
-    values.push(args.session_year % 2 === 0 ? args.session_year - 1 : args.session_year);
+    // Bill links name the two-year Legislature by its first, odd year (2025 for 2025-2026); either year finds both.
+    const first = args.session_year % 2 === 0 ? args.session_year - 1 : args.session_year;
+    bills.push('session_year IN (?, ?)');
+    values.push(first, first + 1);
   }
   query.add(`id IN (SELECT meeting_id FROM meeting_bills WHERE ${bills.join(' AND ')})`, ...values);
   if (args.from !== undefined) query.add('meeting_date >= ?', args.from);

@@ -101,6 +101,14 @@ describe('mndex_bill_hearings', () => {
     expect(dates(await call(db, { bill: 'SF99' }))).toEqual([]);
   });
 
+  // Unknown whether a special session's links name an even year; either year of the Legislature finds either.
+  it('finds a bill stored under either year of its two-year Legislature', async () => {
+    const db = await dbWith([{ id: 'h_7', date: '2026-06-01', committee: 'Special', bills: [['HF5', 2026]] }]);
+    expect(dates(await call(db, { bill: 'HF5', session_year: 2025 }))).toEqual(['2026-06-01']);
+    expect(dates(await call(db, { bill: 'HF5', session_year: 2026 }))).toEqual(['2026-06-01']);
+    expect(dates(await call(db, { bill: 'HF5', session_year: 2027 }))).toEqual([]);
+  });
+
   it('pages with next_cursor', async () => {
     const db = await dbWith(HEARINGS);
     const first = await call(db, { bill: 'HF12', limit: 2 });

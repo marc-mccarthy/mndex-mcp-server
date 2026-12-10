@@ -117,8 +117,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-053 @owner Decide whether a bare trailing unit word ("... N SUITE") and "SUITES" should be dropped from
       `address_norm`. Five rows today; fixing stored rows needs a 3.3-million-row backfill, so batch it with the next
       normalization change.
-- [ ] T-054 @ai Triage the open production-check issue #12: mark each listed source as a temporary outage, a real
-      block (T-009) or a bug, and close what has cleared.
 - [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
       finished" mark was tried in PR #15 and removed: it made running sources look failed).
 - [ ] T-057 @ai A first load that fails before it ever pauses keeps no cursor, so it restarts from zero and jumps
@@ -150,6 +148,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-054 (2026-12-10) Production-check issue #12 re-run: 4 left, down from 19. `blaine-permits` waits for its next
+      run (T-052); `dli-licenses` (timeout) and `leg-schedule` (network lost) retry on their own; `minnetonka-bids` is a
+      real 403 block (T-009).
 - [x] T-041 (2026-12-10) No alert webhook or email starts if it could end past 14.5 minutes into the tick; those
       customers wait for the next tick. The EMAIL binding's send still has no timeout of its own (10 s allowed).
 - [x] T-055 (2026-12-10) Eval cases q055, q067, q068, q071, q072, q084 and q196 expect what production data can
@@ -157,8 +158,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
 - [x] T-045 (2026-12-10) `bloomington-bids`: a bid whose title names no type keeps its stored type; an open one with
       none stored reads its page's Request Type once (a failed page is logged and leaves `other`).
-- [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature (2026 finds the bills
-      stored as 2025).
+- [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature and finds bills stored
+      under either year of it (2026 finds the 2025 links).
 - [x] T-043 (2026-12-10) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
       `samples/leg-schedule/cal-details-c_2347.html`); the next daily run fills the stored meetings.
 - [x] T-051 (2026-12-10) Removed the eval's watch items 2 and 3 with `mndex_watch_remove`; the owner's account has no

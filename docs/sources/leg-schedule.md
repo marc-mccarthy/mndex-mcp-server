@@ -53,7 +53,7 @@ From the day page and `cal_details`:
 - Agendas change up to the meeting, so a stored meeting is re-read until its date passes.
 - Bill numbers join the meeting to bill status pages; the session is in the bill links (`ls_year=94`,
   `session_year=2025`), which name the two-year Legislature by its first year even for a 2026 hearing, so
-  `mndex_bill_hearings` takes either year and looks up the odd one.
+  `mndex_bill_hearings` takes either year and finds bills stored under either year of that Legislature.
 - A canceled meeting stays on its day with `<span class='text-danger'>Canceled</span>` in the card header. The
   first cards of a day can come before any time divider; their time is in the detail header's `<b>` only.
 
