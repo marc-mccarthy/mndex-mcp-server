@@ -470,7 +470,7 @@
   fixture_path: fixtures/saint-paul-bids.json
   status: verified
   priority: 1
-  notes: Infor FSM JSON lists with fk/lk key paging. Plain HTTP works after following the stpaulbids.com redirect chain with a cookie jar. Times are UTC (YYYYMMDDhhmmss00). Tabulation PDFs are "as read" bids with supplier addresses, not awards; plan-holder AwardedStatus is the award signal. Store plan-holder company, supplier id and awarded status only, not contact names, emails or phones.
+  notes: Infor FSM JSON lists with fk/lk key paging. Plain HTTP works after following the stpaulbids.com redirect chain with a cookie jar; since about 2026-12-06 that chain skips the SSO servlet and lists answer empty, so the loader calls the SSO servlet URL first. Times are UTC (YYYYMMDDhhmmss00). Tabulation PDFs are "as read" bids with supplier addresses, not awards; plan-holder AwardedStatus is the award signal. Store plan-holder company, supplier id and awarded status only, not contact names, emails or phones.
 - id: rochester-bids
   name: City of Rochester Bid & Proposal Requests page (active RFPs and RFQs, city website)
   agency: City of Rochester (City Clerk)

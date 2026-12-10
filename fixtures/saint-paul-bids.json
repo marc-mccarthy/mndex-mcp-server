@@ -129,5 +129,110 @@
       { "supplier": "Example Excavating Inc.", "address": "100 Example Ave N, Sampletown, MN 55000", "bidAmount": "812,345.67" },
       { "supplier": "Sample Pipe Co.", "address": "200 Sample Street, Exampleville, MN 55001", "bidAmount": "905,000.00" }
     ]
-  }
+  },
+  "allEvents": [
+    {
+      "dataViewSet": {
+        "pagingInfo": {
+          "sortOrderName": "SourcingEvent.ByCompany",
+          "pageSize": 50,
+          "hasNext": true,
+          "isAscending": false
+        },
+        "pagingUrls": {
+          "nextPageUrl": "https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiAllEvents?pageop=next&pagesize=50&menu=SPEvents.SearchAllEvents&lk=SourcingEvent%5BSourcingEvent.ByCompany%5D%288%2C9898%29&csk.SupplierGroup=CoSP"
+        },
+        "data": [
+          {
+            "resourceId": "SourcingEvent[ByCompany](1,9901)",
+            "fields": {
+              "SourcingEvent": { "value": 9901 },
+              "Company": { "value": 1 },
+              "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+              "EventReference": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+              "SourcingEventType": { "value": "REQUEST FOR BID" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Open" },
+              "EventCanceled": { "value": false },
+              "_op_OpenDate_spc_date_cp_": { "value": "20990105" },
+              "CloseDate": { "value": "2099012120000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9901-0" }
+            }
+          },
+          {
+            "resourceId": "SourcingEvent[ByCompany](8,9899)",
+            "fields": {
+              "SourcingEvent": { "value": 9899 },
+              "Company": { "value": 8 },
+              "Name": { "value": "RFP-SPRWS-EXAMPLE METER READING SERVICES" },
+              "EventReference": { "value": "RFP-SPRWS-EXAMPLE METER READING SERVICES" },
+              "SourcingEventType": { "value": "REQUEST FOR PROPOSALS" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Pending Award" },
+              "EventCanceled": { "value": false },
+              "_op_OpenDate_spc_date_cp_": { "value": "20981110" },
+              "CloseDate": { "value": "2098121520000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9899-1" }
+            }
+          },
+          {
+            "resourceId": "SourcingEvent[ByCompany](1,9898)",
+            "fields": {
+              "SourcingEvent": { "value": 9898 },
+              "Company": { "value": 1 },
+              "Name": { "value": "RFQ-PARKS-EXAMPLE PLAYGROUND EQUIPMENT" },
+              "EventReference": { "value": "RFQ-PARKS-EXAMPLE PLAYGROUND EQUIPMENT" },
+              "SourcingEventType": { "value": "REQUEST FOR QUOTES" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Cancelled" },
+              "EventCanceled": { "value": true },
+              "_op_OpenDate_spc_date_cp_": { "value": "20981001" },
+              "CloseDate": { "value": "2098102019000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9898-2" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "dataViewSet": {
+        "pagingInfo": {
+          "sortOrderName": "SourcingEvent.ByCompany",
+          "pageSize": 50,
+          "hasNext": false,
+          "isAscending": false
+        },
+        "pagingUrls": {},
+        "data": [
+          {
+            "resourceId": "SourcingEvent[ByCompany](1,9800)",
+            "fields": {
+              "SourcingEvent": { "value": 9800 },
+              "Company": { "value": 1 },
+              "Name": { "value": "RFB-PW-EXAMPLE SEWER REPAIRS 2097" },
+              "EventReference": { "value": "RFB-PW-EXAMPLE SEWER REPAIRS 2097" },
+              "SourcingEventType": { "value": "REQUEST FOR BID" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Awarded" },
+              "EventCanceled": { "value": false },
+              "_op_OpenDate_spc_date_cp_": { "value": "20970601" },
+              "CloseDate": { "value": "2097062019000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9800-0" }
+            }
+          },
+          {
+            "resourceId": "SourcingEvent[ByCompany](1,9799)",
+            "fields": {
+              "SourcingEvent": { "value": 9799 },
+              "Company": { "value": 1 },
+              "Name": { "value": "RFI-OFS-EXAMPLE SOFTWARE MARKET SURVEY" },
+              "EventReference": { "value": "RFI-OFS-EXAMPLE SOFTWARE MARKET SURVEY" },
+              "SourcingEventType": { "value": "REQUEST FOR INFORMATION" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Open" },
+              "EventCanceled": { "value": false },
+              "_op_OpenDate_spc_date_cp_": { "value": "20970501" },
+              "CloseDate": { "value": "2097052019000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9799-0" }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

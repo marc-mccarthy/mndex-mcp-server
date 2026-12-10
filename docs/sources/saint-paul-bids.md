@@ -1,6 +1,6 @@
 # Saint Paul Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-06
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The City of Saint Paul runs every bid, RFP, RFQ and RFI in its Supplier Portal at
 [stpaulbids.com](https://www.stpaulbids.com/), an Infor CloudSuite Financials (FSM) Supply Management Supplier app
@@ -30,14 +30,15 @@ All paths are under `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManage
 
 | Endpoint | Use |
 | --- | --- |
-| `GET https://www.stpaulbids.com/` | 302 to the Infor SSO servlet (`/sso/SSOServlet?_action=LOGINASSERT...`), which sets an anonymous session and lands on `land/99-2` |
+| `GET https://www.stpaulbids.com/` | 302 to the Infor SSO servlet (`/sso/SSOServlet?_action=LOGINASSERT...`), which sets an anonymous session and lands on `land/99-2`; since about 2026-12-06 it lands on `land/99-2` directly with no session (see Quirks) |
+| `GET https://sms-stpaul-prd.inforcloudsuite.com/sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD&_ssoOrigUrl=<land/99-2 URL>` | Opens the anonymous session (sets `INFORTAM` and load balancer cookies) |
 | `GET land/99-2` | Landing page (HTML app shell) |
 | `GET menu/XiSupplierHome?output=spec&allLevels=true` | Menu: Browse Open Events, Search All Events, Events With Plan Holders, Bid Tabulations |
 | `GET list/SourcingEvent.XiOpenForBid?pageop=load&pagesize=10&menu=SPEvents.BrowseOpenEvents` | Open events |
-| `GET list/SourcingEvent.XiAllEvents?pageop=load&pagesize=10&menu=SPEvents.SearchAllEvents` | All events, newest first |
+| `GET list/SourcingEvent.XiAllEvents?pageop=load&pagesize=50&menu=SPEvents.SearchAllEvents` | All events, newest first (`pagesize` 50 works; then `pagingUrls.nextPageUrl`) |
 | `GET list/SourcingEvent.XiEventPlanHolders?...&menu=SPEvents.EventsWithPlanHolders` | Events with plan holders |
 | `GET list/SourcingEvent.EventsForBidTabulation?sortOrderName=SourcingEvent.ByFinalizedDate&pageop=load&pagesize=20&menu=SPEvents.BidTabulations` | Events with a bid tabulation, by finalized date |
-| `GET form/SourcingEvent[ByCompany](<company>,<event>).XiSupplierPortalSummary?pageop=load&pagesize=1&pk=...` | Event summary: description, dates, rules |
+| `GET form/SourcingEvent[ByCompany](<company>,<event>).XiSupplierPortalSummary?pageop=load&pagesize=1` | Event summary: description, dates, rules (no `pk` needed) |
 | `POST form/SourcingEvent[ByCompany](<company>,<event>\|NotificationStatus=2)` | Form refresh the page sends after load |
 | `GET list/SourcingEventAttachment.ListAttachmentCardList?pageop=load&pagesize=99&dependentList=true&relation=SourcingEvent[ByCompany](<c>,<e>\|NotificationStatus=2).SupplierSourcingEventAttachmentsRel` | Attachment titles and MIME types |
 | `GET list/SourcingEventPlanHolder.PlanHoldersCardList?...relation=...SourcingEventPlanHolder_PartSetRel` | Plan holders (10 a page) with awarded status |
@@ -85,6 +86,24 @@ tabulation list's last page holds events with no finalized date). About 20 tabul
 version strings); all-events list newest first, stop at a known unchanged event; tabulation list daily, fetch the
 PDF for each new finalized event; plan holders for open events daily (awarded status changes after close).
 
+## Ingestion
+
+`src/ingest/saint-paul-bids.ts`, daily: open the session through the SSO servlet, then read the all-events list,
+newest first, 50 events a page (about 36 pages back to the portal's start; 50 events reached back to 2024-08 on
+2026-12-10). The first load reads every page; a daily run stops after the page that reaches events opened over a
+year ago. Each event is upserted into `opportunities` by `<company>-<event>`: `Name` as title, the event number as
+`agency_number`, the name's department (`PW`, `PARKS`, `SPRWS`, `SPPL`), `SourcingEventType` as type (bid, rfp, rfq
+for quotes or qualifications, rfi),
+the supplier status (`Open` open, `Awarded` awarded, `Cancelled` or `EventCanceled` cancelled, `Pending Award`
+closed), `_op_OpenDate_spc_date_cp_` as `posted_at` and `CloseDate` (UTC) as `due_at`, with Saint Paul and Ramsey
+County (27123). Company 1 is `city-saint-paul`, 3 `saint-paul-public-library` and 8
+`saint-paul-regional-water-services`. Three test or training events carry the open date `00000000`, stored as no
+date. A local run on 2026-12-10 stored 1,596 events (1,351 City, 220 SPRWS, 25 Library; 4 open, 1,010 awarded,
+335 closed, 247 cancelled). An open event's summary
+gives the description; once it closes the stored description is kept. Portal pages open only inside a session, so
+the link shown is `stpaulbids.com`. Plan holders (awards) and bid tabulations are not read yet (TODO). An empty page
+(no session) fails the run. The cursor is the next page URL when the budget runs out.
+
 ## Join keys
 
 Event number plus company joins the list, summary, plan holders and tabulation. Supplier names and addresses in
@@ -95,7 +114,9 @@ prefix gives the department.
 ## Quirks
 
 - Plain HTTP works: follow the `www.stpaulbids.com` redirect chain with a cookie jar (the SSO servlet sets an
-  anonymous session), then call the list URLs. Without the session cookies every call is a 302 to SSO.
+  anonymous session), then call the list URLs. Without the session cookies every call is a 302 to SSO. Since about
+  2026-12-06 `www.stpaulbids.com` lands on `land/99-2` without passing the SSO servlet, and every list then answers
+  an empty 200; calling the SSO servlet URL (Endpoints) first opens the session again (checked 2026-12-10).
   `samples/saint-paul-bids/plain-http-open-events.json` is the open list fetched that way with curl.
 - Times are UTC in the JSON; the PDF prints Central time.
 - Tabulations are "as read" totals and include odd bids (a $1.00 bid on event 1750); they show bids, not the award.
