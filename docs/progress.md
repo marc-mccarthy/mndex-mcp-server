@@ -2406,3 +2406,7 @@ ALL PARTS COMPLETE
   aelslagid-licenses, bosw-licenses, maple-grove-permits, mdh-facilities and nursing-licenses, and the samples
   mmb-transparency/{contracts-go-head.xml,contracts-since-293600.csv,index.html} and
   sos-business-data/{minnesota-business-snapshot-data,new-business-filings-2026}.html.
+- 2026-12-10, Part 1 build: `saint-paul-bids` loads every Supplier Portal event into opportunities (open events'
+  descriptions from their summaries). The portal stopped passing the SSO servlet on its own about 2026-12-06 (every
+  list answered an empty 200); calling the SSO servlet URL first opens the session again. The all-events list is
+  sorted by company, not date, so every run reads all about 36 pages. Awards and tabulations: T-068.

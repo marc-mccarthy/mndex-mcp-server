@@ -1,6 +1,6 @@
 import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
-import { agencyId, centralDate, contentHash } from './normalize.js';
+import { agencyId, contentHash } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
 
 export const SOURCE_ID = 'saint-paul-bids';
@@ -21,9 +21,6 @@ const AGENCIES: Record<number, string> = {
   3: 'saint-paul-public-library',
   8: 'saint-paul-regional-water-services',
 };
-// Daily runs page back until events opened over a year ago; the first load reads every page.
-const RECENT_DAYS = 365;
-
 const COLUMNS = [
   'agency_id',
   'department',
@@ -133,8 +130,8 @@ export function status(event: ListedEvent): string {
   return STATUSES[event.status?.toLowerCase() ?? ''] ?? 'unknown';
 }
 
-// "RFB-PW-WEST SIDE ..." names the department second: PW, PARKS, SPRWS, SPPD, OFS.
-const department = (name: string): string | null => /^[A-Z]{3}-([A-Z]+)-/.exec(name)?.[1] ?? null;
+// "RFB-PW-WEST SIDE ..." names the department second: PW, PARKS, SPRWS, SPPL, SPPD, OFS.
+const department = (name: string): string | null => /^[A-Z]{3,4}-([A-Z]+)-/.exec(name)?.[1] ?? null;
 
 export function toOpportunity(event: ListedEvent, description: string | null): Opportunity {
   return {
@@ -196,13 +193,14 @@ async function writePage(context: IngestContext, fetch: SourceFetch, events: Lis
   return results.filter((result) => result.results[0]?.changed_at === now).length;
 }
 
-// All events, newest first, 50 a page. The cursor is the next page to read when the budget runs out mid-walk.
+// Every event, 50 a page, sorted by company (8, 3, then 1) and not by date, so every run reads every page (about 36).
+// The cursor is the next page to read when the budget runs out mid-walk.
 async function run(context: IngestContext): Promise<IngestResult> {
   const fetch = withCookieJar(context.fetch);
   const signIn = await fetch(SIGN_IN_URL);
+  await signIn.body?.cancel();
   if (!signIn.ok) throw new Error(`${SOURCE_ID}: the portal sign-in answered HTTP ${signIn.status}`);
   const cursor: Cursor | null = context.cursor === null ? null : JSON.parse(context.cursor);
-  const oldest = context.firstLoad ? null : addDays(centralDate(new Date(context.now)), -RECENT_DAYS);
   let url: string | undefined = cursor?.next ?? FIRST_PAGE_URL;
   let rowsChanged = 0;
   while (url !== undefined) {
@@ -212,14 +210,10 @@ async function run(context: IngestContext): Promise<IngestResult> {
     if (!Array.isArray(rows)) throw new Error(`${SOURCE_ID}: ${url} has no event list`);
     const events = rows.map(toListedEvent);
     rowsChanged += await writePage(context, fetch, events);
-    const reachedOld = oldest !== null && events.some((event) => (portalDay(event.openDate) ?? '9999') < oldest);
-    url = page.dataViewSet?.pagingInfo?.hasNext && !reachedOld ? page.dataViewSet.pagingUrls?.nextPageUrl : undefined;
+    url = page.dataViewSet?.pagingInfo?.hasNext ? page.dataViewSet.pagingUrls?.nextPageUrl : undefined;
+    if (url !== undefined) context.checkpoint?.(JSON.stringify({ next: url } satisfies Cursor));
   }
   return { done: true, cursor: null, rowsChanged };
-}
-
-function addDays(day: string, days: number): string {
-  return new Date(Date.parse(`${day}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 }
 
 export const saintPaulBids: IngestSource = { id: SOURCE_ID, intervalHours: 24, run };

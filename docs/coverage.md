@@ -1,6 +1,6 @@
 # Coverage
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 Which record types MNdex has for each county and major city, by part. Source ids point to
 `sources/registry.yaml`. Discovery updates this after each source.
@@ -37,7 +37,7 @@ Roseau, Sibley, Swift, Todd, Wadena, Watonwan, Beltrami.
 | City        | Bids | Permits | Inspections |
 | ----------- | ---- | ------- | ----------- |
 | Minneapolis | `minneapolis-bids` (eSupplier open events, upcoming list, bid tabulations with every bidder); `connex` (road and utility contracts and awardees) | `minneapolis-permits` (402,744 building, plumbing, mechanical and wrecking permits since 2016-12, daily, with Hennepin PID, contractor, value and status) | `minneapolis-food-inspections` (about 7,500 food business inspections since 2023 with score and each violation, weekly, with Hennepin PID and food license number) |
-| St. Paul    | `saint-paul-bids` (Supplier Portal open and past events for the City and SPRWS, plan holders with awarded status, bid tabulations with every bidder); `connex` (road and utility contracts and awardees) | `saint-paul-permits` (PAULIE: every permit since 1999, daily, with Ramsey PIN, value, contractor and owner); `saint-paul-permits-open-data` (317,968 permits 2015-07 to 2025-06 with contractor names, frozen) |             |
+| St. Paul    | `saint-paul-bids` (stored: every Supplier Portal event, open and past, for the City, the Library and SPRWS; plan holders with awarded status and bid tabulations with every bidder are not loaded yet, T-068); `connex` (road and utility contracts and awardees) | `saint-paul-permits` (PAULIE: every permit since 1999, daily, with Ramsey PIN, value, contractor and owner); `saint-paul-permits-open-data` (317,968 permits 2015-07 to 2025-06 with contractor names, frozen) |             |
 | Rochester   | `rochester-bids` (active RFPs and RFQs from the city page, no awards); `connex` (Public Works contracts and awardees) | `rochester-permits` (monthly spreadsheets of issued permits since 2018, about 1,400 a month, with Olmsted parcel, value, contractor and owner; live status in Accela) |             |
 | Duluth      | `duluth-bids` (needs-human: current and archived bids since 2019 with bid summaries naming every bidder; commercial use needs the city's written permission); `connex` (road and utility contracts and awardees) | `duluth-permits` (needs-human: ePlace search of 242,998 permits with St. Louis County parcel; commercial use needs the city's written permission) |             |
 | Bloomington | `bloomington-bids` (open bids with project number and deadline, recently closed titles; documents on bids&tenders, never fetched); `connex` (road and utility contracts and awardees) | `bloomington-permits` (monthly spreadsheets of issued building permits since 2021, about 150 a month, with address, scope and value; no contractor, owner or parcel; CityView portal behind a CAPTCHA) |             |

@@ -142,7 +142,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
-- [x] T-021 (2026-12-10) `saint-paul-bids` loads every Supplier Portal event (City and SPRWS) into opportunities, with
+- [x] T-021 (2026-12-10) `saint-paul-bids` loads every Supplier Portal event (City, Library and SPRWS) into opportunities, with
       open events' descriptions; the portal needs its SSO servlet called first since about 2026-12-06. Awards and
       tabulations are T-068.
 - [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any

@@ -144,21 +144,6 @@
         },
         "data": [
           {
-            "resourceId": "SourcingEvent[ByCompany](1,9901)",
-            "fields": {
-              "SourcingEvent": { "value": 9901 },
-              "Company": { "value": 1 },
-              "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
-              "EventReference": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
-              "SourcingEventType": { "value": "REQUEST FOR BID" },
-              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Open" },
-              "EventCanceled": { "value": false },
-              "_op_OpenDate_spc_date_cp_": { "value": "20990105" },
-              "CloseDate": { "value": "2099012120000000" },
-              "_op_EventVersionString_spc_translation_cp_": { "value": "9901-0" }
-            }
-          },
-          {
             "resourceId": "SourcingEvent[ByCompany](8,9899)",
             "fields": {
               "SourcingEvent": { "value": 9899 },
@@ -171,6 +156,21 @@
               "_op_OpenDate_spc_date_cp_": { "value": "20981110" },
               "CloseDate": { "value": "2098121520000000" },
               "_op_EventVersionString_spc_translation_cp_": { "value": "9899-1" }
+            }
+          },
+          {
+            "resourceId": "SourcingEvent[ByCompany](1,9901)",
+            "fields": {
+              "SourcingEvent": { "value": 9901 },
+              "Company": { "value": 1 },
+              "Name": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+              "EventReference": { "value": "RFB-PW-EXAMPLE STREET RECONSTRUCTION 2027" },
+              "SourcingEventType": { "value": "REQUEST FOR BID" },
+              "_op_DerivedStatusForSupplier_spc_translation_cp_": { "value": "Open" },
+              "EventCanceled": { "value": false },
+              "_op_OpenDate_spc_date_cp_": { "value": "20990105" },
+              "CloseDate": { "value": "2099012120000000" },
+              "_op_EventVersionString_spc_translation_cp_": { "value": "9901-0" }
             }
           },
           {

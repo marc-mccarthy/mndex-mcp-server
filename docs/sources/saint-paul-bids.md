@@ -89,20 +89,22 @@ PDF for each new finalized event; plan holders for open events daily (awarded st
 ## Ingestion
 
 `src/ingest/saint-paul-bids.ts`, daily: open the session through the SSO servlet, then read the all-events list,
-newest first, 50 events a page (about 36 pages back to the portal's start; 50 events reached back to 2024-08 on
-2026-12-10). The first load reads every page; a daily run stops after the page that reaches events opened over a
-year ago. Each event is upserted into `opportunities` by `<company>-<event>`: `Name` as title, the event number as
+50 events a page (about 36 pages back to the portal's start), every page each run: the list is sorted by company
+(8 SPRWS, 3 Library, then 1 City) and event number, not by date, so the first 50 rows held only SPRWS events back to
+2024-08 on 2026-12-10 and a date cut-off would never reach the City's. Each event is upserted into `opportunities` by
+`<company>-<event>`: `Name` as title, the event number as
 `agency_number`, the name's department (`PW`, `PARKS`, `SPRWS`, `SPPL`), `SourcingEventType` as type (bid, rfp, rfq
 for quotes or qualifications, rfi),
 the supplier status (`Open` open, `Awarded` awarded, `Cancelled` or `EventCanceled` cancelled, `Pending Award`
 closed), `_op_OpenDate_spc_date_cp_` as `posted_at` and `CloseDate` (UTC) as `due_at`, with Saint Paul and Ramsey
 County (27123). Company 1 is `city-saint-paul`, 3 `saint-paul-public-library` and 8
-`saint-paul-regional-water-services`. Three test or training events carry the open date `00000000`, stored as no
-date. A local run on 2026-12-10 stored 1,596 events (1,351 City, 220 SPRWS, 25 Library; 4 open, 1,010 awarded,
+`saint-paul-regional-water-services`. Three cancelled events (two training events and 1-794, an RFP) carry the open date `00000000`, stored
+as no date. A name prefix of three or four letters (`RFB-`, `RFQU-`) comes before the department. A local run on 2026-12-10 stored 1,596 events (1,351 City, 220 SPRWS, 25 Library; 4 open, 1,010 awarded,
 335 closed, 247 cancelled). An open event's summary
 gives the description; once it closes the stored description is kept. Portal pages open only inside a session, so
 the link shown is `stpaulbids.com`. Plan holders (awards) and bid tabulations are not read yet (TODO). An empty page
-(no session) fails the run. The cursor is the next page URL when the budget runs out.
+(no session) fails the run. The cursor is the next page URL when the budget runs out, and each stored page
+checkpoints it, so a failed run resumes there.
 
 ## Join keys
 

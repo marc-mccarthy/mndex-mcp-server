@@ -54,6 +54,12 @@ function fakePortal() {
   return Object.assign(state, { fetch });
 }
 
+const eventFields = (portal: ReturnType<typeof fakePortal>, event: number) => {
+  const row = portal.pages[0].dataViewSet.data.find((candidate) => candidate.fields.SourcingEvent?.value === event);
+  if (row === undefined) throw new Error(`no event ${event} on page 1`);
+  return row.fields;
+};
+
 function context(db: D1Database, fetch: SourceFetch, now: string, extra: Partial<IngestContext> = {}): IngestContext {
   return { db, fetch, now, cursor: null, firstLoad: true, budget: { deadline: Date.now() + 60_000, queriesLeft: 900 }, ...extra };
 }
@@ -97,7 +103,7 @@ describe('saint-paul-bids mapping', () => {
     expect(
       ['REQUEST FOR BID', 'REQUEST FOR PROPOSALS', 'REQUEST FOR QUOTES', 'REQUEST FOR INFORMATION', 'SALE', null].map(solicitationType),
     ).toEqual(['bid', 'rfp', 'rfq', 'rfi', 'other', 'other']);
-    // Live run, 2026-12-10: 20 REQUEST FOR QUALIFICATIONS events, three test or training events dated 00000000,
+    // Live run, 2026-12-10: 20 REQUEST FOR QUALIFICATIONS events, three cancelled events dated 00000000,
     // and Company 3 (the Saint Paul Public Library, RFB-SPPL-...).
     expect(solicitationType('REQUEST FOR QUALIFICATIONS')).toBe('rfq');
     expect(portalDay('00000000')).toBeNull();
@@ -105,6 +111,10 @@ describe('saint-paul-bids mapping', () => {
       fields: { Company: { value: 3 }, SourcingEvent: { value: 1717 }, Name: { value: 'RFB-SPPL-RONDO LIBRARY REMODEL' } },
     });
     expect(toOpportunity(library, null)).toMatchObject({ agency_id: 'saint-paul-public-library', department: 'SPPL' });
+    const quote = toListedEvent({
+      fields: { Company: { value: 1 }, SourcingEvent: { value: 1600 }, Name: { value: 'RFQU-PARKS-TOU GER XIONG MURAL' } },
+    });
+    expect(toOpportunity(quote, null).department).toBe('PARKS');
     const odd = toListedEvent({ fields: { Company: { value: 5 }, SourcingEvent: { value: 7 }, Name: { value: 'Lease of space' } } });
     expect(toOpportunity(odd, null)).toMatchObject({
       agency_id: 'saint-paul-company-5',
@@ -156,7 +166,7 @@ describe('saint-paul-bids', () => {
     const db = createTestDb();
     const portal = fakePortal();
     await saintPaulBids.run(context(db, portal.fetch, NOW));
-    const open = portal.pages[0].dataViewSet.data[0].fields;
+    const open = eventFields(portal, 9901);
     open._op_DerivedStatusForSupplier_spc_translation_cp_ = { value: 'Pending Award' };
     portal.requests.length = 0;
     expect(await saintPaulBids.run(context(db, portal.fetch, LATER))).toEqual({ done: true, cursor: null, rowsChanged: 1 });
@@ -173,20 +183,34 @@ describe('saint-paul-bids', () => {
     });
   });
 
-  it('stops paging on a daily run once a page reaches events opened over a year ago', async () => {
-    const portal = fakePortal();
-    await saintPaulBids.run(context(createTestDb(), portal.fetch, '2099-12-01T15:00:00Z', { firstLoad: false }));
-    expect(portal.requests).not.toContain(NEXT_URL);
-  });
-
-  it('pages on past an event with no open date, and stores nothing from an empty page', async () => {
+  // The list is sorted by company (8 SPRWS, 3 Library, then 1 City), so a page of old SPRWS events comes before
+  // this year's City events (samples/saint-paul-bids/all-events-list.json): every run reads every page.
+  it('reads every page on a daily run too, past a page of events opened years ago', async () => {
     const db = createTestDb();
     const portal = fakePortal();
-    for (const row of portal.pages[0].dataViewSet.data) delete row.fields._op_OpenDate_spc_date_cp_;
-    portal.pages[1].dataViewSet.data = [];
+    for (const row of portal.pages[0].dataViewSet.data) row.fields._op_OpenDate_spc_date_cp_ = { value: '20240808' };
     expect(await saintPaulBids.run(context(db, portal.fetch, '2099-12-01T15:00:00Z', { firstLoad: false }))).toMatchObject({ done: true });
     expect(portal.requests).toContain(NEXT_URL);
+    expect(await rows(db)).toHaveLength(5);
+  });
+
+  it('stores nothing from an empty page', async () => {
+    const db = createTestDb();
+    const portal = fakePortal();
+    portal.pages[1].dataViewSet.data = [];
+    expect(await saintPaulBids.run(context(db, portal.fetch, NOW))).toMatchObject({ done: true });
     expect(await rows(db)).toHaveLength(3);
+  });
+
+  it('checkpoints the next page after each stored page, so a later failure resumes there', async () => {
+    const portal = fakePortal();
+    portal.summaryStatus = 500;
+    eventFields(portal, 9901)._op_DerivedStatusForSupplier_spc_translation_cp_ = { value: 'Awarded' };
+    const checkpoints: string[] = [];
+    await expect(
+      saintPaulBids.run(context(createTestDb(), portal.fetch, NOW, { checkpoint: (cursor) => checkpoints.push(cursor) })),
+    ).rejects.toThrow('answered HTTP 500');
+    expect(checkpoints).toEqual([JSON.stringify({ next: NEXT_URL })]);
   });
 
   it('pauses before a page when the budget is spent and resumes there', async () => {

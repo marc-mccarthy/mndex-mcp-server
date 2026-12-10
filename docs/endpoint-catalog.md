@@ -316,7 +316,7 @@ postback for sorting and "Go to Event", which returned 403. The PDF row stands f
 | Method | Path | Class | Evidence | Tool |
 | ------ | ---- | ----- | -------- | ---- |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD` | `unclear` | sample | `mndex_new_bids`, `mndex_search_bids` |
-| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | `mndex_new_bids`, `mndex_search_bids` |
+| GET    | `https://www.stpaulbids.com/` | `unclear` | sample, capture | not fetched (the link shown with each bid) |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/land/99-2` | `unclear` | sample, capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/menu/XiSupplierHome` | `unclear` | sample, capture | not built |
 | GET    | `https://sms-stpaul-prd.inforcloudsuite.com/fsm/SupplyManagementSupplier/list/SourcingEvent.XiOpenForBid` | `unclear` | sample | not built |
