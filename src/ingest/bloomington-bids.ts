@@ -38,9 +38,13 @@ const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) =>
-      KEPT_COLUMNS.has(column) ? `${column} = COALESCE(excluded.${column}, opportunities.${column})` : `${column} = excluded.${column}`,
-    ).join(', ')}
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => {
+      if (KEPT_COLUMNS.has(column)) return `${column} = COALESCE(excluded.${column}, opportunities.${column})`;
+      // A type read from the bid's page stays when the title alone says nothing (a closed row, a failed page).
+      if (column === 'solicitation_type')
+        return `${column} = CASE WHEN excluded.${column} = 'other' THEN opportunities.${column} ELSE excluded.${column} END`;
+      return `${column} = excluded.${column}`;
+    }).join(', ')}
   RETURNING changed_at`;
 
 export function solicitationType(title: string): Opportunity['solicitation_type'] {
@@ -49,6 +53,12 @@ export function solicitationType(title: string): Opportunity['solicitation_type'
   if (/\bRFI\b|Request for (Information|Developer Interest)\b/i.test(title)) return 'rfi';
   if (/\bbids?\b/i.test(title)) return 'bid';
   return 'other';
+}
+
+// A bid's own page names its type under Request Type ("Request for Quotes"); the list does not.
+export function requestType(html: string): Opportunity['solicitation_type'] {
+  const type = /field-request-type[^>]*>([^<]*)</.exec(html)?.[1];
+  return solicitationType(type ?? '');
 }
 
 // The page marks `2026-12-22T11:00:00Z`, but the value is Central wall-clock time.
@@ -136,6 +146,11 @@ async function run(context: IngestContext): Promise<IngestResult> {
   const response = await context.fetch(LIST_URL);
   if (!response.ok) throw new Error(`${SOURCE_ID}: ${LIST_URL} answered HTTP ${response.status}`);
   const opportunities = parseBidPage(await response.text(), context.now);
+  for (const row of opportunities.values()) {
+    if (row.status_raw !== 'Open' || row.solicitation_type !== 'other' || row.detail_url === null) continue;
+    const page = await context.fetch(row.detail_url);
+    if (page.ok) row.solicitation_type = requestType(await page.text());
+  }
   const statements: D1PreparedStatement[] = [];
   for (const [key, row] of opportunities) {
     const values = COLUMNS.map((column) => row[column]);

@@ -61,10 +61,14 @@ function fakeSite() {
     closed: structuredClone(FIXTURE.recently_closed) as ClosedBid[],
     raw: null as string | null,
     status: 200,
+    details: {} as Record<string, string | number>,
     requests: [] as string[],
   };
   const fetch: SourceFetch = async (url) => {
     state.requests.push(url);
+    const detail = state.details[new URL(url).pathname];
+    if (typeof detail === 'number') return new Response('error', { status: detail });
+    if (detail !== undefined) return new Response(detail);
     if (url !== LIST_URL) throw new Error(`unexpected request ${url}`);
     if (state.status !== 200) return new Response('error', { status: state.status });
     return new Response(state.raw ?? pageHtml(state.open, state.closed));
@@ -132,6 +136,56 @@ describe('bloomington-bids', () => {
       detail_url: 'https://www.bloomingtonmn.gov/fin/bids/99-56-example-ticketing-system',
     });
     expect(await opportunity(db, '/node/99999')).toMatchObject({ title: 'Request for Qualifications Example Panel', agency_number: null });
+  });
+
+  // 26-65 "Request for Quotes" (2026-12-10) has no type in its title; its page says it under Request Type.
+  it("reads an open bid's type from its page when the title has none, and keeps it once the bid closes", async () => {
+    const db = createTestDb();
+    const site = fakeSite();
+    const plow = { title: '99-65 Example Plow Service', path: '/pur/bids/99-65-example-plow' };
+    site.open.push({
+      ...plow,
+      body: 'Plow work.',
+      deadline_datetime: '2099-01-22T11:00:00Z',
+      deadline_text: 'Jan 22',
+      project_number: null,
+    });
+    site.details[plow.path] = '<div class="field field-request-type list-string">\n   Request for Quotes   </div>';
+    await bloomingtonBids.run(context(db, site.fetch, NOW));
+    expect(site.requests).toEqual([LIST_URL, `https://www.bloomingtonmn.gov${plow.path}`]);
+    expect(await opportunity(db, '99-65')).toMatchObject({ status: 'open', solicitation_type: 'rfq' });
+    site.open.pop();
+    site.closed.push(plow);
+    await bloomingtonBids.run(context(db, site.fetch, NEXT_DAY));
+    expect(await opportunity(db, '99-65')).toMatchObject({ status: 'closed', solicitation_type: 'rfq' });
+  });
+
+  it("keeps the title's type when a bid page fails or names no type", async () => {
+    const db = createTestDb();
+    const site = fakeSite();
+    site.open.push(
+      {
+        title: '99-71 Example Fence',
+        path: '/pur/bids/99-71',
+        body: 'Fence.',
+        deadline_datetime: null,
+        deadline_text: null,
+        project_number: null,
+      },
+      {
+        title: '99-72 Example Gate',
+        path: '/pur/bids/99-72',
+        body: 'Gate.',
+        deadline_datetime: null,
+        deadline_text: null,
+        project_number: null,
+      },
+    );
+    site.details['/pur/bids/99-71'] = 503;
+    site.details['/pur/bids/99-72'] = '<p>No request type here.</p>';
+    await bloomingtonBids.run(context(db, site.fetch, NOW));
+    expect(await opportunity(db, '99-71')).toMatchObject({ solicitation_type: 'other' });
+    expect(await opportunity(db, '99-72')).toMatchObject({ solicitation_type: 'other' });
   });
 
   it('registers a daily source', () => {

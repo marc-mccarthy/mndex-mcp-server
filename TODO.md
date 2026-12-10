@@ -107,8 +107,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
       4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
       starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
-- [ ] T-045 @ai `bloomington-bids` sets the type from the title only, so "Request for Quotes" 26-65 is stored as
-      `other`. Read the detail page's Request Type (fall back to the title).
 - [ ] T-046 @ai A Connex bid keeps its city as "City of St. Louis Park" with no county, so a city filter misses it.
       Strip "City of" from the detail city and add `city-st-louis-park` (27053) to Connex's county map.
 - [ ] T-047 @owner Decide whether an answer that has records should still name sources that never finished a load
@@ -161,6 +159,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-045 (2026-12-10) `bloomington-bids` reads an open bid's Request Type from its page when the title names no
+      type, and keeps it once the bid closes.
 - [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature (2026 finds the bills
       stored as 2025).
 - [x] T-043 (2026-12-10) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
