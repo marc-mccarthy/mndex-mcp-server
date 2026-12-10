@@ -107,8 +107,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
       4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
       starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
-- [ ] T-046 @ai A Connex bid keeps its city as "City of St. Louis Park" with no county, so a city filter misses it.
-      Strip "City of" from the detail city and add `city-st-louis-park` (27053) to Connex's county map.
 - [ ] T-047 @owner Decide whether an answer that has records should still name sources that never finished a load
       (today only empty answers do). State contracts, for example, hold only 1995–2013 start dates so far.
 - [ ] T-048 @owner Decide what `mndex_new_bids` "new" means: first seen by MNdex (today; a source's first load shows
@@ -159,6 +157,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-046 (2026-12-10) Connex drops a leading "City of" from a contract's city and maps St. Louis Park to 27053.
 - [x] T-045 (2026-12-10) `bloomington-bids` reads an open bid's Request Type from its page when the title names no
       type, and keeps it once the bid closes.
 - [x] T-044 (2026-12-10) `mndex_bill_hearings` takes either year of a two-year Legislature (2026 finds the bills

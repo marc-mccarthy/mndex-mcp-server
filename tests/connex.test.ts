@@ -282,6 +282,21 @@ describe('connex', () => {
     ]);
   });
 
+  // Connex 71612 (2026-12-10): the contract's own city field reads "City of St. Louis Park".
+  it('drops "City of" from a contract city and knows St. Louis Park is in Hennepin County', async () => {
+    const db = createTestDb();
+    const site = fakeConnex();
+    const detail = (site.contracts['90002'] as { data: Detail }).data;
+    detail.agency = { name: 'City of St. Louis Park' };
+    detail.city = 'City of St. Louis Park';
+    await ingestConnex(context(db, site.fetch, NOW, null));
+    expect(await opportunity(db, '90002')).toMatchObject({
+      agency_id: 'city-st-louis-park',
+      city_name: 'St. Louis Park',
+      county_fips: '27053',
+    });
+  });
+
   it('fills what it can from sparse contracts', async () => {
     const db = createTestDb();
     const site = fakeConnex();

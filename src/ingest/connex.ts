@@ -34,7 +34,11 @@ const CITY_AGENCY_COUNTY: Record<string, string> = {
   'city-rochester': '27109',
   'city-roseville': '27123',
   'city-shoreview': '27123',
+  'city-st-louis-park': '27053',
 };
+
+// A contract or agency city as entered, "City of St. Louis Park" or "Example Township", without the "City of".
+const cityName = (name: string | null | undefined) => (name ? (CITY_AGENCY.exec(name)?.[1] ?? name) : null);
 
 export interface ListRow {
   id: number;
@@ -234,7 +238,7 @@ export function toOpportunity({ row, list }: Listed, detail: Detail | null): Opp
     status_raw: list,
     posted_at: detail?.releaseToPublic ?? null,
     due_at: httpDateToIso(row.bidOpening ?? detail?.bidOpening ?? null),
-    city_name: cleanText(detail?.city) ?? CITY_AGENCY.exec(agencyName ?? '')?.[1] ?? null,
+    city_name: cityName(cleanText(detail?.city)) ?? CITY_AGENCY.exec(agencyName ?? '')?.[1] ?? null,
     county_fips: countyFipsForAgency(agency) ?? CITY_AGENCY_COUNTY[agency ?? ''] ?? null,
     contact: cleanText(detail?.engineerName) ?? cleanText(detail?.ownerName),
     detail_url: `${PAGE_URL}${list}/${row.id}`,
