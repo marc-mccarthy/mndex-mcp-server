@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { appleValleyBids, BASE_URL, SITE, SOURCE_ID } from '../src/ingest/apple-valley-bids.js';
-import { civicPlusBidsSource } from '../src/ingest/civicplus-bids.js';
+import { civicPlusBidsSource, htmlToText, parseBidDetail } from '../src/ingest/civicplus-bids.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { type Detail, detailHtml, type ListRow, listHtml } from './civicplus-html.js';
@@ -123,6 +123,15 @@ describe('apple-valley-bids', () => {
         documents: null,
       }),
     ]);
+  });
+
+  // samples/apple-valley-bids/bid-160.html writes the engineer's address with a script, which is dropped.
+  it('leaves no dangling "or" where a hidden e-mail address was dropped', () => {
+    const page = readFileSync(join(import.meta.dirname, '..', 'samples', 'apple-valley-bids', 'bid-160.html'), 'utf8');
+    const description = htmlToText(parseBidDetail(page).get('Description') ?? '') ?? '';
+    expect(description).toContain('Direct inquiries to the Project Engineer, Jodie Scheidt, at (952)953-2426. No bidder questions');
+    expect(description).not.toMatch(/\b(or|at)\s*\./);
+    expect(description).not.toContain('@');
   });
 
   it('registers a daily source that honors the 10-second crawl delay and skips only the newspaper notices', () => {

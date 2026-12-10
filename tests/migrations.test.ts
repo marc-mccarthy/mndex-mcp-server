@@ -478,6 +478,26 @@ describe('migrations', () => {
     ]);
   });
 
+  it('close the gap a dropped e-mail address left in stored Apple Valley and Shakopee bids in 0027, and nothing else', () => {
+    const { db, migrateRest } = migratedBefore('0027_dropped_address_leftovers.sql');
+    const bid = (source: string, id: string, description: string) =>
+      db
+        .prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+          solicitation_type, status, description) VALUES (?, ?, 'x', 'h', 'x', 'c', 'T', 'bid', 'closed', ?)`)
+        .run(source, id, description);
+    bid('apple-valley-bids', '160', 'Jodie Scheidt, at (952)953-2426 or . No bidder questions.');
+    bid('apple-valley-bids', '159', 'Submit to Kory Reiners electronically at . Bid security.');
+    bid('shakopee-bids', '25', 'Senior Planner at 952-233-9345 or .');
+    bid('blaine-bids', '78', 'Call 952 or . Fine.');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, description, changed_at FROM opportunities ORDER BY id').all()).toEqual([
+      { id: '159', description: 'Submit to Kory Reiners electronically. Bid security.', changed_at: 'c' },
+      { id: '160', description: 'Jodie Scheidt, at (952)953-2426. No bidder questions.', changed_at: 'c' },
+      { id: '25', description: 'Senior Planner at 952-233-9345.', changed_at: 'c' },
+      { id: '78', description: 'Call 952 or . Fine.', changed_at: 'c' },
+    ]);
+  });
+
   it('give stored Blaine permits with no county the one county of the parcels at their address in 0026', () => {
     const { db, migrateRest } = migratedBefore('0026_blaine_permit_counties.sql');
     const parcel = (pin: string, county: string, addressNorm: string, removed: string | null = null) =>

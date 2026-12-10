@@ -62,7 +62,7 @@ describe('shakopee-bids', () => {
       description: [
         'Example Park Improvement Project No. PR-99-001',
         'The City of Shakopee is soliciting bids for the construction of Example Park. Plans will be available January 5, 2099 at www.questcdn.com (Quest project #99999999).',
-        'Questions should be directed to Sam Example, Planner at 952-555-0100 or .',
+        'Questions should be directed to Sam Example, Planner at 952-555-0100.',
       ].join('\n'),
       solicitation_type: 'bid',
       category: null,
@@ -89,7 +89,7 @@ describe('shakopee-bids', () => {
     });
     expect(await opportunity(db, '902')).toMatchObject({
       title: 'Request for Proposals-City of Shakopee Sample Planning Study',
-      description: 'Addendum #1\nThe City of Shakopee requests proposals for a sample planning study. Send questions to .',
+      description: 'Addendum #1\nThe City of Shakopee requests proposals for a sample planning study. Send questions.',
       solicitation_type: 'rfp',
       agency_number: null,
       questcdn_id: null,
@@ -242,6 +242,7 @@ describe('shakopee-bids', () => {
       due_at: '2026-02-05T16:00:00Z',
     });
     expect(row.description).not.toContain('@');
+    expect(row.description).not.toMatch(/\b(or|at)\s*\./);
     expect(JSON.parse(row.documents ?? '[]')).toHaveLength(1);
     expect(toOpportunity(postings?.[0] ?? valleyCrest, '', '2026-12-06T19:00:00Z')).toMatchObject({
       posted_at: '2026-11-18',

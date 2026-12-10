@@ -128,12 +128,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
 - [ ] T-062 @ai Blaine: the export count check is weak on multi-page days (require every page-1 permit number to be in
       the export). Needs a saved real results page in samples/blaine-permits/ first; none is saved today.
-- [ ] T-063 @ai Removing an e-mail address leaves "or ." in some bid descriptions: Apple Valley 159, 160, 164
-      (CivicPlus writes the address with a `document.write` script that `htmlToText` drops) and Shakopee 14, 15, 25
-      (`adText` strips it). Closed CivicPlus bids are not re-read, so stored rows need a fix too.
-
-## Ideas
-
 - [ ] T-027 @ai Measure each table's real size after the first full ingest and compare with the estimates in
       docs/schema/normalized.md (the paid plan includes 5 GB of D1 storage). The partial local load measured 785 MB:
       permits 517 bytes a row, parcels 534, people_index 163, environmental sites 452. A full load should be about
@@ -146,6 +140,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-063a (2026-12-10) A dropped e-mail address no longer leaves "or ." in bid descriptions (CivicPlus
+      `document.write` scripts and Shakopee mailto links); migration 0027 fixed the 6 stored rows.
 - [x] T-061a (2026-12-10) State Register joins an ordinal superscript to its number ("704 S 2nd Street",
       "December 14th", which `DATE` now reads) and reads `eBidDocTM #` as a QuestCDN id; checked on 7 real issues.
 - [x] T-038a (2026-12-10) Burnsville and Moorhead keep the month or post cut short by the budget on the cursor

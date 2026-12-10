@@ -1,6 +1,6 @@
 # Shakopee RFPs and Bids
 
-Created: 2026-12-06 · Last updated: 2026-12-07
+Created: 2026-12-06 · Last updated: 2026-12-10
 
 The City of Shakopee posts its requests for proposals and bids on one page of its Revize CMS website:
 <https://shakopeemn.gov/business_development/rfps_bids.php>. "Non-transportation bids are also published in
@@ -48,7 +48,8 @@ to the bid PDF under `/Documents/Business And Development/RFPs Bids/`, the Quest
 `src/ingest/shakopee-bids.ts`, daily: read the list, fetch every listed posting's detail page (a few dozen pages
 a day at most, so changed ad text and documents are caught), and set `removed_at` when a posting leaves the list.
 A posting is `open` until its closing time passes. The ad text names a city contact with an email; the email is
-dropped, the name and phone are kept as published. Priority 3.
+dropped, with an "or", "at" or "to" it leaves dangling before punctuation ("952-233-9345 or ." reads
+"952-233-9345."), and the name and phone are kept as published. Priority 3.
 
 ## Join keys
 
