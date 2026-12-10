@@ -103,7 +103,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   Moorhead and Rochester permit loaders) saves that cursor even when its run fails for too many skips; `fetch.ts`
   adds the User-Agent, timeout, per-host delay, `cache: 'no-store'` (a Worker's fetch otherwise reads through
   Cloudflare's cache, which served Blaine's reused export URL stale) and one more try, at least 2 seconds later, after a dropped connection; `cookie-jar.ts` wraps it to keep session
-  cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV;
+  cookies across redirects and requests (PeopleSoft and SSO portals); `csv.ts` streams CSV (a `"` opens quotes only as a field's first character);
   `xlsx.ts` reads an xlsx's first sheet with no library (zip through `DecompressionStream`); `pdf.ts` reads the
   positioned text of a report PDF (FlateDecode, object streams, WinAnsi and ToUnicode fonts, simple fonts one byte
   per code; glyph widths split one string's table cells at em-wide gaps, give each string's width and advance the
