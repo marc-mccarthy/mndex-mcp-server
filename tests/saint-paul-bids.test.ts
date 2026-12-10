@@ -249,6 +249,7 @@ describe('saint-paul-bids', () => {
       done: true,
     });
     expect(portal.requests.slice(0, 3)).toEqual([SIGN_IN_URL, stale, FIRST_PAGE_URL]);
+    expect(await rows(db)).toHaveLength(5);
   });
 
   it('fails clearly when the sign-in, a page or a summary fails, or the session did not open', async () => {
