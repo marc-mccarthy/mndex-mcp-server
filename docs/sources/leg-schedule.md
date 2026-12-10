@@ -1,6 +1,6 @@
 # Minnesota Legislature Combined Meeting Calendar
 
-Created: 2026-12-07 · Last updated: 2026-12-07
+Created: 2026-12-07 · Last updated: 2026-12-10
 
 The Legislative Reference Library's combined calendar (`https://www.leg.mn.gov/cal`) lists every House, Senate
 and joint committee meeting and floor session for a day, with each meeting's room, chair, agenda and bills.
@@ -41,9 +41,9 @@ From the day page and `cal_details`:
 | `date`, `time` | date, text | day from `d1`, time from the divider (`8:30 AM`), or "Upon adjournment" style text |
 | `chamber` | text | House, Senate, joint |
 | `committee` | text | `h3` in the card header, linked to the committee home page |
-| `location` | text | `Location: Capitol G3` |
+| `location` | text | `Location: Capitol G3` (House, Senate); joint commissions write `Room: G-3 State Capitol` (`samples/leg-schedule/cal-details-c_2347.html`) |
 | `chair` | text | `Chair: Rep. Dave Pinto` |
-| `agenda` | text | free text with bill numbers, authors and presenters |
+| `agenda` | text | free text with bill numbers, authors and presenters, under an `<h4>Agenda:</h4>` heading, or a bold `Agenda:` on a joint commission |
 | `bills` | list | bill number, author, title, linked to the House, Senate and Revisor bill pages |
 | `media` | url | `lrl.mn.gov/media/file?mtgid=<n>` audio and video |
 

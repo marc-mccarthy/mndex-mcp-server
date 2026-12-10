@@ -107,9 +107,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-041 @ai The alert steps have no time limit: after a source that runs long, up to 25 webhooks (10 s each) and
       4 emails (no timeout) can push a tick past the 15-minute wall limit (true on main before PR #15 too). Stop
       starting a webhook or email when it could end past about 14.5 minutes, and give `email.send` a timeout.
-- [ ] T-043 @ai `leg-schedule` stores no room and no agenda for joint-commission meetings (`c_` ids): their pages say
-      `<b>Room: </b>` and `<b>Agenda:</b>`, while the loader reads only `Location:` and `<h4>Agenda:</h4>`. Accept both,
-      and replace the made-up `c_9904` test page with a real one.
 - [ ] T-044 @ai `mndex_bill_hearings` `session_year` 2026 can never match: the loader stores the year of the bill
       link, which is the first year of the two-year Legislature (2025). Map an even year to the year before and say so
       in the description.
@@ -167,6 +164,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-043 (2026-12-10) `leg-schedule` reads a joint commission's `Room:` and bold `Agenda:` (real page
+      `samples/leg-schedule/cal-details-c_2347.html`); the next daily run fills the stored meetings.
 - [x] T-051 (2026-12-10) Removed the eval's watch items 2 and 3 with `mndex_watch_remove`; the owner's account has no
       watch items, webhook or alert email again (checked independently in production).
 - [x] T-042 (2026-12-10) `mndex_search_bids` uses a due day with no time (an ISO `due_text`, as that day's end) in
