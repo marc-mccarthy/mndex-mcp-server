@@ -5,6 +5,7 @@ import {
   burnsvillePermits,
   burnsvillePermitsSource,
   CRAWL_DELAY_MS,
+  MAX_REPORT_BYTES,
   type MonthReport,
   parseReport,
   REPORTS_PAGE,
@@ -18,7 +19,7 @@ import {
 import { withCookieJar } from '../src/ingest/cookie-jar.js';
 import type { SourceFetch } from '../src/ingest/fetch.js';
 import { readPdfText, textLines } from '../src/ingest/pdf.js';
-import { type Skips, tooManySkipped } from '../src/ingest/skips.js';
+import { BadRecord, type Skips, tooManySkipped } from '../src/ingest/skips.js';
 import type { IngestContext } from '../src/ingest/source.js';
 import { createTestDb } from './d1.js';
 import { type ReportPage, reportPdf } from './pdf-file.js';
@@ -194,6 +195,33 @@ describe('parseReport', () => {
         valuation: '$ 9,800.00',
       },
     ]);
+  });
+
+  // July 2025 (DocumentCenter/View/32167) is 15,349,801 bytes over 26,215 pages; parsing it takes ~490 MB, past a
+  // Worker's 128 MB, and the run died each time it was due.
+  it('skips a report too large to read, from its Content-Length or its size', async () => {
+    let bodyRead = false;
+    const declared: SourceFetch = async () =>
+      new Response(
+        new ReadableStream(
+          {
+            pull() {
+              bodyRead = true;
+            },
+          },
+          { highWaterMark: 0 },
+        ),
+        { headers: { 'Content-Length': String(15_349_801) } },
+      );
+    await expect(readMonth(declared, JANUARY)).rejects.toThrow(BadRecord);
+    await expect(readMonth(declared, JANUARY)).rejects.toThrow(
+      `${SOURCE_ID}: ${JANUARY.url} is 15349801 bytes, more than the ${MAX_REPORT_BYTES} this loader reads`,
+    );
+    expect(bodyRead).toBe(false);
+    const undeclared: SourceFetch = async () => new Response(new Uint8Array(MAX_REPORT_BYTES + 1));
+    await expect(readMonth(undeclared, JANUARY)).rejects.toThrow(
+      `${SOURCE_ID}: ${JANUARY.url} is ${MAX_REPORT_BYTES + 1} bytes, more than the ${MAX_REPORT_BYTES} this loader reads`,
+    );
   });
 
   it('reads a report with a header and no permits', async () => {

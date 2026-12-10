@@ -66,8 +66,8 @@ import { stLouisParkBids } from './st-louis-park-bids.js';
 import { stateRegister } from './state-register.js';
 import { washingtonCountyBids } from './washington-county-bids.js';
 
-// Inside the Cron caller's 15-minute wall limit (src/ingest/runner.ts) and D1's 1,000 queries per invocation, leaving
-// room for the alert steps' uncounted queries (about 92) and a loader's last query past its budget check.
+// Inside the Cron caller's 15-minute wall limit and D1's 1,000 queries per invocation: 850 here, about 92 uncounted
+// alert queries, a few past each budget check and the late retries below (SOURCE_RETRY, STATE_RETRY) stay under 980.
 const TICK_MS = 10 * 60 * 1000;
 const TICK_QUERIES = 850;
 // Held back from the sources while the normalization backfill is unfinished, so a first full load cannot starve it.
@@ -77,6 +77,10 @@ const NO_RESERVE = { ms: 0, queries: 0 };
 // a SELECT and up to 5 batches), unless the tick is already so late that the page could pass the wall limit.
 const BACKFILL_PAGE = { ms: 30 * 1000, queries: 7 };
 const LAST_BACKFILL_PAGE_MS = 13 * 60 * 1000;
+// Under a heavy load D1 refuses writes for minutes: a late write still gets its retries, so a source pauses with its
+// place; saved states and the tick's finish get their own (STATE_RETRY), and alerts still start by about 12 minutes.
+const SOURCE_RETRY = { ms: 12 * 60 * 1000, extraQueries: 3 };
+const STATE_RETRY = { ms: 12 * 60 * 1000, queries: 24 };
 const HOUR_MS = 60 * 60 * 1000;
 // Daily call counts only meter today; older ones hold hashed IPs, so they go after 2 days.
 const USAGE_KEEP_MS = 2 * 24 * HOUR_MS;
@@ -233,6 +237,7 @@ function saveError(db: D1Database, source: IngestSource, message: string, now: D
 
 interface Tick {
   db: D1Database;
+  stateDb: D1Database;
   now: Date;
   budget: Budget;
   fetch: SourceFetch;
@@ -240,7 +245,7 @@ interface Tick {
 
 // Claims, runs and saves one source; throws only when its claim or its outcome cannot be written.
 async function runSource(tick: Tick, source: IngestSource, previous: StateRow | undefined) {
-  const { db, now, budget } = tick;
+  const { db, stateDb, now, budget } = tick;
   await claim(db, source, now);
   budget.queriesLeft -= 1;
   const skips = newSkips();
@@ -262,11 +267,11 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
       }
       throw new Error(tooManyMessage(skips.skipped, skips.checked, skips.first));
     }
-    await saveResult(db, source, result, now, previous, skips);
+    await saveResult(stateDb, source, result, now, previous, skips);
   } catch (error) {
     const message = errorMessage(error);
     console.error(`[mndex] ingest ${source.id} failed: ${message}`);
-    await saveError(db, source, message, now, kept);
+    await saveError(stateDb, source, message, now, kept);
   }
   budget.queriesLeft -= 1;
 }
@@ -293,14 +298,15 @@ export async function logTickLocation(fetch: SourceFetch) {
 }
 
 // One hourly tick: drop expired live_cache rows and old usage counts, run each due source, oldest first, until the
-// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks,
-// email alert digests and re-normalize stored rows with what is left of the budget, plus BACKFILL_RESERVE, which the
-// sources leave while that backfill is unfinished. Every D1 call retries an overload (retryingDb).
+// budget is spent or a source's state cannot be saved, then mark the tick finished, push alerts to customer webhooks
+// and email alert digests, and re-normalize stored rows with what is left of the budget,
+// plus BACKFILL_RESERVE, which the sources leave while that backfill is unfinished. Every D1 call retries an overload.
 export async function runIngest(env: Env, now: Date, sources: IngestSource[] = SOURCES, fetch: SourceFetch = createSourceFetch(env)) {
   const start = Date.now();
   const budget: Budget = { deadline: start + TICK_MS, queriesLeft: TICK_QUERIES };
   await logTickLocation(fetch);
-  const db = retryingDb(env.DB, budget);
+  const db = retryingDb(env.DB, budget, { until: start + SOURCE_RETRY.ms, extraQueries: SOURCE_RETRY.extraQueries });
+  const stateDb = retryingDb(env.DB, { deadline: start + STATE_RETRY.ms, queriesLeft: STATE_RETRY.queries });
   const nowIso = isoSeconds(now);
   await db.prepare('DELETE FROM live_cache WHERE expires_at < ?').bind(nowIso).run();
   await db
@@ -314,7 +320,7 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
   budget.queriesLeft -= 4 + reserve.queries;
   budget.deadline -= reserve.ms;
   const states = new Map(results.map((row) => [row.source_id, row]));
-  const tick: Tick = { db, now, budget, fetch };
+  const tick: Tick = { db, stateDb, now, budget, fetch };
   for (const source of dueSources(sources, states, nowIso)) {
     if (!hasBudget(budget)) break;
     try {
@@ -326,9 +332,11 @@ export async function runIngest(env: Env, now: Date, sources: IngestSource[] = S
     }
   }
   // Rows of sources cut short are stamped with this tick's start and already stored, so the alerts watermark holds.
-  await lastStep('mark the tick finished', () => recordFinishedTick(db, nowIso));
-  await lastStep('push alerts', () => pushAlerts(db));
-  await lastStep('email alerts', () => emailAlerts({ ...env, DB: db }));
+  await lastStep('mark the tick finished', () => recordFinishedTick(stateDb, nowIso));
+  // Alerts retry only within the budget, as before the late retries, so they cannot stretch the tick further.
+  const alertsDb = retryingDb(env.DB, budget);
+  await lastStep('push alerts', () => pushAlerts(alertsDb));
+  await lastStep('email alerts', () => emailAlerts({ ...env, DB: alertsDb }));
   budget.queriesLeft += reserve.queries;
   budget.deadline += reserve.ms;
   if (reserve === BACKFILL_RESERVE && Date.now() < start + LAST_BACKFILL_PAGE_MS) {

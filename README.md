@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-09
+Created: 2026-11-29 · Last updated: 2026-12-10
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -115,8 +115,9 @@ long (unless the tick is already 13 minutes in). Each source then waits its own
 interval (daily to quarterly). A source that fails waits 6 hours (or its interval, if shorter) before
 the next try, and a site that blocks MNdex is never worked around. Each source is set to that wait before it starts,
 so one that crashes a tick, or whose result cannot be saved, also waits instead of blocking every later tick. When
-the database says it is overloaded, the load waits 10, 20, then 40 seconds and tries again; if it is still
-overloaded, that source fails. If a source's result or error cannot be saved, the tick starts no more sources but
+the database says it is overloaded, the load waits 10, 20, then 40 seconds and tries again (a source's last write may
+still start a retry up to 12 minutes into the tick, and so may its saved status); if it is still overloaded, that
+source fails. If a source's result or error cannot be saved, the tick starts no more sources but
 still marks itself finished and sends alerts. The bulk-file, parcel-layer, permit-report and
 Accela-search loaders (DLI licenses, both parcel layers, health facilities, Anoka County, Connex, Bloomington,
 Burnsville, Moorhead and Rochester permits, Maplewood, Roseville and Rochester Accela) skip and count a record they

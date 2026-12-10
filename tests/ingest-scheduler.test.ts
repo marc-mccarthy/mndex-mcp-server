@@ -553,6 +553,43 @@ describe('runIngest', () => {
     expect(next.run).toHaveBeenCalledOnce();
   });
 
+  // Production, 2026-12-10 06:10 UTC: D1 refused rochester-permits' last write and then its state, so the run lost the
+  // place of 76,908 stored permits and the tick was never marked finished.
+  it('lets a source finish a write D1 refuses just before the deadline, and keeps its place', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let overloads = 1;
+    const env = { DB: createOverloadableDb((sql) => sql.includes('INSERT INTO live_cache') && overloads-- > 0) } as Env;
+    const late = source('late', async (context) => {
+      vi.setSystemTime(context.budget.deadline - 3000);
+      await context.db.prepare("INSERT INTO live_cache VALUES ('k', '{}', '2026-12-07T00:00:00Z')").run();
+      return { done: false, cursor: 'next', rowsChanged: 1 };
+    });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await Promise.all([runIngest(env, NOW, [late], noFetch), vi.runAllTimersAsync()]);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([{ source_id: 'late', cursor: 'next', last_error: null, in_pass: 1 }]);
+  });
+
+  it('saves a source result and finishes the tick while D1 is overloaded, even with the budget spent', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let overloads = 2;
+    const env = {
+      DB: createOverloadableDb(
+        (sql) => (sql.includes('last_success_at, last_error, rows_changed') || sql.includes('INSERT INTO ingest_ticks')) && overloads-- > 0,
+      ),
+    } as Env;
+    const spent = source('spent', async (context) => {
+      context.budget.queriesLeft = 0;
+      vi.setSystemTime(context.budget.deadline);
+      return { done: false, cursor: 'next', rowsChanged: 0 };
+    });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await Promise.all([runIngest(env, NOW, [spent], noFetch), vi.runAllTimersAsync()]);
+    log.mockRestore();
+    expect(await state(env)).toMatchObject([{ source_id: 'spent', cursor: 'next', last_error: null, in_pass: 1 }]);
+    expect(await env.DB.prepare('SELECT finished_tick_at FROM ingest_ticks').first('finished_tick_at')).toBe('2026-12-06T15:00:00Z');
+  });
+
   it('re-normalizes stored rows last, with what is left of the tick budget', async () => {
     const env = { DB: createTestDb() } as Env;
     await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
@@ -666,6 +703,24 @@ describe('runIngest', () => {
     ]);
     log.mockRestore();
     expect(send).toHaveBeenCalledOnce();
+  });
+
+  // Webhooks take up to 10 s each, so alerts must not also wait on D1 retries past the deadline.
+  it('gives the alert steps no retries past the deadline', async () => {
+    vi.useFakeTimers({ now: NOW });
+    let webhookQueries = 0;
+    const env = {
+      DB: createOverloadableDb((sql) => sql.includes('webhook_url, webhook_secret') && ++webhookQueries > 0),
+    } as Env;
+    const slow = source('slow', async (context) => {
+      vi.setSystemTime(context.budget.deadline + 30_000);
+      return { done: true, cursor: null, rowsChanged: 0 };
+    });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await Promise.all([runIngest(env, NOW, [slow], noFetch), vi.runAllTimersAsync()]);
+    expect(failures(log)).toEqual([`[mndex] ingest could not push alerts: ${D1_OVERLOAD}`]);
+    log.mockRestore();
+    expect(webhookQueries).toBe(1);
   });
 
   it('waits out a D1 overload and finishes the source', async () => {

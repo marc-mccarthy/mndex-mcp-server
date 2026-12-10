@@ -198,8 +198,22 @@ export async function readReportsPage(fetch: SourceFetch): Promise<MonthReport[]
   return reportLinks(await (await get(fetch, REPORTS_PAGE)).text());
 }
 
+// A month is 30 to 60 KB; July 2025 is 15 MB over 26,215 pages and takes ~490 MB to parse, past a Worker's 128 MB.
+export const MAX_REPORT_BYTES = 2_000_000;
+
+function tooLarge(url: string, size: number): BadRecord {
+  return new BadRecord(`${SOURCE_ID}: ${url} is ${size} bytes, more than the ${MAX_REPORT_BYTES} this loader reads`);
+}
+
 export async function readMonth(fetch: SourceFetch, report: MonthReport, holder: { skips?: Skips } = {}): Promise<PermitRow[]> {
-  const bytes = new Uint8Array(await (await get(fetch, report.url)).arrayBuffer());
+  const response = await get(fetch, report.url);
+  const declared = Number(response.headers.get('Content-Length') ?? 0);
+  if (declared > MAX_REPORT_BYTES) {
+    await response.body?.cancel();
+    throw tooLarge(report.url, declared);
+  }
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length > MAX_REPORT_BYTES) throw tooLarge(report.url, bytes.length);
   return readEach(holder, parseReport(textLines(await readPdfText(bytes)), report.url), toPermit);
 }
 

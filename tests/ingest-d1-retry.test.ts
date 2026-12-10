@@ -103,4 +103,30 @@ describe('retryingDb', () => {
     await failed;
     expect(late.calls).toEqual([0, 10_000]);
   });
+
+  // Production, 2026-12-10 06:10 UTC: rochester-permits' last write hit an overload 3 s before the deadline, failed,
+  // and the run lost the place of the 76,908 permits it had stored.
+  it('keeps retrying past the deadline until the time it is given, when the budget still has queries', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const late = overloadedFor(2);
+    const run = retryingDb(late.db, { deadline: 25_000, queriesLeft: 100 }, { until: 100_000, extraQueries: 0 })
+      .prepare('SELECT * FROM items')
+      .all();
+    const failed = expect(run).rejects.toThrow('no such table');
+    await vi.runAllTimersAsync();
+    await failed;
+    expect(late.calls).toEqual([0, 10_000, 30_000]);
+  });
+
+  it('lets a late write retry a few times past the query budget, and no further', async () => {
+    vi.useFakeTimers({ now: 0 });
+    const spent = overloadedFor(9);
+    const left: Budget = { deadline: 1_000_000, queriesLeft: 0 };
+    const run = retryingDb(spent.db, left, { until: 1_000_000, extraQueries: 2 }).prepare('SELECT * FROM items').all();
+    const failed = expect(run).rejects.toThrow(D1_OVERLOAD);
+    await vi.runAllTimersAsync();
+    await failed;
+    expect(spent.calls).toEqual([0, 10_000, 30_000]);
+    expect(left.queriesLeft).toBe(-2);
+  });
 });
