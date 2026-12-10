@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-064
+Next ID: T-066
 
 ## Launch (owner)
 
@@ -131,6 +131,11 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       the export), and the milestone "Issued - 180 Day Extension" maps to `other`.
 - [ ] T-063 @ai Text clean-up seen in the eval: removing an e-mail address leaves "or ." in some bid descriptions
       (q004), and some license contacts are the source's mask "*******" (q066); show neither as a value.
+- [ ] T-064 @ai `emailAlerts` allows 10 seconds per send but the `EMAIL` binding's `send` has no timeout of its own,
+      so a hung send can still run past 14.5 minutes (T-041). Race each send against a timer. Email is off in
+      production until T-029.
+- [ ] T-065 @ai Test leftovers from PR #16's checks: a Bloomington bids test name still describes the old regex,
+      and the migration 0022 test has no non-Connex "City of" row to show other sources are left alone.
 
 ## Ideas
 
