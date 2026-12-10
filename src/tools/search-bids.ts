@@ -28,7 +28,8 @@ export const searchBidsInput = fromJsonSchema<SearchBidsArgs>({
 });
 
 const OFFSET = /^\d{1,9}$/;
-// A bid due on a day with no time keeps the day in due_text (Dakota, Brooklyn Park, Eagan); it counts as that day's end.
+// A bid due on a day with no time keeps the day in due_text (Dakota, Brooklyn Park, Eagan, Rochester, Minnetonka); it
+// counts as 23:59:59 UTC that day.
 const DUE = `coalesce(due_at, CASE WHEN due_text GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN due_text || 'T23:59:59Z' END)`;
 
 function searchQuery(args: SearchBidsArgs) {
