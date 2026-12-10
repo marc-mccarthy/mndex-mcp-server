@@ -478,6 +478,32 @@ describe('migrations', () => {
     ]);
   });
 
+  it('give stored Connex bids of the newly mapped cities their county in 0025, and nothing else', () => {
+    const { db, migrateRest } = migratedBefore('0025_connex_city_counties.sql');
+    const bid = (source: string, id: string, agency: string, county: string | null = null) =>
+      db
+        .prepare(`INSERT INTO opportunities (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, title,
+          solicitation_type, status, agency_id, county_fips) VALUES (?, ?, 'x', 'h', 'x', 'c', 'T', 'bid', 'awarded', ?, ?)`)
+        .run(source, id, agency, county);
+    bid('connex', 'a', 'city-new-ulm');
+    bid('connex', 'b', 'city-st-paul');
+    bid('connex', 'c', 'city-coon-rapids');
+    bid('connex', 'd', 'city-northfield');
+    bid('connex', 'e', 'srf-consultant');
+    bid('connex', 'f', 'city-maple-grove', '27999');
+    bid('blaine-bids', 'g', 'city-robbinsdale');
+    migrateRest();
+    expect(db.prepare('SELECT source_record_id AS id, county_fips, changed_at FROM opportunities ORDER BY id').all()).toEqual([
+      { id: 'a', county_fips: '27015', changed_at: 'c' },
+      { id: 'b', county_fips: '27123', changed_at: 'c' },
+      { id: 'c', county_fips: '27003', changed_at: 'c' },
+      { id: 'd', county_fips: null, changed_at: 'c' },
+      { id: 'e', county_fips: null, changed_at: 'c' },
+      { id: 'f', county_fips: '27999', changed_at: 'c' },
+      { id: 'g', county_fips: null, changed_at: 'c' },
+    ]);
+  });
+
   it('delete only the masked Saint Paul permit contacts in 0024', () => {
     const { db, migrateRest } = migratedBefore('0024_masked_permit_contacts.sql');
     const permit = (source: string) =>

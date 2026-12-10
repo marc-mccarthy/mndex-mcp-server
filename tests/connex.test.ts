@@ -297,6 +297,26 @@ describe('connex', () => {
     });
   });
 
+  // Production, 2026-12-10: 19 awarded bids of these seven cities had no county.
+  it('knows the county of each single-county city with Connex awards', async () => {
+    const cities: [string, string][] = [
+      ['City of New Ulm', '27015'],
+      ['City of Maple Grove', '27053'],
+      ['City of Robbinsdale', '27053'],
+      ['City of Coon Rapids', '27003'],
+      ['City of Grand Rapids', '27061'],
+      ['City of St. Paul', '27123'],
+      ['City of Marshall', '27083'],
+    ];
+    for (const [name, county] of cities) {
+      const db = createTestDb();
+      const site = fakeConnex();
+      (site.contracts['90002'] as { data: Detail }).data.agency = { name };
+      await ingestConnex(context(db, site.fetch, NOW, null));
+      expect(await opportunity(db, '90002')).toMatchObject({ county_fips: county });
+    }
+  });
+
   it('fills what it can from sparse contracts', async () => {
     const db = createTestDb();
     const site = fakeConnex();

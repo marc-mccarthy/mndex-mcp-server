@@ -116,8 +116,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       normalization change.
 - [ ] T-056 @owner Decide whether a run that dies should show in `mndex_status` (a "run started at ... has not
       finished" mark was tried in PR #15 and removed: it made running sources look failed).
-- [ ] T-058 @ai 91 Connex bids had no county on 2026-12-10 (about 86 after migration 0022; consultants and
-      unmapped agencies); map the agencies that have one.
+- [ ] T-058 @owner Connex: Northfield lies in Rice and Dakota counties; store Rice (27131, its main county, as
+      `blaine-bids` does for Blaine) for its 8 bids, or leave them without a county? Consultants (59 bids) have none.
+      Also: Connex names Saint Paul `city-st-paul`, the Saint Paul loaders `city-saint-paul`.
 - [ ] T-059 @ai St. Cloud permits and most Blaine permits have no `county_fips`; fill it from a parcel match on
       `address_norm` rather than a fixed county.
 - [ ] T-060 @ai Cottage Grove licenses: "Fees Paid" maps to `pending` (358 of 400), and Saint Paul and Cottage Grove
@@ -144,6 +145,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-058a (2026-12-10) Connex maps Coon Rapids, Grand Rapids, Maple Grove, Marshall, New Ulm, Robbinsdale and
+      St. Paul to their county; migration 0025 filled the 19 stored bids.
 - [x] T-063b (2026-12-10) EnerGov permit contacts named only by a mask ("*******", 12 Saint Paul rows, q066) are
       dropped; migration 0024 deleted the stored ones.
 - [x] T-057 (2026-12-10) A loader may checkpoint a cursor it could pause on; a run that then fails saves the last
