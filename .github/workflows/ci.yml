@@ -5,7 +5,7 @@ name: CI
 # after a value in its 1Password item changes.
 on:
   push:
-    branches: ["**"]
+    branches: ["**", "!dependabot/**"]
   pull_request:
   workflow_dispatch:
 
