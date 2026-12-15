@@ -22,15 +22,13 @@ export const CLOUDFLARE_SETTINGS = [
   'OBSERVABILITY_LOGS_PERSIST',
   'OBSERVABILITY_INVOCATION_LOGS',
   'OBSERVABILITY_TRACES_ENABLED',
+  'CRON_SCHEDULE',
   'SOURCE_REQUEST_DELAY_MS',
   'SOURCE_USER_AGENT',
 ];
 
 // Uploaded as Worker secrets, never as vars: wrangler prints a var's value in its binding table, and op run masks only a whole match.
 export const WORKER_SECRETS = ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'];
-
-// Hourly: each tick runs the sources whose own schedule is due (src/ingest/scheduler.ts).
-export const INGEST_CRON = '0 * * * *';
 
 // The Durable Object each tick runs in (src/ingest/runner.ts). `exports` declares a new SQLite-backed class; wrangler
 // refuses it together with the legacy `migrations` array.
@@ -90,7 +88,7 @@ export function buildConfig(env, root = ROOT) {
     kv_namespaces: [{ binding: 'OAUTH_KV', id: env.OAUTH_KV_NAMESPACE_ID }],
     ...INGEST_RUNNER,
     limits: { cpu_ms: CPU_MS },
-    triggers: { crons: [INGEST_CRON] },
+    triggers: { crons: [env.CRON_SCHEDULE.trim()] },
     vars: {
       SOURCE_REQUEST_DELAY_MS: delay(env, 'SOURCE_REQUEST_DELAY_MS'),
       SOURCE_USER_AGENT: env.SOURCE_USER_AGENT.trim(),

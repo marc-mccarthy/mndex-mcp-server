@@ -20,7 +20,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
 - `src/worker.ts`: the Worker entry; `/oauth/*` and `/.well-known/oauth-*` go to `src/billing/oauth.ts`; `/mcp` and
   `/mcp/k/<key>` resolve the caller and go to a per-request MCP
   handler with that caller's `Access` (caller, meter, upgrade link), `/stripe/webhook`, `/welcome`, `/signup` and `/billing` go to
-  `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the hourly Cron Trigger hands the tick to the `IngestRunner` Durable Object
+  `src/billing/`, `/`, `/terms` and `/privacy` to `src/pages/public.ts`, any other path is 404, and the Cron Trigger (`CRON_SCHEDULE`: hourly live, daily on dev) hands the tick to the `IngestRunner` Durable Object
   (`src/ingest/runner.ts`, binding `INGEST_RUNNER`) in the `us` jurisdiction, by RPC, so the ingest runs only in US data
   centers with a 5-minute CPU limit (`limits.cpu_ms`); it skips a tick while the last one still runs, and the local
   configs set `INGEST_JURISDICTION=none` because workerd has no jurisdictions.
