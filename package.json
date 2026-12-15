@@ -33,6 +33,7 @@
     "eval": "node scripts/eval.mjs",
     "worker:dev": "op run --env-file=app.env -- node scripts/wrangler.mjs dev",
     "worker:deploy": "op run --env-file=app.env -- node scripts/wrangler.mjs deploy",
+    "worker:deploy:dev": "op run --env-file=app.dev.env -- node scripts/wrangler.mjs deploy",
     "worker:tail": "op run --env-file=app.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
   },
   "dependencies": {

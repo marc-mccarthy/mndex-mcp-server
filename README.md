@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-10
+Created: 2026-11-29 · Last updated: 2026-12-15
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -76,6 +76,15 @@ the same from your Mac (one Touch ID for 1Password).
 - Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
   changes the code only, never the D1 schema, so migrations must only add tables and columns.
 
+### Dev copy
+
+The dev copy is a separate Worker, `mndex-mcp-server-dev`, at
+`https://mndex-mcp-server-dev.theory-of-mars.workers.dev/mcp`, with its own D1, KV and Durable Object, and the same
+sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read through `app.dev.env` (same keys as
+`app.env`). Feature pull requests target `develop`; each push to `develop` deploys the dev copy the same way and
+smoke-tests it at the repository variable `DEV_MCP_URL`. `develop` then merges to `main` for production.
+`pnpm worker:deploy:dev` deploys it from your Mac.
+
 ### Check health
 
 You hear about problems by email, through GitHub:
@@ -103,7 +112,8 @@ By hand:
 
 ### The hourly load
 
-A Cron Trigger runs every hour and hands the tick to a Durable Object restricted to the United States, so the sources
+The Cron Trigger is set by `CRON_SCHEDULE` in each 1Password item: hourly (`0 * * * *`) in production, daily at 09:00
+UTC (`0 9 * * *`) on the dev copy. Each run hands the tick to a Durable Object restricted to the United States, so the sources
 are always fetched from US data centers (a tick that ran in Singapore or Paris was refused or timed out by several city
 sites); a tick may use up to 5 minutes of CPU. Each tick logs the data center it ran in. Each tick loads the sources that are due, oldest first, for at most 10 minutes and
 850 database queries; a big source resumes from its saved cursor on the next tick, after the due sources that are not
