@@ -224,10 +224,10 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex MCP Server` vault;
   token kept in `Private/MNdex MCP Server 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
   (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
-  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Each push to `develop`
-  (or "Run workflow" on `develop`) deploys the dev copy the same way with `app.dev.env` and smoke-tests the repo
+  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Each push to any other
+  branch (or "Run workflow" on it) deploys the dev copy the same way with `app.dev.env` and smoke-tests the repo
   variable `DEV_MCP_URL`: Worker `mndex-mcp-server-dev`, D1 `mndex-mcp-server-dev`, KV `mndex-mcp-server-dev-oauth`,
-  1Password item `MNdex MCP Server Dev`. Feature PRs target `develop`; `develop` merges to `main`. Migrations run before
+  1Password item `MNdex MCP Server Dev`. Branches share the one dev copy; feature PRs target `main`. Migrations run before
   the new code and a rollback changes code only, so a migration must only add to the schema. GitHub Actions may not open
   pull requests in this repo, so no workflow does; Dependabot updates the pinned actions weekly.
 - `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
