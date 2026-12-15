@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-12-06 · Last updated: 2026-12-10
+Created: 2026-12-06 · Last updated: 2026-12-15
 
 Minnesota public records MCP server. A Cloudflare Worker serves MCP over Streamable HTTP at `/mcp`
 and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to this file.
@@ -211,6 +211,7 @@ pnpm local:serve                       # serve the local:live data at 127.0.0.1:
 pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
 pnpm worker:dev                        # local Worker, production settings, migrated local D1 with no data (op run)
 pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
+pnpm worker:deploy:dev                 # the same for the dev copy, through app.dev.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
 pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVAL_API_KEY
@@ -223,7 +224,10 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex MCP Server` vault;
   token kept in `Private/MNdex MCP Server 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
   (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
-  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Migrations run before
+  `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Each push to `develop`
+  (or "Run workflow" on `develop`) deploys the dev copy the same way with `app.dev.env` and smoke-tests the repo
+  variable `DEV_MCP_URL`: Worker `mndex-mcp-server-dev`, D1 `mndex-mcp-server-dev`, KV `mndex-mcp-server-dev-oauth`,
+  1Password item `MNdex MCP Server Dev`. Feature PRs target `develop`; `develop` merges to `main`. Migrations run before
   the new code and a rollback changes code only, so a migration must only add to the schema. GitHub Actions may not open
   pull requests in this repo, so no workflow does; Dependabot updates the pinned actions weekly.
 - `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every

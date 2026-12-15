@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-10
+Created: 2026-11-29 · Last updated: 2026-12-15
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -75,6 +75,15 @@ the same from your Mac (one Touch ID for 1Password).
   the last run.
 - Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
   changes the code only, never the D1 schema, so migrations must only add tables and columns.
+
+### Dev copy
+
+The dev copy is a separate Worker, `mndex-mcp-server-dev`, at
+`https://mndex-mcp-server-dev.theory-of-mars.workers.dev/mcp`, with its own D1, KV and Durable Object, and the same
+sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read through `app.dev.env` (same keys as
+`app.env`). Feature pull requests target `develop`; each push to `develop` deploys the dev copy the same way and
+smoke-tests it at the repository variable `DEV_MCP_URL`. `develop` then merges to `main` for production.
+`pnpm worker:deploy:dev` deploys it from your Mac.
 
 ### Check health
 
