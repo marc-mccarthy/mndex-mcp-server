@@ -26,12 +26,12 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 
 ### Connect
 
-| Client                      | How                                                                                                                                                                                                                                             |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client                      | How                                                                                                                                                                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
 | Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
 | Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
-| Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                               |
+| Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                  |
 
 ### Tools
 
