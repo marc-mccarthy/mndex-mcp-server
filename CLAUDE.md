@@ -223,7 +223,7 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   workflow" on `main`) then deploys: `op run` with the repo secret
   `OP_SERVICE_ACCOUNT_TOKEN` (1Password service account "MNdex MCP Server", read-only on the `MNdex MCP Server` vault;
   token kept in `Private/MNdex MCP Server 1Pass SA Token`), then `pnpm prod:smoke` (up to 12 tries) against the repo variable `MCP_URL`
-  (`https://mndex-mcp-server.theory-of-mars.workers.dev/mcp`). The Worker is `mndex-mcp-server` on the account's
+  (`https://mndex-mcp-server.mccorlabs.com/mcp`). The Worker is `mndex-mcp-server` on the account's
   `theory-of-mars.workers.dev` subdomain; D1 `mndex-mcp-server`; KV `mndex-mcp-server-oauth`. Each push to any other
   branch (or "Run workflow" on it) deploys the dev copy the same way with `app.dev.env` and smoke-tests the repo
   variable `DEV_MCP_URL`: Worker `mndex-mcp-server-dev`, D1 `mndex-mcp-server-dev`, KV `mndex-mcp-server-dev-oauth`,

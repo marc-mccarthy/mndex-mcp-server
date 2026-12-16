@@ -7,7 +7,7 @@ public data into its own database on a schedule and answers questions about it t
 and trades (bids, licenses, permits, parcels, inspections), Minnesota businesses (business licenses, state
 contracts and payments), and all things Minnesota (meetings, roads, schools, transit, water quality).
 
-Production: `https://mndex-mcp-server.theory-of-mars.workers.dev` (home page with plans, sources and their as-of
+Production: `https://mndex-mcp-server.mccorlabs.com` (home page with plans, sources and their as-of
 dates). Open work is in `TODO.md`; sources that wait on a free key, a form or permission are in
 `docs/access-options.md`.
 
@@ -28,9 +28,9 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 
 | Client                      | How                                                                                                                                                                                                                                             |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
-| Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.theory-of-mars.workers.dev/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
-| Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.theory-of-mars.workers.dev/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
+| claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
+| Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
+| Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
 | Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                               |
 
 ### Tools
@@ -79,7 +79,7 @@ the same from your Mac (one Touch ID for 1Password).
 ### Dev copy
 
 The dev copy is a separate Worker, `mndex-mcp-server-dev`, at
-`https://mndex-mcp-server-dev.theory-of-mars.workers.dev/mcp`, with its own D1, KV and Durable Object, and the same
+`https://dev.mndex-mcp-server.mccorlabs.com/mcp`, with its own D1, KV and Durable Object, and the same
 sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read through `app.dev.env` (same keys as
 `app.env`). Each push to any branch except `main` deploys the dev copy the same way and smoke-tests it at the
 repository variable `DEV_MCP_URL`; branches share the one dev copy. Merging to `main` deploys production.
@@ -98,9 +98,9 @@ You hear about problems by email, through GitHub:
 
 By hand:
 
-- `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:health <file>`: the daily check, with its
+- `MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp pnpm prod:health <file>`: the daily check, with its
   report written to `<file>`.
-- `MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp pnpm prod:smoke`: home page, a bad key is a 401,
+- `MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp pnpm prod:smoke`: home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
 - `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, whether
   it is partway through a pass, next due time, skipped records and last error. The home page shows each source's as-of date.
@@ -182,7 +182,7 @@ MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.j
 Against production, take the key from the `OWNER_API_KEY` field of the `MNdex MCP Server` 1Password item:
 
 ```sh
-MCP_URL=https://mndex-mcp-server.theory-of-mars.workers.dev/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server/OWNER_API_KEY')" \
+MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server/OWNER_API_KEY')" \
   pnpm eval evals/questions.json evals/results/production.json
 ```
 

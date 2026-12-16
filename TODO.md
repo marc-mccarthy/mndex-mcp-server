@@ -26,12 +26,12 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 
 - [ ] T-001 @owner Create the Stripe account, the Pro and Business products (monthly prices with lookup keys
       `pro` and `business`) and their Payment Links (success URL
-      `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
+      `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
       URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`. Not needed for the Free plan to go live.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
       `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server` 1Password item (they exist, empty); the next deploy uploads them.
       after T-001
-- [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+- [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
 - [ ] T-031 @owner In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and

@@ -150,14 +150,14 @@ Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp
 
 1. Create the Stripe account, the Pro and Business products (each monthly price with lookup key `pro` or
    `business`), and their Payment Links (success URL
-   `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
+   `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
    key and webhook secret in the `MNdex MCP Server` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
    URLs in `app.env`; each deploy uploads the two secrets.
 2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
    worker:deploy` does the same from your Mac.)
 3. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
    save the default configuration (`/billing` fails until one exists).
-4. Add the Stripe webhook endpoint `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+4. Add the Stripe webhook endpoint `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
    (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
    `customer.subscription.deleted`.
 5. To switch on email alerts, onboard a domain in Cloudflare Email Service and set `EMAIL_FROM` in `app.env` (for
