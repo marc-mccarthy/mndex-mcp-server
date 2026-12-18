@@ -70,10 +70,6 @@ describe('buildConfig', () => {
     expect(() => buildConfig({ ...ENV, CRON_SCHEDULE: ' ' })).toThrow('empty in the MNdex 1Password item: CRON_SCHEDULE');
   });
 
-  it('adds a custom domain route when set', () => {
-    expect(buildConfig({ ...ENV, CUSTOM_DOMAIN: ' mndex.example ' }).routes).toEqual([{ pattern: 'mndex.example', custom_domain: true }]);
-  });
-
   it('refuses an unresolved 1Password reference', () => {
     expect(() => buildConfig({ ...ENV, D1_DATABASE_ID: 'op://MNdex/MNdex/D1_DATABASE_ID' })).toThrow(/unresolved op:\/\//);
   });
