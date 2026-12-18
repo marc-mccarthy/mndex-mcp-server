@@ -114,7 +114,6 @@ export function buildConfig(env, root = ROOT) {
     config.send_email = [{ name: 'EMAIL' }];
     config.vars.EMAIL_FROM = emailFrom;
   }
-  if (env.CUSTOM_DOMAIN?.trim()) config.routes = [{ pattern: env.CUSTOM_DOMAIN.trim(), custom_domain: true }];
   return config;
 }
 
