@@ -137,9 +137,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       4 to 5 GB: under D1's 10 GB cap, near the 5 GB included ($0.75 per GB a month above it). Recheck after the
       first full production load.
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
-- [ ] T-029 @owner Pick a custom domain for MNdex and add it to Cloudflare. workers.dev works for the MCP server,
-      but email alerts (T-023) need a domain on Cloudflare DNS to send from; the account has none today. Then onboard
-      it in Cloudflare Email Service and set `EMAIL_FROM` (for example `alerts@<domain>`) in `app.env`.
+- [ ] T-029 @owner Turn on email alerts (T-023). `mccorlabs.com` is on Cloudflare DNS and the MCP server answers at
+      `mndex-mcp-server.mccorlabs.com`. Onboard the domain for sending in Cloudflare Email Service without breaking its
+      hosted-mailbox records, then set `EMAIL_FROM` (for example `alerts@mccorlabs.com`) in `app.env`.
 
 ## Done
 
