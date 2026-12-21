@@ -1,6 +1,6 @@
 # CivicPlus Agenda Center (county and city meeting agendas and minutes)
 
-Created: 2026-12-07 · Last updated: 2026-12-07
+Created: 2026-12-07 · Last updated: 2026-12-10
 
 Many Minnesota counties and cities run their website on CivicPlus CivicEngage, whose Agenda Center module
 (`/AgendaCenter`) lists every public body's meetings with the meeting date and links to the agenda and minutes
@@ -20,8 +20,8 @@ Probed 2026-12-07 on the metro counties and the largest cities that run CivicPlu
 Apple Valley, Blaine, Burnsville and Lakeville have the module but no rows: they post meetings elsewhere.
 Bloomington, Brooklyn Park, Coon Rapids, Eagan, Rochester, St. Louis Park, Moorhead and Duluth answer 404 at
 `/AgendaCenter`; Minnetonka, Plymouth, Eden Prairie and Carver County answer 403 with a Cloudflare challenge.
-Hennepin and Ramsey counties and Saint Paul use Legistar (blocked, docs/progress.md), Minneapolis uses LIMS
-(blocked), and Dakota County's site is Adobe Experience Manager, not CivicPlus.
+Hennepin and Ramsey counties use Legistar (blocked, docs/progress.md); Saint Paul's and Dakota County's Legistar
+meetings come from `legistar-meetings`; Minneapolis uses LIMS (blocked).
 
 ## Terms
 

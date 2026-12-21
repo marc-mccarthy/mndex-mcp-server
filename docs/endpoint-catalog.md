@@ -1565,6 +1565,21 @@ Every CivicPlus site serves the same Agenda Center paths; only the landing pages
 sites. `Search/` answered 404 with the parameters the page script builds. The last two rows are site chrome
 (splash modal, chat agent config) with no meeting data.
 
+### legistar-meetings
+
+| Method | Path | Class | Evidence | Tool |
+| ------ | ---- | ----- | -------- | ---- |
+| GET    | `https://webapi.legistar.com/v1/stpaul/events?$filter=...&$orderby=EventDate,EventId` | `unclear` | sample | `mndex_upcoming_meetings` |
+| GET    | `https://webapi.legistar.com/v1/dakota/events?$filter=...&$orderby=EventDate,EventId` | `unclear` | sample | `mndex_upcoming_meetings` |
+| GET    | `https://webapi.legistar.com/v1/stpaul/bodies` | `unclear` | docs | not used |
+| GET    | `https://webapi.legistar.com/v1/dakota/bodies` | `unclear` | docs | not used |
+| GET    | `https://webapi.legistar.com/v1/hennepin/bodies` | `unclear` | docs | not used |
+| GET    | `https://webapi.legistar.com/v1/ramseycounty/bodies` | `unclear` | docs | not used |
+
+Probed 2026-12-10. The filter is an OData `EventDate` window (docs/sources/legistar-meetings.md). Every row is
+`unclear`: an Akamai edge answers 403 to Hennepin and Ramsey always, to Dakota's `/bodies`, and on 2026-12-10, after
+about a dozen requests in an hour, to every request from this machine.
+
 ### leg-schedule
 
 | Method | Path | Class | Evidence | Tool |

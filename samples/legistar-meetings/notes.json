@@ -1,0 +1,12 @@
+{
+  "fetched_at": "2026-12-10T19:53:21Z",
+  "stpaul-events.json": {
+    "source": "GET https://webapi.legistar.com/v1/stpaul/events?$filter=EventDate ge datetime'2026-12-01' and EventDate lt datetime'2027-01-15'&$orderby=EventDate,EventId",
+    "note": "First 3 of 19 events (18,512 bytes). Bodies seen: Board of Water Commissioners, Charter Commission, City Council, Council Operations, Housing & Redevelopment Authority, Legislative Hearings, Library Board, Policy Committee, Public Safety Committee. Every event had EventTime and EventLocation; 15 of 19 had an EventAgendaFile."
+  },
+  "dakota-events.json": {
+    "source": "GET https://webapi.legistar.com/v1/dakota/events with the same filter",
+    "note": "First 3 of 8 events (7,338 bytes). GET /v1/dakota/bodies answered 403 the same day; events carry EventBodyName, so bodies are not needed."
+  },
+  "blocked": "GET /v1/hennepin/bodies and /v1/ramseycounty/bodies answered 403 (Akamai) on 2026-12-10."
+}

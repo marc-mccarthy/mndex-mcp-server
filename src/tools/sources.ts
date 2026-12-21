@@ -68,6 +68,10 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
   },
   'lakeville-bids': { name: 'City of Lakeville bid postings', url: 'https://www.lakevillemn.gov/bids.aspx' },
   'leg-schedule': { name: 'Minnesota Legislature combined meeting calendar', url: 'https://www.leg.mn.gov/cal' },
+  'legistar-meetings': {
+    name: 'City of Saint Paul and Dakota County meetings (Legistar)',
+    url: 'https://stpaul.legistar.com/Calendar.aspx',
+  },
   'logis-epermits': { name: 'LOGIS ePermits public permit search', url: 'https://epermits.logis.org/default.aspx' },
   'maple-grove-bids': { name: 'City of Maple Grove bids', url: 'https://www.maplegrovemn.gov/bids.aspx' },
   'maplewood-licenses': {
@@ -267,7 +271,7 @@ export const TABLE_SOURCES = {
   environmental_sites: ['mpca-wimn'],
   inspections: ['minneapolis-food-inspections'],
   parcels: ['metrogis-parcels', 'open-parcels'],
-  meetings: ['civicplus-agendas', 'leg-schedule', 'state-register'],
+  meetings: ['civicplus-agendas', 'leg-schedule', 'legistar-meetings', 'state-register'],
 };
 
 export type SourceTable = keyof typeof TABLE_SOURCES;

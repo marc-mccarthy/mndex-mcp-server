@@ -27,6 +27,7 @@ import { hennepinSeptic } from './hennepin-septic.js';
 import { hennepinSupplierPortal } from './hennepin-supplier-portal.js';
 import { lakevilleBids } from './lakeville-bids.js';
 import { legSchedule } from './leg-schedule.js';
+import { legistarMeetings } from './legistar-meetings.js';
 import { logisEpermits } from './logis-epermits.js';
 import { mapleGroveBids } from './maple-grove-bids.js';
 import { maplewoodLicenses } from './maplewood-licenses.js';
@@ -159,6 +160,7 @@ export const SOURCES: IngestSource[] = [
   mngeoHealthFacilities,
   legSchedule,
   civicplusAgendas,
+  legistarMeetings,
   saintPaulBids,
 ];
 

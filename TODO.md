@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-069
+Next ID: T-070
 
 ## Launch (owner)
 
@@ -78,10 +78,11 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-020 @ai `legistar-meetings` (Saint Paul and Dakota County meetings from the Legistar Web API) is built and
-      checked on branch `feat/legistar-meetings`, held unmerged: on 2026-12-10 the API's Akamai edge started answering
-      403 to every request after about a dozen. Retry one request on a later day; merge if it answers, else wait for
-      a token (the branch adds T-067 for that).
+- [ ] T-020 @ai `legistar-meetings` (Saint Paul and Dakota County meetings from the Legistar Web API) is merged and
+      deployed (2026-12-21) but loads nothing yet: the API's Akamai edge has answered 403 to every request since
+      2026-12-10 (rechecked 2026-12-19 and 2026-12-21). The source fails and backs off on its own, with the error in
+      `ingest_state.last_error`. Once T-067 brings a token or an allowlisted User-Agent, check one request answers 200,
+      then confirm a run stores meetings and they show in `mndex_upcoming_meetings`.
 
 ## Issues
 
@@ -125,8 +126,15 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       `past_due`); decide also whether `status: "active"` should leave those rows out.
 - [ ] T-061 @ai State Register: large logo digits on issue 51:23 page 24 are said to read as headings; 51:23 is not in
       `.cache/state-register/`, so fetch it (mn.gov only 00:00–12:00 UTC) and confirm before changing anything.
+- [ ] T-067 @owner Ask the Legistar clerks of Saint Paul, Dakota, Hennepin and Ramsey counties for a Legistar Web API
+      token or to allow MNdex's User-Agent: the API's Akamai edge answers 403 to Hennepin and Ramsey always, and on
+      2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
+- [ ] T-069 @ai Mutation gaps found on 2026-12-21 (`pnpm test:mutate`): `src/ingest/scheduler.ts` has 9 surviving
+      mutants on lines older than that day (80, 84, 85, 286, 324, 353, 354, 357: the retry and backfill timing
+      constants and the alert-step arguments); add tests that catch them. `src/tools/sources.ts` cannot run under
+      Stryker because tests/local-smoke.test.ts reads its source text; find a way to test it or record why not.
 
 ## Ideas
 
