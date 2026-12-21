@@ -31,6 +31,7 @@ const ENV = {
   OBSERVABILITY_LOGS_PERSIST: 'false',
   OBSERVABILITY_INVOCATION_LOGS: 'true',
   OBSERVABILITY_TRACES_ENABLED: 'false',
+  CRON_SCHEDULE: '0 * * * *',
   SOURCE_REQUEST_DELAY_MS: '1000',
   SOURCE_USER_AGENT: ' MNdex/0.1 (+owner) ',
 };
@@ -61,8 +62,12 @@ describe('buildConfig', () => {
     });
   });
 
-  it('adds a custom domain route when set', () => {
-    expect(buildConfig({ ...ENV, CUSTOM_DOMAIN: ' mndex.example ' }).routes).toEqual([{ pattern: 'mndex.example', custom_domain: true }]);
+  it('takes the Cron Trigger from CRON_SCHEDULE', () => {
+    expect(buildConfig({ ...ENV, CRON_SCHEDULE: ' 0 9 * * * ' }).triggers).toEqual({ crons: ['0 9 * * *'] });
+  });
+
+  it('refuses an empty CRON_SCHEDULE', () => {
+    expect(() => buildConfig({ ...ENV, CRON_SCHEDULE: ' ' })).toThrow('empty in the MNdex 1Password item: CRON_SCHEDULE');
   });
 
   it('refuses an unresolved 1Password reference', () => {

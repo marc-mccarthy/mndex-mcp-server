@@ -142,6 +142,7 @@ export const SOURCE_INFO: Record<string, SourceInfo> = {
     name: 'City of Roseville permits (Accela Citizen Access)',
     url: 'https://aca-prod.accela.com/ROSEVILLE_MN/Cap/CapHome.aspx?module=Building&TabName=Building',
   },
+  'saint-paul-bids': { name: 'City of Saint Paul Supplier Portal bids and RFPs', url: 'https://www.stpaulbids.com/' },
   'saint-paul-licenses': {
     name: 'City of Saint Paul PAULIE licenses and competency cards',
     url: 'https://cityofstpaulmn-energovweb.tylerhost.net/apps/selfservice#/search',
@@ -228,6 +229,7 @@ export const TABLE_SOURCES = {
     'moorhead-bids',
     'ramsey-county-opportunities',
     'rochester-bids',
+    'saint-paul-bids',
     'shakopee-bids',
     'spps-bids',
     'st-cloud-bids',

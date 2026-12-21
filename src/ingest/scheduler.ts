@@ -52,6 +52,7 @@ import { rochesterLicenses } from './rochester-licenses.js';
 import { rochesterPermits } from './rochester-permits.js';
 import { rosevilleLicenses } from './roseville-licenses.js';
 import { rosevillePermits } from './roseville-permits.js';
+import { saintPaulBids } from './saint-paul-bids.js';
 import { saintPaulLicenses } from './saint-paul-licenses.js';
 import { saintPaulPermits } from './saint-paul-permits.js';
 import { saintPaulPermitsOpenData } from './saint-paul-permits-open-data.js';
@@ -160,6 +161,7 @@ export const SOURCES: IngestSource[] = [
   legSchedule,
   civicplusAgendas,
   legistarMeetings,
+  saintPaulBids,
 ];
 
 // Sources not mid-load go before unfinished loads, so a long first load cannot hold back their refreshes and retries.

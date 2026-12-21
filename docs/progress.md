@@ -2409,3 +2409,7 @@ ALL PARTS COMPLETE
 - 2026-12-10, Part 3 build: `legistar-meetings` (Saint Paul and Dakota County) from the Legistar Web API, which now
   answers 200 for `stpaul` and `dakota` events (`hennepin` and `ramseycounty` still 403). Source doc, registry,
   samples, synthetic fixture, loader and tests; meetings show in `mndex_upcoming_meetings`.
+- 2026-12-10, Part 1 build: `saint-paul-bids` loads every Supplier Portal event into opportunities (open events'
+  descriptions from their summaries). The portal stopped passing the SSO servlet on its own about 2026-12-06 (every
+  list answered an empty 200); calling the SSO servlet URL first opens the session again. The all-events list is
+  sorted by company, not date, so every run reads all about 36 pages. Awards and tabulations: T-068.

@@ -156,6 +156,7 @@ describe('runIngest', () => {
       'leg-schedule',
       'civicplus-agendas',
       'legistar-meetings',
+      'saint-paul-bids',
     ]);
     expect(SOURCES.filter((s) => s.retriesSkippedReports).map((s) => s.id)).toEqual([
       'rochester-permits',

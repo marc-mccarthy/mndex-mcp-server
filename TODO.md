@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-068
+Next ID: T-069
 
 ## Launch (owner)
 
@@ -26,12 +26,12 @@ Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
 
 - [ ] T-001 @owner Create the Stripe account, the Pro and Business products (monthly prices with lookup keys
       `pro` and `business`) and their Payment Links (success URL
-      `https://mndex-mcp-server.theory-of-mars.workers.dev/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
+      `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
       URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`. Not needed for the Free plan to go live.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
       `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server` 1Password item (they exist, empty); the next deploy uploads them.
       after T-001
-- [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.theory-of-mars.workers.dev/stripe/webhook`
+- [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
 - [ ] T-031 @owner In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and
@@ -78,10 +78,11 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-018 @ai Build `age-liquor-licenses` ingestion against `fixtures/age-liquor-licenses.json`. after T-010
 - [ ] T-019 @ai Build ingestion for each source T-009 to T-015 unlocks, one chunk each, through the VERIFICATION
       steps in docs/discovery-prompt.md.
-- [ ] T-021 @ai Build the `saint-paul-bids` loader (docs/sources/saint-paul-bids.md). On 2026-12-10 the portal still
-      runs at stpaulbids.com: `stpaulbids.com` now lands on `land/99-2` with an empty body and the list calls stay
-      empty, but a session opened first through `sso/SSOServlet?_action=LOGINASSERT&_serviceName=FSM.IEFINAPP.
-      SUPPLYMANAGEMENTSUPPLIER&_ssoTenant=STPAUL_PRD&_ssoOrigUrl=<land/99-2 URL>` gets the JSON lists (event 1786 open).
+- [ ] T-020 @ai `legistar-meetings` (Saint Paul and Dakota County meetings from the Legistar Web API) is merged and
+      deployed (2026-12-21) but loads nothing yet: the API's Akamai edge has answered 403 to every request since
+      2026-12-10 (rechecked 2026-12-19 and 2026-12-21). The source fails and backs off on its own, with the error in
+      `ingest_state.last_error`. Once T-067 brings a token or an allowlisted User-Agent, check one request answers 200,
+      then confirm a run stores meetings and they show in `mndex_upcoming_meetings`.
 
 ## Issues
 
@@ -128,6 +129,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-067 @owner Ask the Legistar clerks of Saint Paul, Dakota, Hennepin and Ramsey counties for a Legistar Web API
       token or to allow MNdex's User-Agent: the API's Akamai edge answers 403 to Hennepin and Ramsey always, and on
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
+- [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
+      and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
 
 ## Ideas
 
@@ -143,8 +146,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
-- [x] T-020 (2026-12-10) `legistar-meetings` loads Saint Paul's and Dakota County's meetings from the Legistar Web API
-      (30 days back, 180 ahead, daily); Hennepin and Ramsey answer 403, and the edge blocks repeat clients (T-067).
+- [x] T-021 (2026-12-10) `saint-paul-bids` loads every Supplier Portal event (City, Library and SPRWS) into opportunities, with
+      open events' descriptions; the portal needs its SSO servlet called first since about 2026-12-06. Awards and
+      tabulations are T-068.
 - [x] T-066 (2026-12-10) `closeDroppedAddresses` treats addresses joined by commas, "or" or "and" (", and" too, any
       case) as one at a line's end or before punctuation (mid-sentence, "Contact <a>, <b> for help" still reads
       "Contact, for help"; no saved page has one), drops a comma left before an address at a line's end (Blaine bid 78), leaves no space inside
