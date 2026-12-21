@@ -162,3 +162,5 @@ docs/endpoint-tracker.html
 captures/*/*.har
 # playwright-cli session output
 .playwright-cli/
+
+.stryker-tmp/
