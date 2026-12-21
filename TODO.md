@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-069
+Next ID: T-070
 
 ## Launch (owner)
 
@@ -131,6 +131,10 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
+- [ ] T-069 @ai Mutation gaps found on 2026-12-21 (`pnpm test:mutate`): `src/ingest/scheduler.ts` has 9 surviving
+      mutants on lines older than that day (80, 84, 85, 286, 324, 353, 354, 357: the retry and backfill timing
+      constants and the alert-step arguments); add tests that catch them. `src/tools/sources.ts` cannot run under
+      Stryker because tests/local-smoke.test.ts reads its source text; find a way to test it or record why not.
 
 ## Ideas
 

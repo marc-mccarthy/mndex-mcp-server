@@ -42,6 +42,19 @@ function context(db: D1Database, fetch: SourceFetch, now: string, extra: Partial
   return { db, fetch, now, cursor: null, firstLoad: false, budget: { deadline: Date.now() + 60_000, queriesLeft: 900 }, ...extra };
 }
 
+function batchSpy(db: D1Database, rowless = false) {
+  const sizes: number[] = [];
+  const batch = async (statements: D1PreparedStatement[]) => {
+    sizes.push(statements.length);
+    const results = await db.batch(statements);
+    return rowless ? results.map((result) => ({ ...result, results: [] })) : results;
+  };
+  return { sizes, db: { prepare: (sql: string) => db.prepare(sql), batch } as unknown as D1Database };
+}
+
+const stpaulEvents = (count: number): LegistarEvent[] =>
+  Array.from({ length: count }, (_, n) => ({ ...FIXTURE.stpaul[0], EventId: 10_000 + n }));
+
 async function meetings(db: D1Database) {
   const { results } = await db.prepare('SELECT * FROM meetings ORDER BY source_record_id').all<Record<string, string | null>>();
   return results;
@@ -74,6 +87,14 @@ describe('legistar-meetings mapping', () => {
       city_name: null,
     });
     expect(toMeeting(DAKOTA, dakota[2]).title).toBe('BUDGET AND LEVY PUBLIC HEARING');
+  });
+
+  it('collapses each run of whitespace to one space', () => {
+    const [event] = FIXTURE.stpaul;
+    expect(toMeeting(STPAUL, { ...event, EventBodyName: ' City  \n\t Council ', EventTime: '3:30  PM' })).toMatchObject({
+      body: 'City Council',
+      meeting_time_text: '3:30 PM',
+    });
   });
 
   it('refuses an event with no date or body', () => {
@@ -115,6 +136,50 @@ describe('legistar-meetings', () => {
     });
     expect(await legistarMeetings.run(context(db, api.fetch, LATER))).toEqual({ done: true, cursor: null, rowsChanged: 0 });
     expect((await meetings(db))[2]).toMatchObject({ fetched_at: LATER, changed_at: NOW });
+  });
+
+  it('keeps a stamp that ends in Z or a full offset, and marks any other stamp UTC', async () => {
+    const db = createTestDb();
+    const api = fakeApi();
+    const stamps = [
+      null,
+      '2099-01-02T15:00:00+05:00',
+      '2099-01-02T15:00:00-06:00',
+      '2099-01-02T15:00:00+5:00',
+      '2099-01-02T15:00:00+05:0',
+      '2099-01-02T15:00:00-06:00:00',
+    ];
+    api.events.stpaul = stamps.map((stamp, n) => ({ ...FIXTURE.stpaul[0], EventId: n, EventLastModifiedUtc: stamp }));
+    await legistarMeetings.run(context(db, api.fetch, NOW));
+    const rows = (await meetings(db)).filter((row) => row.source_record_id?.startsWith('stpaul/'));
+    expect(rows.map((row) => row.source_as_of)).toEqual([
+      null,
+      '2099-01-02T15:00:00+05:00',
+      '2099-01-02T15:00:00-06:00',
+      '2099-01-02T15:00:00+5:00Z',
+      '2099-01-02T15:00:00+05:0Z',
+      '2099-01-02T15:00:00-06:00:00Z',
+    ]);
+  });
+
+  it('writes events in batches of 50 and spends one query per batch', async () => {
+    const api = fakeApi();
+    api.events.stpaul = stpaulEvents(50);
+    const exact = batchSpy(createTestDb());
+    const ctx = context(exact.db, api.fetch, NOW);
+    expect(await legistarMeetings.run(ctx)).toEqual({ done: true, cursor: null, rowsChanged: 52 });
+    expect(exact.sizes).toEqual([50, 2]);
+    expect(ctx.budget.queriesLeft).toBe(896);
+    api.events.stpaul = stpaulEvents(51);
+    const over = batchSpy(createTestDb());
+    expect(await legistarMeetings.run(context(over.db, api.fetch, NOW))).toEqual({ done: true, cursor: null, rowsChanged: 53 });
+    expect(over.sizes).toEqual([50, 1, 2]);
+  });
+
+  it('counts a batch result with no rows as unchanged', async () => {
+    const rowless = batchSpy(createTestDb(), true);
+    expect(await legistarMeetings.run(context(rowless.db, fakeApi().fetch, NOW))).toEqual({ done: true, cursor: null, rowsChanged: 0 });
+    expect(rowless.sizes).toEqual([2, 2]);
   });
 
   it('reads a year back on the first load', async () => {
