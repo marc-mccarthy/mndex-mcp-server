@@ -283,7 +283,7 @@ async function runSource(tick: Tick, source: IngestSource, previous: StateRow | 
     const message = errorMessage(error);
     console.error(`[mndex] ingest ${source.id} failed: ${message}`);
     // Past records skipped in a run that failed for too many skips, a checkpoint would never read them again.
-    if (kept === undefined && checkpoint !== undefined && !tooManySkipped(skips)) {
+    if (checkpoint !== undefined && !tooManySkipped(skips)) {
       kept = { cursor: checkpoint, inPass: 1, pass: passSkips(previous, skips) };
     }
     await saveError(stateDb, source, message, now, kept);

@@ -631,6 +631,52 @@ describe('runIngest', () => {
     expect(await state(env)).toMatchObject([{ source_id: 'late', cursor: 'next', last_error: null, in_pass: 1 }]);
   });
 
+  it('retries a refused source write only while it can end by 12 minutes into the tick and 3 queries past the budget', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const lateWrite = async (writeAtMs: number, queriesLeft: number) => {
+      vi.setSystemTime(NOW);
+      let overloads = 1;
+      const env = { DB: createOverloadableDb((sql) => sql.includes('INSERT INTO live_cache') && overloads-- > 0) } as Env;
+      const late = source('late', async (context) => {
+        vi.setSystemTime(NOW.getTime() + writeAtMs);
+        context.budget.queriesLeft = queriesLeft;
+        await context.db.prepare("INSERT INTO live_cache VALUES ('k', '{}', '2026-12-07T00:00:00Z')").run();
+        return { done: false, cursor: 'next', rowsChanged: 1 };
+      });
+      const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await Promise.all([runIngest(env, NOW, [late], noFetch), vi.runAllTimersAsync()]);
+      log.mockRestore();
+      const [saved] = await state(env);
+      return saved.last_error;
+    };
+    expect(await lateWrite(12 * MINUTE_MS - 10_001, 100)).toBeNull();
+    expect(await lateWrite(12 * MINUTE_MS - 10_000, 100)).toBe(D1_OVERLOAD);
+    expect(await lateWrite(MINUTE_MS, -2)).toBeNull();
+    expect(await lateWrite(MINUTE_MS, -3)).toBe(D1_OVERLOAD);
+  });
+
+  it('retries a refused state save only while it can end by 12 minutes into the tick', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const lateSave = async (saveAtMs: number) => {
+      vi.setSystemTime(NOW);
+      let overloads = 1;
+      const env = {
+        DB: createOverloadableDb((sql) => sql.includes('last_success_at, last_error, rows_changed') && overloads-- > 0),
+      } as Env;
+      const late = source('late', async (context) => {
+        context.budget.queriesLeft = 0;
+        vi.setSystemTime(NOW.getTime() + saveAtMs);
+        return { done: false, cursor: 'next', rowsChanged: 0 };
+      });
+      const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+      await Promise.all([runIngest(env, NOW, [late], noFetch), vi.runAllTimersAsync()]);
+      log.mockRestore();
+      return state(env);
+    };
+    expect(await lateSave(12 * MINUTE_MS - 10_001)).toMatchObject([{ cursor: 'next', last_error: null, in_pass: 1 }]);
+    expect(await lateSave(12 * MINUTE_MS - 10_000)).toMatchObject([{ cursor: null, last_error: D1_OVERLOAD, in_pass: 0 }]);
+  });
+
   it('saves a source result and finishes the tick while D1 is overloaded, even with the budget spent', async () => {
     vi.useFakeTimers({ now: NOW });
     let overloads = 2;
@@ -695,19 +741,58 @@ describe('runIngest', () => {
     expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('SNELLING');
   });
 
+  it('gives that backfill page 30 seconds from when the alert steps end', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const pageAfter = async (msEach: number) => {
+      vi.setSystemTime(NOW);
+      const { db } = createCountingDb(msEach);
+      await backlog(db, 4000);
+      const slow = source('slow', async (context) => {
+        context.budget.queriesLeft = 0;
+        vi.setSystemTime(NOW.getTime() + 10 * MINUTE_MS);
+        return { done: false, cursor: 'more', rowsChanged: 0 };
+      });
+      await runIngest({ DB: db } as Env, NOW, [slow], noFetch);
+      return backfillState(db);
+    };
+    expect(await pageAfter(29_999)).toEqual({ step: 0, after_id: 2000, finished_at: null });
+    expect(await pageAfter(30_000)).toEqual({ step: 0, after_id: 0, finished_at: null });
+  });
+
   it('runs no backfill page when a source ran so long that the page could pass the 15-minute wall limit', async () => {
     vi.useFakeTimers({ now: NOW });
+    const snellingAfter = async (sourceEndMs: number) => {
+      vi.setSystemTime(NOW);
+      const env = { DB: createTestDb() } as Env;
+      await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
+        INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
+          VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
+      const slow = source('slow', async (context) => {
+        context.budget.queriesLeft = 0;
+        vi.setSystemTime(NOW.getTime() + sourceEndMs);
+        return { done: false, cursor: 'more', rowsChanged: 0 };
+      });
+      await runIngest(env, NOW, [slow], noFetch);
+      return env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm');
+    };
+    expect(await snellingAfter(13 * MINUTE_MS - 1)).toBe('SNELLING');
+    expect(await snellingAfter(13 * MINUTE_MS)).toBe('THE SNELLING');
+    expect(await snellingAfter(14 * MINUTE_MS + 45_000)).toBe('THE SNELLING');
+  });
+
+  it('gives no backfill page once the backfill was finished at the start of the tick', async () => {
+    vi.useFakeTimers({ now: NOW });
     const env = { DB: createTestDb() } as Env;
-    await env.DB.exec(`UPDATE normalize_state SET finished_at = NULL;
-      INSERT INTO people_index (name, name_norm, entity_kind, role, record_table, record_id, source_id, first_seen_at)
-        VALUES ('The Snelling Company', 'THE SNELLING', 'business', 'awardee', 'contract_awards', 1, 'connex', 'x')`);
-    const slow = source('slow', async (context) => {
+    const prepare = vi.spyOn(env.DB, 'prepare');
+    const spent = source('spent', async (context) => {
       context.budget.queriesLeft = 0;
-      vi.setSystemTime(NOW.getTime() + 14 * MINUTE_MS + 45_000);
+      vi.setSystemTime(context.budget.deadline + 5000);
       return { done: false, cursor: 'more', rowsChanged: 0 };
     });
-    await runIngest(env, NOW, [slow], noFetch);
-    expect(await env.DB.prepare('SELECT name_norm FROM people_index').first('name_norm')).toBe('THE SNELLING');
+    await runIngest(env, NOW, [spent], noFetch);
+    expect(prepare.mock.calls.filter(([sql]) => sql.includes('FROM normalize_state'))).toEqual([
+      ['SELECT 1 FROM normalize_state WHERE id = 1 AND finished_at IS NULL'],
+    ]);
   });
 
   it('gives the sources the whole tick once the backfill is finished', async () => {
@@ -795,8 +880,14 @@ describe('runIngest', () => {
   it('gives the alert steps no retries past the deadline', async () => {
     vi.useFakeTimers({ now: NOW });
     let webhookQueries = 0;
+    let emailQueries = 0;
     const env = {
-      DB: createOverloadableDb((sql) => sql.includes('webhook_url, webhook_secret') && ++webhookQueries > 0),
+      DB: createOverloadableDb(
+        (sql) =>
+          (sql.includes('webhook_url, webhook_secret') && ++webhookQueries > 0) || (sql.includes('id, alert_email') && ++emailQueries > 0),
+      ),
+      EMAIL: { send: vi.fn() } as unknown as SendEmail,
+      EMAIL_FROM: 'alerts@mndex.example',
     } as Env;
     const slow = source('slow', async (context) => {
       vi.setSystemTime(context.budget.deadline + 30_000);
@@ -804,9 +895,42 @@ describe('runIngest', () => {
     });
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     await Promise.all([runIngest(env, NOW, [slow], noFetch), vi.runAllTimersAsync()]);
-    expect(failures(log)).toEqual([`[mndex] ingest could not push alerts: ${D1_OVERLOAD}`]);
+    expect(failures(log)).toEqual([
+      `[mndex] ingest could not push alerts: ${D1_OVERLOAD}`,
+      `[mndex] ingest could not email alerts: ${D1_OVERLOAD}`,
+    ]);
     log.mockRestore();
     expect(webhookQueries).toBe(1);
+    expect(emailQueries).toBe(1);
+  });
+
+  it('starts an alert webhook and email that can end by 14.5 minutes into the tick, and none that could end later', async () => {
+    vi.useFakeTimers({ now: NOW });
+    const alertsAfter = async (sourceEndMs: number) => {
+      vi.setSystemTime(NOW);
+      const send = vi.fn(async () => ({ messageId: 'm1' }));
+      const post = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response('ok'));
+      const env = { DB: createTestDb(), EMAIL: { send } as unknown as SendEmail, EMAIL_FROM: 'alerts@mndex.example' } as Env;
+      await env.DB.exec(
+        `INSERT INTO customers (email, plan, alert_email, webhook_url, webhook_secret, created_at, updated_at)
+           VALUES ('a@example.com', 'pro', 'a@example.com', 'https://hooks.example/a', 'whsec_test', 'x', 'x');
+         INSERT INTO watch_items (customer_id, kind, value, created_at) VALUES (1, 'parcel_pin', 'P1', '2026-12-06T14:00:00Z');
+         INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin, county_pin, county_fips)
+           VALUES ('metrogis-parcels', 'P1', '2026-12-06T15:00:00Z', 'h', '2026-12-06T14:00:00Z', '2026-12-06T15:00:00Z', 'P1', 'P1', '27053');`,
+      );
+      const slow = source('slow', async () => {
+        vi.setSystemTime(NOW.getTime() + sourceEndMs);
+        return { done: true, cursor: null, rowsChanged: 0 };
+      });
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+      await runIngest(env, NOW, [slow], noFetch);
+      log.mockRestore();
+      const calls = { posts: post.mock.calls.length, sends: send.mock.calls.length };
+      post.mockRestore();
+      return calls;
+    };
+    expect(await alertsAfter(14.5 * MINUTE_MS - 10_000)).toEqual({ posts: 1, sends: 1 });
+    expect(await alertsAfter(14.5 * MINUTE_MS - 9_999)).toEqual({ posts: 0, sends: 0 });
   });
 
   it('waits out a D1 overload and finishes the source', async () => {

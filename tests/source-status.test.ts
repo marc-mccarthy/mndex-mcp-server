@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { SOURCE_INFO, SOURCE_STATUS_NOTE, sourcesOf, TABLE_SOURCES } from '../src/tools/sources.js';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  LIVE_SOURCE_INFO,
+  SOURCE_INFO,
+  SOURCE_STATUS_NOTE,
+  sourceRef,
+  sourceStatus,
+  sourcesOf,
+  TABLE_SOURCES,
+} from '../src/tools/sources.js';
 import { callTool, type ToolResult } from './bid-rows.js';
 import { createTestDb } from './d1.js';
 
@@ -52,11 +60,36 @@ async function setState(db: D1Database, sourceId: string, lastSuccessAt: string 
     .run();
 }
 
+describe('sourceRef', () => {
+  it('names every ingested and live source and links it over https when the record has no link of its own', () => {
+    const refs = [...Object.keys(SOURCE_INFO), ...Object.keys(LIVE_SOURCE_INFO)].map((id) => sourceRef(id, null, '2026-12-22'));
+    expect(refs.filter((ref) => ref.name.trim() === '' || !ref.link.startsWith('https://'))).toEqual([]);
+  });
+});
+
 describe('TABLE_SOURCES', () => {
   it('lists every ingested source under a table, and only ingested sources', () => {
     const listed = new Set(Object.values(TABLE_SOURCES).flat());
     expect([...listed].filter((id) => SOURCE_INFO[id] === undefined)).toEqual([]);
     expect(Object.keys(SOURCE_INFO).filter((id) => !listed.has(id))).toEqual([]);
+  });
+});
+
+describe('sourceStatus', () => {
+  it('reads no ingest state when given no sources', async () => {
+    const db = createTestDb();
+    const prepare = vi.spyOn(db, 'prepare');
+    expect(await sourceStatus(db, [])).toEqual({});
+    expect(prepare).not.toHaveBeenCalled();
+  });
+
+  it('warns that an empty answer does not prove there are no records', async () => {
+    expect(await sourceStatus(createTestDb(), ['mpca-wimn'])).toEqual({
+      source_status: {
+        note: 'These sources of this answer have not finished loading, are partway through a pass, or failed on their last run, so records may be missing: an empty list does not prove there are none.',
+        sources: [{ source_id: 'mpca-wimn', name: SOURCE_INFO['mpca-wimn'].name, last_success_at: null, in_pass: false, last_error: null }],
+      },
+    });
   });
 });
 

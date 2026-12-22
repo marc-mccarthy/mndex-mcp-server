@@ -200,7 +200,7 @@ pnpm test                              # whole suite (vitest run)
 pnpm test tests/x.test.ts              # named test files
 pnpm test:watch                        # vitest in watch mode
 pnpm test:coverage                     # whole suite, fails below 100%
-pnpm test:mutate --mutate src/a.ts     # StrykerJS on the named files; src/tools/sources.ts can't run (local-smoke reads its text)
+pnpm test:mutate --mutate src/a.ts     # StrykerJS on the named files (vitest.stryker.config.ts skips local-smoke when sources.ts is mutated)
 pnpm tracker                           # write docs/endpoint-tracker.html and open it
 pnpm capture <id> <url>                # record one page's endpoints (headless Chrome)
 pnpm capture <id> --playwright <name>  # record what a playwright-cli session has requested so far
