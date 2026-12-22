@@ -1,6 +1,6 @@
 # To Do's
 
-Created: 2026-12-07 · Last updated: 2026-12-10
+Created: 2026-12-07 · Last updated: 2026-12-22
 
 Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
 what is left and who does it.
@@ -131,10 +131,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
-- [ ] T-069 @ai Mutation gaps found on 2026-12-21 (`pnpm test:mutate`): `src/ingest/scheduler.ts` has 9 surviving
-      mutants on lines older than that day (80, 84, 85, 286, 324, 353, 354, 357: the retry and backfill timing
-      constants and the alert-step arguments); add tests that catch them. `src/tools/sources.ts` cannot run under
-      Stryker because tests/local-smoke.test.ts reads its source text; find a way to test it or record why not.
 
 ## Ideas
 
@@ -150,6 +146,14 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-069 (2026-12-22) Scheduler tests pin each limit on both sides: a source's late retries (12 minutes, 3 queries
+      over), the state saves' (12 minutes), the alert steps' 14.5-minute stop and the `email alerts` log label, the
+      backfill page (30 seconds, not from 13 minutes in, only for a backfill pending at the tick's start);
+      the redundant `kept === undefined` check at the checkpoint fallback is gone (`kept` is only set when
+      `tooManySkipped(skips)` already holds); `scheduler.ts` went from 95.03% to 100%. `stryker.config.json` runs vitest through
+      `vitest.stryker.config.ts`, which leaves out tests/local-smoke.test.ts only while Stryker mutates
+      `src/tools/sources.ts`, so that file now runs: 100% (309 of 309), with tests that every source has a name and an
+      https link and that `sourceStatus` reads nothing for no sources.
 - [x] T-021 (2026-12-10) `saint-paul-bids` loads every Supplier Portal event (City, Library and SPRWS) into opportunities, with
       open events' descriptions; the portal needs its SSO servlet called first since about 2026-12-06. Awards and
       tabulations are T-068.

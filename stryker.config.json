@@ -2,6 +2,7 @@
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "plugins": ["@stryker-mutator/vitest-runner"],
   "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.stryker.config.ts" },
   "reporters": ["clear-text", "progress"],
   "mutate": ["src/**/*.ts"],
   "ignorePatterns": [".cache", ".playwright-cli"],
