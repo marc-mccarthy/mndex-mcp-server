@@ -1,0 +1,21 @@
+name: Branch flow
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  from-develop:
+    name: Only develop merges into main
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 2
+    steps:
+      - env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != develop ]; then
+            echo "::error::$HEAD_REF targets main; open the PR against develop instead" >&2
+            exit 1
+          fi

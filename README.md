@@ -81,8 +81,9 @@ the same from your Mac (one Touch ID for 1Password).
 The dev copy is a separate Worker, `mndex-mcp-server-dev`, at
 `https://dev.mndex-mcp-server.mccorlabs.com/mcp`, with its own D1, KV and Durable Object, and the same
 sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read through `app.dev.env` (same keys as
-`app.env`). Each push to any branch except `main` deploys the dev copy the same way and smoke-tests it at the
-repository variable `DEV_MCP_URL`; branches share the one dev copy. Merging to `main` deploys production.
+`app.env`). A merge to `develop` deploys the dev copy the same way and smoke-tests it at the repository variable
+`DEV_MCP_URL`. A merge to `main` deploys production. Feature branches open pull requests into `develop`, which
+only run the checks, and only `develop` merges into `main`.
 `pnpm worker:deploy:dev` deploys it from your Mac.
 
 ### Check health

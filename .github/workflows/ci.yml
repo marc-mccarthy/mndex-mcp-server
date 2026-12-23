@@ -1,11 +1,11 @@
 name: CI
 
-# Every push to main is checked, then deployed to production; every push to any other branch is checked, then deployed
-# to the dev copy (app.dev.env); pull requests are only checked. "Run workflow" redeploys the chosen branch, for example
-# after a value in its 1Password item changes.
+# Every push to main is checked, then deployed to production; every push to develop is checked, then deployed to the
+# dev copy (app.dev.env); pull requests are only checked. "Run workflow" on main or develop redeploys that branch, for
+# example after a value in its 1Password item changes; on any other branch it only checks.
 on:
   push:
-    branches: ["**", "!dependabot/**"]
+    branches: [main, develop]
   pull_request:
   workflow_dispatch:
 
@@ -39,10 +39,10 @@ jobs:
   deploy:
     name: Deploy
     needs: build
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Every non-main branch shares the one dev Worker, so dev deploys from different branches run one at a time.
+    # develop deploys the dev Worker and main deploys live; each target deploys one run at a time.
     concurrency:
       group: deploy-${{ github.ref == 'refs/heads/main' && 'live' || 'dev' }}
       cancel-in-progress: false
@@ -52,7 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Require MCP_URL so the smoke test hits the Worker this run deploys
-        run: test -n "$MCP_URL" || { echo "::error::MCP_URL (main) or DEV_MCP_URL (other branches) repo variable is empty" >&2; exit 1; }
+        run: test -n "$MCP_URL" || { echo "::error::MCP_URL (main) or DEV_MCP_URL (develop) repo variable is empty" >&2; exit 1; }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
