@@ -572,7 +572,7 @@ PART 1 DISCOVERY COMPLETE
 - DECISION: an unknown DLI status, holder kind, date or flag stops the source with a named error in
   `ingest_state.last_error` (shown by `mndex_status`) instead of guessing a value.
 - NEEDS-HUMAN: fill `SOURCE_USER_AGENT` in the MNdex 1Password item (e.g. `MNdex/0.1 (+<your contact>)`);
-  `pnpm worker:deploy` refuses while it is empty.
+  `pnpm deploy:prod` refuses while it is empty.
 - 2026-12-06, Part 1 build: `metrogis-parcels` ingestion chunk. `src/ingest/metrogis-parcels.ts` runs weekly: a
   statistics query (count, max `EXP_DATE`, max `OBJECTID` per county; checked live once) fingerprints the layer,
   and only a new fingerprint starts a full pass over the aggregate points layer, pages of 1,000 by `OBJECTID`,
@@ -1611,7 +1611,7 @@ PART 1 COMPLETE
   DECISION: the Subscribe links on `/` carry no customer id and so start a new account (key shown on `/welcome`);
   only the page that shows a Free key links an upgrade to that key. The over-limit error still points to `/`.
   NEEDS-HUMAN: after creating the Payment Links, set `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in `app.prod.env`
-  and run `pnpm worker:deploy`.
+  and run `pnpm deploy:prod`.
   Next: PAID LAUNCH chunk 6, local end to end (`pnpm local:smoke`).
 - 2026-12-07, PAID LAUNCH: chunk 6, local end to end. `pnpm local:smoke` (`scripts/local-smoke.mjs`) writes a
   local-only Wrangler config, applies `migrations/` and a seed to a local D1 in a temp folder, runs `wrangler dev
@@ -1640,7 +1640,7 @@ PART 1 COMPLETE
   (dashboard: Product catalog, then Payment Links); store the secret key and webhook secret in 1Password (MNdex item).
   NEEDS-HUMAN: apply `migrations/0008_billing.sql` and `migrations/0009_alerts.sql` to the remote D1 database with
   `pnpm exec wrangler d1 migrations apply <D1_DATABASE_NAME> --remote`, then run `pnpm local:smoke` and
-  `pnpm worker:deploy`. Deploy from 76a111e or later: before it, local workerd refused to start the Worker
+  `pnpm deploy:prod`. Deploy from 76a111e or later: before it, local workerd refused to start the Worker
   because of the `MCP_PATH` export.
   Next: Part 2 discovery, starting with the Secretary of State business data terms.
 PAID LAUNCH COMPLETE

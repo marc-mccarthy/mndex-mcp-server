@@ -68,7 +68,7 @@ digest a day (once the server's email sending is switched on). Billing, metering
 
 Everything merged to `main` goes to production. Pull requests run lint, type checks and tests. Each push to `main` runs
 them again, then applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
-secrets, and runs `pnpm prod:smoke` (up to 12 tries). A failed run emails whoever merged. `pnpm worker:deploy` does
+secrets, and runs `pnpm prod:smoke` (up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
 the same from your Mac (one Touch ID for 1Password).
 
 - Redeploy `main` (for example after changing a value in 1Password): Actions → CI → Run workflow on `main`, or re-run
@@ -84,7 +84,7 @@ sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read th
 `app.prod.env`). A merge to `develop` deploys the dev copy the same way and smoke-tests it at the repository variable
 `DEV_MCP_URL`. A merge to `main` deploys production. Feature branches open pull requests into `develop`, which
 only run the checks, and only `develop` merges into `main`.
-`pnpm worker:deploy:dev` deploys it from your Mac.
+`pnpm deploy:dev` deploys it from your Mac.
 
 ### Check health
 

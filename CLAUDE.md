@@ -211,8 +211,8 @@ pnpm local:live --only <id,id>         # just those sources, into .wrangler/loca
 pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
 pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
 pnpm worker:dev                        # local Worker, production settings, migrated local D1 with no data (op run)
-pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.prod.env
-pnpm worker:deploy:dev                 # the same for the dev copy, through app.dev.env
+pnpm deploy:prod                     # migrations, secrets and deploy through op run and app.prod.env
+pnpm deploy:dev                 # the same for the dev copy, through app.dev.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
 pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVAL_API_KEY

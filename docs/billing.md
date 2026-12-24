@@ -154,7 +154,7 @@ Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp
    key and webhook secret in the `MNdex MCP Server Prod` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
    URLs in `app.prod.env`; each deploy uploads the two secrets.
 2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
-   worker:deploy` does the same from your Mac.)
+   deploy:prod` does the same from your Mac.)
 3. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
    save the default configuration (`/billing` fails until one exists).
 4. Add the Stripe webhook endpoint `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
