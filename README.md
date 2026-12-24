@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-15
+Created: 2026-11-29 · Last updated: 2026-12-24
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -145,7 +145,7 @@ service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks produc
 ## Develop locally
 
 Needs Node 26 and pnpm. 1Password (`op`) is needed only for the commands marked below. Every command and the gotchas
-are in `AGENTS.md`; the code layout is in `docs/code-map.md`.
+are in `AGENTS.md`.
 
 ```sh
 pnpm install
@@ -154,13 +154,13 @@ pnpm test:coverage               # whole suite, must stay at 100% coverage
 pnpm lint && pnpm typecheck && pnpm typecheck:tests
 ```
 
-| Command            | What it does                                                                                                                                                                                                                                                                                                                                                         | Data                                                                                                           | Needs                    |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `pnpm local:smoke` | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
-| `pnpm local:live`  | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
-| `pnpm local:serve` | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
-| `pnpm local:prod`  | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
-| `pnpm deploy:local`  | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
+| Command             | What it does                                                                                                                                                                                                                                                                                                                                                         | Data                                                                                                           | Needs                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `pnpm local:smoke`  | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
+| `pnpm local:live`   | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
+| `pnpm local:serve`  | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
+| `pnpm local:prod`   | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
+| `pnpm deploy:local` | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
 
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
@@ -180,7 +180,7 @@ pnpm exec wrangler d1 execute DB --local --persist-to .wrangler/local-live --con
 MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.json evals/results/local.json
 ```
 
-Against production, take the key from the `OWNER_API_KEY` field of the `MNdex MCP Server` 1Password item:
+Against production, take the key from the `OWNER_API_KEY` field of the `MNdex MCP Server Prod` 1Password item:
 
 ```sh
 MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server Prod/OWNER_API_KEY')" \

@@ -1,6 +1,6 @@
 # To Do's
 
-Created: 2026-12-07 · Last updated: 2026-12-22
+Created: 2026-12-07 · Last updated: 2026-12-24
 
 Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
 what is left and who does it.
@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-070
+Next ID: T-073
 
 ## Launch (owner)
 
@@ -131,6 +131,22 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
+- [ ] T-070 @owner Env files hold three plain values; the standard allows only `NAME="op://..."` lines:
+      `OBSERVABILITY_HEAD_SAMPLING_RATE` (`app.prod.env:41`, `app.dev.env:20`), `SOURCE_REQUEST_DELAY_MS` (`:53`,
+      `:26`) and `DISCOVERY_REQUEST_DELAY_MS` (`:79`, `:36`). Each needs a field of the same name in the
+      `MNdex MCP Server Prod` and `MNdex MCP Server Dev` items and a reference in both files. Two need a decision
+      first: a 1Password value of `1` hides every digit 1 in the CI log (`app.prod.env:38-39`), so the sampling
+      rate needs `--no-masking` at `.github/workflows/ci.yml:66` or a value that is not `1`; and
+      `scripts/discover.mjs:84` reads the discovery delay from the file without `op`, so that key needs the script
+      changed (with `tests/discover.test.ts:47`) or moved out of the env files.
+- [ ] T-071 @owner Env files hold three empty assignments: `PRO_PAYMENT_LINK` (`app.prod.env:61`, `app.dev.env:29`),
+      `BUSINESS_PAYMENT_LINK` (`:62`, `:30`) and `EMAIL_FROM` (`:65`, `:31`). Each needs an empty field in both
+      1Password items and a reference, or removal until it has a value (`scripts/wrangler.mjs:95-96,112` treats
+      all three as optional). T-001 tells the owner to put the link URLs in `app.prod.env`; update it to match.
+- [ ] T-072 @ai Env files hold comment and blank lines: `app.prod.env` 48 comment lines (1-9, 11-12, 14-15, 17, 19,
+      22-23, 25, 27-28, 31-32, 34, 36, 38-39, 42, 44, 46, 48, 51-52, 54-55, 58-60, 63-64, 67-71, 73-74, 77-78) and 6
+      blank lines; `app.dev.env` 5 comment lines (1-5) and 6 blank lines. Remove them; `AGENTS.md` Gotchas and
+      `docs/billing.md` hold the facts worth keeping. after T-070 T-071
 
 ## Ideas
 

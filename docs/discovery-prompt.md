@@ -15,7 +15,7 @@ FREE VERSION: MNdex is built only on data that costs nothing. A free account or 
 
 PART 0 — REPO RESET (done 2026-12-06)
 The repo was copied from the OurFamilyWizard MCP server and reset to a MNdex skeleton: a Cloudflare Worker serving MCP at /mcp,
-a D1 database bound as DB, one tool (mndex_status), vitest tests and the Wrangler config builder. docs/code-map.md describes the layout.
+a D1 database bound as DB, one tool (mndex_status), vitest tests and the Wrangler config builder.
 Keep it that way: no OurFamilyWizard code, names or settings may come back.
 PART 1 — CONTRACTORS & TRADES (launch product, paid tier for alerts)
 Audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers.
@@ -84,8 +84,8 @@ Record types: lakes/fishing/parks, road conditions and construction, schools, pu
    - `non-commercial-only`: free only for non-commercial use (for example CC BY-NC). MNdex is sold, so this is out of scope.
    - `paid`: any fee, including a free sample or search page with a paid full download, or a trial that ends.
    - `unclear`: there are signs of a fee or plans, but it isn't clear whether MNdex's use falls under them. Never guess.
-   Sources already verified before this step existed: add their cost_model when you next touch the registry.
-   The test is: $0 to start and $0 at launch use; a cost may begin only once usage grows, which means paying customers already exist. So `free` is in scope, and so is `free-with-limits` when launch use fits under the free limit. Out of scope: any upfront fee or minimum subscription, non-commercial-only terms, and anything needing a permission request, data request or negotiated agreement. Every other value gets status: needs-human and a row in docs/access-options.md.
+     Sources already verified before this step existed: add their cost_model when you next touch the registry.
+     The test is: $0 to start and $0 at launch use; a cost may begin only once usage grows, which means paying customers already exist. So `free` is in scope, and so is `free-with-limits` when launch use fits under the free limit. Out of scope: any upfront fee or minimum subscription, non-commercial-only terms, and anything needing a permission request, data request or negotiated agreement. Every other value gets status: needs-human and a row in docs/access-options.md.
 4. Fetch a sample (a few records per endpoint you document). Save it to samples/<source_id>/ and write a matching SYNTHETIC fixture to fixtures/<source_id>.json (same shape, fake values).
 5. Measure: approximate record count, update frequency, date of the latest record, and whether incremental fetch is possible (modified-since param, sorted by date, daily files).
 6. Identify join keys: parcel ID (state_pin / county_pin), normalized street address, DLI license number, business name / Secretary of State file number, agency, county/city code. Record which keys each source carries and how reliably.
@@ -133,7 +133,7 @@ A chunk is one logical change with its tests. Match the existing code and AGENTS
 4. Run the checks: `pnpm test <the chunk's test files>`, `pnpm lint`, `pnpm typecheck` and `pnpm typecheck:tests`. Fix the code until they pass; never change a test only to make it pass.
 5. After tests: spawn a new verifier with the chunk goal, the changed files, the test files and the check output, and tell it the tests ran. It runs them again itself.
 6. On `VERDICT: FAIL`, fix, run the checks again and spawn a new verifier, up to 3 rounds.
-7. On PASS: update every doc the chunk makes stale in the same commit (README.md for what MNdex does and how to use it, docs/code-map.md for layout, commands and gotchas, and the docs/ page it implements), then commit only the chunk's paths as "feat(part<N>): <chunk>" ("feat(launch): <chunk>" in PAID LAUNCH) and append the chunk to docs/progress.md.
+7. On PASS: update every doc the chunk makes stale in the same commit (README.md for what MNdex does and how to use it, AGENTS.md for commands, conventions and gotchas, and the docs/ page it implements), then commit only the chunk's paths as "feat(part<N>): <chunk>" ("feat(launch): <chunk>" in PAID LAUNCH) and append the chunk to docs/progress.md.
 8. If either review still fails after 3 rounds, or the checks never pass: commit the chunk as "wip(blocked): <chunk>", then run `git revert --no-edit HEAD`, so the work stays in history but leaves the tree. Append `BLOCKED:` with both commit hashes and the open findings, then move on. Chunks that depend on a blocked chunk are blocked too.
 
 Never skip a review, and never let the same verifier review a chunk twice.
