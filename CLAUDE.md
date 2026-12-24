@@ -210,7 +210,7 @@ pnpm local:live                        # every loader once against the live sour
 pnpm local:live --only <id,id>         # just those sources, into .wrangler/local-live-only/
 pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
 pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
-pnpm local                        # local Worker, production settings, migrated local D1 with no data (op run)
+pnpm deploy:local                        # local Worker, production settings, migrated local D1 with no data (op run)
 pnpm deploy:prod                     # migrations, secrets and deploy through op run and app.prod.env
 pnpm deploy:dev                 # the same for the dev copy, through app.dev.env
 pnpm logs:prod                       # stream production logs (op run)
@@ -267,5 +267,5 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   constant. Vitest cannot catch this; `pnpm local:smoke` does.
 - `scripts/wrangler.mjs` declares `IngestRunner` through `exports` (`INGEST_RUNNER`), not the legacy `migrations`
   array; wrangler refuses both together. workerd refuses jurisdictions ("Jurisdiction restrictions are not implemented
-  in workerd"), so every local config (`localConfig`, and `devConfig` for `pnpm local`) sets the var
+  in workerd"), so every local config (`localConfig`, and `devConfig` for `pnpm deploy:local`) sets the var
   `INGEST_JURISDICTION=none`; production never sets it, so the deployed ingest always runs in the `us` jurisdiction.
