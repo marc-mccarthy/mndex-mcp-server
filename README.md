@@ -145,7 +145,7 @@ service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks produc
 ## Develop locally
 
 Needs Node 26 and pnpm. 1Password (`op`) is needed only for the commands marked below. Code layout, every command
-and the gotchas are in `CLAUDE.md`.
+and the gotchas are in `AGENTS.md`.
 
 ```sh
 pnpm install

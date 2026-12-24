@@ -15,7 +15,7 @@ FREE VERSION: MNdex is built only on data that costs nothing. A free account or 
 
 PART 0 — REPO RESET (done 2026-12-06)
 The repo was copied from the OurFamilyWizard MCP server and reset to a MNdex skeleton: a Cloudflare Worker serving MCP at /mcp,
-a D1 database bound as DB, one tool (mndex_status), vitest tests and the Wrangler config builder. CLAUDE.md describes the layout.
+a D1 database bound as DB, one tool (mndex_status), vitest tests and the Wrangler config builder. docs/code-map.md describes the layout.
 Keep it that way: no OurFamilyWizard code, names or settings may come back.
 PART 1 — CONTRACTORS & TRADES (launch product, paid tier for alerts)
 Audience: contractors, subcontractors, suppliers, home inspectors, investors, insurers.
@@ -123,7 +123,7 @@ Start a part's build only after "PART <N> DISCOVERY COMPLETE". Build only from t
 2. Ingestion: one chunk per source, in `src/ingest/<source_id>.ts`: stored sources only: fetch, parse, normalize to the schema and upsert per DATA DESIGN, incremental where the source allows. It runs on the source's schedule from a `scheduled()` handler in `src/worker.ts`; add the hourly cron to the config `scripts/wrangler.mjs` builds (once, with the first source). Tests read only fixtures/<id>.json, never the network. When a source is too big or too slow for one Worker run, append a `DECISION:` and build the smallest piece that fits (one county, one incremental slice).
 3. Tools: one chunk per tool in docs/tool-ideas.md. Put the handler in `src/tools/<name>.ts` and register it in `src/server.ts` as `registerTool('mndex_<name>', ...)`; `pnpm tracker` finds tools by that pattern. Tools are read-only, with input limits and paging; a tool over a live source follows DATA DESIGN 8. Test them through the MCP client, as tests/server.test.ts does.
 
-A chunk is one logical change with its tests. Match the existing code and CLAUDE.md. Keep each chunk as simple as its task allows. When a chunk adds a folder, command or tool, update CLAUDE.md and README.md in the same commit.
+A chunk is one logical change with its tests. Match the existing code and AGENTS.md. Keep each chunk as simple as its task allows. When a chunk adds a folder, command or tool, update CLAUDE.md and README.md in the same commit.
 
 ## VERIFICATION (every build chunk)
 
@@ -133,7 +133,7 @@ A chunk is one logical change with its tests. Match the existing code and CLAUDE
 4. Run the checks: `pnpm test <the chunk's test files>`, `pnpm lint`, `pnpm typecheck` and `pnpm typecheck:tests`. Fix the code until they pass; never change a test only to make it pass.
 5. After tests: spawn a new verifier with the chunk goal, the changed files, the test files and the check output, and tell it the tests ran. It runs them again itself.
 6. On `VERDICT: FAIL`, fix, run the checks again and spawn a new verifier, up to 3 rounds.
-7. On PASS: update every doc the chunk makes stale in the same commit (README.md for what MNdex does and how to use it, CLAUDE.md for layout, commands and gotchas, and the docs/ page it implements), then commit only the chunk's paths as "feat(part<N>): <chunk>" ("feat(launch): <chunk>" in PAID LAUNCH) and append the chunk to docs/progress.md.
+7. On PASS: update every doc the chunk makes stale in the same commit (README.md for what MNdex does and how to use it, docs/code-map.md for layout, commands and gotchas, and the docs/ page it implements), then commit only the chunk's paths as "feat(part<N>): <chunk>" ("feat(launch): <chunk>" in PAID LAUNCH) and append the chunk to docs/progress.md.
 8. If either review still fails after 3 rounds, or the checks never pass: commit the chunk as "wip(blocked): <chunk>", then run `git revert --no-edit HEAD`, so the work stays in history but leaves the tree. Append `BLOCKED:` with both commit hashes and the open findings, then move on. Chunks that depend on a blocked chunk are blocked too.
 
 Never skip a review, and never let the same verifier review a chunk twice.
