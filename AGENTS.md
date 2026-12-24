@@ -7,6 +7,8 @@ Created: 2026-12-06 · Last updated: 2026-12-24
 ```sh
 pnpm install
 pnpm lint                              # Biome lint and format check; `pnpm exec biome check --write` fixes
+pnpm format                            # Biome format, written in place
+pnpm format:check                      # Biome format, check only
 pnpm typecheck                         # src
 pnpm typecheck:tests                   # src, tests, vitest.config.ts
 pnpm test                              # whole suite (vitest run)
@@ -22,13 +24,15 @@ pnpm local:smoke                       # whole Worker locally (local D1, test ke
 pnpm local:live                        # every loader once against the live sources, locally; slow, polite
 pnpm local:live --only <id,id>         # just those sources, into .wrangler/local-live-only/
 pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
-pnpm local:prod                        # local code on the production D1 at 127.0.0.1:8788/mcp; writes are real
+pnpm local:prod-data                   # local code on the production D1 at 127.0.0.1:8788/mcp; writes are real
 pnpm deploy:local                      # local Worker, production settings, migrated local D1 with no data (op run)
 pnpm deploy:prod                       # migrations, secrets and deploy through op run and app.prod.env
 pnpm deploy:dev                        # the same for the dev copy, through app.dev.env
 pnpm logs:prod                         # stream production logs (op run)
-pnpm prod:smoke                        # check production at MCP_URL (no API key)
-pnpm prod:health <file>                # the smoke checks plus mndex_status, written as a report to <file>
+pnpm logs:dev                          # stream the dev copy's logs (op run)
+pnpm smoke:prod                        # check production at the item's MCP_URL (op run; no API key)
+pnpm smoke:dev                         # the same for the dev copy
+pnpm health:prod <file>                # the smoke checks plus mndex_status, written as a report to <file> (op run)
 pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVAL_API_KEY
 ```
 
@@ -47,18 +51,20 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 
 - Every field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses.
   `OAUTH_KV_NAMESPACE_ID` is one of them.
-- `app.prod.env` and `app.dev.env` hold a few plain values beside the 1Password references.
-  `scripts/discover.mjs` reads `DISCOVERY_REQUEST_DELAY_MS` straight from `app.prod.env`, because the unattended
-  run never calls `op`. `OBSERVABILITY_HEAD_SAMPLING_RATE` is plain because `op run` hides every secret's value
-  in output, and a secret of `1` hid every digit 1 in the CI log.
+- `OBSERVABILITY_HEAD_SAMPLING_RATE` is `1.0` in both items, never `1`: `op run` hides every setting's value in
+  output, and a value of `1` hid every digit 1 in the CI log.
+- `WORKERS_DEV` and `PREVIEW_URLS` are `false` in both items: the mccorlabs.com addresses are the only way in.
+- `pnpm discover` never runs under `op`; its request delay is `REQUEST_DELAY_MS` in `scripts/discover.mjs`.
+- CI runs `scripts/prod-smoke.mjs` and `scripts/prod-health.mjs` directly, with `MCP_URL` from the repository
+  variables (`MCP_URL` on `main`, `DEV_MCP_URL` on `develop`), not through `op`.
 - `SOURCE_REQUEST_DELAY_MS` and `SOURCE_USER_AGENT` become Worker vars; production ingestion paces and identifies
   itself with them, separate from discovery's delay. `agentFor` in `src/ingest/fetch.ts` changes the User-Agent
   for two hosts that refuse it: Oracle BI gets ` Firefox/156.0` appended (`docs/sources/mmb-transparency.md`),
   and Eagan gets it without its `Mozilla/5.0 (compatible; ...)` wrapper (`docs/sources/eagan-bids.md`).
-- `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (optional, `https://` only) are Worker vars too.
-- Email alerts are off until `EMAIL_FROM` (optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.prod.env`; it
-  needs a domain onboarded in Cloudflare Email Service. Only then does `scripts/wrangler.mjs` add the `EMAIL`
-  `send_email` binding and the `EMAIL_FROM` var.
+- `PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK` (`https://` only) and `EMAIL_FROM` are optional and have no field or
+  env line yet. To set one, add the field to both items and its line to both env files. The links become Worker
+  vars. Email alerts are off until `EMAIL_FROM` is set; it needs a domain onboarded in Cloudflare Email Service.
+  Only then does `scripts/wrangler.mjs` add the `EMAIL` `send_email` binding and the `EMAIL_FROM` var.
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
   `PATH`. `pnpm discover` needs `claude` on `PATH` and a claude.ai login: it drops `ANTHROPIC_API_KEY`
   and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`, loads only project settings, and allows only its `ALLOWED_TOOLS`.
@@ -74,7 +80,9 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: each deploy uploads the non-empty ones
-  through `--secrets-file`, and they never enter the built config. Stripe code throws when one is unset. Tests
+  through `--secrets-file`, and they never enter the built config. They are the one exception to "deploy refuses
+  an empty setting": the fields must exist in both items (`op run` fails on a missing field) but may be empty,
+  and a deploy then leaves the secret out and the Worker keeps its earlier value. Stripe code throws when one is unset. Tests
   mock `fetch` and never call Stripe.
 - `src/worker.ts` exports only its default handler and the `IngestRunner` Durable Object class: workerd treats every
   named export of the main module as an entrypoint, which a Durable Object class is, and refuses to start on a plain

@@ -1,6 +1,6 @@
 # Billing and Alerts
 
-Created: 2026-12-07 · Last updated: 2026-12-10
+Created: 2026-12-07 · Last updated: 2026-12-24
 
 How MNdex charges, meters and alerts. The plans and prices are in `README.md` (Use), and live in one place in code:
 `src/billing/plans.ts`. MNdex has no upfront cost: every data source is free, hosting is the $5 Cloudflare Workers
@@ -39,8 +39,8 @@ plan, and Stripe keeps only a fee per payment.
 ## Stripe
 
 - No SDK: plain `fetch` to the Stripe API and Web Crypto for webhook signatures (`src/billing/stripe.ts`).
-- Checkout uses Stripe Payment Links, one per paid plan (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK` in
-  `app.prod.env`). The pages that show a Free customer's links (the signup key page and `/billing`) add the customer's
+- Checkout uses Stripe Payment Links, one per paid plan (`PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK`, optional
+  1Password fields). The pages that show a Free customer's links (the signup key page and `/billing`) add the customer's
   `upgrade_token` as `client_reference_id`, so that customer upgrades without a new key; the links on `/` start a new
   account. While the vars are empty, the pages say "Checkout opens soon". Subscribe links are shown only to anonymous
   visitors and Free customers: a paying customer who checked out again would start a second subscription.
@@ -105,7 +105,7 @@ plan, and Stripe keeps only a fee per payment.
   limit); those customers wait for the next tick, as do emails that could end past it (10 seconds allowed each).
 - `mndex_alert_email` sets or clears one plain address (at most 254 characters) in `customers.alert_email`; setting
   one needs a paid plan. Email is off unless the Worker has the `EMAIL` `send_email` binding and a non-empty
-  `EMAIL_FROM`, which `scripts/wrangler.mjs` adds only when `EMAIL_FROM` in `app.prod.env` is set; while it is off the
+  `EMAIL_FROM`, which `scripts/wrangler.mjs` adds only when `EMAIL_FROM` is set; while it is off the
   tool still saves the address and says delivery is not switched on yet. After each tick, after `pushAlerts`,
   `emailAlerts` (`src/billing/alert-email.ts`) emails at most 4 customers (picked at random) one digest each, 100
   items each, through Cloudflare Email Service: subject `MNdex: <n> new alerts`, plain text and escaped HTML, each
@@ -141,25 +141,3 @@ nothing), adds a Pro and a Free key (the Free one over its daily limit) and a pe
 and the tick, then checks the home page, a bad key, the `/oauth/mcp` metadata, its 401 challenge and a client
 registration, Client ID Metadata Document support and an unreachable metadata document, the tool list, a Free call, a call over the limit, and a watch
 item and its alert.
-
-## Launch steps (owner)
-
-Cloudflare, 1Password and GitHub are already set up (2026-12-07): the `mndex-mcp-server` D1 and OAuth KV, the
-`MNdex MCP Server Prod` item with every `app.prod.env` field, the "MNdex MCP Server" service account and its GitHub secret, and the
-`MCP_URL` variable. `SOURCE_USER_AGENT` names MNdex and its home page, not a personal contact.
-
-1. Create the Stripe account, the Pro and Business products (each monthly price with lookup key `pro` or
-   `business`), and their Payment Links (success URL
-   `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the secret
-   key and webhook secret in the `MNdex MCP Server Prod` item's `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` fields and the link
-   URLs in `app.prod.env`; each deploy uploads the two secrets.
-2. Push to `main`: CI applies `migrations/` to the remote D1, deploys, and runs `pnpm prod:smoke`. (`pnpm
-   deploy:prod` does the same from your Mac.)
-3. In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and cancelling, and
-   save the default configuration (`/billing` fails until one exists).
-4. Add the Stripe webhook endpoint `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
-   (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
-   `customer.subscription.deleted`.
-5. To switch on email alerts, onboard a domain in Cloudflare Email Service and set `EMAIL_FROM` in `app.prod.env` (for
-   example `alerts@<domain>`), then deploy.
-6. Send the connector link to the first prospects.

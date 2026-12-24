@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PROMPT_PATH = join(ROOT, 'docs/discovery-prompt.md');
 const PROGRESS_PATH = join(ROOT, 'docs/progress.md');
-const APP_ENV_PATH = join(ROOT, 'app.prod.env');
+// Milliseconds a session waits between two requests to the same host.
+export const REQUEST_DELAY_MS = 100;
 export const MAX_STALLS = 3;
 export const MAX_FAILURES = 24;
 export const RETRY_MS = 15 * 60 * 1000;
@@ -78,15 +79,6 @@ export function sessionNote(delayMs) {
     `Wait ${delayMs} ms between two requests to the same host.`,
     'Resume from docs/progress.md. When your context gets long, finish the current source or chunk, commit and exit.',
   ].join(' ');
-}
-
-export function requestDelayMs(appEnv) {
-  const match = appEnv.match(/^DISCOVERY_REQUEST_DELAY_MS="?([^"\n]*)"?\s*$/m);
-  if (!match) throw new Error('app.prod.env has no DISCOVERY_REQUEST_DELAY_MS line');
-  if (!/^\d+$/.test(match[1])) {
-    throw new Error(`DISCOVERY_REQUEST_DELAY_MS in app.prod.env must be a whole number of 0 or more, got "${match[1]}"`);
-  }
-  return Number(match[1]);
 }
 
 export function isComplete(progress) {
@@ -193,11 +185,10 @@ async function main() {
       console.error(`discover: ${DONE_MARK} is in docs/progress.md; nothing left to do`);
       return;
     }
-    // Read fresh each session so prompt and delay edits apply without a restart.
+    // Read fresh each session so prompt edits apply without a restart.
     const prompt = readFileSync(PROMPT_PATH, 'utf8');
-    const delayMs = requestDelayMs(readFileSync(APP_ENV_PATH, 'utf8'));
     console.error(`discover: starting session ${session}`);
-    const result = await runSession(claudeArgs(prompt, delayMs));
+    const result = await runSession(claudeArgs(prompt, REQUEST_DELAY_MS));
     if (result.status !== 0) {
       failures++;
       if (failures >= MAX_FAILURES) throw new Error(`${MAX_FAILURES} sessions in a row failed; stopping`);

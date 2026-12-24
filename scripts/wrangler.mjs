@@ -134,12 +134,12 @@ export function prodDataArgs(configPath) {
 }
 
 export const PROD_DATA_WARNING = [
-  'local:prod runs your local code against the PRODUCTION database.',
+  'local:prod-data runs your local code against the PRODUCTION database.',
   'Anything a call writes there is real and cannot be undone: usage counts, signups, API keys, watch items.',
   `MCP endpoint: http://127.0.0.1:${PROD_DATA_PORT}/mcp (no Cron Trigger, and MNDEX_INGEST=off makes any scheduled tick load nothing).`,
 ].join('\n');
 
-// Empty values (e.g. CLOUDFLARE_API_TOKEN locally) must not shadow `wrangler login`.
+// An empty value must not reach wrangler as a set variable.
 export function childEnv(env) {
   return Object.fromEntries(Object.entries(env).filter(([k, v]) => v && CHILD_ENV.test(k)));
 }

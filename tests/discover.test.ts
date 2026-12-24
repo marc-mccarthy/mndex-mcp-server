@@ -1,15 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  AGENTS,
-  ALLOWED_TOOLS,
-  claudeArgs,
-  DONE_MARK,
-  describeEvent,
-  isComplete,
-  nextStalls,
-  requestDelayMs,
-  sessionEnv,
-} from '../scripts/discover.mjs';
+import { AGENTS, ALLOWED_TOOLS, claudeArgs, DONE_MARK, describeEvent, isComplete, nextStalls, sessionEnv } from '../scripts/discover.mjs';
 
 describe('describeEvent', () => {
   const assistant = (content: unknown[], parent: string | null = null) =>
@@ -40,20 +30,6 @@ describe('describeEvent', () => {
 
   it('passes a line that is not JSON through unchanged', () => {
     expect(describeEvent('plain text')).toBe('plain text');
-  });
-});
-
-describe('requestDelayMs', () => {
-  it('reads a whole number from the app.prod.env line', () => {
-    expect(requestDelayMs('# Discovery\nDISCOVERY_REQUEST_DELAY_MS="300"\n')).toBe(300);
-    expect(requestDelayMs('DISCOVERY_REQUEST_DELAY_MS=0')).toBe(0);
-  });
-
-  it('fails clearly when the line is missing or not a whole number of 0 or more', () => {
-    expect(() => requestDelayMs('OTHER="1"')).toThrow('app.prod.env has no DISCOVERY_REQUEST_DELAY_MS line');
-    for (const bad of ['""', '"-5"', '"1.5"', '"op://MNdex/MNdex/delay"']) {
-      expect(() => requestDelayMs(`DISCOVERY_REQUEST_DELAY_MS=${bad}`)).toThrow('must be a whole number of 0 or more');
-    }
   });
 });
 

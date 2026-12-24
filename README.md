@@ -66,13 +66,13 @@ digest a day (once the server's email sending is switched on). Billing, metering
 
 ### Deploy
 
-Everything merged to `main` goes to production. Pull requests run lint, type checks and tests. Each push to `main` runs
-them again, then applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
-secrets, and runs `pnpm prod:smoke` (up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
+Everything merged to `main` goes to production. Pull requests run lint, type checks and tests. Each push to `main`
+applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
+secrets, and runs the smoke test (`scripts/prod-smoke.mjs`, up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
 the same from your Mac (one Touch ID for 1Password).
 
-- Redeploy `main` (for example after changing a value in 1Password): Actions → CI → Run workflow on `main`, or re-run
-  the last run.
+- Redeploy `main` (for example after changing a value in 1Password): re-run the last CI run on `main`, or run
+  `pnpm deploy:prod`.
 - Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
   changes the code only, never the D1 schema, so migrations must only add tables and columns.
 
@@ -91,24 +91,22 @@ only run the checks, and only `develop` merges into `main`.
 You hear about problems by email, through GitHub:
 
 - A merge that fails its checks, deploy or smoke test: GitHub emails whoever merged.
-- Everything else: the Production check workflow runs every morning (13:17 UTC). It runs the smoke test, checks that
+- Everything else: the `production-check` job of the CI workflow runs every morning (13:17 UTC). It runs the smoke test, checks that
   the hourly load finished in the last 3 hours, and reads every source's last load. While anything is wrong, one issue
   labelled `production-check` stays open and assigned to you; it is updated, and emails you, only when the list of
-  problems changes, and it closes itself when every check passes again. Actions → Production check → Run workflow
-  runs it now.
+  problems changes, and it closes itself when every check passes again. Actions → CI → Run workflow runs it now.
 
 By hand:
 
-- `MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp pnpm prod:health <file>`: the daily check, with its
-  report written to `<file>`.
-- `MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp pnpm prod:smoke`: home page, a bad key is a 401,
+- `pnpm health:prod <file>`: the daily check, with its report written to `<file>`.
+- `pnpm smoke:prod` (`pnpm smoke:dev` for the dev copy): home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
 - `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, whether
   it is partway through a pass, next due time, skipped records and last error. The home page shows each source's as-of date.
 
 ### Logs
 
-- Live: `pnpm logs:prod` (streams the Worker's requests and `console.error` lines; Touch ID for 1Password).
+- Live: `pnpm logs:prod`, or `pnpm logs:dev` for the dev copy (streams the Worker's requests and `console.error` lines; Touch ID for 1Password).
 - History: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Logs (Workers Logs are kept).
 
 ### The hourly load
@@ -137,8 +135,7 @@ with the first reason, and its last error.
 
 ### Settings and secrets
 
-Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only points at it (plus a few
-plain values). To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
+Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only points at it. To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
 service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
 `MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
 
@@ -154,13 +151,13 @@ pnpm test:coverage               # whole suite, must stay at 100% coverage
 pnpm lint && pnpm typecheck && pnpm typecheck:tests
 ```
 
-| Command             | What it does                                                                                                                                                                                                                                                                                                                                                         | Data                                                                                                           | Needs                    |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `pnpm local:smoke`  | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
-| `pnpm local:live`   | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
-| `pnpm local:serve`  | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
-| `pnpm local:prod`   | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
-| `pnpm deploy:local` | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
+| Command                | What it does                                                                                                                                                                                                                                                                                                                                                         | Data                                                                                                           | Needs                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `pnpm local:smoke`     | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
+| `pnpm local:live`      | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
+| `pnpm local:serve`     | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
+| `pnpm local:prod-data` | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
+| `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
 
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
