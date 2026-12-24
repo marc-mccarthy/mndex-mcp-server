@@ -563,7 +563,7 @@ PART 1 DISCOVERY COMPLETE
   per-trade CSVs in 100-row batches, resumes from file and row offset, skips files whose ETag is unchanged, writes
   license_events (none on the first load) and people_index, and marks rows missing from a full pass removed.
   `scheduled()` is in `src/worker.ts`; `scripts/wrangler.mjs` adds the `0 * * * *` cron and the
-  `SOURCE_REQUEST_DELAY_MS` and `SOURCE_USER_AGENT` vars (`app.env`); `mndex_status` reports each source's state.
+  `SOURCE_REQUEST_DELAY_MS` and `SOURCE_USER_AGENT` vars (`app.prod.env`); `mndex_status` reports each source's state.
   54 tests pass; 100% coverage of the new code; lint and `pnpm typecheck` clean. Verifier: pre-test FAIL
   (enforcement event stored "1.0", fixed) then PASS, post-test PASS. Next: `metrogis-parcels` ingestion.
 - DECISION: a `db.batch()` is counted as one D1 query against the per-tick budget, as DATA DESIGN 5 says; a
@@ -1599,7 +1599,7 @@ PART 1 COMPLETE
   `src/billing/signup.ts` serves `/signup`: a form, and on POST a Free customer and key shown once (no-store,
   no-referrer) with Subscribe links carrying its `client_reference_id`. `countUnderDailyLimit` is the shared atomic
   daily counter behind `meterCall` and the signup limit. `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` are plain,
-  optional vars in `app.env` passed through `scripts/wrangler.mjs` (empty or `https://`). README Use, CLAUDE.md and
+  optional vars in `app.prod.env` passed through `scripts/wrangler.mjs` (empty or `https://`). README Use, CLAUDE.md and
   the plan updated. 67 tests pass in the six touched test files (public-pages, signup, worker, wrangler-config,
   metering, stripe); lint (the known `useMathMinMax` hint only), `pnpm typecheck` and `pnpm typecheck:tests` clean.
   Verifier: pre-test PASS (minor notes fixed: call count from `PLANS`, malformed body is a 400, wrap-proof test);
@@ -1610,7 +1610,7 @@ PART 1 COMPLETE
   Worker deploys before Stripe is set up.
   DECISION: the Subscribe links on `/` carry no customer id and so start a new account (key shown on `/welcome`);
   only the page that shows a Free key links an upgrade to that key. The over-limit error still points to `/`.
-  NEEDS-HUMAN: after creating the Payment Links, set `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in `app.env`
+  NEEDS-HUMAN: after creating the Payment Links, set `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` in `app.prod.env`
   and run `pnpm worker:deploy`.
   Next: PAID LAUNCH chunk 6, local end to end (`pnpm local:smoke`).
 - 2026-12-07, PAID LAUNCH: chunk 6, local end to end. `pnpm local:smoke` (`scripts/local-smoke.mjs`) writes a

@@ -136,7 +136,7 @@ and reads a D1 database of ingested public records. `AGENTS.md` is a symlink to 
   starts the pass over when it saw fewer licenses than the search lists (`shakopee-licenses`, `cottage-grove-licenses`). One `<source_id>.ts` per stored source.
 - `migrations/<NNNN>_<name>.sql`: D1 migrations, one per table group, applied in order. `tests/d1.ts` applies
   them to an in-memory `node:sqlite` database behind a D1-shaped wrapper (`createTestDb()`), so tests run real SQL.
-- `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.env` and runs wrangler; `deploy` first
+- `scripts/wrangler.mjs`: builds `.wrangler/app.wrangler.json` from `app.prod.env` and runs wrangler; `deploy` first
   applies `migrations/` to the remote D1 (stops on failure), then uploads `STRIPE_SECRET_KEY` and
   `STRIPE_WEBHOOK_SECRET` as Worker secrets through a temporary 0600 secrets file (empty ones skipped); `dev` first
   applies `migrations/` to its local D1.
@@ -211,7 +211,7 @@ pnpm local:live --only <id,id>         # just those sources, into .wrangler/loca
 pnpm local:serve                       # serve the local:live data at 127.0.0.1:8787/mcp; no account, no op
 pnpm local:prod                        # local code on the PRODUCTION D1 at 127.0.0.1:8788/mcp; writes are real
 pnpm worker:dev                        # local Worker, production settings, migrated local D1 with no data (op run)
-pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.env
+pnpm worker:deploy                     # migrations, secrets and deploy through op run and app.prod.env
 pnpm worker:deploy:dev                 # the same for the dev copy, through app.dev.env
 pnpm worker:tail                       # stream production logs (op run)
 pnpm prod:smoke                        # check production at MCP_URL (no API key)
@@ -231,7 +231,7 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   1Password item `MNdex MCP Server Dev`. A pull request only runs the checks. Migrations run before
   the new code and a rollback changes code only, so a migration must only add to the schema. GitHub Actions may not open
   pull requests in this repo, so no workflow does; Dependabot updates the pinned actions weekly.
-- `app.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
+- `app.prod.env` is committed. Its Cloudflare fields are 1Password references (vault and item `MNdex`); every
   field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses. Discovery
   settings (`DISCOVERY_REQUEST_DELAY_MS`) are plain values that `scripts/discover.mjs` reads directly.
   `SOURCE_REQUEST_DELAY_MS` (plain) and `SOURCE_USER_AGENT` (the owner's contact, from 1Password) become
@@ -240,7 +240,7 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
   appended (`docs/sources/mmb-transparency.md`), and Eagan gets it without its `Mozilla/5.0 (compatible; ...)`
   wrapper (`docs/sources/eagan-bids.md`).
   `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` (plain, optional, `https://` only) are Worker vars too.
-- Email alerts are off until `EMAIL_FROM` (plain, optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.env`; it
+- Email alerts are off until `EMAIL_FROM` (plain, optional, not in `CLOUDFLARE_SETTINGS`) is set in `app.prod.env`; it
   needs a domain onboarded in Cloudflare Email Service. Only then does `scripts/wrangler.mjs` add the `EMAIL`
   `send_email` binding and the `EMAIL_FROM` var.
 - `pnpm capture` needs Google Chrome (or `CHROME_PATH`); the Playwright mode needs `playwright-cli` on
@@ -252,12 +252,12 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 - `/oauth/mcp` is the claude.ai sign-in endpoint; `/mcp` (key or no key) and `/mcp/k/<key>` never see OAuth tokens.
   The OAuth resource is the request's origin plus `/oauth/mcp`, so tokens work only on the host that issued them, and
   plain http is refused except on loopback. `OAUTH_KV_NAMESPACE_ID` is a `CLOUDFLARE_SETTINGS` field.
-  `COMPATIBILITY_FLAGS` in the `MNdex MCP Server` item is `nodejs_compat,global_fetch_strictly_public`, and `localConfig`
+  `COMPATIBILITY_FLAGS` in the `MNdex MCP Server Prod` item is `nodejs_compat,global_fetch_strictly_public`, and `localConfig`
   matches; the
   second flag turns on Client ID Metadata Documents and makes every outbound `fetch` go to the public internet.
 - `/mcp` without a key is open on the Free limits, per IP. Calls with no `CF-Connecting-IP` header (local runs)
   share one `unknown` IP count.
-- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.env` points at the `MNdex MCP Server` item and each
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: `app.prod.env` points at the `MNdex MCP Server Prod` item and each
   deploy uploads the non-empty ones through `--secrets-file`; they never enter the built config. Stripe code throws
   when one is unset. Tests mock `fetch` and never call Stripe.
 - Live tools cache answers in `live_cache` for up to 24 hours under a key with no code version, so a change to how a

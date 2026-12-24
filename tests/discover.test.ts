@@ -44,13 +44,13 @@ describe('describeEvent', () => {
 });
 
 describe('requestDelayMs', () => {
-  it('reads a whole number from the app.env line', () => {
+  it('reads a whole number from the app.prod.env line', () => {
     expect(requestDelayMs('# Discovery\nDISCOVERY_REQUEST_DELAY_MS="300"\n')).toBe(300);
     expect(requestDelayMs('DISCOVERY_REQUEST_DELAY_MS=0')).toBe(0);
   });
 
   it('fails clearly when the line is missing or not a whole number of 0 or more', () => {
-    expect(() => requestDelayMs('OTHER="1"')).toThrow('app.env has no DISCOVERY_REQUEST_DELAY_MS line');
+    expect(() => requestDelayMs('OTHER="1"')).toThrow('app.prod.env has no DISCOVERY_REQUEST_DELAY_MS line');
     for (const bad of ['""', '"-5"', '"1.5"', '"op://MNdex/MNdex/delay"']) {
       expect(() => requestDelayMs(`DISCOVERY_REQUEST_DELAY_MS=${bad}`)).toThrow('must be a whole number of 0 or more');
     }

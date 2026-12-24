@@ -81,7 +81,7 @@ the same from your Mac (one Touch ID for 1Password).
 The dev copy is a separate Worker, `mndex-mcp-server-dev`, at
 `https://dev.mndex-mcp-server.mccorlabs.com/mcp`, with its own D1, KV and Durable Object, and the same
 sign-in as production. Its settings are the `MNdex MCP Server Dev` item, read through `app.dev.env` (same keys as
-`app.env`). A merge to `develop` deploys the dev copy the same way and smoke-tests it at the repository variable
+`app.prod.env`). A merge to `develop` deploys the dev copy the same way and smoke-tests it at the repository variable
 `DEV_MCP_URL`. A merge to `main` deploys production. Feature branches open pull requests into `develop`, which
 only run the checks, and only `develop` merges into `main`.
 `pnpm worker:deploy:dev` deploys it from your Mac.
@@ -137,7 +137,7 @@ with the first reason, and its last error.
 
 ### Settings and secrets
 
-Every setting lives in the `MNdex MCP Server` item of the `MNdex MCP Server` 1Password vault; `app.env` only points at it (plus a few
+Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only points at it (plus a few
 plain values). To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
 service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
 `MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
@@ -183,7 +183,7 @@ MCP_URL=http://127.0.0.1:8787/mcp EVAL_API_KEY=<key> pnpm eval evals/questions.j
 Against production, take the key from the `OWNER_API_KEY` field of the `MNdex MCP Server` 1Password item:
 
 ```sh
-MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server/OWNER_API_KEY')" \
+MCP_URL=https://mndex-mcp-server.mccorlabs.com/mcp EVAL_API_KEY="$(op read 'op://MNdex MCP Server/MNdex MCP Server Prod/OWNER_API_KEY')" \
   pnpm eval evals/questions.json evals/results/production.json
 ```
 

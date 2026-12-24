@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PROMPT_PATH = join(ROOT, 'docs/discovery-prompt.md');
 const PROGRESS_PATH = join(ROOT, 'docs/progress.md');
-const APP_ENV_PATH = join(ROOT, 'app.env');
+const APP_ENV_PATH = join(ROOT, 'app.prod.env');
 export const MAX_STALLS = 3;
 export const MAX_FAILURES = 24;
 export const RETRY_MS = 15 * 60 * 1000;
@@ -82,9 +82,9 @@ export function sessionNote(delayMs) {
 
 export function requestDelayMs(appEnv) {
   const match = appEnv.match(/^DISCOVERY_REQUEST_DELAY_MS="?([^"\n]*)"?\s*$/m);
-  if (!match) throw new Error('app.env has no DISCOVERY_REQUEST_DELAY_MS line');
+  if (!match) throw new Error('app.prod.env has no DISCOVERY_REQUEST_DELAY_MS line');
   if (!/^\d+$/.test(match[1])) {
-    throw new Error(`DISCOVERY_REQUEST_DELAY_MS in app.env must be a whole number of 0 or more, got "${match[1]}"`);
+    throw new Error(`DISCOVERY_REQUEST_DELAY_MS in app.prod.env must be a whole number of 0 or more, got "${match[1]}"`);
   }
   return Number(match[1]);
 }
