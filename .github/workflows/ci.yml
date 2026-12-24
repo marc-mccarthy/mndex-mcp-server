@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 15
     # develop deploys the dev Worker and main deploys live; each target deploys one run at a time.
     concurrency:
-      group: deploy-${{ github.ref == 'refs/heads/main' && 'live' || 'dev' }}
+      group: deploy-${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
       cancel-in-progress: false
     env:
       MCP_URL: ${{ github.ref == 'refs/heads/main' && vars.MCP_URL || vars.DEV_MCP_URL }}
