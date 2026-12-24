@@ -32,10 +32,10 @@
     "prod:smoke": "node scripts/prod-smoke.mjs",
     "prod:health": "node scripts/prod-health.mjs",
     "eval": "node scripts/eval.mjs",
-    "worker:dev": "op run --env-file=app.prod.env -- node scripts/wrangler.mjs dev",
+    "dev": "op run --env-file=app.prod.env -- node scripts/wrangler.mjs dev",
     "deploy:prod": "op run --env-file=app.prod.env -- node scripts/wrangler.mjs deploy",
     "deploy:dev": "op run --env-file=app.dev.env -- node scripts/wrangler.mjs deploy",
-    "worker:tail": "op run --env-file=app.prod.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
+    "logs:prod": "op run --env-file=app.prod.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "1.2.4",

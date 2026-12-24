@@ -69,7 +69,7 @@ function rate(env, key) {
 
 export function buildConfig(env, root = ROOT) {
   if (Object.values(env).some((v) => v?.startsWith('op://'))) {
-    throw new Error('unresolved op:// reference; run through `op run` (pnpm deploy:prod, deploy:dev or worker:dev)');
+    throw new Error('unresolved op:// reference; run through `op run` (pnpm deploy:prod, deploy:dev or dev)');
   }
   const missing = CLOUDFLARE_SETTINGS.filter((key) => !env[key]?.trim());
   if (missing.length) throw new Error(`empty in the MNdex 1Password item: ${missing.join(', ')}`);
