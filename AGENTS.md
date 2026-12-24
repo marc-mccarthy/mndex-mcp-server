@@ -82,8 +82,8 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 - `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are Worker secrets: each deploy uploads the non-empty ones
   through `--secrets-file`, and they never enter the built config. They are the one exception to "deploy refuses
   an empty setting": the fields must exist in both items (`op run` fails on a missing field) but may be empty,
-  and a deploy then leaves the secret out and the Worker keeps its earlier value. Stripe code throws when one is unset. Tests
-  mock `fetch` and never call Stripe.
+  and a deploy then leaves the secret out and the Worker keeps its earlier value. Stripe code throws when one is
+  unset. Tests mock `fetch` and never call Stripe.
 - `src/worker.ts` exports only its default handler and the `IngestRunner` Durable Object class: workerd treats every
   named export of the main module as an entrypoint, which a Durable Object class is, and refuses to start on a plain
   constant. Vitest cannot catch this; `pnpm local:smoke` does.

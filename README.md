@@ -67,8 +67,8 @@ digest a day (once the server's email sending is switched on). Billing, metering
 ### Deploy
 
 Everything merged to `main` goes to production. Pull requests run lint, type checks and tests. Each push to `main`
-applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe
-secrets, and runs the smoke test (`scripts/prod-smoke.mjs`, up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
+applies new D1 migrations (a failed migration stops the deploy), deploys the Worker with its Stripe secrets, and runs
+the smoke test (`scripts/prod-smoke.mjs`, up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
 the same from your Mac (one Touch ID for 1Password).
 
 - Redeploy `main` (for example after changing a value in 1Password): re-run the last CI run on `main`, or run
@@ -91,8 +91,9 @@ only run the checks, and only `develop` merges into `main`.
 You hear about problems by email, through GitHub:
 
 - A merge that fails its checks, deploy or smoke test: GitHub emails whoever merged.
-- Everything else: the `production-check` job of the CI workflow runs every morning (13:17 UTC). It runs the smoke test, checks that
-  the hourly load finished in the last 3 hours, and reads every source's last load. While anything is wrong, one issue
+- Everything else: the `production-check` job of the CI workflow runs every morning (13:17 UTC). It runs the smoke
+  test, checks that the hourly load finished in the last 3 hours, and reads every source's last load. While anything
+  is wrong, one issue
   labelled `production-check` stays open and assigned to you; it is updated, and emails you, only when the list of
   problems changes, and it closes itself when every check passes again. Actions → CI → Run workflow runs it now.
 
@@ -106,7 +107,8 @@ By hand:
 
 ### Logs
 
-- Live: `pnpm logs:prod`, or `pnpm logs:dev` for the dev copy (streams the Worker's requests and `console.error` lines; Touch ID for 1Password).
+- Live: `pnpm logs:prod`, or `pnpm logs:dev` for the dev copy (streams the Worker's requests and `console.error`
+  lines; Touch ID for 1Password).
 - History: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Logs (Workers Logs are kept).
 
 ### The hourly load
@@ -135,7 +137,8 @@ with the first reason, and its last error.
 
 ### Settings and secrets
 
-Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only points at it. To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
+Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only
+points at it. To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
 service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
 `MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
 

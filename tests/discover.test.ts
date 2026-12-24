@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { AGENTS, ALLOWED_TOOLS, claudeArgs, DONE_MARK, describeEvent, isComplete, nextStalls, sessionEnv } from '../scripts/discover.mjs';
+import {
+  AGENTS,
+  ALLOWED_TOOLS,
+  claudeArgs,
+  DONE_MARK,
+  describeEvent,
+  isComplete,
+  nextStalls,
+  REQUEST_DELAY_MS,
+  sessionEnv,
+} from '../scripts/discover.mjs';
 
 describe('describeEvent', () => {
   const assistant = (content: unknown[], parent: string | null = null) =>
@@ -46,6 +56,7 @@ describe('isComplete', () => {
 describe('claudeArgs', () => {
   it('runs one headless session with the prompt, the verifier agent and the allowed tools', () => {
     const args = claudeArgs('PROMPT', 300);
+    expect(REQUEST_DELAY_MS).toBe(100);
     expect(args[0]).toBe('-p');
     expect(args[1]).toMatch(/^PROMPT\n\nThis is an unattended session started by `pnpm discover`/);
     expect(args[1]).toContain('Never ask and never wait');

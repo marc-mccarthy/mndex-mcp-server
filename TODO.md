@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-079
+Next ID: T-080
 
 ## Launch (owner)
 
@@ -30,8 +30,8 @@ In order. How billing works is in [docs/billing.md](docs/billing.md).
       URLs as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` fields in both 1Password items, and add their lines to
       `app.prod.env` and `app.dev.env`. Not needed for the Free plan to go live.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
-      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server Prod` 1Password item (they exist, empty); the next deploy uploads them.
-      after T-001
+      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server Prod` 1Password item (they exist, empty); the next
+      deploy uploads them. after T-001
 - [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
@@ -91,8 +91,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       RFPs, bid tabulation PDFs) answer, but its terms forbid reuse without written consent. Ask the city (311) for
       consent or a feed, or mark it skipped.
 - [ ] T-025 @owner Register for a Minneapolis LIMS API key (lims.minneapolismn.gov/v2/api/registration; free, sent by
-      email) and put it in the `MNdex MCP Server Prod` and `MNdex MCP Server Dev` 1Password items; its `search/meetingCalendar` gives council and board
-      meetings. Then an @ai item builds the loader.
+      email) and put it in the `MNdex MCP Server Prod` and `MNdex MCP Server Dev` 1Password items; its
+      `search/meetingCalendar` gives council and board meetings. Then an @ai item builds the loader.
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
@@ -147,6 +147,9 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       working.
 - [ ] T-078 @ai `pnpm test:coverage` fails its 100% threshold on the last commit too (statements 99.98%, branches
       99.94%): `alert-email.ts:139`, `alert-webhook.ts:68` and `bloomington-bids.ts:85` are uncovered. Add the tests.
+- [ ] T-079 @ai `pnpm lint` fails on this Mac on `.claude/settings.local.json` ("Formatter would have printed"):
+      only the global gitignore hides it, which Biome does not read. CI is not affected. Add `!.claude` to
+      `files.includes` in `biome.json`.
 - [ ] T-077 @owner Discovery is finished (`ALL PARTS COMPLETE` in docs/progress.md). Decide whether to delete the
       2,415-line log docs/progress.md together with `pnpm discover` (`scripts/discover.mjs`, which reads it) and
       docs/discovery-prompt.md. Every open `NEEDS-HUMAN` line in the log is already an item here.
@@ -161,8 +164,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
 - [ ] T-029 @owner Turn on email alerts (T-023). `mccorlabs.com` is on Cloudflare DNS and the MCP server answers at
       `mndex-mcp-server.mccorlabs.com`. Onboard the domain for sending in Cloudflare Email Service without breaking its
-      hosted-mailbox records, then add an `EMAIL_FROM` field (for example `alerts@mccorlabs.com`) to both 1Password items and its line to
-      `app.prod.env` and `app.dev.env`, and deploy.
+      hosted-mailbox records, then add an `EMAIL_FROM` field (for example `alerts@mccorlabs.com`) to both 1Password
+      items and its line to `app.prod.env` and `app.dev.env`, and deploy.
 
 ## Done
 

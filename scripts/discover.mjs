@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PROMPT_PATH = join(ROOT, 'docs/discovery-prompt.md');
 const PROGRESS_PATH = join(ROOT, 'docs/progress.md');
-// Milliseconds a session waits between two requests to the same host.
 export const REQUEST_DELAY_MS = 100;
 export const MAX_STALLS = 3;
 export const MAX_FAILURES = 24;
