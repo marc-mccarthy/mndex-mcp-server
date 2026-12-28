@@ -1,12 +1,13 @@
 import { centralDate, contentHash, isBusinessName, isoSeconds, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 const SOURCE_ID = 'minneapolis-food-inspections';
 export const LAYER_URL = 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0';
 const CITY = 'Minneapolis';
 const COUNTY_FIPS = '27053';
 const PAGE_ROWS = 2000;
-// Five statements per inspection keeps a batch at 500; each batch is one D1 query.
+// Six statements per inspection keeps a batch at 600; each batch is one D1 query.
 const CHUNK_INSPECTIONS = 100;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const RECENT_DAYS = 60;
@@ -85,15 +86,15 @@ interface QueryAnswer {
   error?: { message?: string };
 }
 
-const UPSERT = `INSERT INTO inspections (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO inspections (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN inspections.content_hash = excluded.content_hash THEN inspections.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const STALE = `SELECT id FROM inspections WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL)`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'inspections' AND record_id IN (${STALE})`;
@@ -197,7 +198,7 @@ async function inspectionStatements(context: IngestContext, inspection: Inspecti
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash),
     db.prepare(VIOLATIONS_DELETE).bind(id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   if (inspection.violations.length > 0) statements.push(db.prepare(VIOLATIONS_INSERT).bind(id, JSON.stringify(inspection.violations)));
   const name = inspection.row.facility_name as string | null;

@@ -49,6 +49,10 @@ pnpm eval <questions.json> <results.json>  # eval cases against MCP_URL with EVA
 
 ## Gotchas
 
+- D1 bills a written row once more for every index whose column is in the `SET` list, changed or not. A loader saves
+  a record through `recordUpsert` (`src/ingest/upsert.ts`): an unchanged record gets only `fetched_at` touched (1
+  billed row); a plain `ON CONFLICT ... DO UPDATE` over every column costs 4 to 11. `tests/ingest-upsert.test.ts`
+  fails a loader that skips it.
 - Every field in `CLOUDFLARE_SETTINGS` (`scripts/wrangler.mjs`) must be filled or deploy refuses.
   `OAUTH_KV_NAMESPACE_ID` is one of them.
 - `OBSERVABILITY_HEAD_SAMPLING_RATE` is `1.0` in both items, never `1`: `op run` hides every setting's value in

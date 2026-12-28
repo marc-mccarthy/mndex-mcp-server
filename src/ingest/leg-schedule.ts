@@ -1,6 +1,7 @@
 import { htmlToText } from './civicplus-bids.js';
 import { centralDate, contentHash } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'leg-schedule';
 export const BASE_URL = 'https://www.leg.mn.gov/';
@@ -25,14 +26,13 @@ const COLUMNS = [
 type Meeting = Record<(typeof COLUMNS)[number], string | null>;
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(`INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN meetings.content_hash = excluded.content_hash THEN meetings.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const CHANGED_MEETING = 'SELECT id FROM meetings WHERE source_id = ?1 AND source_record_id = ?2 AND changed_at = ?3';
 const BILL_DELETE = `DELETE FROM meeting_bills WHERE meeting_id IN (${CHANGED_MEETING})`;
 const BILL_INSERT = `INSERT INTO meeting_bills (source_id, meeting_id, bill, session_year, author, title, status_url)
@@ -217,20 +217,18 @@ async function ingestDay(context: IngestContext, date: string): Promise<number> 
   );
   if (listed.length === 0) return rowsChanged;
   const statements: D1PreparedStatement[] = [];
-  const upsertIndexes: number[] = [];
   for (const meeting of listed) {
     const detail = parseDetail(await fetchText(context, detailUrl(meeting.id, date)));
     const row = toMeeting(date, meeting, detail);
     const values = COLUMNS.map((column) => row[column]);
     const hash = await contentHash([...values, detail.bills]);
     const now = context.now;
-    upsertIndexes.push(statements.length);
-    statements.push(context.db.prepare(UPSERT).bind(SOURCE_ID, meeting.id, now, null, hash, now, now, ...values));
+    statements.push(...upsertStatements(context.db, UPSERT, SOURCE_ID, meeting.id, now, null, hash, now, now, ...values));
     statements.push(...billStatements(context, meeting.id, detail.bills));
   }
   const results = await context.db.batch<{ changed_at: string }>(statements);
   context.budget.queriesLeft -= 1;
-  rowsChanged += upsertIndexes.filter((index) => results[index].results[0].changed_at === context.now).length;
+  rowsChanged += results.filter((result) => result.results[0]?.changed_at === context.now).length;
   return rowsChanged;
 }
 

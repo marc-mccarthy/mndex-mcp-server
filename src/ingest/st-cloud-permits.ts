@@ -2,6 +2,7 @@ import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { readPdfText, type TextItem } from './pdf.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'st-cloud-permits';
 export const REPORTS_PAGE = 'https://www.ci.stcloud.mn.us/812/Building-Permit-Reports';
@@ -11,7 +12,7 @@ export const CRAWL_DELAY_MS = 10_000;
 // The page lists reports back to 2018, but layouts before 2026 vary by hand (merged and misspelled headings).
 export const FIRST_MONTH = '2026-01';
 const CITY = 'St. Cloud';
-// Five statements per permit keeps a batch at 750; each batch is one D1 query.
+// Six statements per permit keeps a batch at 900; each batch is one D1 query.
 const CHUNK_ROWS = 150;
 // Pieces of one line sit at the same y to well under this.
 const TOLERANCE = 0.3;
@@ -103,15 +104,15 @@ export interface Cursor {
   loaded: string[];
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND content_hash <> ?2`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (${STALE})`;
@@ -425,7 +426,7 @@ async function permitStatements(context: IngestContext, { row, label }: MonthPer
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash),
     db.prepare(CONTACTS_DELETE).bind(id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, now, hash, now, now, ...values),
   ];
   const name = row.contractor_name as string | null;
   const norm = row.contractor_name_norm as string | null;

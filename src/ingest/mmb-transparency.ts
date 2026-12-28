@@ -4,13 +4,14 @@ import type { SourceFetch } from './fetch.js';
 import { agencyId, blankToNull, centralDate, contentHash, isBusinessName, normalizeName } from './normalize.js';
 import { countRead, type Skips, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'mmb-transparency';
 const BASE_URL = 'https://transparency.systems.state.mn.us/analytics/';
 export const ENTRY_URL = `${BASE_URL}TransPortalPublicEntry?Dashboard&PortalPath=${encodeURIComponent('/shared/Citizens Portal/_portal/Payments')}`;
 const CONTRACTS_PATH = '/shared/Citizens Portal/Contracts/Contracts 2.0 - Main Report';
 const PAYMENTS_PATH = '/shared/Citizens Portal/Payments/Payments 5.2 - by Payee';
-// Three statements a row, plus agency seeds, keeps a batch near 300; each batch is one D1 query.
+// Four statements a row, plus agency seeds, keeps a batch near 400; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 const DATE_TIME = /^(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}$/;
 
@@ -163,15 +164,14 @@ export function toContractRows(records: string[][], holder: { skips?: Skips } = 
 }
 
 const upsertSql = (table: string, columns: readonly string[]) =>
-  `INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
+  recordUpsert(`INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
   VALUES (${Array(7 + columns.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN ${table}.content_hash = excluded.content_hash THEN ${table}.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const peopleDelete = (table: string) => `DELETE FROM people_index WHERE record_table = '${table}' AND record_id IN
   (SELECT id FROM ${table} WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL))`;
 const peopleInsert = (table: string, role: string) => `INSERT INTO people_index
@@ -208,7 +208,7 @@ async function paymentStatements(context: IngestContext, id: string, row: Paymen
   const hash = await contentHash(values);
   return [
     db.prepare(peopleDelete('payments')).bind(id, hash),
-    db.prepare(PAYMENT_UPSERT).bind(SOURCE_ID, id, now, null, hash, now, now, ...values),
+    ...upsertStatements(db, PAYMENT_UPSERT, SOURCE_ID, id, now, null, hash, now, now, ...values),
     ...personStatements(context, 'payments', 'payment_payee', id, row.payee_name, row.payee_name_norm),
   ];
 }
@@ -219,7 +219,7 @@ async function contractStatements(context: IngestContext, id: string, row: Contr
   const hash = await contentHash(values);
   return [
     db.prepare(peopleDelete('contract_awards')).bind(id, hash),
-    db.prepare(AWARD_UPSERT).bind(SOURCE_ID, id, now, null, hash, now, now, ...values),
+    ...upsertStatements(db, AWARD_UPSERT, SOURCE_ID, id, now, null, hash, now, now, ...values),
     ...personStatements(context, 'contract_awards', 'contract_payee', id, row.awardee_name, row.awardee_name_norm),
   ];
 }

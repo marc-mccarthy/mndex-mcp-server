@@ -1,6 +1,7 @@
 import { htmlToText } from './civicplus-bids.js';
 import { agencyId, contentHash } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'civicplus-agendas';
 
@@ -38,14 +39,13 @@ const COLUMNS = ['agency_id', 'body', 'meeting_date', 'title', 'agenda_url', 'mi
 type Meeting = Record<(typeof COLUMNS)[number], string | null>;
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(`INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN meetings.content_hash = excluded.content_hash THEN meetings.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const REMOVE = `UPDATE meetings SET removed_at = ?5 WHERE source_id = ?1 AND removed_at IS NULL AND source_record_id LIKE ?2
   AND body || '|' || substr(meeting_date, 1, 4) IN (SELECT value FROM json_each(?3))
   AND source_record_id NOT IN (SELECT value FROM json_each(?4))`;
@@ -123,12 +123,12 @@ async function ingestSite(context: IngestContext, site: AgendaSite): Promise<num
     const values = COLUMNS.map((column) => meeting[column]);
     // An amended agenda changes only the heading note, so the note is hashed too.
     const hash = await contentHash([...values, row.note]);
-    statements.push(context.db.prepare(UPSERT).bind(SOURCE_ID, recordId, now, null, hash, now, now, ...values));
+    statements.push(...upsertStatements(context.db, UPSERT, SOURCE_ID, recordId, now, null, hash, now, now, ...values));
   }
   statements.push(context.db.prepare(REMOVE).bind(SOURCE_ID, `${host}/%`, JSON.stringify(page.scopes), JSON.stringify([...seen]), now));
   const results = await context.db.batch<{ changed_at: string }>(statements);
   context.budget.queriesLeft -= 1;
-  const upserted = results.slice(0, -1).filter((result) => result.results[0].changed_at === now).length;
+  const upserted = results.slice(0, -1).filter((result) => result.results[0]?.changed_at === now).length;
   return upserted + results[results.length - 1].meta.changes;
 }
 

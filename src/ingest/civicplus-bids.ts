@@ -1,5 +1,6 @@
 import { agencyId, contentHash, isBusinessName, normalizeName, usDateTimeToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 // A site's CivicPlus Bids module: the all-bids list page and one detail page per bid.
 export interface CivicPlusSite {
@@ -118,14 +119,13 @@ interface StoredRow {
 }
 
 const upsertSql = (table: string, columns: readonly string[]) =>
-  `INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
+  recordUpsert(`INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
   VALUES (${Array(7 + columns.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN ${table}.content_hash = excluded.content_hash THEN ${table}.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const UPSERT = upsertSql('opportunities', COLUMNS);
 const AWARD_UPSERT = upsertSql('contract_awards', AWARD_COLUMNS);
 
@@ -351,7 +351,7 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     const statements = [
       statement(STALE_PEOPLE_DELETE, hash),
       statement(STALE_BIDDERS_DELETE, hash),
-      db.prepare(AWARD_UPSERT).bind(site.id, bid.bidId, now, null, hash, now, now, ...values),
+      ...upsertStatements(db, AWARD_UPSERT, site.id, bid.bidId, now, null, hash, now, now, ...values),
     ];
     if (row.awardee_name_norm !== null) {
       const kind = isBusinessName(award.awardee) ? 'business' : 'unknown';
@@ -374,7 +374,9 @@ export function civicPlusBidsSource(site: CivicPlusSite, intervalHours: number) 
     const row = toOpportunity(site, bid, detail);
     const values = COLUMNS.map((column) => row[column]);
     const { now } = context;
-    const statements = [context.db.prepare(UPSERT).bind(site.id, bid.bidId, now, null, await contentHash(values), now, now, ...values)];
+    const statements = [
+      ...upsertStatements(context.db, UPSERT, site.id, bid.bidId, now, null, await contentHash(values), now, now, ...values),
+    ];
     // Only a detail page has the whole description; a bid read from its list row alone keeps its stored award.
     if (site.award === undefined || detail === null) return statements;
     const description = htmlToText(detail.get('Description') ?? '');

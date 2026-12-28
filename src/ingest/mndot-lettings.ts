@@ -4,6 +4,7 @@ import { parseCsv } from './csv.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, isBusinessName, normalizeName, usDateToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'mndot-lettings';
 export const SEARCH_URL = 'https://transport.dot.state.mn.us/PostLetting/Abstract.aspx';
@@ -68,15 +69,14 @@ export interface Abstract {
 }
 
 const upsertSql = (table: string, columns: readonly string[]) =>
-  `INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
+  recordUpsert(`INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
   VALUES (${Array(7 + columns.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN ${table}.content_hash = excluded.content_hash THEN ${table}.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const OPPORTUNITY_UPSERT = upsertSql('opportunities', OPPORTUNITY_COLUMNS);
 const AWARD_UPSERT = upsertSql('contract_awards', AWARD_COLUMNS);
 
@@ -213,10 +213,21 @@ async function contractStatements(context: IngestContext, row: ListRow, abstract
   const hash = await contentHash([...awardValues, abstract.bidders]);
   const id = row.contractId;
   const statements = [
-    db.prepare(OPPORTUNITY_UPSERT).bind(SOURCE_ID, id, now, asOf, await contentHash(opportunityValues), now, now, ...opportunityValues),
+    ...upsertStatements(
+      db,
+      OPPORTUNITY_UPSERT,
+      SOURCE_ID,
+      id,
+      now,
+      asOf,
+      await contentHash(opportunityValues),
+      now,
+      now,
+      ...opportunityValues,
+    ),
     db.prepare(STALE_PEOPLE_DELETE).bind(id, hash),
     db.prepare(STALE_BIDDERS_DELETE).bind(id, hash),
-    db.prepare(AWARD_UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...awardValues),
+    ...upsertStatements(db, AWARD_UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...awardValues),
   ];
   const low = abstract.bidders[0];
   if (low !== undefined && award.awardee_name_norm !== null) {

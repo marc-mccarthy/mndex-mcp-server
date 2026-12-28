@@ -12,6 +12,7 @@ import {
 } from './normalize.js';
 import { BadRecord, readEach, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'anoka-county-bids';
 export const PURCHASING_URL = 'https://www.anokacountymn.gov/288/Current-Bids-and-Proposals';
@@ -21,7 +22,7 @@ export const CRAWL_DELAY_MS = 10_000;
 
 const AGENCY_ID = agencyId('Anoka County');
 const COUNTY_FIPS = '27003';
-const STATEMENTS_PER_BATCH = 100;
+const STATEMENTS_PER_BATCH = 200;
 const TYPE_PREFIX = /^(RFP|RFB|RFQ|RFI|LOI)\s*[-–—]\s*/i;
 const TYPES: Record<string, Opportunity['solicitation_type']> = { rfp: 'rfp', rfb: 'bid', rfq: 'rfq', rfi: 'rfi', loi: 'loi' };
 const AMOUNT = /^\$?\s*([\d,]+(?:\.\d{1,2})?)$/;
@@ -69,20 +70,18 @@ export interface ParsedPage {
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
 const placeholders = (count: number) => Array(count).fill('?').join(', ');
-const OPPORTUNITY_UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
+const OPPORTUNITY_UPSERT = recordUpsert(`INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${placeholders(7 + COLUMNS.length)})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) =>
       KEPT_COLUMNS.has(column) ? `${column} = COALESCE(excluded.${column}, opportunities.${column})` : `${column} = excluded.${column}`,
-    ).join(', ')}
-  RETURNING changed_at`;
-const AWARD_UPSERT = `INSERT INTO contract_awards (${provenance}, ${AWARD_COLUMNS.join(', ')})
+    ).join(', ')}`);
+const AWARD_UPSERT = recordUpsert(`INSERT INTO contract_awards (${provenance}, ${AWARD_COLUMNS.join(', ')})
   VALUES (${placeholders(7 + AWARD_COLUMNS.length)})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN contract_awards.content_hash = excluded.content_hash THEN contract_awards.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${AWARD_COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${AWARD_COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 // ?1 source id, ?2 award id, ?3 the new award hash.
 const STALE_PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'contract_awards' AND record_id IN
   (SELECT id FROM contract_awards WHERE source_id = ?1 AND source_record_id = ?2 AND (content_hash <> ?3 OR removed_at IS NOT NULL))`;
@@ -308,7 +307,9 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
     const statements: D1PreparedStatement[] = [];
     for (const [key, row] of opportunities) {
       const values = COLUMNS.map((column) => row[column]);
-      statements.push(db.prepare(OPPORTUNITY_UPSERT).bind(SOURCE_ID, key, now, null, await contentHash(values), now, now, ...values));
+      statements.push(
+        ...upsertStatements(db, OPPORTUNITY_UPSERT, SOURCE_ID, key, now, null, await contentHash(values), now, now, ...values),
+      );
     }
     return statements;
   }
@@ -323,7 +324,7 @@ export function anokaCountyBidsSource(crawlDelayMs: number) {
         const hash = await contentHash(values);
         statements.push(
           db.prepare(STALE_PEOPLE_DELETE).bind(SOURCE_ID, ids[index], hash),
-          db.prepare(AWARD_UPSERT).bind(SOURCE_ID, ids[index], now, null, hash, now, now, ...values),
+          ...upsertStatements(db, AWARD_UPSERT, SOURCE_ID, ids[index], now, null, hash, now, now, ...values),
         );
         const name = award.awardee_name as string;
         if (award.awardee_name_norm === null) continue;

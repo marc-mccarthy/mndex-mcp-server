@@ -41,7 +41,7 @@ const STEPS: Step[] = [
 ];
 
 export const PAGE_ROWS = 2000;
-// Each batch is one D1 query; the loaders keep theirs under 1,000 statements too.
+// Each batch is one D1 query; the loaders keep theirs at 1,000 statements or fewer too.
 const BATCH_STATEMENTS = 500;
 
 interface State {

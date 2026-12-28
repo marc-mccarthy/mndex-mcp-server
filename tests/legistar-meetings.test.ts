@@ -168,18 +168,18 @@ describe('legistar-meetings', () => {
     const exact = batchSpy(createTestDb());
     const ctx = context(exact.db, api.fetch, NOW);
     expect(await legistarMeetings.run(ctx)).toEqual({ done: true, cursor: null, rowsChanged: 52 });
-    expect(exact.sizes).toEqual([50, 2]);
+    expect(exact.sizes).toEqual([100, 4]);
     expect(ctx.budget.queriesLeft).toBe(896);
     api.events.stpaul = stpaulEvents(51);
     const over = batchSpy(createTestDb());
     expect(await legistarMeetings.run(context(over.db, api.fetch, NOW))).toEqual({ done: true, cursor: null, rowsChanged: 53 });
-    expect(over.sizes).toEqual([50, 1, 2]);
+    expect(over.sizes).toEqual([100, 2, 4]);
   });
 
   it('counts a batch result with no rows as unchanged', async () => {
     const rowless = batchSpy(createTestDb(), true);
     expect(await legistarMeetings.run(context(rowless.db, fakeApi().fetch, NOW))).toEqual({ done: true, cursor: null, rowsChanged: 0 });
-    expect(rowless.sizes).toEqual([2, 2]);
+    expect(rowless.sizes).toEqual([4, 4]);
   });
 
   it('reads a year back on the first load', async () => {

@@ -2,13 +2,14 @@ import { contentHash, httpDateToIso, normalizeAddress, normalizeName } from './n
 import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
 export const SOURCE_ID = 'bloomington-permits';
 export const REPORTS_URL = 'https://www.bloomingtonmn.gov/bldg/permit-status-inspection-results-and-monthly-building-reports';
 const CITY = 'Bloomington';
 const COUNTY_FIPS = '27053';
-// Three statements per permit keeps a batch at 300; each batch is one D1 query.
+// Four statements per permit keeps a batch at 400; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -56,16 +57,17 @@ interface Cursor {
   pending?: { queue: ReportFile[]; row: number };
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT = recordUpsert(
+  `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  WHERE ${notNewerThan('excluded.source_as_of')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`,
+  { when: notNewerThan },
+);
 
 const CONTACTS_DELETE = `DELETE FROM permit_contacts WHERE permit_id IN (SELECT id FROM permits WHERE source_id = '${SOURCE_ID}'
   AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL) AND ${notNewerThan('?3')})`;
@@ -161,7 +163,7 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
   const hash = await contentHash([...values, permit.tenant]);
   const statements = [
     db.prepare(CONTACTS_DELETE).bind(id, hash, asOf),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   if (permit.tenant !== null) statements.push(db.prepare(TENANT_INSERT).bind(id, permit.tenant, normalizeName(permit.tenant), hash));
   return statements;

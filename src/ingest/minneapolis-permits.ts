@@ -1,12 +1,13 @@
 import { centralDate, contentHash, isBusinessName, isoSeconds, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'minneapolis-permits';
 export const LAYER_URL = 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0';
 const CITY = 'Minneapolis';
 const COUNTY_FIPS = '27053';
 export const PAGE_ROWS = 1000;
-// Seven statements per permit keeps a batch at 700; each batch is one D1 query.
+// Eight statements per permit keeps a batch at 800; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const RECENT_DAYS = 14;
@@ -96,15 +97,15 @@ interface QueryAnswer {
   error?: { message?: string };
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL)`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (${STALE})`;
@@ -189,7 +190,7 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash),
     db.prepare(CONTACTS_DELETE).bind(id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   const contacts: [string, string | null, 'applicant' | 'owner', string, string][] = [];
   if (permit.applicant !== null)
