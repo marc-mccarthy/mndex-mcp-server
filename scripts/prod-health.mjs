@@ -2,8 +2,8 @@ import { writeFileSync } from 'node:fs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { runChecks, smokeUrls } from './prod-smoke.mjs';
 
-// The hourly Cron Trigger finishes a load every hour, so three hours without one means it stopped.
-export const STALE_LOAD_HOURS = 3;
+// The Cron Trigger loads once a week (CRON_SCHEDULE), so eight days without a load means it stopped.
+export const STALE_LOAD_HOURS = 8 * 24;
 const HOUR_MS = 3_600_000;
 
 // One line per problem, worded the same while the problem lasts, so an unchanged list reads as "nothing new".
@@ -15,7 +15,7 @@ export function healthProblems({ smokeError, status, statusError }, now) {
   if (status.database !== 'ok') problems.push('mndex_status reports that the database does not answer.');
   const lastLoad = status.last_load_at ? Date.parse(status.last_load_at) : Number.NaN;
   if (!(now - lastLoad <= STALE_LOAD_HOURS * HOUR_MS)) {
-    problems.push(`The hourly load has not finished since ${status.last_load_at ?? 'the database was created'}.`);
+    problems.push(`The scheduled load has not finished since ${status.last_load_at ?? 'the database was created'}.`);
   }
   for (const source of status.sources ?? []) {
     if (source.last_error) problems.push(`\`${source.source_id}\` failed its last load: ${source.last_error}`);

@@ -18,7 +18,7 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-080
+Next ID: T-082
 
 ## Launch (owner)
 
@@ -135,10 +135,12 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-073 @owner GitHub has no `develop` branch and no branch rules (`gh api repos/marc-mccarthy/mndex-mcp-server/rulesets`
       answers `[]`; `.../branches/develop` answers 404). Create `develop` from `main`, require the `gate` check on
       `develop`, and let `main` take pull requests from `develop` only. Until then a direct push to `main` deploys
-      without tests: the `deploy` job in `.github/workflows/ci.yml` no longer runs them again.
-- [ ] T-074 @owner `.github/workflows/ci.yml` keeps a `schedule` and a `workflow_dispatch` trigger for the daily
-      `production-check` job; the standard allows only `pull_request` and `push`. Decide: keep the daily check
-      (recommended; it is the only alert for a failed hourly load) or drop it.
+      without tests: `.github/workflows/deploy.yml` does not run them again.
+- [ ] T-080 @ai Tool descriptions and comments still say "hourly" (`src/server.ts:62,143,154,171`,
+      `src/ingest/scheduler.ts:315`); the load is weekly since 2026-12-28 (`CRON_SCHEDULE` is `0 9 * * 1`). Reword
+      to "scheduled", with the tests that pin those texts.
+- [ ] T-081 @owner The load is weekly on both copies to keep D1 writes inside the plan. Choose a shorter schedule
+      once the app has users; after the unchanged-record fix a full pass writes about one row per record.
 - [ ] T-075 @owner No `lefthook.yml` and no `prepare` script (`ls lefthook.yml` fails), which the standard asks for.
       Needs your OK to add `lefthook` as a dev dependency.
 - [ ] T-076 @owner `WORKERS_DEV` is now `false` in both 1Password items (it was `true`). The next deploy of each copy

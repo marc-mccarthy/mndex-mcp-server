@@ -57,7 +57,7 @@ its sources have not finished loading, are partway through a pass or failed on t
 
 `mndex_watch_add` watches a license number, contractor name, parcel PIN, or a saved bid or permit search;
 `mndex_watch_list` and `mndex_watch_remove` manage the list. `mndex_alerts` lists what changed since you last
-asked. `mndex_alert_webhook` sends the same alerts to your HTTPS URL after each hourly load, signed with
+asked. `mndex_alert_webhook` sends the same alerts to your HTTPS URL after each scheduled load, signed with
 `MNdex-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>">`. `mndex_alert_email` sends one email
 digest a day (once the server's email sending is switched on). Billing, metering and alert details are in
 `docs/billing.md`; `/terms` and `/privacy` are on the site.
@@ -91,18 +91,18 @@ only run the checks, and only `develop` merges into `main`.
 You hear about problems by email, through GitHub:
 
 - A merge that fails its checks, deploy or smoke test: GitHub emails whoever merged.
-- Everything else: the `production-check` job of the CI workflow runs every morning (13:17 UTC). It runs the smoke
-  test, checks that the hourly load finished in the last 3 hours, and reads every source's last load. While anything
+- Everything else: the `Production check` workflow runs every morning (13:17 UTC). It runs the smoke
+  test, checks that the weekly load finished in the last 8 days, and reads every source's last load. While anything
   is wrong, one issue
   labelled `production-check` stays open and assigned to you; it is updated, and emails you, only when the list of
-  problems changes, and it closes itself when every check passes again. Actions → CI → Run workflow runs it now.
+  problems changes, and it closes itself when every check passes again. Actions → Production check → Run workflow runs it now.
 
 By hand:
 
 - `pnpm health:prod <file>`: the daily check, with its report written to `<file>`.
 - `pnpm smoke:prod` (`pnpm smoke:dev` for the dev copy): home page, a bad key is a 401,
   the OAuth metadata and challenge, the tool list and `mndex_status`. No key needed.
-- `mndex_status` from any client: when the last hourly load finished, and each source's last successful load, whether
+- `mndex_status` from any client: when the last scheduled load finished, and each source's last successful load, whether
   it is partway through a pass, next due time, skipped records and last error. The home page shows each source's as-of date.
 
 ### Logs
@@ -111,10 +111,11 @@ By hand:
   lines; Touch ID for 1Password).
 - History: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Logs (Workers Logs are kept).
 
-### The hourly load
+### The scheduled load
 
-The Cron Trigger is set by `CRON_SCHEDULE` in each 1Password item: hourly (`0 * * * *`) in production, daily at 09:00
-UTC (`0 9 * * *`) on the dev copy. Each run hands the tick to a Durable Object restricted to the United States, so the sources
+The Cron Trigger is set by `CRON_SCHEDULE` in each 1Password item: weekly, Mondays at 09:00 UTC (`0 9 * * 1`), on both
+copies, because D1 bills every row a load writes (1 USD per million past 50 million a month). A shorter schedule
+loads fresher data and writes more rows. Each run hands the tick to a Durable Object restricted to the United States, so the sources
 are always fetched from US data centers (a tick that ran in Singapore or Paris was refused or timed out by several city
 sites); a tick may use up to 5 minutes of CPU. Each tick logs the data center it ran in. Each tick loads the sources that are due, oldest first, for at most 10 minutes and
 850 database queries; a big source resumes from its saved cursor on the next tick, after the due sources that are not
@@ -159,7 +160,7 @@ pnpm lint && pnpm typecheck && pnpm typecheck:tests
 | `pnpm local:smoke`     | Runs the whole Worker locally and checks pages, keys, limits, OAuth, a watch item and its alert. Run before every deploy.                                                                                                                                                                                                                                            | Throwaway local database with test keys                                                                        | Nothing                  |
 | `pnpm local:live`      | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
 | `pnpm local:serve`     | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
-| `pnpm local:prod-data` | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The hourly load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                                  | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
+| `pnpm local:prod-data` | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The scheduled load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                               | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
 | `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
 
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
