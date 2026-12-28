@@ -1,10 +1,11 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 const SOURCE_ID = 'mpca-wimn';
 export const LAYER_URL = 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_my_neighborhood/FeatureServer/0';
 const PAGE_ROWS = 2000;
-// Three statements per site keeps a batch under 500; each batch is one D1 query.
+// Four statements per site keeps a batch at 600; each batch is one D1 query.
 const CHUNK_SITES = 150;
 const FIELDS = [
   'objectid',
@@ -65,17 +66,21 @@ interface QueryAnswer {
 }
 
 // state_pin is looked up at write time and left out of the hash, so a parcel load never marks a site changed.
-const UPSERT = `INSERT INTO environmental_sites (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const statePin = (addressNorm: string) =>
+  `(SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ${addressNorm} AND removed_at IS NULL)`;
+const UPSERT = recordUpsert(
+  `INSERT INTO environmental_sites (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${COLUMNS.join(', ')}, state_pin) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')},
-    (SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ? AND removed_at IS NULL))
+    ${statePin('?')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN environmental_sites.content_hash = excluded.content_hash THEN environmental_sites.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')},
-    state_pin = excluded.state_pin
-  RETURNING changed_at`;
+    state_pin = excluded.state_pin`,
+  { unhashed: { state_pin: statePin(`?${8 + COLUMNS.length}`) } },
+);
 
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'environmental_sites' AND record_id IN
   (SELECT id FROM environmental_sites WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1
@@ -150,7 +155,7 @@ async function siteStatements(context: IngestContext, site: SiteRow): Promise<D1
   const hash = await contentHash(values);
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, now, hash, now, now, ...values, site.address_norm),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, now, hash, now, now, ...values, site.address_norm),
   ];
   const name = site.name as string | null;
   if (name !== null && site.name_norm !== null)

@@ -10,6 +10,7 @@ import {
 } from './accela-permits.js';
 import { contentHash, isBusinessName, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export interface LicenseContact {
   role: 'owner' | 'other';
@@ -90,17 +91,21 @@ const DETAIL_COLUMNS = ['units', 'details'] as const;
 const WRITTEN = [...COLUMNS, ...DETAIL_COLUMNS];
 
 // state_pin is looked up at write time and left out of the hash, so a parcel load never marks a license changed.
-const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const statePin = (addressNorm: string) =>
+  `(SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ${addressNorm} AND removed_at IS NULL)`;
+const UPSERT = recordUpsert(
+  `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${WRITTEN.join(', ')}, state_pin) VALUES (${Array(7 + WRITTEN.length)
     .fill('?')
     .join(', ')},
-    (SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ? AND removed_at IS NULL))
+    ${statePin('?')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${WRITTEN.map((column) => `${column} = excluded.${column}`).join(', ')},
-    state_pin = excluded.state_pin
-  RETURNING changed_at`;
+    state_pin = excluded.state_pin`,
+  { unhashed: { state_pin: statePin(`?${8 + WRITTEN.length}`) } },
+);
 
 const THIS_LICENSE = 'FROM business_licenses WHERE source_id = ?1 AND source_record_id = ?2';
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'business_licenses' AND record_id IN (SELECT id ${THIS_LICENSE})`;
@@ -206,9 +211,19 @@ async function licenseStatements(site: AccelaSearchSite, context: IngestContext,
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(site.id, id),
     db.prepare(CONTACTS_DELETE).bind(site.id, id),
-    db
-      .prepare(UPSERT)
-      .bind(site.id, id, now, now, await contentHash([...values, detail?.contacts ?? null]), now, now, ...values, row.address_norm),
+    ...upsertStatements(
+      db,
+      UPSERT,
+      site.id,
+      id,
+      now,
+      now,
+      await contentHash([...values, detail?.contacts ?? null]),
+      now,
+      now,
+      ...values,
+      row.address_norm,
+    ),
   ];
   const isPerson = row.license_type !== null && PERSON_TYPE.test(row.license_type);
   if (row.name !== null && isPerson)

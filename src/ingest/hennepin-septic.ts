@@ -1,5 +1,6 @@
 import { contentHash, normalizeAddress } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'hennepin-septic';
 export const SERVICE_URL = 'https://gis.hennepin.us/arcgis/rest/services/Maps/NATURALRESOURCES/MapServer';
@@ -7,7 +8,7 @@ export const SITES_URL = `${SERVICE_URL}/31`;
 export const PERMITS_URL = `${SERVICE_URL}/33`;
 const COUNTY_FIPS = '27053';
 export const PAGE_ROWS = 2000;
-// One statement per permit; each batch is one D1 query.
+// Two statements per permit keeps a batch at 1,000; each batch is one D1 query.
 const CHUNK_ROWS = 500;
 
 type Value = string | number | null;
@@ -47,15 +48,15 @@ interface QueryAnswer<T> {
   error?: { message?: string };
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 function text(value: Value | undefined): string | null {
   if (value === null || value === undefined) return null;
@@ -146,12 +147,12 @@ async function writeChunk(context: IngestContext, permits: [number, PermitRow][]
   const statements = await Promise.all(
     permits.map(async ([id, row]) => {
       const values = COLUMNS.map((column) => row[column]);
-      return db.prepare(UPSERT).bind(SOURCE_ID, String(id), now, asOf, await contentHash(values), now, now, ...values);
+      return upsertStatements(db, UPSERT, SOURCE_ID, String(id), now, asOf, await contentHash(values), now, now, ...values);
     }),
   );
-  const results = await db.batch<{ changed_at: string }>(statements);
+  const results = await db.batch<{ changed_at: string }>(statements.flat());
   context.budget.queriesLeft -= 1;
-  return results.filter((result) => result.results[0].changed_at === now).length;
+  return results.filter((result) => result.results[0]?.changed_at === now).length;
 }
 
 async function markRemoved(context: IngestContext, passStartedAt: string): Promise<number> {

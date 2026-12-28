@@ -2,6 +2,7 @@ import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
 export const SOURCE_ID = 'logis-epermits';
@@ -10,7 +11,7 @@ export const BASE = 'https://epermits.logis.org';
 const BACKFILL_MONTHS = 12;
 // Later runs reread this many days of issued permits, so finals and cancellations show up.
 const RECENT_DAYS = 60;
-// Five statements per permit keeps a batch at 750; each batch is one D1 query.
+// Six statements per permit keeps a batch at 900; each batch is one D1 query.
 const CHUNK_ROWS = 150;
 const SEARCH_BUTTON = 'm$m$b$b$btnSearch';
 const EXCEL_BUTTON = 'm$m$b$b$grd$ctl00$ctl02$ctl00$btnExcel';
@@ -94,15 +95,15 @@ export interface Cursor {
   row: number;
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND content_hash <> ?2`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (${STALE})`;
@@ -283,7 +284,7 @@ async function permitStatements(context: IngestContext, permit: Permit): Promise
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(permit.recordId, hash),
     db.prepare(CONTACTS_DELETE).bind(permit.recordId, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, permit.recordId, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, permit.recordId, now, now, hash, now, now, ...values),
   ];
   const { contractor_name: name, contractor_name_norm: norm } = permit.row;
   if (name !== null && norm !== null) {

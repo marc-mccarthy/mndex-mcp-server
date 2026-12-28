@@ -1,5 +1,6 @@
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 // One Tyler EnerGov Self Service permit search: its host, tenant and the city it covers.
 export interface EnergovSite {
@@ -24,7 +25,7 @@ export const FULL_PASS_DAYS = 30;
 // Two detail calls per changed permit keeps a tick far under the 10,000 subrequests a Worker run may make; the
 // tick's time budget, checked before each permit, usually stops it first.
 export const MAX_DETAILS_PER_RUN = 400;
-// About ten statements per permit keeps a batch near 500; each batch is one D1 query.
+// About eleven statements per permit keeps a batch near 550; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -144,15 +145,15 @@ interface Cursor {
   pass?: Pass;
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const THIS_PERMIT = 'FROM permits WHERE source_id = ?1 AND source_record_id = ?2';
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (SELECT id ${THIS_PERMIT})`;
@@ -370,7 +371,7 @@ async function permitStatements(site: EnergovSite, context: IngestContext, permi
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(site.id, id),
     db.prepare(CONTACTS_DELETE).bind(site.id, id),
-    db.prepare(UPSERT).bind(site.id, id, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, site.id, id, now, now, hash, now, now, ...values),
   ];
   for (const contact of permit.contacts) {
     const norm = normalizeName(contact.name);

@@ -1,6 +1,7 @@
 import { htmlToText } from './civicplus-bids.js';
 import { agencyId, contentHash, isBusinessName, isoSeconds, monthDateToIso, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'eagan-bids';
 export const PAGE_URL = 'https://cityofeagan.com/rfp';
@@ -37,15 +38,14 @@ const AWARD_COLUMNS = [
 type AwardRow = Record<(typeof AWARD_COLUMNS)[number], string | number | null>;
 
 const upsertSql = (table: string, columns: readonly string[]) =>
-  `INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
+  recordUpsert(`INSERT INTO ${table} (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at, ${columns.join(', ')})
   VALUES (${Array(7 + columns.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN ${table}.content_hash = excluded.content_hash THEN ${table}.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${columns.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 const OPPORTUNITY_UPSERT = upsertSql('opportunities', OPPORTUNITY_COLUMNS);
 const AWARD_UPSERT = upsertSql('contract_awards', AWARD_COLUMNS);
 
@@ -147,7 +147,18 @@ async function entryStatements(context: IngestContext, entry: Entry, asOf: strin
   const row = toOpportunity(entry);
   const opportunity = OPPORTUNITY_COLUMNS.map((column) => row[column]);
   const statements = [
-    db.prepare(OPPORTUNITY_UPSERT).bind(SOURCE_ID, entry.contract, now, asOf, await contentHash(opportunity), now, now, ...opportunity),
+    ...upsertStatements(
+      db,
+      OPPORTUNITY_UPSERT,
+      SOURCE_ID,
+      entry.contract,
+      now,
+      asOf,
+      await contentHash(opportunity),
+      now,
+      now,
+      ...opportunity,
+    ),
   ];
   const award = toAward(entry);
   if (award === null) return statements;
@@ -155,7 +166,7 @@ async function entryStatements(context: IngestContext, entry: Entry, asOf: strin
   const hash = await contentHash(values);
   statements.push(
     db.prepare(PEOPLE_DELETE).bind(entry.contract, hash),
-    db.prepare(AWARD_UPSERT).bind(SOURCE_ID, entry.contract, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, AWARD_UPSERT, SOURCE_ID, entry.contract, now, asOf, hash, now, now, ...values),
   );
   if (award.awardee_name_norm !== null) {
     const kind = isBusinessName(String(award.awardee_name)) ? 'business' : 'unknown';

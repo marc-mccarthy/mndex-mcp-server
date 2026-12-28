@@ -2,6 +2,7 @@ import { type Contact, type SearchAddress, street, toContact } from './energov-p
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { category as typeCategory } from './saint-paul-licenses.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 // One Tyler EnerGov Self Service license search whose license contacts are public.
 export interface EnergovLicenseSite {
@@ -25,7 +26,7 @@ export const MAX_ROWS = 10_000;
 export const MAX_CONTACT_CALLS_PER_RUN = 400;
 // A pass that misses rows the search still lists starts over this many times before it fails.
 export const MAX_RESTARTS = 2;
-// About ten statements per license keeps a batch near 500; each batch is one D1 query.
+// About eleven statements per license keeps a batch near 550; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 const TOUCH_CHUNK = 50;
 const BUSINESS_MODULE = 8;
@@ -131,15 +132,15 @@ const STATUS: Record<string, string> = {
 
 const PREFIX_CATEGORY: Record<string, string> = { RENT: 'rental', LIQ: 'liquor', LIQUOR: 'liquor', FOOD: 'food' };
 
-const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const THIS_LICENSE = 'FROM business_licenses WHERE source_id = ?1 AND source_record_id = ?2';
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'business_licenses' AND record_id IN (SELECT id ${THIS_LICENSE})`;
@@ -343,7 +344,7 @@ async function licenseStatements(site: EnergovLicenseSite, context: IngestContex
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(site.id, caseId),
     db.prepare(CONTACTS_DELETE).bind(site.id, caseId),
-    db.prepare(UPSERT).bind(site.id, caseId, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, site.id, caseId, now, now, hash, now, now, ...values),
   ];
   const person = (name: string, norm: string | null, kind: string, role: string, sharedKey: string | null) => {
     if (norm !== null) statements.push(db.prepare(PEOPLE_INSERT).bind(site.id, caseId, name, norm, kind, role, sharedKey, now));

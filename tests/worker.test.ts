@@ -112,7 +112,7 @@ describe('worker', () => {
     expect(run).toHaveBeenCalledWith(scheduledTime);
   });
 
-  it('runs no ingest and logs one line when MNDEX_INGEST is off (local:prod, local:serve)', async () => {
+  it('runs no ingest and logs one line when MNDEX_INGEST is off (local:prod-data, local:serve)', async () => {
     const jurisdiction = vi.fn();
     ENV.INGEST_RUNNER = { jurisdiction } as unknown as Env['INGEST_RUNNER'];
     const waitUntil = vi.fn();

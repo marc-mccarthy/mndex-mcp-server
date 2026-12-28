@@ -249,6 +249,23 @@ describe('mpca-wimn', () => {
     ]);
   });
 
+  it('links an unchanged site to a parcel that loads later, and unlinks it when the parcel goes, without moving changed_at', async () => {
+    const db = createTestDb();
+    const layer = fakeLayer();
+    await ingestMpcaWimn(context(db, layer.fetch, NOW, null));
+    const first = 'SELECT state_pin, fetched_at, changed_at FROM environmental_sites WHERE id = 1';
+    expect(await rows(db, first)).toEqual([{ state_pin: null, fetched_at: NOW, changed_at: NOW }]);
+
+    await addParcel(db, '27053-0000000000001', '100 EXAMPLE RD|SAMPLETON');
+    expect(await ingestMpcaWimn(context(db, layer.fetch, LATER, null))).toEqual({ done: true, cursor: null, rowsChanged: 0 });
+    expect(await rows(db, first)).toEqual([{ state_pin: '27053-0000000000001', fetched_at: LATER, changed_at: NOW }]);
+
+    await db.prepare('DELETE FROM parcels').run();
+    const after = '2026-12-20T15:00:00Z';
+    await ingestMpcaWimn(context(db, layer.fetch, after, null));
+    expect(await rows(db, first)).toEqual([{ state_pin: null, fetched_at: after, changed_at: NOW }]);
+  });
+
   it('starts over instead of removing sites when the pass saw fewer sites than the layer holds', async () => {
     const db = createTestDb();
     const layer = fakeLayer();

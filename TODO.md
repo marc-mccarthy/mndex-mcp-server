@@ -1,6 +1,6 @@
 # To Do's
 
-Created: 2026-12-07 · Last updated: 2026-12-22
+Created: 2026-12-07 · Last updated: 2026-12-24
 
 Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
 what is left and who does it.
@@ -18,24 +18,25 @@ what is left and who does it.
   and update this file in the same commit as the work (`T-NNN` in the commit message).
 - Prune Done items older than 30 days; git history keeps them.
 
-Next ID: T-070
+Next ID: T-082
 
 ## Launch (owner)
 
-Steps from [docs/billing.md](docs/billing.md#launch-steps-owner), in order.
+In order. How billing works is in [docs/billing.md](docs/billing.md).
 
 - [ ] T-001 @owner Create the Stripe account, the Pro and Business products (monthly prices with lookup keys
       `pro` and `business`) and their Payment Links (success URL
-      `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Put the link
-      URLs in `app.env` as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK`. Not needed for the Free plan to go live.
+      `https://mndex-mcp-server.mccorlabs.com/welcome?session_id={CHECKOUT_SESSION_ID}`). Add the link
+      URLs as `PRO_PAYMENT_LINK` and `BUSINESS_PAYMENT_LINK` fields in both 1Password items, and add their lines to
+      `app.prod.env` and `app.dev.env`. Not needed for the Free plan to go live.
 - [ ] T-002 @owner Paste the Stripe secret key and webhook secret into the `STRIPE_SECRET_KEY` and
-      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server` 1Password item (they exist, empty); the next deploy uploads them.
-      after T-001
+      `STRIPE_WEBHOOK_SECRET` fields of the `MNdex MCP Server Prod` 1Password item (they exist, empty); the next
+      deploy uploads them. after T-001
 - [ ] T-005 @owner Add the Stripe webhook `https://mndex-mcp-server.mccorlabs.com/stripe/webhook`
       (Developers → Webhooks) for `checkout.session.completed`, `customer.subscription.updated` and
       `customer.subscription.deleted`. after T-001 T-004
 - [ ] T-031 @owner In Stripe's Customer Portal settings, allow switching between the Pro and Business prices and
-      cancelling, and save the configuration; `/billing` answers 500 until it exists (docs/billing.md step 3).
+      cancelling, and save the configuration; `/billing` answers 500 until it exists.
       after T-001
 - [ ] T-006 @owner Send the connector link to five prospects (general contractors, property managers, insurance
       agents) and ask whether they would pay $29 a month for license-change alerts. Adjust prices in
@@ -90,8 +91,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       RFPs, bid tabulation PDFs) answer, but its terms forbid reuse without written consent. Ask the city (311) for
       consent or a feed, or mark it skipped.
 - [ ] T-025 @owner Register for a Minneapolis LIMS API key (lims.minneapolismn.gov/v2/api/registration; free, sent by
-      email) and put it in the `MNdex MCP Server` 1Password item; its `search/meetingCalendar` gives council and board
-      meetings. Then an @ai item builds the loader.
+      email) and put it in the `MNdex MCP Server Prod` and `MNdex MCP Server Dev` 1Password items; its
+      `search/meetingCalendar` gives council and board meetings. Then an @ai item builds the loader.
 - [ ] T-030 @ai A paying customer who reuses an old Subscribe link is charged a second time on a new Stripe
       customer; MNdex logs `stripe event <id> ignored` and keeps the old plan. Cancel and refund that duplicate
       subscription automatically through the Stripe API, so the owner never has to.
@@ -131,6 +132,29 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
+- [ ] T-073 @owner GitHub has no `develop` branch and no branch rules (`gh api repos/marc-mccarthy/mndex-mcp-server/rulesets`
+      answers `[]`; `.../branches/develop` answers 404). Create `develop` from `main`, require the `gate` check on
+      `develop`, and let `main` take pull requests from `develop` only. Until then a direct push to `main` deploys
+      without tests: `.github/workflows/deploy.yml` does not run them again.
+- [ ] T-080 @ai Tool descriptions and comments still say "hourly" (`src/server.ts:62,143,154,171`,
+      `src/ingest/scheduler.ts:315`); the load is weekly since 2026-12-28 (`CRON_SCHEDULE` is `0 9 * * 1`). Reword
+      to "scheduled", with the tests that pin those texts.
+- [ ] T-081 @owner The load is weekly on both copies to keep D1 writes inside the plan. Choose a shorter schedule
+      once the app has users; after the unchanged-record fix a full pass writes about one row per record.
+- [ ] T-075 @owner No `lefthook.yml` and no `prepare` script (`ls lefthook.yml` fails), which the standard asks for.
+      Needs your OK to add `lefthook` as a dev dependency.
+- [ ] T-076 @owner `WORKERS_DEV` is now `false` in both 1Password items (it was `true`). The next deploy of each copy
+      turns off its `workers.dev` address; a client added with that address (`evals/results/production.json:3` used
+      it) must be added again with the mccorlabs.com one. Set the field back to `true` before merging if one must keep
+      working.
+- [ ] T-078 @ai `pnpm test:coverage` fails its 100% threshold on the last commit too (statements 99.98%, branches
+      99.94%): `alert-email.ts:139`, `alert-webhook.ts:68` and `bloomington-bids.ts:85` are uncovered. Add the tests.
+- [ ] T-079 @ai `pnpm lint` fails on this Mac on `.claude/settings.local.json` ("Formatter would have printed"):
+      only the global gitignore hides it, which Biome does not read. CI is not affected. Add `!.claude` to
+      `files.includes` in `biome.json`.
+- [ ] T-077 @owner Discovery is finished (`ALL PARTS COMPLETE` in docs/progress.md). Decide whether to delete the
+      2,415-line log docs/progress.md together with `pnpm discover` (`scripts/discover.mjs`, which reads it) and
+      docs/discovery-prompt.md. Every open `NEEDS-HUMAN` line in the log is already an item here.
 
 ## Ideas
 
@@ -142,10 +166,17 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-028 @ai Add a weekly owner digest to `mndex_status`: sources failing, last errors, rows changed.
 - [ ] T-029 @owner Turn on email alerts (T-023). `mccorlabs.com` is on Cloudflare DNS and the MCP server answers at
       `mndex-mcp-server.mccorlabs.com`. Onboard the domain for sending in Cloudflare Email Service without breaking its
-      hosted-mailbox records, then set `EMAIL_FROM` (for example `alerts@mccorlabs.com`) in `app.env`.
+      hosted-mailbox records, then add an `EMAIL_FROM` field (for example `alerts@mccorlabs.com`) to both 1Password
+      items and its line to `app.prod.env` and `app.dev.env`, and deploy.
 
 ## Done
 
+- [x] T-070 (2026-12-24) Env files hold only 1Password references. `SOURCE_REQUEST_DELAY_MS` and
+      `OBSERVABILITY_HEAD_SAMPLING_RATE` (as `1.0`, so `op run` does not hide every digit 1) are fields in both items;
+      the discovery delay is `REQUEST_DELAY_MS` in `scripts/discover.mjs`.
+- [x] T-071 (2026-12-24) The empty `PRO_PAYMENT_LINK`, `BUSINESS_PAYMENT_LINK` and `EMAIL_FROM` lines are gone;
+      `scripts/wrangler.mjs` treats a missing one as empty. T-001 and T-029 say how to add them.
+- [x] T-072 (2026-12-24) Env files have no comment or blank lines; the facts are in `AGENTS.md` Gotchas.
 - [x] T-069 (2026-12-22) Scheduler tests pin each limit on both sides: a source's late retries (12 minutes, 3 queries
       over), the state saves' (12 minutes), the alert steps' 14.5-minute stop and the `email alerts` log label, the
       backfill page (30 seconds, not from 13 minutes in, only for a backfill pending at the tick's start);
@@ -222,7 +253,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [x] T-037 (2026-12-07) `moorhead-permits` leaves a skipped post unloaded, so the next pass retries it.
 - [x] T-036 (2026-12-07) The Accela search runner counts each window searched, so one one-record window no longer
       fails the whole source.
-- [x] T-034 Production `COMPATIBILITY_FLAGS` in the `MNdex MCP Server` item is `nodejs_compat,global_fetch_strictly_public`
+- [x] T-034 Production `COMPATIBILITY_FLAGS` in the `MNdex MCP Server Prod` item is `nodejs_compat,global_fetch_strictly_public`
       (2026-12-07).
 - [x] T-023 Email alert digests (`mndex_alert_email`, at most one a day, Cloudflare Email Service binding `EMAIL`),
       off until `EMAIL_FROM` is set (T-029) (2026-12-07, 9f65348).
@@ -234,10 +265,10 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       d31fb5a and 033f1b9).
 - [x] T-033 A failing source now waits 6 hours, or its own interval if shorter, before the next try, instead of
       being retried every hourly tick (2026-12-07).
-- [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex MCP Server` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
+- [x] T-003 `SOURCE_USER_AGENT` set in the `MNdex MCP Server Prod` item: `Mozilla/5.0 (compatible; MNdex/1.0; +<home page>)`,
       naming MNdex's home page instead of a personal contact (2026-12-07).
 - [x] Deploy setup (2026-12-07): D1 `mndex-mcp-server`, KV `mndex-mcp-server-oauth`, Cloudflare token
-      `Secrets/MNdex Cloudflare API Token`, `MNdex MCP Server` item with every `app.env` field, service account "MNdex MCP
+      `Secrets/MNdex Cloudflare API Token`, `MNdex MCP Server Prod` item with every `app.prod.env` field, service account "MNdex MCP
       Server" (`Private/MNdex MCP Server 1Pass SA Token`), GitHub secret `OP_SERVICE_ACCOUNT_TOKEN` and variable `MCP_URL`,
       and the CI deploy job.
 

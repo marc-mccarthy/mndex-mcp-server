@@ -1,9 +1,10 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { BadRecord, readEach } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const PAGE_ROWS = 1000;
-// Five statements per parcel keeps a batch at 800; each batch is one D1 query.
+// Six statements per parcel keeps a batch at 960; each batch is one D1 query.
 const CHUNK_ROWS = 160;
 
 const STREET_PARTS = [
@@ -270,15 +271,15 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
     };
   }
 
-  const UPSERT = `INSERT INTO parcels (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+  const UPSERT =
+    recordUpsert(`INSERT INTO parcels (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
     ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
       .fill('?')
       .join(', ')})
     ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
       removed_at = NULL,
       changed_at = CASE WHEN parcels.content_hash = excluded.content_hash THEN parcels.changed_at ELSE excluded.changed_at END,
-      content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-    RETURNING changed_at`;
+      content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
   const SALE_UPSERT = `INSERT INTO parcel_sales (state_pin, sale_date, sale_value_cents, source_id, source_as_of) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT (state_pin, sale_date) DO UPDATE SET sale_value_cents = excluded.sale_value_cents, source_id = excluded.source_id,
@@ -299,7 +300,7 @@ export function parcelLayerSource(layer: ParcelLayer, intervalHours: number) {
     const hash = await contentHash(values);
     const statements = [
       db.prepare(PEOPLE_DELETE).bind(row.state_pin, hash),
-      db.prepare(UPSERT).bind(id, row.state_pin, now, asOf, hash, now, now, ...values),
+      ...upsertStatements(db, UPSERT, id, row.state_pin, now, asOf, hash, now, now, ...values),
     ];
     if (row.sale_date !== null) {
       statements.push(db.prepare(SALE_UPSERT).bind(row.state_pin, row.sale_date, row.sale_value_cents, id, asOf));

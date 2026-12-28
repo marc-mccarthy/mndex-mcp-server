@@ -1,6 +1,7 @@
 import { htmlToText } from './civicplus-bids.js';
 import { agencyId, contentHash, usDateTimeToIso } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'spps-bids';
 export const PAGE_URL = 'https://erfp.integratise.com/getall/agency_specific_open.asp?c=Saint%20Paul%20Public%20Schools%20ISD%20625';
@@ -28,15 +29,14 @@ const COLUMNS = [
 type Opportunity = Record<(typeof COLUMNS)[number], string | null>;
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(`INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     source_as_of = excluded.source_as_of,
     changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 export interface Solicitation {
   number: string;
@@ -143,7 +143,7 @@ async function run(context: IngestContext): Promise<IngestResult> {
     const values = COLUMNS.map((column) => opportunity[column]);
     const now = context.now;
     statements.push(
-      context.db.prepare(UPSERT).bind(SOURCE_ID, solicitation.number, now, null, await contentHash(values), now, now, ...values),
+      ...upsertStatements(context.db, UPSERT, SOURCE_ID, solicitation.number, now, null, await contentHash(values), now, now, ...values),
     );
   }
   const results = await context.db.batch<{ changed_at: string }>(statements);

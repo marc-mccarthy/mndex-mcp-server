@@ -1,5 +1,6 @@
 import { agencyId, centralDate, contentHash } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'legistar-meetings';
 export const API = 'https://webapi.legistar.com/v1';
@@ -56,15 +57,14 @@ const COLUMNS = [
 export type Meeting = Record<(typeof COLUMNS)[number], string | null>;
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(`INSERT INTO meetings (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at,
     source_as_of = excluded.source_as_of, removed_at = NULL,
     changed_at = CASE WHEN meetings.content_hash = excluded.content_hash THEN meetings.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 // Only events inside the window just read can be judged gone.
 const REMOVE = `UPDATE meetings SET removed_at = ?6 WHERE source_id = ?1 AND removed_at IS NULL AND source_record_id LIKE ?2
   AND meeting_date >= ?3 AND meeting_date < ?4 AND source_record_id NOT IN (SELECT value FROM json_each(?5))`;
@@ -133,7 +133,7 @@ async function ingestClient(context: IngestContext, client: LegistarClient): Pro
   const to = addDays(today, AHEAD_DAYS);
   const events = await readEvents(context, client, from, to);
   const { db, now } = context;
-  const statements: D1PreparedStatement[] = [];
+  const statements: D1PreparedStatement[][] = [];
   const seen: string[] = [];
   for (const event of events) {
     const recordId = `${client.client}/${event.EventId}`;
@@ -141,11 +141,11 @@ async function ingestClient(context: IngestContext, client: LegistarClient): Pro
     const meeting = toMeeting(client, event);
     const values = COLUMNS.map((column) => meeting[column]);
     const hash = await contentHash(values);
-    statements.push(db.prepare(UPSERT).bind(SOURCE_ID, recordId, now, utc(event.EventLastModifiedUtc), hash, now, now, ...values));
+    statements.push(upsertStatements(db, UPSERT, SOURCE_ID, recordId, now, utc(event.EventLastModifiedUtc), hash, now, now, ...values));
   }
   let rowsChanged = 0;
   for (let start = 0; start < statements.length; start += CHUNK_ROWS) {
-    const results = await db.batch<{ changed_at: string }>(statements.slice(start, start + CHUNK_ROWS));
+    const results = await db.batch<{ changed_at: string }>(statements.slice(start, start + CHUNK_ROWS).flat());
     context.budget.queriesLeft -= 1;
     rowsChanged += results.filter((result) => result.results[0]?.changed_at === now).length;
   }

@@ -174,7 +174,7 @@ describe('deployArgs', () => {
 });
 
 describe('devConfig', () => {
-  it('lets worker:dev run the ingest object without a jurisdiction, which workerd refuses, and keeps the US for deploys', () => {
+  it('lets dev run the ingest object without a jurisdiction, which workerd refuses, and keeps the US for deploys', () => {
     const built = buildConfig(ENV, '/repo') as { vars: Record<string, string> };
     const config = devConfig(built);
     expect(config.vars.INGEST_JURISDICTION).toBe('none');
@@ -225,7 +225,7 @@ describe('prodDataArgs', () => {
 });
 
 describe('devMigrationsArgs', () => {
-  it('applies the DB migrations to the local database of worker:dev, never the remote one', () => {
+  it('applies the DB migrations to the local database of dev, never the remote one', () => {
     const args = devMigrationsArgs('/repo/.wrangler/app.wrangler.json');
     expect(args).toEqual([
       'exec',

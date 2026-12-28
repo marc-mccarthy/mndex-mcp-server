@@ -3,6 +3,7 @@ import { withCookieJar } from './cookie-jar.js';
 import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'saint-paul-bids';
 export const BASE = 'https://sms-stpaul-prd.inforcloudsuite.com';
@@ -40,14 +41,13 @@ const COLUMNS = [
 export type Opportunity = Record<(typeof COLUMNS)[number], string | null>;
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(`INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, removed_at = NULL,
     changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 // A closed event keeps the description read while it was open.
 const STORED_DESCRIPTIONS = `SELECT source_record_id AS id, description FROM opportunities
   WHERE source_id = ?1 AND source_record_id IN (SELECT value FROM json_each(?2))`;
@@ -186,7 +186,7 @@ async function writePage(context: IngestContext, fetch: SourceFetch, events: Lis
     const opportunity = toOpportunity(event, described.get(recordId(event)) ?? null);
     const values = COLUMNS.map((column) => opportunity[column]);
     const hash = await contentHash(values);
-    statements.push(db.prepare(UPSERT).bind(SOURCE_ID, recordId(event), now, null, hash, now, now, ...values));
+    statements.push(...upsertStatements(db, UPSERT, SOURCE_ID, recordId(event), now, null, hash, now, now, ...values));
   }
   if (statements.length === 0) return 0;
   const results = await db.batch<{ changed_at: string }>(statements);
