@@ -69,7 +69,7 @@ function rate(env, key) {
 
 export function buildConfig(env, root = ROOT) {
   if (Object.values(env).some((v) => v?.startsWith('op://'))) {
-    throw new Error('unresolved op:// reference; run through `op run` (pnpm worker:deploy, worker:deploy:dev or worker:dev)');
+    throw new Error('unresolved op:// reference; run through `op run` (pnpm deploy:prod, deploy:dev or deploy:local)');
   }
   const missing = CLOUDFLARE_SETTINGS.filter((key) => !env[key]?.trim());
   if (missing.length) throw new Error(`empty in the MNdex 1Password item: ${missing.join(', ')}`);
@@ -134,12 +134,12 @@ export function prodDataArgs(configPath) {
 }
 
 export const PROD_DATA_WARNING = [
-  'local:prod runs your local code against the PRODUCTION database.',
+  'local:prod-data runs your local code against the PRODUCTION database.',
   'Anything a call writes there is real and cannot be undone: usage counts, signups, API keys, watch items.',
   `MCP endpoint: http://127.0.0.1:${PROD_DATA_PORT}/mcp (no Cron Trigger, and MNDEX_INGEST=off makes any scheduled tick load nothing).`,
 ].join('\n');
 
-// Empty values (e.g. CLOUDFLARE_API_TOKEN locally) must not shadow `wrangler login`.
+// An empty value must not reach wrangler as a set variable.
 export function childEnv(env) {
   return Object.fromEntries(Object.entries(env).filter(([k, v]) => v && CHILD_ENV.test(k)));
 }

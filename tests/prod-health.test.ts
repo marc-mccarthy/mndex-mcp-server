@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { healthProblems, healthReport, STALE_LOAD_HOURS } from '../scripts/prod-health.mjs';
 
-const NOW = Date.parse('2026-12-09T12:00:00Z');
-const healthy = { database: 'ok', last_load_at: '2026-12-09T11:00:00Z', sources: [{ source_id: 'dli-licenses', last_error: null }] };
+const NOW = Date.parse('2026-12-17T09:00:00Z');
+const healthy = { database: 'ok', last_load_at: '2026-12-16T11:00:00Z', sources: [{ source_id: 'dli-licenses', last_error: null }] };
 
 describe('healthProblems', () => {
   it('finds nothing when the smoke test passes, the last load is recent and no source failed', () => {
@@ -24,15 +24,19 @@ describe('healthProblems', () => {
     };
     expect(healthProblems({ status: stalled }, NOW)).toEqual([
       'mndex_status reports that the database does not answer.',
-      'The hourly load has not finished since 2026-12-09T08:00:00Z.',
+      'The scheduled load has not finished since 2026-12-09T08:00:00Z.',
       '`minnetonka-bids` failed its last load: HTTP 403',
     ]);
   });
 
-  it(`allows ${STALE_LOAD_HOURS} hours since the last load, and flags a database with no load yet`, () => {
+  it('allows eight days since the last load, and flags a database with no load yet', () => {
+    expect(STALE_LOAD_HOURS).toBe(192);
     expect(healthProblems({ status: { ...healthy, last_load_at: '2026-12-09T09:00:00Z' } }, NOW)).toEqual([]);
+    expect(healthProblems({ status: { ...healthy, last_load_at: '2026-12-09T08:59:59Z' } }, NOW)).toEqual([
+      'The scheduled load has not finished since 2026-12-09T08:59:59Z.',
+    ]);
     expect(healthProblems({ status: { database: 'ok', last_load_at: null } }, NOW)).toEqual([
-      'The hourly load has not finished since the database was created.',
+      'The scheduled load has not finished since the database was created.',
     ]);
   });
 });

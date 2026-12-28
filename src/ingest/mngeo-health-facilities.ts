@@ -1,6 +1,7 @@
 import { contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { BadRecord, readEach } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 const SOURCE_ID = 'mngeo-health-facilities';
 const SERVICES = 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo';
@@ -9,7 +10,7 @@ export const LAYER_URLS = [
   `${SERVICES}/health_facility_nursing_boarding/FeatureServer/0`,
 ];
 const PAGE_ROWS = 2000;
-// At most six statements per facility; each batch is one D1 query.
+// At most seven statements per facility; each batch is one D1 query.
 const BATCH_FACILITIES = 40;
 const FIELDS = ['objectid', 'hfid', 'name', 'address', 'city', 'zip', 'adminstrator', 'license_type', 'provider_type'];
 
@@ -43,17 +44,21 @@ interface QueryAnswer {
 }
 
 // state_pin is looked up at write time and left out of the hash, so a parcel load never marks a facility changed.
-const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const statePin = (addressNorm: string) =>
+  `(SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ${addressNorm} AND removed_at IS NULL)`;
+const UPSERT = recordUpsert(
+  `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${COLUMNS.join(', ')}, state_pin) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')},
-    (SELECT CASE WHEN COUNT(*) = 1 THEN MAX(state_pin) END FROM parcels WHERE address_norm = ? AND removed_at IS NULL))
+    ${statePin('?')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')},
-    state_pin = excluded.state_pin
-  RETURNING changed_at`;
+    state_pin = excluded.state_pin`,
+  { unhashed: { state_pin: statePin(`?${8 + COLUMNS.length}`) } },
+);
 
 // Contacts and people rows are replaced only when the facility changed or returns, so first_seen_at holds.
 const THIS_FACILITY = `FROM business_licenses WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1`;
@@ -113,7 +118,7 @@ async function facilityStatements(context: IngestContext, facility: Facility): P
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash),
     db.prepare(CONTACTS_DELETE).bind(id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, now, hash, now, now, ...values, row.address_norm),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, now, hash, now, now, ...values, row.address_norm),
   ];
   if (row.name !== null && row.name_norm !== null)
     statements.push(

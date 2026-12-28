@@ -2,6 +2,7 @@ import { parseCsv } from './csv.js';
 import { blankToNull, contentHash, httpDateToIso, normalizeName, usDateToIso } from './normalize.js';
 import { BadRecord, readOne } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'dli-licenses';
 export const BASE_URL = 'https://secure.doli.state.mn.us/ccld/data/';
@@ -19,7 +20,7 @@ export const DLI_FILES = [
   'MNDLILicRegCertExport_Residential_Contractors.csv',
   'MNDLILicRegCertExport_Water_Conditioning.csv',
 ];
-// Eight statements per row keeps a batch at 800; each batch is one D1 query.
+// Nine statements per row keeps a batch at 900; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 const HEADER = [
   'Bus_Pers',
@@ -171,15 +172,15 @@ export function toLicenseRow(record: Record<Field, string>): LicenseRow {
   };
 }
 
-const UPSERT = `INSERT INTO licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN licenses.content_hash = excluded.content_hash THEN licenses.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const EVENT_ADDED = `INSERT INTO license_events (license_number, event, new_value, observed_at)
   SELECT ?1, 'added', ?2, ?3 WHERE NOT EXISTS (SELECT 1 FROM licenses WHERE license_number = ?1)`;
@@ -213,7 +214,7 @@ async function rowStatements(context: IngestContext, row: LicenseRow, asOf: stri
   }
   statements.push(
     db.prepare(PEOPLE_DELETE).bind(row.license_number, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, row.license_number, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, row.license_number, now, asOf, hash, now, now, ...values),
   );
   const names: [string | null, string | null, string, string][] = [
     [row.name, row.name_norm, row.holder_kind, 'license_holder'],

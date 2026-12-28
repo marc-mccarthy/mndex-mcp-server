@@ -3,6 +3,7 @@ import type { SourceFetch } from './fetch.js';
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToIso } from './normalize.js';
 import { countRead, skip } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 // One Accela Citizen Access module (`Building`, `Licenses`) of an agency: its base URL
 // (`https://aca-prod.accela.com/<AGENCY>`) and the city it covers.
@@ -31,7 +32,7 @@ export const REFRESH_EVERY_DAYS = 30;
 export const MAX_DETAILS_PER_RUN = 400;
 // A window whose search finds one record is searched again this many times, a week wider each time.
 export const MAX_WIDENINGS = 8;
-// At most nine statements per permit keeps a batch under 450; each batch is one D1 query.
+// At most ten statements per permit keeps a batch at 500 or fewer; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SEARCH_BUTTON = 'ctl00$PlaceHolderMain$btnNewSearch';
@@ -141,15 +142,15 @@ interface Cursor {
   pass?: Pass;
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const THIS_PERMIT = 'FROM permits WHERE source_id = ?1 AND source_record_id = ?2';
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'permits' AND record_id IN (SELECT id ${THIS_PERMIT})`;
@@ -419,7 +420,7 @@ async function permitStatements(site: AccelaSite, context: IngestContext, permit
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(site.id, id),
     db.prepare(CONTACTS_DELETE).bind(site.id, id),
-    db.prepare(UPSERT).bind(site.id, id, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, site.id, id, now, now, hash, now, now, ...values),
   ];
   const pro = permit.professional;
   const contacts: [string, 'applicant' | 'contractor' | 'owner', string | null, string | null, string | null, string][] = [];

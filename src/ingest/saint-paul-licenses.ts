@@ -2,6 +2,7 @@ import { apiUrl, type SearchAddress, street } from './energov-permits.js';
 import { centralDate, contentHash, isBusinessName, normalizeAddress, normalizeName } from './normalize.js';
 import { SITE } from './saint-paul-permits.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 const SOURCE_ID = 'saint-paul-licenses';
 const COUNTY_FIPS = '27123';
@@ -13,7 +14,7 @@ export const FULL_PASS_DAYS = 30;
 export const FIRST_DATE = '1900-01-01';
 // One card detail call per new or changed competency card keeps a run far under 10,000 subrequests.
 export const MAX_DETAILS_PER_RUN = 400;
-// About seven statements per license keeps a batch near 350; each batch is one D1 query.
+// About eight statements per license keeps a batch near 400; each batch is one D1 query.
 const WRITE_CHUNK = 50;
 // Fifty ids plus the time stay under D1's 100 bound parameters.
 const TOUCH_CHUNK = 50;
@@ -117,15 +118,15 @@ interface SearchAnswer {
   LicensesFound?: number;
 }
 
-const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const THIS_LICENSE = `FROM business_licenses WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1`;
 const PEOPLE_DELETE = `DELETE FROM people_index WHERE record_table = 'business_licenses' AND record_id IN (SELECT id ${THIS_LICENSE})`;
@@ -333,7 +334,7 @@ async function licenseStatements(context: IngestContext, license: License): Prom
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(caseId),
     db.prepare(CONTACTS_DELETE).bind(caseId),
-    db.prepare(UPSERT).bind(SOURCE_ID, caseId, now, now, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, caseId, now, now, hash, now, now, ...values),
   ];
   const sharedKey = row.business_ref === null ? null : `stp-business:${row.business_ref}`;
   const kind = (name: string) => (isBusinessName(name) ? 'business' : 'unknown');

@@ -2,6 +2,7 @@ import type { SourceFetch } from './fetch.js';
 import { agencyId, contentHash, monthDateToIso, usDateTimeToIso } from './normalize.js';
 import { readPdfText, type TextItem } from './pdf.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { type RecordUpsert, recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'state-register';
 export const INDEX_URL = 'https://www.revisor.mn.gov/state_register/';
@@ -73,7 +74,8 @@ export type Opportunity = Record<(typeof COLUMNS)[number], string | null>;
 const UNHASHED = new Set<string>(['status', 'posted_at', 'detail_url']);
 
 const provenance = 'source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at';
-const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
+const UPSERT = recordUpsert(
+  `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
   VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
@@ -82,19 +84,22 @@ const UPSERT = `INSERT INTO opportunities (${provenance}, ${COLUMNS.join(', ')})
     changed_at = CASE WHEN opportunities.content_hash = excluded.content_hash THEN opportunities.changed_at ELSE excluded.changed_at END,
     content_hash = excluded.content_hash, ${COLUMNS.map((column) =>
       column === 'posted_at' ? 'posted_at = opportunities.posted_at' : `${column} = excluded.${column}`,
-    ).join(', ')}
-  RETURNING changed_at`;
+    ).join(', ')}`,
+  { unhashed: { status: `?${8 + COLUMNS.indexOf('status')}`, detail_url: `?${8 + COLUMNS.indexOf('detail_url')}` } },
+);
 const MEETING_COLUMNS = ['agency_id', 'body', 'meeting_date', 'meeting_time_text', 'title', 'agenda_text', 'detail_url'] as const;
 export type Meeting = Record<(typeof MEETING_COLUMNS)[number], string | null>;
-const MEETING_UPSERT = `INSERT INTO meetings (${provenance}, ${MEETING_COLUMNS.join(', ')})
+const MEETING_UPSERT = recordUpsert(
+  `INSERT INTO meetings (${provenance}, ${MEETING_COLUMNS.join(', ')})
   VALUES (${Array(7 + MEETING_COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at,
     source_as_of = excluded.source_as_of, removed_at = NULL,
     changed_at = CASE WHEN meetings.content_hash = excluded.content_hash THEN meetings.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${MEETING_COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${MEETING_COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`,
+  { unhashed: { detail_url: `?${8 + MEETING_COLUMNS.indexOf('detail_url')}` } },
+);
 const CLOSE_PAST_DUE = `UPDATE opportunities SET status = 'closed' WHERE source_id = ? AND status = 'open' AND due_at < ?`;
 
 function decode(html: string): string {
@@ -435,15 +440,15 @@ async function writeIssue(context: IngestContext, issue: Issue, pdfUrl: string, 
   );
   if (rows.size === 0 && meetings.size === 0) return 0;
   const { db, now } = context;
-  const bind = async <C extends string>(sql: string, columns: readonly C[], id: string, row: Record<C, string | null>) => {
+  const bind = async <C extends string>(upsert: RecordUpsert, columns: readonly C[], id: string, row: Record<C, string | null>) => {
     const hash = await contentHash(columns.filter((column) => !UNHASHED.has(column)).map((column) => row[column]));
-    return db.prepare(sql).bind(SOURCE_ID, id, now, issue.date, hash, now, now, ...columns.map((column) => row[column]));
+    return upsertStatements(db, upsert, SOURCE_ID, id, now, issue.date, hash, now, now, ...columns.map((column) => row[column]));
   };
   const statements = await Promise.all([
     ...[...rows].map(([id, row]) => bind(UPSERT, COLUMNS, id, row)),
     ...[...meetings].map(([id, meeting]) => bind(MEETING_UPSERT, MEETING_COLUMNS, id, meeting)),
   ]);
-  const results = await db.batch<{ changed_at: string }>(statements);
+  const results = await db.batch<{ changed_at: string }>(statements.flat());
   context.budget.queriesLeft -= 1;
   return results.filter((result) => result.results[0]?.changed_at === now).length;
 }

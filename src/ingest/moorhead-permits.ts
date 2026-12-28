@@ -4,12 +4,13 @@ import { readPdfText, type TextLine, textLines } from './pdf.js';
 import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 export const SOURCE_ID = 'moorhead-permits';
 export const NEWS_LIST = 'https://www.moorheadmn.gov/news/building-and-housing/';
 const CITY = 'Moorhead';
 const COUNTY_FIPS = '27027';
-// Five statements per permit keeps a batch at 500; each batch is one D1 query.
+// Six statements per permit keeps a batch at 600; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 const PERMIT = /^PB\d{2}-\d+$/;
 const DATE = /^(\d{2})\/(\d{2})\/(\d{2})$/;
@@ -81,16 +82,17 @@ export interface Cursor {
   partial?: string;
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT = recordUpsert(
+  `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  WHERE ${notNewerThan('excluded.source_as_of')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`,
+  { when: notNewerThan },
+);
 
 const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND content_hash <> ?2
   AND ${notNewerThan('?3')}`;
@@ -275,7 +277,7 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash, asOf),
     db.prepare(CONTACTS_DELETE).bind(id, hash, asOf),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   const { contact } = permit;
   if (contact !== null) {

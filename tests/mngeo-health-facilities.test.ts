@@ -242,6 +242,25 @@ describe('mngeo-health-facilities', () => {
     ]);
   });
 
+  it('links an unchanged facility to a parcel that loads later, and unlinks it when the parcel goes, without moving changed_at', async () => {
+    const db = createTestDb();
+    await ingestMngeoHealthFacilities(context(db, fakeLayers().fetch, NOW, null));
+    const facility = "SELECT state_pin, fetched_at, changed_at FROM business_licenses WHERE source_record_id LIKE '9002:%'";
+    expect(await rows(db, facility)).toEqual([{ state_pin: null, fetched_at: NOW, changed_at: NOW }]);
+
+    await db
+      .prepare(`INSERT INTO parcels (source_id, source_record_id, fetched_at, content_hash, first_seen_at, changed_at, state_pin,
+        county_pin, county_fips, address_norm) VALUES ('open-parcels', 'p1', ?1, 'h', ?1, ?1, '27999-1', '1', '27999', ?2)`)
+      .bind(NOW, '200 SAMPLE AVE NW|TESTVILLE')
+      .run();
+    await ingestMngeoHealthFacilities(context(db, fakeLayers().fetch, NEXT, null));
+    expect(await rows(db, facility)).toEqual([{ state_pin: '27999-1', fetched_at: NEXT, changed_at: NOW }]);
+
+    await db.prepare('DELETE FROM parcels').run();
+    await ingestMngeoHealthFacilities(context(db, fakeLayers().fetch, LATER, null));
+    expect(await rows(db, facility)).toEqual([{ state_pin: null, fetched_at: LATER, changed_at: NOW }]);
+  });
+
   it('pauses when the budget runs out and finishes the pass on a later run', async () => {
     const db = createTestDb();
     await ingestMngeoHealthFacilities(context(db, fakeLayers().fetch, NOW, null));

@@ -1,5 +1,6 @@
 import { centralDate, contentHash, isBusinessName, isoSeconds, normalizeAddress, normalizeName } from './normalize.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 
 const SOURCE_ID = 'minneapolis-licenses';
 const SERVICES = 'https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services';
@@ -7,7 +8,7 @@ const CITY = 'Minneapolis';
 const COUNTY_FIPS = '27053';
 const PAGE_ROWS = 2000;
 const DAY_MS = 24 * 60 * 60 * 1000;
-// Seven statements per rental license keeps a batch under 500; each batch is one D1 query.
+// Eight statements per rental license keeps a batch at 560; each batch is one D1 query.
 const CHUNK_LICENSES = 70;
 
 const LIQUOR_FIELDS = [
@@ -120,15 +121,15 @@ interface QueryAnswer {
   error?: { message?: string };
 }
 
-const UPSERT = `INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
+const UPSERT =
+  recordUpsert(`INSERT INTO business_licenses (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at,
   changed_at, ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN business_licenses.content_hash = excluded.content_hash THEN business_licenses.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`);
 
 const STALE = `SELECT id FROM business_licenses WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1
   AND (content_hash <> ?2 OR removed_at IS NOT NULL)`;
@@ -294,7 +295,7 @@ async function licenseStatements(context: IngestContext, license: License, asOf:
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(license.id, hash),
     db.prepare(CONTACTS_DELETE).bind(license.id, hash),
-    db.prepare(UPSERT).bind(SOURCE_ID, license.id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, license.id, now, asOf, hash, now, now, ...values),
   ];
   const name = license.row.name as string | null;
   if (name !== null)

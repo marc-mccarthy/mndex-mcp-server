@@ -2,6 +2,7 @@ import { contentHash, isBusinessName, normalizeAddress, normalizeName, usDateToI
 import { notNewerThan } from './report-permits.js';
 import { BadRecord, readEach, readOrRetry, type Skips } from './skips.js';
 import { hasBudget, type IngestContext, type IngestResult, type IngestSource } from './source.js';
+import { recordUpsert, upsertStatements } from './upsert.js';
 import { excelSerialToIso, readFirstSheet } from './xlsx.js';
 
 export const SOURCE_ID = 'rochester-permits';
@@ -15,7 +16,7 @@ const FIRST_YEAR = 2018;
 const LISTING_PAGE = 100;
 const DOCUMENT_TYPE = -2;
 const SPREADSHEET_NAME = /^\d{4}\.\d{2} Detail Report Spreadsheet$/;
-// Seven statements per permit keeps a batch at 700; each batch is one D1 query.
+// Eight statements per permit keeps a batch at 800; each batch is one D1 query.
 const CHUNK_ROWS = 100;
 
 // Every header name the 2018 to 2026 spreadsheets use (read from all of them on 2026-12-07), matched in any case:
@@ -93,16 +94,17 @@ interface Listing {
   data?: { results?: ListingEntry[]; totalEntries?: number; failed?: boolean; errMsg?: string | null };
 }
 
-const UPSERT = `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
+const UPSERT = recordUpsert(
+  `INSERT INTO permits (source_id, source_record_id, fetched_at, source_as_of, content_hash, first_seen_at, changed_at,
   ${COLUMNS.join(', ')}) VALUES (${Array(7 + COLUMNS.length)
     .fill('?')
     .join(', ')})
   ON CONFLICT (source_id, source_record_id) DO UPDATE SET fetched_at = excluded.fetched_at, source_as_of = excluded.source_as_of,
     removed_at = NULL,
     changed_at = CASE WHEN permits.content_hash = excluded.content_hash THEN permits.changed_at ELSE excluded.changed_at END,
-    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}
-  WHERE ${notNewerThan('excluded.source_as_of')}
-  RETURNING changed_at`;
+    content_hash = excluded.content_hash, ${COLUMNS.map((column) => `${column} = excluded.${column}`).join(', ')}`,
+  { when: notNewerThan },
+);
 
 const STALE = `SELECT id FROM permits WHERE source_id = '${SOURCE_ID}' AND source_record_id = ?1 AND (content_hash <> ?2 OR removed_at IS NOT NULL)
   AND ${notNewerThan('?3')}`;
@@ -220,7 +222,7 @@ async function permitStatements(context: IngestContext, permit: Permit, asOf: st
   const statements = [
     db.prepare(PEOPLE_DELETE).bind(id, hash, asOf),
     db.prepare(CONTACTS_DELETE).bind(id, hash, asOf),
-    db.prepare(UPSERT).bind(SOURCE_ID, id, now, asOf, hash, now, now, ...values),
+    ...upsertStatements(db, UPSERT, SOURCE_ID, id, now, asOf, hash, now, now, ...values),
   ];
   const contacts: [Party | null, 'contractor' | 'owner', string, string][] = [
     [permit.contractor, 'contractor', 'Contractor', 'permit_contractor'],

@@ -7,7 +7,7 @@ import {
   describeEvent,
   isComplete,
   nextStalls,
-  requestDelayMs,
+  REQUEST_DELAY_MS,
   sessionEnv,
 } from '../scripts/discover.mjs';
 
@@ -43,20 +43,6 @@ describe('describeEvent', () => {
   });
 });
 
-describe('requestDelayMs', () => {
-  it('reads a whole number from the app.env line', () => {
-    expect(requestDelayMs('# Discovery\nDISCOVERY_REQUEST_DELAY_MS="300"\n')).toBe(300);
-    expect(requestDelayMs('DISCOVERY_REQUEST_DELAY_MS=0')).toBe(0);
-  });
-
-  it('fails clearly when the line is missing or not a whole number of 0 or more', () => {
-    expect(() => requestDelayMs('OTHER="1"')).toThrow('app.env has no DISCOVERY_REQUEST_DELAY_MS line');
-    for (const bad of ['""', '"-5"', '"1.5"', '"op://MNdex/MNdex/delay"']) {
-      expect(() => requestDelayMs(`DISCOVERY_REQUEST_DELAY_MS=${bad}`)).toThrow('must be a whole number of 0 or more');
-    }
-  });
-});
-
 describe('isComplete', () => {
   it('needs the mark alone on a line', () => {
     expect(isComplete(`PART 3 COMPLETE\n${DONE_MARK}\n`)).toBe(true);
@@ -70,6 +56,7 @@ describe('isComplete', () => {
 describe('claudeArgs', () => {
   it('runs one headless session with the prompt, the verifier agent and the allowed tools', () => {
     const args = claudeArgs('PROMPT', 300);
+    expect(REQUEST_DELAY_MS).toBe(100);
     expect(args[0]).toBe('-p');
     expect(args[1]).toMatch(/^PROMPT\n\nThis is an unattended session started by `pnpm discover`/);
     expect(args[1]).toContain('Never ask and never wait');
