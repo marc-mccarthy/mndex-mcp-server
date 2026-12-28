@@ -1,0 +1,51 @@
+name: Deploy
+
+# A push to develop deploys the dev copy (app.dev.env) and a push to main deploys production (app.prod.env).
+# "Run workflow" on either branch deploys that branch's copy again.
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # develop deploys the dev Worker and main deploys live; each target deploys one run at a time.
+    concurrency:
+      group: deploy-${{ github.ref == 'refs/heads/main' && 'prod' || 'dev' }}
+      cancel-in-progress: false
+    env:
+      MCP_URL: ${{ github.ref == 'refs/heads/main' && vars.MCP_URL || vars.DEV_MCP_URL }}
+      ENV_FILE: ${{ github.ref == 'refs/heads/main' && 'app.prod.env' || 'app.dev.env' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Require MCP_URL so the smoke test hits the Worker this run deploys
+        run: test -n "$MCP_URL" || { echo "::error::MCP_URL (main) or DEV_MCP_URL (develop) repo variable is empty" >&2; exit 1; }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: 1password/install-cli-action@1a3160d5e9de1ae0803eaa08a88746f5ae3daa50 # v4.1.0
+      - name: Apply D1 migrations and deploy to Cloudflare Workers
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: op run --env-file="$ENV_FILE" -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/wrangler.mjs deploy
+      - name: Smoke test the deployed Worker
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 12); do
+            node scripts/prod-smoke.mjs && exit 0
+            echo "smoke attempt $i failed; retrying in 10 seconds" >&2
+            sleep 10
+          done
+          echo "::error::smoke test failed 12 times" >&2
+          exit 1
