@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-24
+Created: 2026-11-29 · Last updated: 2026-12-29
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -161,7 +161,7 @@ pnpm lint && pnpm typecheck && pnpm typecheck:tests
 | `pnpm local:live`      | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
 | `pnpm local:serve`     | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
 | `pnpm local:prod-data` | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The scheduled load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                               | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
-| `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
+| `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the dev copy's settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
 
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
