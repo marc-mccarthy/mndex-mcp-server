@@ -133,8 +133,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
 - [ ] T-073 @owner GitHub has no branch rules (`gh api repos/marc-mccarthy/mndex-mcp-server/rulesets`
-      answers `[]`). Require the `gate` check on `develop`, and let `main` take pull requests from `develop` only. Until then a direct push to `main` deploys
-      without tests: `.github/workflows/deploy.yml` does not run them again.
+      answers `[]`). Require the `gate` check on `develop`, and let `main` take pull requests from `develop` only. Until
+      then a direct push to `main` deploys without tests: `.github/workflows/deploy.yml` does not run them again.
 - [ ] T-080 @ai Tool descriptions and comments still say "hourly" (`src/server.ts:62,143,154,171`,
       `src/ingest/scheduler.ts:315`); the load is weekly since 2026-12-28 (`CRON_SCHEDULE` is `0 9 * * 1`). Reword
       to "scheduled", with the tests that pin those texts.
@@ -144,9 +144,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       Needs your OK to add `lefthook` as a dev dependency.
 - [ ] T-078 @ai `pnpm test:coverage` fails its 100% threshold on the last commit too (statements 99.98%, branches
       99.94%): `alert-email.ts:139`, `alert-webhook.ts:68` and `bloomington-bids.ts:85` are uncovered. Add the tests.
-- [ ] T-079 @ai `pnpm lint` fails on this Mac on `.claude/settings.local.json` ("Formatter would have printed"):
-      only the global gitignore hides it, which Biome does not read. CI is not affected. Add `!.claude` to
-      `files.includes` in `biome.json`.
 - [ ] T-077 @owner Discovery is finished (`ALL PARTS COMPLETE` in docs/progress.md). Decide whether to delete the
       2,415-line log docs/progress.md together with `pnpm discover` (`scripts/discover.mjs`, which reads it) and
       docs/discovery-prompt.md. Every open `NEEDS-HUMAN` line in the log is already an item here.
@@ -166,6 +163,7 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-079 (2026-12-31, 2dba380) `pnpm lint` passes on this Mac: `.gitignore` names `.claude/settings.local.json`.
 - [x] T-076 (2026-12-31) The owner agreed that the old `workers.dev` addresses stop answering; `WORKERS_DEV` stays
       `false` in both 1Password items. A client added with one must be added again with the mccorlabs.com address.
 - [x] T-070 (2026-12-24) Env files hold only 1Password references. `SOURCE_REQUEST_DELAY_MS` and

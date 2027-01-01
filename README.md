@@ -138,10 +138,11 @@ with the first reason, and its last error.
 
 ### Settings and secrets
 
-Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only
-points at it. To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
-service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
-`MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
+Every setting lives in the `MNdex MCP Server` 1Password vault: production's in the `MNdex MCP Server Prod` item, which
+`app.prod.env` points at, and those of the dev copy and `pnpm deploy:local` in `MNdex MCP Server Dev`, which
+`app.dev.env` points at. To change one, edit the item and deploy again. CI reads the items through the "MNdex MCP
+Server" service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
+`MCP_URL` and the dev copy at `DEV_MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
 
 ## Develop locally
 
