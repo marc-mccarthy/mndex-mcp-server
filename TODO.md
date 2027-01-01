@@ -1,6 +1,6 @@
 # To Do's
 
-Created: 2026-12-07 · Last updated: 2026-12-24
+Created: 2026-12-07 · Last updated: 2026-12-31
 
 Open work for MNdex, for the owner and for AI sessions. Details live in the linked docs; this file only tracks
 what is left and who does it.
@@ -132,9 +132,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       2026-12-10 to every client after about a dozen requests in an hour (docs/access-options.md).
 - [ ] T-068 @ai `saint-paul-bids`: read plan holders (`AwardedStatus` Yes gives the awardee, to contract_awards)
       and bid tabulations (every bidder and amount, to award_bidders), per docs/sources/saint-paul-bids.md.
-- [ ] T-073 @owner GitHub has no `develop` branch and no branch rules (`gh api repos/marc-mccarthy/mndex-mcp-server/rulesets`
-      answers `[]`; `.../branches/develop` answers 404). Create `develop` from `main`, require the `gate` check on
-      `develop`, and let `main` take pull requests from `develop` only. Until then a direct push to `main` deploys
+- [ ] T-073 @owner GitHub has no branch rules (`gh api repos/marc-mccarthy/mndex-mcp-server/rulesets`
+      answers `[]`). Require the `gate` check on `develop`, and let `main` take pull requests from `develop` only. Until then a direct push to `main` deploys
       without tests: `.github/workflows/deploy.yml` does not run them again.
 - [ ] T-080 @ai Tool descriptions and comments still say "hourly" (`src/server.ts:62,143,154,171`,
       `src/ingest/scheduler.ts:315`); the load is weekly since 2026-12-28 (`CRON_SCHEDULE` is `0 9 * * 1`). Reword
@@ -143,10 +142,6 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
       once the app has users; after the unchanged-record fix a full pass writes about one row per record.
 - [ ] T-075 @owner No `lefthook.yml` and no `prepare` script (`ls lefthook.yml` fails), which the standard asks for.
       Needs your OK to add `lefthook` as a dev dependency.
-- [ ] T-076 @owner `WORKERS_DEV` is now `false` in both 1Password items (it was `true`). The next deploy of each copy
-      turns off its `workers.dev` address; a client added with that address (`evals/results/production.json:3` used
-      it) must be added again with the mccorlabs.com one. Set the field back to `true` before merging if one must keep
-      working.
 - [ ] T-078 @ai `pnpm test:coverage` fails its 100% threshold on the last commit too (statements 99.98%, branches
       99.94%): `alert-email.ts:139`, `alert-webhook.ts:68` and `bloomington-bids.ts:85` are uncovered. Add the tests.
 - [ ] T-079 @ai `pnpm lint` fails on this Mac on `.claude/settings.local.json` ("Formatter would have printed"):
@@ -171,6 +166,8 @@ Each unlocks more data. Free asks first; paid ones only once revenue covers them
 
 ## Done
 
+- [x] T-076 (2026-12-31) The owner agreed that the old `workers.dev` addresses stop answering; `WORKERS_DEV` stays
+      `false` in both 1Password items. A client added with one must be added again with the mccorlabs.com address.
 - [x] T-070 (2026-12-24) Env files hold only 1Password references. `SOURCE_REQUEST_DELAY_MS` and
       `OBSERVABILITY_HEAD_SAMPLING_RATE` (as `1.0`, so `op run` does not hide every digit 1) are fields in both items;
       the discovery delay is `REQUEST_DELAY_MS` in `scripts/discover.mjs`.
