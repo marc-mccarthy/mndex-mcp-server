@@ -71,8 +71,8 @@ applies new D1 migrations (a failed migration stops the deploy), deploys the Wor
 the smoke test (`scripts/prod-smoke.mjs`, up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
 the same from your Mac (one Touch ID for 1Password).
 
-- Redeploy `main` (for example after changing a value in 1Password): re-run the last CI run on `main`, or run
-  `pnpm deploy:prod`.
+- Redeploy `main` (for example after changing a value in 1Password): GitHub → Actions → Deploy → Run workflow on
+  `main`, or run `pnpm deploy:prod`. Never re-run an old run: it deploys the old commit it ran on.
 - Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
   changes the code only, never the D1 schema, so migrations must only add tables and columns.
 
