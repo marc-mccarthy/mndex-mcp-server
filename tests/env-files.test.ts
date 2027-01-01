@@ -37,6 +37,7 @@ describe('package.json scripts', () => {
   it('runs or deploys the app only through deploy:local, deploy:dev and deploy:prod, each copy with its own env file', () => {
     expect(scripts['deploy:prod']).toBe('op run --env-file=app.prod.env -- node scripts/wrangler.mjs deploy');
     expect(scripts['deploy:dev']).toBe('op run --env-file=app.dev.env -- node scripts/wrangler.mjs deploy');
+    expect(scripts['deploy:local']).toBe('op run --env-file=app.dev.env -- node scripts/wrangler.mjs dev');
     for (const [name, command] of Object.entries(scripts)) {
       expect(name).not.toMatch(/^(deploy|dev|start|local|logs:local|worker:.*|prod:.*)$/);
       if (name.endsWith(':prod')) expect(command).toContain('--env-file=app.prod.env');

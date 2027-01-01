@@ -35,7 +35,7 @@
     "smoke:dev": "op run --env-file=app.dev.env -- node scripts/prod-smoke.mjs",
     "health:prod": "op run --env-file=app.prod.env -- node scripts/prod-health.mjs",
     "eval": "node scripts/eval.mjs",
-    "deploy:local": "op run --env-file=app.prod.env -- node scripts/wrangler.mjs dev",
+    "deploy:local": "op run --env-file=app.dev.env -- node scripts/wrangler.mjs dev",
     "deploy:prod": "op run --env-file=app.prod.env -- node scripts/wrangler.mjs deploy",
     "deploy:dev": "op run --env-file=app.dev.env -- node scripts/wrangler.mjs deploy",
     "logs:prod": "op run --env-file=app.prod.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'",

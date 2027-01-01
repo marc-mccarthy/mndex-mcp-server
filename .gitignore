@@ -153,6 +153,7 @@ dist/
 coverage/
 .env
 .claude/worktrees/
+.claude/settings.local.json
 # local Codex config + skill mirrors (generated, not shared)
 .agents/
 .codex/

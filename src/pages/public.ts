@@ -68,7 +68,8 @@ function connectSection(url: URL): string {
 <ul>
 <li>claude.ai and Claude Desktop: Settings → Connectors → Add custom connector, with the URL <code>${escapeHtml(signIn)}</code>,
 then sign in with your MNdex API key.</li>
-<li>Claude Code: <code>claude mcp add --transport http mndex ${escapeHtml(mcp)} --header "Authorization: Bearer &lt;your key&gt;"</code></li>
+<li>Claude Code: <code>claude mcp add --scope user --transport http mndex ${escapeHtml(mcp)} --header "Authorization: Bearer &lt;your key&gt;"</code>
+(a user-global install: it works in every folder)</li>
 <li>Claude Desktop config file (<code>claude_desktop_config.json</code>):
 <pre>${escapeHtml(desktop)}</pre></li>
 <li>A client that cannot sign in: the connector URL <code>${escapeHtml(keyed)}</code>, or Streamable HTTP at
