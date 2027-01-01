@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-29
+Created: 2026-11-29 · Last updated: 2026-12-31
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -29,8 +29,8 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 | Client                      | How                                                                                                                                                                                                                                |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
-| Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
-| Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
+| Claude Code (sign in)       | `claude mcp add --scope user --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in. User-global install: works in every folder.                                      |
+| Claude Code (key)           | `claude mcp add --scope user --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`. User-global install: works in every folder.                                           |
 | Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                  |
 
 ### Tools
