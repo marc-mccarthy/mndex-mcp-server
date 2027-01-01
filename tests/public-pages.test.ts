@@ -28,8 +28,9 @@ describe('home page', () => {
     expect(html).toContain('A client that cannot sign in: the connector URL <code>https://mndex.example/mcp/k/&lt;your key&gt;</code>');
     expect(html).toContain('<code>https://mndex.example/mcp</code> with <code>Authorization: Bearer &lt;your key&gt;</code>');
     expect(html).toContain(
-      'claude mcp add --transport http mndex https://mndex.example/mcp --header "Authorization: Bearer &lt;your key&gt;"',
+      '<li>Claude Code: <code>claude mcp add --scope user --transport http mndex https://mndex.example/mcp --header "Authorization: Bearer &lt;your key&gt;"</code>\n(a user-global install: it works in every folder)</li>',
     );
+    expect(html).toContain('&quot;command&quot;: &quot;npx&quot;,');
     expect(html).toContain('&quot;mcp-remote&quot;,\n');
     expect(html).toContain('<a href="/terms">Terms</a>');
   });
