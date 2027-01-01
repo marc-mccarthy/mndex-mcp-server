@@ -31,7 +31,7 @@ describe('home page', () => {
       '<li>Claude Code: <code>claude mcp add --scope user --transport http mndex https://mndex.example/mcp --header "Authorization: Bearer &lt;your key&gt;"</code>\n(a user-global install: it works in every folder)</li>',
     );
     expect(html).toContain('&quot;command&quot;: &quot;npx&quot;,');
-    expect(html).toContain('&quot;mcp-remote&quot;,\n');
+    expect(html).toMatch(/&quot;mcp-remote&quot;,\s+&quot;https:\/\/mndex\.example\/mcp\/k\/&lt;your key&gt;&quot;\n/);
     expect(html).toContain('<a href="/terms">Terms</a>');
   });
 
