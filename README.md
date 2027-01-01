@@ -1,6 +1,6 @@
 # MNdex
 
-Created: 2026-11-29 · Last updated: 2026-12-24
+Created: 2026-11-29 · Last updated: 2026-12-31
 
 Minnesota public records as an MCP server for Claude and other MCP clients. MNdex loads official state and local
 public data into its own database on a schedule and answers questions about it through MCP tools: contractors
@@ -29,8 +29,8 @@ answers with the limit and the reset time (midnight UTC). `mndex_status` is neve
 | Client                      | How                                                                                                                                                                                                                                |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | claude.ai or Claude Desktop | Settings → Connectors → Add custom connector, URL `https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then sign in on the MNdex page by pasting your API key. Stays signed in while used at least every 30 days, for up to a year. |
-| Claude Code (sign in)       | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in.                                                                                               |
-| Claude Code (key)           | `claude mcp add --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`                                                                                                     |
+| Claude Code (sign in)       | `claude mcp add --scope user --transport http mndex https://mndex-mcp-server.mccorlabs.com/oauth/mcp`, then run `/mcp` in Claude Code to sign in. User-global install: works in every folder.                                      |
+| Claude Code (key)           | `claude mcp add --scope user --transport http mndex https://mndex-mcp-server.mccorlabs.com/mcp --header "Authorization: Bearer <your key>"`. User-global install: works in every folder.                                           |
 | Any other MCP client        | Streamable HTTP at `/mcp` with `Authorization: Bearer <key>`, or `/mcp/k/<key>` as the URL when the client cannot send headers. With no key, `/mcp` gives the Free limits per IP.                                                  |
 
 ### Tools
@@ -71,8 +71,8 @@ applies new D1 migrations (a failed migration stops the deploy), deploys the Wor
 the smoke test (`scripts/prod-smoke.mjs`, up to 12 tries). A failed run emails whoever merged. `pnpm deploy:prod` does
 the same from your Mac (one Touch ID for 1Password).
 
-- Redeploy `main` (for example after changing a value in 1Password): re-run the last CI run on `main`, or run
-  `pnpm deploy:prod`.
+- Redeploy `main` (for example after changing a value in 1Password): GitHub → Actions → Deploy → Run workflow on
+  `main`, or run `pnpm deploy:prod`. Never re-run an old run: it deploys the old commit it ran on.
 - Roll back: Cloudflare dashboard → Workers & Pages → `mndex-mcp-server` → Deployments → Rollback. A rollback
   changes the code only, never the D1 schema, so migrations must only add tables and columns.
 
@@ -138,10 +138,11 @@ with the first reason, and its last error.
 
 ### Settings and secrets
 
-Every setting lives in the `MNdex MCP Server Prod` item of the `MNdex MCP Server` 1Password vault; `app.prod.env` only
-points at it. To change one, edit the item and deploy again. CI reads the item through the "MNdex MCP Server"
-service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
-`MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
+Every setting lives in the `MNdex MCP Server` 1Password vault: production's in the `MNdex MCP Server Prod` item, which
+`app.prod.env` points at, and those of the dev copy and `pnpm deploy:local` in `MNdex MCP Server Dev`, which
+`app.dev.env` points at. To change one, edit the item and deploy again. CI reads the items through the "MNdex MCP
+Server" service account (repository secret `OP_SERVICE_ACCOUNT_TOKEN`) and checks production at the repository variable
+`MCP_URL` and the dev copy at `DEV_MCP_URL`. The Stripe secrets may stay empty until Stripe is set up; an empty secret is never uploaded.
 
 ## Develop locally
 
@@ -161,7 +162,7 @@ pnpm lint && pnpm typecheck && pnpm typecheck:tests
 | `pnpm local:live`      | Runs every loader once against the real live sites into a local database, then prints each source's result and each table's size. Slow (about 2 hours) and polite (1 request per second per site). `--only <id,id>` runs just those sources into `.wrangler/local-live-only/`, which `local:serve` does not serve; each run first deletes its folder's earlier copy. | Local copy, kept in `.wrangler/local-live/`                                                                    | Nothing                  |
 | `pnpm local:serve`     | Serves the data `local:live` loaded at `http://127.0.0.1:8787/mcp`, with the ingest off (`MNDEX_INGEST=off`), so it never fetches the live sites. Connect with `claude mcp add --transport http mndex-local http://127.0.0.1:8787/mcp`.                                                                                                                              | The local copy                                                                                                 | A `local:live` run first |
 | `pnpm local:prod-data` | Runs your local code against the **production** database at `http://127.0.0.1:8788/mcp`. The scheduled load cannot run here: there is no Cron Trigger, and `MNDEX_INGEST=off` makes a scheduled tick (even one fired through `/cdn-cgi/local/scheduled`) load nothing.                                                                                               | **Production**: anything a call writes (usage counts, signups, keys, watch items) is real and cannot be undone | 1Password                |
-| `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the production settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
+| `pnpm deploy:local`    | Applies `migrations/` to a local database, then runs the Worker locally with the dev copy's settings from 1Password.                                                                                                                                                                                                                                                 | Migrated local database, no data                                                                               | 1Password                |
 
 Source discovery tools: `pnpm discover` runs the unattended discovery and build sessions from
 `docs/discovery-prompt.md`, `pnpm capture` records a source's endpoints, and `pnpm tracker` shows every endpoint
